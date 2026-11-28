@@ -36,7 +36,6 @@ const guide: BestGuide = {
     },
     {
       id: 'odoo',
-      compare: 'odoo',
       bestFor: {
         en: 'Businesses that want the CRM as one app of a full business suite, with AI agents that answer from their documents and a live-chat AI agent.',
         ro: 'Firmele care vor CRM-ul ca o aplicație dintr-o suită completă de afaceri, cu agenți AI care răspund din documentele lor și un agent AI pentru chatul live.',

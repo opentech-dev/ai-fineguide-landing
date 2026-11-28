@@ -515,17 +515,6 @@ const CRM_PAGES: ComparePageMeta[] = [
     langs: ['en', 'ro', 'ru'],
   },
   {
-    slug: 'odoo',
-    competitors: ['odoo'],
-    label: { en: 'Odoo', ro: 'Odoo', ru: 'Odoo' },
-    summary: {
-      en: 'A full business suite, against a CRM that goes deeper on customer conversations and calls.',
-      ro: 'O suită completă pentru afacere, față în față cu un CRM care merge mai adânc pe conversații și apeluri.',
-      ru: 'Полный набор бизнес-приложений — против CRM, которая глубже работает с диалогами и звонками.',
-    },
-    langs: ['en', 'ro', 'ru'],
-  },
-  {
     slug: 'pipedrive',
     competitors: ['pipedrive'],
     label: { en: 'Pipedrive', ro: 'Pipedrive', ru: 'Pipedrive' },
