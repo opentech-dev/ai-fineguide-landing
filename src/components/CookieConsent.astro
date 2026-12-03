@@ -94,6 +94,11 @@ const button =
           window.gtag('set', { traffic_type: 'internal' });
         }
       } catch (e) { /* storage blocked: counted as a visitor */ }
+      // User-ID: a person signed in to app.fineguide.ai carries fg_uid, the pseudonymous id Analytics knows their account
+      // by (never an email or an account id), so their visits on every device count as one person. Only reached after
+      // consent, like everything in this function.
+      var uid = /(?:^|;\s*)fg_uid=([A-Za-z0-9_-]{16,128})(?:;|$)/.exec(document.cookie);
+      if (uid) window.gtag('set', { user_id: uid[1] });
       window.gtag('config', 'AW-17102198982');
 
       !function (f, b, e, v, n, t, s) {
@@ -110,8 +115,9 @@ const button =
       var domains = ['', host, '.' + host, '.' + host.split('.').slice(-2).join('.')];
       // Analytics' own cookies too (`_ga`, `_ga_<stream>`): the API sends a sign-up to Analytics only for a browser that
       // still has them, so taking them away is what turns that off.
+      // And fg_uid, the User-ID the app keeps for the website's tag.
       var ga = document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); }).filter(function (n) { return /^_ga(_|$)/.test(n); });
-      ['_gcl_au', '_fbp', '_fbc'].concat(ga).forEach(function (name) {
+      ['_gcl_au', '_fbp', '_fbc', 'fg_uid'].concat(ga).forEach(function (name) {
         domains.forEach(function (d) {
           document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
         });
