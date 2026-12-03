@@ -85,6 +85,16 @@ const button =
       document.head.appendChild(g);
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { window.dataLayer.push(arguments); };
+      // Consent Mode v2. The tag is loaded only after Accept, so the visitor has already agreed by now; Google still
+      // needs the four signals said out loud, or it treats a European visitor as not having agreed to ads and
+      // personalisation, and Analytics' demographics (Google Signals) and Ads' audiences get nothing from them.
+      // Denied first, as Google expects a default before the update.
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied', analytics_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+      });
+      window.gtag('consent', 'update', {
+        ad_storage: 'granted', analytics_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted',
+      });
       window.gtag('js', new Date());
       // Our own browsers (the fg_ours cookie app.fineguide.ai sets when one of our accounts signs in, or fg.internal from
       // the test scripts) are marked as internal traffic, which the Analytics property's "Internal Traffic" filter
