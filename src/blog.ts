@@ -88,7 +88,7 @@ export async function indexedTags(): Promise<Set<string>> {
 export const blogTags = (): Promise<Group[]> => groups((p) => p.tags);
 
 // ── the sanitiser (a rehype plugin over the HTML tree: allowlist, not a blocklist) ────────────────────────────────
-type HNode = { type: string; tagName?: string; properties?: Record<string, unknown>; children?: HNode[] };
+type HNode = { type: string; tagName?: string; value?: string; properties?: Record<string, unknown>; children?: HNode[] };
 const TAGS = new Set([
   'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'a', 'strong', 'em', 'b', 'i', 'del', 's', 'code', 'pre', 'blockquote', 'ul', 'ol',
   'li', 'img', 'hr', 'br', 'table', 'thead', 'tbody', 'tr', 'th', 'td', 'figure', 'figcaption', 'sup', 'sub', 'span', 'div',
@@ -100,11 +100,60 @@ const ATTRS: Record<string, string[]> = {
   td: ['style'], th: ['style'], ol: ['start'],
 };
 const safeUrl = (u: unknown): boolean => typeof u === 'string' && /^(https?:\/\/|mailto:|\/|#)/i.test(u.trim());
+
+/**
+ * A YouTube video: a paragraph holding nothing but a link to one (`https://youtu.be/<id>` on its own line, or
+ * `[Title](https://www.youtube.com/watch?v=<id>)`) becomes the player, in YouTube's privacy mode. The player is built
+ * here from the video's id alone, which must be YouTube's 11 letters, digits, `-` and `_`; nothing else of the link
+ * reaches the page, so the embed cannot be pointed anywhere else.
+ */
+export function youtubeId(href: unknown): string | null {
+  if (typeof href !== 'string') return null;
+  let u: URL;
+  try { u = new URL(href.trim()); } catch { return null; }
+  if (u.protocol !== 'https:') return null;
+  const host = u.hostname.replace(/^(www\.|m\.)/, '');
+  let id: string | null = null;
+  if (host === 'youtu.be') id = u.pathname.slice(1);
+  else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+    if (u.pathname === '/watch') id = u.searchParams.get('v');
+    else id = u.pathname.match(/^\/(?:embed|shorts|live)\/([^/]+)\/?$/)?.[1] ?? null;
+  }
+  return id && /^[A-Za-z0-9_-]{11}$/.test(id) ? id : null;
+}
+const textOf = (n: HNode): string => (n.type === 'text' ? n.value ?? '' : (n.children ?? []).map(textOf).join(''));
+/** The player for a paragraph that is only a YouTube link, else null. */
+function videoEmbed(p: HNode): HNode | null {
+  if (p.tagName !== 'p') return null;
+  const kids = (p.children ?? []).filter((k) => !(k.type === 'text' && !(k.value ?? '').trim()));
+  if (kids.length !== 1 || kids[0].type !== 'element' || kids[0].tagName !== 'a') return null;
+  const href = kids[0].properties?.href;
+  const id = youtubeId(href);
+  if (!id) return null;
+  const label = textOf(kids[0]).trim();
+  const title = label && label !== String(href).trim() ? label.slice(0, 200) : 'YouTube video';
+  return {
+    type: 'element', tagName: 'div', properties: { className: ['b-video'] },
+    children: [{
+      type: 'element', tagName: 'iframe', children: [],
+      properties: {
+        src: `https://www.youtube-nocookie.com/embed/${id}`, title, loading: 'lazy', allowFullScreen: true,
+        allow: 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share',
+        referrerPolicy: 'strict-origin-when-cross-origin',
+      },
+    }],
+  };
+}
+
 function allowlist(node: HNode): void {
   if (!node.children) return;
-  node.children = node.children.filter((c) => {
+  node.children = node.children.map((c) => videoEmbed(c) ?? c).filter((c) => {
     if (c.type === 'raw' || c.type === 'comment') return false;
     if (c.type !== 'element') return true;
+    // The one iframe a post may hold is the player videoEmbed built above, never one from the Markdown.
+    if (c.tagName === 'div' && (c.properties?.className as string[] | undefined)?.includes('b-video')
+      && c.children?.length === 1 && c.children[0].tagName === 'iframe'
+      && /^https:\/\/www\.youtube-nocookie\.com\/embed\/[A-Za-z0-9_-]{11}$/.test(String(c.children[0].properties?.src))) return true;
     // A disallowed element goes with its content: <script>, <style>, <iframe>, <form>, <object>…
     if (!TAGS.has(c.tagName!)) return false;
     // A task-list checkbox is the only <input> GFM makes.
