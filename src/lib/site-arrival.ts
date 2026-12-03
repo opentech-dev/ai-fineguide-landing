@@ -230,10 +230,13 @@ export function recordArrival(): void {
   }
 }
 
-/** Which call to action a link is: sign-up, demo, contact or pricing; null for any other link. */
+/** Which call to action a link is: sign-up, demo, contact (a page, an email, a phone number) or pricing; null for any
+ *  other link. */
 export function ctaKind(href: string): string | null {
   let u: URL;
   try { u = new URL(href, location.href); } catch { return null; }
+  if (u.protocol === 'mailto:') return 'email';
+  if (u.protocol === 'tel:') return 'phone';
   const host = u.hostname.toLowerCase();
   const p = u.pathname.replace(/^\/(ro|ru)(?=\/)/, '');
   if (host === 'app.fineguide.ai') return p.startsWith('/register') ? 'register' : null;
@@ -245,14 +248,53 @@ export function ctaKind(href: string): string | null {
   return null;
 }
 
+/**
+ * Where on the page a call to action sits: the `data-cta` the component gave it (`hero`, `closing`, `blog`, `pricing`,
+ * which adds its plan: `pricing-starter`), else the navigation bar or the footer it is in, else `page`. Cleaned as a
+ * source is, so the API keeps it as sent.
+ */
+export function ctaPlace(a: Element): string {
+  const tagged = a.closest('[data-cta]');
+  if (tagged) {
+    const place = tagged.getAttribute('data-cta') || 'page';
+    const plan = tagged.getAttribute('data-plan');
+    return cleanSource(plan ? `${place}-${plan}` : place)?.slice(0, 40) ?? 'page';
+  }
+  if (a.closest('nav, header')) return 'navbar';
+  if (a.closest('footer')) return 'footer';
+  return 'page';
+}
+
+/**
+ * The same moment for Google Analytics, through the Google tag CookieConsent loads only once the visitor accepted;
+ * without it (declined, not asked yet) there is no `gtag` and nothing goes to Google. Our own statistics above need no
+ * consent: they keep no visitor id and no address.
+ */
+function toGoogle(name: string, params: Record<string, string | undefined>): void {
+  try {
+    const gtag = (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag;
+    if (typeof gtag === 'function') gtag('event', name, params);
+  } catch { /* never in the way of the click */ }
+}
+
+const GOOGLE_EVENT: Record<string, string> = { register: 'sign_up_click', demo: 'contact_click', contact: 'contact_click', email: 'contact_click', phone: 'contact_click' };
+
 export function trackCtas(): void {
   const onClick = (e: MouseEvent): void => {
     try {
       if (e.type === 'auxclick' && e.button !== 1) return;
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       const detail = a ? ctaKind(a.href) : null;
-      if (!detail || !live()) return;
-      send({ kind: 'cta', detail, source: currentSource(), path: location.pathname });
+      if (!a || !detail || !live()) return;
+      const place = ctaPlace(a);
+      send({ kind: 'cta', detail, place, source: currentSource(), path: location.pathname });
+      if (GOOGLE_EVENT[detail]) {
+        toGoogle(GOOGLE_EVENT[detail], {
+          cta_location: place,
+          contact_method: detail === 'register' ? undefined : detail,
+          link_text: (a.textContent || '').trim().slice(0, 100) || undefined,
+        });
+      }
     } catch {
       // Counting a click must never stop it.
     }
@@ -261,10 +303,29 @@ export function trackCtas(): void {
   document.addEventListener('auxclick', onClick, true);
 }
 
+/**
+ * A demo booked in the Calendly embed (/schedule-demo): Calendly tells the page with a message. Counted as a `lead`,
+ * once per page, and sent to Google as `generate_lead`. Only Calendly's own origin is believed.
+ */
+export function trackLeads(): void {
+  let booked = false;
+  addEventListener('message', (e: MessageEvent) => {
+    try {
+      if (booked || e.origin !== 'https://calendly.com') return;
+      const data = e.data as { event?: unknown } | null;
+      if (!data || data.event !== 'calendly.event_scheduled' || !live()) return;
+      booked = true;
+      send({ kind: 'lead', detail: 'demo', source: currentSource(), path: location.pathname });
+      toGoogle('generate_lead', { lead_source: 'demo_booking' });
+    } catch { /* never in the way of the booking */ }
+  });
+}
+
 /** Everything, once per page. */
 export function trackVisitor(): void {
   recordArrival();
   trackCtas();
+  trackLeads();
   // What earlier pages could not deliver (the API was busy, the browser offline) goes now.
   if (live()) deliver();
   addEventListener('online', () => { failures = 0; if (timer) { clearTimeout(timer); timer = null; } deliver(); });

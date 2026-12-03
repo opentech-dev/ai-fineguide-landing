@@ -100,7 +100,10 @@ const button =
     function clearAdCookies() {
       var host = location.hostname;
       var domains = ['', host, '.' + host, '.' + host.split('.').slice(-2).join('.')];
-      ['_gcl_au', '_fbp', '_fbc'].forEach(function (name) {
+      // Analytics' own cookies too (`_ga`, `_ga_<stream>`): the API sends a sign-up to Analytics only for a browser that
+      // still has them, so taking them away is what turns that off.
+      var ga = document.cookie.split(';').map(function (c) { return c.split('=')[0].trim(); }).filter(function (n) { return /^_ga(_|$)/.test(n); });
+      ['_gcl_au', '_fbp', '_fbc'].concat(ga).forEach(function (name) {
         domains.forEach(function (d) {
           document.cookie = name + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
         });

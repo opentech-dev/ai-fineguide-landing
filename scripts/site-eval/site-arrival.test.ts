@@ -31,6 +31,8 @@ test('ctaKind names sign-up, demo, contact and pricing links', () => {
   assert.equal(ctaKind('https://calendly.com/fineguide-ai/fineguide-ai'), 'demo');
   assert.equal(ctaKind('/ru/contact/'), 'contact');
   assert.equal(ctaKind('/pricing/'), 'pricing');
+  assert.equal(ctaKind('mailto:contact@fineguide.ai'), 'email');
+  assert.equal(ctaKind('tel:+37360000000'), 'phone');
   assert.equal(ctaKind('/blog/'), null);
   assert.equal(ctaKind('https://example.com/pricing/'), null);
 });

@@ -159,6 +159,58 @@ try {
   const left = await p4.evaluate(() => localStorage.getItem('fg_q'));
   check('queue emptied once delivered', () => assert.equal(left, null));
   await busy.ctx.close();
+
+  // 7. Where a button sits, a booked demo, and Google only with consent. Links are clicked with navigation held, so
+  // each click is read on the page it was made on.
+  const holdLinks = () => document.addEventListener('click', (e) => e.preventDefault());
+  const placed = await personContext(browser);
+  const p5 = await placed.ctx.newPage();
+  await p5.goto('https://fineguide.ai/pricing/', { referer: 'https://www.google.com/' });
+  await p5.evaluate(holdLinks);
+  await p5.locator('[data-cta="pricing"][data-plan="Starter"]').first().click();
+  await p5.locator('a[href^="mailto:"]').first().click().catch(() => undefined);
+  await waitFor(() => events(placed.posts).some((e) => e.kind === 'cta' && e.place === 'pricing-starter'));
+  check('a pricing sign-up carries its place and plan', () => {
+    const c = events(placed.posts).find((e) => e.kind === 'cta' && e.detail === 'register');
+    assert.ok(c, 'no register cta');
+    assert.equal(c.place, 'pricing-starter');
+  });
+  const hasGtag = await p5.evaluate(() => typeof window.gtag);
+  check('without consent Google is not loaded, so nothing goes to it', () => assert.equal(hasGtag, 'undefined'));
+  await p5.goto('https://fineguide.ai/', { referer: 'https://www.google.com/' });
+  await p5.evaluate(holdLinks);
+  await p5.locator('[data-cta="hero"] a[href^="https://app.fineguide.ai/register"]').first().click();
+  await waitFor(() => events(placed.posts).some((e) => e.kind === 'cta' && e.place === 'hero'));
+  check('a hero sign-up is placed as hero', () => assert.ok(events(placed.posts).some((e) => e.kind === 'cta' && e.detail === 'register' && e.place === 'hero')));
+  // Calendly's message as the embed sends it; one from any other origin is ignored, and a second booking message on
+  // the same page is not counted twice.
+  await p5.goto('https://fineguide.ai/schedule-demo/', { referer: 'https://www.google.com/' });
+  await p5.evaluate(() => {
+    const booked = (origin) => window.dispatchEvent(new MessageEvent('message', { origin, data: { event: 'calendly.event_scheduled' } }));
+    booked('https://evil.example');
+    booked('https://calendly.com');
+    booked('https://calendly.com');
+  });
+  await waitFor(() => events(placed.posts).some((e) => e.kind === 'lead'));
+  await p5.waitForTimeout(500);
+  check('a demo booked in Calendly is one lead', () => {
+    const leads = events(placed.posts).filter((e) => e.kind === 'lead');
+    assert.equal(leads.length, 1);
+    assert.equal(leads[0].detail, 'demo');
+    assert.equal(leads[0].path, '/schedule-demo/');
+  });
+  // With consent the Google tag is there, and the same click goes to it too.
+  await p5.evaluate(() => localStorage.setItem('fg-consent', JSON.stringify({ v: 1, ads: true, at: new Date().toISOString() })));
+  await p5.goto('https://fineguide.ai/', { referer: 'https://www.google.com/' });
+  await p5.evaluate(holdLinks);
+  await p5.locator('[data-cta="hero"] a[href^="https://app.fineguide.ai/register"]').first().click();
+  const google = await p5.evaluate(() => (window.dataLayer || []).map((x) => Array.from(x)).filter((x) => x[0] === 'event'));
+  check('with consent the click also goes to Google as sign_up_click, placed', () => {
+    const hit = google.find((x) => x[1] === 'sign_up_click');
+    assert.ok(hit, JSON.stringify(google));
+    assert.equal(hit[2].cta_location, 'hero');
+  });
+  await placed.ctx.close();
 } finally {
   await browser.close();
 }
