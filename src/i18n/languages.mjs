@@ -24,7 +24,8 @@ export const SOURCE_LANGUAGES = [
 /** @type {SiteLanguage[]} The languages made from the English pages at build time. */
 export const MADE_LANGUAGES = [
   { path: 'es', tag: 'es', og: 'es_ES', name: 'Español' },
-  { path: 'pt-br', tag: 'pt-BR', og: 'pt_BR', name: 'Português (Brasil)' },
+  // One Portuguese for every reader (owner, 2026-12-05): Brazilian wording, offered as plain Portuguese, at /pt/.
+  { path: 'pt', tag: 'pt', og: 'pt_BR', name: 'Português' },
   { path: 'fr', tag: 'fr', og: 'fr_FR', name: 'Français' },
   { path: 'de', tag: 'de', og: 'de_DE', name: 'Deutsch' },
   { path: 'it', tag: 'it', og: 'it_IT', name: 'Italiano' },
