@@ -1,35 +1,9 @@
 ---
 import type { Translations, Lang } from '../i18n/utils';
-import { LANGS, LANG_NAMES, getLocalizedPath, switchLangPath } from '../i18n/utils';
-import { publishedMadeLanguages } from '../i18n/published.mjs';
+import { getLocalizedPath } from '../i18n/utils';
 import { MCP_NAV_LABEL } from '../data/mcp';
 const { t, lang = 'en' } = Astro.props as { t: Translations; lang?: Lang };
 
-const currentPath = Astro.url.pathname;
-// The blog is in one language: from a post, another language's door is its home page, not a /ro/blog/ address
-// that only redirects back.
-const onBlog = currentPath.startsWith('/blog');
-// The 404 page is a file (404.html), not a folder, so no language has a copy of it: its doors are home pages.
-const on404 = /^\/404(\.html)?\/?$/.test(currentPath);
-const englishPath = switchLangPath(currentPath, 'en');
-const switches = [
-  ...LANGS.map((l) => ({
-    lang: l as string,
-    tag: l as string,
-    name: LANG_NAMES[l],
-    current: l === lang,
-    href: onBlog ? switchLangPath('/', l) : switchLangPath(currentPath, l),
-  })),
-  // The languages made from the English page after the build.
-  ...publishedMadeLanguages().map((l) => ({
-    lang: l.path,
-    tag: l.tag,
-    name: l.name,
-    current: false,
-    href: onBlog || on404 ? `/${l.path}/` : `/${l.path}${englishPath}`,
-  })),
-];
-const languagesLabel = { en: 'Languages', ro: 'Limbi', ru: 'Языки' }[lang];
 // The capability pages (src/data/solutions), under their own heading so the product list stays the modules.
 const solutions = {
   en: { heading: 'Solutions', items: [['/business-automation', 'AI business automation'], ['/omnichannel-chatbot', 'Omnichannel AI chatbot'], ['/ai-customer-service', 'AI customer service'], ['/call-center', 'Call center software'], ['/help-desk', 'Help desk'], ['/knowledge-base', 'AI knowledge base']] },
@@ -128,36 +102,7 @@ const legal = {
     </div>
     <div class="border-t border-[var(--color-border)]/50 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-5">
-      <!-- Every language the site is in, each named in itself, behind one button that names the page's own. On a page
-           made after the build (src/integrations/translate-pages.mjs) the current mark (aria-current, on every element
-           carrying data-lang-switch) moves to the made language, which is how the button's own name follows it.
-           Choosing one keeps it (fg-lang), so the server's first-visit redirect (apache/fineguide.conf) never overrides
-           it. The links stay in the page, so crawlers still find every language. -->
-      <details class="lang-picker relative order-2 sm:order-1">
-        <p id="lang-picker-label" hidden>{languagesLabel}</p>
-        <summary id="lang-picker-button" aria-labelledby="lang-picker-label lang-picker-button" class="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-card)] px-3.5 py-1.5 text-sm text-[var(--color-foreground)] cursor-pointer select-none list-none hover:border-[var(--color-primary)] transition-colors">
-          <svg class="w-4 h-4 text-[var(--color-muted)]" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5a17.92 17.92 0 0 1-8.716-2.247m0 0A8.966 8.966 0 0 1 3 12c0-1.264.26-2.467.732-3.558" /></svg>
-          {switches.map((s) => (
-          <span data-lang-switch={s.lang} aria-current={s.current ? 'true' : undefined} lang={s.tag} translate="no" class="lang-picker-current">{s.name}</span>
-          ))}
-          <svg class="lang-picker-chevron w-3.5 h-3.5 text-[var(--color-muted)] transition-transform" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 15 6-6 6 6" /></svg>
-        </summary>
-        <nav aria-label={languagesLabel} class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 z-50 w-[min(30rem,calc(100vw-3rem))] grid grid-cols-2 sm:grid-cols-3 gap-0.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-2 shadow-lg">
-          {switches.map((s) => (
-          <a
-            href={s.href}
-            hreflang={s.tag}
-            lang={s.tag}
-            data-lang-switch={s.lang}
-            translate="no"
-            aria-current={s.current ? 'true' : undefined}
-            onclick={`localStorage.setItem('fg-lang','${s.lang}');document.cookie='fg-lang=${s.lang};path=/;max-age=31536000;SameSite=Lax'+(/(^|\\.)fineguide\\.ai$/.test(location.hostname)?';domain=.fineguide.ai;Secure':'')`}
-            class="lang-switch rounded-lg px-3 py-2 text-sm text-[var(--color-muted)] hover:bg-[var(--color-tint)] hover:text-[var(--color-foreground)] transition-colors"
-          >{s.name}</a>
-          ))}
-        </nav>
-      </details>
-      <p class="order-1 sm:order-2 text-sm text-[var(--color-muted)]">
+      <p class="text-sm text-[var(--color-muted)]">
         &copy; {new Date().getFullYear()} Fineguide.ai. {t.footer.copyright}
       </p>
       </div>
@@ -171,14 +116,3 @@ const legal = {
   </div>
 </footer>
 
-<script>
-  // The language list closes when the reader clicks elsewhere or presses Escape, as a menu does.
-  const pickers = () => document.querySelectorAll<HTMLDetailsElement>('details.lang-picker[open]');
-  document.addEventListener('click', (e) => {
-    pickers().forEach((d) => { if (!d.contains(e.target as Node)) d.open = false; });
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    pickers().forEach((d) => { d.open = false; d.querySelector('summary')?.focus(); });
-  });
-</script>

@@ -1,0 +1,84 @@
+---
+// Every language the site is in, each named in itself, behind one button in the header that shows the page's own
+// language as a short code. In the header, so it is visible on every screen and never sits under the chat bar fixed
+// to the bottom of the window.
+//
+// On a page made after the build (src/integrations/translate-pages.mjs) the current mark (aria-current, on every
+// element carrying data-lang-switch) moves to the made language, which is how the button's code follows it.
+// Choosing one keeps it (fg-lang), so the server's first-visit redirect (apache/fineguide.conf) never overrides it.
+// The links stay in the page, so crawlers still find every language.
+import type { Lang } from '../i18n/utils';
+import { LANGS, LANG_NAMES, switchLangPath } from '../i18n/utils';
+import { publishedMadeLanguages } from '../i18n/published.mjs';
+const { lang = 'en' } = Astro.props as { lang?: Lang };
+
+const currentPath = Astro.url.pathname;
+// The blog is in one language: from a post, another language's door is its home page, not a /ro/blog/ address
+// that only redirects back.
+const onBlog = currentPath.startsWith('/blog');
+// The 404 page is a file (404.html), not a folder, so no language has a copy of it: its doors are home pages.
+const on404 = /^\/404(\.html)?\/?$/.test(currentPath);
+const englishPath = switchLangPath(currentPath, 'en');
+const switches = [
+  ...LANGS.map((l) => ({
+    lang: l as string,
+    tag: l as string,
+    name: LANG_NAMES[l],
+    current: l === lang,
+    href: onBlog ? switchLangPath('/', l) : switchLangPath(currentPath, l),
+  })),
+  // The languages made from the English page after the build.
+  ...publishedMadeLanguages().map((l) => ({
+    lang: l.path,
+    tag: l.tag,
+    name: l.name,
+    current: false,
+    href: onBlog || on404 ? `/${l.path}/` : `/${l.path}${englishPath}`,
+  })),
+];
+const languagesLabel = { en: 'Languages', ro: 'Limbi', ru: 'Языки' }[lang];
+---
+
+<details class="lang-picker relative">
+  {/* The button's name is the word for languages: the build translates an attribute here, but nothing inside the
+       button, whose only letters are the codes it must leave alone. */}
+  <summary
+    aria-label={languagesLabel}
+    class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm font-medium text-[var(--color-muted)] hover:text-[var(--color-foreground)] hover:bg-[var(--color-tint)] cursor-pointer select-none list-none transition-colors"
+  >
+    <svg class="w-[18px] h-[18px]" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5a17.92 17.92 0 0 1-8.716-2.247m0 0A8.966 8.966 0 0 1 3 12c0-1.264.26-2.467.732-3.558" /></svg>
+    {switches.map((s) => (
+      <span data-lang-switch={s.lang} aria-current={s.current ? 'true' : undefined} lang={s.tag} translate="no" class="lang-picker-current uppercase tracking-wide">{s.lang}</span>
+    ))}
+    <svg class="lang-picker-chevron w-3.5 h-3.5 opacity-70 transition-transform" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+  </summary>
+  <nav
+    aria-label={languagesLabel}
+    class="fixed inset-x-4 top-[4.75rem] sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 z-50 sm:w-[30rem] grid grid-cols-2 sm:grid-cols-3 gap-0.5 rounded-xl border border-[var(--color-border)] bg-white p-2 shadow-lg"
+  >
+    {switches.map((s) => (
+      <a
+        href={s.href}
+        hreflang={s.tag}
+        lang={s.tag}
+        data-lang-switch={s.lang}
+        translate="no"
+        aria-current={s.current ? 'true' : undefined}
+        onclick={`localStorage.setItem('fg-lang','${s.lang}');document.cookie='fg-lang=${s.lang};path=/;max-age=31536000;SameSite=Lax'+(/(^|\\.)fineguide\\.ai$/.test(location.hostname)?';domain=.fineguide.ai;Secure':'')`}
+        class="lang-switch rounded-lg px-3 py-2 text-sm text-[var(--color-muted)] hover:bg-[var(--color-tint)] hover:text-[var(--color-foreground)] transition-colors"
+      >{s.name}</a>
+    ))}
+  </nav>
+</details>
+
+<script>
+  // The language list closes when the reader clicks elsewhere or presses Escape, as a menu does.
+  const pickers = () => document.querySelectorAll<HTMLDetailsElement>('details.lang-picker[open]');
+  document.addEventListener('click', (e) => {
+    pickers().forEach((d) => { if (!d.contains(e.target as Node)) d.open = false; });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    pickers().forEach((d) => { d.open = false; d.querySelector('summary')?.focus(); });
+  });
+</script>

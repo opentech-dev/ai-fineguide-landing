@@ -2,6 +2,7 @@
 import type { Translations, Lang } from '../i18n/utils';
 import { getLocalizedPath } from '../i18n/utils';
 import { MCP_NAV_LABEL } from '../data/mcp';
+import LanguagePicker from './LanguagePicker.astro';
 const { t, lang = 'en' } = Astro.props as { t: Translations; lang?: Lang };
 ---
 
@@ -85,7 +86,8 @@ const { t, lang = 'en' } = Astro.props as { t: Translations; lang?: Lang };
       <a href="/blog/" class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.nav.blog}</a>
     </div>
 
-    <div class="flex items-center gap-3">
+    <div class="flex items-center gap-2 md:gap-3">
+      <LanguagePicker lang={lang} />
       <button
         id="mobile-menu-btn"
         class="md:hidden p-2 text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors"
