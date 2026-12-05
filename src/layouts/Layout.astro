@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { LANGS, RO_LOCALE_MIRRORS_ENGLISH, getLocalizedPath, switchLangPath, type Lang } from '../i18n/utils';
+import { publishedMadeLanguages } from '../i18n/published.mjs';
 import CookieConsent from '../components/CookieConsent.astro';
 import { founderRef } from '../data/people';
 
@@ -79,7 +80,12 @@ const hreflangCluster: Array<[string, string]> = Array.isArray(hreflang)
       ['x-default', new URL(hreflang.find(([l]) => l === 'en')![1], SITE).href],
     ]
   : hreflang
-    ? [...LANGS.map((l): [string, string] => [l, langHref(l)]), ['x-default', langHref('en')]]
+    ? [
+        ...LANGS.map((l): [string, string] => [l, langHref(l)]),
+        // The languages made from the English page after the build (src/integrations/translate-pages.mjs).
+        ...publishedMadeLanguages().map((l): [string, string] => [l.tag, new URL(`/${l.path}${withSlash(switchLangPath(path, 'en'))}`, SITE).href]),
+        ['x-default', langHref('en')],
+      ]
     : [];
 
 const ldBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];

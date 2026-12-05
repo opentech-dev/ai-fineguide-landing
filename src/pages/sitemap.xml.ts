@@ -4,6 +4,7 @@
 // a pair that does not point back), plus ru where a /ru/ copy exists (the comparisons). No <lastmod>: an inaccurate
 // date is worse than none, and IndexNow tells Bing and Yandex when something changes.
 import type { APIRoute } from 'astro';
+import { publishedMadeLanguages } from '../i18n/published.mjs';
 
 const SITE = 'https://fineguide.ai';
 const files = Object.keys(import.meta.glob('./**/*.astro'));
@@ -15,13 +16,21 @@ const toPath = (file: string): string => {
 const pages = files.filter((f) => !f.startsWith('./blog/') && !f.includes('[') && f !== './404.astro').map(toPath);
 const has = new Set(pages);
 
+// The languages made from every English page after the build (src/integrations/translate-pages.mjs).
+const made = publishedMadeLanguages();
 const link = (lang: string, p: string) => `<xhtml:link rel="alternate" hreflang="${lang}" href="${SITE}${p}"/>`;
 const alt = (en: string, ro: string, ru: string) =>
-  link('en', en) + link('ro', ro) + (has.has(ru) ? link('ru', ru) : '') + link('x-default', en);
+  link('en', en) +
+  link('ro', ro) +
+  (has.has(ru) ? link('ru', ru) : '') +
+  made.map((l) => link(l.tag, `/${l.path}${en}`)).join('') +
+  link('x-default', en);
 
 export const GET: APIRoute = () => {
-  const urls = pages.sort().map((p) => {
-    const en = p.replace(/^\/(ro|ru)(?=\/)/, '');
+  const english = pages.filter((p) => !/^\/(ro|ru)\//.test(p));
+  const all = [...pages, ...made.flatMap((l) => english.map((p) => `/${l.path}${p}`))];
+  const urls = all.sort().map((p) => {
+    const en = p.replace(new RegExp(`^/(ro|ru${made.map((l) => `|${l.path}`).join('')})(?=/)`), '');
     const ro = `/ro${en}`;
     const ru = `/ru${en}`;
     const pair = has.has(en) && has.has(ro);
