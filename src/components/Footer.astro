@@ -60,7 +60,8 @@ const legal = {
 }[lang];
 ---
 
-<footer class="border-t border-[var(--color-border)]/50 py-12 px-6">
+<!-- The bottom padding keeps the last line clear of the chat bar fixed to the bottom of the window. -->
+<footer class="border-t border-[var(--color-border)]/50 pt-12 pb-28 px-6">
   <div class="max-w-7xl mx-auto">
     <div class="flex flex-col md:flex-row items-start justify-between gap-8 mb-8">
       <div>
@@ -125,10 +126,41 @@ const legal = {
         </div>
       </div>
     </div>
-    <div class="border-t border-[var(--color-border)]/50 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <p class="text-sm text-[var(--color-muted)]">
+    <div class="border-t border-[var(--color-border)]/50 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex flex-col sm:flex-row items-center gap-3 sm:gap-5">
+      <!-- Every language the site is in, each named in itself, behind one button that names the page's own. On a page
+           made after the build (src/integrations/translate-pages.mjs) the current mark (aria-current, on every element
+           carrying data-lang-switch) moves to the made language, which is how the button's own name follows it.
+           Choosing one keeps it (fg-lang), so the server's first-visit redirect (apache/fineguide.conf) never overrides
+           it. The links stay in the page, so crawlers still find every language. -->
+      <details class="lang-picker relative order-2 sm:order-1">
+        <p id="lang-picker-label" hidden>{languagesLabel}</p>
+        <summary id="lang-picker-button" aria-labelledby="lang-picker-label lang-picker-button" class="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-card)] px-3.5 py-1.5 text-sm text-[var(--color-foreground)] cursor-pointer select-none list-none hover:border-[var(--color-primary)] transition-colors">
+          <svg class="w-4 h-4 text-[var(--color-muted)]" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5a17.92 17.92 0 0 1-8.716-2.247m0 0A8.966 8.966 0 0 1 3 12c0-1.264.26-2.467.732-3.558" /></svg>
+          {switches.map((s) => (
+          <span data-lang-switch={s.lang} aria-current={s.current ? 'true' : undefined} lang={s.tag} translate="no" class="lang-picker-current">{s.name}</span>
+          ))}
+          <svg class="lang-picker-chevron w-3.5 h-3.5 text-[var(--color-muted)] transition-transform" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 15 6-6 6 6" /></svg>
+        </summary>
+        <nav aria-label={languagesLabel} class="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0 z-50 w-[min(30rem,calc(100vw-3rem))] grid grid-cols-2 sm:grid-cols-3 gap-0.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] p-2 shadow-lg">
+          {switches.map((s) => (
+          <a
+            href={s.href}
+            hreflang={s.tag}
+            lang={s.tag}
+            data-lang-switch={s.lang}
+            translate="no"
+            aria-current={s.current ? 'true' : undefined}
+            onclick={`localStorage.setItem('fg-lang','${s.lang}');document.cookie='fg-lang=${s.lang};path=/;max-age=31536000;SameSite=Lax'+(/(^|\\.)fineguide\\.ai$/.test(location.hostname)?';domain=.fineguide.ai;Secure':'')`}
+            class="lang-switch rounded-lg px-3 py-2 text-sm text-[var(--color-muted)] hover:bg-[var(--color-tint)] hover:text-[var(--color-foreground)] transition-colors"
+          >{s.name}</a>
+          ))}
+        </nav>
+      </details>
+      <p class="order-1 sm:order-2 text-sm text-[var(--color-muted)]">
         &copy; {new Date().getFullYear()} Fineguide.ai. {t.footer.copyright}
       </p>
+      </div>
       <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
         <a href={getLocalizedPath('/privacy-policy', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.footer.privacy}</a>
         <a href={getLocalizedPath('/terms-of-service', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.footer.terms}</a>
@@ -136,23 +168,17 @@ const legal = {
         <button type="button" onclick="window.fgOpenCookieSettings && window.fgOpenCookieSettings()" class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{legal.cookies}</button>
       </div>
     </div>
-    <!-- Every language the site is in, each named in itself; the page's own is marked current. On a page made after
-         the build (src/integrations/translate-pages.mjs) that mark moves to the made language. Choosing one keeps it
-         (fg-lang), so the server's first-visit redirect (apache/fineguide.conf) never overrides it. -->
-    <nav aria-label={languagesLabel} class="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-      <svg class="w-3.5 h-3.5 text-[var(--color-muted)]" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5a17.92 17.92 0 0 1-8.716-2.247m0 0A8.966 8.966 0 0 1 3 12c0-1.264.26-2.467.732-3.558" /></svg>
-      {switches.map((s) => (
-      <a
-        href={s.href}
-        hreflang={s.tag}
-        lang={s.tag}
-        data-lang-switch={s.lang}
-        translate="no"
-        aria-current={s.current ? 'true' : undefined}
-        onclick={`localStorage.setItem('fg-lang','${s.lang}');document.cookie='fg-lang=${s.lang};path=/;max-age=31536000;SameSite=Lax'+(/(^|\\.)fineguide\\.ai$/.test(location.hostname)?';domain=.fineguide.ai;Secure':'')`}
-        class="lang-switch text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors"
-      >{s.name}</a>
-      ))}
-    </nav>
   </div>
 </footer>
+
+<script>
+  // The language list closes when the reader clicks elsewhere or presses Escape, as a menu does.
+  const pickers = () => document.querySelectorAll<HTMLDetailsElement>('details.lang-picker[open]');
+  document.addEventListener('click', (e) => {
+    pickers().forEach((d) => { if (!d.contains(e.target as Node)) d.open = false; });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    pickers().forEach((d) => { d.open = false; d.querySelector('summary')?.focus(); });
+  });
+</script>
