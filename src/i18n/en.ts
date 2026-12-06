@@ -1837,7 +1837,7 @@ export const en = {
       eyebrow: 'Where we are',
       heading: 'Run by Eightcell Labs, Inc.',
       body:
-        'Fineguide.AI is run by Eightcell Labs, Inc., a Delaware corporation, 3979 Albany Post Road #620, Hyde Park, NY 12538, United States. Phone +1 408 313 8452, email ops@fineguide.ai. Fineguide serves companies worldwide; this site is available in English, Romanian and Russian.',
+        'Fineguide.AI is run by Eightcell Labs, Inc., a Delaware corporation, 3 Germay Dr, Unit 4 #3469, Wilmington, DE 19804, United States. Phone +1 408 313 8452, email ops@fineguide.ai. Fineguide serves companies worldwide; this site is available in English, Romanian and Russian.',
     },
     founder: {
       eyebrow: 'Company and founder',

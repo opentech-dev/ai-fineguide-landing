@@ -1782,7 +1782,7 @@ export const ru: Translations = {
       eyebrow: 'Где мы находимся',
       heading: 'Компания Eightcell Labs, Inc.',
       body:
-        'Fineguide.AI управляет Eightcell Labs, Inc., корпорация штата Делавэр, 3979 Albany Post Road #620, Hyde Park, NY 12538, США. Телефон +1 408 313 8452, email ops@fineguide.ai. Fineguide работает с компаниями по всему миру; сайт доступен на английском, румынском и русском языках.',
+        'Fineguide.AI управляет Eightcell Labs, Inc., корпорация штата Делавэр, 3 Germay Dr, Unit 4 #3469, Wilmington, DE 19804, США. Телефон +1 408 313 8452, email ops@fineguide.ai. Fineguide работает с компаниями по всему миру; сайт доступен на английском, румынском и русском языках.',
     },
     founder: {
       eyebrow: 'Компания и основатель',

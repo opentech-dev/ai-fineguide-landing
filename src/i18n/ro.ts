@@ -1773,7 +1773,7 @@ export const ro: Translations = {
       eyebrow: 'Unde suntem',
       heading: 'Operat de Eightcell Labs, Inc.',
       body:
-        'Fineguide.AI este operat de Eightcell Labs, Inc., o corporație din Delaware, 3979 Albany Post Road #620, Hyde Park, NY 12538, Statele Unite ale Americii. Telefon +1 408 313 8452, email ops@fineguide.ai. Fineguide lucrează cu companii din toată lumea; acest site este disponibil în română, engleză și rusă.',
+        'Fineguide.AI este operat de Eightcell Labs, Inc., o corporație din Delaware, 3 Germay Dr, Unit 4 #3469, Wilmington, DE 19804, Statele Unite ale Americii. Telefon +1 408 313 8452, email ops@fineguide.ai. Fineguide lucrează cu companii din toată lumea; acest site este disponibil în română, engleză și rusă.',
     },
     founder: {
       eyebrow: 'Compania și fondatorul',
