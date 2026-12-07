@@ -43,6 +43,9 @@ export interface Solution {
   /** Blog posts to read next (paths like '/blog/call-center-qa-checklist/'); titles come from the blog itself, and a
       post that is not published is skipped. */
   reading?: string[];
+  /** Slug of the software guide (src/data/best) for this page's category, linked first under "Further reading".
+      Leave it out on a page that already links its guide in the text. */
+  guide?: string;
   /** Code paths / site sources that back the claims (kept for reviewers; never printed on the page). */
   sources: string[];
   copy: { en: SolutionCopy; ro: SolutionCopy; ru: SolutionCopy };

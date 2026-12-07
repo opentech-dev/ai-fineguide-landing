@@ -31,6 +31,7 @@ import {
   type CompareLang,
   type Fact,
 } from '../../data/compare';
+import { BEST_GUIDES, bestPath } from '../../data/best';
 import { LABELS, checkedLine } from './labels';
 import type { CompareCopy, Line } from './types';
 
@@ -50,6 +51,13 @@ const L = LABELS[lang];
 const page = COMPARE_PAGES.find((p) => p.slug === slug);
 if (!page) throw new Error(`Unknown comparison "${slug}": add it to COMPARE_PAGES in src/data/compare.ts`);
 const rivals = page.competitors.map((id) => COMPETITORS[id]);
+// The software guides (/best/…) that link here, linked back from "Keep reading": first the ones about this
+// comparison's tools (e.g. Kommo alternatives), then the ones that list a tool of it.
+const about = (g: (typeof BEST_GUIDES)[number]) => g.related.some((r) => r.path === `/compare/${slug}`);
+const guides = [...BEST_GUIDES.filter(about), ...BEST_GUIDES.filter((g) => !about(g) && g.picks.some((p) => p.compare === slug))].map((g) => ({
+  href: bestPath(lang, g.slug),
+  label: g.copy[lang].crumb,
+}));
 const CHECKED = checkedOf(page.competitors);
 const path = comparePath(lang, slug);
 const url = new URL(path, SITE).href;
@@ -341,6 +349,11 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
             <p class="eyebrow mb-3">{L.otherComparisons}</p>
             <ul>
               {otherComparisons.map((l) => (
+                <li class="border-t border-[var(--color-border)] py-4">
+                  <a href={l.href} class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{l.label}</a>
+                </li>
+              ))}
+              {guides.map((l) => (
                 <li class="border-t border-[var(--color-border)] py-4">
                   <a href={l.href} class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{l.label}</a>
                 </li>

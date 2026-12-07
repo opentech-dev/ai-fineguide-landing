@@ -5,6 +5,19 @@
 export type ProductPage = 'crm' | 'ai-assistants' | 'voice-ai' | 'voice-qa' | 'automations' | 'messages' | 'campaigns' | 'workspace';
 export interface PageFaq { heading: string; definitionHeading: string; definition: string; items: { q: string; a: string }[] }
 
+/** "Further reading" under each product page's FAQ: the software guide of its category (src/data/best), then blog
+ *  posts by path (titles come from the blog; an unpublished post is skipped). */
+export const PRODUCT_READING: Record<ProductPage, { guide?: string; posts: string[] }> = {
+  crm: { guide: 'ai-crm', posts: ['/blog/what-is-an-ai-crm/', '/blog/hubspot-kommo-bitrix24-alternative-ai-crm/', '/blog/session-variables-chat-to-crm-data/', '/blog/crm-invoicing-recurring-invoices/'] },
+  'ai-assistants': { guide: 'ai-customer-service-software', posts: ['/blog/add-ai-chatbot-to-your-website/', '/blog/train-a-chatbot-on-your-documents/', '/blog/human-handoff-ai-to-live-agent/', '/blog/chatbot-vs-ai-agent/'] },
+  'voice-ai': { guide: 'ai-voice-agents', posts: ['/blog/twilio-ai-voice-agent/', '/blog/connect-ai-voice-agent-sip-pbx/', '/blog/ai-phone-assistant-for-small-business/', '/blog/ai-outbound-call-campaigns/'] },
+  'voice-qa': { guide: 'call-center-qa-software', posts: ['/blog/what-is-speech-analytics/', '/blog/call-center-qa-checklist/', '/blog/coach-call-center-agents-with-voice-qa/'] },
+  automations: { guide: 'ai-business-automation-platforms', posts: ['/blog/zapier-make-n8n-alternative-ai-workflows/', '/blog/workflow-automation-templates-sales-support/', '/blog/ai-assistant-actions-call-your-systems/'] },
+  messages: { guide: 'omnichannel-chatbot-platforms', posts: ['/blog/omnichannel-team-inbox/', '/blog/ai-email-assistant-shared-inbox/', '/blog/human-handoff-ai-to-live-agent/'] },
+  campaigns: { guide: 'call-center-software', posts: ['/blog/ai-outbound-call-campaigns/', '/blog/call-center-automation-with-ai/'] },
+  workspace: { posts: [] },
+};
+
 export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: PageFaq }> = {
   // ------------------------------------------------------------------ CRM
   crm: {

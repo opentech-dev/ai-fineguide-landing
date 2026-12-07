@@ -1,0 +1,48 @@
+---
+/**
+ * "Further reading" under a page: the software guide of the page's category first (/best/<slug>/ in the page's
+ * language), then blog posts by path (titles come from the blog itself; a post that is not published is skipped).
+ * Links from the product and solution pages are how readers, search engines and answer engines reach the guides and
+ * how-to posts that already rank on page two.
+ */
+import { blogPosts } from '../blog';
+import { guide, bestPath } from '../data/best';
+import type { Lang } from '../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  /** Slug of a guide in src/data/best/index.ts. */
+  guideSlug?: string;
+  /** Blog paths like '/blog/what-is-an-ai-crm/'. */
+  posts?: string[];
+  /** Render without its own section frame (inside a section that already has one). */
+  bare?: boolean;
+}
+
+const { lang, guideSlug, posts = [], bare = false } = Astro.props as Props;
+const g = guideSlug ? guide(guideSlug) : undefined;
+const all = await blogPosts();
+const reading = posts.map((p) => all.find((x) => x.path === p)).filter((x) => x !== undefined);
+const LABEL = { en: 'Further reading', ro: 'De citit mai departe', ru: 'Читать дальше' }[lang];
+const show = !!g || reading.length > 0;
+---
+
+{show && (
+  <div class={bare ? 'mt-14' : 'px-6 pb-20 md:pb-24'}>
+    <div class={bare ? '' : 'max-w-7xl mx-auto'}>
+      <p class="eyebrow mb-3">{LABEL}</p>
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+        {g && (
+          <li class="border-t border-[var(--color-border)] py-4">
+            <a href={bestPath(lang, g.slug)} class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{g.copy[lang].crumb}</a>
+          </li>
+        )}
+        {reading.map((r) => (
+          <li class="border-t border-[var(--color-border)] py-4">
+            <a href={r.path} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{r.title}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+)}

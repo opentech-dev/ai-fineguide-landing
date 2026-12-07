@@ -10,6 +10,7 @@ const solution: Solution = {
   },
   appName: 'Fineguide AI email',
   checked: '2026-11-25',
+  guide: 'ai-customer-service-software',
   reading: [
     '/blog/ai-email-assistant-shared-inbox/',
     '/blog/omnichannel-team-inbox/',

@@ -10,6 +10,7 @@ const solution: Solution = {
   },
   appName: 'Fineguide website chat',
   checked: '2026-11-25',
+  guide: 'ai-chatbots-for-websites',
   reading: [
     '/blog/add-ai-chatbot-to-your-website/',
     '/blog/train-a-chatbot-on-your-documents/',

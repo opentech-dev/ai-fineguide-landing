@@ -10,6 +10,7 @@ const solution: Solution = {
   },
   appName: 'Fineguide Knowledge Base',
   checked: '2026-11-25',
+  guide: 'ai-chatbots-for-websites',
   reading: ['/blog/train-a-chatbot-on-your-documents/', '/blog/per-user-knowledge-context-id/', '/blog/how-to-add-knowledge-to-your-ai-assistant-answer-real-business-questions/', '/blog/add-ai-chatbot-to-your-website/'],
   sources: [
     'ai-backoffice-frontend apps/ai-workspace/src/modules/agents/context/LearningContextPage.tsx (tabs Documents / Websites / Questions and answers / Web search; "It answers from these, and only from what is turned on")',

@@ -10,6 +10,7 @@ const solution: Solution = {
   },
   appName: 'Fineguide for JivoChat',
   checked: '2026-11-25',
+  guide: 'ai-chatbots-for-websites',
   reading: [
     '/blog/jivochat-ai-assistant/',
     '/blog/ai-alternative-to-intercom-crisp-jivochat/',

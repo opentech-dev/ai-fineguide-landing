@@ -10,6 +10,7 @@ const solution: Solution = {
   },
   appName: 'Fineguide for Facebook Messenger',
   checked: '2026-11-25',
+  guide: 'omnichannel-chatbot-platforms',
   reading: [
     '/blog/instagram-messenger-comment-and-dm-automation/',
     '/blog/facebook-lead-ads-to-crm/',

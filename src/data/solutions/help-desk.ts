@@ -10,6 +10,7 @@ const solution: Solution = {
   },
   appName: 'Fineguide Help Desk',
   checked: '2026-11-25',
+  guide: 'ai-customer-service-software',
   reading: ['/blog/zendesk-freshdesk-alternative-ai-help-desk/', '/blog/human-handoff-ai-to-live-agent/', '/blog/omnichannel-team-inbox/', '/blog/ai-email-assistant-shared-inbox/', '/blog/ai-alternative-to-intercom-crisp-jivochat/'],
   sources: [
     'ai-backoffice-frontend apps/ai-workspace/src/modules/crm/tickets/TicketsRedirect.tsx (Tickets became the Inbox; old path redirects to /inbox/:org/threads)',

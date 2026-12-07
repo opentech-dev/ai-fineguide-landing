@@ -15,7 +15,7 @@ import StepList from './StepList.astro';
 import ClosingCta from './ClosingCta.astro';
 import { getLangFromUrl, getLocalizedPath, useTranslations, type Lang } from '../i18n/utils';
 import { solution } from '../data/solutions';
-import { blogPosts } from '../blog';
+import FurtherReading from './FurtherReading.astro';
 
 interface Props {
   slug: string;
@@ -59,9 +59,6 @@ const jsonLd = [
     })),
   },
 ];
-const posts = await blogPosts();
-const reading = (s.reading ?? []).map((p) => posts.find((x) => x.path === p)).filter((x) => x !== undefined);
-const READING = { en: 'Further reading', ro: 'De citit mai departe', ru: 'Читать дальше' }[lang];
 // The date the page's claims were last checked against the product, shown under the definition (answer engines and
 // readers both look for how current a page is).
 const checkedDate = new Intl.DateTimeFormat({ en: 'en-GB', ro: 'ro-RO', ru: 'ru-RU' }[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${s.checked}T12:00:00Z`));
@@ -157,18 +154,7 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
             </li>
           ))}
         </ul>
-        {reading.length > 0 && (
-          <div class="mt-14">
-            <p class="eyebrow mb-3">{READING}</p>
-            <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-12">
-              {reading.map((r) => (
-                <li class="border-t border-[var(--color-border)] py-4">
-                  <a href={r.path} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{r.title}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <FurtherReading lang={lang} guideSlug={s.guide} posts={s.reading ?? []} bare />
       </div>
     </section>
 

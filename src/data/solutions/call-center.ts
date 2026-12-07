@@ -10,6 +10,7 @@ const solution: Solution = {
   },
   appName: 'Fineguide Call Center',
   checked: '2026-11-25',
+  guide: 'call-center-software',
   reading: ['/blog/call-center-automation-with-ai/', '/blog/five9-talkdesk-callminer-alternative/', '/blog/connect-ai-voice-agent-sip-pbx/', '/blog/ai-outbound-call-campaigns/', '/blog/call-center-qa-checklist/', '/blog/coach-call-center-agents-with-voice-qa/'],
   sources: [
     'ai-backoffice-frontend apps/ai-workspace/src/modules/telephony/index.tsx (campaigns, segments, channels, inbound number routing, integrations)',

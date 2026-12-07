@@ -2,9 +2,10 @@
 /**
  * The answer-first parts of a product page (src/data/product-faq.ts): `part="definition"` under the hero, the words
  * an AI assistant quotes for "what is …"; `part="faq"` before the closing call to action, the questions buyers ask,
- * shown on the page and repeated as FAQPage structured data.
+ * shown on the page and repeated as FAQPage structured data, then "Further reading" (the category's guide, blog posts).
  */
-import { PRODUCT_FAQ, type ProductPage } from '../data/product-faq';
+import { PRODUCT_FAQ, PRODUCT_READING, type ProductPage } from '../data/product-faq';
+import FurtherReading from './FurtherReading.astro';
 import type { Lang } from '../i18n/utils';
 
 interface Props {
@@ -42,6 +43,7 @@ const ld = {
           </div>
         ))}
       </dl>
+      <FurtherReading lang={lang} guideSlug={PRODUCT_READING[page].guide} posts={PRODUCT_READING[page].posts} bare />
     </div>
   </section>
 )}

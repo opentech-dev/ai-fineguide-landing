@@ -10,6 +10,7 @@ const solution: Solution = {
   },
   appName: 'Fineguide for WhatsApp',
   checked: '2026-11-25',
+  guide: 'omnichannel-chatbot-platforms',
   reading: [
     '/blog/whatsapp-business-api-ai-assistant/',
     '/blog/session-variables-chat-to-crm-data/',
