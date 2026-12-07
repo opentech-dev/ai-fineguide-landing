@@ -68,16 +68,18 @@ From `docs/platform-vs-website-audit.md`:
   features with no code behind them (product catalogue, brand monitoring,
   social publishing).
 
-## Privacy law 195/2024
+## Privacy policy and consent
 
-Moldova's Law No. 195/2024 on personal data protection has applied since
-23 August 2026. On 15 September 2026 the live site (`main`) got, and this branch
-merged in:
+The privacy policy is written against the GDPR (and the UK GDPR) and the data
+protection laws of US states and other countries where they apply; the
+controller is Eightcell Labs, Inc. (US). On 15 September 2026 the live site
+(`main`) got, and this branch merged in:
 
 - A rewritten privacy policy, in English and in full Romanian
   (`src/components/legal/PrivacyPolicy.astro`), naming the operator, the legal
   basis and retention per activity, the vendors, transfers, rights (answer
-  within one month), and the CNPDCP as the place to complain.
+  within one month), and the visitor's own data protection authority as the
+  place to complain.
 - A cookie choice box (`src/components/CookieConsent.astro`). Google Ads and
   the Meta Pixel load only after "Accept"; the footer "Cookie settings" button
   reopens it. The choice lives in the visitor's browser for 12 months.
