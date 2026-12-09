@@ -318,7 +318,7 @@ const en: McpCopy = {
   contact: {
     heading: 'Questions about connecting?',
     body: 'Write to ops@fineguide.ai or call +1 408 313 8452.',
-    company: 'Fineguide is a product of Eightcell Labs, Inc.',
+    company: 'Fineguide is a product of EightCell Labs, Inc.',
   },
   howto: {
     name: 'Connect an AI app to Fineguide over MCP',
@@ -530,7 +530,7 @@ const ro: McpCopy = {
   contact: {
     heading: 'Întrebări despre conectare?',
     body: 'Scrie la ops@fineguide.ai sau sună la +1 408 313 8452.',
-    company: 'Fineguide este un produs al Eightcell Labs, Inc.',
+    company: 'Fineguide este un produs al EightCell Labs, Inc.',
   },
   howto: {
     name: 'Conectează o aplicație AI la Fineguide prin MCP',
@@ -742,7 +742,7 @@ const ru: McpCopy = {
   contact: {
     heading: 'Вопросы о подключении?',
     body: 'Пишите на ops@fineguide.ai или звоните +1 408 313 8452.',
-    company: 'Fineguide — продукт Eightcell Labs, Inc.',
+    company: 'Fineguide — продукт EightCell Labs, Inc.',
   },
   howto: {
     name: 'Подключение ИИ-приложения к Fineguide по MCP',

@@ -72,7 +72,7 @@ From `docs/platform-vs-website-audit.md`:
 
 The privacy policy is written against the GDPR (and the UK GDPR) and the data
 protection laws of US states and other countries where they apply; the
-controller is Eightcell Labs, Inc. (US). On 15 September 2026 the live site
+controller is EightCell Labs, Inc. (US). On 15 September 2026 the live site
 (`main`) got, and this branch merged in:
 
 - A rewritten privacy policy, in English and in full Romanian

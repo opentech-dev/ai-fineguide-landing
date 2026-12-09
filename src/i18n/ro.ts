@@ -1712,7 +1712,7 @@ export const ro: Translations = {
   aboutMeta: {
     title: 'Despre Fineguide.AI | Compania, fondatorul, contact',
     description:
-      'Fineguide.AI este o platformă de CRM și automatizare bazată pe AI, operată de Eightcell Labs, Inc., o corporație din Delaware. Despre companie, fondator și contact.',
+      'Fineguide.AI este o platformă de CRM și automatizare bazată pe AI, operată de EightCell Labs, Inc., o corporație din Delaware. Despre companie, fondator și contact.',
   },
   aboutPage: {
     hero: {
@@ -1771,9 +1771,9 @@ export const ro: Translations = {
     },
     origin: {
       eyebrow: 'Unde suntem',
-      heading: 'Operat de Eightcell Labs, Inc.',
+      heading: 'Operat de EightCell Labs, Inc.',
       body:
-        'Fineguide.AI este operat de Eightcell Labs, Inc., o corporație din Delaware, 3 Germay Dr, Unit 4 #3469, Wilmington, DE 19804, Statele Unite ale Americii. Telefon +1 408 313 8452, email ops@fineguide.ai. Fineguide lucrează cu companii din toată lumea; acest site este disponibil în română, engleză și rusă.',
+        'Fineguide.AI este operat de EightCell Labs, Inc., o corporație din Delaware, 3 Germay Dr, Unit 4 #3469, Wilmington, DE 19804, Statele Unite ale Americii. Telefon +1 408 313 8452, email ops@fineguide.ai. Fineguide lucrează cu companii din toată lumea; acest site este disponibil în română, engleză și rusă.',
     },
     founder: {
       eyebrow: 'Compania și fondatorul',
@@ -1781,12 +1781,12 @@ export const ro: Translations = {
       name: 'Liviu Maftuleac',
       role: 'Fondator, proprietar și deținător',
       body:
-        'Liviu Maftuleac este unicul fondator, proprietar și deținător al Fineguide.AI. Este, de asemenea, unicul fondator, proprietar și deținător al Eightcell Labs.',
+        'Liviu Maftuleac este unicul fondator, proprietar și deținător al Fineguide.AI. Este, de asemenea, unicul fondator, proprietar și deținător al EightCell Labs.',
     },
     advisors: {
       eyebrow: 'Consilieri',
       body:
-        'Corneliu Maftuleac este consilier. Nu deține nicio parte din Fineguide.AI sau Eightcell Labs și nu are nicio atribuire în cadrul acestora.',
+        'Corneliu Maftuleac este consilier. Nu deține nicio parte din Fineguide.AI sau EightCell Labs și nu are nicio atribuire în cadrul acestora.',
     },
     contact: {
       heading: 'Scrie-ne.',
@@ -1880,17 +1880,17 @@ export const ro: Translations = {
   founderMeta: {
     title: 'Liviu Maftuleac, fondatorul Fineguide.AI | Fineguide',
     description:
-      'Liviu Maftuleac este unicul fondator, proprietar și deținător al Fineguide.AI și Eightcell Labs. Profilul și articolele lui de pe blogul Fineguide.',
+      'Liviu Maftuleac este unicul fondator, proprietar și deținător al Fineguide.AI și EightCell Labs. Profilul și articolele lui de pe blogul Fineguide.',
   },
   founderPage: {
     eyebrow: 'Fondator',
-    role: 'Fondator, proprietar și deținător al Fineguide.AI și Eightcell Labs',
+    role: 'Fondator, proprietar și deținător al Fineguide.AI și EightCell Labs',
     body:
-      'Liviu Maftuleac a fondat Fineguide.AI, platforma de CRM și automatizare a afacerilor construită în jurul AI. Este unicul ei fondator, proprietar și deținător, precum și unicul fondator, proprietar și deținător al Eightcell Labs.',
+      'Liviu Maftuleac a fondat Fineguide.AI, platforma de CRM și automatizare a afacerilor construită în jurul AI. Este unicul ei fondator, proprietar și deținător, precum și unicul fondator, proprietar și deținător al EightCell Labs.',
     companiesHeading: 'Companii',
     companies: [
       { name: 'Fineguide.AI', desc: 'Platformă de CRM și automatizare construită în jurul AI: asistenți AI, CRM, inbox comun, apeluri AI și evaluarea apelurilor.', href: 'https://fineguide.ai/' },
-      { name: 'Eightcell Labs', desc: 'O companie pe care a fondat-o și o deține.' },
+      { name: 'EightCell Labs', desc: 'O companie pe care a fondat-o și o deține.' },
     ],
     articlesHeading: 'Articole',
     articlesNote: 'Tot ce a scris Liviu pe blogul Fineguide, de la cele mai noi. Articolele sunt în limba în care au fost publicate.',

@@ -1769,14 +1769,14 @@ export const en = {
 
   // --- About Page ---
   // Ownership facts, stated as the owner gave them: Liviu Maftuleac is the sole
-  // founder, owner and holder of Fineguide.AI and Eightcell Labs.
+  // founder, owner and holder of Fineguide.AI and EightCell Labs.
   // Corneliu Maftuleac is an advisor only, with no ownership or attribution;
   // never describe him as a founder, owner, holder, author or team lead.
   // Everything here is shown to visitors as normal page text.
   aboutMeta: {
     title: 'About Fineguide.AI | Company, Founder and Contact',
     description:
-      'Fineguide.AI is an AI-first CRM and automation platform run by Eightcell Labs, Inc., a Delaware corporation. Meet the company, its founder and how to reach us.',
+      'Fineguide.AI is an AI-first CRM and automation platform run by EightCell Labs, Inc., a Delaware corporation. Meet the company, its founder and how to reach us.',
   },
   aboutPage: {
     hero: {
@@ -1835,9 +1835,9 @@ export const en = {
     },
     origin: {
       eyebrow: 'Where we are',
-      heading: 'Run by Eightcell Labs, Inc.',
+      heading: 'Run by EightCell Labs, Inc.',
       body:
-        'Fineguide.AI is run by Eightcell Labs, Inc., a Delaware corporation, 3 Germay Dr, Unit 4 #3469, Wilmington, DE 19804, United States. Phone +1 408 313 8452, email ops@fineguide.ai. Fineguide serves companies worldwide; this site is available in English, Romanian and Russian.',
+        'Fineguide.AI is run by EightCell Labs, Inc., a Delaware corporation, 3 Germay Dr, Unit 4 #3469, Wilmington, DE 19804, United States. Phone +1 408 313 8452, email ops@fineguide.ai. Fineguide serves companies worldwide; this site is available in English, Romanian and Russian.',
     },
     founder: {
       eyebrow: 'Company and founder',
@@ -1845,12 +1845,12 @@ export const en = {
       name: 'Liviu Maftuleac',
       role: 'Founder, owner and holder',
       body:
-        'Liviu Maftuleac is the sole founder, owner and holder of Fineguide.AI. He is also the sole founder, owner and holder of Eightcell Labs.',
+        'Liviu Maftuleac is the sole founder, owner and holder of Fineguide.AI. He is also the sole founder, owner and holder of EightCell Labs.',
     },
     advisors: {
       eyebrow: 'Advisors',
       body:
-        'Corneliu Maftuleac is an advisor. He holds no ownership in, and has no attribution to, Fineguide.AI or Eightcell Labs.',
+        'Corneliu Maftuleac is an advisor. He holds no ownership in, and has no attribution to, Fineguide.AI or EightCell Labs.',
     },
     contact: {
       heading: 'Get in touch.',
@@ -1943,17 +1943,17 @@ export const en = {
   founderMeta: {
     title: 'Liviu Maftuleac, founder of Fineguide.AI | Fineguide',
     description:
-      'Liviu Maftuleac is the sole founder, owner and holder of Fineguide.AI and Eightcell Labs. His profile and his articles on the Fineguide blog.',
+      'Liviu Maftuleac is the sole founder, owner and holder of Fineguide.AI and EightCell Labs. His profile and his articles on the Fineguide blog.',
   },
   founderPage: {
     eyebrow: 'Founder',
-    role: 'Founder, owner and holder of Fineguide.AI and Eightcell Labs',
+    role: 'Founder, owner and holder of Fineguide.AI and EightCell Labs',
     body:
-      'Liviu Maftuleac founded Fineguide.AI, the AI-first CRM and business-automation platform. He is its sole founder, owner and holder, and the sole founder, owner and holder of Eightcell Labs.',
+      'Liviu Maftuleac founded Fineguide.AI, the AI-first CRM and business-automation platform. He is its sole founder, owner and holder, and the sole founder, owner and holder of EightCell Labs.',
     companiesHeading: 'Companies',
     companies: [
       { name: 'Fineguide.AI', desc: 'AI-first CRM and business-automation platform: AI assistants, CRM, a shared inbox, AI phone calls and call scoring.', href: 'https://fineguide.ai/' },
-      { name: 'Eightcell Labs', desc: 'A company he founded and owns.' },
+      { name: 'EightCell Labs', desc: 'A company he founded and owns.' },
     ],
     articlesHeading: 'Articles',
     articlesNote: 'Everything Liviu has written on the Fineguide blog, newest first.',

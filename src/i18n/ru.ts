@@ -1721,7 +1721,7 @@ export const ru: Translations = {
   aboutMeta: {
     title: 'О Fineguide.AI | Компания, основатель и контакты',
     description:
-      'Fineguide.AI — CRM с ИИ и платформа автоматизации бизнеса от Eightcell Labs, Inc., корпорации штата Делавэр. О компании, её основателе и о том, как с нами связаться.',
+      'Fineguide.AI — CRM с ИИ и платформа автоматизации бизнеса от EightCell Labs, Inc., корпорации штата Делавэр. О компании, её основателе и о том, как с нами связаться.',
   },
   aboutPage: {
     hero: {
@@ -1780,9 +1780,9 @@ export const ru: Translations = {
     },
     origin: {
       eyebrow: 'Где мы находимся',
-      heading: 'Компания Eightcell Labs, Inc.',
+      heading: 'Компания EightCell Labs, Inc.',
       body:
-        'Fineguide.AI управляет Eightcell Labs, Inc., корпорация штата Делавэр, 3 Germay Dr, Unit 4 #3469, Wilmington, DE 19804, США. Телефон +1 408 313 8452, email ops@fineguide.ai. Fineguide работает с компаниями по всему миру; сайт доступен на английском, румынском и русском языках.',
+        'Fineguide.AI управляет EightCell Labs, Inc., корпорация штата Делавэр, 3 Germay Dr, Unit 4 #3469, Wilmington, DE 19804, США. Телефон +1 408 313 8452, email ops@fineguide.ai. Fineguide работает с компаниями по всему миру; сайт доступен на английском, румынском и русском языках.',
     },
     founder: {
       eyebrow: 'Компания и основатель',
@@ -1790,12 +1790,12 @@ export const ru: Translations = {
       name: 'Liviu Maftuleac',
       role: 'Основатель, владелец и правообладатель',
       body:
-        'Liviu Maftuleac — единственный основатель, владелец и правообладатель Fineguide.AI. Он также является единственным основателем, владельцем и правообладателем Eightcell Labs.',
+        'Liviu Maftuleac — единственный основатель, владелец и правообладатель Fineguide.AI. Он также является единственным основателем, владельцем и правообладателем EightCell Labs.',
     },
     advisors: {
       eyebrow: 'Советники',
       body:
-        'Corneliu Maftuleac — советник. Ему не принадлежат ни доли, ни авторство в Fineguide.AI или Eightcell Labs.',
+        'Corneliu Maftuleac — советник. Ему не принадлежат ни доли, ни авторство в Fineguide.AI или EightCell Labs.',
     },
     contact: {
       heading: 'Свяжитесь с нами.',
@@ -1887,17 +1887,17 @@ export const ru: Translations = {
   founderMeta: {
     title: 'Liviu Maftuleac, основатель Fineguide.AI | Fineguide',
     description:
-      'Liviu Maftuleac — единственный основатель, владелец и правообладатель Fineguide.AI и Eightcell Labs. Его профиль и статьи в блоге Fineguide.',
+      'Liviu Maftuleac — единственный основатель, владелец и правообладатель Fineguide.AI и EightCell Labs. Его профиль и статьи в блоге Fineguide.',
   },
   founderPage: {
     eyebrow: 'Основатель',
-    role: 'Основатель, владелец и правообладатель Fineguide.AI и Eightcell Labs',
+    role: 'Основатель, владелец и правообладатель Fineguide.AI и EightCell Labs',
     body:
-      'Liviu Maftuleac основал Fineguide.AI — платформу CRM и автоматизации бизнеса, изначально построенную на ИИ. Он — её единственный основатель, владелец и правообладатель, а также единственный основатель, владелец и правообладатель Eightcell Labs.',
+      'Liviu Maftuleac основал Fineguide.AI — платформу CRM и автоматизации бизнеса, изначально построенную на ИИ. Он — её единственный основатель, владелец и правообладатель, а также единственный основатель, владелец и правообладатель EightCell Labs.',
     companiesHeading: 'Компании',
     companies: [
       { name: 'Fineguide.AI', desc: 'Платформа CRM и автоматизации, построенная вокруг ИИ: ИИ-ассистенты, CRM, общий ящик входящих, ИИ-звонки и оценка звонков.', href: 'https://fineguide.ai/' },
-      { name: 'Eightcell Labs', desc: 'Компания, которую он основал и которой владеет.' },
+      { name: 'EightCell Labs', desc: 'Компания, которую он основал и которой владеет.' },
     ],
     articlesHeading: 'Статьи',
     articlesNote: 'Всё, что Liviu написал в блоге Fineguide, от новых к старым. Статьи — на том языке, на котором они опубликованы.',
