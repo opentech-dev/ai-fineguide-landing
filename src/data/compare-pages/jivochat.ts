@@ -279,11 +279,11 @@ export const copy = {
   },
 
   ru: {
-    title: 'Аналог Jivo (JivoSite) и ИИ-бот для Jivo — Fineguide',
+    title: 'Аналоги JivoSite (Живосайт) и ИИ-бот для Jivo — Fineguide',
     description: 'Аналог Jivo и альтернатива JivoSite (Живосайт): сравниваем ИИ-агентов, каналы, телефонию и оценку звонков, плюс ИИ-бот Fineguide прямо в Jivo.',
     crumb: 'Jivo (JivoSite)',
-    h1: 'Fineguide vs Jivo:',
-    h1Accent: 'ИИ-бот для Jivo или его аналог',
+    h1: 'Аналог JivoSite (Jivo):',
+    h1Accent: 'ИИ-бот для Jivo или замена',
     shortAnswer:
       'Jivo (ранее JivoSite) — зрелый онлайн-чат, которым пользуются более 200 тысяч компаний, со встроенной телефонией, разделом CRM и собственным ИИ-агентом. Fineguide — CRM, построенная вокруг ИИ: её ассистенты отвечают в чатах, почте и на живых звонках и оценивают записанные разговоры. Выбирать сразу не нужно: ассистент Fineguide может отвечать в чатах Jivo и передавать их вашим операторам в Jivo.',
     tableHeading: 'Jivo и Fineguide: сравнение по пунктам',

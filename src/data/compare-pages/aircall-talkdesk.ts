@@ -136,9 +136,9 @@ export const page = {
 
 export const copy = {
   en: {
-    title: 'Aircall and Talkdesk alternative with AI voice agents',
+    title: 'Aircall vs Talkdesk vs Fineguide: AI voice agents compared',
     description:
-      'An Aircall alternative and Talkdesk alternative, compared fact by fact: AI voice agents, call scoring, CRM, inbox and languages, from vendor pages.',
+      'Aircall vs Talkdesk, and an alternative to both, compared fact by fact: AI voice agents, call scoring, CRM, inbox and languages, from the vendors’ own pages.',
     crumb: 'Aircall and Talkdesk',
     h1: 'Fineguide vs Aircall and Talkdesk:',
     h1Accent: 'AI voice agents on the phone system you have',

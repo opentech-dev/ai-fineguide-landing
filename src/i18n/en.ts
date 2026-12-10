@@ -4,7 +4,7 @@ export const en = {
     overview: 'Home',
     platform: 'Platform',
     assistants: 'AI Assistants',
-    crm: 'CRM',
+    crm: 'AI CRM',
     voiceQa: 'Voice QA',
     voiceAi: 'AI Telephony',
     workspace: 'Workspace',
@@ -158,7 +158,7 @@ export const en = {
     title: 'Every conversation lands somewhere a person can take over.',
     body:
       'Chat and email arrive in one team inbox, with a routing queue, rules and departments behind it. The assistant handles what it can; the moment it cannot, a colleague already has the thread and the customer record in front of them.',
-    linkLabel: 'Explore Messages & Inbox',
+    linkLabel: 'Explore the shared inbox',
   },
   // --- Campaigns (outbound telephony) ---
   campaigns: {
@@ -166,7 +166,7 @@ export const en = {
     title: 'Outbound calling that runs itself.',
     body:
       'Build an audience, choose what the call is for, and let your assistants work the list. Test against your own number first, watch it run, and pause it whenever you want.',
-    linkLabel: 'Explore campaigns',
+    linkLabel: 'Explore outbound AI calling',
   },
 
   // --- Workspace + Automations two-up ---
@@ -188,7 +188,7 @@ export const en = {
       title: 'Connect Fineguide to the rest of your tools.',
       body:
         'Run n8n automations on an instance Fineguide hosts for you, or connect the one you already run. Give your assistants actions that call your own systems, and send what happens in a conversation to any address that accepts a webhook.',
-      linkLabel: 'Explore automations',
+      linkLabel: 'Explore workflow automation',
       features: [
         'An n8n instance hosted for you by Fineguide, or your own connected to it',
         'Import an n8n workflow that starts with a webhook as an assistant action',
@@ -245,8 +245,8 @@ export const en = {
   // props in both index.astro files, so the Romanian page rendered them in
   // English.
   moduleLinks: {
-    assistants: 'Explore Assistants',
-    crm: 'Explore CRM',
+    assistants: 'Explore AI assistants',
+    crm: 'Explore the AI CRM',
   },
 
   integrationsRibbon: {
@@ -415,13 +415,13 @@ export const en = {
   // --- CRM page (custom layout) ---
   crmPage: {
     meta: {
-      title: 'CRM Built on One Customer Record | Fineguide.ai',
+      title: 'AI CRM with AI Assistants, Deals and Tasks | Fineguide',
       description:
-        'A CRM organised around the customer record: contacts, companies, deals, tasks and duplicate review, with assistants capturing the person mid-conversation.',
+        'An AI CRM where AI assistants answer customers and fill in the record: contacts, companies, deals, tasks, duplicate review and sales reports. Start free.',
     },
     hero: {
-      title: 'One customer record. Every team.',
-      titleAccent: ' Every conversation.',
+      title: 'An AI CRM with one customer record.',
+      titleAccent: ' Every team. Every conversation.',
       subtitle:
         'Your assistant captures the person and books the follow-up. Your team works the deal. Everyone reads the same record, without the export-and-import dance between tools.',
       ctaPrimary: 'Get started',
@@ -544,12 +544,12 @@ export const en = {
     // call summaries, warm or outbound transfer, routing to teams, click-to-call,
     // voice cloning) is enforced in scripts/verify-claims.mjs.
     meta: {
-      title: 'AI Telephony: AI Agents That Answer Your Phone | Fineguide',
+      title: 'AI Phone Answering and AI Receptionist | Fineguide',
       description:
-        'AI agents on your own numbers over SIP. They recognise callers from the CRM, transfer to your team on request, and call whole lists. Billed per answered minute.',
+        'AI telephony on your own numbers: an AI phone agent answers calls over SIP, knows callers from the CRM, transfers to your team and calls whole lists.',
     },
     hero: {
-      title: 'The assistant that',
+      title: 'The AI receptionist that',
       titleAccent: ' answers your phone.',
       subtitle:
         'The assistants you already run on chat, on your own phone numbers. They recognise who is calling, put a person on the line when asked, and call whole lists when you need them to.',
@@ -737,9 +737,9 @@ export const en = {
   // --- Voice QA page (custom layout) ---
   voiceQaPage: {
     meta: {
-      title: 'Voice QA: Score Every Call Automatically | Fineguide',
+      title: 'Voice QA: AI Call Scoring and Call Center QA | Fineguide',
       description:
-        'AI scoring on every recorded call, against your own rules, per department. Quotes from the call behind every mark, and dashboards by agent, rule and department.',
+        'Call center QA software that scores every recorded call against your own rules, with quotes behind every mark and dashboards by agent, rule and department.',
     },
     hero: {
       title: 'Every call, scored',
@@ -1059,9 +1059,9 @@ export const en = {
   // and scripts/verify-claims.mjs fails if any of them changes under us.
   messagesPage: {
     meta: {
-      title: 'Shared Inbox for Chat and Email | Fineguide',
+      title: 'Shared Inbox for WhatsApp, Chat and Email | Fineguide',
       description:
-        'Nine chat channels and your own email in one queue, with routing, departments and a handover that gives the human the whole conversation.',
+        'A shared team inbox for nine chat channels, WhatsApp included, and your own email, with routing, departments and a handover that keeps the whole conversation.',
     },
     hero: {
       title: 'Every conversation.',
@@ -1176,12 +1176,12 @@ export const en = {
   // a sixth provider to the copy without it existing in the schema fails.
   campaignsPage: {
     meta: {
-      title: 'Outbound Calling That Runs Itself | Fineguide',
+      title: 'AI Outbound Calling Campaigns and Auto Dialer | Fineguide',
       description:
-        'Build an audience, choose what the call is for, and let AI assistants work the list. Test on your own number first, then watch the campaign run.',
+        'Outbound AI calling: build an audience, choose what the call is for, and let AI voice agents work the list, with retries and calling hours. Test on your number.',
     },
     hero: {
-      title: 'Outbound calling',
+      title: 'Outbound AI calling',
       titleAccent: ' that runs itself.',
       subtitle:
         'Point a campaign at a list and the assistants dial it at your pace, as many calls at once as you set, with every outcome tracked per contact.',

@@ -127,9 +127,9 @@ export interface McpCopy {
 
 const en: McpCopy = {
   meta: {
-    title: 'MCP server: connect ChatGPT, Claude and Cursor to Fineguide | Fineguide.ai',
+    title: 'CRM MCP Server for ChatGPT, Claude and Cursor | Fineguide',
     description:
-      'Connect ChatGPT, Claude, Cursor, VS Code or any MCP client to your Fineguide workspace. Your AI works in your CRM, assistants, conversations, workflows, inbox and Voice QA, as you and with your permissions.',
+      'A CRM MCP server: connect ChatGPT, Claude, Cursor or any MCP client to Fineguide and work in your CRM, assistants, inbox, workflows and Voice QA, as you.',
   },
   hero: {
     eyebrow: 'MCP server',
@@ -339,9 +339,9 @@ const en: McpCopy = {
 
 const ro: McpCopy = {
   meta: {
-    title: 'Server MCP: conectează ChatGPT, Claude și Cursor la Fineguide | Fineguide.ai',
+    title: 'Server MCP pentru CRM: ChatGPT, Claude și Cursor | Fineguide',
     description:
-      'Conectează ChatGPT, Claude, Cursor, VS Code sau orice client MCP la spațiul tău Fineguide. AI-ul tău lucrează în CRM, asistenți, conversații, fluxuri, inbox și Voice QA, în numele tău și cu permisiunile tale.',
+      'Server MCP pentru CRM: conectează ChatGPT, Claude, Cursor sau orice client MCP la Fineguide și lucrează în CRM, asistenți, inbox, fluxuri și Voice QA, ca tine.',
   },
   hero: {
     eyebrow: 'Server MCP',
@@ -551,9 +551,9 @@ const ro: McpCopy = {
 
 const ru: McpCopy = {
   meta: {
-    title: 'MCP-сервер: подключите ChatGPT, Claude и Cursor к Fineguide | Fineguide.ai',
+    title: 'MCP-сервер для CRM: ChatGPT, Claude и Cursor | Fineguide',
     description:
-      'Подключите ChatGPT, Claude, Cursor, VS Code или любой MCP-клиент к своему пространству Fineguide. Ваш ИИ работает в CRM, ассистентах, диалогах, сценариях, почте и Voice QA от вашего имени и с вашими правами.',
+      'MCP-сервер для CRM: подключите ChatGPT, Claude, Cursor или любой MCP-клиент к Fineguide и работайте в CRM, ассистентах, почте и Voice QA от своего имени.',
   },
   hero: {
     eyebrow: 'MCP-сервер',

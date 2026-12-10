@@ -41,13 +41,13 @@ const solution: Solution = {
   copy: {
     en: {
       meta: {
-        title: 'Call Center Software with AI Voice Agents | Fineguide',
+        title: 'AI Call Center Software with Voice Agents | Fineguide',
         description:
-          'Call center software with AI voice agents on your own numbers: inbound calls, outbound campaigns, transfer to a person, callbacks as CRM tasks and call scoring.',
+          'AI call center software: voice agents on your own numbers for inbound calls and outbound campaigns, transfer to a person, callback tasks and call scoring.',
       },
       hero: {
         eyebrow: 'Call center software',
-        title: 'Your call center,',
+        title: 'Your AI call center,',
         titleAccent: ' on one platform.',
         subtitle:
           'AI voice agents answer and place calls on your own numbers, your team takes over when a caller asks for a person, and every call leaves a transcript, a task or a score.',

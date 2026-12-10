@@ -92,7 +92,7 @@ const guide: BestGuide = {
   copy: {
     en: {
       meta: {
-        title: 'Best call center QA software (2026) | Fineguide',
+        title: 'Best call center QA and coaching software (2026) | Fineguide',
         description: 'Call center QA and AI call scoring software compared for 2026: Fineguide, Aircall, CallMiner, Five9, Observe.AI, Salesforce, Talkdesk and Zendesk, with sources.',
       },
       crumb: 'Best call center QA software',
