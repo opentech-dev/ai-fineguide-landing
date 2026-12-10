@@ -104,7 +104,7 @@ export const copy = {
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
-        { text: 'Chat channels everywhere. The same assistants answer in the website widget, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord and JivoChat, in any region. Synthflow’s WhatsApp and SMS chat are for US-region workspaces only.', refs: ['fg:fg-assistants', 'synthflow:chat'] },
+        { text: 'Chat channels everywhere. The same assistants answer in the website widget, WhatsApp, Telegram, Instagram, Messenger, Slack and JivoChat, in any region. Synthflow’s WhatsApp and SMS chat are for US-region workspaces only.', refs: ['fg:fg-assistants', 'synthflow:chat'] },
         { text: 'A CRM around every call. Known callers are greeted by first name, callback requests become CRM tasks, every call is kept as a transcript, and the contact’s deals, tasks and email threads sit on the same record.', refs: ['fg:fg-voice-ai', 'fg:fg-crm', 'fg:fg-messages'] },
         { text: 'Campaigns in the workspace. Outreach, survey and promotion campaigns built from a CSV, contacts, tags or saved segments, with automatic retries on no answer or busy, calling hours for each weekday and a test call first, no API needed. Synthflow creates campaigns through its Platform API and does not retry failed recipients automatically.', refs: ['fg:fg-campaigns', 'synthflow:campaigns'] },
         { text: 'Scoring your human agents’ calls too. Voice QA scores the recorded calls of your team, from uploads, the API, a connected phone system or the Fineguide recording app for Android, against each department’s own rules and weights, with agent scorecards and reports in 30 languages.', refs: ['fg:fg-voice-qa'] },
@@ -168,7 +168,7 @@ export const copy = {
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
-        { text: 'Canale de chat peste tot. Aceiași asistenți răspund în widgetul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord și JivoChat, în orice regiune. Chatul pe WhatsApp și SMS de la Synthflow este doar pentru workspace-urile din regiunea SUA.', refs: ['fg:fg-assistants', 'synthflow:chat'] },
+        { text: 'Canale de chat peste tot. Aceiași asistenți răspund în widgetul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack și JivoChat, în orice regiune. Chatul pe WhatsApp și SMS de la Synthflow este doar pentru workspace-urile din regiunea SUA.', refs: ['fg:fg-assistants', 'synthflow:chat'] },
         { text: 'Un CRM în jurul fiecărui apel. Apelanții cunoscuți sunt salutați pe nume, cererile de revenire devin sarcini în CRM, fiecare apel rămâne ca transcriere, iar ofertele, sarcinile și emailurile contactului stau pe aceeași fișă.', refs: ['fg:fg-voice-ai', 'fg:fg-crm', 'fg:fg-messages'] },
         { text: 'Campanii direct în workspace. Campanii de prospectare, sondaj și promoție construite din CSV, contacte, etichete sau segmente salvate, cu reîncercări automate la lipsă de răspuns sau ocupat, ore de apel pe fiecare zi a săptămânii și un apel de test înainte, fără API. Synthflow creează campaniile prin Platform API și nu reîncearcă automat destinatarii eșuați.', refs: ['fg:fg-campaigns', 'synthflow:campaigns'] },
         { text: 'Evaluarea apelurilor operatorilor umani. Voice QA evaluează apelurile înregistrate ale echipei, din încărcări, API, o centrală conectată sau aplicația Fineguide de înregistrare pentru Android, după regulile și ponderile fiecărui departament, cu fișe de scor pe operator și rapoarte în 30 de limbi.', refs: ['fg:fg-voice-qa'] },
@@ -232,7 +232,7 @@ export const copy = {
     fineguideStronger: {
       heading: 'Где сильнее Fineguide',
       items: [
-        { text: 'Чаты везде. Те же ассистенты отвечают в виджете на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord и JivoChat в любом регионе. Чат в WhatsApp и SMS у Synthflow — только для пространств в регионе США.', refs: ['fg:fg-assistants', 'synthflow:chat'] },
+        { text: 'Чаты везде. Те же ассистенты отвечают в виджете на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack и JivoChat в любом регионе. Чат в WhatsApp и SMS у Synthflow — только для пространств в регионе США.', refs: ['fg:fg-assistants', 'synthflow:chat'] },
         { text: 'CRM вокруг каждого звонка. Знакомых абонентов приветствуют по имени, заявки на перезвон становятся задачами в CRM, каждый звонок сохраняется как расшифровка, а сделки, задачи и переписка контакта — в той же карточке.', refs: ['fg:fg-voice-ai', 'fg:fg-crm', 'fg:fg-messages'] },
         { text: 'Обзвоны прямо в рабочем пространстве. Кампании привлечения, опроса и промо из CSV, контактов, тегов или сохранённых сегментов, с автоматическими повторами при «нет ответа» или «занято», часами звонков по дням недели и тестовым звонком — без API. Synthflow создаёт кампании через Platform API и не повторяет неудачные звонки автоматически.', refs: ['fg:fg-campaigns', 'synthflow:campaigns'] },
         { text: 'Оценка звонков живых сотрудников. Voice QA оценивает записанные звонки команды — из загрузок, API, подключённой АТС или приложения записи Fineguide для Android — по правилам и весам каждого отдела, с карточками сотрудников и отчётами на 30 языках.', refs: ['fg:fg-voice-qa'] },

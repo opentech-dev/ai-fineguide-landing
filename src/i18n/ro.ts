@@ -73,7 +73,7 @@ export const ro: Translations = {
     modules: [
       {
         name: 'Asistenți',
-        desc: 'AI care răspunde clienților pe web, WhatsApp, Telegram, Instagram, Messenger, Slack și Discord.',
+        desc: 'AI care răspunde clienților pe web, WhatsApp, Telegram, Instagram, Messenger și Slack.',
       },
       {
         name: 'CRM',
@@ -113,7 +113,7 @@ export const ro: Translations = {
     body:
       'Pune la lucru asistenți care învață din documentele tale, respectă regulile tale și notează ce contează. Îi întâmpină pe clienți pe toate canalele pe care ești prezent și transformă fiecare conversație în date structurate, gata de folosit de echipa ta.',
     features: [
-      'Canale: Web · WhatsApp · Telegram · Instagram · Messenger · Slack · Discord',
+      'Canale: Web · WhatsApp · Telegram · Instagram · Messenger · Slack',
       'Cunoștințe din URL-uri, documente și PDF-uri',
       'Personalitate, voce și reguli de escaladare configurabile',
       'Extrage intenția și datele clientului direct în lead-urile din CRM',
@@ -196,7 +196,6 @@ export const ro: Translations = {
         'Imporți ca acțiune a asistentului un workflow n8n care pornește de la un webhook',
         'Acțiuni personalizate create dintr-o comandă cURL lipită, cu secrete salvate și un panou de test',
         'Webhook-uri pentru mesaje, sesiuni, tichete, evaluări și informațiile colectate',
-        'Formularele trimise prin Facebook Lead Ads, transmise mai departe ca eveniment webhook',
         'Sute de integrări gata făcute prin n8n',
       ],
     },
@@ -255,7 +254,6 @@ export const ro: Translations = {
       'Instagram',
       'Messenger',
       'Slack',
-      'Discord',
       'AmoCRM',
       'Kommo',
       'Zendesk',
@@ -278,7 +276,7 @@ export const ro: Translations = {
     meta: {
       title: 'Asistenți AI pentru WhatsApp, Telegram și web | Fineguide',
       description:
-        'Asistenți AI care învață din documentele tale, respectă regulile tale și rețin ce contează, pe web, WhatsApp, Telegram, Instagram, Messenger, Slack și Discord.',
+        'Asistenți AI care învață din documentele tale, respectă regulile tale și rețin ce contează, pe web, WhatsApp, Telegram, Instagram, Messenger și Slack.',
     },
     hero: {
       title: 'Asistenți AI care gestionează',
@@ -302,7 +300,7 @@ export const ro: Translations = {
       groups: [
         {
           label: 'Direct',
-          items: 'Widget web · WhatsApp · Telegram · Instagram · Messenger · Slack · Discord',
+          items: 'Widget web · WhatsApp · Telegram · Instagram · Messenger · Slack',
         },
         {
           label: 'Integrări CRM',
@@ -1023,7 +1021,7 @@ export const ro: Translations = {
         'Un tichet creat',
         'Un răspuns evaluat de client',
         'O actualizare a informațiilor pe care le colectează asistentul',
-        'Un formular de lead trimis pe pagina ta de Facebook, prin Facebook Lead Ads',
+        'Un mesaj livrat sau unul refuzat de canal',
         'Un antet opțional la fiecare apel, ca endpoint-ul tău să poată verifica de unde vine',
       ],
     },
@@ -1041,7 +1039,7 @@ export const ro: Translations = {
     meta: {
       title: 'Inbox comun pentru chat și email | Fineguide',
       description:
-        'Nouă canale de chat și emailul tău într-o singură coadă, cu rutare, departamente și o predare prin care colegul primește toată conversația.',
+        'Opt canale de chat și emailul tău într-o singură coadă, cu rutare, departamente și o predare prin care colegul primește toată conversația.',
     },
     hero: {
       title: 'Fiecare conversație.',
@@ -1057,7 +1055,7 @@ export const ro: Translations = {
     },
     channels: {
       eyebrow: 'O singură coadă',
-      heading: 'Nouă canale, fără niciun inbox separat.',
+      heading: 'Opt canale, fără niciun inbox separat.',
       body:
         'Un client care scrie azi pe WhatsApp și săptămâna viitoare pe Instagram este o singură persoană cu un singur istoric. Canalul arată doar pe unde a venit mesajul; nu este un criteriu de arhivare.',
       items: [
@@ -1067,7 +1065,7 @@ export const ro: Translations = {
         },
         {
           name: 'Chat de echipă',
-          desc: 'Slack și Discord, pentru comunitățile și canalele interne unde se află deja clienții tăi.',
+          desc: 'Slack, pentru comunitățile și canalele interne unde se află deja clienții tăi.',
         },
         {
           name: 'Site-ul tău',
@@ -1121,22 +1119,22 @@ export const ro: Translations = {
       ],
     },
     safety: {
-      eyebrow: 'AI pe email, în siguranță',
-      heading: 'Trei măsuri de siguranță, active din start.',
+      eyebrow: 'AI pe email, ca ajutor',
+      heading: 'Trei moduri în care AI-ul ajută înainte să răspundă un om.',
       body:
-        'Când lasă AI-ul să răspundă la email-uri, cele mai multe echipe devin precaute, pe bună dreptate. De aceea, aceste protecții sunt active implicit, nu setări pe care trebuie să le descoperi singur.',
+        'Pe email, AI-ul citește și sortează, iar echipa ta scrie răspunsurile. Fiecare dintre ele rulează ca un workflow pe care îl pornești, pe planurile plătite.',
       items: [
         {
-          term: 'Oprit implicit',
-          desc: 'O căsuță nouă este doar pentru oameni. Răspunsurile AI le activezi intenționat, pentru fiecare căsuță, după ce ai văzut ce ar fi răspuns.',
+          term: 'Sortat la sosire',
+          desc: 'Un workflow pe fiecare email primit lasă AI-ul să clasifice mesajul, ca reclamație, întrebare despre o comandă sau lead nou, și să-l eticheteze ori să-l trimită persoanei potrivite.',
         },
         {
-          term: 'O pauză înainte de trimitere',
-          desc: 'Răspunsurile așteaptă înainte să plece, ca un coleg care citește deja conversația să o poată prelua, iar clientul să nu primească două răspunsuri.',
+          term: 'Rezumat pentru cine îl preia',
+          desc: 'AI-ul poate rezuma o conversație lungă sau poate extrage detalii precum numărul comenzii, ca colegul care răspunde să aibă faptele în față.',
         },
         {
-          term: 'O limită fermă pe conversație',
-          desc: 'După un număr stabilit de răspunsuri AI într-o conversație, AI-ul se oprește și predă conversația unui om, ca două sisteme automate să nu-și răspundă la nesfârșit.',
+          term: 'Fără emailuri automate în coadă',
+          desc: 'Răspunsurile automate, mesajele returnate și listele de email nu deschid niciodată o conversație, așa că în coadă rămân doar emailurile scrise de oameni.',
         },
       ],
     },
@@ -1251,14 +1249,14 @@ export const ro: Translations = {
   pricingPage: {
     heading: 'Plătești pentru ce face AI-ul.<br /><span class="text-[var(--color-primary)]">Restul este inclus.</span>',
     subtitle:
-      'Fiecare plan funcționează pe bază de credite. Le consumă răspunsurile AI, ciornele de email scrise de AI și minutele de apel. CRM-ul, Mesajele, rapoartele și emailurile pe care le citești și le trimiți nu consumă niciodată credite.',
+      'Fiecare plan funcționează pe bază de credite. Le consumă răspunsurile AI, evaluarea apelurilor și minutele de apel. CRM-ul, Mesajele, rapoartele și emailurile pe care le citești și le trimiți nu consumă niciodată credite.',
     bullets: ['Plan gratuit, fără card', 'Fără taxe de instalare', 'Anulezi oricând'],
   },
 
   pricingExplainer: {
     eyebrow: 'Ce cumpără un credit',
     items: [
-      { value: '1 credit', term: 'Un răspuns AI', desc: 'Un răspuns obișnuit al unui asistent, pe orice canal. O ciornă de răspuns la email scrisă de AI costă tot 1 credit.' },
+      { value: '1 credit', term: 'Un răspuns AI', desc: 'Un răspuns obișnuit al unui asistent, pe orice canal.' },
       { value: '12 credite', term: 'Un minut de evaluare a apelurilor', desc: 'Voice QA transcrie apelul și îl evaluează după criteriile tale.' },
       { value: '10 credite', term: 'Un minut de apel telefonic AI', desc: 'Telefonia AI răspunde sau sună, cu minutele numărate din momentul în care se răspunde.' },
       { value: '0 credite', term: 'Incluse în plan', desc: 'CRM-ul, Mesajele, rapoartele, citirea și trimiterea emailurilor.' },
@@ -1350,7 +1348,7 @@ export const ro: Translations = {
       'Cumperi credite oricând și AI-ul pornește din nou imediat. Pe un plan plătit poți activa și reîncărcarea automată, ca să primești credite înainte de oprire, până la o limită lunară pe care o alegi.',
     pausesLabel: 'Se oprește',
     pauses: [
-      'Răspunsurile AI, pe toate canalele, și ciornele AI din Inbox',
+      'Răspunsurile AI, pe toate canalele',
       'Evaluarea apelurilor',
       'Apelurile telefonice AI noi. Un apel deja început se termină normal.',
     ],
@@ -1418,7 +1416,7 @@ export const ro: Translations = {
       },
       {
         term: 'Emailul din Inbox',
-        desc: 'Citirea și trimiterea emailurilor sunt gratuite. O ciornă de răspuns scrisă de AI, cu butonul Draft reply, costă 1 credit, iar răspunsurile scrise de AI în modurile AI ale Inboxului se numără ca răspunsuri AI.',
+        desc: 'Citirea, sortarea și trimiterea emailurilor în Inbox-ul comun sunt gratuite: nu consumă credite.',
       },
       {
         term: 'Mereu gratuit',
@@ -1444,7 +1442,7 @@ export const ro: Translations = {
     subtitle: 'Regulile, pe înțelesul tuturor.',
     currency: { q: 'În ce monedă plătesc?', a: 'Clienții din Europa plătesc în euro. În restul lumii plata se face în dolari americani, la prețurile în dolari. Țara din datele tale de facturare decide moneda.' },
     items: [
-      { q: 'Ce este un credit?', a: 'Creditele plătesc munca făcută de AI. Un răspuns AI obișnuit costă 1 credit, un minut de evaluare a apelurilor 12, un minut de apel telefonic AI 10, iar o ciornă de răspuns la email scrisă de AI 1. CRM-ul, Mesajele, rapoartele, citirea și trimiterea emailurilor sunt incluse în plan.' },
+      { q: 'Ce este un credit?', a: 'Creditele plătesc munca făcută de AI. Un răspuns AI obișnuit costă 1 credit, un minut de evaluare a apelurilor 12, iar un minut de apel telefonic AI 10. CRM-ul, Mesajele, rapoartele, citirea și trimiterea emailurilor sunt incluse în plan.' },
       { q: 'Creditele nefolosite se reportează?', a: 'Nu. Pe un plan plătit creditele se reîncarcă la fiecare dată de facturare, iar ce nu ai folosit nu se reportează. Cele 200 de credite de pe Free se primesc o singură dată și nu se reîncarcă.' },
       { q: 'Ce se întâmplă cu creditele cumpărate?', a: 'Se adaugă la sold și nu au dată de expirare, dar aparțin planului tău actual. Dacă schimbi planul sau anulezi, creditele cumpărate și nefolosite nu se mută cu tine.' },
       { q: 'Pot schimba planul?', a: 'Da, oricând. Trecerea de la Free la un plan plătit începe imediat. Trecerea între planuri plătite, în sus sau în jos, se aplică de la următoarea dată de facturare.' },
@@ -1611,7 +1609,7 @@ export const ro: Translations = {
       body:
         'Nu vinzi un singur instrument. Fineguide reunește asistenți AI, un CRM comun, apeluri și cunoștințele echipei pe o singură platformă, iar clienții tăi pot începe pe planul Free, cu 200 de credite și fără card, apoi trec la un plan plătit când se amortizează.',
       items: [
-        { title: 'Asistenți AI', body: 'Răspund clienților pe web, WhatsApp, Telegram, Instagram, Messenger, Slack și Discord.', href: '/ai-assistants', image: '/images/photos/channels-phone.jpg' },
+        { title: 'Asistenți AI', body: 'Răspund clienților pe web, WhatsApp, Telegram, Instagram, Messenger și Slack.', href: '/ai-assistants', image: '/images/photos/channels-phone.jpg' },
         { title: 'CRM', body: 'Conversațiile, lead-urile și sarcinile pe aceeași fișă de client.', href: '/crm', image: '/images/photos/account-review.jpg' },
         { title: 'Voice QA', body: 'Fiecare apel transcris și evaluat după criteriile stabilite de fiecare departament.', href: '/voice-qa', image: '/images/photos/call-review.jpg' },
         { title: 'Telefonie AI', body: 'Agenți AI în apeluri live, primite și inițiate.', href: '/voice-ai', image: '/images/photos/agent-call.jpg' },
@@ -1745,7 +1743,7 @@ export const ro: Translations = {
       items: [
         {
           name: 'Asistenți AI',
-          desc: 'Răspund clienților pe site, WhatsApp, Telegram, Instagram, Messenger, Slack și Discord, din cunoștințele pe care le primesc de la tine, și scriu în CRM ce află.',
+          desc: 'Răspund clienților pe site, WhatsApp, Telegram, Instagram, Messenger și Slack, din cunoștințele pe care le primesc de la tine, și scriu în CRM ce află.',
         },
         {
           name: 'CRM',

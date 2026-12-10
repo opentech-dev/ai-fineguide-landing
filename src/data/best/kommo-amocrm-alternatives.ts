@@ -11,9 +11,9 @@ const guide: BestGuide = {
     {
       id: 'fineguide',
       bestFor: {
-        en: 'Teams that want AI assistants answering on WhatsApp, Telegram, Instagram, Messenger, website chat, email and live phone calls, writing leads into the CRM. They can also answer inside amoCRM or Kommo for teams that keep them.',
-        ro: 'Echipele care vor asistenți AI ce răspund pe WhatsApp, Telegram, Instagram, Messenger, chatul de pe site, email și apeluri în direct și scriu lead-urile în CRM. Pot răspunde și direct în amoCRM sau Kommo, pentru echipele care le păstrează.',
-        ru: 'Командам, которым нужны ИИ-ассистенты в WhatsApp, Telegram, Instagram, Messenger, чате на сайте, почте и на живых звонках, записывающие лиды в CRM. Они могут отвечать и прямо в amoCRM или Kommo — для тех, кто остаётся на них.',
+        en: 'Teams that want AI assistants answering on WhatsApp, Telegram, Instagram, Messenger, website chat and live phone calls, writing leads into the CRM. They can also answer inside amoCRM or Kommo for teams that keep them.',
+        ro: 'Echipele care vor asistenți AI ce răspund pe WhatsApp, Telegram, Instagram, Messenger, chatul de pe site și apeluri în direct și scriu lead-urile în CRM. Pot răspunde și direct în amoCRM sau Kommo, pentru echipele care le păstrează.',
+        ru: 'Командам, которым нужны ИИ-ассистенты в WhatsApp, Telegram, Instagram, Messenger, чате на сайте и на живых звонках, записывающие лиды в CRM. Они могут отвечать и прямо в amoCRM или Kommo — для тех, кто остаётся на них.',
       },
     },
     {

@@ -175,7 +175,7 @@ export const copy = {
       heading: 'Where Fineguide is stronger',
       items: [
         {
-          text: 'Chat channels as well as calls. The same assistants answer in the website widget, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord and JivoChat. Retell says it has no built-in integrations with WhatsApp or Messenger; Vapi’s text chat runs in its web widget, over SMS and through its Chat API.',
+          text: 'Chat channels as well as calls. The same assistants answer in the website widget, WhatsApp, Telegram, Instagram, Messenger, Slack and JivoChat. Retell says it has no built-in integrations with WhatsApp or Messenger; Vapi’s text chat runs in its web widget, over SMS and through its Chat API.',
           refs: ['fg:fg-assistants', 'fg:fg-llms', 'retell:chat', 'vapi:widget', 'vapi:sms'],
         },
         {
@@ -309,7 +309,7 @@ export const copy = {
       heading: 'Unde Fineguide este mai puternic',
       items: [
         {
-          text: 'Canale de chat, nu doar apeluri. Aceiași asistenți răspund în widgetul de pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack, Discord și JivoChat. Retell spune că nu are integrări proprii cu WhatsApp sau Messenger; chatul text Vapi rulează în widgetul web, prin SMS și prin Chat API.',
+          text: 'Canale de chat, nu doar apeluri. Aceiași asistenți răspund în widgetul de pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack și JivoChat. Retell spune că nu are integrări proprii cu WhatsApp sau Messenger; chatul text Vapi rulează în widgetul web, prin SMS și prin Chat API.',
           refs: ['fg:fg-assistants', 'fg:fg-llms', 'retell:chat', 'vapi:widget', 'vapi:sms'],
         },
         {
@@ -443,7 +443,7 @@ export const copy = {
       heading: 'В чём сильнее Fineguide',
       items: [
         {
-          text: 'Мессенджеры, а не только звонки. Те же ассистенты отвечают в виджете на сайте, в WhatsApp, Telegram, Instagram, Messenger, Slack, Discord и JivoChat. Retell сообщает, что встроенных интеграций с WhatsApp и Messenger у него нет; текстовый чат Vapi работает в веб-виджете, по SMS и через Chat API.',
+          text: 'Мессенджеры, а не только звонки. Те же ассистенты отвечают в виджете на сайте, в WhatsApp, Telegram, Instagram, Messenger, Slack и JivoChat. Retell сообщает, что встроенных интеграций с WhatsApp и Messenger у него нет; текстовый чат Vapi работает в веб-виджете, по SMS и через Chat API.',
           refs: ['fg:fg-assistants', 'fg:fg-llms', 'retell:chat', 'vapi:widget', 'vapi:sms'],
         },
         {

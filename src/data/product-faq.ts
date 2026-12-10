@@ -125,7 +125,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'AI chatbots and assistants: common questions',
       definitionHeading: 'What is an AI customer service chatbot?',
       definition:
-        'An AI customer service chatbot is software that answers customers in chat on its own, from the information a business gives it, and passes the conversation to a person when needed. Fineguide’s AI assistants answer from your own web pages, documents and PDFs on the website chat widget, WhatsApp, Telegram (a bot or a user account), Instagram, Messenger, Slack, Discord and JivoChat, and inside amoCRM and Kommo. A standard reply costs 1 credit, and the free plan starts you with 200.',
+        'An AI customer service chatbot is software that answers customers in chat on its own, from the information a business gives it, and passes the conversation to a person when needed. Fineguide’s AI assistants answer from your own web pages, documents and PDFs on the website chat widget, WhatsApp, Telegram (a bot or a user account), Instagram, Messenger, Slack and JivoChat, and inside amoCRM and Kommo. A standard reply costs 1 credit, and the free plan starts you with 200.',
       items: [
         {
           q: 'How do I add an AI chatbot to my website?',
@@ -137,7 +137,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Which channels can a Fineguide AI assistant answer on?',
-          a: 'The website chat widget, WhatsApp, Telegram (as a bot or from a Telegram user account), Instagram, Messenger, Slack, Discord and JivoChat, plus conversations inside amoCRM and Kommo. The same assistant also takes phone calls through AI Telephony.',
+          a: 'The website chat widget, WhatsApp, Telegram (as a bot or from a Telegram user account), Instagram, Messenger, Slack and JivoChat, plus conversations inside amoCRM and Kommo. The same assistant also takes phone calls through AI Telephony.',
         },
         {
           q: 'Can a chatbot hand the conversation over to a live agent?',
@@ -157,7 +157,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'Chatboți și asistenți AI: întrebări frecvente',
       definitionHeading: 'Ce este un chatbot AI pentru site?',
       definition:
-        'Un chatbot AI pentru site este un program care răspunde singur clienților în chat, din informațiile pe care i le dă firma, și predă conversația unui om când e nevoie. Asistenții AI Fineguide răspund din paginile, documentele și PDF-urile tale în widgetul de chat de pe site, pe WhatsApp, Telegram (bot sau cont de utilizator), Instagram, Messenger, Slack, Discord și JivoChat, precum și în amoCRM și Kommo. Un răspuns standard costă 1 credit, iar planul gratuit pornește cu 200.',
+        'Un chatbot AI pentru site este un program care răspunde singur clienților în chat, din informațiile pe care i le dă firma, și predă conversația unui om când e nevoie. Asistenții AI Fineguide răspund din paginile, documentele și PDF-urile tale în widgetul de chat de pe site, pe WhatsApp, Telegram (bot sau cont de utilizator), Instagram, Messenger, Slack și JivoChat, precum și în amoCRM și Kommo. Un răspuns standard costă 1 credit, iar planul gratuit pornește cu 200.',
       items: [
         {
           q: 'Cum adaug un chatbot AI pe site?',
@@ -169,7 +169,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Pe ce canale răspunde un asistent virtual Fineguide?',
-          a: 'În widgetul de chat de pe site, pe WhatsApp, Telegram (ca bot sau de pe un cont de utilizator Telegram), Instagram, Messenger, Slack, Discord și JivoChat, plus conversațiile din amoCRM și Kommo. Același asistent preia și apeluri telefonice prin Telefonie AI.',
+          a: 'În widgetul de chat de pe site, pe WhatsApp, Telegram (ca bot sau de pe un cont de utilizator Telegram), Instagram, Messenger, Slack și JivoChat, plus conversațiile din amoCRM și Kommo. Același asistent preia și apeluri telefonice prin Telefonie AI.',
         },
         {
           q: 'Poate chatbotul să predea conversația unui operator?',
@@ -189,7 +189,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'ИИ чат-боты и ассистенты: частые вопросы',
       definitionHeading: 'Что такое ИИ чат-бот для сайта?',
       definition:
-        'ИИ чат-бот для сайта — это программа, которая сама отвечает клиентам в чате по информации, которую дала компания, и передаёт диалог оператору, когда нужно. ИИ-ассистенты Fineguide отвечают по вашим страницам, документам и PDF в чат-виджете на сайте, в WhatsApp, Telegram (бот или личный аккаунт), Instagram, Messenger, Slack, Discord и JivoChat, а также внутри amoCRM и Kommo. Обычный ответ стоит 1 кредит, а бесплатный тариф даёт 200 кредитов на старт.',
+        'ИИ чат-бот для сайта — это программа, которая сама отвечает клиентам в чате по информации, которую дала компания, и передаёт диалог оператору, когда нужно. ИИ-ассистенты Fineguide отвечают по вашим страницам, документам и PDF в чат-виджете на сайте, в WhatsApp, Telegram (бот или личный аккаунт), Instagram, Messenger, Slack и JivoChat, а также внутри amoCRM и Kommo. Обычный ответ стоит 1 кредит, а бесплатный тариф даёт 200 кредитов на старт.',
       items: [
         {
           q: 'Как добавить чат-бот на сайт?',
@@ -201,7 +201,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'В каких каналах отвечает ИИ-ассистент Fineguide?',
-          a: 'В чат-виджете на сайте, WhatsApp, Telegram (как бот или с личного аккаунта Telegram), Instagram, Messenger, Slack, Discord и JivoChat, а также в диалогах внутри amoCRM и Kommo. Тот же ассистент принимает и телефонные звонки через ИИ-телефонию.',
+          a: 'В чат-виджете на сайте, WhatsApp, Telegram (как бот или с личного аккаунта Telegram), Instagram, Messenger, Slack и JivoChat, а также в диалогах внутри amoCRM и Kommo. Тот же ассистент принимает и телефонные звонки через ИИ-телефонию.',
         },
         {
           q: 'Может ли чат-бот передать диалог оператору?',
@@ -225,7 +225,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'AI voice agents: common questions',
       definitionHeading: 'What is an AI voice agent?',
       definition:
-        'An AI voice agent is software that answers and makes phone calls, understands what the caller says and replies by voice in real time. Fineguide’s AI Telephony puts your AI assistants on your own phone numbers through Twilio, Asterisk, FreePBX, 3CX or any SIP account, speaks 14 languages and saves every call as a transcript. Calls cost 10 credits per answered minute, with a one-minute minimum.',
+        'An AI voice agent is software that answers and makes phone calls, understands what the caller says and replies by voice in real time. Fineguide’s AI Telephony puts your AI assistants on your own phone numbers through Twilio or any SIP account, speaks 14 languages and saves every call as a transcript. Calls cost 10 credits per answered minute, with a one-minute minimum.',
       items: [
         {
           q: 'Can an AI answer my business phone calls?',
@@ -245,7 +245,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Which phone systems does the AI voice agent work with?',
-          a: 'Twilio, Asterisk, FreePBX, 3CX and any provider that gives you a standard SIP account. Your numbers and caller ID stay with your own carrier.',
+          a: 'Twilio and any provider that gives you a standard SIP account. Your numbers and caller ID stay with your own carrier.',
         },
         {
           q: 'How much does an AI phone call cost?',
@@ -257,7 +257,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'Agenți vocali AI: întrebări frecvente',
       definitionHeading: 'Ce este un agent vocal AI?',
       definition:
-        'Un agent vocal AI este un program care răspunde la apeluri și sună singur, înțelege ce spune interlocutorul și îi răspunde cu voce, în timp real. Telefonia AI Fineguide pune asistenții tăi AI pe propriile tale numere, prin Twilio, Asterisk, FreePBX, 3CX sau orice cont SIP, vorbește 14 limbi și salvează fiecare apel ca transcriere. Apelurile costă 10 credite pe minut cu răspuns, cu minimum un minut.',
+        'Un agent vocal AI este un program care răspunde la apeluri și sună singur, înțelege ce spune interlocutorul și îi răspunde cu voce, în timp real. Telefonia AI Fineguide pune asistenții tăi AI pe propriile tale numere, prin Twilio sau orice cont SIP, vorbește 14 limbi și salvează fiecare apel ca transcriere. Apelurile costă 10 credite pe minut cu răspuns, cu minimum un minut.',
       items: [
         {
           q: 'Poate un robot telefonic AI să răspundă la apelurile firmei?',
@@ -277,7 +277,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Cu ce centrale telefonice funcționează agentul vocal AI?',
-          a: 'Cu Twilio, Asterisk, FreePBX, 3CX și orice furnizor care îți dă un cont SIP standard. Numerele și ID-ul de apelant rămân la operatorul tău.',
+          a: 'Cu Twilio și orice furnizor care îți dă un cont SIP standard. Numerele și ID-ul de apelant rămân la operatorul tău.',
         },
         {
           q: 'Cât costă un apel făcut de AI?',
@@ -289,7 +289,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'Голосовые ИИ-агенты: частые вопросы',
       definitionHeading: 'Что такое голосовой ИИ-агент?',
       definition:
-        'Голосовой ИИ-агент — это программа, которая принимает и совершает телефонные звонки, понимает речь собеседника и отвечает голосом в реальном времени. ИИ-телефония Fineguide ставит ваших ИИ-ассистентов на ваши собственные номера через Twilio, Asterisk, FreePBX, 3CX или любой SIP-аккаунт, говорит на 14 языках и сохраняет каждый звонок как расшифровку. Звонки стоят 10 кредитов за минуту разговора, минимум одна минута.',
+        'Голосовой ИИ-агент — это программа, которая принимает и совершает телефонные звонки, понимает речь собеседника и отвечает голосом в реальном времени. ИИ-телефония Fineguide ставит ваших ИИ-ассистентов на ваши собственные номера через Twilio или любой SIP-аккаунт, говорит на 14 языках и сохраняет каждый звонок как расшифровку. Звонки стоят 10 кредитов за минуту разговора, минимум одна минута.',
       items: [
         {
           q: 'Может ли голосовой робот отвечать на звонки компании?',
@@ -309,7 +309,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'С какой IP-телефонией работает голосовой ИИ-агент?',
-          a: 'С Twilio, Asterisk, FreePBX, 3CX и любым провайдером, который даёт стандартный SIP-аккаунт. Номера и определитель остаются у вашего оператора.',
+          a: 'С Twilio и любым провайдером, который даёт стандартный SIP-аккаунт. Номера и определитель остаются у вашего оператора.',
         },
         {
           q: 'Сколько стоит звонок ИИ-агента?',
@@ -445,7 +445,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Which webhooks does Fineguide send?',
-          a: 'An assistant can report each message, a session opened or closed, a ticket, a reply rated by the customer, an update to the collected information, a Facebook Lead Ads form, and a team reply that a channel refused or later accepted. Each event goes to your address as it happens, with an optional header your endpoint can check.',
+          a: 'An assistant can report each message, a session opened or closed, a ticket, a reply rated by the customer, an update to the collected information, and a team reply that a channel refused or later accepted. Each event goes to your address as it happens, with an optional header your endpoint can check.',
         },
         {
           q: 'How much does workflow automation cost?',
@@ -477,7 +477,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Ce webhook-uri trimite Fineguide?',
-          a: 'Un asistent poate raporta fiecare mesaj, o sesiune deschisă sau închisă, un tichet, un răspuns evaluat de client, o actualizare a informațiilor colectate, un formular Facebook Lead Ads și un răspuns al echipei refuzat sau acceptat ulterior de un canal. Fiecare eveniment ajunge la adresa ta pe loc, cu un antet opțional pe care îl poate verifica serverul tău.',
+          a: 'Un asistent poate raporta fiecare mesaj, o sesiune deschisă sau închisă, un tichet, un răspuns evaluat de client, o actualizare a informațiilor colectate și un răspuns al echipei refuzat sau acceptat ulterior de un canal. Fiecare eveniment ajunge la adresa ta pe loc, cu un antet opțional pe care îl poate verifica serverul tău.',
         },
         {
           q: 'Cât costă automatizarea fluxurilor?',
@@ -509,7 +509,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Какие вебхуки отправляет Fineguide?',
-          a: 'Ассистент может сообщать о каждом сообщении, открытии или закрытии сессии, тикете, оценке ответа клиентом, обновлении собранных данных, заявке из Facebook Lead Ads и ответе команды, который канал отклонил или позже принял. Каждое событие сразу приходит на ваш адрес, с необязательным заголовком для проверки на вашей стороне.',
+          a: 'Ассистент может сообщать о каждом сообщении, открытии или закрытии сессии, тикете, оценке ответа клиентом, обновлении собранных данных и ответе команды, который канал отклонил или позже принял. Каждое событие сразу приходит на ваш адрес, с необязательным заголовком для проверки на вашей стороне.',
         },
         {
           q: 'Сколько стоит автоматизация?',
@@ -525,7 +525,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'Shared inbox: common questions',
       definitionHeading: 'What is a shared inbox?',
       definition:
-        'A shared inbox is one place where a team reads and answers customer messages from every channel, with each conversation assigned so nobody misses or doubles a reply. Fineguide’s Messages & Inbox brings the website chat, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, amoCRM, Kommo and your own email over IMAP and SMTP into one queue, where AI assistants answer first and hand over to your team. Reading and sending messages and email uses no credits.',
+        'A shared inbox is one place where a team reads and answers customer messages from every channel, with each conversation assigned so nobody misses or doubles a reply. Fineguide’s Messages & Inbox brings the website chat, WhatsApp, Telegram, Instagram, Messenger, Slack, amoCRM, Kommo and your own email over IMAP and SMTP into one queue, where AI assistants answer first and hand over to your team. Reading and sending messages and email uses no credits.',
       items: [
         {
           q: 'What is an omnichannel inbox?',
@@ -536,8 +536,8 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
           a: 'Yes. Any mailbox that offers IMAP and SMTP connects, on your own domain, and replies go out through it, so your sender reputation stays yours. Each mailbox has its own signature, routing rules and reporting.',
         },
         {
-          q: 'Can AI reply to customer emails?',
-          a: 'Yes, mailbox by mailbox, and it stays off until you turn it on. The assistant either leaves a draft for a person to approve or sends the reply itself after a two-minute pause, and stops after three AI replies in one thread; you can change both numbers.',
+          q: 'Can AI help with customer emails?',
+          a: 'Yes, through workflows. Each email that reaches a connected mailbox can start a workflow that classifies it, summarises it or pulls out details such as an order number with AI, then creates a task, adds tags or notifies the right person. Your team writes the reply from the shared inbox, from your own address.',
         },
         {
           q: 'How do I stop two agents answering the same customer?',
@@ -557,7 +557,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'Inbox comun: întrebări frecvente',
       definitionHeading: 'Ce este un inbox comun?',
       definition:
-        'Un inbox comun este locul în care o echipă citește și răspunde la mesajele clienților de pe toate canalele, fiecare conversație având un responsabil, ca nimeni să nu rateze sau să dubleze un răspuns. Mesaje și Inbox de la Fineguide aduce într-o singură coadă chatul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, amoCRM, Kommo și emailul tău prin IMAP și SMTP, unde asistenții AI răspund primii și predau echipei. Citirea și trimiterea mesajelor și a emailurilor nu consumă credite.',
+        'Un inbox comun este locul în care o echipă citește și răspunde la mesajele clienților de pe toate canalele, fiecare conversație având un responsabil, ca nimeni să nu rateze sau să dubleze un răspuns. Mesaje și Inbox de la Fineguide aduce într-o singură coadă chatul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, amoCRM, Kommo și emailul tău prin IMAP și SMTP, unde asistenții AI răspund primii și predau echipei. Citirea și trimiterea mesajelor și a emailurilor nu consumă credite.',
       items: [
         {
           q: 'Ce este un inbox omnicanal?',
@@ -568,8 +568,8 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
           a: 'Da. Se conectează orice căsuță care oferă IMAP și SMTP, pe domeniul tău, iar răspunsurile pleacă prin ea, așa că reputația de expeditor rămâne a ta. Fiecare căsuță are semnătura, regulile de rutare și rapoartele ei.',
         },
         {
-          q: 'Poate AI-ul să răspundă la emailurile clienților?',
-          a: 'Da, pentru fiecare căsuță în parte, și este oprit până îl pornești. Asistentul fie lasă o ciornă pe care o aprobă un om, fie trimite singur răspunsul după o pauză de două minute, și se oprește după trei răspunsuri AI într-o conversație; ambele valori se pot schimba.',
+          q: 'Poate AI-ul să ajute cu emailurile clienților?',
+          a: 'Da, prin workflow-uri. Fiecare email care ajunge într-o căsuță conectată poate porni un workflow care îl clasifică, îl rezumă sau extrage cu AI detalii precum numărul comenzii, apoi creează o sarcină, adaugă etichete sau anunță persoana potrivită. Răspunsul îl scrie echipa ta din inboxul comun, de pe propria ta adresă.',
         },
         {
           q: 'Cum evit ca doi operatori să răspundă aceluiași client?',
@@ -589,7 +589,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'Общий ящик входящих: частые вопросы',
       definitionHeading: 'Что такое общий ящик входящих?',
       definition:
-        'Общий ящик входящих — это единое место, где команда читает и отвечает на сообщения клиентов из всех каналов, а у каждого диалога есть ответственный, чтобы ни один ответ не потерялся и не задвоился. «Сообщения и входящие» Fineguide собирают в одну очередь чат на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, amoCRM, Kommo и вашу почту по IMAP и SMTP; первыми отвечают ИИ-ассистенты и передают диалог команде. Чтение и отправка сообщений и писем не расходуют кредиты.',
+        'Общий ящик входящих — это единое место, где команда читает и отвечает на сообщения клиентов из всех каналов, а у каждого диалога есть ответственный, чтобы ни один ответ не потерялся и не задвоился. «Сообщения и входящие» Fineguide собирают в одну очередь чат на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack, amoCRM, Kommo и вашу почту по IMAP и SMTP; первыми отвечают ИИ-ассистенты и передают диалог команде. Чтение и отправка сообщений и писем не расходуют кредиты.',
       items: [
         {
           q: 'Что такое омниканальный инбокс?',
@@ -600,8 +600,8 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
           a: 'Да. Подключается любой ящик с IMAP и SMTP на вашем домене, и ответы уходят через него, так что репутация отправителя остаётся вашей. У каждого ящика своя подпись, правила маршрутизации и отчёты.',
         },
         {
-          q: 'Может ли ИИ отвечать на письма клиентов?',
-          a: 'Да, для каждого ящика отдельно, и по умолчанию это выключено. Ассистент либо оставляет черновик на одобрение сотруднику, либо сам отправляет ответ после двухминутной паузы и останавливается после трёх ИИ-ответов в одной переписке; оба значения можно изменить.',
+          q: 'Может ли ИИ помочь с письмами клиентов?',
+          a: 'Да, через сценарии. Каждое письмо, пришедшее в подключённый ящик, может запустить сценарий: ИИ классифицирует его, кратко пересказывает или извлекает детали, например номер заказа, а затем сценарий создаёт задачу, ставит метки или уведомляет нужного сотрудника. Ответ пишет ваша команда из общего ящика входящих, с вашего адреса.',
         },
         {
           q: 'Как сделать, чтобы два оператора не отвечали одному клиенту?',

@@ -79,7 +79,7 @@ const solution: Solution = {
           },
           {
             term: 'The reservations mailbox',
-            desc: 'Connect reservations@ and info@ to the shared Inbox. For each mailbox the AI stays off, writes drafts a person approves, or answers on its own after a 2-minute hold, up to 3 replies in one thread.',
+            desc: 'Connect reservations@ and info@ to the shared Inbox. Rules route each new email to the right desk, and a workflow can summarise a booking request with AI and create a task for the person who answers it.',
           },
           {
             term: 'Answers from your own material',
@@ -121,7 +121,7 @@ const solution: Solution = {
           },
           {
             term: 'Email',
-            desc: 'Each mailbox starts with the AI off. Choose drafts a person approves, or replies after a 2-minute hold, up to 3 per thread.',
+            desc: 'Your own mailboxes in the shared Inbox, with routing rules, tags and workflows that start when an email arrives.',
           },
           {
             term: 'Credits',
@@ -140,7 +140,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'AI Assistants',
-            desc: 'Assistants that answer on your website, WhatsApp, Telegram, Instagram, Messenger, Slack and Discord.',
+            desc: 'Assistants that answer on your website, WhatsApp, Telegram, Instagram, Messenger and Slack.',
           },
           {
             path: '/voice-ai',
@@ -248,7 +248,7 @@ const solution: Solution = {
           },
           {
             term: 'Căsuța de rezervări',
-            desc: 'Conectezi reservations@ și info@ la Inbox-ul comun. Pentru fiecare căsuță, AI-ul rămâne oprit, scrie ciorne pe care le aprobă un om sau răspunde singur după o pauză de 2 minute, cel mult 3 răspunsuri într-un fir.',
+            desc: 'Conectezi reservations@ și info@ la Inbox-ul comun. Regulile trimit fiecare email nou la biroul potrivit, iar un workflow poate rezuma cu AI o cerere de rezervare și poate crea o sarcină pentru cine îi răspunde.',
           },
           {
             term: 'Răspunsuri din materialele tale',
@@ -290,7 +290,7 @@ const solution: Solution = {
           },
           {
             term: 'Email',
-            desc: 'Fiecare căsuță pornește cu AI-ul oprit. Alegi ciorne aprobate de un om sau răspunsuri după o pauză de 2 minute, cel mult 3 într-un fir.',
+            desc: 'Propriile tale căsuțe în Inbox-ul comun, cu reguli de direcționare, etichete și workflow-uri care pornesc când sosește un email.',
           },
           {
             term: 'Credite',
@@ -309,7 +309,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'Asistenți AI',
-            desc: 'Asistenți care răspund pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack și Discord.',
+            desc: 'Asistenți care răspund pe site, pe WhatsApp, Telegram, Instagram, Messenger și Slack.',
           },
           {
             path: '/voice-ai',
@@ -417,7 +417,7 @@ const solution: Solution = {
           },
           {
             term: 'Почта бронирования',
-            desc: 'Подключите reservations@ и info@ к общему ящику входящих. Для каждого ящика ИИ выключен, пишет черновики, которые утверждает сотрудник, или отвечает сам после 2-минутной паузы, не больше 3 ответов в одной переписке.',
+            desc: 'Подключите reservations@ и info@ к общему ящику входящих. Правила направляют каждое новое письмо в нужный отдел, а сценарий может кратко пересказать запрос на бронирование с помощью ИИ и создать задачу для того, кто на него ответит.',
           },
           {
             term: 'Ответы по вашим материалам',
@@ -459,7 +459,7 @@ const solution: Solution = {
           },
           {
             term: 'Почта',
-            desc: 'Каждый ящик начинает работу с выключенным ИИ. Выберите черновики, которые утверждает сотрудник, или ответы после 2-минутной паузы, не больше 3 на переписку.',
+            desc: 'Ваши ящики в общем ящике входящих: правила маршрутизации, метки и сценарии, которые запускаются при получении письма.',
           },
           {
             term: 'Кредиты',
@@ -478,7 +478,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'ИИ-ассистенты',
-            desc: 'Ассистенты, которые отвечают на сайте, в WhatsApp, Telegram, Instagram, Messenger, Slack и Discord.',
+            desc: 'Ассистенты, которые отвечают на сайте, в WhatsApp, Telegram, Instagram, Messenger и Slack.',
           },
           {
             path: '/voice-ai',

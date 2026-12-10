@@ -14,7 +14,6 @@ const solution: Solution = {
     '/blog/ai-crm-for-real-estate-agencies/',
     '/blog/session-variables-chat-to-crm-data/',
     '/blog/whatsapp-business-api-ai-assistant/',
-    '/blog/facebook-lead-ads-to-crm/',
     '/blog/ai-phone-assistant-for-small-business/',
   ],
   sources: [
@@ -32,7 +31,7 @@ const solution: Solution = {
     'ai-backoffice-frontend apps/ai-workspace/src/modules/agents/voice/VoicePage.tsx + voiceCatalog.ts (14 languages; greet returning callers by name; transfer to your team; callback requests) and ai-backoffice-api voice.service.ts createCallbackTask, resolvePersona (first name); telephony campaigns OUTREACH | SURVEY | PROMOTION (as verified in call-center.ts)',
     'ai-backoffice-frontend apps/ai-workspace/src/modules/inbox/RulesPage.tsx (sender / subject / mailbox -> assign, department, tag)',
     'ai-backoffice-frontend apps/ai-workspace/src/modules/agents/actions/ActionsPage.tsx + CurlForm.tsx (assistant actions: HTTP calls built from a cURL command, secrets)',
-    'Known channel facts (BRIEF2.md, checked 2026-11-25): website widget, WhatsApp, Telegram (bot or user account), Instagram, Messenger, Slack, Discord, inside amoCRM and Kommo; phone over SIP in 14 languages',
+    'Known channel facts (BRIEF2.md, checked 2026-11-25): website widget, WhatsApp, Telegram (bot or user account), Instagram, Messenger, Slack, inside amoCRM and Kommo; phone over SIP in 14 languages',
     'ai-fineguide-landing public/llms.txt (CRM: custom fields, import from CSV / TSV / XLS / XLSX, duplicate review where a person confirms every merge, two-way Google Calendar sync; credits: AI reply 1 credit, CRM uses none, AI phone calls 10 credits a minute; free plan 200 credits) + src/i18n/{ro,ru}.ts terms (lead-uri, oportunitate, sarcină; лиды, сделка, задача)',
   ],
   copy: {
@@ -65,8 +64,8 @@ const solution: Solution = {
             desc: 'A buyer writes at 22:00 about a two-room flat. The assistant answers from your listings, asks for deal type, budget, area and a phone number, and saves the contact with those fields filled in and a follow-up task on your board. On paid plans, a workflow then opens a deal and a Viewing task for the agent, due the next day.',
           },
           {
-            term: 'Ad leads land in the pipeline',
-            desc: 'Every Facebook Lead Ads form sent from your page becomes a CRM deal with all the answers, and the person becomes a contact. The same assistant replies to Messenger and Instagram messages and to comments under your posts, so people who click an ad get an answer, not a wait.',
+            term: 'Ad clicks get an answer, then a deal',
+            desc: 'The assistant replies to Messenger and Instagram messages and to comments under your posts, so people who click an ad get an answer, not a wait. It asks for the budget, area and timing, saves them on the person’s contact, and a workflow can open a deal in your pipeline.',
           },
           {
             term: 'Calls to the office are answered',
@@ -112,7 +111,7 @@ const solution: Solution = {
         items: [
           {
             term: 'Channels',
-            desc: 'Website chat, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, inside amoCRM and Kommo, email over IMAP and SMTP, and phone calls over SIP.',
+            desc: 'Website chat, WhatsApp, Telegram, Instagram, Messenger, Slack, inside amoCRM and Kommo, email over IMAP and SMTP, and phone calls over SIP.',
           },
           {
             term: 'Languages',
@@ -124,7 +123,7 @@ const solution: Solution = {
           },
           {
             term: 'Integrations',
-            desc: 'Facebook Lead Ads, Google Calendar, amoCRM, Kommo, n8n, and assistant actions that call your own systems over HTTP.',
+            desc: 'Google Calendar, amoCRM, Kommo, n8n, webhooks, and assistant actions that call your own systems over HTTP.',
           },
           {
             term: 'Plans',
@@ -240,8 +239,8 @@ const solution: Solution = {
             desc: 'Un cumpărător scrie la 22:00 despre un apartament cu două camere. Asistentul răspunde din anunțurile tale, întreabă de tipul tranzacției, buget, zonă și un număr de telefon și salvează contactul cu aceste câmpuri completate, plus o sarcină de follow-up pe tablă. Pe planurile plătite, un workflow deschide apoi o oportunitate și o sarcină de tip Vizionare pentru agent, cu termen a doua zi.',
           },
           {
-            term: 'Lead-urile din reclame ajung în pâlnie',
-            desc: 'Fiecare formular Facebook Lead Ads trimis de pe pagina ta devine o oportunitate în CRM, cu toate răspunsurile, iar persoana devine contact. Același asistent răspunde la mesajele din Messenger și Instagram și la comentariile de sub postări, așa că cine dă clic pe o reclamă primește un răspuns, nu o așteptare.',
+            term: 'Un clic pe reclamă primește răspuns, apoi o oportunitate',
+            desc: 'Asistentul răspunde la mesajele din Messenger și Instagram și la comentariile de sub postări, așa că cine dă clic pe o reclamă primește un răspuns, nu o așteptare. Întreabă de buget, zonă și termen, le salvează pe contactul persoanei, iar un workflow poate deschide o oportunitate în pâlnia ta.',
           },
           {
             term: 'Apelurile către birou primesc răspuns',
@@ -287,7 +286,7 @@ const solution: Solution = {
         items: [
           {
             term: 'Canale',
-            desc: 'Chatul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, în amoCRM și Kommo, emailul prin IMAP și SMTP și apelurile telefonice prin SIP.',
+            desc: 'Chatul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, în amoCRM și Kommo, emailul prin IMAP și SMTP și apelurile telefonice prin SIP.',
           },
           {
             term: 'Limbi',
@@ -299,7 +298,7 @@ const solution: Solution = {
           },
           {
             term: 'Integrări',
-            desc: 'Facebook Lead Ads, Google Calendar, amoCRM, Kommo, n8n și acțiuni ale asistentului care apelează propriile tale sisteme prin HTTP.',
+            desc: 'Google Calendar, amoCRM, Kommo, n8n, webhook-uri și acțiuni ale asistentului care apelează propriile tale sisteme prin HTTP.',
           },
           {
             term: 'Planuri',
@@ -415,8 +414,8 @@ const solution: Solution = {
             desc: 'Покупатель пишет в 22:00 о двухкомнатной квартире. Ассистент отвечает по вашим объектам, спрашивает тип сделки, бюджет, район и телефон и сохраняет контакт с заполненными полями и задачей на повторный контакт на доске. На платных тарифах сценарий затем создаёт сделку и задачу «Показ» для агента на следующий день.',
           },
           {
-            term: 'Лиды из рекламы сразу в воронке',
-            desc: 'Каждая заявка из формы Facebook Lead Ads с вашей страницы становится сделкой в CRM со всеми ответами, а человек становится контактом. Тот же ассистент отвечает на сообщения в Messenger и Instagram и на комментарии под постами, поэтому тот, кто кликнул по рекламе, сразу получает ответ.',
+            term: 'Клик по рекламе получает ответ, а затем сделку',
+            desc: 'Ассистент отвечает на сообщения в Messenger и Instagram и на комментарии под постами, поэтому тот, кто кликнул по рекламе, сразу получает ответ. Он спрашивает о бюджете, районе и сроках, сохраняет их в контакте, а сценарий может открыть сделку в вашей воронке.',
           },
           {
             term: 'Звонки в офис не остаются без ответа',
@@ -462,7 +461,7 @@ const solution: Solution = {
         items: [
           {
             term: 'Каналы',
-            desc: 'Чат на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, внутри amoCRM и Kommo, почта по IMAP и SMTP и телефонные звонки по SIP.',
+            desc: 'Чат на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack, внутри amoCRM и Kommo, почта по IMAP и SMTP и телефонные звонки по SIP.',
           },
           {
             term: 'Языки',
@@ -474,7 +473,7 @@ const solution: Solution = {
           },
           {
             term: 'Интеграции',
-            desc: 'Facebook Lead Ads, Google Календарь, amoCRM, Kommo, n8n и действия ассистента, которые обращаются к вашим системам по HTTP.',
+            desc: 'Google Календарь, amoCRM, Kommo, n8n, вебхуки и действия ассистента, которые обращаются к вашим системам по HTTP.',
           },
           {
             term: 'Тарифы',

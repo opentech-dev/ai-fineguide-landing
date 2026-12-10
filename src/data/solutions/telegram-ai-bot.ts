@@ -117,7 +117,7 @@ const solution: Solution = {
           },
           {
             term: 'Same assistant elsewhere',
-            desc: 'The assistant that answers on Telegram can also answer in your website chat widget, on WhatsApp, Instagram, Messenger, Slack and Discord, from the same knowledge.',
+            desc: 'The assistant that answers on Telegram can also answer in your website chat widget, on WhatsApp, Instagram, Messenger and Slack, from the same knowledge.',
           },
           {
             term: 'Plans and credits',
@@ -279,7 +279,7 @@ const solution: Solution = {
           },
           {
             term: 'Același asistent și în alte canale',
-            desc: 'Asistentul de pe Telegram poate răspunde și în chatul de pe site, pe WhatsApp, Instagram, Messenger, Slack și Discord, din aceleași cunoștințe.',
+            desc: 'Asistentul de pe Telegram poate răspunde și în chatul de pe site, pe WhatsApp, Instagram, Messenger și Slack, din aceleași cunoștințe.',
           },
           {
             term: 'Planuri și credite',
@@ -441,7 +441,7 @@ const solution: Solution = {
           },
           {
             term: 'Тот же ассистент в других каналах',
-            desc: 'Ассистент из Telegram может отвечать и в чате на сайте, в WhatsApp, Instagram, Messenger, Slack и Discord по той же базе знаний.',
+            desc: 'Ассистент из Telegram может отвечать и в чате на сайте, в WhatsApp, Instagram, Messenger и Slack по той же базе знаний.',
           },
           {
             term: 'Тарифы и кредиты',

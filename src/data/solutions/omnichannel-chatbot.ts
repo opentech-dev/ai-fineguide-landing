@@ -37,7 +37,7 @@ const solution: Solution = {
       definition: {
         heading: 'What is an omnichannel chatbot?',
         body:
-          'An omnichannel chatbot is one AI assistant that answers customers on every channel a business uses and keeps one conversation history per customer, so whoever takes over sees everything said before. Fineguide’s omnichannel AI chatbot answers on website chat, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, JivoChat, email and live phone calls, from the same knowledge and rules. Every conversation lands in one team inbox and on one CRM contact, and the assistant hands over to a person when the customer asks or one of your rules says so.',
+          'An omnichannel chatbot is one AI assistant that answers customers on every channel a business uses and keeps one conversation history per customer, so whoever takes over sees everything said before. Fineguide’s omnichannel AI chatbot answers on website chat, WhatsApp, Telegram, Instagram, Messenger, Slack, JivoChat, email and live phone calls, from the same knowledge and rules. Every conversation lands in one team inbox and on one CRM contact, and the assistant hands over to a person when the customer asks or one of your rules says so.',
       },
       capabilities: {
         eyebrow: 'What it does',
@@ -46,12 +46,12 @@ const solution: Solution = {
           'You give one assistant its knowledge, tone and rules, then connect channels one by one. Each channel adds a door, not another bot to maintain.',
         items: [
           {
-            term: 'Nine chat channels',
-            desc: 'The website chat widget, WhatsApp (through the official WhatsApp Business Platform), Telegram as a bot or as your own user account, Instagram, Messenger, Slack and Discord, and inside JivoChat, amoCRM and Kommo.',
+            term: 'Eight chat channels',
+            desc: 'The website chat widget, WhatsApp (through the official WhatsApp Business Platform), Telegram as a bot or as your own user account, Instagram, Messenger and Slack, and inside JivoChat, amoCRM and Kommo.',
           },
           {
             term: 'Email, mailbox by mailbox',
-            desc: 'Connect your own mailboxes over IMAP and SMTP. Each mailbox starts human-only; switch it to drafts a person approves, or replies the assistant sends after a short hold, and it steps back once a teammate replies.',
+            desc: 'Connect your own mailboxes over IMAP and SMTP. Emails land in the shared inbox beside the chats, rules route them, and workflows can classify or summarise each one with AI before a teammate replies.',
           },
           {
             term: 'The same assistant on the phone',
@@ -105,10 +105,10 @@ const solution: Solution = {
         eyebrow: 'Facts',
         heading: 'In numbers and names.',
         items: [
-          { term: 'Channels', desc: '9 chat channels (website chat, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, JivoChat, and amoCRM/Kommo), your own email over IMAP and SMTP, and phone calls over SIP.' },
+          { term: 'Channels', desc: '8 chat channels (website chat, WhatsApp, Telegram, Instagram, Messenger, Slack, JivoChat, and amoCRM/Kommo), your own email over IMAP and SMTP, and phone calls over SIP.' },
           { term: 'Languages', desc: 'The chat widget’s interface in 24 languages; AI phone calls in 14. The assistant answers in the language the customer writes in.' },
           { term: 'Telegram', desc: '2 ways to connect: a bot, or your own user account, which can answer private messages and, in groups, only when tagged.' },
-          { term: 'Email safeguards', desc: 'Human only by default; drafts or automatic replies per mailbox, a hold of 2 minutes before sending by default, and a person takes over after 3 AI replies in one thread by default.' },
+          { term: 'Email in the same inbox', desc: 'Your own mailboxes over IMAP and SMTP, with routing rules, tags, notes and workflows that start when an email arrives; your team replies from your own address.' },
           { term: 'Integrations', desc: 'Zendesk and Help Scout for support requests, n8n and workflows for everything else, and webhooks on every message.' },
           { term: 'Plans', desc: 'Start on the free plan with 200 credits and no card. Each AI reply is 1 credit; your team’s replies and reading or sending email use none.' },
         ],
@@ -121,7 +121,7 @@ const solution: Solution = {
         items: [
           {
             term: 'Support suites: Intercom and Zendesk',
-            desc: 'Mature help desks whose AI agents answer on chat, email, messaging apps and voice. Fineguide adds a sales CRM, Discord and JivoChat, and AI calls over your own phone system, all on the same record.',
+            desc: 'Mature help desks whose AI agents answer on chat, email, messaging apps and voice. Fineguide adds a sales CRM and JivoChat, and AI calls over your own phone system, all on the same record.',
             path: '/compare/intercom',
             label: 'Fineguide vs Intercom',
           },
@@ -149,7 +149,7 @@ const solution: Solution = {
         eyebrow: 'Related',
         heading: 'Every channel, one page each',
         links: [
-          { path: '/messages', label: 'Messages & Inbox', desc: 'One team inbox for nine chat channels and your own email.' },
+          { path: '/messages', label: 'Messages & Inbox', desc: 'One team inbox for eight chat channels and your own email.' },
           { path: '/website-ai-chatbot', label: 'Website AI chatbot', desc: 'The chat on your site: styles, languages, voice and leads.' },
           { path: '/whatsapp-ai-chatbot', label: 'WhatsApp AI chatbot', desc: 'An AI agent on the official WhatsApp Business Platform.' },
           { path: '/telegram-ai-bot', label: 'Telegram AI bot', desc: 'A bot or your own Telegram account, answering with AI.' },
@@ -211,7 +211,7 @@ const solution: Solution = {
       definition: {
         heading: 'Ce este un chatbot omnicanal?',
         body:
-          'Un chatbot omnicanal este un singur asistent AI care răspunde clienților pe fiecare canal folosit de firmă și păstrează un singur istoric de conversație pentru fiecare client, astfel încât cine preia vede tot ce s-a spus înainte. Chatbotul AI omnicanal Fineguide răspunde în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, JivoChat, pe email și la apeluri telefonice în direct, din aceleași cunoștințe și după aceleași reguli. Fiecare conversație ajunge într-un singur inbox de echipă și pe un singur contact din CRM, iar asistentul predă conversația unui om când clientul o cere sau când una dintre regulile tale o spune.',
+          'Un chatbot omnicanal este un singur asistent AI care răspunde clienților pe fiecare canal folosit de firmă și păstrează un singur istoric de conversație pentru fiecare client, astfel încât cine preia vede tot ce s-a spus înainte. Chatbotul AI omnicanal Fineguide răspunde în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack, JivoChat, pe email și la apeluri telefonice în direct, din aceleași cunoștințe și după aceleași reguli. Fiecare conversație ajunge într-un singur inbox de echipă și pe un singur contact din CRM, iar asistentul predă conversația unui om când clientul o cere sau când una dintre regulile tale o spune.',
       },
       capabilities: {
         eyebrow: 'Ce face',
@@ -219,8 +219,8 @@ const solution: Solution = {
         body:
           'Îi dai unui singur asistent cunoștințele, tonul și regulile, apoi conectezi canalele pe rând. Fiecare canal adaugă o ușă, nu încă un bot de întreținut.',
         items: [
-          { term: 'Nouă canale de chat', desc: 'Widgetul de chat de pe site, WhatsApp (prin platforma oficială WhatsApp Business), Telegram ca bot sau ca propriul cont de utilizator, Instagram, Messenger, Slack și Discord, plus direct în JivoChat, amoCRM și Kommo.' },
-          { term: 'Email, căsuță cu căsuță', desc: 'Conectezi propriile căsuțe prin IMAP și SMTP. Fiecare căsuță pornește doar cu oameni; o treci pe ciorne aprobate de un om sau pe răspunsuri trimise de asistent după o scurtă așteptare, iar asistentul se retrage când răspunde un coleg.' },
+          { term: 'Opt canale de chat', desc: 'Widgetul de chat de pe site, WhatsApp (prin platforma oficială WhatsApp Business), Telegram ca bot sau ca propriul cont de utilizator, Instagram, Messenger și Slack, plus direct în JivoChat, amoCRM și Kommo.' },
+          { term: 'Email, căsuță cu căsuță', desc: 'Conectezi propriile căsuțe prin IMAP și SMTP. Emailurile ajung în inboxul comun lângă chaturi, regulile le direcționează, iar workflow-urile pot clasifica sau rezuma fiecare email cu AI înainte să răspundă un coleg.' },
           { term: 'Același asistent la telefon', desc: 'Asistenții pe care îi folosești în chat răspund și la apeluri și sună prin propria ta centrală telefonică (SIP), în 14 limbi, iar fiecare apel rămâne ca transcriere în istoricul conversației.' },
           { term: 'Un client, o singură fișă', desc: 'Primul mesaj pe WhatsApp, Telegram sau alt canal creează un contact în CRM; când aceeași persoană scrie din nou, ajunge la același contact. Chaturile, emailurile și apelurile stau împreună pe fișa clientului.' },
           { term: 'Preluare de către echipă', desc: 'Conversația ajunge la un om când clientul cere asta, în română, rusă sau engleză, ori când se potrivește cu o situație descrisă de tine. Asistentul se oprește, iar operatorul răspunde pe același canal, din Mesaje.' },
@@ -255,10 +255,10 @@ const solution: Solution = {
         eyebrow: 'Date',
         heading: 'În cifre și nume.',
         items: [
-          { term: 'Canale', desc: '9 canale de chat (chat pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, JivoChat și amoCRM/Kommo), emailul tău prin IMAP și SMTP și apeluri telefonice prin SIP.' },
+          { term: 'Canale', desc: '8 canale de chat (chat pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, JivoChat și amoCRM/Kommo), emailul tău prin IMAP și SMTP și apeluri telefonice prin SIP.' },
           { term: 'Limbi', desc: 'Interfața widgetului de chat în 24 de limbi; apeluri AI în 14. Asistentul răspunde în limba în care scrie clientul.' },
           { term: 'Telegram', desc: '2 moduri de conectare: un bot sau propriul cont de utilizator, care poate răspunde la mesaje private și, în grupuri, doar când e menționat.' },
-          { term: 'Protecții pe email', desc: 'Implicit doar oameni; ciorne sau răspunsuri automate pentru fiecare căsuță, o așteptare implicită de 2 minute înainte de trimitere, iar după 3 răspunsuri AI într-o conversație preia un om (implicit).' },
+          { term: 'Emailul în același inbox', desc: 'Propriile căsuțe prin IMAP și SMTP, cu reguli de direcționare, etichete, notițe și workflow-uri care pornesc când sosește un email; echipa răspunde de pe adresa ta.' },
           { term: 'Integrări', desc: 'Zendesk și Help Scout pentru cererile de suport, n8n și fluxuri de lucru pentru rest, plus webhook-uri la fiecare mesaj.' },
           { term: 'Planuri', desc: 'Începi pe planul gratuit cu 200 de credite, fără card. Fiecare răspuns AI costă 1 credit; răspunsurile echipei și citirea sau trimiterea emailurilor nu consumă credite.' },
         ],
@@ -269,7 +269,7 @@ const solution: Solution = {
         body:
           'Firmele aleg de obicei între o suită de suport, o unealtă de chat live și un CRM construit în jurul mesageriei. Iată cum diferă, după funcții, cu link spre comparațiile complete, cu surse.',
         items: [
-          { term: 'Suite de suport: Intercom și Zendesk', desc: 'Helpdesk-uri mature ai căror agenți AI răspund pe chat, email, mesagerie și voce. Fineguide adaugă un CRM de vânzări, Discord și JivoChat, plus apeluri AI prin propria ta centrală, toate pe aceeași fișă.', path: '/compare/intercom', label: 'Fineguide vs Intercom' },
+          { term: 'Suite de suport: Intercom și Zendesk', desc: 'Helpdesk-uri mature ai căror agenți AI răspund pe chat, email, mesagerie și voce. Fineguide adaugă un CRM de vânzări și JivoChat, plus apeluri AI prin propria ta centrală, toate pe aceeași fișă.', path: '/compare/intercom', label: 'Fineguide vs Intercom' },
           { term: 'Unelte de chat live: Tidio și JivoChat', desc: 'Chat pe site și aplicații de mesagerie într-un singur inbox, cu un agent AI. Asistentul Fineguide răspunde și la apeluri în direct prin propria ta centrală, cu un CRM de vânzări pe aceeași fișă.', path: '/compare/tidio', label: 'Fineguide vs Tidio' },
           { term: 'CRM-uri pentru mesagerie: Kommo și amoCRM', desc: 'Pipeline-uri de vânzări alimentate din WhatsApp, Instagram și Telegram, cu agenți AI care răspund la mesajele primite. Asistenții Fineguide pot lucra și în interiorul lor, și preiau apeluri.', path: '/compare/kommo-amocrm', label: 'Fineguide vs Kommo și amoCRM' },
           { term: 'Toată categoria, alături', desc: 'Fineguide, Freshdesk, Intercom, JivoChat, Kommo, respond.io, Tidio, Trengo și Zendesk, fiecare cu ce spun paginile lui oficiale că face.', path: '/best/omnichannel-chatbot-platforms', label: 'Cele mai bune platforme de chatbot omnicanal' },
@@ -279,7 +279,7 @@ const solution: Solution = {
         eyebrow: 'Legate',
         heading: 'Fiecare canal, pe pagina lui',
         links: [
-          { path: '/messages', label: 'Mesaje și Inbox', desc: 'Un singur inbox de echipă pentru nouă canale de chat și emailul tău.' },
+          { path: '/messages', label: 'Mesaje și Inbox', desc: 'Un singur inbox de echipă pentru opt canale de chat și emailul tău.' },
           { path: '/website-ai-chatbot', label: 'Chatbot AI pentru site', desc: 'Chatul de pe site: stiluri, limbi, voce și lead-uri.' },
           { path: '/whatsapp-ai-chatbot', label: 'Chatbot AI pentru WhatsApp', desc: 'Un agent AI pe platforma oficială WhatsApp Business.' },
           { path: '/telegram-ai-bot', label: 'Bot AI pentru Telegram', desc: 'Un bot sau propriul cont Telegram, care răspunde cu AI.' },
@@ -320,7 +320,7 @@ const solution: Solution = {
       definition: {
         heading: 'Что такое омниканальный чат-бот?',
         body:
-          'Омниканальный чат-бот — это один ИИ-ассистент, который отвечает клиентам во всех каналах компании и ведёт одну историю диалога на клиента, так что тот, кто подключается, видит всё сказанное раньше. Омниканальный ИИ-чат-бот Fineguide отвечает в чате на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, JivoChat, почте и на живых звонках — по одним материалам и правилам. Каждый диалог попадает в общий inbox команды и в одну карточку контакта в CRM, а ассистент передаёт разговор человеку, когда клиент просит или срабатывает ваше правило.',
+          'Омниканальный чат-бот — это один ИИ-ассистент, который отвечает клиентам во всех каналах компании и ведёт одну историю диалога на клиента, так что тот, кто подключается, видит всё сказанное раньше. Омниканальный ИИ-чат-бот Fineguide отвечает в чате на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack, JivoChat, почте и на живых звонках — по одним материалам и правилам. Каждый диалог попадает в общий inbox команды и в одну карточку контакта в CRM, а ассистент передаёт разговор человеку, когда клиент просит или срабатывает ваше правило.',
       },
       capabilities: {
         eyebrow: 'Что умеет',
@@ -328,8 +328,8 @@ const solution: Solution = {
         body:
           'Вы задаёте одному ассистенту знания, тон и правила, а потом подключаете каналы по одному. Каждый канал — это новая дверь, а не ещё один бот, которого нужно поддерживать.',
         items: [
-          { term: 'Девять чат-каналов', desc: 'Чат-виджет на сайте, WhatsApp (через официальную платформу WhatsApp Business), Telegram — бот или ваш собственный аккаунт, Instagram, Messenger, Slack и Discord, а также внутри JivoChat, amoCRM и Kommo.' },
-          { term: 'Почта — по каждому ящику', desc: 'Подключите свои ящики по IMAP и SMTP. Каждый ящик сначала только для людей; переключите его на черновики, которые одобряет сотрудник, или на ответы ассистента после короткой паузы — ассистент отступает, как только отвечает коллега.' },
+          { term: 'Восемь чат-каналов', desc: 'Чат-виджет на сайте, WhatsApp (через официальную платформу WhatsApp Business), Telegram — бот или ваш собственный аккаунт, Instagram, Messenger и Slack, а также внутри JivoChat, amoCRM и Kommo.' },
+          { term: 'Почта — по каждому ящику', desc: 'Подключите свои ящики по IMAP и SMTP. Письма попадают в общий ящик входящих рядом с чатами, правила их распределяют, а сценарии могут классифицировать или кратко пересказать каждое письмо с помощью ИИ до ответа коллеги.' },
           { term: 'Тот же ассистент на телефоне', desc: 'Ассистенты, которые работают в чатах, принимают и совершают звонки через вашу телефонию (SIP) на 14 языках, и каждый звонок сохраняется расшифровкой в истории диалога.' },
           { term: 'Один клиент — одна карточка', desc: 'Первое сообщение в WhatsApp, Telegram или другом канале создаёт контакт в CRM; когда человек пишет снова, сообщение попадает к тому же контакту. Чаты, письма и звонки — вместе в карточке клиента.' },
           { term: 'Передача команде', desc: 'Диалог уходит к человеку, когда клиент просит об этом — по-русски, по-румынски или по-английски — или когда разговор подходит под описанную вами ситуацию. Ассистент замолкает, а оператор отвечает в том же канале из раздела «Сообщения».' },
@@ -364,10 +364,10 @@ const solution: Solution = {
         eyebrow: 'Факты',
         heading: 'В цифрах и названиях.',
         items: [
-          { term: 'Каналы', desc: '9 чат-каналов (чат на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, JivoChat и amoCRM/Kommo), ваша почта по IMAP и SMTP и звонки по SIP.' },
+          { term: 'Каналы', desc: '8 чат-каналов (чат на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack, JivoChat и amoCRM/Kommo), ваша почта по IMAP и SMTP и звонки по SIP.' },
           { term: 'Языки', desc: 'Интерфейс чат-виджета на 24 языках; ИИ-звонки на 14. Ассистент отвечает на языке клиента.' },
           { term: 'Telegram', desc: '2 способа подключения: бот или ваш собственный аккаунт, который может отвечать в личных сообщениях, а в группах — только когда его упомянули.' },
-          { term: 'Защита в почте', desc: 'По умолчанию только люди; черновики или автоответы для каждого ящика, пауза 2 минуты перед отправкой по умолчанию, а после 3 ответов ИИ в одной переписке подключается человек (по умолчанию).' },
+          { term: 'Почта в том же ящике', desc: 'Ваши ящики по IMAP и SMTP: правила маршрутизации, метки, заметки и сценарии, которые запускаются при получении письма; команда отвечает с вашего адреса.' },
           { term: 'Интеграции', desc: 'Zendesk и Help Scout для обращений в поддержку, n8n и сценарии для всего остального, вебхуки на каждое сообщение.' },
           { term: 'Тарифы', desc: 'Начните с бесплатного тарифа: 200 кредитов, без карты. Каждый ответ ИИ — 1 кредит; ответы команды, чтение и отправка писем кредиты не расходуют.' },
         ],
@@ -378,7 +378,7 @@ const solution: Solution = {
         body:
           'Обычно выбирают между пакетом для поддержки, сервисом онлайн-чата и CRM для продаж в мессенджерах. Вот чем они отличаются по возможностям, со ссылками на полные сравнения с источниками.',
         items: [
-          { term: 'Пакеты для поддержки: Intercom и Zendesk', desc: 'Зрелые хелпдески, чьи ИИ-агенты отвечают в чате, почте, мессенджерах и голосом. Fineguide добавляет CRM для продаж, Discord и JivoChat и ИИ-звонки через вашу телефонию — всё в той же карточке.', path: '/compare/intercom', label: 'Fineguide и Intercom' },
+          { term: 'Пакеты для поддержки: Intercom и Zendesk', desc: 'Зрелые хелпдески, чьи ИИ-агенты отвечают в чате, почте, мессенджерах и голосом. Fineguide добавляет CRM для продаж и JivoChat и ИИ-звонки через вашу телефонию — всё в той же карточке.', path: '/compare/intercom', label: 'Fineguide и Intercom' },
           { term: 'Онлайн-чаты: Tidio и JivoChat', desc: 'Чат на сайте и мессенджеры в одном inbox, с ИИ-агентом. Ассистент Fineguide отвечает ещё и на живых звонках через вашу телефонию, а CRM для продаж — в той же карточке.', path: '/compare/tidio', label: 'Fineguide и Tidio' },
           { term: 'CRM для мессенджеров: Kommo и amoCRM', desc: 'Воронки продаж из WhatsApp, Instagram и Telegram с ИИ-агентами, отвечающими на входящие. Ассистенты Fineguide могут работать и внутри них, и принимают звонки.', path: '/compare/kommo-amocrm', label: 'Fineguide и Kommo с amoCRM' },
           { term: 'Вся категория рядом', desc: 'Fineguide, Freshdesk, Intercom, JivoChat, Kommo, respond.io, Tidio, Trengo и Zendesk — у каждого то, что о нём говорят его собственные страницы.', path: '/best/omnichannel-chatbot-platforms', label: 'Лучшие омниканальные платформы чат-ботов' },
@@ -388,7 +388,7 @@ const solution: Solution = {
         eyebrow: 'По теме',
         heading: 'Каждый канал — на своей странице',
         links: [
-          { path: '/messages', label: 'Сообщения и Inbox', desc: 'Общий inbox команды для девяти чат-каналов и вашей почты.' },
+          { path: '/messages', label: 'Сообщения и Inbox', desc: 'Общий inbox команды для восьми чат-каналов и вашей почты.' },
           { path: '/website-ai-chatbot', label: 'ИИ-чат-бот для сайта', desc: 'Чат на вашем сайте: стили, языки, голос и лиды.' },
           { path: '/whatsapp-ai-chatbot', label: 'ИИ-чат-бот для WhatsApp', desc: 'ИИ-агент на официальной платформе WhatsApp Business.' },
           { path: '/telegram-ai-bot', label: 'ИИ-бот для Telegram', desc: 'Бот или ваш собственный аккаунт Telegram, отвечающий с помощью ИИ.' },

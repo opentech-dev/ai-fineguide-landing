@@ -157,11 +157,11 @@ export const copy = {
           refs: ['fg:fg-voice-qa', 'fg:fg-llms', 'aircall:scoring'],
         },
         {
-          text: 'A CRM and a team inbox on the same record. Contacts, companies, deals and tasks live in Fineguide, next to one team inbox for nine chat channels and your own email. Aircall and Talkdesk connect to CRMs such as HubSpot and Salesforce.',
+          text: 'A CRM and a team inbox on the same record. Contacts, companies, deals and tasks live in Fineguide, next to one team inbox for eight chat channels and your own email. Aircall and Talkdesk connect to CRMs such as HubSpot and Salesforce.',
           refs: ['fg:fg-crm', 'fg:fg-messages', 'aircall:voice-agent', 'talkdesk:integrations'],
         },
         {
-          text: 'One assistant on every channel. The assistant that answers the phone also answers in the website chat widget, on WhatsApp, Telegram, Instagram, Messenger, Slack and Discord, and inside JivoChat, amoCRM and Kommo, from the same knowledge. Aircall’s AI Messaging Agents cover SMS and WhatsApp.',
+          text: 'One assistant on every channel. The assistant that answers the phone also answers in the website chat widget, on WhatsApp, Telegram, Instagram, Messenger and Slack, and inside JivoChat, amoCRM and Kommo, from the same knowledge. Aircall’s AI Messaging Agents cover SMS and WhatsApp.',
           refs: ['fg:fg-assistants', 'fg:fg-llms', 'aircall:plans'],
         },
         {
@@ -288,11 +288,11 @@ export const copy = {
           refs: ['fg:fg-voice-qa', 'fg:fg-llms', 'aircall:scoring'],
         },
         {
-          text: 'CRM și inbox de echipă pe aceeași fișă. Contactele, companiile, tranzacțiile și sarcinile sunt în Fineguide, lângă un singur inbox de echipă pentru nouă canale de chat și emailul tău. Aircall și Talkdesk se conectează la CRM-uri precum HubSpot și Salesforce.',
+          text: 'CRM și inbox de echipă pe aceeași fișă. Contactele, companiile, tranzacțiile și sarcinile sunt în Fineguide, lângă un singur inbox de echipă pentru opt canale de chat și emailul tău. Aircall și Talkdesk se conectează la CRM-uri precum HubSpot și Salesforce.',
           refs: ['fg:fg-crm', 'fg:fg-messages', 'aircall:voice-agent', 'talkdesk:integrations'],
         },
         {
-          text: 'Același asistent pe toate canalele. Asistentul care răspunde la telefon răspunde și în widgetul de chat de pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack și Discord, precum și în JivoChat, amoCRM și Kommo, din aceleași cunoștințe. AI Messaging Agents de la Aircall acoperă SMS și WhatsApp.',
+          text: 'Același asistent pe toate canalele. Asistentul care răspunde la telefon răspunde și în widgetul de chat de pe site, pe WhatsApp, Telegram, Instagram, Messenger și Slack, precum și în JivoChat, amoCRM și Kommo, din aceleași cunoștințe. AI Messaging Agents de la Aircall acoperă SMS și WhatsApp.',
           refs: ['fg:fg-assistants', 'fg:fg-llms', 'aircall:plans'],
         },
         {
@@ -419,11 +419,11 @@ export const copy = {
           refs: ['fg:fg-voice-qa', 'fg:fg-llms', 'aircall:scoring'],
         },
         {
-          text: 'CRM и общий inbox в одной карточке. Контакты, компании, сделки и задачи ведутся в Fineguide, рядом с общим inbox команды для девяти чат-каналов и вашей почты. Aircall и Talkdesk подключаются к внешним CRM, например HubSpot и Salesforce.',
+          text: 'CRM и общий inbox в одной карточке. Контакты, компании, сделки и задачи ведутся в Fineguide, рядом с общим inbox команды для восьми чат-каналов и вашей почты. Aircall и Talkdesk подключаются к внешним CRM, например HubSpot и Salesforce.',
           refs: ['fg:fg-crm', 'fg:fg-messages', 'aircall:voice-agent', 'talkdesk:integrations'],
         },
         {
-          text: 'Один ассистент во всех каналах. Ассистент, который отвечает по телефону, отвечает и в чат-виджете на сайте, в WhatsApp, Telegram, Instagram, Messenger, Slack и Discord, а также внутри JivoChat, amoCRM и Kommo, по тем же материалам. AI Messaging Agents от Aircall работают в SMS и WhatsApp.',
+          text: 'Один ассистент во всех каналах. Ассистент, который отвечает по телефону, отвечает и в чат-виджете на сайте, в WhatsApp, Telegram, Instagram, Messenger и Slack, а также внутри JivoChat, amoCRM и Kommo, по тем же материалам. AI Messaging Agents от Aircall работают в SMS и WhatsApp.',
           refs: ['fg:fg-assistants', 'fg:fg-llms', 'aircall:plans'],
         },
         {

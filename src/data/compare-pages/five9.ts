@@ -94,7 +94,7 @@ export const copy = {
       items: [
         { text: 'AI voice agents on the phone system you already have. Fineguide’s assistants answer and place live calls over your own SIP account or trunk in 14 languages, greet known callers by first name from the CRM, transfer to your team on request and save callback requests as CRM tasks. Your numbers and carrier minutes stay with your carrier.', refs: ['fg:fg-voice-ai', 'fg:fg-call-center'] },
         { text: 'A CRM built in, not integrated. Contacts, companies, deals on a board or a table, tasks and sales reports sit on the same record as every call transcript, chat and email.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
-        { text: 'The same assistant on chat. It answers in the website widget, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord and JivoChat, and inside amoCRM and Kommo, with a team inbox for chat and your own email.', refs: ['fg:fg-assistants', 'fg:fg-messages'] },
+        { text: 'The same assistant on chat. It answers in the website widget, WhatsApp, Telegram, Instagram, Messenger, Slack and JivoChat, and inside amoCRM and Kommo, with a team inbox for chat and your own email.', refs: ['fg:fg-assistants', 'fg:fg-messages'] },
         { text: 'Call scoring per department. Voice QA scores recorded calls, uploaded, posted through the API or delivered from a connected phone system or the Fineguide recording app for Android, against each department’s own rules and weights, with quotes, a suggestion for every rule and reports in 30 languages.', refs: ['fg:fg-voice-qa'] },
         { text: 'Self-serve start. A Free plan without a card; assistants, numbers, campaigns and scoring rules are set up in the workspace without an implementation project.', refs: ['fg:fg-pricing'] },
       ],
@@ -157,7 +157,7 @@ export const copy = {
       items: [
         { text: 'Agenți vocali AI pe centrala pe care o ai deja. Asistenții Fineguide răspund și sună în direct prin contul sau trunchiul tău SIP, în 14 limbi, salută pe nume apelanții cunoscuți din CRM, transferă la echipă la cerere și salvează cererile de revenire ca sarcini în CRM. Numerele și minutele rămân la operatorul tău.', refs: ['fg:fg-voice-ai', 'fg:fg-call-center'] },
         { text: 'Un CRM inclus, nu integrat. Contactele, companiile, ofertele pe tablă sau în tabel, sarcinile și rapoartele de vânzări stau pe aceeași fișă cu fiecare transcriere de apel, chat și email.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
-        { text: 'Același asistent pe chat. Răspunde în widgetul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord și JivoChat, plus direct în amoCRM și Kommo, cu un inbox de echipă pentru chat și emailul tău.', refs: ['fg:fg-assistants', 'fg:fg-messages'] },
+        { text: 'Același asistent pe chat. Răspunde în widgetul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack și JivoChat, plus direct în amoCRM și Kommo, cu un inbox de echipă pentru chat și emailul tău.', refs: ['fg:fg-assistants', 'fg:fg-messages'] },
         { text: 'Evaluarea apelurilor pe departamente. Voice QA evaluează apelurile înregistrate, încărcate, trimise prin API ori venite de la o centrală conectată sau din aplicația Fineguide de înregistrare pentru Android, după regulile și ponderile fiecărui departament, cu citate, o sugestie pentru fiecare regulă și rapoarte în 30 de limbi.', refs: ['fg:fg-voice-qa'] },
         { text: 'Pornești singur. Un plan Free fără card; asistenții, numerele, campaniile și regulile de evaluare se configurează în workspace, fără un proiect de implementare.', refs: ['fg:fg-pricing'] },
       ],
@@ -220,7 +220,7 @@ export const copy = {
       items: [
         { text: 'Голосовые ИИ-агенты на вашей нынешней телефонии. Ассистенты Fineguide принимают и совершают живые звонки через ваш SIP-аккаунт или транк на 14 языках, приветствуют знакомых абонентов по имени из CRM, переводят на команду по просьбе и сохраняют заявки на перезвон как задачи в CRM. Номера и минуты остаются у вашего оператора.', refs: ['fg:fg-voice-ai', 'fg:fg-call-center'] },
         { text: 'CRM встроена, а не подключена. Контакты, компании, сделки на доске или в таблице, задачи и отчёты по продажам — в той же карточке, что и расшифровка каждого звонка, чат и письмо.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
-        { text: 'Тот же ассистент в чатах. Он отвечает в виджете на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord и JivoChat, а также внутри amoCRM и Kommo, с общим inbox для чатов и вашей почты.', refs: ['fg:fg-assistants', 'fg:fg-messages'] },
+        { text: 'Тот же ассистент в чатах. Он отвечает в виджете на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack и JivoChat, а также внутри amoCRM и Kommo, с общим inbox для чатов и вашей почты.', refs: ['fg:fg-assistants', 'fg:fg-messages'] },
         { text: 'Оценка звонков по отделам. Voice QA оценивает записанные звонки — загруженные, отправленные через API, пришедшие из подключённой АТС или из приложения записи Fineguide для Android — по правилам и весам каждого отдела, с цитатами, рекомендацией по каждому правилу и отчётами на 30 языках.', refs: ['fg:fg-voice-qa'] },
         { text: 'Старт без внедрения. Бесплатный тариф без карты; ассистенты, номера, кампании и правила оценки настраиваются в рабочем пространстве без проекта внедрения.', refs: ['fg:fg-pricing'] },
       ],

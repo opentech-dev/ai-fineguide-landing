@@ -118,7 +118,7 @@ const solution: Solution = {
           },
           {
             term: 'Other channels',
-            desc: 'The same assistant can also answer on your website chat, WhatsApp, Telegram, Messenger, Slack and Discord.',
+            desc: 'The same assistant can also answer on your website chat, WhatsApp, Telegram, Messenger and Slack.',
           },
           {
             term: 'Plans',
@@ -133,7 +133,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'AI Assistants',
-            desc: 'One assistant for your website, WhatsApp, Telegram, Instagram, Messenger, Slack and Discord.',
+            desc: 'One assistant for your website, WhatsApp, Telegram, Instagram, Messenger and Slack.',
           },
           {
             path: '/messages',
@@ -284,7 +284,7 @@ const solution: Solution = {
           },
           {
             term: 'Alte canale',
-            desc: 'Același asistent poate răspunde și în chatul de pe site, pe WhatsApp, Telegram, Messenger, Slack și Discord.',
+            desc: 'Același asistent poate răspunde și în chatul de pe site, pe WhatsApp, Telegram, Messenger și Slack.',
           },
           {
             term: 'Planuri',
@@ -299,7 +299,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'Asistenți AI',
-            desc: 'Un singur asistent pentru site, WhatsApp, Telegram, Instagram, Messenger, Slack și Discord.',
+            desc: 'Un singur asistent pentru site, WhatsApp, Telegram, Instagram, Messenger și Slack.',
           },
           {
             path: '/messages',
@@ -450,7 +450,7 @@ const solution: Solution = {
           },
           {
             term: 'Другие каналы',
-            desc: 'Тот же ассистент может отвечать в чате на сайте, в WhatsApp, Telegram, Messenger, Slack и Discord.',
+            desc: 'Тот же ассистент может отвечать в чате на сайте, в WhatsApp, Telegram, Messenger и Slack.',
           },
           {
             term: 'Тарифы',
@@ -465,7 +465,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'ИИ-ассистенты',
-            desc: 'Один ассистент для сайта, WhatsApp, Telegram, Instagram, Messenger, Slack и Discord.',
+            desc: 'Один ассистент для сайта, WhatsApp, Telegram, Instagram, Messenger и Slack.',
           },
           {
             path: '/messages',

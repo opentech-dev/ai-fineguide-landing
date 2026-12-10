@@ -9,7 +9,7 @@ const solution: Solution = {
     ru: 'Двое коллег за общим столом улыбаются, склонившись над блокнотом, перед ними открытый ноутбук, светлый офис',
   },
   appName: 'Fineguide AI email',
-  checked: '2026-11-25',
+  checked: '2026-12-10',
   guide: 'ai-customer-service-software',
   reading: [
     '/blog/ai-email-assistant-shared-inbox/',
@@ -39,47 +39,47 @@ const solution: Solution = {
   copy: {
     en: {
       meta: {
-        title: 'AI Email Assistant for Customer Support | Fineguide',
+        title: 'AI Email Assistant for Support: Shared Inbox | Fineguide',
         description:
-          'AI email assistant for customer support: AI that answers customer emails or drafts replies for your team, in a shared inbox linked to every CRM contact.',
+          'AI email assistant for customer support: workflows sort, summarise and route every email with AI, in a shared inbox linked to every CRM contact.',
       },
       hero: {
         eyebrow: 'AI email assistant',
         title: 'Customer emails,',
-        titleAccent: ' answered from one shared inbox.',
+        titleAccent: ' sorted and answered from one shared inbox.',
         subtitle:
-          'Connect the support mailbox you already use. An AI assistant drafts replies for your team to send, or answers customers itself after a short hold, and every email lands on the right contact in your CRM.',
+          'Connect the support mailbox you already use. Workflows read each new email with AI, sort it, summarise it and send it to the right person, your team answers from your own address, and every email lands on the right contact in your CRM.',
       },
       definition: {
         heading: 'What is an AI email assistant?',
         body:
-          "An AI email assistant is software that reads incoming customer emails and writes the replies, either as drafts a person approves or as answers it sends itself. Fineguide's AI email assistant works in a shared inbox connected to your own mailbox over IMAP and SMTP: each mailbox is set to Human only, Assistant drafts or Assistant replies on its own, with a hold of up to 15 minutes before a reply goes out and a limit of 1 to 10 AI replies per conversation. Every sender becomes a CRM contact, and the assistant stops on a thread the moment a person replies.",
+          'An AI email assistant is software that helps a team handle incoming customer email: it reads each message, works out what it is about and gets it to the person who should answer. In Fineguide, your own mailbox connects to a shared inbox over IMAP and SMTP. Rules route each new email by sender, subject or mailbox, and a workflow that starts when an email arrives can classify it, summarise it or pull out details such as an order number with AI, then tag it, open a task or notify a colleague. Every sender becomes a CRM contact, and your team replies from your own address.',
       },
       capabilities: {
         eyebrow: 'What it does',
-        heading: 'AI on your support email, with a person in charge.',
+        heading: 'AI on your support email, with your team answering.',
         body:
-          'You decide, mailbox by mailbox, how much the assistant does. Your team keeps one shared inbox, and every thread sits on the customer record.',
+          'AI does the reading and sorting; your people write the replies. Everyone works from one shared inbox, and every thread sits on the customer record.',
         items: [
           {
-            term: 'Three modes for each mailbox',
-            desc: 'Every mailbox starts as Human only. Switch it to Assistant drafts, where a person reads and sends each reply, or to Assistant replies on its own. You pick which assistant answers which mailbox.',
+            term: 'AI that sorts each new email',
+            desc: 'A workflow on the Email received trigger runs on every new message: AI classifies it, for example as a complaint, an order question or a sales lead, summarises it or pulls out the details you name, and the next steps act on the answer.',
           },
           {
-            term: 'A hold before anything goes out',
-            desc: 'In automatic mode a reply waits 2 minutes by default, or anything from no wait to 15 minutes, so a colleague can take the thread first. After 3 AI replies in one conversation, or the limit you set, the thread goes to a person.',
+            term: 'The right person, straight away',
+            desc: 'From the AI’s answer, the workflow can tag the thread, open a task for the right colleague, notify a team or send an email, so urgent mail is seen first and nobody has to triage the inbox by hand.',
           },
           {
-            term: 'It steps back when your team steps in',
-            desc: 'Once a teammate replies or takes a thread, the assistant never answers it again. You also choose what it answers: all mail, only mail written to the address, or only mail it is copied on.',
+            term: 'Rules on new mail',
+            desc: 'Rules assign, route to a department and tag new email by sender, subject or mailbox before anyone opens it. Auto-replies, bounces and mailing-list mail never open a thread.',
           },
           {
-            term: 'Draft reply on any thread',
-            desc: 'In any conversation, one click writes a reply to the last email received, in the customer’s language and tone, greeting them by first name. Type the gist first and it writes the reply from your words; where a fact is missing, it leaves a placeholder such as [date] for you to fill in.',
+            term: 'Replies written by your team',
+            desc: 'Reply or forward from the thread, with email templates filled with the contact’s and the deal’s details and a signature for each teammate. Every reply goes out from your own address.',
           },
           {
             term: 'The mailbox you already use',
-            desc: 'Connect any mailbox over IMAP and SMTP, from Google, Microsoft or your own mail server. Replies go out from your address and appear in your Sent folder as usual. Connect several mailboxes and choose the one new email is sent from.',
+            desc: 'Connect any mailbox over IMAP and SMTP, from Google or your own mail server. Replies appear in your Sent folder as usual. Connect several mailboxes and choose the one new email is sent from.',
           },
           {
             term: 'Every email on the CRM record',
@@ -87,24 +87,24 @@ const solution: Solution = {
           },
           {
             term: 'A shared inbox for the team',
-            desc: 'Unassigned, Assigned to me, Mentions, Assistant drafts and Snoozed folders, plus saved views. Threads move through Open, Pending, Snoozed and Resolved; internal notes take @mentions, collision detection shows who else is on a thread, and each teammate has a signature.',
+            desc: 'Unassigned, Assigned to me, Mentions and Snoozed folders, plus saved views. Threads move through Open, Pending, Snoozed and Resolved; internal notes take @mentions, collision detection shows who else is on a thread, and each teammate has a signature.',
           },
           {
-            term: 'Rules and workflows on new mail',
-            desc: 'Rules assign, route to a department and tag new email by sender, subject or mailbox. On paid plans, a workflow starts when an email arrives and can sort it with AI, open a task or reply. Auto-replies, bounces and mailing-list mail never open a thread.',
+            term: 'Workflows, n8n and help desks',
+            desc: 'On paid plans the same workflows can also call your own systems over HTTP or hand the email to n8n, and support requests can go on to Zendesk or Help Scout.',
           },
         ],
       },
       steps: {
         eyebrow: 'How to start',
-        heading: 'From your support mailbox to AI replies.',
-        body: 'Start with drafts, read what the assistant writes, and let it answer on its own when you are happy with it.',
+        heading: 'From your support mailbox to a sorted inbox.',
+        body: 'Connect the mailbox, add rules, then let a workflow sort each new email with AI.',
         items: [
           'Connect your support mailbox with its address and password; Fineguide tests the connection before it saves it.',
-          'Choose who answers the mailbox (Human only, Assistant drafts or Assistant replies on its own) and pick the assistant.',
-          'Set the hold before sending, the reply limit and which mail the assistant answers.',
-          'Add rules, email templates and signatures, and give the mailbox a department if one team owns it.',
-          'Review the Assistant drafts folder, send or discard each draft, and switch to automatic replies when you are ready.',
+          'Give the mailbox a department if one team owns it, and add rules that assign, route and tag new email.',
+          'Add email templates and a signature for each teammate.',
+          'Create a workflow on the Email received trigger: let AI classify or summarise each email, then tag it, open a task or notify the right person.',
+          'Test the workflow on a real email (a test writes nothing), then turn it on.',
         ],
       },
       facts: {
@@ -112,16 +112,16 @@ const solution: Solution = {
         heading: 'In numbers and names.',
         items: [
           {
-            term: 'AI modes',
-            desc: 'Human only (the default for every new mailbox), Assistant drafts, or Assistant replies on its own. Set per mailbox.',
+            term: 'AI on email',
+            desc: 'Workflow steps that classify, summarise or extract details from each email with AI, on paid plans.',
           },
           {
-            term: 'Safeguards',
-            desc: 'Hold before sending: no wait, 1, 2, 5 or 15 minutes (2 by default). Reply limit: 1, 2, 3, 5 or 10 AI replies per conversation (3 by default), then a person takes over.',
+            term: 'Routing',
+            desc: 'Rules by sender, subject or mailbox: assign to a person, route to a department, add a tag.',
           },
           {
             term: 'Mailboxes',
-            desc: 'Any mailbox over IMAP and SMTP, Google and Microsoft included. Several mailboxes per workspace, each with its own assistant, department and AI mode.',
+            desc: 'Any mailbox over IMAP and SMTP, Google included. Several mailboxes per workspace, each with its own department.',
           },
           {
             term: 'Thread statuses',
@@ -133,7 +133,7 @@ const solution: Solution = {
           },
           {
             term: 'Credits',
-            desc: 'Reading and sending email use no credits. A Draft reply is 1 credit, and replies the assistant writes in a mailbox’s AI modes count as AI replies. Start on the free plan with 200 credits.',
+            desc: 'Reading, sorting and sending email use no credits. Start on the free plan with 200 credits; workflows come with paid plans, from the Starter plan.',
           },
         ],
       },
@@ -144,7 +144,7 @@ const solution: Solution = {
           {
             path: '/messages',
             label: 'Messages & Inbox',
-            desc: 'Nine chat channels and your own email in one team inbox, with routing and handover to a person.',
+            desc: 'Eight chat channels and your own email in one team inbox, with routing and handover to a person.',
           },
           {
             path: '/help-desk',
@@ -169,7 +169,7 @@ const solution: Solution = {
           {
             path: '/compare/intercom/',
             label: 'Fineguide vs Intercom',
-            desc: 'AI answers on chat and email, side by side with Intercom.',
+            desc: 'AI on chat and a shared inbox for email, side by side with Intercom.',
           },
         ],
       },
@@ -177,138 +177,138 @@ const solution: Solution = {
         heading: 'AI email assistant: common questions',
         items: [
           {
-            q: 'Can AI answer customer emails automatically?',
-            a: 'Yes. Set a mailbox to Assistant replies on its own, and the assistant answers new mail after a hold you choose, 2 minutes by default. It stops after a set number of AI replies in one conversation, or as soon as a person replies.',
+            q: 'Can AI sort customer emails automatically?',
+            a: 'Yes. A workflow on the Email received trigger runs on every new email: AI classifies or summarises it, and the workflow tags the thread, opens a task or notifies the right colleague. Workflows come with paid plans.',
           },
           {
-            q: 'Can the AI write drafts instead of sending emails?',
-            a: 'Yes. In Assistant drafts mode, its replies wait in the Assistant drafts folder until a person sends or discards them. On any thread, the Draft reply button also writes a reply for you to read over, for 1 credit.',
+            q: 'Who writes the replies?',
+            a: 'Your team. Replies are written in the shared inbox and go out from your own address, with email templates and signatures; AI does the reading and sorting before a person answers.',
           },
           {
             q: 'Which email providers work with Fineguide?',
-            a: 'Any mailbox that works over IMAP and SMTP, including Google and Microsoft accounts and your own mail server. Replies go out from your own address and appear in your Sent folder.',
+            a: 'Any mailbox that works over IMAP and SMTP, including Google accounts and your own mail server. Replies go out from your own address and appear in your Sent folder.',
           },
           {
-            q: 'Does the AI reply in the customer’s language?',
-            a: 'Yes. The assistant writes in the language the customer wrote in, and a Draft reply also follows the tone of their email and greets them by first name.',
+            q: 'Can AI pull details out of an email?',
+            a: 'Yes. An AI extract step picks out what you name, such as an order number, a date or a product, so the next step can use it, for example in the title of a task.',
           },
           {
-            q: 'Will the AI make up prices or promises?',
-            a: 'The assistant is instructed not to invent facts, prices, dates or commitments. When it cannot answer from the conversation, it says a colleague will follow up, and a draft leaves a placeholder such as [date] for you to complete.',
+            q: 'Do automatic emails clutter the inbox?',
+            a: 'No. Auto-replies, bounces and mailing-list mail never open a thread, so the inbox shows the emails people actually wrote.',
           },
           {
             q: 'What is a shared inbox with AI?',
-            a: 'A shared inbox is one place where a team reads and answers the mail sent to addresses like support@. In Fineguide, the team assigns, tags, snoozes and resolves threads together, and an AI assistant drafts or sends replies on the mailboxes where you turn it on.',
+            a: 'A shared inbox is one place where a team reads and answers the mail sent to addresses like support@. In Fineguide, the team assigns, tags, snoozes and resolves threads together, and workflows sort each new email with AI before anyone opens it.',
           },
           {
             q: 'Is there a free plan?',
-            a: 'Yes. Start on the free plan with 200 credits and no card: connect a mailbox, work the shared inbox and try AI drafts. Reading and sending email use no credits; workflows come with paid plans, from the Starter plan.',
+            a: 'Yes. Start on the free plan with 200 credits and no card: connect a mailbox and work the shared inbox. Reading and sending email use no credits; workflows come with paid plans, from the Starter plan.',
           },
         ],
       },
       closing: {
-        heading: 'Let the assistant draft your next reply.',
-        body: 'Connect a mailbox, set it to Assistant drafts and read what it writes for a day. Or book a 30-minute demo and see the shared inbox on your own support email.',
+        heading: 'Let AI sort your next email.',
+        body: 'Connect a mailbox, add a workflow that sorts new mail with AI, and watch the inbox for a day. Or book a 30-minute demo and see the shared inbox on your own support email.',
       },
     },
 
     ro: {
       meta: {
-        title: 'Asistent AI pentru email în suportul clienți | Fineguide',
+        title: 'Asistent AI pentru email de suport: inbox comun | Fineguide',
         description:
-          'Asistent AI pentru email: răspunsuri automate la email sau ciorne pe care le trimite echipa, dintr-un inbox comun legat de fiecare contact din CRM.',
+          'Asistent AI pentru emailul de suport: workflow-urile sortează, rezumă și direcționează cu AI fiecare email, într-un inbox comun legat de fiecare contact din CRM.',
       },
       hero: {
         eyebrow: 'Asistent AI pentru email',
         title: 'Emailurile clienților,',
-        titleAccent: ' preluate dintr-un singur inbox comun.',
+        titleAccent: ' sortate și rezolvate dintr-un singur inbox comun.',
         subtitle:
-          'Conectezi căsuța de suport pe care o folosești deja. Asistentul AI scrie ciorne pe care echipa le trimite sau le răspunde singur clienților după o scurtă pauză, iar fiecare email ajunge la contactul potrivit din CRM.',
+          'Conectezi căsuța de suport pe care o folosești deja. Workflow-urile citesc cu AI fiecare email nou, îl sortează, îl rezumă și îl trimit persoanei potrivite, echipa ta răspunde de pe propria adresă, iar fiecare email ajunge la contactul potrivit din CRM.',
       },
       definition: {
         heading: 'Ce este un asistent AI pentru email?',
         body:
-          'Un asistent AI pentru email este un program care citește emailurile primite de la clienți și scrie răspunsurile, fie ca ciorne pe care le aprobă un om, fie ca răspunsuri trimise de el însuși. Asistentul AI pentru email de la Fineguide lucrează într-un inbox comun conectat la propria ta căsuță prin IMAP și SMTP: fiecare căsuță poate fi setată „Doar oameni”, „Asistentul scrie ciorne” sau „Asistentul răspunde singur”, cu o pauză de până la 15 minute înainte de trimitere și cel mult 1–10 răspunsuri AI pe conversație. Fiecare expeditor devine contact în CRM, iar asistentul se oprește într-o conversație imediat ce răspunde un om.',
+          'Un asistent AI pentru email este un program care ajută echipa să gestioneze emailurile primite de la clienți: citește fiecare mesaj, înțelege despre ce este și îl duce la persoana care trebuie să răspundă. În Fineguide, propria ta căsuță se conectează la un inbox comun prin IMAP și SMTP. Regulile direcționează fiecare email nou după expeditor, subiect sau căsuță, iar un workflow care pornește când sosește un email îl poate clasifica, rezuma sau poate extrage cu AI detalii precum numărul comenzii, apoi îl etichetează, deschide o sarcină sau anunță un coleg. Fiecare expeditor devine contact în CRM, iar echipa ta răspunde de pe propria adresă.',
       },
       capabilities: {
         eyebrow: 'Ce face',
-        heading: 'AI pe emailul de suport, cu un om la control.',
+        heading: 'AI pe emailul de suport, cu echipa ta la răspunsuri.',
         body:
-          'Tu decizi, pentru fiecare căsuță, cât face asistentul. Echipa lucrează dintr-un singur inbox comun, iar fiecare conversație stă pe fișa clientului.',
+          'AI-ul citește și sortează; oamenii tăi scriu răspunsurile. Toată lumea lucrează dintr-un singur inbox comun, iar fiecare conversație stă pe fișa clientului.',
         items: [
           {
-            term: 'Trei moduri pentru fiecare căsuță',
-            desc: 'Fiecare căsuță pornește cu „Doar oameni”. O poți trece pe „Asistentul scrie ciorne”, unde un coleg citește și trimite fiecare răspuns, sau pe „Asistentul răspunde singur”. Alegi ce asistent răspunde în ce căsuță.',
+            term: 'AI care sortează fiecare email nou',
+            desc: 'Un workflow pe declanșatorul Email received rulează la fiecare mesaj nou: AI-ul îl clasifică, de exemplu ca reclamație, întrebare despre o comandă sau lead de vânzări, îl rezumă sau extrage detaliile pe care le numești, iar pașii următori acționează pe baza răspunsului.',
           },
           {
-            term: 'O pauză înainte de trimitere',
-            desc: 'În modul automat, răspunsul așteaptă implicit 2 minute sau cât alegi tu, de la zero la 15 minute, ca un coleg să poată prelua conversația. După 3 răspunsuri AI într-o conversație sau după limita setată de tine, conversația trece la un om.',
+            term: 'Persoana potrivită, imediat',
+            desc: 'Pe baza răspunsului AI, workflow-ul poate eticheta conversația, poate deschide o sarcină pentru colegul potrivit, poate anunța o echipă sau poate trimite un email, așa că emailurile urgente sunt văzute primele și nimeni nu mai triază inboxul de mână.',
           },
           {
-            term: 'Se retrage când intervine echipa',
-            desc: 'După ce un coleg răspunde sau preia conversația, asistentul nu mai răspunde în ea. Alegi și la ce răspunde: la orice email, doar la emailurile scrise direct pe adresă sau doar la cele în care este pus în copie.',
+            term: 'Reguli pentru emailurile noi',
+            desc: 'Regulile atribuie, direcționează către un departament și etichetează emailurile noi după expeditor, subiect sau căsuță, înainte să le deschidă cineva. Răspunsurile automate, mesajele returnate și listele de email nu deschid niciodată o conversație.',
           },
           {
-            term: 'Ciornă de răspuns în orice conversație',
-            desc: 'În orice conversație, un clic scrie răspunsul la ultimul email primit, în limba și pe tonul clientului, cu salut pe prenume. Scrii mai întâi ideea, iar AI-ul formulează răspunsul din cuvintele tale; unde lipsește o informație, lasă un loc de completat, de exemplu [data].',
+            term: 'Răspunsuri scrise de echipa ta',
+            desc: 'Răspunzi sau redirecționezi din conversație, cu șabloane de email completate cu datele contactului și ale oportunității și cu o semnătură pentru fiecare coleg. Fiecare răspuns pleacă de pe propria ta adresă.',
           },
           {
             term: 'Căsuța pe care o folosești deja',
-            desc: 'Conectezi orice căsuță prin IMAP și SMTP, de la Google, Microsoft sau propriul server de email. Răspunsurile pleacă de pe adresa ta și apar, ca de obicei, în dosarul Trimise. Poți conecta mai multe căsuțe și alegi de pe care pleacă emailurile noi.',
+            desc: 'Conectezi orice căsuță prin IMAP și SMTP, de la Google sau propriul server de email. Răspunsurile apar, ca de obicei, în dosarul Trimise. Poți conecta mai multe căsuțe și alegi de pe care pleacă emailurile noi.',
           },
           {
             term: 'Fiecare email pe fișa din CRM',
-            desc: 'Toți cei de pe un email, inclusiv cei din Cc, primesc un contact în CRM, iar conversația se leagă de expeditor. O legi de o oportunitate, deschizi din ea o sarcină de follow-up și completezi șabloanele de email cu datele contactului și ale oportunității.',
+            desc: 'Oricine apare într-un email, inclusiv cei din Cc, primește un contact în CRM, iar conversația se salvează la expeditor. Legi conversația de o oportunitate, deschizi din ea o sarcină de revenire și completezi șabloanele de email cu datele contactului și ale oportunității.',
           },
           {
             term: 'Un inbox comun pentru echipă',
-            desc: 'Dosarele Neatribuite, Atribuite mie, Mențiuni, Ciornele asistentului și Amânate, plus vizualizări salvate. Conversațiile trec prin Deschis, În așteptare, Amânat și Rezolvat; notele interne au @mențiuni, detectarea suprapunerilor arată cine mai lucrează pe conversație, iar fiecare coleg are semnătura lui.',
+            desc: 'Dosarele Neatribuite, Atribuite mie, Mențiuni și Amânate, plus vizualizări salvate. Conversațiile trec prin stările Deschis, În așteptare, Amânat și Rezolvat; notițele interne acceptă @mențiuni, detectarea coliziunilor arată cine mai lucrează pe o conversație, iar fiecare coleg are semnătura lui.',
           },
           {
-            term: 'Reguli și workflow-uri pe emailurile noi',
-            desc: 'Regulile atribuie, direcționează spre un departament și etichetează emailurile noi după expeditor, subiect sau căsuță. Pe planurile plătite, un workflow pornește la fiecare email nou și îl poate sorta cu AI, poate deschide o sarcină sau poate răspunde. Răspunsurile automate, mesajele returnate și listele de distribuție nu deschid conversații.',
+            term: 'Workflow-uri, n8n și helpdeskuri',
+            desc: 'Pe planurile plătite, aceleași workflow-uri pot apela și propriile tale sisteme prin HTTP sau pot trimite emailul în n8n, iar cererile de suport pot merge mai departe în Zendesk sau Help Scout.',
           },
         ],
       },
       steps: {
         eyebrow: 'Cum începi',
-        heading: 'De la căsuța de suport la răspunsuri AI.',
-        body: 'Începi cu ciorne, citești ce scrie asistentul și îl lași să răspundă singur când ești mulțumit.',
+        heading: 'De la căsuța de suport la un inbox sortat.',
+        body: 'Conectezi căsuța, adaugi reguli, apoi lași un workflow să sorteze cu AI fiecare email nou.',
         items: [
-          'Conectezi căsuța de suport cu adresa și parola ei; Fineguide verifică conexiunea înainte s-o salveze.',
-          'Alegi cine răspunde în căsuță („Doar oameni”, „Asistentul scrie ciorne” sau „Asistentul răspunde singur”) și alegi asistentul.',
-          'Setezi pauza dinainte de trimitere, limita de răspunsuri și la ce emailuri răspunde asistentul.',
-          'Adaugi reguli, șabloane de email și semnături și dai căsuței un departament, dacă o folosește o singură echipă.',
-          'Verifici dosarul cu ciornele asistentului, trimiți sau ștergi fiecare ciornă și treci pe răspunsuri automate când ești gata.',
+          'Conectezi căsuța de suport cu adresa și parola ei; Fineguide testează conexiunea înainte s-o salveze.',
+          'Dai căsuței un departament dacă o gestionează o singură echipă și adaugi reguli care atribuie, direcționează și etichetează emailurile noi.',
+          'Adaugi șabloane de email și câte o semnătură pentru fiecare coleg.',
+          'Creezi un workflow pe declanșatorul Email received: AI-ul clasifică sau rezumă fiecare email, apoi workflow-ul îl etichetează, deschide o sarcină sau anunță persoana potrivită.',
+          'Testezi workflow-ul pe un email real (testul nu scrie nimic), apoi îl pornești.',
         ],
       },
       facts: {
         eyebrow: 'Date concrete',
-        heading: 'În cifre și nume.',
+        heading: 'În cifre și denumiri.',
         items: [
           {
-            term: 'Moduri AI',
-            desc: '„Doar oameni” (implicit pentru orice căsuță nouă), „Asistentul scrie ciorne” sau „Asistentul răspunde singur”. Se setează pentru fiecare căsuță.',
+            term: 'AI pe email',
+            desc: 'Pași de workflow care clasifică, rezumă sau extrag cu AI detalii din fiecare email, pe planurile plătite.',
           },
           {
-            term: 'Siguranță',
-            desc: 'Pauză înainte de trimitere: fără, 1, 2, 5 sau 15 minute (implicit 2). Limită: 1, 2, 3, 5 sau 10 răspunsuri AI pe conversație (implicit 3), apoi preia un om.',
+            term: 'Direcționare',
+            desc: 'Reguli după expeditor, subiect sau căsuță: atribuire unei persoane, direcționare către un departament, etichetă.',
           },
           {
             term: 'Căsuțe',
-            desc: 'Orice căsuță cu IMAP și SMTP, inclusiv Google și Microsoft. Mai multe căsuțe în același spațiu de lucru, fiecare cu asistentul, departamentul și modul AI al ei.',
+            desc: 'Orice căsuță cu IMAP și SMTP, inclusiv Google. Mai multe căsuțe în același spațiu de lucru, fiecare cu departamentul ei.',
           },
           {
-            term: 'Stări',
-            desc: 'Deschis, În așteptare, Amânat și Rezolvat. Amâni cu 3 ore, până mâine, cu 3 zile sau până săptămâna viitoare; rezolvi cu un motiv, de exemplu „Răspuns dat” sau „Rezolvat în altă parte”.',
+            term: 'Stările conversațiilor',
+            desc: 'Deschis, În așteptare, Amânat și Rezolvat. Amâni pentru 3 ore, până mâine, pentru 3 zile sau până săptămâna viitoare; rezolvi cu un motiv, de exemplu Răspuns sau Rezolvat în altă parte.',
           },
           {
             term: 'Integrări',
-            desc: 'Workflow-uri cu declanșatorul „Email primit”, n8n, Zendesk și Help Scout. Cererile de suport din chat se deschid în același inbox.',
+            desc: 'Workflow-uri cu declanșatorul Email received, n8n, Zendesk și Help Scout. Cererile de suport din chat se deschid în același inbox.',
           },
           {
             term: 'Credite',
-            desc: 'Citirea și trimiterea emailurilor nu consumă credite. O ciornă de răspuns costă 1 credit, iar răspunsurile scrise de asistent în modurile AI ale unei căsuțe se numără ca răspunsuri AI. Începi pe planul gratuit, cu 200 de credite.',
+            desc: 'Citirea, sortarea și trimiterea emailurilor nu consumă credite. Începi pe planul gratuit, cu 200 de credite; workflow-urile vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
@@ -319,32 +319,32 @@ const solution: Solution = {
           {
             path: '/messages',
             label: 'Mesaje și Inbox',
-            desc: 'Nouă canale de chat și emailul tău într-un inbox comun al echipei, cu rutare și preluare de către operator.',
+            desc: 'Opt canale de chat și emailul tău într-un inbox comun al echipei, cu rutare și preluare de către operator.',
           },
           {
             path: '/help-desk',
             label: 'Helpdesk',
-            desc: 'AI-ul răspunde primul, cererile de suport devin tichete, iar echipa le preia dintr-un singur inbox.',
+            desc: 'AI-ul răspunde primul, cererile de suport devin tichete, iar echipa le rezolvă dintr-un singur inbox.',
           },
           {
             path: '/ai-assistants',
             label: 'Asistenți AI',
-            desc: 'Asistenții care răspund pe site, pe WhatsApp, Instagram și în alte canale.',
+            desc: 'Asistenții care răspund pe site, pe WhatsApp, pe Instagram și pe alte canale.',
           },
           {
             path: '/automations',
             label: 'Automatizări',
-            desc: 'Workflow-uri care pornesc la un email nou, îl sortează cu AI și deschid sarcini.',
+            desc: 'Workflow-uri care pornesc când sosește un email, îl sortează cu AI și deschid sarcini.',
           },
           {
             path: '/compare/zendesk/',
             label: 'Fineguide vs Zendesk',
-            desc: 'Cum se compară un helpdesk cu AI și CRM inclus cu Zendesk.',
+            desc: 'Cum se compară cu Zendesk un helpdesk cu AI și CRM.',
           },
           {
             path: '/compare/intercom/',
             label: 'Fineguide vs Intercom',
-            desc: 'Răspunsuri AI în chat și pe email, alături de Intercom.',
+            desc: 'AI pe chat și un inbox comun pentru email, alături de Intercom.',
           },
         ],
       },
@@ -352,109 +352,109 @@ const solution: Solution = {
         heading: 'Asistent AI pentru email: întrebări frecvente',
         items: [
           {
-            q: 'Cum setez răspunsuri automate la email cu AI?',
-            a: 'Treci căsuța pe „Asistentul răspunde singur”, iar asistentul răspunde la emailurile noi după pauza aleasă, implicit 2 minute. Se oprește după un număr stabilit de răspunsuri AI într-o conversație sau imediat ce răspunde un om.',
+            q: 'Poate AI-ul să sorteze automat emailurile clienților?',
+            a: 'Da. Un workflow pe declanșatorul Email received rulează la fiecare email nou: AI-ul îl clasifică sau îl rezumă, iar workflow-ul etichetează conversația, deschide o sarcină sau anunță colegul potrivit. Workflow-urile vin cu planurile plătite.',
           },
           {
-            q: 'Poate AI-ul să scrie doar ciorne, fără să trimită?',
-            a: 'Da. În modul „Asistentul scrie ciorne”, răspunsurile lui așteaptă în dosarul de ciorne până când un om le trimite sau le șterge. În orice conversație, butonul de ciornă scrie și un răspuns pe care îl citești înainte de trimitere, pentru 1 credit.',
+            q: 'Cine scrie răspunsurile?',
+            a: 'Echipa ta. Răspunsurile se scriu în inboxul comun și pleacă de pe propria ta adresă, cu șabloane de email și semnături; AI-ul citește și sortează înainte să răspundă un om.',
           },
           {
             q: 'Ce furnizori de email funcționează cu Fineguide?',
-            a: 'Orice căsuță care funcționează prin IMAP și SMTP, inclusiv conturile Google și Microsoft și propriul server de email. Răspunsurile pleacă de pe adresa ta și apar în dosarul Trimise.',
+            a: 'Orice căsuță care funcționează prin IMAP și SMTP, inclusiv conturile Google și propriul server de email. Răspunsurile pleacă de pe adresa ta și apar în dosarul Trimise.',
           },
           {
-            q: 'Răspunde AI-ul în limba clientului?',
-            a: 'Da. Asistentul scrie în limba în care a scris clientul, iar o ciornă de răspuns urmează și tonul emailului și îl salută pe client pe prenume.',
+            q: 'Poate AI-ul să extragă detalii dintr-un email?',
+            a: 'Da. Un pas AI de extragere scoate ce îi numești, de exemplu un număr de comandă, o dată sau un produs, ca pasul următor să-l folosească, de pildă în titlul unei sarcini.',
           },
           {
-            q: 'Poate AI-ul să inventeze prețuri sau promisiuni?',
-            a: 'Asistentul are instrucțiuni să nu inventeze fapte, prețuri, date sau angajamente. Când nu poate răspunde din conversație, spune că un coleg va reveni, iar o ciornă lasă un loc de completat, de exemplu [data].',
+            q: 'Emailurile automate aglomerează inboxul?',
+            a: 'Nu. Răspunsurile automate, mesajele returnate și listele de email nu deschid niciodată o conversație, așa că inboxul arată emailurile scrise de oameni.',
           },
           {
             q: 'Ce este un inbox comun cu AI?',
-            a: 'Un inbox comun este locul în care o echipă citește și răspunde la emailurile trimise pe adrese ca support@. În Fineguide, echipa atribuie, etichetează, amână și rezolvă conversațiile împreună, iar asistentul AI scrie ciorne sau trimite răspunsuri în căsuțele unde îl activezi.',
+            a: 'Un inbox comun este locul în care o echipă citește și răspunde la emailurile trimise pe adrese precum support@. În Fineguide, echipa atribuie, etichetează, amână și rezolvă împreună conversațiile, iar workflow-urile sortează cu AI fiecare email nou înainte să-l deschidă cineva.',
           },
           {
             q: 'Există un plan gratuit?',
-            a: 'Da. Începi pe planul gratuit, cu 200 de credite și fără card: conectezi o căsuță, lucrezi în inboxul comun și încerci ciornele AI. Citirea și trimiterea emailurilor nu consumă credite; workflow-urile vin cu planurile plătite, de la planul Starter.',
+            a: 'Da. Începi pe planul gratuit, cu 200 de credite și fără card: conectezi o căsuță și lucrezi în inboxul comun. Citirea și trimiterea emailurilor nu consumă credite; workflow-urile vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       closing: {
-        heading: 'Lasă asistentul să-ți scrie următorul răspuns.',
-        body: 'Conectează o căsuță, pune-o pe „Asistentul scrie ciorne” și citește o zi ce scrie. Sau programează un demo de 30 de minute și vezi inboxul comun pe propriul tău email de suport.',
+        heading: 'Lasă AI-ul să-ți sorteze următorul email.',
+        body: 'Conectezi o căsuță, adaugi un workflow care sortează cu AI emailurile noi și urmărești inboxul o zi. Sau programezi un demo de 30 de minute și vezi inboxul comun pe propriul tău email de suport.',
       },
     },
 
     ru: {
       meta: {
-        title: 'ИИ-ассистент для почты службы поддержки | Fineguide',
+        title: 'ИИ-ассистент для почты поддержки: общий ящик | Fineguide',
         description:
-          'ИИ-ассистент для почты: автоответы на письма клиентов или черновики, которые отправляет команда, в общем ящике входящих, связанном с контактами в CRM.',
+          'ИИ-ассистент для почты поддержки: сценарии с ИИ сортируют, кратко пересказывают и направляют каждое письмо в общем ящике, связанном с контактами CRM.',
       },
       hero: {
         eyebrow: 'ИИ-ассистент для почты',
         title: 'Письма клиентов',
-        titleAccent: ' получают ответ из одного общего ящика.',
+        titleAccent: ' рассортированы и отвечены из одного общего ящика.',
         subtitle:
-          'Подключите ящик поддержки, которым уже пользуетесь. ИИ-ассистент пишет черновики, которые отправляет команда, или сам отвечает клиентам после короткой паузы, а каждое письмо попадает к нужному контакту в CRM.',
+          'Подключите ящик поддержки, которым вы уже пользуетесь. Сценарии читают каждое новое письмо с помощью ИИ, сортируют его, кратко пересказывают и передают нужному человеку, ваша команда отвечает со своего адреса, а каждое письмо попадает к нужному контакту в CRM.',
       },
       definition: {
         heading: 'Что такое ИИ-ассистент для почты?',
         body:
-          'ИИ-ассистент для почты представляет собой программу, которая читает входящие письма клиентов и пишет ответы: черновики, которые утверждает сотрудник, или ответы, которые отправляет сам. ИИ-ассистент для почты Fineguide работает в общем ящике входящих, подключённом к вашему ящику по IMAP и SMTP: для каждого ящика выбирается режим «Только люди», «Ассистент пишет черновики» или «Ассистент отвечает сам», пауза перед отправкой до 15 минут и лимит от 1 до 10 ИИ-ответов на переписку. Каждый отправитель становится контактом в CRM, а ассистент прекращает отвечать в переписке, как только ответил человек.',
+          'ИИ-ассистент для почты — это программа, которая помогает команде разбирать входящие письма клиентов: читает каждое сообщение, понимает, о чём оно, и доводит его до того, кто должен ответить. В Fineguide ваш собственный ящик подключается к общему ящику входящих по IMAP и SMTP. Правила направляют каждое новое письмо по отправителю, теме или ящику, а сценарий, который запускается при получении письма, может с помощью ИИ классифицировать его, кратко пересказать или извлечь детали, например номер заказа, а затем поставить метку, открыть задачу или уведомить коллегу. Каждый отправитель становится контактом в CRM, а команда отвечает с вашего адреса.',
       },
       capabilities: {
         eyebrow: 'Возможности',
-        heading: 'ИИ в почте поддержки, а решает человек.',
+        heading: 'ИИ в почте поддержки, а отвечает ваша команда.',
         body:
-          'Вы сами решаете для каждого ящика, что делает ассистент. Команда работает в одном общем ящике, и каждая переписка привязана к карточке клиента.',
+          'ИИ читает и сортирует, люди пишут ответы. Все работают в одном общем ящике входящих, и каждая переписка привязана к карточке клиента.',
         items: [
           {
-            term: 'Три режима для каждого ящика',
-            desc: 'Каждый ящик начинает работу в режиме «Только люди». Переключите его на «Ассистент пишет черновики», где сотрудник читает и отправляет каждый ответ, или на «Ассистент отвечает сам». Вы выбираете, какой ассистент отвечает в каком ящике.',
+            term: 'ИИ сортирует каждое новое письмо',
+            desc: 'Сценарий с триггером Email received запускается на каждое новое сообщение: ИИ классифицирует его, например как жалобу, вопрос о заказе или лид, кратко пересказывает или извлекает нужные вам детали, а следующие шаги действуют по его ответу.',
           },
           {
-            term: 'Пауза перед отправкой',
-            desc: 'В автоматическом режиме ответ по умолчанию ждёт 2 минуты, а можно выбрать от нуля до 15 минут, чтобы коллега успел взять переписку. После 3 ИИ-ответов в одной переписке или после вашего лимита переписка переходит к человеку.',
+            term: 'Сразу к нужному человеку',
+            desc: 'По ответу ИИ сценарий может поставить метку на переписку, открыть задачу для нужного коллеги, уведомить команду или отправить письмо, так что срочные письма видят первыми и никому не приходится разбирать ящик вручную.',
           },
           {
-            term: 'Отходит в сторону, когда подключается команда',
-            desc: 'Как только сотрудник ответил или взял переписку, ассистент больше в ней не отвечает. Можно выбрать, на что он отвечает: на все письма, только на письма, адресованные этому ящику, или только на те, где ящик стоит в копии.',
+            term: 'Правила для новых писем',
+            desc: 'Правила назначают ответственного, направляют в отдел и ставят метки на новые письма по отправителю, теме или ящику ещё до того, как их кто-то откроет. Автоответы, недоставленные письма и рассылки никогда не открывают переписку.',
           },
           {
-            term: 'Черновик ответа в любой переписке',
-            desc: 'В любой переписке один клик пишет ответ на последнее полученное письмо на языке и в тоне клиента, с обращением по имени. Напишите суть своими словами, и ИИ сформулирует ответ; если не хватает факта, он оставит место для заполнения, например [дата].',
+            term: 'Ответы пишет ваша команда',
+            desc: 'Отвечайте или пересылайте прямо из переписки, с шаблонами писем, заполненными данными контакта и сделки, и подписью для каждого сотрудника. Каждый ответ уходит с вашего адреса.',
           },
           {
-            term: 'Ваш собственный почтовый ящик',
-            desc: 'Подключите любой ящик по IMAP и SMTP: Google, Microsoft или ваш почтовый сервер. Ответы уходят с вашего адреса и, как обычно, появляются в папке «Отправленные». Можно подключить несколько ящиков и выбрать, с какого уходят новые письма.',
+            term: 'Ящик, которым вы уже пользуетесь',
+            desc: 'Подключите любой ящик по IMAP и SMTP: Google или ваш почтовый сервер. Ответы, как обычно, появляются в папке «Отправленные». Можно подключить несколько ящиков и выбрать, с какого отправлять новые письма.',
           },
           {
             term: 'Каждое письмо в карточке CRM',
-            desc: 'Все участники письма, включая тех, кто в копии, получают контакт в CRM, а переписка привязывается к отправителю. Свяжите её со сделкой, создайте из неё задачу на повторный контакт и заполняйте шаблоны писем данными контакта и сделки.',
+            desc: 'Каждый участник письма, включая тех, кто в копии, получает контакт в CRM, а переписка сохраняется у отправителя. Привяжите переписку к сделке, создайте из неё задачу и заполняйте шаблоны писем данными контакта и сделки.',
           },
           {
             term: 'Общий ящик для команды',
-            desc: 'Папки «Не назначены», «Мои», «Упоминания», «Черновики ассистента» и «Отложенные», а также сохранённые представления. Переписки проходят статусы «Открыта», «В ожидании», «Отложена» и «Решена»; во внутренних заметках есть @упоминания, защита от пересечений показывает, кто ещё работает с перепиской, а у каждого сотрудника своя подпись.',
+            desc: 'Папки «Без ответственного», «Назначенные мне», «Упоминания» и «Отложенные», а также сохранённые представления. Переписки проходят статусы «Открыта», «В ожидании», «Отложена» и «Решена»; во внутренних заметках работают @упоминания, защита от одновременных ответов показывает, кто ещё работает с перепиской, а у каждого сотрудника своя подпись.',
           },
           {
-            term: 'Правила и сценарии для новых писем',
-            desc: 'Правила назначают ответственного, направляют в отдел и ставят теги на новые письма по отправителю, теме или ящику. На платных тарифах сценарий запускается при получении письма и может разобрать его с помощью ИИ, создать задачу или ответить. Автоответы, недоставленные письма и рассылки переписок не открывают.',
+            term: 'Сценарии, n8n и хелпдески',
+            desc: 'На платных тарифах те же сценарии могут обращаться к вашим системам по HTTP или передавать письмо в n8n, а обращения в поддержку — уходить дальше в Zendesk или Help Scout.',
           },
         ],
       },
       steps: {
         eyebrow: 'Как начать',
-        heading: 'От ящика поддержки до ИИ-ответов.',
-        body: 'Начните с черновиков, почитайте, что пишет ассистент, и включите автоответы, когда будете довольны.',
+        heading: 'От ящика поддержки к рассортированной почте.',
+        body: 'Подключите ящик, добавьте правила, а затем пусть сценарий сортирует каждое новое письмо с помощью ИИ.',
         items: [
-          'Подключите ящик поддержки по адресу и паролю; Fineguide проверит соединение перед сохранением.',
-          'Выберите, кто отвечает в ящике («Только люди», «Ассистент пишет черновики» или «Ассистент отвечает сам»), и укажите ассистента.',
-          'Задайте паузу перед отправкой, лимит ответов и то, на какие письма отвечает ассистент.',
-          'Добавьте правила, шаблоны писем и подписи и назначьте ящику отдел, если с ним работает одна команда.',
-          'Просматривайте папку черновиков ассистента, отправляйте или удаляйте каждый и включите автоответы, когда будете готовы.',
+          'Подключите ящик поддержки по адресу и паролю; Fineguide проверит подключение перед сохранением.',
+          'Назначьте ящику отдел, если им занимается одна команда, и добавьте правила, которые назначают, направляют и помечают новые письма.',
+          'Добавьте шаблоны писем и подпись для каждого сотрудника.',
+          'Создайте сценарий с триггером Email received: ИИ классифицирует или кратко пересказывает каждое письмо, а сценарий ставит метку, открывает задачу или уведомляет нужного человека.',
+          'Проверьте сценарий на настоящем письме (тест ничего не записывает) и включите его.',
         ],
       },
       facts: {
@@ -462,28 +462,28 @@ const solution: Solution = {
         heading: 'В цифрах и названиях.',
         items: [
           {
-            term: 'Режимы ИИ',
-            desc: '«Только люди» (по умолчанию для каждого нового ящика), «Ассистент пишет черновики» или «Ассистент отвечает сам». Настраивается для каждого ящика.',
+            term: 'ИИ в почте',
+            desc: 'Шаги сценария, которые с помощью ИИ классифицируют, кратко пересказывают или извлекают детали из каждого письма, на платных тарифах.',
           },
           {
-            term: 'Меры защиты',
-            desc: 'Пауза перед отправкой: без паузы, 1, 2, 5 или 15 минут (по умолчанию 2). Лимит: 1, 2, 3, 5 или 10 ИИ-ответов на переписку (по умолчанию 3), затем подключается человек.',
+            term: 'Маршрутизация',
+            desc: 'Правила по отправителю, теме или ящику: назначить человека, направить в отдел, поставить метку.',
           },
           {
-            term: 'Почтовые ящики',
-            desc: 'Любой ящик с IMAP и SMTP, включая Google и Microsoft. Несколько ящиков в одном рабочем пространстве, у каждого свой ассистент, отдел и режим ИИ.',
+            term: 'Ящики',
+            desc: 'Любой ящик с IMAP и SMTP, включая Google. Несколько ящиков в одном рабочем пространстве, у каждого свой отдел.',
           },
           {
-            term: 'Статусы',
-            desc: '«Открыта», «В ожидании», «Отложена» и «Решена». Отложить на 3 часа, до завтра, на 3 дня или до следующей недели; закрыть с причиной, например «Ответ дан» или «Решено в другом месте».',
+            term: 'Статусы переписки',
+            desc: '«Открыта», «В ожидании», «Отложена» и «Решена». Отложить на 3 часа, до завтра, на 3 дня или до следующей недели; закрыть с причиной, например «Ответили» или «Решено в другом месте».',
           },
           {
             term: 'Интеграции',
-            desc: 'Сценарии с триггером «Получено письмо», n8n, Zendesk и Help Scout. Заявки в поддержку из чата открываются в том же ящике.',
+            desc: 'Сценарии с триггером Email received, n8n, Zendesk и Help Scout. Обращения в поддержку из чата открываются в том же ящике.',
           },
           {
             term: 'Кредиты',
-            desc: 'Чтение и отправка писем кредитов не расходуют. Черновик ответа стоит 1 кредит, а ответы ассистента в режимах ИИ считаются ИИ-ответами. Начните с бесплатного тарифа: 200 кредитов.',
+            desc: 'Чтение, сортировка и отправка писем кредитов не расходуют. Начните с бесплатного тарифа: 200 кредитов; сценарии входят в платные тарифы, начиная со Starter.',
           },
         ],
       },
@@ -494,12 +494,12 @@ const solution: Solution = {
           {
             path: '/messages',
             label: 'Сообщения и входящие',
-            desc: 'Девять каналов чата и ваша почта в общем ящике команды, с маршрутизацией и передачей диалога оператору.',
+            desc: 'Восемь каналов чата и ваша почта в общем ящике команды, с маршрутизацией и передачей диалога оператору.',
           },
           {
             path: '/help-desk',
             label: 'Хелпдеск',
-            desc: 'Первым отвечает ИИ, заявки становятся тикетами, а команда разбирает их в одном ящике.',
+            desc: 'ИИ отвечает первым, обращения становятся тикетами, а команда работает с ними в одном ящике.',
           },
           {
             path: '/ai-assistants',
@@ -509,17 +509,17 @@ const solution: Solution = {
           {
             path: '/automations',
             label: 'Автоматизации',
-            desc: 'Сценарии, которые запускаются при получении письма, разбирают его с помощью ИИ и создают задачи.',
+            desc: 'Сценарии, которые запускаются при получении письма, сортируют его с помощью ИИ и открывают задачи.',
           },
           {
             path: '/compare/zendesk/',
             label: 'Fineguide или Zendesk',
-            desc: 'Чем хелпдеск с ИИ и встроенной CRM отличается от Zendesk.',
+            desc: 'Как хелпдеск с ИИ и CRM выглядит рядом с Zendesk.',
           },
           {
             path: '/compare/intercom/',
             label: 'Fineguide или Intercom',
-            desc: 'ИИ-ответы в чате и почте в сравнении с Intercom.',
+            desc: 'ИИ в чате и общий ящик для почты в сравнении с Intercom.',
           },
         ],
       },
@@ -527,38 +527,38 @@ const solution: Solution = {
         heading: 'ИИ-ассистент для почты: частые вопросы',
         items: [
           {
-            q: 'Как настроить автоответы на письма клиентов с помощью ИИ?',
-            a: 'Переключите ящик в режим «Ассистент отвечает сам», и ассистент будет отвечать на новые письма после выбранной паузы, по умолчанию 2 минуты. Он останавливается после заданного числа ИИ-ответов в переписке или как только ответил человек.',
+            q: 'Может ли ИИ автоматически сортировать письма клиентов?',
+            a: 'Да. Сценарий с триггером Email received запускается на каждое новое письмо: ИИ классифицирует или кратко пересказывает его, а сценарий ставит метку на переписку, открывает задачу или уведомляет нужного коллегу. Сценарии входят в платные тарифы.',
           },
           {
-            q: 'Может ли ИИ писать только черновики, не отправляя письма?',
-            a: 'Да. В режиме «Ассистент пишет черновики» ответы ждут в папке черновиков, пока сотрудник их не отправит или не удалит. В любой переписке кнопка черновика тоже пишет ответ, который вы прочитаете перед отправкой, за 1 кредит.',
+            q: 'Кто пишет ответы?',
+            a: 'Ваша команда. Ответы пишутся в общем ящике входящих и уходят с вашего адреса, с шаблонами писем и подписями; ИИ читает и сортирует письма до того, как ответит человек.',
           },
           {
             q: 'Какие почтовые сервисы работают с Fineguide?',
-            a: 'Любой ящик с доступом по IMAP и SMTP, включая аккаунты Google и Microsoft и ваш собственный почтовый сервер. Ответы уходят с вашего адреса и появляются в папке «Отправленные».',
+            a: 'Любой ящик с доступом по IMAP и SMTP, включая аккаунты Google и ваш собственный почтовый сервер. Ответы уходят с вашего адреса и появляются в папке «Отправленные».',
           },
           {
-            q: 'Отвечает ли ИИ на языке клиента?',
-            a: 'Да. Ассистент пишет на том языке, на котором написал клиент, а черновик ответа ещё и повторяет тон письма и обращается к клиенту по имени.',
+            q: 'Может ли ИИ извлечь детали из письма?',
+            a: 'Да. Шаг извлечения с ИИ находит то, что вы назвали, например номер заказа, дату или товар, чтобы следующий шаг мог это использовать, скажем, в названии задачи.',
           },
           {
-            q: 'Не придумает ли ИИ цены или обещания?',
-            a: 'У ассистента есть инструкция не придумывать факты, цены, даты и обязательства. Если ответа нет в переписке, он сообщает, что с клиентом свяжется коллега, а в черновике оставляет место для заполнения, например [дата].',
+            q: 'Не засоряют ли ящик автоматические письма?',
+            a: 'Нет. Автоответы, недоставленные письма и рассылки никогда не открывают переписку, поэтому в ящике видны письма, которые написали люди.',
           },
           {
-            q: 'Что такое общий ящик входящих с ИИ?',
-            a: 'Общий ящик входящих представляет собой одно место, где команда читает письма на адреса вроде support@ и отвечает на них. В Fineguide команда вместе назначает, помечает тегами, откладывает и закрывает переписки, а ИИ-ассистент пишет черновики или отправляет ответы в тех ящиках, где вы его включили.',
+            q: 'Что такое общий ящик с ИИ?',
+            a: 'Общий ящик — это единое место, где команда читает письма, пришедшие на адреса вроде support@, и отвечает на них. В Fineguide команда вместе назначает, помечает, откладывает и закрывает переписки, а сценарии сортируют каждое новое письмо с помощью ИИ ещё до того, как его кто-то откроет.',
           },
           {
             q: 'Есть ли бесплатный тариф?',
-            a: 'Да, начните с бесплатного тарифа: 200 кредитов, карта не нужна, можно подключить ящик, работать в общем ящике и пробовать ИИ-черновики. Чтение и отправка писем кредитов не расходуют; сценарии входят в платные тарифы, начиная со Starter.',
+            a: 'Да, начните с бесплатного тарифа: 200 кредитов, карта не нужна, можно подключить ящик и работать в общем ящике. Чтение и отправка писем кредитов не расходуют; сценарии входят в платные тарифы, начиная со Starter.',
           },
         ],
       },
       closing: {
-        heading: 'Пусть ассистент напишет ваш следующий ответ.',
-        body: 'Подключите ящик, включите режим «Ассистент пишет черновики» и день почитайте, что он пишет. Или запишитесь на 30-минутное демо и посмотрите общий ящик на вашей почте поддержки.',
+        heading: 'Пусть ИИ рассортирует ваше следующее письмо.',
+        body: 'Подключите ящик, добавьте сценарий, который сортирует новые письма с помощью ИИ, и понаблюдайте за ящиком день. Или запишитесь на 30-минутное демо и посмотрите общий ящик на вашей почте поддержки.',
       },
     },
   },

@@ -38,19 +38,19 @@ const solution: Solution = {
       meta: {
         title: 'AI Knowledge Base Chatbot Trained on Your Docs | Fineguide',
         description:
-          'Train an AI chatbot on your website, PDFs, documents and FAQ. A knowledge base chatbot that answers customers from your content on chat, email and calls.',
+          'Train an AI chatbot on your website, PDFs, documents and FAQ. A knowledge base chatbot that answers customers from your content on chat, messaging apps and calls.',
       },
       hero: {
         eyebrow: 'AI knowledge base',
         title: 'Your knowledge,',
         titleAccent: ' in every answer.',
         subtitle:
-          'Train an AI chatbot on your website, documents, PDFs and FAQ. It answers customers from what you gave it, on chat, email and phone calls, and can stay strictly within it.',
+          'Train an AI chatbot on your website, documents, PDFs and FAQ. It answers customers from what you gave it, on chat, messaging apps and phone calls, and can stay strictly within it.',
       },
       definition: {
         heading: 'What is an AI knowledge base?',
         body:
-          "An AI knowledge base is the set of web pages, documents and prepared answers an AI assistant searches before it replies, so its answers come from your business and not from guesswork. Fineguide's knowledge base lets an assistant learn from whole websites, uploaded files (PDF, Word, Excel, CSV, text, HTML, Markdown and JSON) and your own questions and answers, keeps website content in sync on paid plans, and can be limited to answer only from what it has learned. The same knowledge answers customers on your website chat, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, email and phone calls, and a platform can give each of its own users a separate knowledge base behind one assistant.",
+          "An AI knowledge base is the set of web pages, documents and prepared answers an AI assistant searches before it replies, so its answers come from your business and not from guesswork. Fineguide's knowledge base lets an assistant learn from whole websites, uploaded files (PDF, Word, Excel, CSV, text, HTML, Markdown and JSON) and your own questions and answers, keeps website content in sync on paid plans, and can be limited to answer only from what it has learned. The same knowledge answers customers on your website chat, WhatsApp, Telegram, Instagram, Messenger, Slack and phone calls, and a platform can give each of its own users a separate knowledge base behind one assistant.",
       },
       capabilities: {
         eyebrow: 'What it does',
@@ -88,7 +88,7 @@ const solution: Solution = {
           },
           {
             term: 'One knowledge base, every channel',
-            desc: 'The same knowledge answers on the website chat, messaging apps, email and live phone calls, and the assistant replies in the language the customer writes or speaks in.',
+            desc: 'The same knowledge answers on the website chat, messaging apps and live phone calls, and the assistant replies in the language the customer writes or speaks in.',
           },
         ],
       },
@@ -126,7 +126,7 @@ const solution: Solution = {
           },
           {
             term: 'Channels',
-            desc: 'Website chat, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, email and phone calls all answer from the same knowledge base.',
+            desc: 'Website chat, WhatsApp, Telegram, Instagram, Messenger, Slack and phone calls all answer from the same knowledge base.',
           },
           {
             term: 'API',
@@ -189,7 +189,7 @@ const solution: Solution = {
           },
           {
             q: 'How do I make a custom ChatGPT for my business?',
-            a: 'Create a Fineguide assistant, add your website, documents and most common questions, and set its persona and rules. It then answers customers from your content on your website, in messaging apps, by email and on the phone, with no code.',
+            a: 'Create a Fineguide assistant, add your website, documents and most common questions, and set its persona and rules. It then answers customers from your content on your website, in messaging apps and on the phone, with no code.',
           },
         ],
       },
@@ -203,19 +203,19 @@ const solution: Solution = {
       meta: {
         title: 'Bază de cunoștințe AI pentru chatbotul tău | Fineguide',
         description:
-          'Chatbot antrenat pe documente, PDF-uri, site și întrebări frecvente: o bază de cunoștințe AI din care asistentul răspunde clienților în chat, email și telefon.',
+          'Chatbot antrenat pe documente, PDF-uri, site și întrebări frecvente: o bază de cunoștințe AI din care asistentul răspunde clienților în chat, în aplicațiile de mesagerie și la telefon.',
       },
       hero: {
         eyebrow: 'Bază de cunoștințe AI',
         title: 'Ce știe firma ta,',
         titleAccent: ' în fiecare răspuns.',
         subtitle:
-          'Antrenează un chatbot pe site-ul tău, pe documente, PDF-uri și întrebări frecvente. Răspunde clienților din ce i-ai dat, în chat, pe email și la telefon, și poate rămâne strict în aceste limite.',
+          'Antrenează un chatbot pe site-ul tău, pe documente, PDF-uri și întrebări frecvente. Răspunde clienților din ce i-ai dat, în chat, în aplicațiile de mesagerie și la telefon, și poate rămâne strict în aceste limite.',
       },
       definition: {
         heading: 'Ce este o bază de cunoștințe AI?',
         body:
-          'O bază de cunoștințe AI este ansamblul de pagini web, documente și răspunsuri pregătite în care un asistent AI caută înainte să răspundă, astfel încât răspunsurile vin din datele firmei tale, nu din presupuneri. Baza de cunoștințe Fineguide permite unui asistent să învețe din site-uri întregi, din fișiere încărcate (PDF, Word, Excel, CSV, text, HTML, Markdown și JSON) și din propriile tale întrebări și răspunsuri, ține conținutul site-urilor sincronizat pe planurile plătite și poate fi limitată ca asistentul să răspundă doar din ce a învățat. Aceleași cunoștințe răspund clienților în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, pe email și la telefon, iar o platformă poate oferi fiecărui utilizator al ei o bază de cunoștințe separată, cu un singur asistent.',
+          'O bază de cunoștințe AI este ansamblul de pagini web, documente și răspunsuri pregătite în care un asistent AI caută înainte să răspundă, astfel încât răspunsurile vin din datele firmei tale, nu din presupuneri. Baza de cunoștințe Fineguide permite unui asistent să învețe din site-uri întregi, din fișiere încărcate (PDF, Word, Excel, CSV, text, HTML, Markdown și JSON) și din propriile tale întrebări și răspunsuri, ține conținutul site-urilor sincronizat pe planurile plătite și poate fi limitată ca asistentul să răspundă doar din ce a învățat. Aceleași cunoștințe răspund clienților în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack și la telefon, iar o platformă poate oferi fiecărui utilizator al ei o bază de cunoștințe separată, cu un singur asistent.',
       },
       capabilities: {
         eyebrow: 'Ce face',
@@ -253,7 +253,7 @@ const solution: Solution = {
           },
           {
             term: 'O singură bază, pe toate canalele',
-            desc: 'Aceleași cunoștințe răspund în chatul de pe site, în aplicațiile de mesagerie, pe email și în apelurile telefonice, iar asistentul răspunde în limba în care scrie sau vorbește clientul.',
+            desc: 'Aceleași cunoștințe răspund în chatul de pe site, în aplicațiile de mesagerie și în apelurile telefonice, iar asistentul răspunde în limba în care scrie sau vorbește clientul.',
           },
         ],
       },
@@ -291,7 +291,7 @@ const solution: Solution = {
           },
           {
             term: 'Canale',
-            desc: 'Chatul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, emailul și apelurile telefonice răspund toate din aceeași bază de cunoștințe.',
+            desc: 'Chatul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack și apelurile telefonice răspund toate din aceeași bază de cunoștințe.',
           },
           {
             term: 'API',
@@ -354,7 +354,7 @@ const solution: Solution = {
           },
           {
             q: 'Cum îmi fac un ChatGPT personalizat pentru firmă?',
-            a: 'Creezi un asistent Fineguide, adaugi site-ul, documentele și întrebările frecvente și îi setezi personalitatea și regulile. Apoi răspunde clienților din conținutul tău pe site, în aplicațiile de mesagerie, pe email și la telefon, fără cod.',
+            a: 'Creezi un asistent Fineguide, adaugi site-ul, documentele și întrebările frecvente și îi setezi personalitatea și regulile. Apoi răspunde clienților din conținutul tău pe site, în aplicațiile de mesagerie și la telefon, fără cod.',
           },
         ],
       },
@@ -368,19 +368,19 @@ const solution: Solution = {
       meta: {
         title: 'База знаний с ИИ: чат-бот по вашим документам | Fineguide',
         description:
-          'Обучите чат-бот на документах, PDF, сайте и FAQ. Чат-бот по базе знаний отвечает клиентам по вашим материалам в чате, по почте и по телефону.',
+          'Обучите чат-бот на документах, PDF, сайте и FAQ. Чат-бот по базе знаний отвечает клиентам по вашим материалам в чате, мессенджерах и по телефону.',
       },
       hero: {
         eyebrow: 'База знаний с ИИ',
         title: 'Ваши знания',
         titleAccent: ' в каждом ответе.',
         subtitle:
-          'Обучите чат-бот на своём сайте, документах, PDF и частых вопросах. Он отвечает клиентам из того, что вы ему дали, в чате, по почте и по телефону, и может не выходить за эти рамки.',
+          'Обучите чат-бот на своём сайте, документах, PDF и частых вопросах. Он отвечает клиентам из того, что вы ему дали, в чате, мессенджерах и по телефону, и может не выходить за эти рамки.',
       },
       definition: {
         heading: 'Что такое база знаний с ИИ?',
         body:
-          'База знаний с ИИ представляет собой набор веб-страниц, документов и готовых ответов, в которых ИИ-ассистент ищет информацию перед ответом, чтобы отвечать по данным вашей компании, а не наугад. В Fineguide ассистент учится на целых сайтах, загруженных файлах (PDF, Word, Excel, CSV, текст, HTML, Markdown и JSON) и ваших вопросах и ответах; на платных тарифах содержимое сайтов синхронизируется автоматически, а ассистента можно ограничить ответами только по тому, чему он научился. Эта же база знаний отвечает клиентам в чате на сайте, в WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, по почте и в телефонных звонках, а платформа может дать каждому своему пользователю отдельную базу знаний при одном ассистенте.',
+          'База знаний с ИИ представляет собой набор веб-страниц, документов и готовых ответов, в которых ИИ-ассистент ищет информацию перед ответом, чтобы отвечать по данным вашей компании, а не наугад. В Fineguide ассистент учится на целых сайтах, загруженных файлах (PDF, Word, Excel, CSV, текст, HTML, Markdown и JSON) и ваших вопросах и ответах; на платных тарифах содержимое сайтов синхронизируется автоматически, а ассистента можно ограничить ответами только по тому, чему он научился. Эта же база знаний отвечает клиентам в чате на сайте, в WhatsApp, Telegram, Instagram, Messenger, Slack и в телефонных звонках, а платформа может дать каждому своему пользователю отдельную базу знаний при одном ассистенте.',
       },
       capabilities: {
         eyebrow: 'Возможности',
@@ -418,7 +418,7 @@ const solution: Solution = {
           },
           {
             term: 'Одна база знаний для всех каналов',
-            desc: 'Одни и те же знания работают в чате на сайте, в мессенджерах, в почте и в живых телефонных звонках, а ассистент отвечает на том языке, на котором пишет или говорит клиент.',
+            desc: 'Одни и те же знания работают в чате на сайте, в мессенджерах и в живых телефонных звонках, а ассистент отвечает на том языке, на котором пишет или говорит клиент.',
           },
         ],
       },
@@ -456,7 +456,7 @@ const solution: Solution = {
           },
           {
             term: 'Каналы',
-            desc: 'Чат на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, почта и телефонные звонки отвечают по одной и той же базе знаний.',
+            desc: 'Чат на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack и телефонные звонки отвечают по одной и той же базе знаний.',
           },
           {
             term: 'API',
@@ -519,7 +519,7 @@ const solution: Solution = {
           },
           {
             q: 'Как сделать свой ChatGPT для бизнеса?',
-            a: 'Создайте ассистента в Fineguide, добавьте сайт, документы и частые вопросы и задайте ему характер и правила. Дальше он отвечает клиентам по вашим материалам на сайте, в мессенджерах, по почте и по телефону, без программирования.',
+            a: 'Создайте ассистента в Fineguide, добавьте сайт, документы и частые вопросы и задайте ему характер и правила. Дальше он отвечает клиентам по вашим материалам на сайте, в мессенджерах и по телефону, без программирования.',
           },
         ],
       },

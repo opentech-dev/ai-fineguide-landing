@@ -596,9 +596,9 @@ export const FINEGUIDE_FACTS: Record<RowKey, Fact> = {
     src: ['fg-assistants', 'fg-pricing'],
   },
   channels: {
-    en: 'Website chat widget, WhatsApp, Telegram (a bot or a user account), Instagram, Messenger, Slack and Discord, and inside amoCRM, Kommo and JivoChat. One team inbox for chat and your own email (IMAP and SMTP).',
-    ro: 'Widgetul de chat de pe site, WhatsApp, Telegram (bot sau cont de utilizator), Instagram, Messenger, Slack și Discord, plus direct în amoCRM, Kommo și JivoChat. Un singur inbox de echipă pentru chat și emailul tău (IMAP și SMTP).',
-    ru: 'Чат-виджет на сайте, WhatsApp, Telegram (бот или пользовательский аккаунт), Instagram, Messenger, Slack и Discord, а также внутри amoCRM, Kommo и JivoChat. Общий inbox команды для чатов и вашей собственной почты (IMAP и SMTP).',
+    en: 'Website chat widget, WhatsApp, Telegram (a bot or a user account), Instagram, Messenger and Slack, and inside amoCRM, Kommo and JivoChat. One team inbox for chat and your own email (IMAP and SMTP).',
+    ro: 'Widgetul de chat de pe site, WhatsApp, Telegram (bot sau cont de utilizator), Instagram, Messenger și Slack, plus direct în amoCRM, Kommo și JivoChat. Un singur inbox de echipă pentru chat și emailul tău (IMAP și SMTP).',
+    ru: 'Чат-виджет на сайте, WhatsApp, Telegram (бот или пользовательский аккаунт), Instagram, Messenger и Slack, а также внутри amoCRM, Kommo и JivoChat. Общий inbox команды для чатов и вашей собственной почты (IMAP и SMTP).',
     src: ['fg-assistants', 'fg-messages'],
   },
   phone: {

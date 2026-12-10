@@ -93,15 +93,15 @@ export const copy = {
     h1: 'Fineguide vs Freshdesk:',
     h1Accent: 'AI on chats, email and live calls',
     shortAnswer:
-      'Freshdesk is an established help desk: ticketing with a customer portal and knowledge base, Freddy AI agents for chat and email in 60+ languages, its own phone numbers in 90+ countries and more than 1,000 marketplace integrations. Fineguide is an AI-first platform, with AI assistants on nine chat channels and on live calls over your own phone system, Voice QA call scoring and a CRM on one customer record. Choose Freshdesk for help-desk depth and self-service; choose Fineguide for AI on customer conversations and calls.',
+      'Freshdesk is an established help desk: ticketing with a customer portal and knowledge base, Freddy AI agents for chat and email in 60+ languages, its own phone numbers in 90+ countries and more than 1,000 marketplace integrations. Fineguide is an AI-first platform, with AI assistants on eight chat channels and on live calls over your own phone system, Voice QA call scoring and a CRM on one customer record. Choose Freshdesk for help-desk depth and self-service; choose Fineguide for AI on customer conversations and calls.',
     tableHeading: 'Freshdesk Omni vs Fineguide at a glance',
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
         { text: 'AI on your own phone system. Assistants answer live inbound and outbound calls over your SIP in 14 languages, transfer callers to a person on request, keep every call as a transcript and run outbound campaigns (outreach, survey, promotion). In Freshdesk’s voice add-on, post-call transcription (Freddy) is on Enterprise.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'fg:fg-llms', 'freshdesk:voice-plans'] },
         { text: 'Call scoring against your own rules. Voice QA scores every recorded call by each department’s rules and weights, with quotes and a suggestion for every rule, agent scorecards and reports in 30 languages. Freshdesk’s voice feature list names call metrics and transcription, not call scoring.', refs: ['fg:fg-voice-qa', 'freshdesk:voice-plans'] },
-        { text: 'More messaging places to answer in, ready to connect: the website widget, WhatsApp, Telegram (a bot or a Telegram user account), Instagram, Messenger, Slack, Discord and JivoChat, and inside amoCRM and Kommo.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
-        { text: 'AI on email with a safety margin. AI is off by default for each mailbox; when on, it can only draft, or reply after a wait so a colleague can take over, and it stops after a set number of AI replies in one thread.', refs: ['fg:fg-messages', 'fg:fg-llms'] },
+        { text: 'More messaging places to answer in, ready to connect: the website widget, WhatsApp, Telegram (a bot or a Telegram user account), Instagram, Messenger, Slack and JivoChat, and inside amoCRM and Kommo.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
+        { text: 'Email sorted by AI, answered by your team. Each email received can start a workflow that classifies or summarises it with AI, then tags it, creates a task or notifies the right colleague.', refs: ['fg:fg-messages', 'fg:fg-llms'] },
         { text: 'Sales and support on one record. Contacts, companies, deals on a board or a table, tasks with two-way Google Calendar sync and sales reports sit beside the inbox, with n8n automations hosted for you or on your own instance.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
       ],
     },
@@ -120,7 +120,7 @@ export const copy = {
         items: [
           'you want AI assistants on chat, email and live calls over the phone system you already have;',
           'you run a call centre and want every recorded call scored against your own rules;',
-          'your customers write on Telegram, Slack, Discord or JivoChat as well as WhatsApp;',
+          'your customers write on Telegram, Slack or JivoChat as well as WhatsApp;',
           'your support and sales teams should work from one customer record.',
         ],
       },
@@ -179,15 +179,15 @@ export const copy = {
     h1: 'Fineguide vs Freshdesk:',
     h1Accent: 'AI pe chat, email și la telefon',
     shortAnswer:
-      'Freshdesk este un helpdesk consacrat: tichete cu portal pentru clienți și bază de cunoștințe, agenți Freddy AI pentru chat și email în peste 60 de limbi, numere de telefon proprii în peste 90 de țări și peste 1.000 de integrări în marketplace. Fineguide este o platformă construită pe AI, cu asistenți AI pe nouă canale de chat și pe apeluri în direct prin propria ta centrală telefonică, evaluarea apelurilor cu Voice QA și un CRM, totul pe o singură fișă de client. Alege Freshdesk pentru un helpdesk complet și autoservire; alege Fineguide pentru AI pe conversațiile și apelurile cu clienții.',
+      'Freshdesk este un helpdesk consacrat: tichete cu portal pentru clienți și bază de cunoștințe, agenți Freddy AI pentru chat și email în peste 60 de limbi, numere de telefon proprii în peste 90 de țări și peste 1.000 de integrări în marketplace. Fineguide este o platformă construită pe AI, cu asistenți AI pe opt canale de chat și pe apeluri în direct prin propria ta centrală telefonică, evaluarea apelurilor cu Voice QA și un CRM, totul pe o singură fișă de client. Alege Freshdesk pentru un helpdesk complet și autoservire; alege Fineguide pentru AI pe conversațiile și apelurile cu clienții.',
     tableHeading: 'Freshdesk Omni și Fineguide, rând cu rând',
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
         { text: 'AI pe propria centrală telefonică. Asistenții răspund la apeluri în direct, primite și efectuate, prin SIP-ul tău, în 14 limbi, transferă apelantul la un om când o cere, păstrează fiecare apel ca transcriere și derulează campanii de apeluri (prospectare, sondaj, promoție). În add-on-ul de voce Freshdesk, transcrierea după apel (Freddy) este pe Enterprise.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'fg:fg-llms', 'freshdesk:voice-plans'] },
         { text: 'Evaluarea apelurilor după regulile tale. Voice QA notează fiecare apel înregistrat după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă, fișe de scor pe operator și rapoarte în 30 de limbi. Lista de funcții de voce Freshdesk numește indicatori ai apelurilor și transcriere, nu evaluarea apelurilor.', refs: ['fg:fg-voice-qa', 'freshdesk:voice-plans'] },
-        { text: 'Mai multe locuri de mesagerie, gata de conectat: widgetul de pe site, WhatsApp, Telegram (bot sau cont de utilizator Telegram), Instagram, Messenger, Slack, Discord și JivoChat, plus direct în amoCRM și Kommo.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
-        { text: 'AI pe email, cu marjă de siguranță. AI-ul este oprit implicit pentru fiecare căsuță; când e pornit, poate doar să scrie ciorne sau să răspundă după o pauză în care un coleg poate prelua, și se oprește după un număr stabilit de răspunsuri AI în aceeași conversație.', refs: ['fg:fg-messages', 'fg:fg-llms'] },
+        { text: 'Mai multe locuri de mesagerie, gata de conectat: widgetul de pe site, WhatsApp, Telegram (bot sau cont de utilizator Telegram), Instagram, Messenger, Slack și JivoChat, plus direct în amoCRM și Kommo.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
+        { text: 'Email sortat de AI, la care răspunde echipa ta. Fiecare email primit poate porni un workflow care îl clasifică sau îl rezumă cu AI, apoi îl etichetează, creează o sarcină sau anunță colegul potrivit.', refs: ['fg:fg-messages', 'fg:fg-llms'] },
         { text: 'Vânzări și suport pe aceeași fișă. Contactele, companiile, tranzacțiile pe tablă sau în tabel, sarcinile sincronizate în ambele sensuri cu Google Calendar și rapoartele de vânzări stau lângă inbox, cu automatizări n8n găzduite de Fineguide sau pe propriul tău n8n.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
       ],
     },
@@ -206,7 +206,7 @@ export const copy = {
         items: [
           'vrei asistenți AI pe chat, email și apeluri în direct, prin centrala telefonică pe care o ai deja;',
           'ai un call center și vrei ca fiecare apel înregistrat să fie evaluat după regulile tale;',
-          'clienții îți scriu pe Telegram, Slack, Discord sau JivoChat, nu doar pe WhatsApp;',
+          'clienții îți scriu pe Telegram, Slack sau JivoChat, nu doar pe WhatsApp;',
           'echipele de suport și de vânzări trebuie să lucreze pe aceeași fișă de client.',
         ],
       },
@@ -265,15 +265,15 @@ export const copy = {
     h1: 'Fineguide vs Freshdesk:',
     h1Accent: 'ИИ в чатах, почте и звонках',
     shortAnswer:
-      'Freshdesk — известный хелпдеск: тикеты с клиентским порталом и базой знаний, ИИ-агенты Freddy для чата и почты на 60+ языках, собственные номера в 90+ странах и более 1 000 интеграций в маркетплейсе. Fineguide — платформа, изначально построенная на ИИ: ИИ-ассистенты в девяти каналах чата и на живых звонках через вашу телефонию, оценка звонков в Voice QA и CRM — всё в одной карточке клиента. Выбирайте Freshdesk ради полноценного хелпдеска и самообслуживания; выбирайте Fineguide ради ИИ в диалогах и звонках с клиентами.',
+      'Freshdesk — известный хелпдеск: тикеты с клиентским порталом и базой знаний, ИИ-агенты Freddy для чата и почты на 60+ языках, собственные номера в 90+ странах и более 1 000 интеграций в маркетплейсе. Fineguide — платформа, изначально построенная на ИИ: ИИ-ассистенты в восьми каналах чата и на живых звонках через вашу телефонию, оценка звонков в Voice QA и CRM — всё в одной карточке клиента. Выбирайте Freshdesk ради полноценного хелпдеска и самообслуживания; выбирайте Fineguide ради ИИ в диалогах и звонках с клиентами.',
     tableHeading: 'Freshdesk Omni и Fineguide: сравнение по пунктам',
     fineguideStronger: {
       heading: 'В чём сильнее Fineguide',
       items: [
         { text: 'ИИ на вашей телефонии. Ассистенты принимают и совершают живые звонки через ваш SIP на 14 языках, переводят звонящего на человека по просьбе, сохраняют каждый звонок как расшифровку и ведут кампании обзвона (привлечение, опрос, промо). В голосовом дополнении Freshdesk расшифровка после звонка (Freddy) — на Enterprise.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'fg:fg-llms', 'freshdesk:voice-plans'] },
         { text: 'Оценка звонков по вашим правилам. Voice QA оценивает каждый записанный звонок по правилам и весам конкретного отдела, с цитатами и рекомендацией по каждому правилу, карточками оценок сотрудников и отчётами на 30 языках. В списке голосовых функций Freshdesk есть метрики звонков и расшифровка, но нет оценки звонков.', refs: ['fg:fg-voice-qa', 'freshdesk:voice-plans'] },
-        { text: 'Больше мессенджеров, готовых к подключению: виджет на сайте, WhatsApp, Telegram (бот или пользовательский аккаунт Telegram), Instagram, Messenger, Slack, Discord и JivoChat, а также работа внутри amoCRM и Kommo.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
-        { text: 'ИИ в почте с запасом прочности. По умолчанию ИИ выключен для каждого ящика; когда включён, он может только готовить черновики или отвечать после паузы, за которую коллега успеет перехватить письмо, и останавливается после заданного числа ИИ-ответов в одной переписке.', refs: ['fg:fg-messages', 'fg:fg-llms'] },
+        { text: 'Больше мессенджеров, готовых к подключению: виджет на сайте, WhatsApp, Telegram (бот или пользовательский аккаунт Telegram), Instagram, Messenger, Slack и JivoChat, а также работа внутри amoCRM и Kommo.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
+        { text: 'Почту сортирует ИИ, отвечает ваша команда. Каждое полученное письмо может запустить сценарий, который классифицирует или кратко пересказывает его с помощью ИИ, а затем ставит метку, создаёт задачу или уведомляет нужного коллегу.', refs: ['fg:fg-messages', 'fg:fg-llms'] },
         { text: 'Продажи и поддержка в одной карточке. Контакты, компании, сделки на доске или в таблице, задачи с двусторонней синхронизацией с Google Calendar и отчёты по продажам — рядом с входящими, плюс автоматизации n8n на сервере Fineguide или на вашем n8n.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
       ],
     },
@@ -292,7 +292,7 @@ export const copy = {
         items: [
           'вам нужны ИИ-ассистенты в чатах, почте и на живых звонках через вашу текущую телефонию;',
           'у вас колл-центр и вы хотите оценивать каждый записанный звонок по своим правилам;',
-          'клиенты пишут вам в Telegram, Slack, Discord или JivoChat, а не только в WhatsApp;',
+          'клиенты пишут вам в Telegram, Slack или JivoChat, а не только в WhatsApp;',
           'поддержка и продажи должны работать с одной карточкой клиента.',
         ],
       },

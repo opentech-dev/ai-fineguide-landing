@@ -95,7 +95,7 @@ export const copy = {
     h1: 'Fineguide vs JivoChat:',
     h1Accent: 'an AI bot for Jivo, or an alternative',
     shortAnswer:
-      'JivoChat (Jivo) is a mature live chat that more than 200,000 businesses use, with built-in telephony, a CRM section and an AI Agent of its own. Fineguide is an AI-first CRM whose assistants answer chats, email and live phone calls and score recorded calls. You do not have to choose on day one: a Fineguide assistant can answer your Jivo chats and hand them to your Jivo operators.',
+      'JivoChat (Jivo) is a mature live chat that more than 200,000 businesses use, with built-in telephony, a CRM section and an AI Agent of its own. Fineguide is an AI-first CRM whose assistants answer chats and live phone calls, with a shared inbox for email, and which scores recorded calls. You do not have to choose on day one: a Fineguide assistant can answer your Jivo chats and hand them to your Jivo operators.',
     tableHeading: 'JivoChat vs Fineguide at a glance',
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
@@ -255,7 +255,7 @@ export const copy = {
     h1: 'Аналог JivoSite (Jivo):',
     h1Accent: 'ИИ-бот для Jivo или замена',
     shortAnswer:
-      'Jivo (ранее JivoSite) — зрелый онлайн-чат, которым пользуются более 200 тысяч компаний, со встроенной телефонией, разделом CRM и собственным ИИ-агентом. Fineguide — CRM, построенная вокруг ИИ: её ассистенты отвечают в чатах, почте и на живых звонках и оценивают записанные разговоры. Выбирать сразу не нужно: ассистент Fineguide может отвечать в чатах Jivo и передавать их вашим операторам в Jivo.',
+      'Jivo (ранее JivoSite) — зрелый онлайн-чат, которым пользуются более 200 тысяч компаний, со встроенной телефонией, разделом CRM и собственным ИИ-агентом. Fineguide — CRM, построенная вокруг ИИ: её ассистенты отвечают в чатах и на живых звонках, почта собирается в общем ящике, а записанные разговоры получают оценку. Выбирать сразу не нужно: ассистент Fineguide может отвечать в чатах Jivo и передавать их вашим операторам в Jivo.',
     tableHeading: 'Jivo и Fineguide: сравнение по пунктам',
     fineguideStronger: {
       heading: 'Почему Fineguide — аналог Jivo и ИИ-бот для него',
@@ -304,7 +304,7 @@ export const copy = {
       },
       {
         q: 'Какой есть аналог JivoSite с ИИ?',
-        a: 'Jivo (так теперь называется JivoSite) и сам развивает ИИ: у него есть ИИ-агент и ИИ-ассистент для операторов. Fineguide — CRM, построенная вокруг ИИ: ассистенты отвечают в чатах, почте и на звонках, а Voice QA оценивает записанные разговоры; при этом ассистента Fineguide можно подключить и внутрь Jivo.',
+        a: 'Jivo (так теперь называется JivoSite) и сам развивает ИИ: у него есть ИИ-агент и ИИ-ассистент для операторов. Fineguide — CRM, построенная вокруг ИИ: ассистенты отвечают в чатах и на звонках, почта собирается в общем ящике, а Voice QA оценивает записанные разговоры; при этом ассистента Fineguide можно подключить и внутрь Jivo.',
         refs: ['jivo:ru-home', 'jivo:ai-agent', 'fg:fg-assistants', 'fg:fg-llms'],
       },
       {

@@ -33,7 +33,7 @@ const solution: Solution = {
     'ai-backoffice-frontend apps/ai-workspace/src/modules/agents/analytics/AnalyticsPage.tsx (Satisfaction, Sentiment, Resolution, Client Intents, Unhandled, Suggestions, Weekly Email Report) + packages/ui/src/components/chat/ChatFeedback.tsx (thumbs up / down)',
     'ai-backoffice-frontend apps/ai-workspace/src/modules/workflows/help/reference.ts (ASSISTANT_INFO_COLLECTED, EMAIL_RECEIVED, classify, create_task, add_tags, send_email); workflows plan-gated',
     'product-search repo + ai-gptcrawler common/tool_registry.py: catalogue product search is wired per client (one customer\'s bespoke tools), not a self-serve assistant feature, so the page does NOT claim catalogue search; product answers come from the knowledge base (pages, spreadsheets) only',
-    'Known channel facts (BRIEF2.md, checked 2026-11-25): website widget, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord, JivoChat, inside amoCRM and Kommo',
+    'Known channel facts (BRIEF2.md, checked 2026-11-25): website widget, WhatsApp, Telegram, Instagram, Messenger, Slack, JivoChat, inside amoCRM and Kommo',
     'ai-fineguide-landing public/llms.txt (CRM: custom fields, tags, import from CSV / TSV / XLS / XLSX; credits: AI reply 1 credit, 2 to 4 actions 2 credits; free plan 200 credits) + src/i18n/{ro,ru}.ts terms',
   ],
   copy: {
@@ -83,7 +83,7 @@ const solution: Solution = {
           },
           {
             term: 'Order emails in one inbox',
-            desc: 'Connect the shop’s mailbox to the shared inbox. Rules tag and route new email by sender or subject, for example everything with “return” in the subject, and the assistant drafts replies your team sends, or answers on its own after a hold.',
+            desc: 'Connect the shop’s mailbox to the shared inbox. Rules tag and route new email by sender or subject, for example everything with “return” in the subject, and a workflow can pull the order number out of each email with AI and create a task for your team.',
           },
           {
             term: 'A CRM for your customers',
@@ -113,7 +113,7 @@ const solution: Solution = {
         items: [
           {
             term: 'Channels',
-            desc: 'Website chat, WhatsApp, Telegram, Instagram (messages and comments), Messenger (messages and comments), Slack, Discord, JivoChat, inside amoCRM and Kommo, and email over IMAP and SMTP.',
+            desc: 'Website chat, WhatsApp, Telegram, Instagram (messages and comments), Messenger (messages and comments), Slack, JivoChat, inside amoCRM and Kommo, and email over IMAP and SMTP.',
           },
           {
             term: 'Knowledge',
@@ -125,7 +125,7 @@ const solution: Solution = {
           },
           {
             term: 'Integrations',
-            desc: 'Zendesk and Help Scout for support requests, n8n, webhooks, and Facebook Lead Ads into the CRM.',
+            desc: 'Zendesk and Help Scout for support requests, n8n, webhooks and a REST API into the CRM.',
           },
           {
             term: 'Analytics',
@@ -258,7 +258,7 @@ const solution: Solution = {
           },
           {
             term: 'Emailurile despre comenzi, într-un singur inbox',
-            desc: 'Conectezi căsuța magazinului la inboxul comun. Regulile etichetează și direcționează emailurile noi după expeditor sau subiect, de exemplu tot ce are „retur” în subiect, iar asistentul scrie ciorne pe care le trimite echipa sau răspunde singur după o pauză.',
+            desc: 'Conectezi căsuța magazinului la inboxul comun. Regulile etichetează și direcționează emailurile noi după expeditor sau subiect, de exemplu tot ce are „retur” în subiect, iar un workflow poate extrage cu AI numărul comenzii din fiecare email și poate crea o sarcină pentru echipa ta.',
           },
           {
             term: 'Un CRM pentru clienții tăi',
@@ -288,7 +288,7 @@ const solution: Solution = {
         items: [
           {
             term: 'Canale',
-            desc: 'Chatul de pe site, WhatsApp, Telegram, Instagram (mesaje și comentarii), Messenger (mesaje și comentarii), Slack, Discord, JivoChat, în amoCRM și Kommo, plus emailul prin IMAP și SMTP.',
+            desc: 'Chatul de pe site, WhatsApp, Telegram, Instagram (mesaje și comentarii), Messenger (mesaje și comentarii), Slack, JivoChat, în amoCRM și Kommo, plus emailul prin IMAP și SMTP.',
           },
           {
             term: 'Cunoștințe',
@@ -300,7 +300,7 @@ const solution: Solution = {
           },
           {
             term: 'Integrări',
-            desc: 'Zendesk și Help Scout pentru cererile de suport, n8n, webhook-uri și Facebook Lead Ads direct în CRM.',
+            desc: 'Zendesk și Help Scout pentru cererile de suport, n8n, webhook-uri și un API REST direct în CRM.',
           },
           {
             term: 'Analize',
@@ -433,7 +433,7 @@ const solution: Solution = {
           },
           {
             term: 'Письма о заказах в одном ящике',
-            desc: 'Подключите почту магазина к общему ящику входящих. Правила помечают и направляют новые письма по отправителю или теме, например всё со словом «возврат» в теме, а ассистент пишет черновики, которые отправляет команда, или отвечает сам после паузы.',
+            desc: 'Подключите почту магазина к общему ящику входящих. Правила помечают и направляют новые письма по отправителю или теме, например всё со словом «возврат» в теме, а сценарий может с помощью ИИ извлечь номер заказа из каждого письма и создать задачу для команды.',
           },
           {
             term: 'CRM для интернет-магазина',
@@ -463,7 +463,7 @@ const solution: Solution = {
         items: [
           {
             term: 'Каналы',
-            desc: 'Чат на сайте, WhatsApp, Telegram, Instagram (сообщения и комментарии), Messenger (сообщения и комментарии), Slack, Discord, JivoChat, внутри amoCRM и Kommo, а также почта по IMAP и SMTP.',
+            desc: 'Чат на сайте, WhatsApp, Telegram, Instagram (сообщения и комментарии), Messenger (сообщения и комментарии), Slack, JivoChat, внутри amoCRM и Kommo, а также почта по IMAP и SMTP.',
           },
           {
             term: 'База знаний',
@@ -475,7 +475,7 @@ const solution: Solution = {
           },
           {
             term: 'Интеграции',
-            desc: 'Zendesk и Help Scout для заявок в поддержку, n8n, вебхуки и Facebook Lead Ads прямо в CRM.',
+            desc: 'Zendesk и Help Scout для заявок в поддержку, n8n, вебхуки и REST API прямо в CRM.',
           },
           {
             term: 'Аналитика',

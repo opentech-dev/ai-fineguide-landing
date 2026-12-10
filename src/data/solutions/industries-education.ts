@@ -13,7 +13,6 @@ const solution: Solution = {
   reading: [
     '/blog/ai-assistant-for-education-and-training/',
     '/blog/session-variables-chat-to-crm-data/',
-    '/blog/facebook-lead-ads-to-crm/',
     '/blog/ai-outbound-call-campaigns/',
     '/blog/train-a-chatbot-on-your-documents/',
     '/blog/telegram-bot-for-business/',
@@ -51,7 +50,7 @@ const solution: Solution = {
       definition: {
         heading: 'What is a CRM for schools and training centers?',
         body:
-          'A CRM for schools and training centers is the system an admissions team uses to keep every enquiry, applicant and follow-up in one place until the person enrolls. Fineguide combines that CRM with an AI assistant that answers future students and parents on the website chat, WhatsApp, Telegram, Instagram and Messenger from your own course pages and documents, saves the course, level and start date they mention on their contact, and hands the conversation to your team when a person is needed. Facebook lead form answers arrive as deals, and outbound call campaigns reach past enquiries before the next intake.',
+          'A CRM for schools and training centers is the system an admissions team uses to keep every enquiry, applicant and follow-up in one place until the person enrolls. Fineguide combines that CRM with an AI assistant that answers future students and parents on the website chat, WhatsApp, Telegram, Instagram and Messenger from your own course pages and documents, saves the course, level and start date they mention on their contact, and hands the conversation to your team when a person is needed. Comments under your course ads get an answer too, and outbound call campaigns reach past enquiries before the next intake.',
       },
       capabilities: {
         eyebrow: 'How schools use it',
@@ -63,8 +62,8 @@ const solution: Solution = {
             desc: 'A parent asks at 22:00 whether there is an evening group for beginners. The assistant answers from your timetable, picks up the course, level and format from the conversation, asks for an email or phone number and, on paid plans, saves it all on their CRM contact with a follow-up task due the next day.',
           },
           {
-            term: 'Course ads straight into the CRM',
-            desc: 'Connect your Facebook page, and every lead form submission from your course ads becomes a deal with the form, the ad, the campaign and every answer, on a contact matched by email or phone or created new.',
+            term: 'Course ads answered, enquiries in the CRM',
+            desc: 'Connect your Facebook page, and the assistant answers Messenger chats and comments under your course ads, saves the course and start date the person asks about on their contact, and a workflow can open a deal for admissions.',
           },
           {
             term: 'Admissions on your own stages',
@@ -84,7 +83,7 @@ const solution: Solution = {
           },
           {
             term: 'Phone and email too',
-            desc: "The same assistant answers your school's number over SIP in 14 languages, puts callers through to admissions and takes callback requests as tasks. In your admissions mailbox it writes drafts a person approves, or replies on its own if you choose.",
+            desc: "The same assistant answers your school's number over SIP in 14 languages, puts callers through to admissions and takes callback requests as tasks. Your admissions mailbox joins the shared Inbox, where a workflow can summarise each enquiry with AI and create a task for the person who answers it.",
           },
         ],
       },
@@ -95,7 +94,7 @@ const solution: Solution = {
         items: [
           'Give the assistant your course pages, timetable and fees, and exact answers for refund and certificate questions.',
           'Add the fields an enquiry needs, such as course, level, format and start date, and turn on lead collection.',
-          'Connect the website chat, WhatsApp, Instagram, Messenger and Telegram, and your Facebook page for lead forms.',
+          'Connect the website chat, WhatsApp, Instagram, Messenger and Telegram, and your Facebook page for comments.',
           'Set up a board with your admissions stages, and choose when a conversation goes to a person.',
           "Before each intake, call last term's enquiries with an outreach campaign.",
         ],
@@ -106,7 +105,7 @@ const solution: Solution = {
         items: [
           {
             term: 'Channels',
-            desc: 'Website chat, WhatsApp, Telegram, Instagram, Facebook Messenger and lead forms, email in the shared Inbox, and your phone number over SIP.',
+            desc: 'Website chat, WhatsApp, Telegram, Instagram, Facebook Messenger and page comments, email in the shared Inbox, and your phone number over SIP.',
           },
           {
             term: 'Enquiry fields',
@@ -142,7 +141,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'AI Assistants',
-            desc: 'Assistants that answer on your website, WhatsApp, Telegram, Instagram, Messenger, Slack and Discord.',
+            desc: 'Assistants that answer on your website, WhatsApp, Telegram, Instagram, Messenger and Slack.',
           },
           {
             path: '/knowledge-base',
@@ -177,8 +176,8 @@ const solution: Solution = {
             a: 'Connect both channels to one assistant and turn on lead collection. When a person leaves an email or phone number, the details they gave, such as course and level, are saved on their contact with the conversation.',
           },
           {
-            q: 'Can Facebook lead ads go straight into the CRM?',
-            a: 'Yes. Connect your Facebook page, and each lead form submission becomes a deal with the form, ad, campaign and every answer, on a contact matched by email or phone.',
+            q: 'Do people who message us from a Facebook ad go into the CRM?',
+            a: 'Yes. Everyone who writes to your page in Messenger or comments under an ad becomes a contact, with the course, level and start date the assistant collected, and a workflow can create a deal or a call task for admissions.',
           },
           {
             q: 'Will the chatbot give wrong dates or fees?',
@@ -216,7 +215,7 @@ const solution: Solution = {
       definition: {
         heading: 'Ce este un CRM pentru școli și cursuri?',
         body:
-          'Un CRM pentru școli și cursuri este sistemul în care echipa de admitere ține fiecare cerere, candidat și revenire până la înscriere. Fineguide unește acest CRM cu un asistent AI care răspunde viitorilor cursanți și părinților în chatul de pe site, pe WhatsApp, Telegram, Instagram și Messenger, din paginile și documentele tale despre cursuri, salvează pe contactul lor cursul, nivelul și data de început pe care le menționează și predă conversația echipei când e nevoie de un om. Răspunsurile din formularele de lead-uri Facebook ajung ca oportunități, iar campaniile de apeluri îi contactează pe cei care au întrebat înainte de următoarea grupă.',
+          'Un CRM pentru școli și cursuri este sistemul în care echipa de admitere ține fiecare cerere, candidat și revenire până la înscriere. Fineguide unește acest CRM cu un asistent AI care răspunde viitorilor cursanți și părinților în chatul de pe site, pe WhatsApp, Telegram, Instagram și Messenger, din paginile și documentele tale despre cursuri, salvează pe contactul lor cursul, nivelul și data de început pe care le menționează și predă conversația echipei când e nevoie de un om. Comentariile de sub reclamele cursurilor primesc și ele răspuns, iar campaniile de apeluri îi contactează pe cei care au întrebat înainte de următoarea grupă.',
       },
       capabilities: {
         eyebrow: 'Cum îl folosesc școlile',
@@ -228,8 +227,8 @@ const solution: Solution = {
             desc: 'Un părinte întreabă la 22:00 dacă există o grupă de seară pentru începători. Asistentul răspunde din orar, reține din conversație cursul, nivelul și formatul, cere un email sau un telefon și, pe planurile plătite, salvează totul pe contactul din CRM, cu o sarcină de revenire cu termen a doua zi.',
           },
           {
-            term: 'Reclamele pentru cursuri, direct în CRM',
-            desc: 'Conectezi pagina de Facebook, iar fiecare formular de lead-uri completat din reclamele tale devine o oportunitate cu formularul, reclama, campania și toate răspunsurile, pe un contact găsit după email sau telefon ori creat nou.',
+            term: 'Reclamele cursurilor primesc răspuns, cererile ajung în CRM',
+            desc: 'Conectezi pagina de Facebook, iar asistentul răspunde în Messenger și la comentariile de sub reclamele cursurilor, salvează pe contact cursul și data de început despre care întreabă persoana, iar un workflow poate deschide o oportunitate pentru admitere.',
           },
           {
             term: 'Admitere pe etapele tale',
@@ -249,7 +248,7 @@ const solution: Solution = {
           },
           {
             term: 'Și telefonul, și emailul',
-            desc: 'Același asistent răspunde la numărul școlii prin SIP, în 14 limbi, transferă apelanții la admitere și preia cereri de revenire ca sarcini. În căsuța de email a admiterii scrie ciorne pe care le aprobă un om sau, dacă alegi, răspunde singur.',
+            desc: 'Același asistent răspunde la numărul școlii prin SIP, în 14 limbi, transferă apelanții la admitere și preia cereri de revenire ca sarcini. Căsuța de email a admiterii intră în Inbox-ul comun, unde un workflow poate rezuma cu AI fiecare cerere și poate crea o sarcină pentru cine îi răspunde.',
           },
         ],
       },
@@ -260,7 +259,7 @@ const solution: Solution = {
         items: [
           'Îi dai asistentului paginile cursurilor, orarul și taxele, plus răspunsuri exacte despre rambursări și certificate.',
           'Adaugi câmpurile de care are nevoie o cerere, cum ar fi cursul, nivelul, formatul și data de început, și activezi colectarea de lead-uri.',
-          'Conectezi chatul de pe site, WhatsApp, Instagram, Messenger și Telegram, plus pagina de Facebook pentru formularele de lead-uri.',
+          'Conectezi chatul de pe site, WhatsApp, Instagram, Messenger și Telegram, plus pagina de Facebook pentru comentarii.',
           'Creezi o tablă cu etapele de admitere și alegi când conversația trece la un om.',
           'Înainte de fiecare grupă nouă, îi suni pe cei care au întrebat cu o campanie de prospectare.',
         ],
@@ -271,7 +270,7 @@ const solution: Solution = {
         items: [
           {
             term: 'Canale',
-            desc: 'Chatul de pe site, WhatsApp, Telegram, Instagram, Facebook Messenger și formularele de lead-uri, emailul în Inbox-ul comun și numărul tău de telefon prin SIP.',
+            desc: 'Chatul de pe site, WhatsApp, Telegram, Instagram, Facebook Messenger și comentariile de pe pagină, emailul în Inbox-ul comun și numărul tău de telefon prin SIP.',
           },
           {
             term: 'Câmpurile cererii',
@@ -307,7 +306,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'Asistenți AI',
-            desc: 'Asistenți care răspund pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack și Discord.',
+            desc: 'Asistenți care răspund pe site, pe WhatsApp, Telegram, Instagram, Messenger și Slack.',
           },
           {
             path: '/knowledge-base',
@@ -342,8 +341,8 @@ const solution: Solution = {
             a: 'Conectezi ambele canale la un asistent și activezi colectarea de lead-uri. Când persoana lasă un email sau un telefon, detaliile pe care le-a dat, cum ar fi cursul și nivelul, se salvează pe contactul ei, împreună cu conversația.',
           },
           {
-            q: 'Pot ajunge lead-urile din reclamele Facebook direct în CRM?',
-            a: 'Da. Conectezi pagina de Facebook, iar fiecare formular completat devine o oportunitate cu formularul, reclama, campania și toate răspunsurile, pe un contact găsit după email sau telefon.',
+            q: 'Cei care ne scriu dintr-o reclamă Facebook ajung în CRM?',
+            a: 'Da. Oricine îi scrie paginii tale în Messenger sau comentează sub o reclamă devine contact, cu cursul, nivelul și data de început colectate de asistent, iar un workflow poate crea o oportunitate sau o sarcină de apel pentru admitere.',
           },
           {
             q: 'Va da chatbotul date sau taxe greșite?',
@@ -381,7 +380,7 @@ const solution: Solution = {
       definition: {
         heading: 'Что такое CRM для онлайн-школы и учебного центра?',
         body:
-          'CRM для онлайн-школы и учебного центра представляет собой систему, в которой отдел набора хранит каждую заявку, абитуриента и следующий шаг до момента зачисления. Fineguide объединяет такую CRM с ИИ-ассистентом, который отвечает будущим ученикам и родителям в чате на сайте, в WhatsApp, Telegram, Instagram и Messenger по вашим страницам курсов и документам, сохраняет в их контакте курс, уровень и дату старта, о которых они говорят, и передаёт диалог команде, когда нужен человек. Ответы из лид-форм Facebook приходят как сделки, а обзвон напоминает о курсах тем, кто уже интересовался, перед следующим набором.',
+          'CRM для онлайн-школы и учебного центра представляет собой систему, в которой отдел набора хранит каждую заявку, абитуриента и следующий шаг до момента зачисления. Fineguide объединяет такую CRM с ИИ-ассистентом, который отвечает будущим ученикам и родителям в чате на сайте, в WhatsApp, Telegram, Instagram и Messenger по вашим страницам курсов и документам, сохраняет в их контакте курс, уровень и дату старта, о которых они говорят, и передаёт диалог команде, когда нужен человек. Комментарии под рекламой курсов тоже получают ответ, а обзвон напоминает о курсах тем, кто уже интересовался, перед следующим набором.',
       },
       capabilities: {
         eyebrow: 'Как это используют школы',
@@ -393,8 +392,8 @@ const solution: Solution = {
             desc: 'Родитель в 22:00 спрашивает, есть ли вечерняя группа для начинающих. Ассистент отвечает по расписанию, берёт из разговора курс, уровень и формат, просит email или телефон и на платных тарифах сохраняет всё это в контакте CRM вместе с задачей связаться на следующий день.',
           },
           {
-            term: 'Реклама курсов прямо в CRM',
-            desc: 'Подключите страницу Facebook, и каждая заполненная лид-форма из вашей рекламы станет сделкой с формой, объявлением, кампанией и всеми ответами, в контакте, найденном по email или телефону или созданном заново.',
+            term: 'Ответы на рекламу курсов, заявки в CRM',
+            desc: 'Подключите страницу Facebook, и ассистент будет отвечать в Messenger и на комментарии под рекламой курсов, сохранит в контакте курс и дату старта, о которых спрашивает человек, а сценарий может открыть сделку для отдела набора.',
           },
           {
             term: 'Набор по вашим этапам',
@@ -414,7 +413,7 @@ const solution: Solution = {
           },
           {
             term: 'Телефон и почта тоже',
-            desc: 'Тот же ассистент отвечает на номер школы через SIP на 14 языках, соединяет звонящих с отделом набора и принимает заявки на обратный звонок как задачи. В почтовом ящике набора он пишет черновики, которые утверждает сотрудник, или, если вы выберете, отвечает сам.',
+            desc: 'Тот же ассистент отвечает на номер школы через SIP на 14 языках, соединяет звонящих с отделом набора и принимает заявки на обратный звонок как задачи. Почтовый ящик набора подключается к общему ящику входящих, где сценарий может кратко пересказать каждый запрос с помощью ИИ и создать задачу для того, кто на него ответит.',
           },
         ],
       },
@@ -425,7 +424,7 @@ const solution: Solution = {
         items: [
           'Дайте ассистенту страницы курсов, расписание и стоимость, а также точные ответы о возвратах и сертификатах.',
           'Добавьте поля заявки, например курс, уровень, формат и дату старта, и включите сбор лидов.',
-          'Подключите чат на сайте, WhatsApp, Instagram, Messenger и Telegram, а также страницу Facebook для лид-форм.',
+          'Подключите чат на сайте, WhatsApp, Instagram, Messenger и Telegram, а также страницу Facebook для комментариев.',
           'Создайте доску с этапами набора и выберите, когда диалог переходит к человеку.',
           'Перед каждым набором запустите обзвон тех, кто интересовался в прошлый раз.',
         ],
@@ -436,7 +435,7 @@ const solution: Solution = {
         items: [
           {
             term: 'Каналы',
-            desc: 'Чат на сайте, WhatsApp, Telegram, Instagram, Facebook Messenger и лид-формы, почта в общем ящике входящих и ваш номер телефона через SIP.',
+            desc: 'Чат на сайте, WhatsApp, Telegram, Instagram, Facebook Messenger и комментарии на странице, почта в общем ящике входящих и ваш номер телефона через SIP.',
           },
           {
             term: 'Поля заявки',
@@ -472,7 +471,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'ИИ-ассистенты',
-            desc: 'Ассистенты, которые отвечают на сайте, в WhatsApp, Telegram, Instagram, Messenger, Slack и Discord.',
+            desc: 'Ассистенты, которые отвечают на сайте, в WhatsApp, Telegram, Instagram, Messenger и Slack.',
           },
           {
             path: '/knowledge-base',
@@ -507,8 +506,8 @@ const solution: Solution = {
             a: 'Подключите оба канала к одному ассистенту и включите сбор лидов. Когда человек оставляет email или телефон, данные, которые он назвал, например курс и уровень, сохраняются в его контакте вместе с перепиской.',
           },
           {
-            q: 'Можно ли передавать лиды из рекламы Facebook сразу в CRM?',
-            a: 'Да. Подключите страницу Facebook, и каждая заполненная лид-форма станет сделкой с формой, объявлением, кампанией и всеми ответами, в контакте, найденном по email или телефону.',
+            q: 'Попадают ли в CRM те, кто пишет нам из рекламы Facebook?',
+            a: 'Да. Каждый, кто пишет вашей странице в Messenger или комментирует рекламу, становится контактом с курсом, уровнем и датой старта, которые собрал ассистент, а сценарий может создать сделку или задачу на звонок для отдела набора.',
           },
           {
             q: 'Не назовёт ли чат-бот неверные даты или цены?',

@@ -117,7 +117,7 @@ const solution: Solution = {
           },
           {
             term: 'Same assistant elsewhere',
-            desc: 'The assistant that answers in Jivo can also answer in the Fineguide website chat widget, on WhatsApp, Telegram, Instagram, Messenger, Slack and Discord, from the same knowledge.',
+            desc: 'The assistant that answers in Jivo can also answer in the Fineguide website chat widget, on WhatsApp, Telegram, Instagram, Messenger and Slack, from the same knowledge.',
           },
           {
             term: 'Plans and credits',
@@ -279,7 +279,7 @@ const solution: Solution = {
           },
           {
             term: 'Același asistent și în alte canale',
-            desc: 'Asistentul din Jivo poate răspunde și în widgetul de chat Fineguide de pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack și Discord, din aceleași cunoștințe.',
+            desc: 'Asistentul din Jivo poate răspunde și în widgetul de chat Fineguide de pe site, pe WhatsApp, Telegram, Instagram, Messenger și Slack, din aceleași cunoștințe.',
           },
           {
             term: 'Planuri și credite',
@@ -441,7 +441,7 @@ const solution: Solution = {
           },
           {
             term: 'Тот же ассистент в других каналах',
-            desc: 'Ассистент из Jivo может отвечать и в чат-виджете Fineguide на сайте, в WhatsApp, Telegram, Instagram, Messenger, Slack и Discord по той же базе знаний.',
+            desc: 'Ассистент из Jivo может отвечать и в чат-виджете Fineguide на сайте, в WhatsApp, Telegram, Instagram, Messenger и Slack по той же базе знаний.',
           },
           {
             term: 'Тарифы и кредиты',

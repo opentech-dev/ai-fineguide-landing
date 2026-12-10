@@ -141,7 +141,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'AI Assistants',
-            desc: 'Assistants that answer on your website, WhatsApp, Telegram, Instagram, Messenger, Slack and Discord.',
+            desc: 'Assistants that answer on your website, WhatsApp, Telegram, Instagram, Messenger and Slack.',
           },
           {
             path: '/voice-ai',
@@ -310,7 +310,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'Asistenți AI',
-            desc: 'Asistenți care răspund pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack și Discord.',
+            desc: 'Asistenți care răspund pe site, pe WhatsApp, Telegram, Instagram, Messenger și Slack.',
           },
           {
             path: '/voice-ai',
@@ -479,7 +479,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'ИИ-ассистенты',
-            desc: 'Ассистенты, которые отвечают на сайте, в WhatsApp, Telegram, Instagram, Messenger, Slack и Discord.',
+            desc: 'Ассистенты, которые отвечают на сайте, в WhatsApp, Telegram, Instagram, Messenger и Slack.',
           },
           {
             path: '/voice-ai',

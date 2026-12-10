@@ -95,7 +95,7 @@ export const copy = {
         { text: 'Set up by your own team. Create an account, give an assistant your website and documents, test it in the chat widget, connect channels and import a spreadsheet. Nothing to customise before the first conversation.', refs: ['fg:fg-llms', 'fg:fg-pricing'] },
         { text: 'AI on your own phone system. Assistants answer live inbound and outbound calls over your SIP, greet known callers by first name from the CRM, save callback requests as tasks and run outbound campaigns (outreach, survey, promotion), in 14 languages. Salesforce lists native voice for the Max edition of its contact center, or partner telephony.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'salesforce:contact-center'] },
         { text: 'Call scoring against your own rules. Voice QA scores every recorded call by each department’s rules and weights, with quotes and a suggestion for every rule and reports in 30 languages; recordings arrive by upload, through the API, from a connected phone system or from the Fineguide recording app for Android.', refs: ['fg:fg-voice-qa', 'fg:fg-llms'] },
-        { text: 'More chat channels out of the box. Telegram (a bot or a user account), Instagram, Slack and Discord beside WhatsApp and Messenger, and inside amoCRM, Kommo and JivoChat. Salesforce’s messaging page does not name Telegram or Instagram.', refs: ['fg:fg-llms', 'salesforce:digital'] },
+        { text: 'More chat channels out of the box. Telegram (a bot or a user account), Instagram and Slack beside WhatsApp and Messenger, and inside amoCRM, Kommo and JivoChat. Salesforce’s messaging page does not name Telegram or Instagram.', refs: ['fg:fg-llms', 'salesforce:digital'] },
       ],
     },
     choose: {
@@ -181,7 +181,7 @@ export const copy = {
         { text: 'Pus în funcțiune de echipa ta. Creezi un cont, îi dai unui asistent site-ul și documentele, îl testezi în widgetul de chat, conectezi canalele și imporți un fișier tabelar. Nimic de personalizat înainte de prima conversație.', refs: ['fg:fg-llms', 'fg:fg-pricing'] },
         { text: 'AI pe propria centrală telefonică. Asistenții răspund la apeluri în direct, primite și efectuate, prin SIP-ul tău, îi salută pe clienții cunoscuți pe prenume din CRM, salvează cererile de revenire ca sarcini și derulează campanii (prospectare, sondaj, promoție), în 14 limbi. Salesforce listează vocea nativă la ediția Max a contact centerului sau telefonie prin parteneri.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'salesforce:contact-center'] },
         { text: 'Evaluarea apelurilor după regulile tale. Voice QA notează fiecare apel înregistrat după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă și rapoarte în 30 de limbi; înregistrările vin prin încărcare, prin API, de la o centrală telefonică conectată sau din aplicația Fineguide pentru Android.', refs: ['fg:fg-voice-qa', 'fg:fg-llms'] },
-        { text: 'Mai multe canale de chat din prima zi. Telegram (bot sau cont de utilizator), Instagram, Slack și Discord lângă WhatsApp și Messenger, plus direct în amoCRM, Kommo și JivoChat. Pagina de mesagerie Salesforce nu numește Telegram sau Instagram.', refs: ['fg:fg-llms', 'salesforce:digital'] },
+        { text: 'Mai multe canale de chat din prima zi. Telegram (bot sau cont de utilizator), Instagram și Slack lângă WhatsApp și Messenger, plus direct în amoCRM, Kommo și JivoChat. Pagina de mesagerie Salesforce nu numește Telegram sau Instagram.', refs: ['fg:fg-llms', 'salesforce:digital'] },
       ],
     },
     choose: {
@@ -267,7 +267,7 @@ export const copy = {
         { text: 'Запускает ваша команда. Создайте аккаунт, загрузите в ассистента сайт и документы, проверьте его в чат-виджете, подключите каналы и импортируйте таблицу. До первого разговора ничего настраивать не нужно.', refs: ['fg:fg-llms', 'fg:fg-pricing'] },
         { text: 'ИИ на вашей телефонии. Ассистенты принимают и совершают живые звонки через ваш SIP, приветствуют знакомых клиентов по имени из CRM, сохраняют просьбы перезвонить как задачи и ведут обзвоны (привлечение, опрос, промо) на 14 языках, включая русский. Salesforce указывает встроенную телефонию для редакции Max контакт-центра или телефонию партнёров.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'salesforce:contact-center'] },
         { text: 'Оценка звонков по вашим правилам. Voice QA оценивает каждый записанный звонок по правилам и весам конкретного отдела, с цитатами и рекомендацией по каждому правилу; отчёты — на 30 языках. Записи приходят загрузкой, через API, из подключённой АТС или из приложения Fineguide для Android.', refs: ['fg:fg-voice-qa', 'fg:fg-llms'] },
-        { text: 'Больше мессенджеров сразу. Telegram (бот или пользовательский аккаунт), Instagram, Slack и Discord рядом с WhatsApp и Messenger, а также работа внутри amoCRM, Kommo и Jivo. На странице мессенджеров Salesforce нет ни Telegram, ни Instagram.', refs: ['fg:fg-llms', 'salesforce:digital'] },
+        { text: 'Больше мессенджеров сразу. Telegram (бот или пользовательский аккаунт), Instagram и Slack рядом с WhatsApp и Messenger, а также работа внутри amoCRM, Kommo и Jivo. На странице мессенджеров Salesforce нет ни Telegram, ни Instagram.', refs: ['fg:fg-llms', 'salesforce:digital'] },
       ],
     },
     choose: {

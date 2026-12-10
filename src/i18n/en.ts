@@ -71,7 +71,7 @@ export const en = {
     modules: [
       {
         name: 'Assistants',
-        desc: 'AI that answers customers on web, WhatsApp, Telegram, Instagram, Messenger, Slack, and Discord.',
+        desc: 'AI that answers customers on web, WhatsApp, Telegram, Instagram, Messenger, and Slack.',
       },
       {
         name: 'CRM',
@@ -111,7 +111,7 @@ export const en = {
     body:
       'Deploy assistants that read your knowledge, follow your rules, and capture what matters. They greet customers on every channel where you do business, and turn each conversation into structured records your team can act on.',
     features: [
-      'Channels: Web · WhatsApp · Telegram · Instagram · Messenger · Slack · Discord',
+      'Channels: Web · WhatsApp · Telegram · Instagram · Messenger · Slack',
       'Knowledge from URLs, documents, and PDFs',
       'Configurable persona, voice, and escalation rules',
       'Extracts intent and customer data directly into CRM leads',
@@ -194,7 +194,6 @@ export const en = {
         'Import an n8n workflow that starts with a webhook as an assistant action',
         'Custom actions built from a pasted cURL command, with stored secrets and a test panel',
         'Webhooks on messages, sessions, tickets, ratings and collected information',
-        'Facebook Lead Ads form submissions passed on as a webhook event',
         'Hundreds of ready-made integrations through n8n',
       ],
     },
@@ -265,7 +264,6 @@ export const en = {
       'Instagram',
       'Messenger',
       'Slack',
-      'Discord',
       'AmoCRM',
       'Kommo',
       'Zendesk',
@@ -288,7 +286,7 @@ export const en = {
     meta: {
       title: 'AI Assistants for WhatsApp, Telegram & Web | Fineguide',
       description:
-        'AI assistants that read your knowledge base, follow your rules and capture what matters, on web chat, WhatsApp, Telegram, Instagram, Slack and Discord.',
+        'AI assistants that read your knowledge base, follow your rules and capture what matters, on web chat, WhatsApp, Telegram, Instagram and Slack.',
     },
     hero: {
       title: 'AI assistants that handle',
@@ -312,7 +310,7 @@ export const en = {
       groups: [
         {
           label: 'Direct',
-          items: 'Web widget · WhatsApp · Telegram · Instagram · Messenger · Slack · Discord',
+          items: 'Web widget · WhatsApp · Telegram · Instagram · Messenger · Slack',
         },
         {
           label: 'CRM bridges',
@@ -937,7 +935,7 @@ export const en = {
     meta: {
       title: 'Workflow Automation with AI, n8n and Webhooks | Fineguide',
       description:
-        'A visual workflow builder with AI steps, n8n hosted for you or your own, assistant actions from a cURL command, and webhooks on chats, tickets and lead forms.',
+        'A visual workflow builder with AI steps, n8n hosted for you or your own, assistant actions from a cURL command, and webhooks on chats, tickets and leads.',
     },
     hero: {
       title: 'Connect the conversation',
@@ -1046,7 +1044,7 @@ export const en = {
         'A ticket created',
         'A reply rated by the customer',
         'An update to the information the assistant collects',
-        'A lead form submitted on your Facebook page, through Facebook Lead Ads',
+        'A message delivered, or one the channel refused',
         'An optional header on every call, so your endpoint can check where it came from',
       ],
     },
@@ -1069,7 +1067,7 @@ export const en = {
     meta: {
       title: 'Shared Inbox for WhatsApp, Chat and Email | Fineguide',
       description:
-        'A shared team inbox for nine chat channels, WhatsApp included, and your own email, with routing, departments and a handover that keeps the whole conversation.',
+        'A shared team inbox for eight chat channels, WhatsApp included, and your own email, with routing, departments and a handover that keeps the whole conversation.',
     },
     hero: {
       title: 'Every conversation.',
@@ -1085,7 +1083,7 @@ export const en = {
     },
     channels: {
       eyebrow: 'One queue',
-      heading: 'Nine channels, and none of them is a separate inbox.',
+      heading: 'Eight channels, and none of them is a separate inbox.',
       body:
         'A customer who writes on WhatsApp today and Instagram next week is one person with one history. The channel is a detail of how the message arrived, not a filing system.',
       items: [
@@ -1095,7 +1093,7 @@ export const en = {
         },
         {
           name: 'Team chat',
-          desc: 'Slack and Discord, for the communities and internal channels where your customers already are.',
+          desc: 'Slack, for the communities and internal channels where your customers already are.',
         },
         {
           name: 'Your website',
@@ -1149,22 +1147,22 @@ export const en = {
       ],
     },
     safety: {
-      eyebrow: 'AI on email, safely',
-      heading: 'Three safeguards you do not have to find.',
+      eyebrow: 'AI on email, as a helper',
+      heading: 'Three ways AI helps before a person replies.',
       body:
-        'Letting AI answer email is the point at which most teams get nervous, and reasonably so. These are defaults, not settings you have to discover.',
+        'On email, AI does the reading and sorting and your team writes the answers. Each of these runs as a workflow you turn on, on paid plans.',
       items: [
         {
-          term: 'Off by default',
-          desc: 'A new mailbox is human-only. AI replies are something you turn on deliberately, per mailbox, once you have read what it would have said.',
+          term: 'Sorted on arrival',
+          desc: 'A workflow on every email received lets AI classify the message, as a complaint, an order question or a new lead, and tag it or route it to the right person.',
         },
         {
-          term: 'A pause before sending',
-          desc: 'Replies wait before they go out, so a colleague who is already reading the thread can claim it and the customer never gets two answers.',
+          term: 'Summarised for whoever picks it up',
+          desc: 'AI can summarise a long thread or pull out details such as an order number, so the colleague who answers starts with the facts in front of them.',
         },
         {
-          term: 'A hard cap per thread',
-          desc: 'After a set number of AI replies in one conversation, it stops and hands to a human, so two automated systems can never reply to each other forever.',
+          term: 'Machine mail kept out',
+          desc: 'Auto-replies, bounces and mailing-list mail never open a thread, so the queue holds only the emails people actually wrote.',
         },
       ],
     },
@@ -1283,7 +1281,7 @@ export const en = {
   pricingPage: {
     heading: 'Pay for what your AI does.<br /><span class="text-[var(--color-primary)]">Everything else is included.</span>',
     subtitle:
-      'Every plan runs on credits. AI replies, AI email drafts and voice minutes use them. Your CRM, Messages, reports and the email you read and send never do.',
+      'Every plan runs on credits. AI replies, call scoring and voice minutes use them. Your CRM, Messages, reports and the email you read and send never do.',
     bullets: ['Free plan, no card needed', 'No setup fees', 'Cancel anytime'],
   },
 
@@ -1294,7 +1292,7 @@ export const en = {
   pricingExplainer: {
     eyebrow: 'What a credit buys',
     items: [
-      { value: '1 credit', term: 'AI reply', desc: 'A standard reply from an assistant, in any channel. An AI draft of an email reply is 1 credit too.' },
+      { value: '1 credit', term: 'AI reply', desc: 'A standard reply from an assistant, in any channel.' },
       { value: '12 credits', term: 'A minute of call scoring', desc: 'Voice QA transcribes a call and scores it against your criteria.' },
       { value: '10 credits', term: 'A minute of AI phone call', desc: 'AI Telephony answering or making a call, counted from the moment it is answered.' },
       { value: '0 credits', term: 'Included in your plan', desc: 'The CRM, Messages, reports, and reading and sending email.' },
@@ -1387,7 +1385,7 @@ export const en = {
   // At zero credits: bot-availability.service.ts stops replies,
   // voice-qa-credit.service.ts stops scoring, voice-billing.service.ts refuses
   // new calls. The CRM, Messages, reports and reading and sending email have
-  // no credit check; AI drafts and AI replies in the Inbox do use credits.
+  // no credit check.
   // Auto top-up is opt-in (isAutoRefillEnabled), capped, and never runs on Free.
   pricingRunOut: {
     eyebrow: 'When credits run out',
@@ -1396,7 +1394,7 @@ export const en = {
       'Buy more credits at any time and the AI picks up again straight away. On a paid plan you can also turn on automatic top-up, so credits are added before it pauses, up to a monthly limit you set.',
     pausesLabel: 'Pauses',
     pauses: [
-      'AI replies in every channel, and AI drafts in the Inbox',
+      'AI replies in every channel',
       'Call scoring',
       'New AI phone calls. A call already under way finishes.',
     ],
@@ -1467,7 +1465,7 @@ export const en = {
       },
       {
         term: 'Email in the Inbox',
-        desc: 'Reading and sending email is free. An AI draft of a reply, from the Draft reply button, costs 1 credit, and replies the AI writes in the Inbox’s AI modes count as AI replies.',
+        desc: 'Reading, sorting and sending email in the shared Inbox is free: it uses no credits.',
       },
       {
         term: 'Always free',
@@ -1497,7 +1495,7 @@ export const en = {
     subtitle: 'The rules, in plain words.',
     currency: { q: 'Which currency am I charged in?', a: 'Customers in Europe pay in euros. Everywhere else pays in US dollars, at the dollar prices on this page. The country on your billing details decides which.' },
     items: [
-      { q: 'What is a credit?', a: 'Credits pay for the work the AI does. A standard AI reply is 1 credit, a minute of call scoring is 12, a minute of AI phone call is 10, and an AI draft of an email reply is 1. The CRM, Messages, reports, and reading and sending email are included in your plan.' },
+      { q: 'What is a credit?', a: 'Credits pay for the work the AI does. A standard AI reply is 1 credit, a minute of call scoring is 12, and a minute of AI phone call is 10. The CRM, Messages, reports, and reading and sending email are included in your plan.' },
       { q: 'Do unused credits carry over?', a: 'No. On a paid plan your credits refresh on each billing date, and anything unused does not carry over. The 200 credits on Free are given once and do not refresh.' },
       { q: 'What happens to credits I buy?', a: 'They add to your balance and have no expiry date, but they belong to your current plan. If you change plan or cancel, unused credits you bought do not move with you.' },
       { q: 'Can I change plan?', a: 'Yes, at any time. Moving from Free to a paid plan starts straight away. Moving between paid plans, up or down, takes effect on your next billing date.' },
@@ -1675,7 +1673,7 @@ export const en = {
       body:
         'You are not selling a single tool. Fineguide brings AI assistants, a shared CRM, voice and team knowledge onto one platform, and your clients can start on the Free plan with 200 credits and no card, then upgrade when it pays for itself.',
       items: [
-        { title: 'AI Assistants', body: 'Answer customers on the web, WhatsApp, Telegram, Instagram, Messenger, Slack and Discord.', href: '/ai-assistants', image: '/images/photos/channels-phone.jpg' },
+        { title: 'AI Assistants', body: 'Answer customers on the web, WhatsApp, Telegram, Instagram, Messenger and Slack.', href: '/ai-assistants', image: '/images/photos/channels-phone.jpg' },
         { title: 'CRM', body: 'Conversations, leads and tasks on one shared customer record.', href: '/crm', image: '/images/photos/account-review.jpg' },
         { title: 'Voice QA', body: 'Every call transcribed and scored against the criteria each department sets.', href: '/voice-qa', image: '/images/photos/call-review.jpg' },
         { title: 'AI Telephony', body: 'AI agents on live inbound and outbound phone calls.', href: '/voice-ai', image: '/images/photos/agent-call.jpg' },
@@ -1813,7 +1811,7 @@ export const en = {
       items: [
         {
           name: 'AI Assistants',
-          desc: 'Answer customers on your website, WhatsApp, Telegram, Instagram, Messenger, Slack and Discord, from the knowledge you give them, and write what they learn into the CRM.',
+          desc: 'Answer customers on your website, WhatsApp, Telegram, Instagram, Messenger and Slack, from the knowledge you give them, and write what they learn into the CRM.',
         },
         {
           name: 'CRM',

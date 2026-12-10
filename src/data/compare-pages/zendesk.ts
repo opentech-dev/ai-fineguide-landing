@@ -110,7 +110,7 @@ export const copy = {
     h1: 'Fineguide vs Zendesk:',
     h1Accent: 'instead of it, or beside it',
     shortAnswer:
-      'Zendesk is a mature help desk: ticketing, help centers in 40+ languages, AI agents across messaging, email and voice, its own phone numbers and more than 1,000 marketplace apps. Fineguide is an AI-first platform, with AI assistants on nine chat channels and on live calls over your own phone system, Voice QA call scoring and a CRM on one customer record. It also connects to Zendesk, so support requests from Fineguide chats can land in a Zendesk group and the two can run side by side.',
+      'Zendesk is a mature help desk: ticketing, help centers in 40+ languages, AI agents across messaging, email and voice, its own phone numbers and more than 1,000 marketplace apps. Fineguide is an AI-first platform, with AI assistants on eight chat channels and on live calls over your own phone system, Voice QA call scoring and a CRM on one customer record. It also connects to Zendesk, so support requests from Fineguide chats can land in a Zendesk group and the two can run side by side.',
     tableHeading: 'Zendesk Suite vs Fineguide at a glance',
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
@@ -119,7 +119,7 @@ export const copy = {
         { text: 'AI on your own phone system. Assistants answer live inbound and outbound calls over your SIP in 14 languages, transfer callers to a person on request and run outbound campaigns (outreach, survey, promotion). Zendesk’s AI agents for voice require Zendesk voice.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'zendesk:plans'] },
         { text: 'Call scoring in the same workspace. Voice QA scores every recorded call by each department’s own rules and weights, with quotes and a suggestion for every rule and reports in 30 languages; recordings can arrive from a connected phone system or the Fineguide recording app for Android. Zendesk lists QA as an add-on.', refs: ['fg:fg-voice-qa', 'fg:fg-llms', 'zendesk:plans'] },
         { text: 'Sales and support on one record. Contacts, companies, deals on a board or a table, tasks with two-way Google Calendar sync and sales reports sit beside the inbox, so a support chat and an open deal belong to the same customer.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
-        { text: 'More messaging places to answer in: Telegram (a bot or a Telegram user account), Slack, Discord and JivoChat, and inside amoCRM and Kommo, beside the website widget, WhatsApp, Instagram and Messenger.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
+        { text: 'More messaging places to answer in: Telegram (a bot or a Telegram user account), Slack and JivoChat, and inside amoCRM and Kommo, beside the website widget, WhatsApp, Instagram and Messenger.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
       ],
     },
     choose: {
@@ -196,7 +196,7 @@ export const copy = {
     h1: 'Fineguide vs Zendesk:',
     h1Accent: 'în locul lui sau alături de el',
     shortAnswer:
-      'Zendesk este un helpdesk matur: tichete, centre de ajutor în peste 40 de limbi, agenți AI pe mesagerie, email și voce, numere de telefon proprii și peste 1.000 de aplicații în marketplace. Fineguide este o platformă construită pe AI, cu asistenți AI pe nouă canale de chat și pe apeluri în direct prin propria ta centrală telefonică, evaluarea apelurilor cu Voice QA și un CRM, totul pe o singură fișă de client. Se conectează și la Zendesk, așa că cererile de suport din chaturile Fineguide pot ajunge într-un grup Zendesk, iar cele două pot lucra în paralel.',
+      'Zendesk este un helpdesk matur: tichete, centre de ajutor în peste 40 de limbi, agenți AI pe mesagerie, email și voce, numere de telefon proprii și peste 1.000 de aplicații în marketplace. Fineguide este o platformă construită pe AI, cu asistenți AI pe opt canale de chat și pe apeluri în direct prin propria ta centrală telefonică, evaluarea apelurilor cu Voice QA și un CRM, totul pe o singură fișă de client. Se conectează și la Zendesk, așa că cererile de suport din chaturile Fineguide pot ajunge într-un grup Zendesk, iar cele două pot lucra în paralel.',
     tableHeading: 'Zendesk Suite și Fineguide, rând cu rând',
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
@@ -205,7 +205,7 @@ export const copy = {
         { text: 'AI pe propria centrală telefonică. Asistenții răspund la apeluri în direct, primite și efectuate, prin SIP-ul tău, în 14 limbi, transferă apelantul la un om când o cere și derulează campanii de apeluri (prospectare, sondaj, promoție). Agenții AI pentru voce din Zendesk cer Zendesk voice.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'zendesk:plans'] },
         { text: 'Evaluarea apelurilor în același spațiu de lucru. Voice QA notează fiecare apel înregistrat după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă și rapoarte în 30 de limbi; înregistrările pot veni de la o centrală telefonică conectată sau din aplicația Fineguide pentru Android. Zendesk listează QA ca add-on.', refs: ['fg:fg-voice-qa', 'fg:fg-llms', 'zendesk:plans'] },
         { text: 'Vânzări și suport pe aceeași fișă. Contactele, companiile, tranzacțiile pe tablă sau în tabel, sarcinile sincronizate în ambele sensuri cu Google Calendar și rapoartele de vânzări stau lângă inbox, așa că un chat de suport și o tranzacție deschisă țin de același client.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
-        { text: 'Mai multe locuri în care asistentul răspunde: Telegram (bot sau cont de utilizator Telegram), Slack, Discord și JivoChat, plus direct în amoCRM și Kommo, pe lângă widgetul de pe site, WhatsApp, Instagram și Messenger.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
+        { text: 'Mai multe locuri în care asistentul răspunde: Telegram (bot sau cont de utilizator Telegram), Slack și JivoChat, plus direct în amoCRM și Kommo, pe lângă widgetul de pe site, WhatsApp, Instagram și Messenger.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
       ],
     },
     choose: {
@@ -282,7 +282,7 @@ export const copy = {
     h1: 'Аналог Zendesk с ИИ:',
     h1Accent: 'вместо него или вместе с ним',
     shortAnswer:
-      'Zendesk — зрелый хелпдеск: тикеты, справочные центры на 40+ языках, ИИ-агенты в мессенджерах, почте и голосе, собственные телефонные номера и более 1 000 приложений в маркетплейсе. Fineguide — платформа, изначально построенная на ИИ: ИИ-ассистенты в девяти каналах чата и на живых звонках через вашу телефонию, оценка звонков в Voice QA и CRM — всё в одной карточке клиента. Fineguide подключается и к Zendesk: заявки из чатов Fineguide могут уходить в группу Zendesk, и системы работают параллельно.',
+      'Zendesk — зрелый хелпдеск: тикеты, справочные центры на 40+ языках, ИИ-агенты в мессенджерах, почте и голосе, собственные телефонные номера и более 1 000 приложений в маркетплейсе. Fineguide — платформа, изначально построенная на ИИ: ИИ-ассистенты в восьми каналах чата и на живых звонках через вашу телефонию, оценка звонков в Voice QA и CRM — всё в одной карточке клиента. Fineguide подключается и к Zendesk: заявки из чатов Fineguide могут уходить в группу Zendesk, и системы работают параллельно.',
     tableHeading: 'Zendesk Suite и Fineguide: сравнение по пунктам',
     fineguideStronger: {
       heading: 'В чём сильнее Fineguide',
@@ -291,7 +291,7 @@ export const copy = {
         { text: 'ИИ на вашей телефонии. Ассистенты принимают и совершают живые звонки через ваш SIP на 14 языках, переводят звонящего на человека по просьбе и ведут кампании обзвона (привлечение, опрос, промо). ИИ-агентам Zendesk для голоса нужен Zendesk voice.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'zendesk:plans'] },
         { text: 'Оценка звонков в том же рабочем пространстве. Voice QA оценивает каждый записанный звонок по правилам и весам конкретного отдела, с цитатами и рекомендацией по каждому правилу и отчётами на 30 языках; записи приходят из подключённой телефонии или из приложения Fineguide для записи звонков на Android. QA у Zendesk указан как дополнение.', refs: ['fg:fg-voice-qa', 'fg:fg-llms', 'zendesk:plans'] },
         { text: 'Продажи и поддержка в одной карточке. Контакты, компании, сделки на доске или в таблице, задачи с двусторонней синхронизацией с Google Calendar и отчёты по продажам — рядом с входящими, так что обращение в поддержку и открытая сделка относятся к одному клиенту.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
-        { text: 'Больше мест, где отвечает ассистент: Telegram (бот или пользовательский аккаунт Telegram), Slack, Discord и JivoChat, а также внутри amoCRM и Kommo — в дополнение к виджету на сайте, WhatsApp, Instagram и Messenger.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
+        { text: 'Больше мест, где отвечает ассистент: Telegram (бот или пользовательский аккаунт Telegram), Slack и JivoChat, а также внутри amoCRM и Kommo — в дополнение к виджету на сайте, WhatsApp, Instagram и Messenger.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
       ],
     },
     choose: {

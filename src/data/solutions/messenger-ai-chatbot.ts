@@ -13,7 +13,6 @@ const solution: Solution = {
   guide: 'omnichannel-chatbot-platforms',
   reading: [
     '/blog/instagram-messenger-comment-and-dm-automation/',
-    '/blog/facebook-lead-ads-to-crm/',
     '/blog/human-handoff-ai-to-live-agent/',
     '/blog/session-variables-chat-to-crm-data/',
     '/blog/omnichannel-team-inbox/',
@@ -36,25 +35,25 @@ const solution: Solution = {
       meta: {
         title: 'Facebook Messenger Chatbot with AI | Fineguide',
         description:
-          'Facebook Messenger chatbot with AI: answer messages and comments on your Facebook page from your knowledge base, and send Facebook Lead Ads to your CRM.',
+          'Facebook Messenger chatbot with AI: answer messages and comments on your Facebook page from your knowledge base, and save everyone who writes as a CRM contact.',
       },
       hero: {
         eyebrow: 'Messenger chatbot',
         title: 'Your Facebook page answers,',
         titleAccent: ' and every lead reaches the CRM.',
         subtitle:
-          'Connect your Facebook page once. An AI assistant answers Messenger conversations and, if you want, comments under your posts, and every Facebook Lead Ads form submission becomes a deal in your CRM.',
+          'Connect your Facebook page once. An AI assistant answers Messenger conversations and, if you want, comments under your posts, and every person who writes becomes a contact in your CRM.',
       },
       definition: {
         heading: 'What is a Facebook Messenger chatbot?',
         body:
-          "A Facebook Messenger chatbot is software that answers the messages people send to a Facebook page, without a person typing each reply. Fineguide's Messenger assistant connects your page through Facebook's own sign-in, answers Messenger conversations and, when you switch it on, comments under your posts, using the pages, documents and FAQ you gave it. The same connection can turn every Facebook Lead Ads submission into a CRM deal with all its answers, and every person who writes becomes a CRM contact.",
+          "A Facebook Messenger chatbot is software that answers the messages people send to a Facebook page, without a person typing each reply. Fineguide's Messenger assistant connects your page through Facebook's own sign-in, answers Messenger conversations and, when you switch it on, comments under your posts, using the pages, documents and FAQ you gave it. Every person who writes becomes a CRM contact, and the details the assistant collects in the chat are saved on it.",
       },
       capabilities: {
         eyebrow: 'What it does',
-        heading: 'Messages, comments and lead forms from one connection.',
+        heading: 'Messages and comments from one connection.',
         body:
-          'One Facebook connection covers the three ways people reach your page. Conversations go to your team inbox, people and leads go to the CRM.',
+          'One Facebook connection covers the two ways people reach your page. Conversations go to your team inbox, people and leads go to the CRM.',
         items: [
           {
             term: 'Messenger conversations',
@@ -69,8 +68,8 @@ const solution: Solution = {
             desc: 'The Fineguide team can set your page to answer comments in private: a question gets the full answer by Messenger and a like with a short public reply under the comment, a thank-you gets only a like, and spam gets nothing.',
           },
           {
-            term: 'Facebook Lead Ads to CRM',
-            desc: 'Connect lead forms on the same Facebook connection. Each submission becomes a CRM deal with the source "Facebook Lead Ads", the form, ad and campaign names and every answer, linked to a contact found by email or phone, or a new one.',
+            term: 'Workflows on Messenger leads',
+            desc: 'A workflow can start when the assistant has collected a person’s details, then create a deal, add tags, set a call task for today or notify the salesperson on duty.',
           },
           {
             term: 'Your team in Messages or Business Suite',
@@ -82,7 +81,7 @@ const solution: Solution = {
           },
           {
             term: 'Webhooks and workflows',
-            desc: 'Your own systems or n8n can receive each lead form submission and each message by webhook. Workflows can be limited to Facebook chats, separately from Instagram.',
+            desc: 'Your own systems or n8n can receive each message, each session opened or closed and each update to the collected information by webhook. Workflows can be limited to Facebook chats, separately from Instagram.',
           },
         ],
       },
@@ -94,7 +93,7 @@ const solution: Solution = {
           'Create an assistant and give it your website, documents and FAQ.',
           "In the assistant's Connect Apps, click Connect Facebook, sign in and choose your page.",
           'Leave Messenger on, and switch on comment replies when you are happy with the answers.',
-          'Click Connect lead forms so every Lead Ads submission becomes a CRM deal.',
+          'Add a workflow that creates a deal or a call task once the assistant has collected a person’s details.',
           'Choose when chats go to your team, and turn on lead collection for leads from Messenger.',
         ],
       },
@@ -107,16 +106,16 @@ const solution: Solution = {
             desc: "Facebook's own sign-in. One Facebook page per assistant.",
           },
           {
-            term: 'Three touchpoints',
-            desc: 'Messenger conversations (on by default), comments under your posts (off until you switch them on) and lead form submissions.',
+            term: 'Two touchpoints',
+            desc: 'Messenger conversations (on by default) and comments under your posts (off until you switch them on).',
           },
           {
-            term: 'Lead Ads data',
-            desc: 'Name, email and phone picked out of each submission; every answer, the form, ad, ad set and campaign kept on the deal.',
+            term: 'Lead data',
+            desc: 'The name, phone, email and any custom fields the assistant collected, saved on the person’s CRM contact.',
           },
           {
             term: 'Integrations',
-            desc: 'Assistant webhooks for messages, sessions and lead forms; n8n; Instagram, WhatsApp, Telegram and your website chat on the same assistant.',
+            desc: 'Assistant webhooks for messages, sessions and collected information; n8n; Instagram, WhatsApp, Telegram and your website chat on the same assistant.',
           },
           {
             term: 'Plans',
@@ -131,7 +130,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'AI Assistants',
-            desc: 'One assistant for your website, WhatsApp, Telegram, Instagram, Messenger, Slack and Discord.',
+            desc: 'One assistant for your website, WhatsApp, Telegram, Instagram, Messenger and Slack.',
           },
           {
             path: '/messages',
@@ -141,12 +140,12 @@ const solution: Solution = {
           {
             path: '/crm',
             label: 'CRM',
-            desc: 'Contacts and deals for every person who writes or fills in a lead form.',
+            desc: 'Contacts and deals for every person who writes to your page.',
           },
           {
             path: '/automations',
             label: 'Automations',
-            desc: 'Workflows, n8n and webhooks on messages and lead forms.',
+            desc: 'Workflows, n8n and webhooks on messages and collected leads.',
           },
           {
             path: '/help-desk',
@@ -172,8 +171,8 @@ const solution: Solution = {
             a: 'Yes. Switch on "Reply to Facebook comments" and the assistant answers in the comment thread. The Fineguide team can also set it to answer in private, with a like and a short reply under the comment.',
           },
           {
-            q: 'How do I get Facebook Lead Ads into my CRM?',
-            a: 'Connect your page, then click Connect lead forms, or ask the Fineguide team to connect them with you. Every submission then becomes a CRM deal with all its answers and the ad and campaign it came from.',
+            q: 'How do leads from Messenger get into my CRM?',
+            a: 'Turn on lead collection: the assistant asks for a phone number or email in the chat and saves the lead on the person’s contact. A workflow can then create a deal or a call task for your team.',
           },
           {
             q: 'Can my team still answer in Meta Business Suite?',
@@ -191,32 +190,32 @@ const solution: Solution = {
       },
       closing: {
         heading: 'Put your Facebook page to work.',
-        body: 'Connect your page, teach the assistant your answers, and send every message, comment and lead form to the same CRM.',
+        body: 'Connect your page, teach the assistant your answers, and bring every message, comment and lead into the same CRM.',
       },
     },
     ro: {
       meta: {
         title: 'Chatbot Messenger, bot pentru pagina de Facebook | Fineguide',
         description:
-          'Chatbot Messenger cu AI, un bot pentru pagina de Facebook: răspunde la mesaje și comentarii din baza ta de cunoștințe și trimite Facebook Lead Ads în CRM.',
+          'Chatbot Messenger cu AI, un bot pentru pagina de Facebook: răspunde la mesaje și comentarii din baza ta de cunoștințe și salvează în CRM pe oricine scrie.',
       },
       hero: {
         eyebrow: 'Chatbot Messenger',
         title: 'Pagina ta de Facebook răspunde,',
         titleAccent: ' iar fiecare lead ajunge în CRM.',
         subtitle:
-          'Conectezi o singură dată pagina de Facebook. Asistentul AI răspunde în Messenger și, dacă vrei, la comentariile de sub postări, iar fiecare formular Facebook Lead Ads completat devine o oportunitate în CRM.',
+          'Conectezi o singură dată pagina de Facebook. Asistentul AI răspunde în Messenger și, dacă vrei, la comentariile de sub postări, iar fiecare persoană care scrie devine contact în CRM.',
       },
       definition: {
         heading: 'Ce este un chatbot Messenger?',
         body:
-          'Un chatbot Messenger este un program care răspunde la mesajele trimise unei pagini de Facebook, fără ca cineva să scrie fiecare răspuns. Asistentul Fineguide pentru Messenger conectează pagina prin autentificarea Facebook, răspunde la conversațiile din Messenger și, când activezi opțiunea, la comentariile de sub postări, din paginile, documentele și întrebările frecvente pe care i le-ai dat. Aceeași conexiune poate transforma fiecare formular Facebook Lead Ads completat într-o oportunitate în CRM, cu toate răspunsurile, iar fiecare persoană care scrie devine contact în CRM.',
+          'Un chatbot Messenger este un program care răspunde la mesajele trimise unei pagini de Facebook, fără ca cineva să scrie fiecare răspuns. Asistentul Fineguide pentru Messenger conectează pagina prin autentificarea Facebook, răspunde la conversațiile din Messenger și, când activezi opțiunea, la comentariile de sub postări, din paginile, documentele și întrebările frecvente pe care i le-ai dat. Fiecare persoană care scrie devine contact în CRM, iar detaliile colectate de asistent în chat se salvează pe el.',
       },
       capabilities: {
         eyebrow: 'Ce face',
-        heading: 'Mesaje, comentarii și formulare de lead-uri dintr-o singură conexiune.',
+        heading: 'Mesaje și comentarii dintr-o singură conexiune.',
         body:
-          'O singură conexiune Facebook acoperă cele trei căi prin care oamenii ajung la pagina ta. Conversațiile merg în inboxul echipei, persoanele și lead-urile în CRM.',
+          'O singură conexiune Facebook acoperă cele două căi prin care oamenii ajung la pagina ta. Conversațiile merg în inboxul echipei, persoanele și lead-urile în CRM.',
         items: [
           {
             term: 'Conversații în Messenger',
@@ -231,8 +230,8 @@ const solution: Solution = {
             desc: 'Echipa Fineguide poate seta pagina să răspundă la comentarii în privat: o întrebare primește răspunsul complet în Messenger, iar comentariul primește un like și un răspuns public scurt; un mulțumesc primește doar like, iar spamul nimic.',
           },
           {
-            term: 'Facebook Lead Ads în CRM',
-            desc: 'Conectezi formularele de lead-uri din aceeași conexiune Facebook. Fiecare formular completat devine o oportunitate în CRM, cu sursa „Facebook Lead Ads”, numele formularului, al reclamei și al campaniei și toate răspunsurile, legată de un contact găsit după email sau telefon ori de unul nou.',
+            term: 'Workflow-uri pe lead-urile din Messenger',
+            desc: 'Un workflow poate porni când asistentul a colectat datele unei persoane, apoi creează o oportunitate, adaugă etichete, pune o sarcină de apel pentru azi sau anunță vânzătorul de serviciu.',
           },
           {
             term: 'Echipa în Mesaje sau în Business Suite',
@@ -244,7 +243,7 @@ const solution: Solution = {
           },
           {
             term: 'Webhookuri și fluxuri de lucru',
-            desc: 'Sistemele tale sau n8n pot primi prin webhook fiecare formular completat și fiecare mesaj. Fluxurile de lucru pot fi limitate la chaturile de pe Facebook, separat de Instagram.',
+            desc: 'Sistemele tale sau n8n pot primi prin webhook fiecare mesaj, fiecare sesiune deschisă sau închisă și fiecare actualizare a informațiilor colectate. Fluxurile de lucru pot fi limitate la chaturile de pe Facebook, separat de Instagram.',
           },
         ],
       },
@@ -256,7 +255,7 @@ const solution: Solution = {
           'Creează un asistent și dă-i site-ul, documentele și întrebările frecvente.',
           'În secțiunea Connect Apps a asistentului, apasă Connect Facebook, autentifică-te și alege pagina.',
           'Lasă Messenger pornit și activează răspunsurile la comentarii când ești mulțumit de răspunsuri.',
-          'Apasă Connect lead forms, ca fiecare formular Lead Ads completat să devină o oportunitate în CRM.',
+          'Adaugă un workflow care creează o oportunitate sau o sarcină de apel după ce asistentul a colectat datele unei persoane.',
           'Alege când trec chaturile la echipă și activează colectarea de lead-uri pentru cei care scriu în Messenger.',
         ],
       },
@@ -269,16 +268,16 @@ const solution: Solution = {
             desc: 'Autentificarea Facebook. O pagină de Facebook pentru fiecare asistent.',
           },
           {
-            term: 'Trei puncte de contact',
-            desc: 'Conversațiile din Messenger (pornite implicit), comentariile de sub postări (oprite până le activezi) și formularele de lead-uri.',
+            term: 'Două puncte de contact',
+            desc: 'Conversațiile din Messenger (pornite implicit) și comentariile de sub postări (oprite până le activezi).',
           },
           {
-            term: 'Datele din Lead Ads',
-            desc: 'Numele, emailul și telefonul extrase din fiecare formular; toate răspunsurile, formularul, reclama, setul de reclame și campania păstrate pe oportunitate.',
+            term: 'Datele lead-urilor',
+            desc: 'Numele, telefonul, emailul și câmpurile personalizate colectate de asistent, salvate pe contactul din CRM al persoanei.',
           },
           {
             term: 'Integrări',
-            desc: 'Webhookurile asistentului pentru mesaje, sesiuni și formulare de lead-uri; n8n; Instagram, WhatsApp, Telegram și chatul de pe site pe același asistent.',
+            desc: 'Webhookurile asistentului pentru mesaje, sesiuni și informațiile colectate; n8n; Instagram, WhatsApp, Telegram și chatul de pe site pe același asistent.',
           },
           {
             term: 'Planuri',
@@ -293,7 +292,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'Asistenți AI',
-            desc: 'Un singur asistent pentru site, WhatsApp, Telegram, Instagram, Messenger, Slack și Discord.',
+            desc: 'Un singur asistent pentru site, WhatsApp, Telegram, Instagram, Messenger și Slack.',
           },
           {
             path: '/messages',
@@ -303,12 +302,12 @@ const solution: Solution = {
           {
             path: '/crm',
             label: 'CRM',
-            desc: 'Contacte și oportunități pentru fiecare persoană care scrie sau completează un formular.',
+            desc: 'Contacte și oportunități pentru fiecare persoană care scrie paginii tale.',
           },
           {
             path: '/automations',
             label: 'Automatizări',
-            desc: 'Fluxuri de lucru, n8n și webhookuri pe mesaje și formulare de lead-uri.',
+            desc: 'Fluxuri de lucru, n8n și webhookuri pe mesaje și lead-urile colectate.',
           },
           {
             path: '/help-desk',
@@ -334,8 +333,8 @@ const solution: Solution = {
             a: 'Da. Pornești răspunsurile la comentarii și asistentul răspunde în firul comentariului. Echipa Fineguide îl poate seta și să răspundă în privat, cu un like și un răspuns scurt sub comentariu.',
           },
           {
-            q: 'Cum aduc lead-urile din Facebook Lead Ads în CRM?',
-            a: 'Conectezi pagina, apoi apeși Connect lead forms sau ceri echipei Fineguide să le conecteze împreună cu tine. Fiecare formular completat devine o oportunitate în CRM, cu toate răspunsurile, reclama și campania din care a venit.',
+            q: 'Cum ajung lead-urile din Messenger în CRM?',
+            a: 'Activezi colectarea de lead-uri: asistentul cere în chat un telefon sau un email și salvează lead-ul pe contactul persoanei. Apoi un workflow poate crea o oportunitate sau o sarcină de apel pentru echipa ta.',
           },
           {
             q: 'Echipa mea mai poate răspunde din Meta Business Suite?',
@@ -353,32 +352,32 @@ const solution: Solution = {
       },
       closing: {
         heading: 'Pune pagina de Facebook la treabă.',
-        body: 'Conectează pagina, învață asistentul răspunsurile tale și trimite fiecare mesaj, comentariu și formular de lead-uri în același CRM.',
+        body: 'Conectează pagina, învață asistentul răspunsurile tale și adu fiecare mesaj, comentariu și lead în același CRM.',
       },
     },
     ru: {
       meta: {
         title: 'Чат-бот для Messenger и страницы Facebook | Fineguide',
         description:
-          'Чат-бот для Messenger с ИИ, бот для страницы Facebook: отвечает на сообщения и комментарии по вашей базе знаний и передаёт заявки из Facebook Lead Ads в CRM.',
+          'Чат-бот для Messenger с ИИ, бот для страницы Facebook: отвечает на сообщения и комментарии по вашей базе знаний и сохраняет в CRM каждого, кто написал.',
       },
       hero: {
         eyebrow: 'Чат-бот для Messenger',
         title: 'Ваша страница в Facebook отвечает,',
         titleAccent: ' а каждая заявка попадает в CRM.',
         subtitle:
-          'Подключите страницу Facebook один раз. ИИ-ассистент отвечает в Messenger и, если нужно, на комментарии под постами, а каждая заполненная форма Facebook Lead Ads становится сделкой в CRM.',
+          'Подключите страницу Facebook один раз. ИИ-ассистент отвечает в Messenger и, если нужно, на комментарии под постами, а каждый, кто написал, становится контактом в CRM.',
       },
       definition: {
         heading: 'Что такое чат-бот для Messenger?',
         body:
-          'Чат-бот для Messenger представляет собой программу, которая отвечает на сообщения, отправленные странице Facebook, чтобы сотруднику не приходилось писать каждый ответ вручную. Ассистент Fineguide подключает страницу через вход в Facebook, отвечает в Messenger и, если включить, на комментарии под постами, опираясь на страницы, документы и FAQ, которые вы ему дали. То же подключение превращает каждую заявку из Facebook Lead Ads в сделку в CRM со всеми ответами, а каждый, кто написал, становится контактом в CRM.',
+          'Чат-бот для Messenger представляет собой программу, которая отвечает на сообщения, отправленные странице Facebook, чтобы сотруднику не приходилось писать каждый ответ вручную. Ассистент Fineguide подключает страницу через вход в Facebook, отвечает в Messenger и, если включить, на комментарии под постами, опираясь на страницы, документы и FAQ, которые вы ему дали. Каждый, кто написал, становится контактом в CRM, а данные, которые ассистент собрал в чате, сохраняются в нём.',
       },
       capabilities: {
         eyebrow: 'Возможности',
-        heading: 'Сообщения, комментарии и лид-формы через одно подключение.',
+        heading: 'Сообщения и комментарии через одно подключение.',
         body:
-          'Одно подключение Facebook охватывает три пути, которыми люди приходят на вашу страницу. Диалоги попадают в общий ящик входящих, люди и заявки попадают в CRM.',
+          'Одно подключение Facebook охватывает два пути, которыми люди приходят на вашу страницу. Диалоги попадают в общий ящик входящих, люди и заявки попадают в CRM.',
         items: [
           {
             term: 'Диалоги в Messenger',
@@ -393,8 +392,8 @@ const solution: Solution = {
             desc: 'Команда Fineguide может настроить ответы на комментарии в личных сообщениях: на вопрос человек получает полный ответ в Messenger, а комментарий получает лайк и короткий публичный ответ; на благодарность ставится только лайк, спам остаётся без ответа.',
           },
           {
-            term: 'Facebook Lead Ads в CRM',
-            desc: 'Подключите лид-формы в том же подключении Facebook. Каждая заявка становится сделкой в CRM с источником «Facebook Lead Ads», названиями формы, объявления и кампании и всеми ответами и привязывается к контакту, найденному по email или телефону, или к новому.',
+            term: 'Сценарии на лидах из Messenger',
+            desc: 'Сценарий может запускаться, когда ассистент собрал данные человека, а затем создать сделку, поставить метки, задачу на звонок на сегодня или уведомить дежурного продавца.',
           },
           {
             term: 'Команда в «Сообщениях» или в Business Suite',
@@ -406,7 +405,7 @@ const solution: Solution = {
           },
           {
             term: 'Вебхуки и сценарии',
-            desc: 'Ваши системы или n8n могут получать по вебхуку каждую заявку из лид-формы и каждое сообщение. Сценарии можно ограничить чатами из Facebook, отдельно от Instagram.',
+            desc: 'Ваши системы или n8n могут получать по вебхуку каждое сообщение, каждое открытие или закрытие сессии и каждое обновление собранных данных. Сценарии можно ограничить чатами из Facebook, отдельно от Instagram.',
           },
         ],
       },
@@ -418,7 +417,7 @@ const solution: Solution = {
           'Создайте ассистента и дайте ему сайт, документы и FAQ.',
           'В разделе ассистента Connect Apps нажмите Connect Facebook, войдите и выберите страницу.',
           'Оставьте Messenger включённым, а ответы на комментарии включите, когда ответы вас устроят.',
-          'Нажмите Connect lead forms, чтобы каждая заявка из Lead Ads становилась сделкой в CRM.',
+          'Добавьте сценарий, который создаёт сделку или задачу на звонок, когда ассистент собрал данные человека.',
           'Выберите, когда диалог переходит к команде, и включите сбор лидов для тех, кто пишет в Messenger.',
         ],
       },
@@ -431,16 +430,16 @@ const solution: Solution = {
             desc: 'Через вход в Facebook. Одна страница Facebook на одного ассистента.',
           },
           {
-            term: 'Три точки контакта',
-            desc: 'Диалоги в Messenger (включены по умолчанию), комментарии под постами (выключены, пока вы не включите) и заявки из лид-форм.',
+            term: 'Две точки контакта',
+            desc: 'Диалоги в Messenger (включены по умолчанию) и комментарии под постами (выключены, пока вы не включите).',
           },
           {
-            term: 'Данные из Lead Ads',
-            desc: 'Имя, email и телефон из каждой заявки; все ответы, форма, объявление, группа объявлений и кампания сохраняются в сделке.',
+            term: 'Данные лидов',
+            desc: 'Имя, телефон, email и любые свои поля, которые собрал ассистент, сохраняются в контакте человека в CRM.',
           },
           {
             term: 'Интеграции',
-            desc: 'Вебхуки ассистента для сообщений, сессий и лид-форм; n8n; Instagram, WhatsApp, Telegram и чат на сайте на том же ассистенте.',
+            desc: 'Вебхуки ассистента для сообщений, сессий и собранных данных; n8n; Instagram, WhatsApp, Telegram и чат на сайте на том же ассистенте.',
           },
           {
             term: 'Тарифы',
@@ -455,7 +454,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'ИИ-ассистенты',
-            desc: 'Один ассистент для сайта, WhatsApp, Telegram, Instagram, Messenger, Slack и Discord.',
+            desc: 'Один ассистент для сайта, WhatsApp, Telegram, Instagram, Messenger и Slack.',
           },
           {
             path: '/messages',
@@ -465,12 +464,12 @@ const solution: Solution = {
           {
             path: '/crm',
             label: 'CRM',
-            desc: 'Контакты и сделки для каждого, кто написал или заполнил лид-форму.',
+            desc: 'Контакты и сделки для каждого, кто написал вашей странице.',
           },
           {
             path: '/automations',
             label: 'Автоматизации',
-            desc: 'Сценарии, n8n и вебхуки на сообщения и лид-формы.',
+            desc: 'Сценарии, n8n и вебхуки на сообщения и собранные лиды.',
           },
           {
             path: '/help-desk',
@@ -496,8 +495,8 @@ const solution: Solution = {
             a: 'Да. Включите ответы на комментарии, и ассистент будет отвечать в ветке комментария. Команда Fineguide может также настроить ответ в личку с лайком и коротким ответом под комментарием.',
           },
           {
-            q: 'Как передавать заявки из Facebook Lead Ads в CRM?',
-            a: 'Подключите страницу и нажмите Connect lead forms или попросите команду Fineguide подключить формы вместе с вами. Каждая заявка станет сделкой в CRM со всеми ответами, объявлением и кампанией, откуда она пришла.',
+            q: 'Как лиды из Messenger попадают в CRM?',
+            a: 'Включите сбор лидов: ассистент спрашивает в чате телефон или email и сохраняет лид в контакте человека. Затем сценарий может создать сделку или задачу на звонок для вашей команды.',
           },
           {
             q: 'Может ли команда отвечать из Meta Business Suite?',
@@ -515,7 +514,7 @@ const solution: Solution = {
       },
       closing: {
         heading: 'Пусть страница в Facebook работает на вас.',
-        body: 'Подключите страницу, научите ассистента вашим ответам и отправляйте каждое сообщение, комментарий и заявку из лид-формы в одну CRM.',
+        body: 'Подключите страницу, научите ассистента вашим ответам и собирайте каждое сообщение, комментарий и лид в одной CRM.',
       },
     },
   },
