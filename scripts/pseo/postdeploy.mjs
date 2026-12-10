@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // @ts-check
 /**
- * After a deploy that publishes or changes programmatic pages (src/data/pseo) or "What's new": tells search engines.
+ * After a deploy that publishes or changes programmatic pages (src/data/pseo), "What's new", or the weekly source
+ * check's data ("Facts checked" dates, "What changed": src/data/changes): tells search engines.
  *
  *   node scripts/pseo/postdeploy.mjs            ping what is new or changed since the last run, resubmit the sitemaps
  *   node scripts/pseo/postdeploy.mjs --dry-run  only list what it would ping
  *   node scripts/pseo/postdeploy.mjs --all      ping every page again
  *
- * 1. Works out the addresses: every record that passes the quality gate (src/pseo/gate.mjs), its set's hub, /changelog/;
- *    each with a fingerprint of what it shows (the record file; the changelog's data). New or changed since the last
+ * 1. Works out the addresses: every record that passes the quality gate (src/pseo/gate.mjs), its set's hub, /changelog/,
+ *    the "What changed" pages; each with a fingerprint of what it shows (the record file and its sources' check dates;
+ *    the changelog's data; the changes). New or changed since the last
  *    run (state: ~/.local/share/fg-launch/pseo/.pinged.json, or PSEO_PING_STATE) = to ping.
  * 2. Keeps only the ones the live site already answers with 200 (the deploy may still be rolling out: run again later).
  * 3. IndexNow (Bing, Yandex, …) with the site's key (public/<key>.txt), in batches.
@@ -24,6 +26,7 @@ import { dirname, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { runGate } from '../../src/pseo/load.mjs';
 import { SETS, SITE, SITEMAP_SETS } from '../../src/pseo/config.mjs';
+import { isoWeek } from '../../src/changes/week.mjs';
 
 const args = process.argv.slice(2);
 const dry = args.includes('--dry-run');
@@ -36,7 +39,14 @@ const hash = (/** @type {string} */ s) => createHash('sha1').update(s).digest('h
 const { accepted } = await runGate({ refresh: 'none' });
 /** @type {Map<string, string>} */
 const now = new Map();
-for (const r of accepted) now.set(`${SITE}${r.path}`, hash(readFileSync(r.file, 'utf8')));
+// What a page shows from the weekly source check: its sources' "checked" dates and the open review items.
+const checks = JSON.parse(readFileSync('src/data/changes/checks.json', 'utf8'));
+/** @type {Array<{ id: string, date: string, companySlug: string }>} */
+const events = JSON.parse(readFileSync('src/data/changes/events.json', 'utf8'));
+const review = JSON.parse(readFileSync('src/data/pseo/_review.json', 'utf8')).items ?? [];
+const checkedOf = (/** @type {any} */ r) =>
+  JSON.stringify([(r.sources ?? []).map((/** @type {any} */ s) => checks.sources?.[s.url]?.checked ?? ''), review.filter((/** @type {any} */ x) => x.path === r.path).map((/** @type {any} */ x) => x.date)]);
+for (const r of accepted) now.set(`${SITE}${r.path}`, hash(readFileSync(r.file, 'utf8') + checkedOf(r)));
 for (const id of Object.keys(SETS)) {
   const rs = accepted.filter((r) => r.set === id);
   if (rs.length) now.set(`${SITE}${SETS[id].base}`, hash(rs.map((r) => `${r.path}${r.updated}`).join('|')));
@@ -44,6 +54,14 @@ for (const id of Object.keys(SETS)) {
 const changelog = readFileSync('src/data/changelog.json', 'utf8');
 now.set(`${SITE}/changelog/`, hash(changelog));
 now.set(`${SITE}/changelog/rss.xml`, hash(changelog));
+now.set(`${SITE}/changes/about/`, hash(JSON.stringify([checks.lastRun, checks.counts])));
+if (events.length) {
+  const all = hash(events.map((e) => e.id).join('|'));
+  now.set(`${SITE}/changes/`, all);
+  now.set(`${SITE}/changes/rss.xml`, all);
+  for (const slug of new Set(events.map((e) => e.companySlug))) now.set(`${SITE}/changes/${slug}/`, hash(events.filter((e) => e.companySlug === slug).map((e) => e.id).join('|')));
+  for (const week of new Set(events.map((e) => isoWeek(e.date)))) now.set(`${SITE}/changes/week/${week}/`, hash(events.filter((e) => isoWeek(e.date) === week).map((e) => e.id).join('|')));
+}
 
 /** @type {Record<string, string>} */
 const before = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : {};

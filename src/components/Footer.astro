@@ -3,6 +3,7 @@ import type { Translations, Lang } from '../i18n/utils';
 import { getLocalizedPath } from '../i18n/utils';
 import { MCP_NAV_LABEL } from '../data/mcp';
 import { pseoRecords } from '../pseo/site';
+import { HAS_CHANGES } from '../changes/data';
 const { t, lang = 'en' } = Astro.props as { t: Translations; lang?: Lang };
 
 // The capability pages (src/data/solutions), under their own heading so the product list stays the modules.
@@ -30,13 +31,16 @@ const extras = {
 }[lang];
 // A hub is linked once it has a page to list.
 const published = new Set((await pseoRecords()).map((r) => `/${r.path.split('/')[1]}/`));
-// The English-only pages (src/pseo/config.mjs): the programmatic sets' hubs and what's new. Linked from every
+// The English-only pages (src/pseo/config.mjs): the programmatic sets' hubs, what's new, and "What changed" (the
+// weekly source check's feed, src/changes/data.ts) once it has a change. Linked from every
 // language's footer to the English page; left off the made-language copies (data-english-only).
 const englishOnly = {
-  en: [['/integrations/', 'Integrations'], ['/alternatives/', 'Alternatives'], ['/vs/', 'X vs Y'], ['/industries/', 'All industries'], ['/templates/', 'Templates'], ['/changelog/', 'What’s new']],
-  ro: [['/integrations/', 'Integrări (EN)'], ['/alternatives/', 'Alternative (EN)'], ['/vs/', 'X vs Y (EN)'], ['/industries/', 'Toate domeniile (EN)'], ['/templates/', 'Șabloane (EN)'], ['/changelog/', 'Noutăți (EN)']],
-  ru: [['/integrations/', 'Интеграции (EN)'], ['/alternatives/', 'Альтернативы (EN)'], ['/vs/', 'X против Y (EN)'], ['/industries/', 'Все отрасли (EN)'], ['/templates/', 'Шаблоны (EN)'], ['/changelog/', 'Что нового (EN)']],
-}[lang].filter(([href]) => ['/industries/', '/changelog/'].includes(href) || published.has(href));
+  en: [['/integrations/', 'Integrations'], ['/alternatives/', 'Alternatives'], ['/vs/', 'X vs Y'], ['/industries/', 'All industries'], ['/templates/', 'Templates'], ['/changelog/', 'What’s new'], ['/changes/', 'What changed']],
+  ro: [['/integrations/', 'Integrări (EN)'], ['/alternatives/', 'Alternative (EN)'], ['/vs/', 'X vs Y (EN)'], ['/industries/', 'Toate domeniile (EN)'], ['/templates/', 'Șabloane (EN)'], ['/changelog/', 'Noutăți (EN)'], ['/changes/', 'Ce s-a schimbat (EN)']],
+  ru: [['/integrations/', 'Интеграции (EN)'], ['/alternatives/', 'Альтернативы (EN)'], ['/vs/', 'X против Y (EN)'], ['/industries/', 'Все отрасли (EN)'], ['/templates/', 'Шаблоны (EN)'], ['/changelog/', 'Что нового (EN)'], ['/changes/', 'Что изменилось (EN)']],
+}[lang].filter(([href]) => ['/industries/', '/changelog/'].includes(href) || published.has(href) || (href === '/changes/' && HAS_CHANGES));
+// The Voice AI index (src/pseo/voice-index/): English only, linked from every language's footer.
+englishOnly.push(['/voice-ai-index/', { en: 'Voice AI index', ro: 'Voice AI index (EN)', ru: 'Voice AI index (EN)' }[lang]]);
 // For developers, in every language: "API" (the word stays) is the REST API's public reference that the API serves,
 // "Docs" the developer page (/docs/, English only: the REST API, webhooks, the MCP server, API keys, integrations).
 const docsLabel = { en: 'Docs', ro: 'Documentație', ru: 'Документация' }[lang];

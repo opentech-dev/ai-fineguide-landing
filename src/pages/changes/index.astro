@@ -1,0 +1,127 @@
+---
+/**
+ * /changes/ — "What changed": what the weekly source check (scripts/changes/check.mjs) found on the official pages
+ * the site cites, newest first, by week, one neutral sentence each, with the page that changed and our pages citing
+ * it. Also as RSS (/changes/rss.xml) and Markdown (/changes/index.md). English only. Until the first change is found
+ * the page says so and stays out of the index (and nothing links to it but /changes/about/).
+ */
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
+import ChangeList from '../../components/changes/ChangeList.astro';
+import { useTranslations } from '../../i18n/utils';
+import { LABELS as CL } from '../../components/compare/labels';
+import { COUNTS, EVENTS, HAS_CHANGES, LAST_RUN, SITE, companies, shortDate, weekLabel, weeks } from '../../changes/data';
+import { longDate } from '../../pseo/site';
+
+const t = useTranslations('en');
+const all = weeks();
+const shown = all.slice(0, 12);
+const older = all.slice(12);
+const cos = companies();
+const title = 'What changed: updates on the official pages we cite';
+const description = 'Every week Fineguide re-reads the official vendor and regulator pages its comparisons cite and notes what changed, in one neutral sentence each.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'What changed',
+  url: `${SITE}/changes/`,
+  inLanguage: 'en',
+  description,
+  ...(EVENTS[0] ? { dateModified: EVENTS[0].date } : {}),
+  publisher: { '@id': `${SITE}/#org` },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListOrder: 'https://schema.org/ItemListOrderDescending',
+    numberOfItems: EVENTS.length,
+    itemListElement: EVENTS.slice(0, 100).map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.summary, url: `${SITE}/changes/#${e.id}` })),
+  },
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="en"
+  ogImage="/images/og/pseo-changes.png"
+  jsonLd={jsonLd}
+  hreflang={[['en', '/changes/']]}
+  breadcrumb={[['/changes/', 'What changed']]}
+  noindex={!HAS_CHANGES}
+  alternates={[
+    { type: 'application/rss+xml', href: `${SITE}/changes/rss.xml`, title: 'What changed (RSS)' },
+    { type: 'text/markdown', href: `${SITE}/changes/index.md`, title: 'What changed (Markdown)' },
+  ]}
+>
+  <Navbar t={t} lang="en" />
+  <main id="main-content">
+    <section class="pt-36 pb-14 md:pt-44 md:pb-16 px-6">
+      <div class="max-w-7xl mx-auto">
+        <p class="eyebrow mb-5">What changed{LAST_RUN && <><span aria-hidden="true"> · </span>Last check <time datetime={LAST_RUN}>{longDate(LAST_RUN)}</time></>}</p>
+        <h1 class="font-[var(--font-display)] text-[clamp(2.25rem,8vw,3rem)] sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.04] text-[var(--color-foreground)] text-balance">
+          What changed<span class="text-[var(--color-primary)]"> on the pages we cite</span>
+        </h1>
+        <p class="mt-8 max-w-4xl text-lg md:text-xl text-[var(--color-muted)] leading-relaxed">
+          Our comparison and alternatives pages cite the official pages of the products and public bodies they talk about. Every week we read those pages again{COUNTS.sources ? ` (${COUNTS.sources} of them on ${COUNTS.sites} sites)` : ''} and note here what changed, one neutral sentence each, with a link to the page. Prices are never repeated. <a href="/changes/about/" class="font-semibold text-[var(--color-primary)] hover:underline">How it works</a>{HAS_CHANGES && <> · <a href="/changes/rss.xml" class="font-semibold text-[var(--color-primary)] hover:underline">RSS</a></>}
+        </p>
+      </div>
+    </section>
+
+    <section class="py-14 md:py-16 px-6 border-t border-[var(--color-border)]/60">
+      <div class="max-w-7xl mx-auto">
+        {!HAS_CHANGES && (
+          <div class="max-w-4xl rounded-xl border border-[var(--color-border)] band-tint px-6 py-6 md:px-8 md:py-7">
+            <p class="eyebrow mb-3">No changes recorded yet</p>
+            <p class="text-lg text-[var(--color-foreground)] leading-relaxed text-pretty">
+              {LAST_RUN
+                ? `The weekly check last ran on ${longDate(LAST_RUN)} and has not found a change since it started. When one of the pages we cite changes, it is listed here.`
+                : 'The weekly check has not run yet. When one of the pages we cite changes, it is listed here.'}
+            </p>
+          </div>
+        )}
+
+        {cos.length > 1 && (
+          <nav aria-label="Companies" class="flex flex-wrap gap-2 mb-12">
+            {cos.map((c) => (
+              <a href={`/changes/${c.slug}/`} class="pseo-chip rounded-full border border-[var(--color-border)] px-4 py-2 text-sm text-[var(--color-foreground)] hover:border-[var(--color-accent-soft)]">{c.name} <span class="text-[var(--color-muted)] tabular-nums">{c.events.length}</span></a>
+            ))}
+          </nav>
+        )}
+
+        {shown.map((w) => (
+          <div id={w.week} class="scroll-mt-24 mb-14">
+            <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">
+              <a href={`/changes/week/${w.week}/`} class="hover:text-[var(--color-primary)]">{weekLabel(w.week)}</a>
+            </h2>
+            <div class="mt-6"><ChangeList events={w.events} /></div>
+          </div>
+        ))}
+
+        {older.length > 0 && (
+          <div class="mb-6">
+            <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">Earlier weeks</h2>
+            <ul class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-x-12">
+              {older.map((w) => (
+                <li class="border-t border-[var(--color-border)] py-4">
+                  <a href={`/changes/week/${w.week}/`} class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)]">{weekLabel(w.week)}</a>
+                  <span class="text-sm text-[var(--color-muted)]"> · {w.events.length} {w.events.length === 1 ? 'change' : 'changes'}, latest {shortDate(w.events[0].date)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <p class="mt-14 text-base text-[var(--color-muted)]">
+          More: <a href="/alternatives/" class="font-semibold text-[var(--color-primary)] hover:underline">Alternatives</a> ·
+          <a href="/vs/" class="font-semibold text-[var(--color-primary)] hover:underline">X vs Y</a> ·
+          <a href="/compare/" class="font-semibold text-[var(--color-primary)] hover:underline">Fineguide comparisons</a> ·
+          <a href="/changes/about/" class="font-semibold text-[var(--color-primary)] hover:underline">How the check works</a> ·
+          <a href="/changelog/" class="font-semibold text-[var(--color-primary)] hover:underline">What’s new in Fineguide</a>
+        </p>
+      </div>
+    </section>
+    <ClosingCta lang="en" rule heading="Try Fineguide on your own customers" body="Start on the Free plan with 200 credits, no card needed, or book a 30-minute walkthrough." ctaPrimary={CL.en.ctaPrimary} ctaSecondary={CL.en.ctaSecondary} />
+  </main>
+  <Footer t={t} lang="en" />
+</Layout>

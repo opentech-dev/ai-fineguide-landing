@@ -14,6 +14,7 @@ import { useTranslations } from '../../i18n/utils';
 import { LABELS as CL } from '../compare/labels';
 import { SETS, SITE, groupOf, listName, longDate, parts, pseoRecords, type SetId } from '../../pseo/site';
 import { humanize } from '../../pseo/config.mjs';
+import { HAS_CHANGES } from '../../changes/data';
 
 interface Props {
   set: SetId;
@@ -134,7 +135,8 @@ const crumbs: Array<[string, string]> = kind ? [[set.base, set.label], [path, ki
           <a href="/templates/" class="font-semibold text-[var(--color-primary)] hover:underline">Templates</a> ·
           <a href="/compare/" class="font-semibold text-[var(--color-primary)] hover:underline">Fineguide comparisons</a> ·
           <a href="/best/" class="font-semibold text-[var(--color-primary)] hover:underline">Software guides</a> ·
-          <a href="/changelog/" class="font-semibold text-[var(--color-primary)] hover:underline">What’s new</a>
+          <a href="/changelog/" class="font-semibold text-[var(--color-primary)] hover:underline">What’s new</a>{HAS_CHANGES && <> ·
+          <a href="/changes/" class="font-semibold text-[var(--color-primary)] hover:underline">What changed</a></>}
         </p>
       </div>
     </section>

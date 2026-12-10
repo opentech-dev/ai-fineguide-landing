@@ -4,6 +4,7 @@
  * rel="alternate" type="text/markdown", listed in llms.txt. The same words as the page, links made whole.
  */
 import { SITE, SETS, longDate, pageLabel, type PseoRecord } from './site';
+import { factsOf } from '../changes/data';
 
 const whole = (text: string): string => text.replace(/\]\(\/(?!\/)/g, `](${SITE}/`);
 const cell = (s: string): string => String(s ?? '').replace(/\|/g, '\\|').replace(/\n+/g, ' ');
@@ -26,12 +27,13 @@ export function templateMarkdown(t: PseoRecord['template']): string {
 export async function recordMarkdown(r: PseoRecord): Promise<string> {
   const set = SETS[r.set];
   const related = await Promise.all(r.related.map(async (p) => `- [${await pageLabel(p)}](${SITE}${p})`));
+  const facts = factsOf(r);
   const out: string[] = [
     `# ${r.h1}`,
     '',
     `> ${r.description}`,
     '',
-    `${set.singular} page · updated ${r.updated} · ${SITE}${r.path}`,
+    `${set.singular} page · updated ${r.updated}${facts.checked ? ` · facts checked ${facts.checked}` : ''} · ${SITE}${r.path}`,
     '',
     `**Short answer:** ${r.answer}`,
     '',
@@ -54,7 +56,10 @@ export async function recordMarkdown(r: PseoRecord): Promise<string> {
   out.push('## Related', '', ...related, `- [${set.label}: all pages](${SITE}${set.base})`, '');
   if (r.sources?.length) {
     out.push('## Sources', '');
-    r.sources.forEach((s, i) => out.push(`${i + 1}. [${s.title}](${s.url}), read ${longDate(s.read)}`));
+    r.sources.forEach((s, i) => {
+      const f = facts.perSource[i];
+      out.push(`${i + 1}. [${s.title}](${s.url}), read ${longDate(s.read)}${f?.checked ? `, checked ${longDate(f.checked)}` : ''}${f?.review ? ', changed since (under review)' : ''}`);
+    });
     out.push('');
   }
   out.push(`Fineguide pricing: ${SITE}/pricing/`, '');

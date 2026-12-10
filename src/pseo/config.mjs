@@ -144,7 +144,7 @@ export const SETS = {
 export const SET_IDS = /** @type {Array<keyof typeof SETS>} */ (Object.keys(SETS));
 
 /** The sitemaps of their own (/sitemaps/<name>.xml), listed in /sitemap-index.xml. */
-export const SITEMAP_SETS = ['integrations', 'alternatives', 'vs', 'industries', 'templates', 'changelog'];
+export const SITEMAP_SETS = ['integrations', 'alternatives', 'vs', 'industries', 'templates', 'changelog', 'changes'];
 
 /** Solutions an industry page can be about (the second part of /industries/<industry>/<solution>/). */
 export const INDUSTRY_SOLUTIONS = ['ai-receptionist', 'website-chatbot', 'call-scoring', 'whatsapp-assistant', 'crm'];
@@ -188,18 +188,19 @@ export function recordPath(r) {
 export const recordId = (r) => recordPath(r) ?? `${r?.set ?? '?'}:${r?.slug ?? '?'}`;
 
 /** The hubs and pages of their own that exist in English only. */
-export const ENGLISH_ONLY_HUBS = ['/integrations/', '/alternatives/', '/vs/', '/templates/', '/industries/', '/changelog/', '/docs/'];
+export const ENGLISH_ONLY_HUBS = ['/integrations/', '/alternatives/', '/vs/', '/templates/', '/industries/', '/changelog/', '/changes/', '/docs/'];
 
 /**
  * Whether an address is one of the English-only pages: the set hubs, everything under /integrations/, /alternatives/,
- * /vs/, /templates/ and /changelog/, and the industry pages two levels deep (/industries/<industry>/<solution>/). The
+ * /vs/, /templates/, /changelog/ and /changes/ ("What changed"), and the industry pages two levels deep (/industries/<industry>/<solution>/). The
  * older industry pages one level deep (/industries/clinics/) are in every language and stay as they are.
  * @param {string} path
  */
 export function isEnglishOnly(path) {
   const p = path.endsWith('/') ? path : `${path}/`;
   if (ENGLISH_ONLY_HUBS.includes(p)) return true;
-  if (/^\/(integrations|alternatives|vs|templates|changelog)\//.test(p)) return true;
+  if (p.startsWith('/voice-ai-index/')) return true; // the Voice AI index (src/pseo/voice-index/)
+  if (/^\/(integrations|alternatives|vs|templates|changelog|changes)\//.test(p)) return true;
   return /^\/industries\/[^/]+\/[^/]+\//.test(p);
 }
 

@@ -1,4 +1,5 @@
-// node scripts/pseo/og-cards.mjs <repo> — writes public/images/og/pseo-<set>.png with Chrome (CHROME=path to use another).
+// node scripts/pseo/og-cards.mjs <repo> [id…] — writes public/images/og/pseo-<id>.png with Chrome (CHROME=path to use
+// another); with ids, only those cards.
 // Renders the per-set share cards (1200 x 630) for the programmatic pages.
 import { chromium } from 'playwright';
 import { readFileSync } from 'node:fs';
@@ -12,11 +13,13 @@ const cards = [
   ['industries', 'Industries', 'AI receptionist, website chat, call scoring, WhatsApp and CRM for your kind of business.'],
   ['templates', 'Templates', 'Call scorecards, assistant FAQs and personas, workflows and call scripts to copy.'],
   ['changelog', 'What’s new', 'The changes Fineguide customers can see in the app, one sentence each.'],
+  ['changes', 'What changed', 'Changes on the official pages our comparisons cite, read again every week.'],
 ];
+const only = process.argv.slice(3);
 const exe = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const b = await chromium.launch({ executablePath: exe });
 const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
-for (const [id, h, sub] of cards) {
+for (const [id, h, sub] of cards.filter(([id]) => !only.length || only.includes(id))) {
   await p.setContent(`<!doctype html><html><head><style>
 @font-face{font-family:SG;src:url(${font('space-grotesk-latin.woff2')})}
 @font-face{font-family:IN;src:url(${font('inter-latin.woff2')})}

@@ -17,6 +17,7 @@ import { LABELS as CL } from '../compare/labels';
 import { SETS, SITE, listName, longDate, md, pageLabel, parts, type PseoRecord } from '../../pseo/site';
 import { SCREENS_DIR, SCREENS_URL, humanize } from '../../pseo/config.mjs';
 import { templateMarkdown } from '../../pseo/markdown';
+import { factsOf } from '../../changes/data';
 
 interface Props {
   record: PseoRecord;
@@ -64,6 +65,9 @@ const tplHtml = tplText ? await md(tplText) : '';
 const tplTitle = typeof r.template === 'object' && r.template?.title ? r.template.title : 'The template';
 const related = await Promise.all(r.related.map(async (path) => ({ path, label: await pageLabel(path) })));
 const sources = r.sources ?? [];
+// The weekly source check (src/changes/data.ts): the page's "Facts checked" date and each source's last check.
+const facts = factsOf(r);
+const unreadable = facts.perSource.filter((x) => x.unreadable).length;
 
 const fineguideApp = {
   '@context': 'https://schema.org',
@@ -141,6 +145,7 @@ const isFg = (s: string) => /fine\s?guide/i.test(s);
           <a href={set.base} class="hover:underline">{set.label}</a>
           <span aria-hidden="true"> · </span>
           Updated <time datetime={r.updated}>{longDate(r.updated)}</time>
+          {facts.checked && <><span aria-hidden="true"> · </span><a href="#sources" class="hover:underline">Facts checked <time datetime={facts.checked}>{longDate(facts.checked)}</time></a></>}
         </p>
         <h1 class="font-[var(--font-display)] text-[clamp(2.1rem,7vw,2.75rem)] sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.06] text-[var(--color-foreground)] text-balance max-w-5xl">{r.h1}</h1>
         <div class="mt-10 max-w-4xl rounded-xl border border-[var(--color-border)] band-tint px-6 py-6 md:px-8 md:py-7">
@@ -296,12 +301,17 @@ const isFg = (s: string) => /fine\s?guide/i.test(s);
                 <span class="tabular-nums shrink-0 w-9">[{i + 1}]</span>
                 <span class="min-w-0">
                   <a href={s.url} rel="nofollow noopener" class="text-[var(--color-foreground)] underline decoration-[var(--color-border)] underline-offset-4 hover:text-[var(--color-primary)]">{s.title}</a>
-                  <span class="block text-xs break-all">{s.url.replace(/^https?:\/\//, '')} · read {longDate(s.read)}</span>
+                  <span class="block text-xs break-all">{s.url.replace(/^https?:\/\//, '')} · read {longDate(s.read)}{facts.perSource[i]?.checked && <> · checked {longDate(facts.perSource[i].checked!)}</>}{facts.perSource[i]?.review && <> · <a href="/changes/" class="underline underline-offset-4">changed since</a>, under review</>}</span>
                 </span>
               </li>
             ))}
           </ol>
-          <p class="mt-10 max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed">{L.correction}</p>
+          {facts.checked && (
+            <p class="mt-10 max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed">
+              We read every source again each week; “checked” is the last date its page still said the same.{facts.open > 0 && ` ${facts.open === 1 ? 'One source has' : `${facts.open} sources have`} changed since this page was written, and the page is being reviewed.`}{unreadable > 0 && (unreadable === 1 ? ' One source’s site turns automated readers away, so it keeps the date it was read.' : ` ${unreadable} sources’ sites turn automated readers away, so they keep the date they were read.`)} <a href="/changes/about/" class="underline underline-offset-4">How we check</a>
+            </p>
+          )}
+          <p class={`${facts.checked ? 'mt-4' : 'mt-10'} max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed`}>{L.correction}</p>
         </div>
       </section>
     )}

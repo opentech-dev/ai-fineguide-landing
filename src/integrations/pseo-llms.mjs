@@ -1,8 +1,8 @@
 // @ts-check
 /**
  * Adds the English-only pages to the built llms.txt (public/llms.txt is the hand-written part): every programmatic
- * page that passed the quality gate (src/pseo/gate.mjs), set by set, each with its summary and its Markdown copy, and
- * the "What's new" feed. Runs after the build and before llms-full.txt is written from llms.txt (astro.config.mjs
+ * page that passed the quality gate (src/pseo/gate.mjs), set by set, each with its summary and its Markdown copy, the
+ * "What's new" feed, and "What changed" (the weekly re-check of the pages they cite: src/changes/data.ts). Runs after the build and before llms-full.txt is written from llms.txt (astro.config.mjs
  * lists it first), so llms-full.txt carries the same list and, from the built pages, their text.
  */
 import { existsSync } from 'node:fs';
@@ -27,6 +27,19 @@ export async function addPseoToLlms(dir, log) {
     '',
     ...changes.slice(0, 8).map((/** @type {{ date: string, text: string }} */ c) => `- ${c.date}: ${c.text}`),
   ];
+  const checks = JSON.parse(await readFile(join(process.cwd(), 'src', 'data', 'changes', 'checks.json'), 'utf8'));
+  /** @type {Array<{ date: string, company: string, summary: string, url: string }>} */
+  const events = JSON.parse(await readFile(join(process.cwd(), 'src', 'data', 'changes', 'events.json'), 'utf8'));
+  out.push(
+    '',
+    '## What changed',
+    '',
+    `Every week Fineguide re-reads the official vendor and regulator pages its comparison pages cite${checks.counts?.sources ? ` (${checks.counts.sources} pages on ${checks.counts.sites} sites)` : ''}, as the openly named reader FineguideFactCheck/1.0 that obeys robots.txt, and records what changed in one neutral sentence, never with prices. How it works: ${SITE}/changes/about/ (Markdown ${SITE}/changes/about/index.md).${checks.lastRun ? ` Last check: ${checks.lastRun}.` : ''}`,
+  );
+  if (events.length) {
+    out.push(`The changes, newest first: ${SITE}/changes/ (RSS ${SITE}/changes/rss.xml, Markdown ${SITE}/changes/index.md). The latest:`, '');
+    out.push(...events.slice(0, 8).map((e) => `- ${e.date} · ${e.company}: ${e.summary} (${e.url})`));
+  }
   if (accepted.length) {
     out.push(
       '',

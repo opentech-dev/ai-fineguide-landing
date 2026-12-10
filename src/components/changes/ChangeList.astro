@@ -1,0 +1,39 @@
+---
+/**
+ * A list of changes found by the weekly source check (src/changes/data.ts): the date, the company, the one-line
+ * summary, the page that changed (an outside link: rel="nofollow noopener") and the pages of ours that cite it.
+ */
+import { pagesCiting, shortDate, type ChangeEvent } from '../../changes/data';
+
+interface Props {
+  events: ChangeEvent[];
+  /** Link the company name to its page (off on the company's own page). */
+  companyLinks?: boolean;
+}
+const { events, companyLinks = true } = Astro.props as Props;
+const items = await Promise.all(events.map(async (e) => ({ ...e, pages: await pagesCiting(e.url) })));
+---
+
+<ul class="max-w-5xl">
+  {items.map((e) => (
+    <li id={e.id} class="scroll-mt-24 border-t border-[var(--color-border)] py-5 md:grid md:grid-cols-[7.5rem_12rem_1fr] md:gap-6">
+      <time datetime={e.date} class="text-sm tabular-nums text-[var(--color-muted)]">{shortDate(e.date)}</time>
+      <span class="text-sm font-semibold text-[var(--color-accent)]">
+        {companyLinks ? <a href={`/changes/${e.companySlug}/`} class="hover:underline">{e.company}</a> : e.company}
+      </span>
+      <div class="mt-1 md:mt-0 min-w-0">
+        <p class="text-base md:text-lg text-[var(--color-foreground)] leading-relaxed">{e.summary}</p>
+        <p class="mt-2 text-sm text-[var(--color-muted)] leading-relaxed">
+          The page: <a href={e.url} rel="nofollow noopener" class="underline decoration-[var(--color-border)] underline-offset-4 hover:text-[var(--color-primary)] break-all">{e.title || e.url.replace(/^https?:\/\//, '')}</a>
+        </p>
+        {e.pages.length > 0 && (
+          <p class="mt-1 text-sm text-[var(--color-muted)] leading-relaxed">
+            Cited on: {e.pages.slice(0, 6).map((p, i) => (
+              <>{i > 0 && ', '}<a href={p.path} class="font-semibold text-[var(--color-primary)] hover:underline">{p.label}</a></>
+            ))}{e.pages.length > 6 && companyLinks && <> and <a href={`/changes/${e.companySlug}/`} class="hover:underline">{e.pages.length - 6} more</a></>}{e.pages.length > 6 && !companyLinks && ` and ${e.pages.length - 6} more (listed below)`}
+          </p>
+        )}
+      </div>
+    </li>
+  ))}
+</ul>
