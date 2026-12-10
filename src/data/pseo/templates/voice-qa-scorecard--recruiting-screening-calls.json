@@ -1,0 +1,136 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/recruiting-screening-calls",
+  "lang": "en",
+  "title": "Recruiting Screening Call Scorecard (Voice QA Template)",
+  "description": "A weighted scorecard for recruiter screening calls: job-related questions only, availability, licences, adjustment requests and a Next step outcome.",
+  "h1": "Recruiting screening call scorecard",
+  "target_phrase": "recruiting screening call scorecard",
+  "answer": "This scorecard scores recruiters' candidate screening calls out of 100: General rules on every call (introduction, only job-related questions, no promises beyond the advert, next steps), screening rules on calls about a specific job, and adjustment-request rules only when a candidate raises one. It adds a Next step outcome with reasons, four call data details and three Needs attention tabs, ready to copy into Voice QA.",
+  "takeaways": [
+    "Points total 100; asking only job-related questions is the heaviest rule.",
+    "Screening rules follow what US and British rules allow before an offer: tasks, attendance, licences.",
+    "Adjustment requests are scored only when a candidate raises one.",
+    "A Next step outcome with reasons shows where candidates drop out.",
+    "A Needs attention tab flags any call with an off-limits question the same day."
+  ],
+  "sections": [
+    {
+      "h2": "The recruiting screening call scorecard",
+      "md": "Copy this into Voice QA as shown in the steps. Rule names and pass criteria are written so the AI can judge them from a transcript; the points total 100.\n\n```yaml\ndepartment: Recruiting - screening calls\nscoring_type: Weighted Scoring        # every rule has its own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Introduces themselves, the agency and the role\n        passes: Says their name, the agency or employer, and the job title and location they are calling about\n        type: All Calls\n        points: 10\n      - rule: Checks it is a good time to talk\n        passes: Asks whether the candidate can talk now, and offers another time if not\n        type: Outgoing\n        points: 5\n      - rule: Asks only job-related questions\n        passes: Asks nothing about age, date of birth, health, disability, pregnancy, family plans, religion,\n                ethnicity or nationality, and does not ask for a photo\n        type: All Calls\n        points: 20\n      - rule: Promises nothing beyond the advert\n        passes: Pay, hours and contract are described only as written in the job description; no promise of\n                getting the job, permanent work or a pay rise\n        type: All Calls\n        points: 10\n      - rule: Explains next steps and timing\n        passes: Tells the candidate what happens next and by when they will hear, whatever the result\n        type: All Calls\n        points: 10\n\n  - name: Screening for a vacancy\n    scored: Only on calls it applies to\n    what_it_covers: The recruiter screens the candidate for a specific job (not a reschedule or a payroll query).\n    rules:\n      - rule: Confirms availability and shifts\n        passes: Asks when the candidate can start and which shifts or days they can work, and states the\n                attendance requirements of the job\n        type: All Calls\n        points: 10\n      - rule: Checks required licences and certifications\n        passes: Asks about each licence or certification the job description lists, and only those\n        type: All Calls\n        points: 10\n      - rule: Asks about the job's tasks the same way for everyone\n        passes: Describes the main tasks and asks whether the candidate can do them, with or without\n                adjustments, without asking why\n        type: All Calls\n        points: 10\n\n  - name: Adjustment requests\n    scored: Only on calls it applies to\n    what_it_covers: The candidate mentions a health condition or disability, or asks for an adjustment to the\n                    interview or the job.\n    rules:\n      - rule: Acknowledges without probing\n        passes: Thanks the candidate and asks no questions about the condition itself\n        type: All Calls\n        points: 10\n      - rule: Says how it will be handled\n        passes: Names who will follow up about the adjustment and when\n        type: All Calls\n        points: 5\n\noutcome:\n  name: Next step\n  what_to_ask_of_each_call: What did the recruiter and candidate agree as the next step for this job?\n  answer: One of a few choices\n  choices: [Interview booked, Submitted to client, Kept for other roles, Not progressing, Candidate withdrew]\n  counts_as_success: [Interview booked, Submitted to client]\n  when_it_is_not_a_success: [Availability does not match, Missing licence, Pay expectations, Travel distance,\n                             Candidate withdrew]\n\ncall_data:\n  - name: available_from\n    type: Text\n    what_to_look_for: The date or notice period the candidate gives for starting.\n  - name: shifts\n    type: Several from a list\n    values: [Days, Nights, Weekends, Rotating]\n  - name: has_required_licence\n    type: Yes or no\n    what_to_look_for: The candidate says they hold every licence the job lists.\n  - name: adjustment_requested\n    type: Yes or no\n    what_to_look_for: The candidate asks for an adjustment or mentions a condition that may need one.\n\nneeds_attention_tabs:\n  - name: Off-limits question asked\n    list_a_call_when: \"Asks only job-related questions\" has 0 of 20 points\n    # next step: Review the call with the recruiter today, and check the candidate's progress was not affected by it.\n  - name: Adjustment not followed up\n    list_a_call_when: \"Says how it will be handled\" has 0 of 5 points\n    # next step: Contact the candidate today and name the person handling the adjustment.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Listen to the call with the recruiter this week.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "Recruitment agencies, staffing firms and in-house talent teams that phone candidates before an interview: high-volume hiring for warehouses, retail, hospitality, care and contact centres, and the first call for office roles. It is written for the recruiter's side of the call, inbound or outbound, whether the candidate came from a job board, a referral or a [recruiting WhatsApp assistant](/industries/recruiting/whatsapp-assistant/).\n\nA screening call is short and repetitive, which is exactly why mistakes creep in: a recruiter doing forty calls a day starts asking \"how old are you?\" to fill a gap, or promises a night-shift rate the client never agreed. Scoring every call against the same rules catches those habits in the first week, not after a complaint."
+    },
+    {
+      "h2": "Why does \"Asks only job-related questions\" carry 20 points?",
+      "md": "Because it is the rule where one slip can cost the most. In the US, the EEOC says that, as a general rule, information obtained and requested in the pre-employment process should be limited to what is essential for determining if a person is qualified for the job, that such inquiries may be used as evidence of an employer's intent to discriminate, and that employers should not ask for a photograph of an applicant (EEOC, Prohibited Employment Policies/Practices, read 10 December 2026). It also says employers should avoid questions about an applicant's religious affiliation, such as place of worship, days of worship and religious holidays (EEOC, Pre-Employment Inquiries and Religious Affiliation or Beliefs, read 10 December 2026).\n\nThe screening rules follow what the EEOC allows before an offer: an employer may ask whether applicants can perform any or all job functions, with or without reasonable accommodation, may state its attendance requirements and ask whether an applicant can meet them, and may ask whether an applicant has certifications or licences. At the pre-offer stage, it cannot ask questions that are likely to elicit information about a disability (EEOC, Enforcement Guidance: Preemployment Disability-Related Questions and Medical Examinations, read 10 December 2026). In Great Britain, section 60 of the Equality Act 2010 says a person to whom an application for work is made must not ask about the applicant's health before offering work, with exceptions such as checking whether the applicant can carry out a function intrinsic to the work (legislation.gov.uk, read 10 December 2026).\n\nThat is why the shift question states the job's attendance requirement instead of asking about personal circumstances, and why the tasks question asks \"can you do these, with or without adjustments\" and never \"why\". Replace the wording with your own country's rules and your legal adviser's guidance."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Points**: keep the total at 100. Teams with no licensed roles can move the 10 points of \"Checks required licences and certifications\" to \"Explains next steps and timing\", which candidates complain about most when it is missed.\n- **Agency vs in-house**: in-house teams can change \"the agency or employer\" to the company name and drop the client-related choice \"Submitted to client\" from the outcome.\n- **Client-specific rules**: a client that needs a particular check (a driving record, a food hygiene certificate) gets its own rule in \"Screening for a vacancy\", phrased as a question asked of every candidate for that job.\n- **Language**: rules can stay in English while calls happen in other languages. Set the **Report language** under Processing; reports can be written in 30 languages.\n- **Fixed Scoring**: choose it if every rule should count the same (10 points each). Keep the \"Off-limits question asked\" tab either way.\n- **Workflows**: the ready template **Coaching after a low-scoring call** makes a review task when a call scores under 60 or fails a named rule; change its \"Greeting\" to \"Asks only job-related questions\". A workflow **On call evaluated** can also read the `adjustment_requested` call data and create a task for the person who handles adjustments."
+    },
+    {
+      "h2": "What does a scored screening call show?",
+      "md": "Each call gets a transcript, sentiment, a Pass, Partial or Fail for each rule that applied (N/A where it did not), quotes from the call for each result, a conclusion and suggestions. The Next step outcome and its reason, and the four call data values, show on the call; workflows can act on them.\n\nOver weeks, **Reports → Rules** shows the desk's weakest rule, **Reports → Progress** shows \"Why calls were not\" a success, for example how many candidates drop out on pay expectations, and the **Staff** list shows which recruiters score under 60. A manager writes a coaching review with **Well done** and **To improve**, and the recruiter reads it under **My calls**. Each candidate contact in the CRM shows its calls with their scores, and the [recruiting CRM page](/industries/recruiting/crm/) explains how to keep those records."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "Go to Voice QA → Departments → Add Department. Enter Department Name \"Recruiting - screening calls\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Enter the General rules",
+      "text": "Open the department → Scoring → Rules → General. Add each of the five General rules with New Rule: paste the pass criteria, pick the type and set the points."
+    },
+    {
+      "name": "Add the two conditional categories",
+      "text": "Use Add Category for \"Screening for a vacancy\" and \"Adjustment requests\", paste the What it covers text, choose Only on calls it applies to, and add their rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, switch on Count an outcome on each call and enter Next step, its question, the five choices, the two successes and the reasons. Under Call data, add the four details with New detail.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the three tabs with their conditions, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Switch on processing and bring in calls",
+      "text": "Under Processing, turn on Score new calls and Transcribe new calls. Connect your phone system as a custom integration, use the Android recorder app for mobile recruiters, or upload a few past calls to try it.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the AI tell whether a question was job-related?",
+      "a": "It judges each rule from the transcript using your pass criteria, and quotes the words it based the result on. That is why the criteria list the off-limits topics by name."
+    },
+    {
+      "q": "What if a candidate volunteers health information?",
+      "a": "That is not the recruiter's fault, and the rule passes as long as the recruiter does not probe. The Adjustment requests category then checks that it was handled properly."
+    },
+    {
+      "q": "Our recruiters call from their mobiles. Can we still score calls?",
+      "a": "Yes. Calls can come from the Android recorder app, from any phone system with an HTTP API through a custom integration, or by manual upload."
+    },
+    {
+      "q": "Should we score the AI assistant's WhatsApp screening too?",
+      "a": "This scorecard is for phone calls by people. The assistant's chats are reviewed on its Analytics page, and its questions are set by your Custom instructions."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/recruiting/whatsapp-assistant/",
+    "/industries/recruiting/crm/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/call-center-qa-checklist/",
+    "/blog/coach-call-center-agents-with-voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.eeoc.gov/prohibited-employment-policiespractices",
+      "title": "Prohibited Employment Policies/Practices - U.S. Equal Employment Opportunity Commission",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.eeoc.gov/pre-employment-inquiries-and-religious-affiliation-or-beliefs",
+      "title": "Pre-Employment Inquiries and Religious Affiliation or Beliefs - EEOC",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.eeoc.gov/laws/guidance/enforcement-guidance-preemployment-disability-related-questions-and-medical",
+      "title": "Enforcement Guidance: Preemployment Disability-Related Questions and Medical Examinations - EEOC",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2010/15/section/60",
+      "title": "Equality Act 2010, section 60: Enquiries about disability and health - legislation.gov.uk",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Department Name, Scoring Type Fixed Scoring / Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing, points",
+    "FE locales/en/voiceqa-departments.json rules.general.*: General scored on every call; category.*: Add Category, What it covers, Only on calls it applies to (left out, never zero)",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail, Text, Yes or no, Several from a list, What to look for; workflows read it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs by score, a rule's points, outcome or reason; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language (30 languages)",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions, sentiment; each CRM contact's calls show Voice QA score",
+    "BRIEF 0: call sources Android recorder, Custom integration (HTTP API), manual upload",
+    "FE locales/en/voiceqa-reports.json: Reports -> Rules, Progress (Why calls were not ...); Staff list Scoring under 60; voiceqa.json review.* Well done / To improve, nav.myCalls",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score under 60 or failed rule Greeting -> review task",
+    "FE locales/en/workflows-elements.json triggers: On call evaluated",
+    "FE locales/en/agents-analytics.json: assistant Analytics page"
+  ],
+  "updated": "2026-12-10"
+}

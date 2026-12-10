@@ -1,0 +1,118 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/telecom-retention-calls",
+  "lang": "en",
+  "title": "Telecom Retention Call Scorecard (Voice QA Template)",
+  "description": "A weighted scorecard for telecom save desks: reason first, offers that fit, full deal terms, respecting a firm no, porting steps, and a Retention result.",
+  "h1": "Telecom retention call scorecard",
+  "target_phrase": "telecom retention call scorecard",
+  "answer": "This scorecard scores a telecom retention desk's calls out of 100: General rules on every call (verification, listening, written recap), rules for customers who want to leave (real reason, matching offer, full terms, respecting a firm decision) and rules for leaving with the number. It adds a Retention result outcome with reasons, four call data details and three Needs attention tabs.",
+  "takeaways": [
+    "Offers are scored on fit and clarity, not on how hard the agent pushed.",
+    "Stating the full terms of a new deal is worth as much as making the right offer.",
+    "A Needs attention tab lists any call where a firm no was not respected.",
+    "Downgrades count as a success, so agents are not pushed to refuse them.",
+    "Call data shows the reasons customers leave and which competitors they name."
+  ],
+  "sections": [
+    {
+      "h2": "The telecom retention scorecard",
+      "md": "Copy it into Voice QA as described in the steps below. Points add up to 100; pass criteria are written so the AI can judge them from the transcript.\n\n```yaml\ndepartment: Retention\nscoring_type: Weighted Scoring        # every rule has its own points; all rules add up to 100\nreport_language: English              # Processing -> Report language\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Opens with the operator and own name\n        passes: Says the operator's name and the agent's first name in the first sentence\n        type: All Calls\n        points: 5\n      - rule: Verifies before account changes\n        passes: Completes the operator's verification steps before discussing the contract, the price or any change\n        type: All Calls\n        points: 10\n      - rule: Lets the customer finish\n        passes: Does not talk over the customer while they explain why they called; acknowledges the reason in own words\n        type: All Calls\n        points: 5\n      - rule: Recaps and confirms in writing\n        passes: Repeats what was agreed and says the customer will receive it in writing (email, letter or app)\n        type: All Calls\n        points: 10\n\n  - name: Wants to leave\n    scored: Only on calls it applies to\n    what_it_covers: The customer says they want to cancel, leave, not renew, or move to another provider, or asks for their porting or cancellation code.\n    rules:\n      - rule: Asks the real reason\n        passes: Asks why the customer wants to leave and asks one follow-up question before any offer\n        type: Incoming\n        points: 10\n      - rule: Matches the offer to the reason\n        passes: The offer answers the stated reason (price for price, data for data, a fault fix for faults); no offer when the reason cannot be fixed, such as moving abroad\n        type: All Calls\n        points: 15\n      - rule: States the full terms of any new deal\n        passes: Says the monthly price, the contract length, the price after any discount ends, and any change to exit fees\n        type: All Calls\n        points: 15\n      - rule: Respects a firm decision\n        passes: After the customer clearly refuses an offer twice, the agent stops offering and processes the request or explains exactly how to\n        type: All Calls\n        points: 10\n\n  - name: Leaving with the number\n    scored: Only on calls it applies to\n    what_it_covers: The customer is leaving and wants to keep their phone number or close the account.\n    rules:\n      - rule: Explains how to keep the number\n        passes: Explains the porting or switching steps, or gives the code the customer asked for\n        type: All Calls\n        points: 10\n      - rule: Explains what is still owed\n        passes: Says what the final bill includes: any exit fee, remaining device payments and equipment to return\n        type: All Calls\n        points: 10\n\noutcome:\n  name: Retention result\n  what_to_ask_of_each_call: Did the customer stay, change plan or leave by the end of this call?\n  answer: One of a few choices\n  choices: [Kept on same plan, Kept with new deal, Downgraded, Cancelled, Undecided]\n  counts_as_success: [Kept on same plan, Kept with new deal, Downgraded]\n  when_it_is_not_a_success: [Price, Better offer elsewhere, Coverage or faults, Moving away, No longer needed, Account holder died]\n\ncall_data:\n  - name: leave_reason\n    type: One of a list\n    values: [Price, Better offer elsewhere, Coverage or faults, Moving away, No longer needed, Bereavement, Other]\n  - name: competitor_named\n    type: Text\n    what_to_look_for: The provider the customer says they are moving to. Empty when none.\n  - name: offer_made\n    type: Several from a list\n    values: [Price reduction, More data, Device upgrade, Shorter contract, Fault fix or engineer, None]\n  - name: months_left\n    type: Number\n    what_to_look_for: Months left on the customer's contract when it is said on the call.\n\nneeds_attention_tabs:\n  - name: Kept from leaving\n    list_a_call_when: \"Respects a firm decision\" scored 0 of 10\n    # next step: Listen today. Call the customer back and process the request if they still want to leave.\n  - name: Deal without full terms\n    list_a_call_when: Retention result is Kept with new deal and \"States the full terms of any new deal\" scored 0 of 15\n    # next step: Send the customer the full terms in writing today.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Review with the agent at the next one-to-one.\n```"
+    },
+    {
+      "h2": "When should an operator use this scorecard?",
+      "md": "Use it on the desk that takes cancellation and contract-end calls, often called the save desk, loyalty team or retention team, in mobile, broadband, TV and bundle providers. It works for in-house teams and for an outsourced partner who runs retention on your behalf, because the same rules apply to both.\n\nThe scorecard is built around one idea: a good retention call keeps customers who can be kept and lets the others go cleanly. Agents measured only on saves learn to stall, repeat offers and hide terms. Those saves come back as complaints, disputed bills and port-outs a month later. Here the score measures the conversation; the **Retention result** outcome counts the saves separately, so a manager sees both numbers and can tell a good agent with a hard week from a pushy one."
+    },
+    {
+      "h2": "Why are the rules weighted this way?",
+      "md": "**Matches the offer to the reason** and **States the full terms of any new deal** carry 15 points each, the most of any rule. A discount offered to someone moving abroad wastes the call; a data boost offered to someone angry about faults sounds like the agent was not listening. And a deal described as \"just 20 a month\" without the contract length or the price after the discount is how a save turns into a complaint.\n\n**Respects a firm decision** is worth 10, and it also has its own Needs attention tab, because one call where an agent refuses to process a clear cancellation can do more damage than ten missed saves. \"Twice\" in the pass criteria is a starting point; set it to your own policy.\n\n**Leaving with the number** covers the end of the call that is often rushed. If you operate in the United States, note that the FCC's rules adopted in November 2023 require wireless providers to notify customers immediately whenever a port-out request is made on their account (FCC, read 10 December 2026). Agents should tell a leaving customer to expect that notice, so they do not mistake it for fraud."
+    },
+    {
+      "h2": "How do you adapt it to your operator?",
+      "md": "- **Offers**: replace the offer_made values with the offers your agents can actually give. If a price reduction needs a manager, add a rule \"Asks the manager before a reduction above [X]\".\n- **Contract-end calls**: customers calling near the end of their contract are not always leaving. Add a category \"Contract ending\", Only on calls it applies to, with rules such as \"Says when the contract ends and what the price will be after it\" and \"Mentions the plans available to them now\".\n- **Business customers**: put business retention in its own department; decisions there take several calls, so add \"Agrees a dated follow-up\" and set the outcome to allow \"Undecided\" as a normal answer.\n- **Bereavement**: if \"Account holder died\" is common, add a General rule \"Uses a bereavement process\" scored Only on calls it applies to, and make sure no offer is made on those calls.\n- **Fixed Scoring**: choose it if you prefer every rule worth 10 points; keep both Needs attention tabs so the riskiest calls still surface.\n- **Threshold**: start the Low score tab at 60 and move it to just below the team's average after a month."
+    },
+    {
+      "h2": "What does a scored retention call show, and what happens next?",
+      "md": "Each call gets a transcript, sentiment, Pass, Partial or Fail on every rule that applied (N/A where it did not), quotes, a conclusion and suggestions, along with the Retention result, its reason and the four call data values. **Reports → Progress** shows how calls ended and **Why calls were not Kept**, by reason, so a month where \"Better offer elsewhere\" doubles is visible at once, and competitor_named shows who the offer came from.\n\nFor coaching, start from the workflow template **Coaching after a low-scoring call** and change its \"Greeting\" rule to \"Respects a firm decision\". Managers write **Well done** and **To improve** notes on a call, and the agent reads them under **My calls**."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Retention department",
+      "text": "Go to Voice QA → Departments → Add Department. Name it Retention and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the four General rules",
+      "text": "Open the department → Scoring → Rules → General and add each rule with New Rule: the name, the pass criteria as its description, the type and the points."
+    },
+    {
+      "name": "Add the two conditional categories",
+      "text": "With Add Category, create \"Wants to leave\" and \"Leaving with the number\". Paste each What it covers line, choose Only on calls it applies to, then add their rules and points."
+    },
+    {
+      "name": "Set the Retention result and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, enter the name and question, choose One of a few choices, tick the three success choices and add the six reasons. Under Call data, add the four details with New detail.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the three tabs with their conditions, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Switch on processing",
+      "text": "Under Processing, turn on Score new calls and Transcribe new calls and choose the Report language. Add internal numbers under Settings → Excluded numbers, then upload a few recent save-desk calls to check the scores.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will agents who save fewer customers score lower?",
+      "a": "Not because of the saves. The score judges how the call was handled; the Retention result counts saves separately, so both are visible side by side."
+    },
+    {
+      "q": "Why is a downgrade counted as a success?",
+      "a": "A customer who moves to a cheaper plan stays a customer. Counting it as a failure teaches agents to refuse downgrades, and those customers often leave altogether."
+    },
+    {
+      "q": "Can we score outbound win-back calls with it?",
+      "a": "Use a separate department for outbound win-back calls with rules of type Outgoing. Those calls start from your offer, not from the customer's reason, so they need different rules."
+    },
+    {
+      "q": "What if the customer never says why they are leaving?",
+      "a": "The rule Asks the real reason passes when the agent asks, whatever the customer answers. The outcome reason is left empty when the call does not say why."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/telecom/call-scoring/",
+    "/templates/voice-qa-scorecard/telecom-technical-support/",
+    "/blog/ai-customer-service-for-telecom-operators/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/DOC-398483A1.txt",
+      "title": "FCC Adopts Rules to Protect Consumers' Cell Phone Accounts (news release, 15 November 2023)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Weighted Scoring / Fixed Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, rules.create.*, category.*: General on every call; Add Category; What it covers; Only on calls it applies to",
+    "FE locales/en/voiceqa-departments.json rules.scoring.*: Fixed each rule 10 points; Weighted own points",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; Text, Number, One of a list, Several from a list; What to look for",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs by score / a rule's points / outcome; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language; Excluded numbers",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions; FE voiceqa-reports.json missed.*: Why calls were not <outcome>; progress How calls ended",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: change rule Greeting; FE voiceqa.json review.*, nav.myCalls: Well done, To improve, My calls",
+    "FE screen voiceqa-upload.png: Calls -> Upload"
+  ],
+  "updated": "2026-12-10"
+}

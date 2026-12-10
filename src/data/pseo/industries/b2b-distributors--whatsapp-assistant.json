@@ -1,0 +1,152 @@
+{
+  "set": "industries",
+  "slug": "b2b-distributors/whatsapp-assistant",
+  "lang": "en",
+  "title": "WhatsApp Assistant for B2B Distributors: Reorders, Stock",
+  "description": "A WhatsApp assistant for wholesalers and distributors: reorders taken in chat, stock and account prices from your system, key accounts to their manager.",
+  "h1": "WhatsApp assistant for B2B distributors and wholesalers",
+  "target_phrase": "whatsapp assistant for distributors",
+  "answer": "A WhatsApp assistant for a distributor takes repeat orders from shop owners, chefs, site managers and buyers in the chat they already use, checks stock and their account's prices in your own system through assistant actions, and answers delivery-day, minimum-order and payment-terms questions from your facts. Orders land as tasks for the warehouse, and key accounts, disputes and new-account requests go to the right account manager.",
+  "takeaways": [
+    "Reorders arrive as structured order lines, not a photo of a handwritten list.",
+    "Stock and account-specific prices come from your own system through assistant actions.",
+    "Key accounts, price disputes and returns go to their account manager in Messages.",
+    "Orders still sent by email are read by the Orders by email workflow template into warehouse tasks.",
+    "Shortage callbacks from the order desk are scored in Voice QA."
+  ],
+  "sections": [
+    {
+      "h2": "What do trade customers send a distributor on WhatsApp?",
+      "md": "In food service, building supplies, auto parts, pharmacy wholesale or beverage distribution, customers order from where they work: a kitchen, a shop floor, a building site. WhatsApp is how many of them already reach the sales rep. The messages repeat every week:\n\n- \"Same as last Thursday, but 6 cases of tomatoes instead of 4.\"\n- \"Do you have 40 bags of C25 cement for delivery tomorrow?\"\n- \"What's my price on the 5 L olive oil? It was cheaper last month.\"\n- \"Which day does your van come to our area?\"\n- \"What's the minimum order for free delivery?\"\n- \"Can you send a copy of invoice 10422?\"\n- \"When is this month's invoice due?\"\n- \"Three bottles arrived broken. Can you take them back?\"\n- \"The brake pads you sent don't fit. Can I swap them?\"\n- \"Do you stock the new range from [brand] yet?\"\n- \"We're opening a second site. Can it order on our account?\"\n- \"Is the promotion on cleaning products still on?\"\n\nAbout two thirds are lookups and orders. The rest involve money, returns and relationships, which is where your account managers earn their keep. A WhatsApp assistant takes the first group off their phones and passes the second group on with the facts written down."
+    },
+    {
+      "h2": "How does the assistant check stock and account prices?",
+      "md": "With **assistant actions**, which let the assistant call your ERP or order system during the chat when it has an API. Under **Assistants → (your assistant) → Actions**, add one per lookup, for example:\n\n- `check_stock`: **Inputs** product code or name (Text, Required) and quantity (Number). **When to use it**: \"When the customer asks whether we have a product, or how many are available for a delivery date.\"\n- `get_account_price`: inputs account number and product code. Your system returns the price from that customer's price list, so the assistant never quotes the list price to a customer on special terms.\n- `create_order`: sends confirmed order lines to your order system, if your system accepts orders by API.\n\nAdd each **From a cURL command** your developer gives you, through **Connect n8n** when the ERP is reached by an n8n flow, or with **New action**. Keys are saved as secrets (`{{secrets.name}}`), and **Test** runs a real request before the assistant may use it. If your ERP has no API, the assistant still takes the order and the workflow below turns it into a task for the order desk.\n\nConnect the number under **Advanced → Connect Apps → WhatsApp**. On a WhatsApp Business **app** number, the app keeps working on your phone, so a rep can still reply from the road, and when you connect, the last six months of chats and your contacts can be brought in. Earlier conversations with regular customers come with them."
+    },
+    {
+      "h2": "Which conversations go to an account manager?",
+      "md": "**The assistant handles**: stock checks, prices from the customer's own list, delivery days by area, cut-off times, minimum order values, product data sheets you load, invoice copies when your system can send them, and new orders.\n\n**A person handles** anything that changes the commercial relationship. In **Human Handoff → Your own reasons**, write it in your own words:\n\n> Hand over when the customer disputes a price or an invoice, asks for a discount or new terms, reports damaged, short or wrong goods, wants to return goods, asks to open a new account or add a delivery site, says they are moving to another supplier, or is a key account asking for anything other than a stock check or a reorder.\n\nSet a **Message when handing over to a person**, sent once on WhatsApp: \"Thanks, I've passed this to your account manager, who will reply here today.\" In **Messages**, the settings for **Routing**, **Departments** and **Team** decide who sees the chat, so each rep picks up their own customers.\n\nPayment-terms questions sit between the two. The assistant can state your standard terms, but late-payment disputes need a person. If you trade in the UK, GOV.UK explains that when no payment date is agreed, a payment is late 30 days after the customer receives the invoice or you deliver, whichever is later, and that business transactions must usually be paid within 60 days, unless a longer period is agreed and fair to both businesses (read 10 December 2026). Load your own terms, written for your country's rules, as an exact answer."
+    },
+    {
+      "h2": "Which questions and answers should you load?",
+      "md": "Add these under **Learning Context → Questions and answers** (Add a question → Question, Answer), and upload your catalogue and price-list rules as **Documents** (PDF, Excel or CSV). Replace everything in [brackets].\n\n1. **Q:** What's the order cut-off for next-day delivery? **A:** Orders placed by [17:00] are delivered the next working day on your area's delivery days.\n2. **Q:** Which day do you deliver to [area]? **A:** Our van covers [area] on [Tuesday and Friday]. Ask me for your postcode if you're not sure.\n3. **Q:** Is there a minimum order? **A:** Orders under [amount] carry a delivery charge of [amount]. Orders over [amount] are delivered free.\n4. **Q:** Can I collect from the depot? **A:** Yes, from [07:00 to 15:00], Monday to Friday. Order here first and we'll have it picked.\n5. **Q:** How do I return damaged goods? **A:** Tell us within [48 hours] of delivery with photos. Your account manager arranges collection and a replacement.\n6. **Q:** Can a second site order on our account? **A:** Yes. Your account manager adds the site and its delivery address; send the site name and address here.\n7. **Q:** Do you send product data sheets? **A:** Yes. Tell me the product and I'll send the link to its data sheet.\n8. **Q:** What are your payment terms? **A:** [30] days from the invoice date for account customers. New accounts pay [on order] for the first [three] orders.\n9. **Q:** Can I order outside office hours? **A:** Yes, here, any time. Orders after the cut-off go into the next working day's pick."
+    },
+    {
+      "h2": "How should shortage callbacks be scored?",
+      "md": "When an order line cannot be filled, your order desk usually phones the customer to agree a substitute, a split delivery or a later date. Those calls decide whether the customer orders the rest elsewhere. Score them in **Voice QA**: create a department, for example \"Order desk\", under **Voice QA → Departments → Add Department** with **Weighted Scoring**. Add the rules from the table under **Scoring → Rules** in a category with **What it covers** set to \"a call about an order line that cannot be filled as ordered\", scored **Only on calls it applies to**, type **Outgoing**.\n\nUnder **Scoring → Call data**, add \"Substitute accepted\" (Yes or no), \"Lines short\" (Number) and \"Reason short\" (One of a list: Out of stock, Discontinued, Supplier delay, Damaged in warehouse). Reports then show which products cause the most shortage calls."
+    },
+    {
+      "h2": "What does a WhatsApp order workflow look like?",
+      "md": "Collect the order as **Session Variables**: `request_type` (One of a list: Reorder, Stock check, Price, Invoice copy, Return, New account, Other), `account_number` (Text), `order_lines` (Text: each product and quantity), and `delivery_date_requested` (Text). Then, in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: your order assistant; On these channels: WhatsApp)\n- → **If / else**: request_type is Reorder\n- → yes: **Create task** \"WhatsApp order: {account}\" on the board named Warehouse, due the day before the requested delivery, with the order lines in Notes, Link to contact\n- → **Notify** the customer's account manager\n- → **Send WhatsApp template**: an approved \"order received\" template To the customer's phone\n\nMany customers will keep emailing orders. For those, use the template **Orders by email** (Workflows → Templates → Use this template). It runs **On email received** in the orders mailbox you pick, reads the order number, product, quantity and delivery date out of each email with **Extract**, puts a task on the Warehouse board due the day before delivery, and sends the sender a short received message. Before turning it on, pick the orders mailbox (otherwise it reads every mailbox), have a board named Warehouse, and rewrite the message text in your own words. Run both from **Tests** first; a test writes nothing."
+    },
+    {
+      "h2": "Which numbers tell you the assistant is pulling its weight?",
+      "md": "- **Orders taken in chat**: tasks created on the Warehouse board by the workflow, in **CRM → Tasks**.\n- **Chats handled without a rep**: WhatsApp conversations that never reached a person in **Messages → Conversations**.\n- **What customers ask most**: intents on the assistant's **Analytics** page, split between orders, stock and price questions.\n- **Shortage call quality**: the Order desk department's average score and weakest rule in **Voice QA → Reports**, and \"Substitute accepted\" in the call data.\n- **Response time on handovers**: how long key-account chats wait in Messages before a rep replies.\n- **Number health**: quality rating and daily limit on the WhatsApp card, which matter once you send order confirmations at volume."
+    },
+    {
+      "h2": "What does a morning look like at a food-service distributor?",
+      "md": "An illustration, not data from a real company. A distributor supplying 300 restaurants and cafés, Thursday:\n\n- **22:00–06:00**: 41 WhatsApp messages from kitchens closing up. Twenty-eight are reorders; the assistant confirms stock through the stock action, repeats the order lines back, and the workflow creates warehouse tasks. Six ask about delivery days and minimum order, answered from the loaded facts.\n- **06:30**: the warehouse team works through the night's order tasks; two lines are short on tinned tomatoes.\n- **07:15**: the order desk calls both customers. One accepts a different brand, one takes a split delivery. Voice QA scores both calls later that morning.\n- **09:00**: a café owner disputes last week's price on coffee beans. The assistant hands over with the handover message; the account manager replies in Messages with the price list that applies.\n- **11:30**: a hotel group asks to add a second site. The handoff reasons send the chat to a person, and Messages routing puts it in front of the group's account manager."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for shortage and substitution calls (category scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Names the order and the missing line",
+        "Agent states the order date and exactly which product and quantity is short",
+        "15"
+      ],
+      [
+        "Explains the reason briefly",
+        "Agent says why the line is short and when stock is expected, if known",
+        "10"
+      ],
+      [
+        "Offers a like-for-like substitute",
+        "Agent proposes a product of the same size and use, and states any price difference",
+        "25"
+      ],
+      [
+        "Offers an alternative to substitution",
+        "Agent offers a split delivery or a later date if the customer declines the substitute",
+        "15"
+      ],
+      [
+        "Confirms the customer's choice",
+        "Agent repeats what will be delivered, on which day, at which price",
+        "20"
+      ],
+      [
+        "Updates the customer's preferences",
+        "Agent asks whether the same substitute is acceptable next time",
+        "10"
+      ],
+      [
+        "Closes politely",
+        "Agent thanks the customer and gives a contact for questions",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the assistant quote each customer their own prices?",
+      "a": "Yes, when your ERP or pricing system has an API. An assistant action sends the account number and product code and the assistant answers with the price your system returns for that account."
+    },
+    {
+      "q": "Our reps use WhatsApp on their own phones. Does that change?",
+      "a": "Connect the business number your customers already message. With a WhatsApp Business app number, the app keeps working on the phone, and the assistant answers alongside it. Handed-over chats appear in Messages for the whole team."
+    },
+    {
+      "q": "What about customers who send orders by email?",
+      "a": "Use the Orders by email workflow template. It reads order number, product, quantity and delivery date from each email in your orders mailbox and puts a task on the Warehouse board."
+    },
+    {
+      "q": "Can we message customers first, for example when stock is back?",
+      "a": "Yes, with the Send WhatsApp template step in a workflow, using a template approved for your number."
+    },
+    {
+      "q": "Will key accounts still get their account manager?",
+      "a": "Yes. Name key accounts in the handoff reasons and use Messages routing so their chats reach the right person. The assistant can still take their routine reorders if you allow it."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/industries/b2b-distributors/crm/",
+    "/templates/workflow/orders-by-email/",
+    "/templates/voice-qa-scorecard/b2b-inbound-sales/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/blog/whatsapp-business-api-ai-assistant/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/late-commercial-payments-interest-debt-recovery",
+      "title": "Late commercial payments: charging interest and debt recovery: When a payment becomes late - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-action-edit.png",
+    "media/screens/messages-handover-website.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-actions.json page.description, form.*: actions look things up or get things done in your other systems; Inputs Text / Number / Yes or no, Required; When to use it; From a cURL command, Connect n8n, New action, Test; {{secrets.name}}",
+    "BRIEF section 0: actions confirmed for chat channels",
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp, whatsapp.sync.*, whatsapp.chips.*",
+    "FE locales/en/agents.json handoff.*: Your own reasons; Message when handing over to a person sent once on WhatsApp",
+    "FE locales/en/messages-settings.json tabs.*: Team, Departments, Routing",
+    "FE locales/en/agents-context.json: Documents (PDF, Excel, CSV), Questions and answers",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*",
+    "FE locales/en/agents-variables.json: Session Variables, types",
+    "FE locales/en/workflows-elements.json: On collected info updated, On these channels, If / else, Create task (Board, Due, Notes, Link to contact), Notify, Send WhatsApp template; On email received; Extract",
+    "API modules/workflow/templates/orders-by-email.template.ts: On email received (pick mailbox), Extract orderNumber/product/quantity/deliveryDate, task on Warehouse board due the day before delivery, Send email received message; before turning on: mailbox, Warehouse board, reply text",
+    "FEAT: Analytics intents; Messages -> Conversations; Voice QA Reports"
+  ],
+  "updated": "2026-12-10"
+}

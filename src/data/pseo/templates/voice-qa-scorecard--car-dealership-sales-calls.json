@@ -1,0 +1,120 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/car-dealership-sales-calls",
+  "lang": "en",
+  "title": "Car Dealership Sales Call Scorecard (Voice QA Template)",
+  "description": "A weighted scorecard for car sales calls: warranty described as written, test drives booked, part-exchange details, a Showroom step outcome and three tabs.",
+  "h1": "Car dealership sales call scorecard",
+  "target_phrase": "car dealership sales call scorecard",
+  "answer": "This scorecard scores a dealership's sales calls out of 100. Four General rules run on every call, a forecourt category applies when a customer asks about one specific car, and a part-exchange and payment category applies only when those come up. It adds a Showroom step booked outcome with six loss reasons, four call data details and three Needs attention tabs, ready to copy into Voice QA.",
+  "takeaways": [
+    "Points total 100; describing used-car warranty cover exactly as written and booking a dated test drive weigh most.",
+    "A No false urgency rule marks down pressure that no fact on the call supports.",
+    "Outcome Showroom step booked counts test drives, appraisals and remote purchases as successes.",
+    "Call data records the stock number, the payment route, rival dealers and the call's language."
+  ],
+  "sections": [
+    {
+      "h2": "The scorecard",
+      "md": "Paste each part into Voice QA as the steps below show. Rule names and pass criteria are written so the AI can judge them from a transcript.\n\n```yaml\ndepartment: Vehicle sales\nscoring_type: Weighted Scoring        # every rule has its own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Says who is speaking and for which site\n        passes: Gives the dealership name, the branch or franchise, and own first name in the opening line\n        type: All Calls\n        points: 5\n      - rule: Secures two ways to reach the customer\n        passes: Gets a mobile number and an email address, and reads the number back\n        type: All Calls\n        points: 10\n      - rule: No false urgency\n        passes: Makes no claim of other buyers, ending offers or deadlines that the call does not support with a fact\n        type: All Calls\n        points: 10\n      - rule: Owns the next contact\n        passes: Says who will contact the customer next, on which day, and by which channel\n        type: All Calls\n        points: 5\n\n  - name: Car on the forecourt\n    scored: Only on calls it applies to\n    what_it_covers: The customer asks about one specific new or used car the dealership has in stock or on order.\n    rules:\n      - rule: Checks the car is still there before inviting\n        passes: Confirms availability (by looking, or with a colleague) before booking a visit, or says when they will confirm\n        type: Incoming\n        points: 10\n      - rule: Describes warranty cover as written\n        passes: On a used car, describes the warranty or \"as is\" status exactly as the car's warranty paperwork states; makes no extra promise\n        type: All Calls\n        points: 15\n      - rule: Answers the history question with documents\n        passes: When asked about accidents, owners or service history, offers the history report or service record instead of an opinion\n        type: All Calls\n        points: 5\n      - rule: Books a dated test drive or viewing\n        passes: Agrees a day and time and says the car will be cleaned, fuelled or charged, and insured for the drive\n        type: All Calls\n        points: 15\n\n  - name: Part-exchange and payment\n    scored: Only on calls it applies to\n    what_it_covers: The customer mentions a car to trade in, a monthly budget, a deposit or how they want to pay.\n    rules:\n      - rule: Collects the appraisal details\n        passes: Asks for registration or VIN, mileage, service history, condition and any outstanding finance on the trade-in\n        type: All Calls\n        points: 10\n      - rule: Gives no firm valuation unseen\n        passes: Gives no fixed trade-in figure before an appraisal; a range is described as subject to inspection\n        type: All Calls\n        points: 5\n      - rule: Leaves rates to the finance desk\n        passes: Promises no approval and no personal rate; refers the customer to published offers or the finance manager\n        type: All Calls\n        points: 10\n\noutcome:\n  name: Showroom step booked\n  what_to_ask_of_each_call: Did the customer agree a dated test drive, appraisal or visit, or move a remote purchase forward, on this call?\n  answer: One of a few choices\n  choices: [Test drive booked, Appraisal booked, Remote purchase progressed, Callback agreed, Nothing booked]\n  counts_as_success: [Test drive booked, Appraisal booked, Remote purchase progressed]\n  when_it_is_not_a_success: [Monthly payment too high, Wanted a car we do not have, Trade-in expectation, Buying elsewhere, Not ready to buy, Too far away]\n\ncall_data:\n  - name: stock_number\n    type: Text\n    what_to_look_for: The stock number, registration or VIN of the car discussed; empty when none is named.\n  - name: payment_route\n    type: One of a list\n    values: [Cash or transfer, Dealer finance, Lease, Own bank loan, Not said]\n  - name: rival_dealer_named\n    type: Text\n    what_to_look_for: Any other dealer or website the customer says they are comparing with.\n  - name: call_language\n    type: One of a list\n    values: [English, Spanish, Other]\n\nneeds_attention_tabs:\n  - name: Warranty misdescribed\n    list_a_call_when: '\"Describes warranty cover as written\" has 0 of 15 points'\n    # next step: Sales manager calls the customer today and restates the cover exactly as the warranty paperwork says.\n  - name: Wanted a car we do not have\n    list_a_call_when: Showroom step booked is not a success and the reason is Wanted a car we do not have\n    # next step: Pass the spec to the used car buyer and set a search alert for the customer.\n  - name: Under 50\n    list_a_call_when: Score of the call under 50 (of 100)\n    # next step: Replay the call with the salesperson before their next shift.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It is written for the people who answer and make sales calls in a franchised or independent car dealership: salespeople on the showroom floor, a business development centre that phones internet leads, and a sales manager who wants one standard across branches. It scores calls in both directions. The forecourt and part-exchange categories are scored **Only on calls it applies to**: the AI reads \"What it covers\" for each one and decides whether it applies to that call. A call that is only about opening times is scored on the four General rules and can still reach 100.\n\nIf you already use the rules on the [car dealership call scoring page](/industries/car-dealerships/call-scoring/), this template is a sharper second version for teams whose basics are solid. It drops the greeting-and-recap rules most teams already pass and puts the points where dealerships get into trouble: how used-car cover is described, pressure tactics, valuations given over the phone, and rates promised before a finance application."
+    },
+    {
+      "h2": "Why does the warranty rule carry 15 points?",
+      "md": "Because what a salesperson says about cover on a used car can conflict with the paperwork, and the paperwork wins. In the United States, the Federal Trade Commission's Used Car Rule requires dealers who sell more than five used vehicles in a 12-month period to post a Buyers Guide on each used car offered for sale. The Guide tells buyers whether the car comes with a warranty or is sold \"As Is - No Dealer Warranty\", and the FTC's dealer guide says that information on the window form overrides any contrary provisions in the contract of sale. When a sale is conducted in Spanish, the dealer must post a Spanish-language Buyers Guide (Federal Trade Commission, read 10 December 2026).\n\nA phone promise such as \"don't worry, it's all covered\" on a car sold as is creates a dispute at the first fault. The rule \"Describes warranty cover as written\" passes only when the salesperson repeats the cover as it is written, and the **Warranty misdescribed** tab puts any failed call in front of the sales manager the same day, with the quote. Outside the US, replace the reference with your own country's used-car disclosure and consumer rules.\n\nThe `call_language` detail follows from the same rule: if you sell to Spanish-speaking customers, it shows how many calls are in Spanish, so you know which cars need the Spanish paperwork ready."
+    },
+    {
+      "h2": "How do you adapt it to your dealership?",
+      "md": "- **New cars only**: delete \"Describes warranty cover as written\" or rewrite it for the manufacturer warranty, and move its 15 points to \"Books a dated test drive or viewing\".\n- **A separate BDC team**: copy the department as \"BDC\", set the forecourt rules to **Outgoing**, and add a General rule \"Explains why we are calling\" (the enquiry, the date, the car) worth 10, taken from \"Secures two ways to reach the customer\".\n- **Remote sales**: if many of your cars are sold online and delivered, add a rule to the payment category: \"Explains the delivery and return terms as written\".\n- **Fixed Scoring**: choose it if you want every rule to count 10 points. You lose the extra weight on warranty and test drives, so keep the Warranty misdescribed tab.\n- **Threshold**: start the low-score tab at 50 for a team new to scoring; raise it towards your average after the first month.\n- **Report language**: rules can stay in English while calls are in Spanish or Polish. Choose the **Report language** under Processing; reports come in 30 languages."
+    },
+    {
+      "h2": "What happens after a call is scored?",
+      "md": "Each call gets its transcript, sentiment and a Pass, Partial or Fail on every rule that applied, N/A where a category did not, with quotes, a conclusion and suggestions. The Outcome, its reason and the four call data values sit on the call. A manager writes a coaching review with **Well done**, **To improve** and **Managers only** notes; the salesperson reads theirs under **My calls**.\n\nOver a few weeks, **Reports → Progress → Why calls were not Showroom step booked** shows whether lost calls are mostly about payments, stock or trade-in values. That points at different fixes: finance offers, the buying team, or the appraisal process. **Reports → Overview → Staff by rule** shows who skips the appraisal questions.\n\nTo turn failures into tasks, use the workflow template **Coaching after a low-scoring call** and change its rule from \"Greeting\" to \"No false urgency\" and its threshold from 60 to 50."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "Go to Voice QA → Departments → Add Department. Name it \"Vehicle sales\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the four General rules",
+      "text": "Open the department → Scoring → Rules → General and add each rule with New Rule: the pass text as its description, All Calls as its type, and its points."
+    },
+    {
+      "name": "Add the forecourt and part-exchange categories",
+      "text": "Add Category twice. Paste each \"What it covers\" text, choose Only on calls it applies to, then add the rules with their types and points. Check the total is 100."
+    },
+    {
+      "name": "Set the outcome and the call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, name it Showroom step booked, paste the question, add the five choices, tick the three successes and add the six reasons. Under Call data, add the four details with New detail.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Build the three tabs",
+      "text": "Under Scoring → Needs attention, add a New tab for each: one on the warranty rule's points, one on the outcome reason, one on the score. Turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Connect calls and switch on scoring",
+      "text": "Under Processing, turn on Score new calls and Transcribe new calls. Add the auction, transport and finance-company numbers to Excluded numbers. Connect the showroom phone system with Custom integration, or upload a few calls under Calls → Upload to test.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why is there no rule for small talk or rapport?",
+      "a": "Rapport is hard to judge fairly from a transcript and easy to argue about. The rules here are things the AI can find in the words of a call: a name, a date, a figure, a promise. Add one if your managers want it, with a clear pass description."
+    },
+    {
+      "q": "Does the No false urgency rule stop salespeople mentioning a real offer end date?",
+      "a": "No. It passes when the urgency is backed by a fact said on the call, such as the published end date of an offer. It fails on vague pressure like \"someone's coming to see it in an hour\" with nothing behind it."
+    },
+    {
+      "q": "Can BDC calls and showroom calls share one department?",
+      "a": "Yes, with rule types Incoming and Outgoing on the forecourt rules. Two departments give separate outcomes and Needs attention tabs, which most dealerships with a real BDC prefer."
+    },
+    {
+      "q": "We sell new cars only. Is the warranty rule needed?",
+      "a": "Rewrite it for the manufacturer warranty and any paint or tyre packages you sell, or delete it and move its points. The rest of the scorecard works unchanged."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/car-dealerships/call-scoring/",
+    "/industries/car-dealerships/crm/",
+    "/templates/assistant-starter/car-dealership/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/best/call-center-qa-software/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/dealers-guide-used-car-rule",
+      "title": "Dealer's Guide to the Used Car Rule - Federal Trade Commission",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Scoring Type Fixed Scoring / Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Add Category; What it covers; Only on calls it applies to; rules that do not apply left out of the score",
+    "FE locales/en/voiceqa-departments.json rules.scoring.*: Fixed 10 points each vs Weighted own points; score out of 100",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, Name, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail, Text / One of a list, What to look for",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: New tab; conditions on score of 100, a rule's points, outcome or reason; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language, Excluded numbers",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions, sentiment; reports in 30 languages",
+    "FE locales/en/voiceqa.json review.*, nav.myCalls: Well done, To improve, Managers only; My calls",
+    "FE locales/en/voiceqa-reports.json: Progress Why calls were not <outcome>; Overview Staff by rule",
+    "FE locales/en/voiceqa-integration.json; BRIEF 0: Custom integration, Calls -> Upload",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: rule \"Greeting\" and threshold 60 to change"
+  ],
+  "updated": "2026-12-10"
+}

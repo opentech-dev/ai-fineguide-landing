@@ -1,0 +1,153 @@
+{
+  "set": "industries",
+  "slug": "event-venues/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Event Venues: Dates, Capacity, Visits",
+  "description": "A website chatbot for wedding and event venues: checks a date through an action or takes a hold request, answers capacity, catering and deposit questions.",
+  "h1": "Website chatbot for event venues",
+  "target_phrase": "website chatbot for event venues",
+  "answer": "A website chatbot for an event venue answers what every couple or planner asks first: is our date free, how many guests fit, can we bring our own caterer, how do deposits work, can we visit. It checks dates in your booking system through an assistant action or takes a hold request, records event type, date and guest count, and hands holds and price talks to your team.",
+  "takeaways": [
+    "Date questions are answered by an assistant action that reads your booking calendar, or become a hold request for the team.",
+    "Capacity, catering, bar, curfew and accessibility answers come from facts you load.",
+    "The chat records event type, date, guest count and budget, so weddings and corporate events go to different people.",
+    "Hold confirmations, discounts and changes to booked events go to a person.",
+    "Site visit requests become tasks the same day."
+  ],
+  "sections": [
+    {
+      "h2": "What do couples and event planners ask a venue's website chat?",
+      "md": "A venue's enquiries come from two very different buyers. Couples planning a wedding ask emotional, detailed questions and often write late at night; corporate planners want facts quickly and a proposal by tomorrow. Questions both send to the chat:\n\n- \"Is Saturday 12 September next year available?\"\n- \"How many people can you seat for dinner, and how many standing for the evening?\"\n- \"Can we have the ceremony here as well as the reception?\"\n- \"Do we have to use your caterer, or can we bring our own?\"\n- \"Can we bring our own wine? Is there a corkage charge?\"\n- \"How much is the deposit, and when is the balance due?\"\n- \"What happens if we have to postpone?\"\n- \"What time does the music have to stop?\"\n- \"Is there accommodation on site or nearby for guests?\"\n- \"Do you have a projector and a stage for a conference of 120?\"\n- \"Is the venue step-free, and is there an accessible toilet?\"\n- \"What do you do if it rains on the day of an outdoor ceremony?\"\n- \"Can we come and look round this weekend?\"\n\nThe first question decides everything else: a couple whose date is gone will not care about the canapés. That is why the chat should answer it first, and either confirm the date is open or offer the nearest open dates."
+    },
+    {
+      "h2": "How does the chat check whether a date is free?",
+      "md": "Through an **assistant action**: a request the assistant sends to your own booking system while it chats. Under **Assistants → (your assistant) → Actions**, add one in any of three ways:\n\n- **From a cURL command**: paste the request your booking or calendar system's API documents for \"is this date free\". Inputs such as the date and the space go in double braces, and an API key goes in a header as `{{secrets.booking_key}}`, never in the address.\n- **Connect n8n**: when your diary lives somewhere without a simple API, an n8n workflow can read it and answer the assistant.\n- **New action**: fill in Name (letters and underscores, like `check_event_date`), **When to use it** (\"Checks whether a date is free for an event when the visitor names a date\"), the address and the inputs the assistant fills in from the conversation.\n\nUse **Test** on the action before turning it on. The assistant decides when to call it from its description, so a visitor who writes \"what about the 12th of September?\" gets an answer from your real calendar, not from a guess.\n\n**When there is no API**, a hold request does the job. Collect the date, the event type and the guest count as session variables (below), turn on **Calls and contact requests** on the Features page (each request opens in your Inbox and is emailed to your team), and tell the assistant in its Custom instructions: \"Never say a date is available. Say the events team will confirm the date within [two working hours] and explain how a provisional hold works.\""
+    },
+    {
+      "h2": "What should the assistant answer, and what goes to the events team?",
+      "md": "**It answers** from what you load under **Learning Context**: your brochure and price guide as Documents (PDF, Word), your website under Websites (crawled with its sub-pages and kept in sync), and exact answers under Questions and answers. On the Features page, set **What it answers** to **Only what it has learned**, so it never invents a capacity or a curfew.\n\n**It hands over** when a conversation needs judgement or money. Under **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**, which the assistant checks against each message:\n\n> Hand over when the visitor wants to confirm or extend a hold, asks for a discount or a package change, already has a booking and wants to change the date, numbers or menu, mentions a complaint about an event that happened, or asks about a date within the next 30 days.\n\nThe visitor sees \"Connecting you to an operator…\", the assistant stops replying, and the chat waits for your team in **Messages**. By default it goes back to the assistant after 20 minutes in which nobody writes.\n\n**Wedding ceremonies need a careful answer.** In England and Wales, GOV.UK says a civil ceremony can take place at a register office or at any venue approved by the local council, that a registrar must perform or attend it, that couples can book the registrar themselves or the venue may do it for them, and that a civil ceremony must not include anything religious (GOV.UK, read 10 December 2026). Load your own status as one exact answer (\"We are approved for civil ceremonies in the [Garden Room and the Orangery]\"), and check the rules for your own country before you write it."
+    },
+    {
+      "h2": "Which details should the chat collect from each enquiry?",
+      "md": "Under **Session Variables** add the details your coordinators ask for first. They are filled once a conversation ends, and workflows act on them.\n\n| Variable | Type | What to look for |\n|---|---|---|\n| event_type | One of a list | Wedding, Corporate, Birthday or family party, Other |\n| event_date | Text | The date or dates the visitor names, including \"any Saturday in June\" |\n| guest_count | Number | Expected guests for the main part of the event |\n| ceremony_on_site | Yes or no | A wedding couple wants the ceremony at the venue |\n| budget | Text | Any budget the visitor mentions |\n| wants_visit | Yes or no | The visitor asks to look round |\n\nOn the Features page turn on **Collect leads**, with **When it asks** set to **When the visitor shows interest**, and tick name, email and phone under **Fields a lead needs**. The contact is found by email, then by phone, or created, the values are written on it, the chat is linked, and a follow-up task due in 24 hours appears when the chat showed interest. **Suggested questions** split the two audiences from the first tap: \"Is our wedding date free?\", \"Can we see the venue?\", \"Packages for corporate events\", \"Catering and drinks\"."
+    },
+    {
+      "h2": "Which questions and answers should a venue load?",
+      "md": "Add these under **Learning Context → Questions and answers**, replacing the [brackets].\n\n1. **Q:** How does a provisional hold work? **A:** We can hold a date for [7] days without a deposit while you decide. After that the date is released unless you pay the [booking fee].\n2. **Q:** What deposit do you need to confirm? **A:** [A non-refundable deposit of [X]% confirms the date. The balance is due [8] weeks before the event.]\n3. **Q:** What if we need to postpone? **A:** [One change of date is free if made more than [6] months ahead, subject to availability. Ask the team about your contract terms.]\n4. **Q:** Can we bring our own caterer? **A:** [We work with [our in-house kitchen / three approved caterers]. Outside caterers are possible for [cultural or religious menus] with our agreement.]\n5. **Q:** Is there a minimum spend? **A:** [On Saturdays from [May to September], the minimum spend is [X]. Other days have no minimum.]\n6. **Q:** When does music finish? **A:** [Amplified music ends at [23:30] and guests leave by [midnight], as required by our licence.]\n7. **Q:** What is the wet-weather plan? **A:** [Outdoor ceremonies move to the [Orangery], set up the same morning. We decide together at [10:00] on the day.]\n8. **Q:** Can we visit? **A:** [Show rounds run [Tuesday to Saturday]. Open days are held on [dates]. Tell me which days suit you and the team will confirm a time.]\n\nThese are for the website chat; the same facts can serve the phone line, where the assistant takes requests as callback tasks."
+    },
+    {
+      "h2": "What workflow sends weddings and corporate events to the right person?",
+      "md": "Build it in **Workflows → Yours → New workflow**, or start from the template **Quote request from a chat** and change its condition:\n\n- **On collected info updated** (Which assistant: your venue assistant). It starts once per conversation.\n- → **If / else** on event_type = Wedding\n  - yes: **Create deal** with its pipeline set to Weddings, linked to the contact, then **Create task** *Call about a show round* for the wedding coordinator, due in 4 hours, with the date and guest count in Notes.\n  - no: **If / else** on event_type = Corporate → **Create deal** in the Corporate pipeline, and **Create task** *Send a proposal* for the sales manager, due today.\n- → **Notify** the coordinator who got the task.\n\nA date in the next 30 days is handed over in the chat itself, so it does not wait for this workflow. Run the workflow in **Tests** on a recent chat first; a test writes nothing."
+    },
+    {
+      "h2": "How should the follow-up calls on chat enquiries be scored?",
+      "md": "A chat enquiry is warm for a day or two. The coordinator's first call is where a show round is booked or the couple goes elsewhere. Score those calls in **Voice QA → Departments → (Events team) → Scoring → Rules**, Weighted, with the rules in the table in a category \"First call on a web enquiry\", type Outgoing, scored **Only on calls it applies to**. Add an **Outcome** \"Show round booked\" (Yes or No) with reasons: Date taken, Over budget, Too small or too large, Chose another venue, Still deciding. The Coaching after a low-scoring call template can then make a task for the coordinator's manager whenever a call scores under 60."
+    },
+    {
+      "h2": "Which numbers show the chat is earning its place?",
+      "md": "- **Chats that ended with a lead**, and how many of those booked a show round (the Voice QA outcome above).\n- **Date questions per week** in the assistant's **Analytics** intents: when they climb in January, couples are planning next summer.\n- **Satisfaction and sentiment** in Analytics, and the **NPS Survey** at the end of chats if you turn it on.\n- **New deals by source** on the CRM Dashboard, with Website chat as a lead source.\n- **Win rate** by pipeline: weddings and corporate events convert differently, so compare each against itself month on month."
+    },
+    {
+      "h2": "What does a weekend of venue chats look like? An example",
+      "md": "An illustration, not a real venue's data. A country house venue with a barn and a garden ceremony space, the first weekend of January:\n\n- **Friday 21:00 to Sunday 23:00**: 64 chats. Forty-one ask about a date. The availability action checks each one; 23 dates are free, 18 are taken, and for those the assistant offers the nearest free Saturdays and Fridays.\n- **Saturday 22:40**: a couple asks whether they can marry in the garden. The assistant gives the venue's exact answer on its approved spaces and the wet-weather plan, and books them a show-round request.\n- **Sunday**: a corporate planner asks for a two-day conference for 140 in March. The chat collects the dates and AV needs; the workflow creates a deal in the Corporate pipeline and a proposal task for Monday.\n- **Monday 9:00**: the wedding coordinator has 19 show-round tasks, each with the date, guest count and whether the ceremony is on site. Three couples who asked to confirm a hold over the weekend are waiting in Messages."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for first calls on web enquiries (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Uses what the chat collected",
+        "Agent mentions the date, guest count or event type from the enquiry instead of asking again",
+        "15"
+      ],
+      [
+        "Confirms the date status",
+        "Agent states clearly whether the date is free, held or taken, and offers alternatives when taken",
+        "20"
+      ],
+      [
+        "Explains the hold and deposit",
+        "Agent explains how long a hold lasts, the deposit and when the balance is due",
+        "20"
+      ],
+      [
+        "Asks about the event",
+        "Agent asks about the ceremony, catering style and any must-haves",
+        "15"
+      ],
+      [
+        "Books a show round",
+        "Agent offers two visit times and confirms one",
+        "20"
+      ],
+      [
+        "Sends the next step",
+        "Agent says what will be sent (brochure, proposal, hold confirmation) and when",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot tell visitors whether our date is free?",
+      "a": "Yes, when your booking system or calendar has an API: an assistant action checks the date during the chat. Without one, the assistant takes a hold request and your team confirms the date."
+    },
+    {
+      "q": "Will it place a hold or take a deposit?",
+      "a": "Hold confirmations are handed to your team through Human Handoff, with Your own reasons naming them. The assistant explains how holds and deposits work from the facts you load."
+    },
+    {
+      "q": "Can it handle weddings and corporate events differently?",
+      "a": "Yes. It records the event type, and a workflow creates the deal in the right pipeline and gives the task to the right coordinator. Suggested questions can speak to both audiences from the first tap."
+    },
+    {
+      "q": "Can it answer in other languages for destination weddings?",
+      "a": "Yes. It replies in the visitor's language, and the chat interface is available in 24 languages."
+    },
+    {
+      "q": "Can we put the chat on printed material at wedding fairs?",
+      "a": "Yes. Publish → A link gives a chat link that works as a QR code, so visitors at a fair can ask about their date from their phone."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/event-venues/crm/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/blog/human-handoff-ai-to-live-agent/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/marriages-civil-partnerships/plan-your-ceremony",
+      "title": "Marriages and civil partnerships in England and Wales: Plan your ceremony - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-action-edit.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-actions.json page.*: Actions, From a cURL command, Connect n8n, New action; form.what.* Name letters and underscores, When to use it; form.request.* secrets in headers; inputs filled from the conversation; Test",
+    "FE modules/agents/actions/ActionsPage.tsx; BRIEF section 0: assistant actions confirmed for chat channels",
+    "FE locales/en/agents-features.json requests.contactLabel/contactHint: Calls and contact requests open in your Inbox and are emailed to your team",
+    "FE locales/en/agents-context.json; FEAT Knowledge: Documents (PDF, Word), Websites crawled with sub-pages kept in sync, Questions and answers",
+    "FE locales/en/agents-features.json scope.*: Only what it has learned",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons checked against each message, Connecting you to an operator, waits in Messages, back after 20 minutes",
+    "FE locales/en/agents-variables.json: types One of a list, Text, Number, Yes or no; filled once a conversation ends",
+    "FE locales/en/agents-features.json leads.*, questions.*: Collect leads, When the visitor shows interest, Fields a lead needs, Suggested questions",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created, values written, chat linked, follow-up task due in 24 hours",
+    "FE locales/en/workflows-elements.json: On collected info updated (Which assistant), If / else, Create deal, Create task, Notify; API quote-request-from-chat.template.ts once per conversation",
+    "FE locales/en/voiceqa-departments.json rules.*, outcome.*; API coaching-after-low-scoring-call.template.ts score under 60",
+    "FEAT; screen assistant-analytics.png: intents, satisfaction, sentiment; FE locales/en/agents-features.json nps.*",
+    "FEAT: chat widget interface in 24 languages, replies in the visitor's language; FE locales/en/agents.json publish.*: A link works as a QR code",
+    "FE screen crm-dashboard.png: New deals by source, Win rate"
+  ],
+  "updated": "2026-12-10"
+}

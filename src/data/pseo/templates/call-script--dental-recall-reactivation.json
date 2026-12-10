@@ -1,0 +1,120 @@
+{
+  "set": "templates",
+  "slug": "call-script/dental-recall-reactivation",
+  "lang": "en",
+  "title": "Dental Recall Reactivation Call Script (AI Campaign)",
+  "description": "A ready AI call script to bring overdue dental patients back: first message, script with contact fields, retries, calling hours, survey variant.",
+  "h1": "Dental recall reactivation call script",
+  "target_phrase": "dental recall reactivation call script",
+  "answer": "This call script lets an AI voice assistant phone dental patients whose check-up is overdue: it introduces the practice and itself, reads the patient's last check-up date, offers a check-up and hygiene visit, takes preferred times for reception to confirm, routes any pain to the team, and stops calling anyone who says no. It runs as an outreach campaign in Telephony.",
+  "takeaways": [
+    "Outreach campaign with a first message and custom script using {{firstName}}, {{last_checkup}} and {{dentist}}.",
+    "Names the practice and the automated assistant in the first sentence.",
+    "Two retries; never retried after a decline or a request not to be called.",
+    "A survey variant asks lapsed patients why they did not book."
+  ],
+  "sections": [
+    {
+      "h2": "The recall reactivation call script",
+      "md": "Copy the blocks into the campaign wizard as shown in the steps. Replace [brackets] with your practice's details.\n\n```text\nCAMPAIGN DETAILS\nName:           Recall reactivation – [month]\nCampaign type:  Outreach (write the call script yourself)\nDescription:    Patients whose check-up is overdue by 6+ months. Goal: book a check-up or hygiene visit.\n\nAI AGENT\nAssistant:      [your voice-enabled practice assistant]\nFirst message:  Hi {{firstName}}, this is Mila, the automated assistant from [Practice name].\n                I'm calling because you're due for your dental check-up. Is now an okay time\n                for a quick minute?\n\nCustom script:\nYou are calling {{firstName}} {{lastName}} on behalf of [Practice name], a dental practice in\n[town]. Their last check-up was on {{last_checkup}} with {{dentist}}.\n\n1. Say who you are and that you are the practice's automated assistant, in the first sentence.\n2. If they say it is not a good time, ask when to call back, thank them and end the call.\n3. Explain: the dentist set a recall for their check-up and it is now overdue. Do not say\n   anything about their teeth or what might be wrong.\n4. Offer a check-up, and a hygiene visit in the same trip if they want it.\n5. Ask which days and times suit them (weekday, evening, Saturday).\n6. Repeat the days and times they chose, and tell them reception will confirm the exact\n   slot by WhatsApp or phone today.\n7. If they have moved to another dentist, thank them and ask if they want to be taken off\n   the list. Confirm you will not call again.\n8. If they mention pain, swelling or a broken tooth, say the team will call back today and\n   give the practice number: [number]. If they mention swelling near the eye or neck, or\n   trouble breathing or swallowing, tell them to call [emergency number] now.\n9. If they ask not to be called again, confirm it politely and end the call.\n10. Never discuss prices beyond \"[check-up price list at link]\", insurance cover or treatment.\n11. Close by repeating what was agreed and the practice number [number].\n\nContact-field placeholders used: {{firstName}}, {{lastName}}, {{last_checkup}}, {{dentist}}\n(custom contact fields; when one is empty the call still goes out and the assistant works without it)\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer  – retry after 240 min\n                     Busy       – retry after 30 min\n                     Failed     – retry after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nSCHEDULE\nCalling hours:  Mon–Fri 10:00–12:00 and 17:00–19:00, Sat 10:00–12:00 (practice time zone)\nMaximum parallel calls: 2 (so reception can confirm bookings the same day)\n```"
+    },
+    {
+      "h2": "When should a practice run this campaign?",
+      "md": "Every dental list has patients who drifted: they had a check-up, were given a recall date, missed the reminder and never booked. Recall letters and messages bring some back; a phone call reaches people who ignore both. Run this campaign when:\n\n- your system shows a group of patients whose recall date passed 6 months or more ago;\n- the diary has gaps, typically in late January, after summer holidays, or when a new hygienist starts;\n- you are cleaning the list before a move or a merger and need to know who has left.\n\nIt suits general practices that set recall intervals per patient. In England, NICE guidance says the dentist assigns each patient a recall interval between oral health reviews, from 3 months up to 24 months for adults and at most 12 months for under-18s (NICE CG19, read 10 December 2026). That is why the script never says \"you're due your six-monthly check-up\": it reads the patient's own last check-up date and says the dentist's recall is overdue.\n\nPractices with a treatment coordinator can use the same structure for unfinished treatment plans, with a different script and segment."
+    },
+    {
+      "h2": "Which rules apply to automated recall calls?",
+      "md": "Automated voice calls are regulated differently from country to country, and recall calls sit between a service reminder and marketing. Two US examples from the Code of Federal Regulations (47 CFR 64.1200, read 10 December 2026) show the kind of rule to check:\n\n- every artificial or prerecorded voice message must state clearly, at the beginning, the identity of the business responsible for the call, and state a telephone number of that business during or after the message;\n- telephone solicitations to residential subscribers may not be made before 8 a.m. or after 9 p.m. local time at the called party's location.\n\nThe script names the practice and the assistant in the first message and repeats the practice number at the close, and the schedule above calls only in daytime and early-evening hours. Whether a recall call also needs the patient's prior consent depends on your country and on the call's content; check with your adviser before launching, and only include patients your records allow you to call.\n\nIn the campaign, the **Do not retry on** setting \"Person asked not to be contacted again\" stops further attempts once a patient says no. Remove those patients from your recall segment afterwards, too."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Placeholders**: {{firstName}}, {{lastName}}, {{name}}, {{email}} and {{phone}} come from the contact; anything else, such as {{last_checkup}} and {{dentist}}, must exist as a contact custom field. When a field is empty the call still goes out, and the assistant is told it does not have that detail and works around it, so import those fields with your segment (CSV or XLSX) or drop the placeholder.\n- **Confirming the slot**: step 6 leaves the exact time to reception, who work from the campaign report the same afternoon. If your practice confirms by WhatsApp, a workflow with the Send WhatsApp template step can send the confirmation once reception has booked it.\n- **Promotion instead of outreach**: if you want accepted, declined and callback counted for you, run it as a **Promotion** campaign with the Offer \"a check-up and hygiene visit booked this month\" and the script as the **Pitch script**. Each call's outcome then becomes a conversion report.\n- **Language**: use Call languages to override the assistant's languages for this campaign, for example to call Spanish-speaking patients in Spanish.\n- **Retries**: 2 retries is polite for recall. Go to 0 for patients you have already reached by letter and message this month.\n- **Who did not book**: run the survey variant a few weeks later on patients whose call ended without a booking, to learn why."
+    },
+    {
+      "h2": "The survey variant for patients who did not book",
+      "md": "```text\nSURVEY VARIANT (Campaign type: Survey) – for patients who did not book\n\nConsent question (required first; a refusal ends the call):\n  \"Hi {{firstName}}, this is the automated assistant from [Practice name]. We noticed you\n   haven't been in for a while. Could I ask you three quick questions? It takes a minute.\"\n\nQ1  What is the main reason you haven't booked a check-up?\n    Answer type: One of the options you write\n    Options: Moved away / Changed dentist / Cost / Nervous about the dentist / Just forgot / Other\n    Follow-up when they pick \"Nervous about the dentist\":\n      \"Would you like a call from our team about how we look after nervous patients?\"\nQ2  Would you like us to remind you when you are due in future?\n    Answer type: They say yes or no\nQ3  How likely are you to recommend us to a friend, from 0 to 10?\n    Answer type: A number on a scale (0 to 10)\n    Required: off\n```\n\nThe answers are extracted per call into the survey report: the share of each reason, yes percentage for Q2, and the average score for Q3."
+    },
+    {
+      "h2": "How do you read the results?",
+      "md": "The campaign report shows the outcome breakdown: Completed, No answer, Busy, Rejected, Not interested, Failed and Skipped. A high Skipped count usually means a custom field such as last_checkup is empty for many contacts. Export the report to update your recall list: patients who moved away or asked not to be called come off it, and those who booked get a new recall date in your system."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start an outreach campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. In Campaign details, enter the name and description and choose Campaign type: Outreach."
+    },
+    {
+      "name": "Write the first message and script",
+      "text": "In AI agent, pick your practice's voice assistant, paste the First message and the Custom script, and insert the contact fields with the buttons so each placeholder is recognised."
+    },
+    {
+      "name": "Add the overdue patients",
+      "text": "In Segments, import a CSV or XLSX of overdue patients with last_checkup and dentist columns, or pick a segment built in Telephony → Segments.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the outbound channel",
+      "text": "In Retry logic, set Max retry attempts to 2, the three Retry on delays, and tick all three Do not retry on reasons. In Outbound channel, choose your SIP, PBX or Twilio channel and Maximum parallel calls 2. Check everything on Review and save."
+    },
+    {
+      "name": "Schedule, test, launch",
+      "text": "On the campaign page, set the start date, last day, calling hours per weekday and the time zone. Place two test calls to your own phone, then Launch.",
+      "screen": "media/screens/campaign-report.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will patients know they are speaking to an automated assistant?",
+      "a": "The first message says so in the first sentence. Keep that line in every version of the script."
+    },
+    {
+      "q": "What happens if a patient mentions pain on a recall call?",
+      "a": "Step 8 of the script tells the assistant to promise a same-day callback and give the practice number, and to send anyone with swelling near the eye or neck, or trouble breathing or swallowing, to emergency services."
+    },
+    {
+      "q": "Can I test the call before it goes to patients?",
+      "a": "Yes. Before launching, place test calls to your own phone with a sample contact; it uses the campaign's exact assistant, first message, script and outbound number."
+    },
+    {
+      "q": "What happens when a contact is missing a field the script uses?",
+      "a": "The call still goes out. The assistant is told it does not have that detail and works around it, without reading out a gap. Fill the field for every contact when the call depends on it, such as the date of the last check-up."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/dental-clinics/ai-receptionist/",
+    "/industries/dental-clinics/whatsapp-assistant/",
+    "/voice-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.nice.org.uk/guidance/cg19/chapter/Recommendations",
+      "title": "Dental checks: intervals between oral health reviews (CG19), Recommendations - NICE",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200",
+      "title": "47 CFR 64.1200 Delivery restrictions - eCFR",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-report.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.*: Campaign type outreach / survey / promotion",
+    "FE locales/en/telephony-campaigns-wizard.json step2.firstMessage.*, step2.script.*: First message, Custom script / Pitch script, Offer, Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; custom-field codes from contact custom fields",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts, Retry on no answer / busy / failed with delay, Do not retry on declined / completed / asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json questions.*, editor.*: consent question required first, refusal ends the call; answer types A number on a scale / They say yes or no / One of the options you write / Whatever they say; Required; follow-up",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*, step6.*: segments, CSV/XLSX import; SIP / PBX / Twilio channel, Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json; BRIEF 3.7: Schedule (start, last day, calling hours per weekday, one time zone), test calls before Launch, outcome breakdown, Export",
+    "FE locales/en/telephony-campaigns.json testCallForm.intro: test call uses the campaign's exact assistant, first message, script and outbound number",
+    "FE locales/en/workflows-elements.json sendWhatsapp.*: Send WhatsApp template step",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail"
+  ],
+  "updated": "2026-12-10"
+}

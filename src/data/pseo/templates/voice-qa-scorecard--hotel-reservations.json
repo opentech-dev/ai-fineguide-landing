@@ -1,0 +1,124 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/hotel-reservations",
+  "lang": "en",
+  "title": "Hotel Reservations Call Scorecard (Voice QA Template)",
+  "description": "A weighted scorecard for hotel reservation calls: qualifying the stay, two options, the total price, cancellation terms, accessible rooms and an outcome.",
+  "h1": "Hotel reservations call scorecard",
+  "target_phrase": "hotel reservations call scorecard",
+  "answer": "This scorecard scores a hotel reservations team's calls out of 100. General rules apply to every call (greeting, name, card handling, recap). New-reservation rules, change and cancellation rules, and accessible-room rules are scored only on calls they fit. It adds a Reservation made outcome with reasons, four call data details and four Needs attention tabs, ready to copy into Voice QA.",
+  "takeaways": [
+    "Points total 100; stating the total price for the stay is the heaviest single rule.",
+    "Three categories are scored only on calls they apply to, so a quick change call is judged fairly.",
+    "The outcome Reservation made, with reasons like Rate too high, shows why calls do not book.",
+    "Needs attention tabs flag calls with no total price and accessible rooms not confirmed."
+  ],
+  "sections": [
+    {
+      "h2": "The hotel reservations scorecard",
+      "md": "Copy this into Voice QA as described in the steps. Rule names and pass criteria are written so the AI can judge them from a transcript; points total 100.\n\n```yaml\ndepartment: Reservations\nscoring_type: Weighted Scoring        # each rule has its own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Answers with the hotel name and own name\n        passes: Opens with \"[Hotel name] reservations, [first name] speaking\" or close to it\n        type: Incoming\n        points: 5\n      - rule: Gets the caller's name and uses it\n        passes: Asks for the caller's name early and uses it at least once more\n        type: All Calls\n        points: 5\n      - rule: Follows the card-payment procedure\n        passes: Takes card details only through the hotel's payment process; never asks the caller to read a full card number aloud on a recorded line\n        type: All Calls\n        points: 5\n      - rule: Recaps the reservation\n        passes: Repeats dates, nights, room type, guests, total price and the confirmation route (email or WhatsApp)\n        type: All Calls\n        points: 10\n\n  - name: New reservation\n    scored: Only on calls it applies to\n    what_it_covers: The caller asks about availability or rates, or wants to book a room or a package.\n    rules:\n      - rule: Qualifies the stay\n        passes: Asks arrival date, nights, adults, children and their ages before quoting\n        type: Incoming\n        points: 10\n      - rule: Offers at least two options\n        passes: Presents two room types or rate types and says how they differ (view, size, breakfast, flexibility)\n        type: Incoming\n        points: 10\n      - rule: States the total price\n        passes: Gives the price for the whole stay including every mandatory fee, and says which taxes, if any, are added\n        type: Incoming\n        points: 15\n      - rule: Explains the rate's cancellation terms\n        passes: Says whether the rate is refundable and until when the guest can cancel without a charge\n        type: Incoming\n        points: 10\n      - rule: Asks for the booking\n        passes: Asks whether to book the room now, or offers to hold it or send a booking link\n        type: Incoming\n        points: 5\n\n  - name: Changes and cancellations\n    scored: Only on calls it applies to\n    what_it_covers: The caller wants to change dates, room or guests, or cancel an existing reservation.\n    rules:\n      - rule: Finds the reservation first\n        passes: Confirms the confirmation number or the name and arrival date before discussing the change\n        type: All Calls\n        points: 5\n      - rule: Explains any charge before acting\n        passes: States whether a fee applies and how much, before making the change or cancellation\n        type: All Calls\n        points: 5\n      - rule: Offers to keep the stay\n        passes: Before cancelling, offers another date or a different rate when the policy allows\n        type: All Calls\n        points: 5\n\n  - name: Accessible rooms\n    scored: Only on calls it applies to\n    what_it_covers: The caller asks about an accessible room or describes a mobility, hearing or vision need.\n    rules:\n      - rule: Describes the accessible features\n        passes: Describes the room's features in detail (shower or tub type, grab bars, door widths, bed height, alarms, step-free route) instead of only saying \"it's accessible\"\n        type: Incoming\n        points: 5\n      - rule: Records and confirms the room\n        passes: Says the specific accessible room is noted on the reservation and will be kept for this guest\n        type: Incoming\n        points: 5\n\noutcome:\n  name: Reservation made\n  what_to_ask_of_each_call: Did the caller make, change or cancel a reservation on this call?\n  answer: One of a few choices\n  choices: [Booked, Modified, Cancelled, Information only, Not booked]\n  counts_as_success: [Booked, Modified]\n  when_it_is_not_a_success: [Rate too high, No availability for the dates, Will book online, Still deciding, Group passed to sales]\n\ncall_data:\n  - name: room_nights\n    type: Number\n    what_to_look_for: Number of rooms multiplied by nights for the stay discussed; empty when none.\n  - name: rate_type\n    type: One of a list\n    values: [Flexible, Non-refundable, Package with breakfast, Corporate, Group]\n  - name: booked_elsewhere_first\n    type: Yes or no\n    what_to_look_for: The caller says they already booked, or saw a price, on another website.\n  - name: accessibility_need\n    type: Yes or no\n    what_to_look_for: The caller mentions a disability or asks for an accessible room.\n\nneeds_attention_tabs:\n  - name: Total price not stated\n    list_a_call_when: \"States the total price\" has 0 of 15 points\n    # next step: Call the guest back with the full price and confirm it in writing.\n  - name: Accessible room not confirmed\n    list_a_call_when: \"Records and confirms the room\" has 0 of 5 points\n    # next step: Check the reservation holds the right room and confirm it to the guest today.\n  - name: Lost on rate\n    list_a_call_when: Reservation made is not a success and the reason is Rate too high\n    # next step: Review the rate offered against the direct-booking offers you could have made.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Listen with the agent this week and agree one rule to work on.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It is written for anyone who answers reservation calls: the front desk of a 30-room independent hotel, a dedicated reservations office at a resort, or a central reservations team booking for several properties. It scores **incoming** calls about new stays, changes and cancellations, and accessible rooms. Calls from guests already in the house, group and event sales calls, and outgoing callbacks need their own rules; the [AI receptionist for hotels](/industries/hotels/ai-receptionist/) page has example rules for returning the booking requests your assistant takes.\n\nThe categories follow how reservation calls really split. Every caller should hear the hotel's name, be addressed by name and hear the booking repeated back, so those rules sit in **General**. Rules about quoting make no sense on a cancellation, and accessible-room rules only matter when the caller raises a need, so those groups are scored **Only on calls it applies to**: the AI reads \"What it covers\" and decides. A rule that does not apply is left out of that call's score, never counted as zero."
+    },
+    {
+      "h2": "Why do price and accessibility rules carry weight?",
+      "md": "Because those are the two places where a reservation call can mislead a guest. \"States the total price\" is the heaviest rule because a nightly rate quoted without the resort fee or service charge comes back as a complaint at check-out. In the United States, the FTC's Rule on Unfair or Deceptive Fees covers short-term lodging, including hotels, and requires the total price, meaning every mandatory fee except government charges, to be disclosed whenever a price is offered; its standard for a clear disclosure covers audible disclosures by telephone, delivered at a volume, speed and cadence ordinary consumers can easily hear and understand (16 CFR Part 464, read 10 December 2026).\n\nThe accessible-room rules follow the US Department of Justice rule for reservations made by places of lodging, which applies to reservations taken by telephone among other means. It asks hotels to describe accessible features in enough detail for a guest to judge independently whether a room meets their needs, and to hold the specific accessible room reserved for that guest (28 CFR 36.302(e), read 10 December 2026). Outside the United States, replace both rules' wording with your own country's requirements and your hotel's written policy."
+    },
+    {
+      "h2": "How do you adapt it to your hotel?",
+      "md": "- **Points**: keep the total at 100. A hotel that sells mostly packages might move 5 points from \"Offers at least two options\" to a new rule \"Explains what the package includes\".\n- **Direct-booking push**: if your strategy is to win guests from booking websites, add a New reservation rule \"Mentions the direct-booking benefit\" (for example, free breakfast or late check-out) and use the `booked_elsewhere_first` call data to see how often it comes up.\n- **Central reservations for several hotels**: add a General rule \"Confirms which property\", and create one department per brand if the managers differ.\n- **Upselling**: add \"Offers an upgrade or add-on\" (parking, breakfast, airport transfer) at 5 points, scored only on New reservation calls.\n- **Fixed Scoring instead**: if every rule should count the same (10 points each), choose Fixed Scoring. You lose the weight on the total price, so keep the Needs attention tab for it.\n- **Language**: rules can stay in English while calls are in other languages; set **Report language** under Processing to what your manager reads, from 30 languages.\n- **Threshold**: start the Low score tab at 60, then move it just below your team's average after a month."
+    },
+    {
+      "h2": "What does a scored reservation call show?",
+      "md": "Each call gets a transcript, sentiment, a Pass, Partial or Fail on each rule that applied (N/A where a rule did not), a quote from the call for each result, a conclusion and suggestions. The outcome, its reason and the call data appear on the call. From any call a manager writes a coaching review with **Well done** and **To improve**, and the agent reads it under **My calls**. **Reports → Progress** shows \"How calls ended\" and \"Why calls were not Reservation made\", so a rise in \"Will book online\" shows up the week it starts.\n\nTo turn low scores into review tasks automatically, use the template **Coaching after a low-scoring call** (Workflows → Templates) and change its \"Greeting\" rule to \"States the total price\"."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Reservations department",
+      "text": "Go to Voice QA → Departments → Add Department. Enter Department Name \"Reservations\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the General rules",
+      "text": "Open the department → Scoring → Rules → General. Add the four General rules with New Rule, pasting the pass criteria, the type (Incoming or All Calls) and the points."
+    },
+    {
+      "name": "Add the three conditional categories",
+      "text": "Use Add Category for New reservation, Changes and cancellations, and Accessible rooms. Paste each What it covers text, choose Only on calls it applies to, then add the rules with their points."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call: name Reservation made, the question, One of a few choices with the five choices, Booked and Modified as successes, and the five reasons. Under Call data, add the four details with New detail.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add a New tab for each of the four tabs, set its conditions. Turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Process calls",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls and choose the Report language. Add travel agents' and suppliers' numbers under Settings → Excluded numbers, then connect calls through Custom integration or the Android recorder, or upload a few recordings to test.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a short cancellation call score 100?",
+      "a": "Yes. New reservation and Accessible rooms rules are left out of a call they do not apply to, so a cancellation that passes the General and Changes rules scores 100."
+    },
+    {
+      "q": "Our rates change daily. How can the AI judge the price rule?",
+      "a": "The rule checks that a total for the stay, with mandatory fees, was said, not that it was the right number. Pair it with your own rate audits if you want to check the figure."
+    },
+    {
+      "q": "Do we need the Accessible rooms category if we have few accessible rooms?",
+      "a": "Keep it: it only scores calls where a guest raises a need, and those are the calls where a missing detail matters most."
+    },
+    {
+      "q": "Can we score calls from several hotels together?",
+      "a": "Yes, in one department, or one department per hotel when each has its own reservations manager and reports."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/hotels/ai-receptionist/",
+    "/industries/hotels-travel/",
+    "/templates/assistant-starter/hotel/",
+    "/blog/call-center-qa-checklist/",
+    "/blog/coach-call-center-agents-with-voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-464",
+      "title": "16 CFR Part 464 - Rule on Unfair or Deceptive Fees (eCFR)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-28/chapter-I/part-36/subpart-C/section-36.302",
+      "title": "28 CFR 36.302 - Modifications in policies, practices, or procedures (eCFR)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Fixed Scoring / Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Add Category; What it covers; Only on calls it applies to; not applying left out, never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail, Text / Number / Yes or no / One of a list, What to look for",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: New tab, conditions on score, a rule's points, outcome or reason; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language, Excluded numbers; FEAT reports in 30 languages",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions, sentiment",
+    "FE locales/en/voiceqa.json review.*, nav.myCalls: Well done, To improve; My calls",
+    "FE locales/en/voiceqa-reports.json: Progress, How calls ended, Why calls were not <outcome>",
+    "FE locales/en/voiceqa-integration.json: Custom integration, Android recorder, upload",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: rule Greeting and threshold 60 to change"
+  ],
+  "updated": "2026-12-10"
+}

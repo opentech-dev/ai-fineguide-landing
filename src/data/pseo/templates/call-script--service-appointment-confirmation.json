@@ -1,0 +1,120 @@
+{
+  "set": "templates",
+  "slug": "call-script/service-appointment-confirmation",
+  "lang": "en",
+  "title": "Service Appointment Confirmation Call Script for Garages",
+  "description": "An AI call script that confirms tomorrow's workshop bookings: drop-off time, courtesy car or lift, new symptoms, mileage and an opt-out, as a survey.",
+  "h1": "Service appointment confirmation call script",
+  "target_phrase": "service appointment confirmation call script",
+  "answer": "This script lets an AI voice assistant phone each customer the day before their car is booked into the workshop. It names the garage and its number first, reads back the car and the booking, confirms the drop-off, settles waiting, courtesy car or lift, asks about new warning lights or noises, notes the mileage and offers to stop future calls. As a survey, every answer is counted.",
+  "takeaways": [
+    "Five questions after consent: attendance, transport, new symptoms, mileage, opt-out.",
+    "The booking details come from contact fields: model, registration, date, drop-off time and work booked.",
+    "No offers or prices on the call, which keeps it a purely informational reminder.",
+    "Same-day retries, because the booking is tomorrow; none after a refusal or an opt-out."
+  ],
+  "sections": [
+    {
+      "h2": "The confirmation script",
+      "md": "Copy each block into the campaign wizard as the steps show, and replace the [brackets].\n\n```text\nCAMPAIGN DETAILS\nName:           Service bookings - confirm for [date]\nCampaign type:  Survey (answers extracted per call into a report)\nDescription:    Customers booked into the workshop tomorrow. Confirm drop-off,\n                transport while the car is with us, and any new symptoms.\n\nAI AGENT\nAssistant:      [your workshop assistant, voice calls on]\nFirst message:  Hello, this is the automated booking assistant from [Garage name],\n                phone [garage phone number]. Am I speaking with {{firstName}}?\nPrompt:\n  You call customers of [Garage name] the day before their car is booked in.\n  The booking: {{vehicle_model}}, registration {{vehicle_reg}}, on {{service_date}},\n  drop-off at {{dropoff_time}}, for {{work_booked}}.\n  - Tell them the booking in one sentence before the first question.\n  - Do not offer or mention any other product, service or discount on this call.\n  - Do not quote prices. If they ask, say their advisor confirms the price at drop-off\n    and that extra work is always priced and approved by phone first.\n  - If the person is not {{firstName}}, ask them to have {{firstName}} call\n    [garage phone number], and give no booking details.\n  - If they describe brakes that feel wrong, smoke, a steering problem or a red\n    warning light, tell them not to drive the car and to call [garage phone number]\n    for recovery.\n  - Finish by repeating the garage's phone number.\n\nSURVEY QUESTIONS\nConsent question (required first; a refusal ends the call):\n  \"I'm calling to confirm your booking for tomorrow. It takes about a minute.\n   Is now a good time?\"\n\nQ1  Can you still bring the car in as booked?\n    Answer type: One of the options you write\n    Options:     Yes, as booked / Yes, but at another drop-off time /\n                 I need a different day / Please cancel it\n    Follow-up on \"Yes, but at another drop-off time\":  \"What time can you drop it off?\"\n    Follow-up on \"I need a different day\":  \"Which days next week would suit you?\"\n    Required:    on\nQ2  While the car is with us, will you wait, take a courtesy car, need a lift,\n    or drop it off and collect it later?\n    Answer type: One of the options you write\n    Options:     I'll wait / Courtesy car / A lift / Drop off and collect\n    Follow-up on \"Courtesy car\":  \"Please bring your driving licence. Will you\n                                   have it with you?\"\n    Required:    on\nQ3  Since you booked, have you noticed anything new, like a warning light,\n    a noise or a leak?\n    Answer type: They say yes or no\n    Follow-up on Yes:  \"What have you noticed, and when does it happen?\"\n    Required:    on\nQ4  Roughly what mileage is the car showing now?\n    Answer type: Whatever they say\n    Required:    off\nQ5  Would you like us to stop these automated booking calls in future?\n    Answer type: They say yes or no\n    Required:    on\n\nContact-field placeholders: {{firstName}} (built in), {{vehicle_model}},\n{{vehicle_reg}}, {{service_date}}, {{dropoff_time}}, {{work_booked}}\n(contact custom fields, filled from tomorrow's booking export)\n\nRETRY LOGIC\nMax retry attempts:  1\nRetry on:            No answer  - after 180 min\n                     Busy       - after 30 min\n                     Failed     - after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nSCHEDULE\nCalling hours:  Mon-Sat 10:00-12:30 and 14:00-17:30, the garage's time zone\nMaximum parallel calls: [2]\n```"
+    },
+    {
+      "h2": "Why confirm workshop bookings by phone the day before?",
+      "md": "An empty ramp is a technician paid to wait. A booking that turns up an hour late, without the locking wheel nut key, or needing a courtesy car nobody reserved costs almost as much. A one-minute call the afternoon before fixes all of that while there is still time to act: the cancelled slot goes to a customer on the waiting list, the courtesy car gets fuelled, and a car that has developed a new noise gets a longer slot.\n\nThe call is a **Survey**, not an outreach call, because each answer is useful as a count. After the afternoon's calls, the report shows how many cars are confirmed, how many need another day, how many customers will wait in the lounge and how many need a courtesy car or a lift. The workshop controller reads it before planning the next morning's jobs.\n\nQuestion 3 earns its place on its own. A customer who mentions a new grinding noise from the front, or a coolant warning that came on yesterday, tells the advisor to book diagnosis time and perhaps to order parts before the car arrives."
+    },
+    {
+      "h2": "Which rules shape an automated reminder call?",
+      "md": "In the United States, the FCC confirmed in a February 2024 declaratory ruling (FCC 24-17) that the Telephone Consumer Protection Act's restrictions on \"artificial or prerecorded voice\" cover current AI technologies that generate human voices, so such calls need the prior express consent of the person called unless an emergency purpose or an exemption applies. The ruling notes that if these calls introduce an advertisement or contain telemarketing, the rules require prior express **written** consent (FCC, read 10 December 2026).\n\nThe FCC's rule at 47 CFR 64.1200 also says that an artificial or prerecorded voice message must state clearly, at the beginning, the identity of the business responsible for the call, and state clearly, during or after the message, a telephone number for that business (govinfo, read 10 December 2026).\n\nThat is why this script:\n\n- opens with the garage's name and phone number in the first message, and repeats the number at the end;\n- is only called to customers who gave their number for the booking and agreed to be contacted about it;\n- keeps offers, upgrades and prices out of the prompt, so the call stays a reminder about the customer's own booking;\n- asks in Q5 whether the customer wants these calls to stop.\n\nOther countries have their own rules on automated calls. Check yours, and keep a seasonal offer such as a winter check for a separate promotion campaign, called only to customers whose consent covers it."
+    },
+    {
+      "h2": "How do you adapt the script to your workshop?",
+      "md": "- **Contact fields**: firstName is built in; vehicle_model, vehicle_reg, service_date, dropoff_time and work_booked are contact custom fields. Import them with each day's booking list as a CSV or XLSX. Fill every field: when one is empty, the call still goes ahead and the assistant is told which detail it lacks, but a first message using that field is replaced by the assistant's own opening.\n- **Registration read-out**: write registrations with spaces between the groups (\"AB12 CDE\") so the voice reads them clearly.\n- **No courtesy cars**: replace Q2's options with \"I'll wait / A lift / Drop off and collect\" and delete the licence follow-up.\n- **Electric cars**: add a yes-or-no question such as \"Will the car have at least [20] percent charge when you drop it off?\"\n- **Two days ahead**: for MOT or inspection days that fill early, run the campaign two days before, and set the retry delay to the next day (up to 1440 minutes).\n- **Languages**: override **Call languages** in the AI agent step for customers who speak another language; the assistant answers in the language the caller speaks.\n- **Opt-outs**: after each run, mark every customer who answered yes to Q5 so they leave future booking lists."
+    },
+    {
+      "h2": "How do you use the report the same afternoon?",
+      "md": "The campaign report shows the outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) and the answers to each survey question, with the share of yes for the yes-or-no ones. Read it in this order:\n\n1. **Q1, \"Please cancel it\" and \"I need a different day\"**: free the slots and phone the waiting list.\n2. **Q2, \"Courtesy car\" and \"A lift\"**: check the count against the cars and the driver you have.\n3. **Q3, yes**: open those calls, read what the customer described, and extend the slot or pre-order parts.\n4. **No answer after the retry**: the service desk phones these in person first thing.\n\n**Export** the report and keep it with the next day's job sheet."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start a survey campaign",
+      "text": "Telephony → Call Campaigns → New campaign. In Campaign details, name it after the booking date and choose the survey campaign type."
+    },
+    {
+      "name": "Choose the assistant and paste the opening",
+      "text": "In AI agent, pick the workshop assistant with voice calls on. Paste the First message and the Prompt, using Insert a contact field for each placeholder so the fields are recognised."
+    },
+    {
+      "name": "Write the consent and five questions",
+      "text": "In Survey questions, add the consent question first, then Q1 and Q2 as One of the options you write with their follow-ups, Q3 and Q5 as They say yes or no, and Q4 as Whatever they say. Turn Required off for Q4 only."
+    },
+    {
+      "name": "Load tomorrow's bookings",
+      "text": "In Segments, import a CSV or XLSX of tomorrow's bookings with phone, first name and the five booking columns, or pick a segment you keep for workshop customers.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the outbound line",
+      "text": "In Retry logic, set Max retry attempts to 1, retry on no answer, busy and failed with the delays shown, and tick all three Do not retry on reasons. In Outbound channel, pick your Twilio or SIP line and the Maximum parallel calls."
+    },
+    {
+      "name": "Schedule, test, launch",
+      "text": "Set the start date, calling hours and the garage's time zone. Place a test call to your own mobile with a sample booking to hear the read-out of the registration, then Launch.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the assistant move the booking during the call?",
+      "a": "It records what the customer asks for, a different drop-off time or the days that suit them, and the follow-up answer shows in the report. Your service desk moves the booking and confirms it."
+    },
+    {
+      "q": "What if a customer asks how much the service will cost?",
+      "a": "The prompt tells the assistant not to quote and to say the advisor confirms the price at drop-off, and that extra work is always priced and approved by phone first."
+    },
+    {
+      "q": "Why no upsell, like a free winter check, on this call?",
+      "a": "Adding an offer turns a reminder about the customer's own booking into a marketing call, which in many countries needs a different kind of consent. Run offers as a separate promotion campaign for customers whose consent covers them."
+    },
+    {
+      "q": "Can I hear the call before customers do?",
+      "a": "Yes. Place a test call before you launch; it uses the campaign's assistant, first message, survey questions and outbound number."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/auto-repair/ai-receptionist/",
+    "/industries/auto-repair/call-scoring/",
+    "/templates/voice-qa-scorecard/auto-service-advisor-calls/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "title": "Implications of Artificial Intelligence Technologies on Protecting Consumers from Unwanted Robocalls and Robotexts, Declaratory Ruling FCC 24-17 - Federal Communications Commission",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title47-vol3/xml/CFR-2024-title47-vol3-sec64-1200.xml",
+      "title": "47 CFR 64.1200 Delivery restrictions (2024 edition) - govinfo",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-survey-answers.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.survey: Ask a set of questions; answers are extracted per call into a report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message, Call languages override, Prompt (replaces the assistant's prompt; questions asked in order after it), Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts: {{token}} syntax; built-in firstName, lastName, name, email, phone; other tokens from contact custom fields",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-dispatcher.service.ts dialOne: a missing merge field no longer skips the contact; the token is blanked and the model told what it lacks; a first message using a missing field is dropped so the assistant opens the call itself",
+    "FE locales/en/telephony-campaigns-wizard.json editor.consent.*, editor.types.*, editor.followUp.*, editor.question.required*: consent required first, a refusal ends the call; One of the options you write / They say yes or no / Whatever they say; follow-up when they pick an option; Required",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: segments, CSV/XLSX import",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts, Retry on no answer / busy / failed with Retry after (min), Do not retry on declined / finished / asked not to be contacted again; FE Step5Retry.tsx delay 0-1440 min",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Outbound channel, Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json; BRIEF 4.7: schedule with calling hours per weekday and one time zone, test calls before Launch, outcome breakdown, survey answers per question, Export",
+    "FE locales/en/agents-voice.json sound.languagesHint: It answers in the language the caller speaks"
+  ],
+  "updated": "2026-12-10"
+}

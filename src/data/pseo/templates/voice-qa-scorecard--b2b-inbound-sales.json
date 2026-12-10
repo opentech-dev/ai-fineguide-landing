@@ -1,0 +1,114 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/b2b-inbound-sales",
+  "lang": "en",
+  "title": "B2B Inbound Sales Call Scorecard (Voice QA Template)",
+  "description": "A weighted scorecard for B2B inbound sales calls: needs first, qualification, quote rules, a Next step agreed outcome, call data and Needs attention tabs.",
+  "h1": "B2B inbound sales call scorecard",
+  "target_phrase": "b2b sales call scorecard",
+  "answer": "This scorecard rates incoming B2B sales calls out of 100: General rules on every call (identify the caller, ask about the need before pitching, make no unapproved commitments, agree a next step), qualification rules only when a new business calls, and quote rules only when the caller asks for a price. A Next step agreed outcome, four call data details and three Needs attention tabs complete it.",
+  "takeaways": [
+    "Points total 100; General rules carry 45, qualification 30, quotes 25.",
+    "Qualification and quote rules are scored only on calls they apply to.",
+    "The Next step agreed outcome shows why inbound calls did not turn into a quote, meeting or order.",
+    "A No next step agreed tab puts every inbound call that ended without a quote, meeting or order on top of the list."
+  ],
+  "sections": [
+    {
+      "h2": "The B2B inbound sales scorecard",
+      "md": "Copy this into Voice QA as described in the steps. Rule names and pass criteria are written so the AI can judge them from a transcript; points total 100.\n\n```yaml\ndepartment: Inbound sales\nscoring_type: Weighted Scoring        # each rule has its own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Greets with the company and own name\n        passes: Opens with \"[Company], [first name] speaking\" or close to it\n        type: Incoming\n        points: 5\n      - rule: Identifies the caller and their company\n        passes: Gets the caller's name, company and role before the end of the call\n        type: All Calls\n        points: 10\n      - rule: Asks about the need before pitching\n        passes: Asks at least one open question about what the caller wants to achieve before describing products\n        type: All Calls\n        points: 10\n      - rule: Makes no unapproved commitments\n        passes: Promises no price, discount, delivery date or payment terms beyond the current price list and policy\n        type: All Calls\n        points: 10\n      - rule: Agrees a next step and recaps it\n        passes: States what happens next, who does it and by when, and repeats it before ending\n        type: All Calls\n        points: 10\n\n  - name: Qualification\n    scored: Only on calls it applies to\n    what_it_covers: A business that does not buy from us yet asks about our products or services.\n    rules:\n      - rule: Asks about volume and frequency\n        passes: Asks how much the caller needs and how often\n        type: Incoming\n        points: 10\n      - rule: Asks about the timeline\n        passes: Asks when the caller needs the product or wants to decide\n        type: Incoming\n        points: 5\n      - rule: Finds the decision maker\n        passes: Asks who else decides and how the company approves new suppliers or purchases\n        type: Incoming\n        points: 10\n      - rule: Asks about the current solution\n        passes: Asks what the caller uses or buys today and what they would change\n        type: Incoming\n        points: 5\n\n  - name: Quote and pricing\n    scored: Only on calls it applies to\n    what_it_covers: The caller asks for a price, a quote or a price comparison.\n    rules:\n      - rule: Confirms the specification before pricing\n        passes: Confirms product, quantity, delivery location and any special requirement before giving or promising a price\n        type: Incoming\n        points: 10\n      - rule: States what the price includes\n        passes: Mentions delivery cost, minimum order and payment terms that apply to the price\n        type: Incoming\n        points: 10\n      - rule: Gives a date for the written quote\n        passes: Says when the written quote will arrive and to which email\n        type: Incoming\n        points: 5\n\noutcome:\n  name: Next step agreed\n  what_to_ask_of_each_call: What did the caller agree to as the next step?\n  answer: One of a few choices\n  choices: [Quote to send, Meeting or demo booked, Order placed, Passed to a partner, Not qualified, No next step]\n  counts_as_success: [Quote to send, Meeting or demo booked, Order placed]\n  when_it_is_not_a_success: [Product not a fit, Below minimum order, Outside delivery area, Price expectation, Just researching, Tied to current supplier]\n\ncall_data:\n  - name: company_size\n    type: One of a list\n    values: [1-10 staff, 11-50 staff, 51-250 staff, Over 250 staff, Not said]\n  - name: product_interest\n    type: Several from a list\n    values: [your product lines]\n  - name: buying_timeline\n    type: One of a list\n    values: [This month, This quarter, Later, Not said]\n  - name: competitor_named\n    type: Text\n    what_to_look_for: The supplier or product the caller uses or compares with, empty when none.\n\nneeds_attention_tabs:\n  - name: No next step agreed\n    list_a_call_when: Next step agreed is not a success\n    # next step: Call back today with a concrete proposal or a meeting slot.\n  - name: Commitment risk\n    list_a_call_when: \"Makes no unapproved commitments\" has 0 of 10 points\n    # next step: Check what was promised and confirm or correct it in writing today.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Review the call with the rep this week.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It fits any business whose sales team takes incoming calls from other businesses: a wholesaler or distributor, a manufacturer selling to trade buyers, a B2B service firm, or a software company whose website shows a sales number. The callers have found you already. What they need is a person who understands their problem quickly, gives a straight answer on price and terms, and agrees what happens next.\n\nThat is why the heaviest weight sits in **General**: identifying the caller and their company, asking about the need before describing products, not promising what the price list does not allow, and agreeing a next step. Those apply to every call. Qualification questions only make sense when a new business calls, and quote rules only when someone asks for a price, so both groups are scored **Only on calls it applies to**. The AI decides from each category's \"What it covers\" text, and a rule that does not apply is left out of the score, never counted as zero. A call from an existing customer who wants a price for a new item is judged on General and quote rules, not on qualification."
+    },
+    {
+      "h2": "Why does a commitment rule sit in General?",
+      "md": "In B2B sales, an unapproved promise made on the phone becomes the customer's expectation: a discount, a delivery date or 60-day payment terms the business does not offer. It creates disputes later and margin loss now. \"Makes no unapproved commitments\" is scored on every call, and the **Commitment risk** tab in **Needs attention** lists every call where it scored 0, with quotes from the transcript, so a manager can correct the promise in writing the same day.\n\nThe rule only works if the AI knows what \"approved\" means. Paste your current discount limits and standard terms into the rule's description, for example \"Standard terms: delivery in 3 working days, payment 30 days from invoice, no discount above 5% without manager approval.\""
+    },
+    {
+      "h2": "How do you adapt it to your sales team?",
+      "md": "- **Points**: keep the total at 100. A team that mostly takes quote calls can move 5 points from \"Asks about the current solution\" to \"Confirms the specification before pricing\".\n- **Fixed Scoring**: if you prefer each rule to count the same, choose Fixed Scoring (10 points each). You lose the weighting, so keep the Commitment risk tab.\n- **Product lines**: replace [your product lines] in product_interest with your real categories, so the call data shows which lines callers ask about most.\n- **Outbound calls**: rules here are typed Incoming or All Calls. If reps also call leads back, add a category \"Follow-up calls\" with rules of type **Outgoing**.\n- **Language**: rules can stay in English while calls are in another language; set the **Report language** under Processing to your manager's language. Reports can be written in 30 languages.\n- **Threshold**: start the Low score tab at 60, then move it to just below the team's average after a month."
+    },
+    {
+      "h2": "What does a scored call show, and what can follow it?",
+      "md": "Each call gets a transcript, sentiment, Pass, Partial or Fail on each rule that applied (N/A where one did not), quotes for each result, a conclusion and suggestions. The outcome, its reason and the four call data values appear on the call. Managers write coaching reviews with **Well done** and **To improve** notes, and reps read them under **My calls**. **Reports → Progress** shows \"Why calls were not Next step agreed\" with your reasons, and **Reports → Rules** shows the strongest and weakest rules.\n\nTwo workflows make the scores act:\n\n- **On call evaluated** → **If / else**: the outcome is Quote to send → **Create deal** linked to the caller → **Create task** \"Send quote\" due tomorrow for the rep.\n- The template **Coaching after a low-scoring call** (Workflows → Templates) opens a coaching task when a call scores under 60 or fails its \"Greeting\" rule. Change that rule name to \"Asks about the need before pitching\" before you turn it on.\n\nEach CRM contact's calls show their Voice QA score, so a buyer's record shows how their calls went."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Inbound sales department",
+      "text": "Go to Voice QA → Departments → Add Department. Enter Department Name \"Inbound sales\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the General rules",
+      "text": "Open the department → Scoring → Rules → General. Add the five General rules with New Rule, pasting the pass criteria and your discount limits into the description, with the type and points shown."
+    },
+    {
+      "name": "Add Qualification and Quote and pricing",
+      "text": "Use Add Category for each, paste the What it covers text, choose Only on calls it applies to, then add their rules and points."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, enter Next step agreed, the question, the six choices, the three successes and the reasons. Under Call data, add the four details with New detail."
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the three tabs with their conditions, and turn on Only quotes found in the transcript.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    },
+    {
+      "name": "Turn on processing and connect calls",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Connect your phone system through a Custom integration, record on Android with the recorder app, or upload calls under Calls → Upload to test.",
+      "screen": "media/screens/voiceqa-calls-list.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a short call with an existing customer still score 100?",
+      "a": "Yes. Qualification rules are left out when the caller already buys from you, so a call that passes General and, where asked, the quote rules scores 100."
+    },
+    {
+      "q": "How does the AI know a caller is a new business?",
+      "a": "It reads the Qualification category's What it covers text against the transcript. Write it in plain words, for example \"a business that does not buy from us yet\", and adjust it if calls are classified wrongly."
+    },
+    {
+      "q": "Can we score calls from mobile phones?",
+      "a": "Yes. Calls can come from the Android recorder app, from any phone system with an HTTP API through a Custom integration, or by manual upload."
+    },
+    {
+      "q": "Do the outcome reasons replace CRM lost reasons?",
+      "a": "No. Outcome reasons explain single calls; lost reasons explain closed deals. Used together, they show whether deals are lost at the first call or later."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/b2b-distributors/crm/",
+    "/industries/b2b-distributors/whatsapp-assistant/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/call-center-qa-checklist/",
+    "/blog/coach-call-center-agents-with-voice-qa/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-progress.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Fixed Scoring / Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; What it covers; Only on calls it applies to; not applying left out, never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; One of a list, Several from a list, Text",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs by score / rule points / outcome; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; reports in 30 languages",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions; contact's calls show Voice QA score",
+    "FE locales/en/voiceqa.json review.*, nav.myCalls: Well done, To improve, My calls",
+    "FE locales/en/voiceqa-reports.json: Progress 'Why calls were not', Rules strongest/weakest, By tag",
+    "BRIEF section 0: call sources Android recorder, Custom integration (HTTP API), manual upload",
+    "FE locales/en/workflows-elements.json: On call evaluated, If / else, Create deal, Create task",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score < 60 or failed Greeting"
+  ],
+  "updated": "2026-12-10"
+}

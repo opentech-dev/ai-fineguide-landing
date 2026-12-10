@@ -1,0 +1,156 @@
+{
+  "set": "industries",
+  "slug": "medical-clinics/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Medical Clinics: Phone Line Setup",
+  "description": "How an AI receptionist answers a medical clinic phone line: visit types, preparation, hours and insurers, with results and referrals passed to staff.",
+  "h1": "AI receptionist for medical clinics",
+  "target_phrase": "ai receptionist for medical clinics",
+  "answer": "An AI receptionist for a medical clinic picks up the phone line, answers questions about visit types, preparation, opening hours and accepted insurers from facts you load, and takes appointment requests as callback tasks. It never diagnoses or weighs up symptoms. Test results, referrals, sick notes and record questions go to staff by live transfer or a callback task, and callers describing an emergency are sent to the emergency number.",
+  "takeaways": [
+    "The morning rush of hours, preparation and insurer questions is answered from facts you load.",
+    "Results, referrals, sick notes and anything in a patient's record are transferred to staff or become a callback task.",
+    "Callers who describe an emergency hear your wording that sends them to the local emergency number.",
+    "Number Routing lets a results line, a main line and a branch line each ring the assistant you choose.",
+    "Staff calls that return callback requests are scored in Voice QA with their own rules."
+  ],
+  "sections": [
+    {
+      "h2": "What do callers ask a medical clinic's phone line?",
+      "md": "Sit beside a clinic receptionist between 8:00 and 9:30 and the same calls come round again and again. A typical list:\n\n- \"Is there any chance of an appointment with a doctor today?\"\n- \"Do I have to fast before my blood test tomorrow, and can I drink water?\"\n- \"Are my results back from last week's scan?\"\n- \"I need a sick note for my employer. Who do I speak to?\"\n- \"The hospital said you would send a referral to cardiology. Has it gone?\"\n- \"Do you see patients covered by [insurer], and do I pay on the day?\"\n- \"What time does the Saturday vaccination clinic start?\"\n- \"How long is a travel vaccine appointment, and should I bring my old vaccination card?\"\n- \"I'm calling for my dad. Can I book his diabetes review for him?\"\n- \"Can I see a female doctor for a smear test?\"\n- \"Is there a lift? My wife uses a wheelchair.\"\n- \"My chest feels tight and my left arm is numb. What should I do?\"\n\nHalf of these are information the clinic already publishes somewhere: hours, preparation sheets, insurers, access. A quarter are requests only staff can act on, because they touch a patient's own record. A few are emergencies that should never wait in a queue. The phone line needs to sort these three groups in the first few seconds."
+    },
+    {
+      "h2": "Which calls does the assistant answer, and which go to staff?",
+      "md": "**Answered from what you load.** Visit types and how long each takes, preparation instructions (fasting, a full bladder, what to bring), opening hours and holiday hours, the vaccination and walk-in sessions, accepted insurers and self-pay options, parking and step-free access, and how to register. The assistant gives these from your **Learning Context**: upload the preparation leaflets under **Documents**, add the clinic website under **Websites**, and put exact answers under **Questions and answers**.\n\n**Taken as a request for staff.** On a call, a request for an appointment is noted with the visit type, the patient's name, a callback number and the times that suit, and saved as a callback task in your CRM. Reception books it in the clinic's own diary and calls back. The same goes for anything that touches the patient's record: test results, referral letters, sick notes, repeat prescription queries and record corrections. The assistant says plainly that a member of staff handles these and will call back.\n\n**Never weighed up by the assistant.** It does not diagnose, does not judge how urgent a symptom is and does not suggest medicines. Put this in **Voice → Call settings → Instructions for calls**, which replaces the Persona instructions while the assistant is on a call:\n\n> You answer for [Clinic name]. Never say what a symptom might mean, never rate how urgent it is, never suggest a medicine or dose. If the caller describes something that sounds like an emergency, such as chest pain, signs of a stroke, severe bleeding or trouble breathing, tell them to hang up and call [emergency number] now. For results, referrals, sick notes, prescriptions or anything in their record, say a member of staff will handle it and take a callback request.\n\nUse your country's wording for the emergency line. In England, the NHS describes 999 as the number for life-threatening emergencies such as strokes and heart attacks, and says NHS 111 can check symptoms and tell people what to do when they are not sure (NHS, read 10 December 2026). Across the EU, the European Commission describes 112 as the single emergency number, free of charge from fixed and mobile phones (European Commission, read 10 December 2026)."
+    },
+    {
+      "h2": "How do you set up the Voice page for a clinic line?",
+      "md": "Open **Assistants → (your assistant) → Voice** and work down the page.\n\n- **Answer voice calls** on. Under **Phone numbers** you see the lines that ring this assistant. Assign them in **Telephony → Number Routing**: a clinic with two sites can send each site's number to its own assistant, each with its own hours and preparation sheets, and keep a separate \"results and admin\" number on an assistant whose only job is to take callback requests.\n- **Voice and language**: a calm, clear voice suits a clinic. Add the languages your patients speak; it answers in the language the caller speaks. **Greet returning callers by name** works for numbers saved in Contacts, which helps carers who call for a relative often.\n- **Greeting**: say the clinic name and the emergency line first. \"[Clinic name], this is the automated assistant. If this is an emergency, please hang up and call [emergency number]. How can I help?\"\n- **Answering hours**: many clinics choose **On a schedule** from 7:30 to 18:30 so the assistant takes the early queue. For **Outside these hours**, **Forward to another number** sends evening callers straight to an out-of-hours service; **Play a message, then take a callback request** suits clinics without one.\n- **Transfer to a person**: **Transfer the call to your team** with the reception **Team number**, **When**: **Only during team hours**, and **Also take callback requests**, so a caller who needs staff while the desk is closed leaves a request instead.\n- **Longest call**: keep it short; most information calls end in two or three minutes.\n\nCalls arrive over the clinic's existing Twilio account or SIP trunk, so the published number stays the same."
+    },
+    {
+      "h2": "Which questions and answers suit a clinic phone line?",
+      "md": "Short spoken answers work best. Add these under **Learning Context → Questions and answers** and fill in the [brackets]:\n\n1. **Q:** Do I need to fast before a blood test? **A:** Only for some tests. Your doctor or the form will say \"fasting\". If it does, nothing to eat for [10–12] hours before; water is fine. Bring the form with you.\n2. **Q:** When can I phone for results? **A:** A member of staff calls you or messages you once the doctor has reviewed them. If you have not heard after [7] working days, I can take a request for staff to call you back.\n3. **Q:** How do I get a sick note? **A:** Sick notes are issued by a doctor after an assessment. I can pass your request to the team, who will call you back about it.\n4. **Q:** Can I book for someone else? **A:** Yes, if they have agreed to it. Have their full name and date of birth ready; the team confirms the booking with you.\n5. **Q:** How long is a travel vaccine appointment? **A:** About [20] minutes. Book at least [6] weeks before you travel and bring any vaccination record you have.\n6. **Q:** Which insurers do you accept? **A:** We see patients covered by [list]. For other plans, the visit is self-pay at [reception price list link].\n7. **Q:** Can I ask for a female clinician? **A:** Yes. Say so when you book, and the team will match you with [a female doctor or nurse] where one is available.\n\nThe complete set for chat and phone, with the persona text and the details to collect from each conversation, is in the [medical clinic assistant starter](/templates/assistant-starter/medical-clinic/)."
+    },
+    {
+      "h2": "How should staff callback calls be scored?",
+      "md": "Every callback task the assistant creates ends with a person calling the patient. Those calls carry the clinic's real risk: talking about results to the wrong person, promising a referral that was never sent, or leaving the patient without a next step. Score them as their own call type.\n\nIn **Voice QA → Departments**, add a department for reception, choose **Weighted Scoring**, and open **Scoring → Rules**. Create a category such as \"Callback calls\", describe in \"What it covers\" a call where staff phone a patient back about a request they left, and set it to **Only on calls it applies to**, with the rule type **Outgoing**. The example rules in the table total 100 points. For the booking calls the line itself receives, use the [medical appointment line scorecard](/templates/voice-qa-scorecard/medical-appointment-line/)."
+    },
+    {
+      "h2": "What workflow sends each callback task to the right person?",
+      "md": "Every callback task lands on the default board. A clinic usually wants results questions with the nurses, paperwork with the admin team and bookings with reception. Build it in **Workflows → Yours → New workflow**:\n\n- Trigger: **On a record changing** (Which record: A task; Fire when the record is created)\n- → **Split path**, checked top to bottom:\n  - path \"Results\": the task notes contain \"result\", \"scan\" or \"blood test\" → **Notify** the nurse lead\n  - path \"Paperwork\": the notes contain \"referral\", \"sick note\" or \"letter\" → **Notify** the admin lead\n- Tasks that match neither path stay on the reception board as they are.\n\nIf your phone system's calls are also transcribed in Voice QA, the ready-made template **Call summary on the contact** (Workflows → Templates → Use this template) writes an 80-word summary of each call on the patient's contact and, when staff promised to ring back on a date, makes a task due that day. Open **Tests** before turning either one on: a test runs the steps on a real record without writing anything."
+    },
+    {
+      "h2": "Which numbers show the phone line is working?",
+      "md": "- **Callback tasks per day and per type**, and how many were closed the same working day: **CRM → Tasks**, filtered by board.\n- **Share of calls the assistant finished without a callback**: compare calls answered with callback tasks created on the same day.\n- **What callers wanted**: the intents and sentiment on the assistant's **Analytics** page. A rise in \"results\" intents often means a lab backlog.\n- **Callback call quality**: average score and the weakest rule in **Voice QA → Reports → Rules**.\n- **Callbacks that ended without a next step**: set an **Outcome** such as \"Request resolved on this call\" and read \"Why calls were not …\" in **Reports → Progress**."
+    },
+    {
+      "h2": "What does a Monday look like on an AI-answered clinic line?",
+      "md": "An illustration for a four-doctor clinic, not measured data:\n\n- **07:30–08:30**: 41 calls before the desk opens. 22 are hours, fasting and vaccine-clinic questions, finished by the assistant. 13 are appointment requests, saved as callback tasks with the visit type and best times. 5 are about results or sick notes and go onto the admin path. One caller describes crushing chest pain and is told to hang up and call the emergency number.\n- **08:30**: two receptionists open **CRM → Tasks** and work the booking requests in order; the nurse lead already has a notification for the results questions.\n- **08:30–12:00**: the assistant still picks up first. 9 callers ask for a person and are transferred to the team number.\n- **18:30 onward**: calls forward to the out-of-hours service, as set under **Outside these hours**.\n- **Tuesday morning**: Voice QA has scored Monday's callback calls. One receptionist discussed a result before confirming the date of birth; the coaching note reaches her under **My calls**."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for staff calls returning a callback request (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Says who is calling and why",
+        "Gives own name, the clinic's name and refers to the request the patient left",
+        "10"
+      ],
+      [
+        "Confirms identity before any detail",
+        "Checks full name and date of birth before mentioning results, letters or appointments",
+        "25"
+      ],
+      [
+        "Speaks only to the patient or an agreed contact",
+        "If someone else answers, leaves no clinical detail and asks for a good time to call back",
+        "15"
+      ],
+      [
+        "Passes on only what the clinician approved",
+        "Reads the clinician's message about results; no own interpretation",
+        "20"
+      ],
+      [
+        "Agrees a concrete next step",
+        "Books the follow-up, confirms the referral or sick note date, or says who will call next and when",
+        "20"
+      ],
+      [
+        "Recaps and checks understanding",
+        "Repeats the next step and asks if anything is unclear",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the AI book the appointment while the patient is on the phone?",
+      "a": "On calls it takes the request (visit type, patient, callback number and preferred times) as a callback task, and reception books it in your diary. In the web chat or on WhatsApp, the assistant can check free slots in your practice system through an assistant action when that system has an API."
+    },
+    {
+      "q": "What if a caller describes serious symptoms?",
+      "a": "The assistant does not assess them. Your Instructions for calls tell it to send anyone describing an emergency to the local emergency number at once, and to pass anything else about symptoms to staff."
+    },
+    {
+      "q": "Will it read out test results?",
+      "a": "No. Results, referrals, sick notes and anything in a patient's record go to staff, through a live transfer during team hours or a callback task when the desk is closed."
+    },
+    {
+      "q": "Can each of our sites have its own hours?",
+      "a": "Yes. In Telephony → Number Routing, send each site's number to its own assistant, and set Answering hours and team hours on each assistant's Voice page."
+    },
+    {
+      "q": "Do patients who speak other languages get help?",
+      "a": "Add their languages on the Voice page. The assistant answers in the language the caller speaks, and AI phone calls work in 14 languages."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/industries/clinics/",
+    "/templates/assistant-starter/medical-clinic/",
+    "/templates/voice-qa-scorecard/medical-appointment-line/",
+    "/templates/call-script/clinic-appointment-confirmation/",
+    "/industries/medical-clinics/call-scoring/",
+    "/blog/ai-phone-assistant-for-small-business/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/",
+      "title": "When to call 999 - NHS",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/112",
+      "title": "112: the European emergency number - European Commission",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json page.*, numbers.*: Answer voice calls; Phone numbers assigned in Telephony",
+    "FE locales/en/telephony.json routing.*; FEAT \"Call center and telecom\": Number Routing sends each number to the assistant you choose; Twilio, SIP",
+    "FE locales/en/agents-voice.json sound.*: Voice, Languages (answers in the language the caller speaks), Greeting, Greet returning callers by name when number saved in Contacts",
+    "FE locales/en/agents-voice.json answering.*: Always / On a schedule; Outside these hours: Play a message, then take a callback request / Let it ring / Forward to another number",
+    "FE locales/en/agents-voice.json handoff.*: Transfer the call to your team, Team number, When: Only during team hours, Also take callback requests (task in your CRM)",
+    "FE locales/en/agents-voice.json callSettings.*: Instructions for calls used instead of Persona instructions on calls; Longest call",
+    "FE locales/en/agents-context.json tabs.*, faq.*: Documents, Websites, Questions and answers",
+    "FE modules/agents/actions/ActionsPage.tsx: actions call your systems during a chat (check a slot)",
+    "FEAT; CLIN sources: AI phone calls in 14 languages",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.* (A task, Fire when the record is created), split.* (paths checked top to bottom, each needs a rule), notify.*",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, Summarize 80 words, Extract callbackDate, Add a comment, Create task due that day",
+    "API templates stickyNotes: Tests run steps on a real record without writing anything",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*: Weighted scoring, Only on calls it applies to, rule type Outgoing, Outcome reasons",
+    "FE locales/en/voiceqa-reports.json; voiceqa.json review.*, nav.myCalls: Reports Rules / Progress, coaching under My calls",
+    "FEAT \"Team, handoff, analytics\": assistant Analytics intents and sentiment"
+  ],
+  "updated": "2026-12-10"
+}

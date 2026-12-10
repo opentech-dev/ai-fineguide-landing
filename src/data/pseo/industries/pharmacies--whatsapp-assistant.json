@@ -1,0 +1,143 @@
+{
+  "set": "industries",
+  "slug": "pharmacies/whatsapp-assistant",
+  "lang": "en",
+  "title": "WhatsApp Assistant for Pharmacies: Refills and Stock",
+  "description": "A WhatsApp assistant for pharmacies: prescription-ready messages, stock and delivery answers, and dosing or symptom questions handed to the pharmacist.",
+  "h1": "WhatsApp assistant for pharmacies",
+  "target_phrase": "whatsapp assistant for pharmacies",
+  "answer": "A WhatsApp assistant for a pharmacy answers practical questions on your existing WhatsApp Business number: whether a prescription is ready, stock, delivery days, opening hours and who may collect, using facts you load and your pharmacy system through an action. It never gives dosing or medical advice: questions about doses, side effects, interactions or symptoms go to the pharmacist in the same chat.",
+  "takeaways": [
+    "Answers prescription status, stock, delivery and opening-hours questions on your WhatsApp Business number.",
+    "Doses, side effects, interactions and symptoms go to the pharmacist through Human Handoff.",
+    "'Prescription ready' messages go out as WhatsApp templates from a workflow your pharmacy system can start.",
+    "Counter staff keep using WhatsApp on the shop phone."
+  ],
+  "sections": [
+    {
+      "h2": "What do customers ask a pharmacy on WhatsApp?",
+      "md": "A community pharmacy's WhatsApp fills up with the same handful of practical questions, usually while the counter is busy:\n\n- \"Is my repeat prescription ready to collect yet?\"\n- \"Do you have [brand] nasal spray in stock, or should I go elsewhere?\"\n- \"Can you deliver my blister packs on Thursday instead of Friday?\"\n- \"What time do you close on Sunday?\"\n- \"My GP says she sent the prescription this morning. Have you got it?\"\n- \"Can my husband collect my prescription for me?\"\n- \"Do you do flu jabs, and do I need to book?\"\n- \"Can I take ibuprofen with my blood pressure tablets?\"\n- \"My daughter has had earache for two days. Can you see her today?\"\n- \"I think I've got a urine infection. Can the pharmacist help?\"\n- \"Do you sell travel-size sun cream and mosquito repellent?\"\n\nThe first half is logistics. The last questions are clinical, and in every country they belong to a pharmacist, not to an assistant and not to a counter assistant reading from a script."
+    },
+    {
+      "h2": "Which messages does the assistant answer, and which go to the pharmacist?",
+      "md": "**The assistant answers** practical questions from what you load: opening hours (including bank holidays), services and whether they need booking, delivery areas and days, who may collect a prescription for someone else, how repeat prescriptions reach you, and what to bring for a vaccination. Stock and prescription status come from your pharmacy system: connect it as an **assistant action** when it has an API (or through n8n), and the assistant can check during the chat whether an item is in stock or a prescription has been dispensed.\n\n**It never gives dosing or medical advice.** Set **Features → What it answers** to **Only what it has learned**, and write a fixed **Reply to other questions**. In **Assistant Persona → Custom instructions**, add a line such as:\n\n> Never advise on doses, side effects, interactions, pregnancy, children's medicines or symptoms. For any of these, say the pharmacist will reply in this chat, and hand over.\n\n**The pharmacist takes the clinical ones.** In **Human Handoff**, turn on **Hand chats to your team** and describe **Your own reasons**:\n\n> Hand over when the customer asks about a dose, a side effect, taking two medicines together, a medicine during pregnancy or breastfeeding, a medicine for a child, or describes symptoms; when they ask about an emergency supply; or when they are upset about a missing or wrong item.\n\nSet **Message when handing over to a person**: \"I've passed this to our pharmacist, who will reply here. If you feel very unwell, call [emergency number].\" It is sent once on WhatsApp, and the chat waits in **Messages → Conversations** for the pharmacist, who can add an internal note with an @-mention for the dispensary team.\n\nIn England, the NHS Pharmacy First service lets community pharmacies complete care for 7 common conditions: sinusitis (12 and over), sore throat (5 and over), acute otitis media (1 to 17), infected insect bites and impetigo (1 and over), shingles (18 and over), and uncomplicated urinary tract infections in women aged 16 to 64. For these, people can contact or walk into the pharmacy without a referral (NHS England, read 10 December 2026). Messages about these conditions are exactly the kind the assistant should hand straight to the pharmacist. Check the services and rules in your own country and write them into the handoff reasons."
+    },
+    {
+      "h2": "How does the assistant work on the pharmacy's own WhatsApp number?",
+      "md": "Connect WhatsApp under **Advanced → Connect Apps**. On a **WhatsApp Business app** number, the assistant answers while the app keeps working on the counter phone, so staff still see every chat. When connecting, chats from the last six months and your contacts can be brought in, so regular customers' threads keep their history.\n\nTwo more settings shape the WhatsApp experience:\n\n- **Features → Chat hours → Message outside working hours**: sent once to anyone who writes while you are closed. \"We're closed and open at 8:30. For urgent help with medicines out of hours, call [out-of-hours service].\"\n- **Human Handoff → When the assistant answers again**: by default the assistant takes a chat back after 20 minutes in which nobody writes. For pharmacist chats, consider **Never**, so a clinical conversation is not picked up again by the assistant."
+    },
+    {
+      "h2": "Which questions and answers should a pharmacy load?",
+      "md": "Add these under **Learning Context → Questions and answers**. Replace the [brackets] with your pharmacy's facts.\n\n1. **Q:** How long does a repeat prescription take? **A:** Once your GP has sent it, it is usually ready in [2 working days]. We message you here when it is ready to collect.\n2. **Q:** Can someone else collect my prescription? **A:** Yes. They should give your name, address and date of birth. [Controlled medicines need the collector's ID.]\n3. **Q:** Do you deliver? **A:** We deliver to [areas] on [days]. Tell us your address and a phone number, and we confirm the day here.\n4. **Q:** Do I need to book a flu vaccination? **A:** [Walk-ins are welcome on [days]; for a set time, book at [link].]\n5. **Q:** What are your Sunday and bank holiday hours? **A:** Sunday [hours]. Bank holidays: [hours or \"closed\"], listed at [link].\n6. **Q:** Can I order something you don't stock? **A:** Most items can be ordered for collection [the next working day]. Tell us the product name and size.\n7. **Q:** How do I nominate you as my pharmacy? **A:** [Ask your GP practice, or update it in your health app.] Then your prescriptions come to us automatically.\n8. **Q:** Can I return medicines I no longer need? **A:** Yes, bring them to the counter and we dispose of them. Please do not put them in household waste."
+    },
+    {
+      "h2": "How do you send 'prescription ready' messages on WhatsApp?",
+      "md": "A business-started WhatsApp message must use an approved template. The **Send WhatsApp template** workflow step (From, Template, To) sends one; the trigger can come straight from your pharmacy system:\n\n- **On a post to this workflow**: your pharmacy system (or an n8n flow) posts the patient's phone number and the status when an item is dispensed\n- → **Find contact** (Look up by phone)\n- → **If / else**: contact found\n- → yes: **Send WhatsApp template**: From your pharmacy number, Template \"prescription_ready\", To the contact\n- → no: **Create contact**, then send the template\n\nA second workflow can collect stock requests. Add a Session Variable **request_type** (One of a list: Prescription status, Stock check, Delivery, Opening hours, Pharmacist question, Other) and **medicine_name** (Text). Then **On collected info updated** → **If / else** (request_type is Stock check) → **Create task** \"Check stock: [medicine]\" on the dispensary board, due in 1 hour → **Notify** the counter lead."
+    },
+    {
+      "h2": "Which call rules fit the pharmacy's follow-up calls?",
+      "md": "Some WhatsApp chats end with a phone call: a delivery that went wrong, a missing item, an order for something not in stock. If those calls are recorded, Voice QA can score them. In **Voice QA → Departments**, add a \"Counter and delivery\" department, choose **Weighted Scoring**, and add the rules in the table to **Scoring → Rules**. Keep the clinical rule in **General**, so it is scored on every call."
+    },
+    {
+      "h2": "What should a pharmacy measure on WhatsApp?",
+      "md": "- **Chats handed to the pharmacist** as a share of all chats, and their waiting time: **Messages → Conversations**.\n- **What people ask about**: the intents on the assistant's **Analytics** page; a jump in \"stock\" questions often means a supply problem.\n- **'Prescription ready' messages sent**: the workflow's **Runs** tab.\n- **Quality rating and daily limit** of the number: the WhatsApp card in **Connect Apps**. Low quality means customers are blocking or reporting messages.\n- **Answer quality**: satisfaction and sentiment on the **Analytics** page."
+    },
+    {
+      "h2": "What does a day look like for a pharmacy using WhatsApp?",
+      "md": "An illustration for one high-street pharmacy, not measured data:\n\n- **08:00–09:00**: 22 messages before and just after opening. 12 are \"is my prescription ready?\", answered through the pharmacy-system action. 4 are opening hours and delivery questions.\n- **10:30**: someone asks whether they can take an antihistamine with their new antidepressant. The chat matches the handoff reasons; the pharmacist replies between two consultations.\n- **13:00**: the dispensing system posts 35 completed items; 35 \"prescription ready\" templates go out.\n- **16:00**: a parent describes a 6-year-old's earache. The assistant hands over; the pharmacist checks whether it fits the local service and invites them in.\n- **19:30–22:00**: 9 messages after closing get the outside-hours message once each, and the assistant still answers the hours and delivery questions."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for counter and delivery follow-up calls",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the customer",
+        "Staff checks name and address or date of birth before discussing an order",
+        "15"
+      ],
+      [
+        "Names the item and quantity",
+        "Staff states exactly which item is missing or delayed",
+        "15"
+      ],
+      [
+        "Gives a firm date",
+        "Staff gives a delivery or collection day, not 'soon'",
+        "20"
+      ],
+      [
+        "Offers an alternative",
+        "When an item is out of stock, staff offers to order it or names another branch",
+        "15"
+      ],
+      [
+        "Refers clinical questions",
+        "Any question on dose, side effects or symptoms is passed to the pharmacist (General category)",
+        "25"
+      ],
+      [
+        "Confirms on WhatsApp",
+        "Staff says the confirmation will follow in the WhatsApp chat",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the assistant tell a customer their prescription is ready?",
+      "a": "Yes, when your pharmacy system is connected as an assistant action, or by sending a WhatsApp template from a workflow when the system reports an item as dispensed."
+    },
+    {
+      "q": "What stops it from answering a medicine question?",
+      "a": "Three settings together: What it answers set to Only what it has learned with a fixed reply, a Custom instruction never to advise on doses or symptoms, and Human Handoff reasons that pass those questions to the pharmacist."
+    },
+    {
+      "q": "Can counter staff still use WhatsApp on the shop phone?",
+      "a": "Yes. On a WhatsApp Business app number the app keeps working on your phone while the assistant answers."
+    },
+    {
+      "q": "Does it answer in other languages?",
+      "a": "Yes, it replies in the language the customer writes in, which helps in areas where many customers do not speak the local language."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/industries/clinics/",
+    "/industries/pharmacies/website-chatbot/",
+    "/blog/whatsapp-business-app-coexistence-ai/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/blog/human-handoff-ai-to-live-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.england.nhs.uk/primary-care/pharmacy/pharmacy-services/pharmacy-first/",
+      "title": "Pharmacy First - NHS England",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/assistant-actions.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-features.json scope.*: What it answers: Only what it has learned + Reply to other questions",
+    "FE locales/en/agents.json persona.instructions.*: Custom instructions",
+    "FE locales/en/agents.json handoff.*: Your own reasons, Message when handing over (sent once on WhatsApp), When the assistant answers again (20 min default, Never)",
+    "FE locales/en/agents-features.json hours.outsideLabel: Message outside working hours on WhatsApp",
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp, whatsapp.sync.*, whatsapp.chips.*: coexistence, six months of chats, quality rating and daily limit",
+    "FE modules/agents/actions/ActionsPage.tsx: assistant actions, From a cURL command / Connect n8n / New action",
+    "FE locales/en/workflows-elements.json: On a post to this workflow, Find contact (Look up by), If / else, Create contact, Create task, Notify, On collected info updated",
+    "FE locales/en/workflows-elements.json sendWhatsapp.*; API send-whatsapp-template.handler.ts: Send WhatsApp template (From, Template, To)",
+    "FE locales/en/agents-variables.json: Session Variable types One of a list, Text",
+    "FEAT; FE locales/en/messages-settings.json: Messages -> Conversations, internal notes with @-mentions",
+    "FE locales/en/voiceqa-departments.json rules.*: General category on every call, Weighted",
+    "FEAT 'Team, handoff, analytics': Analytics satisfaction, sentiment, intents",
+    "FEAT: the assistant replies in the visitor's language"
+  ],
+  "updated": "2026-12-10"
+}

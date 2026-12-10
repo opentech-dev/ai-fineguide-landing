@@ -1,0 +1,170 @@
+{
+  "set": "industries",
+  "slug": "banks-lenders/call-scoring",
+  "lang": "en",
+  "title": "Call Scoring for Banks and Lenders: Voice QA Setup",
+  "description": "How banks and lenders score service, lending and collection calls: identity checks, spoken disputes, loan enquiries and a weekly coaching rhythm.",
+  "h1": "Call scoring for banks and lenders",
+  "target_phrase": "call scoring for banks and lenders",
+  "answer": "Call scoring for a bank or lender means each recorded call from the service line, lending desk and collections team is transcribed and scored against written rules: identity checked before account details, disputes recognised and logged, loan costs quoted only from published terms, a clear next step. Voice QA scores each department with its own rules, outcome and call data, and lists the calls a manager must hear today.",
+  "takeaways": [
+    "Give the service line, the lending desk and collections their own Voice QA department, rules and outcome.",
+    "Identity checks and recognising a spoken dispute belong in General, scored on every call.",
+    "Loan enquiry calls get an outcome such as Application started, with the reasons calls did not get there.",
+    "Needs attention lists the day's calls where a dispute was raised and nobody logged it.",
+    "Coaching notes reach each agent under My calls; managers read the weakest rules in Reports."
+  ],
+  "sections": [
+    {
+      "h2": "Which calls at a bank or lender are worth scoring?",
+      "md": "A retail bank, a savings institution or a consumer lender takes three kinds of calls that carry very different risks:\n\n- **Service line**: cards, payments, online banking access, statements, fees.\n- **Lending desk**: new mortgage, car loan or personal loan enquiries, and existing borrowers asking about their terms.\n- **Collections and payment support**: customers who are behind, or calls placed to them.\n\nWhat callers say on those lines repeats week after week:\n\n- \"There's a payment on my card I didn't make.\"\n- \"My card got declined abroad. Is it blocked?\"\n- \"I'm locked out of the app after three tries.\"\n- \"Why was I charged an overdraft fee when the money came in the same day?\"\n- \"What rate would I get on a 15,000 car loan over five years?\"\n- \"Can I pay off my loan early, and is there a fee?\"\n- \"I lost my job. Can I pause my payments for a couple of months?\"\n- \"How long does a mortgage decision take, and what documents do you need?\"\n- \"Somebody called me saying they were from your fraud team. Was that you?\"\n- \"I want to make a complaint about how my account was closed.\"\n- \"Can my daughter talk to you on my behalf?\"\n- \"Stop calling me at work.\"\n\nA supervisor listening to a few calls a week hears a sliver of this. Scoring every call shows which agents skip the identity check, which ones miss a dispute hidden in a complaint about fees, and which loan enquiries ended without an application."
+    },
+    {
+      "h2": "How do you split a bank's calls into Voice QA departments?",
+      "md": "In **Voice QA → Departments → Add Department**, create one department per team and choose **Weighted Scoring** for each, so a rule can count more than another (one worth 20 counts twice as much as one worth 10):\n\n1. **Service line**: inbound calls to the main number.\n2. **Lending**: loan and mortgage enquiries, inbound and outbound.\n3. **Payment support**: arrears and collections calls.\n\nInside each department, **Scoring → Rules** holds the rules in categories. **General** is scored on every call. A custom category set to **Only on calls it applies to** is judged against its \"What it covers\" text, so a \"Disputed transaction\" category is only scored on calls about a payment the customer does not recognise. A rule that does not apply is left out of the score, never counted as zero.\n\nUnder **Processing**, turn on **Score new calls** and **Transcribe new calls** and set the **Report language** your supervisors read. Under **Settings → Excluded numbers**, switch off branch-to-branch lines and the numbers of your card processor's operations desk: calls from a switched-off number are hidden and never scored or transcribed.\n\nCalls arrive from your phone system through **Custom integration** (any phone system with an HTTP API) or by upload under **Calls**. Each customer's calls then show their Voice QA score on their CRM contact."
+    },
+    {
+      "h2": "What should every bank call be scored on?",
+      "md": "Put these in **General** for every department, with your own wording and points:\n\n- **Verifies identity before account details**: the agent completes your verification steps before confirming a balance, a transaction or an address.\n- **Asks only for what the procedure allows**: the agent never asks for a full PIN, a full password or a one-time passcode read back over the phone, if your procedure forbids it.\n- **Recognises a dispute or complaint**: when the customer says a charge is wrong or says they are unhappy, the agent names it and logs it, even when the customer never says the word \"dispute\".\n- **States the next step and the timeline**: the customer knows what happens next and when.\n- **Recap**: the agent repeats what was agreed before closing.\n\nThe dispute rule matters more than it looks. Under the US Electronic Fund Transfer rules (Regulation E, 12 CFR 1005.11), the error procedures apply to \"any oral or written notice of error from the consumer\", and the institution must determine whether an error occurred within 10 business days of receiving the notice, or take up to 45 days if it provisionally puts the disputed amount back into the account (CFPB, read 10 December 2026). A phone call can therefore start the clock. Check the equivalent rule in your own country and write your procedure into the rule's pass criteria. The full set for service desks is in the [bank customer service scorecard](/templates/voice-qa-scorecard/bank-customer-service/)."
+    },
+    {
+      "h2": "Which outcome and call data fit the lending desk?",
+      "md": "On the lending desk, the question is whether an enquiry moved forward. Under **Scoring → Outcome**, turn on **Count an outcome on each call**:\n\n- **Name**: Application started\n- **What to ask of each call**: \"Did the caller start an application, book an appointment with a loan officer, or agree to send documents on this call?\"\n- **The answer**: One of a few choices: Application started, Appointment booked, Documents to follow, No next step\n- **Counts as a success**: Application started, Appointment booked\n- **When it is not a success**: Rate too high, Not eligible, Comparing lenders, Needs to talk to partner, Wanted a decision on the call\n\n**Reports → Progress → Why calls were not Application started** then counts lost enquiries by reason. A month where \"Wanted a decision on the call\" leads is a sign the website promises faster answers than the desk can give.\n\nUnder **Call data**, add details the AI picks out of each call. Workflows can act on each value:\n\n- `loan_type` (One of a list): Mortgage, Car loan, Personal loan, Card account, Overdraft\n- `amount_asked` (Number): the amount the caller mentions\n- `existing_customer` (Yes or no)\n- `dispute_raised` (Yes or no): on the service line, whether the caller reported a transaction they did not make or recognise\n\nThe table below gives example rules for lending enquiry calls."
+    },
+    {
+      "h2": "How are collection calls scored differently?",
+      "md": "Payment support calls need a separate department because the rules protect the customer, not the sale. Typical rules: the agent says who is calling and why at the start, offers the arrangements your policy allows, asks about hardship without pressure, records a request to stop calling or to call at other times, and never threatens anything your policy does not allow.\n\nIn the US, Regulation F presumes a debt collector complies with the call-frequency limit if it does not place a call more than seven times within seven consecutive days, nor within seven consecutive days after a telephone conversation about that debt (12 CFR 1006.14, CFPB, read 10 December 2026). Whether and how that applies to your own collections depends on who places the calls; check with your counsel. A rule such as \"Logs every contact attempt\" lets Voice QA show when the log and the calls do not match.\n\nA ready set of rules, an outcome and Needs attention tabs for this team is in the [debt collection call scorecard](/templates/voice-qa-scorecard/debt-collection-calls/)."
+    },
+    {
+      "h2": "What should Needs attention list each morning?",
+      "md": "**Needs attention** is the list Reports shows a manager each day, one tab per list you set up under **Scoring → Needs attention**. Turn on **Only quotes found in the transcript**, so a quote appears only when it is found word for word in the call. Three tabs work for most banks:\n\n- **Dispute not logged**: \"Recognises a dispute or complaint\" has 0 of its points; the call shows `dispute_raised` beside it. Next step: \"Open the dispute today and call the customer back with the reference.\"\n- **Identity step missed**: \"Verifies identity before account details\" scored 0. Next step: \"Listen to the call with the agent before their next shift.\"\n- **Lost loan enquiry**: Application started is not a success and the reason is Wanted a decision on the call. Next step: \"Loan officer calls back with a realistic timeline.\"\n\nEach call opened from a tab shows its call data and the rules it lost points on, with a quote."
+    },
+    {
+      "h2": "Which workflows follow up a scored call?",
+      "md": "Two real templates under **Workflows → Templates** fit a bank, each copied as a draft with **Use this template**:\n\n- **Coaching after a low-scoring call** runs **On call evaluated**. It checks whether the call scored under 60 or failed the \"Greeting\" rule, and if so creates a task \"Review the call with\" the agent, due in 2 days, with the evaluation's conclusion, and sends a **Notify**. Change \"Greeting\" to \"Verifies identity before account details\" and give the task to your QA lead.\n- **Call summary on the contact** runs **On call transcribed**: for a call linked to a contact it writes an 80-word summary on the contact and, when a callback date was promised, creates a task due that day.\n\nA third workflow is worth building for disputes: **On call evaluated** → **If / else** on the `dispute_raised` call data → yes: **Create task** (Task \"Open dispute for the caller\", Due today, Board: your disputes board, Priority: high) → **Notify** the disputes lead. Run it from **Tests** on a real call first: a test runs the steps without writing anything."
+    },
+    {
+      "h2": "Which numbers should a contact centre manager at a bank read?",
+      "md": "- **Average score per department and per agent**: the department's **Insights → Overview**, and the **Staff** list with \"Scoring under 60\".\n- **Weakest rules**: **Reports → Rules** (Strongest rules / Weakest rules), and the coaching panel \"Work on these first\" for each agent.\n- **Identity checks across the floor**: **Reports → Overview**, \"Staff by rule\", one column per rule.\n- **Lending conversion**: **Reports → Progress**, \"How calls ended\" and \"Why calls were not Application started\".\n- **What moved this month**: **Reports → Progress → What moved**, after a training session or a script change.\n- **Disputes raised by phone**: count of calls with `dispute_raised` Yes, compared with disputes your team opened."
+    },
+    {
+      "h2": "What does a week of scored calls look like at a lender?",
+      "md": "An illustration for a regional lender with a 12-person service line, 4 loan officers and 3 payment-support agents, not real data:\n\n- **Monday**: 610 calls scored over the weekend and Monday morning. The service line averages 81; one new agent sits at 58.\n- **Monday 09:15**: \"Dispute not logged\" holds 3 calls. In each, a customer complained about a fee and then mentioned a card payment they did not recognise. Disputes are opened and the customers called back by noon.\n- **Tuesday**: the lending desk shows 46 enquiries, 17 Application started, 9 Appointment booked. Eleven of the rest give \"Rate too high\".\n- **Wednesday**: \"Staff by rule\" shows two agents who confirm the address before verification. Both get a **To improve** note with the quote, which they read under **My calls**.\n- **Friday**: the coaching workflow has created 7 review tasks; 6 are closed, and \"What moved\" shows the identity rule up on the service line."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for lending enquiry calls (Weighted, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Finds out what the loan is for",
+        "Agent asks the purpose, the amount and the term the caller has in mind",
+        "10"
+      ],
+      [
+        "Checks whether they are an existing customer",
+        "Agent asks, and uses the customer's existing details after verification",
+        "5"
+      ],
+      [
+        "Quotes only published rates",
+        "Any rate given is a published rate or range, said with its annual percentage rate and the conditions",
+        "20"
+      ],
+      [
+        "Promises no approval",
+        "Agent does not say or suggest the loan will be approved before an application is assessed",
+        "20"
+      ],
+      [
+        "Explains what the application needs",
+        "Agent lists the documents and checks needed, including any check of the caller's borrowing history",
+        "15"
+      ],
+      [
+        "Mentions early repayment terms when asked",
+        "If the caller asks about paying off early, the agent gives the fee or says there is none",
+        "10"
+      ],
+      [
+        "Agrees a next step",
+        "Application started, appointment booked or documents agreed, with a date",
+        "15"
+      ],
+      [
+        "Recaps",
+        "Agent repeats the amount, the term, the next step and when they will hear back",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can we score calls in several departments with different rules?",
+      "a": "Yes. Each department in Voice QA has its own rules, scoring type, outcome, call data and Needs attention tabs. A service line, a lending desk and a collections team can each be scored on what matters for them."
+    },
+    {
+      "q": "Our calls are recorded by the phone system. How do they get into Voice QA?",
+      "a": "Through Custom integration, which works with any phone system that has an HTTP API, or by uploading recordings under Calls. Uploaded calls are matched to staff and the caller."
+    },
+    {
+      "q": "Will a short call about a lost card be marked down for skipping loan questions?",
+      "a": "No. Lending rules sit in a category scored only on calls it applies to. A rule that does not apply to a call is left out of its score, never counted as zero."
+    },
+    {
+      "q": "Can the scorecard follow our own verification procedure?",
+      "a": "Yes. Rules are written in your own words, so the pass criteria can name your exact verification steps. The AI judges each call against what you write and quotes the lines it relied on."
+    },
+    {
+      "q": "Who sees the coaching notes?",
+      "a": "A manager writes Well done and To improve notes on a scored call and sends them; the agent reads them under My calls. Managers only notes stay with managers."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/bank-customer-service/",
+    "/templates/voice-qa-scorecard/debt-collection-calls/",
+    "/templates/voice-qa-scorecard/complaint-handling/",
+    "/industries/banks-lenders/website-chatbot/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/best/call-center-qa-software/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/11/",
+      "title": "§ 1005.11 Procedures for resolving errors (Regulation E) - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1006/14/",
+      "title": "§ 1006.14 Harassing, oppressive, or abusive conduct (Regulation F) - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-dashboard.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-staff-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*; voiceqa-departments.json list.add, add.form.scoringType.*: Add Department, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.scoring.weighted.hint: one worth 20 counts twice as much as one worth 10",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Only on calls it applies to; What it covers; not applying left out, never zero",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language",
+    "FE locales/en/voiceqa-departments.json excluded.subtitle: switched-off number hidden and never scored or transcribed",
+    "FE locales/en/voiceqa-integration.json new.choices.*; FEAT: Custom integration (HTTP API), upload, matched to staff and caller; each CRM contact's calls show Voice QA score",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success; voiceqa-reports.json missed.reasons.title",
+    "FE locales/en/voiceqa-departments.json callData.*: types Text, Number, Yes or no, One of a list; workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*: tabs, What to do, Only quotes found in the transcript, call shows rules it lost points on with a quote",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: On call evaluated, under 60 or failed Greeting, task Review the call with agent due in 2 days, notify",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, summary on contact, callback task due that day",
+    "FE locales/en/workflows-elements.json: If / else, Create task (Task, Due, Board, Priority), Notify; API templates stickyNotes: Tests write nothing",
+    "FE locales/en/voiceqa-reports.json: Overview Staff by rule; Progress How calls ended, What moved, Why calls were not; Rules Strongest / Weakest; voiceqa.json coaching.focus.title Work on these first; Staff Scoring under 60",
+    "FE locales/en/voiceqa.json review.kind.*, nav.myCalls: Well done, To improve, Managers only; My calls"
+  ],
+  "updated": "2026-12-10"
+}

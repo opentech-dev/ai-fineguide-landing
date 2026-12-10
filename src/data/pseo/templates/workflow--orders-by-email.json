@@ -1,0 +1,157 @@
+{
+  "set": "templates",
+  "slug": "workflow/orders-by-email",
+  "lang": "en",
+  "title": "Orders by Email: Workflow Template to Turn Emails into Tasks",
+  "description": "A FineGuide workflow that reads order number, product, quantity and delivery date from an order email, puts a task on the Warehouse board and replies.",
+  "h1": "Orders by email: from an order email to a warehouse task",
+  "target_phrase": "email order processing workflow",
+  "answer": "Orders by email is a FineGuide workflow template for businesses that take orders by email. When a message arrives in your orders mailbox, an AI Extract step reads the order number, product, quantity and requested delivery date. A task lands on the Warehouse board, due the day before delivery, and the sender gets a reply on the same thread saying the order was received.",
+  "takeaways": [
+    "Three steps: Extract \"Read the order\", Create task \"Task for the warehouse\", Send email \"Tell them it was received\".",
+    "The four values come back typed: two texts, a number and a date, so the due date can be counted from the delivery date.",
+    "A value the AI cannot find stays empty instead of being guessed; a missing date simply means a task with no due date.",
+    "Pick the orders mailbox on the trigger and have a board named Warehouse before you turn it on."
+  ],
+  "sections": [
+    {
+      "h2": "What does the Orders by email workflow look like?",
+      "md": "Three steps under one trigger. The outline below copies the template from Workflows → Templates, with the names, types and descriptions of the four values and the exact reply text.\n\n```text\nOrders by email                                    Workflows → Templates\nNeeds: Workflows and the Inbox\n\nWHEN  On email received\n      In these mailboxes: pick your orders mailbox\n      (none picked = every mailbox, which is not what you want here)\n\n1. Extract  \"Read the order\"\n     Values to find\n       orderNumber   Text     The order or reference number\n       product       Text     What was ordered\n       quantity      Number   How many were ordered\n       deliveryDate  Date     The delivery date asked for\n\n2. Create task  \"Task for the warehouse\"\n     Task:   Order {{nodes.read_order.orderNumber}}: {{nodes.read_order.quantity}}\n             x {{nodes.read_order.product}}\n     Notes:  From \"{{thread.subject}}\" in {{thread.mailbox.name}}.\n     Board:  Warehouse\n     Due:    1 day before deliveryDate\n             (no date found = no due date; the task is still made)\n\n3. Send email  \"Tell them it was received\"\n     Which: Reply on this run's thread\n     What it says:\n       Thank you for your order. We have received it and will\n       confirm the delivery date shortly.\n\nNotes on the canvas (\"Before you turn it on\")\n  • Pick the orders mailbox, so other mail does not start this.\n  • Have a task board named Warehouse, or pick another board here.\n  • Read the reply text and make it yours.\n```"
+    },
+    {
+      "h2": "How does the Extract step read an order?",
+      "md": "**Extract** pulls named values out of text, each as the type you declare. Left alone, it reads the obvious text for the run, which for an email run is the thread's latest message: the order that just arrived. Each value has a **Name**, a **Type** and a **What to look for** line. The model reads the email with those descriptions in mind and fills in what it finds.\n\nTypes are what make the rest of the workflow work. Because **deliveryDate** is a Date, the Create task step can set its due date to *1 day before* it. Because **quantity** is a Number, a later rule could ask whether it is at least 100. An answer that does not fit its type is left empty rather than written wrong, so a customer who writes \"as soon as you can\" gives no delivery date, and the task is still created without one.\n\nThe template's values are deliberately few. A purchase order from a restaurant chain may carry a dozen fields, but the warehouse needs to know what, how many and by when. Everything else is in the email, which the task notes point back to by subject and mailbox."
+    },
+    {
+      "h2": "What does the warehouse see?",
+      "md": "A task on the **Warehouse** board titled, for example, *Order 4471: 12 x Ranunculus white, 50 stems*. The notes say which email and which mailbox it came from, so a picker who needs the delivery address opens the thread in the Inbox. The due date is the day before the requested delivery, counted on the workflow's own calendar, which is the time zone you choose in the builder's Settings.\n\nThe board is chosen by name in the template. If your workspace has no board called Warehouse, the step fails and says so, rather than dropping the task on a board nobody watches. Rename it in the step to the board your packers really use, such as Dispatch or Kitchen."
+    },
+    {
+      "h2": "What does the customer receive?",
+      "md": "**Send email** is set to **Reply on this run's thread**, so the confirmation goes back on the same email conversation, with the original subject, from the mailbox the order came into. The text is short and makes no promise about the date: *Thank you for your order. We have received it and will confirm the delivery date shortly.* A person confirms the date later, from the Inbox, once stock is checked.\n\nThe email is written by you, once, in the step. Rewrite it in your own voice and add values from the run if they help, for example the order number the Extract step found. Keep in mind that a value may be empty; the builder offers an *if empty, use…* fallback so the sentence still reads well. The step sends once per run, so a retried run never writes to the customer twice."
+    },
+    {
+      "h2": "An example: a flower wholesaler at 6 a.m.",
+      "md": "As an illustration, take a wholesaler of cut flowers that supplies florists and hotels. Orders arrive at orders@ from 5 a.m., often typed on a phone: \"PO 2218, 30 bunches of eucalyptus for Friday\". Before this workflow, the first person in read every email and copied it onto a whiteboard.\n\nWith the template on and limited to the orders mailbox, each email produces a task on the Warehouse board within moments: *Order 2218: 30 x eucalyptus bunches*, due Thursday. The florist gets an acknowledgement on the same thread before the van leaves. The team reads the board, not the inbox, and the Runs tab shows any email where a value came back empty so somebody can check it by hand."
+    },
+    {
+      "h2": "How can other businesses adapt it?",
+      "md": "- **A print shop.** Rename the values to jobNumber, paperStock, copies and proofDate. Point the task at a Production board and make it due 2 days before the proof date so there is time for a reprint. Change the reply to say the proof will follow.\n- **A catering company.** Orders come from office managers booking lunches. Extract eventDate (Date), headcount (Number) and menu (Text, \"the menu or dishes chosen\"). Put the task on a Kitchen board due 1 day before the event, and add a dietary value (Text, \"allergies or dietary needs mentioned\") so they show in the notes.\n- **A building materials merchant.** Trade customers email lists of items. Change product's description to \"Every item ordered, with its quantity\", so the task holds the whole list, and use the quantity value only for single-item orders. Add a deliverySite value for the address of the building site.\n\nIf some orders need a person before anything is promised, put an **If / else** between Extract and Create task: when the delivery date is empty, send the run down a lane that notifies the sales desk instead of replying automatically."
+    }
+  ],
+  "table": {
+    "caption": "The values the Extract step finds, and where each is used",
+    "columns": [
+      "Value",
+      "Type",
+      "What to look for",
+      "Used in"
+    ],
+    "rows": [
+      [
+        "orderNumber",
+        "Text",
+        "The order or reference number",
+        "Task title"
+      ],
+      [
+        "product",
+        "Text",
+        "What was ordered",
+        "Task title"
+      ],
+      [
+        "quantity",
+        "Number",
+        "How many were ordered",
+        "Task title"
+      ],
+      [
+        "deliveryDate",
+        "Date",
+        "The delivery date asked for",
+        "Task due date (1 day before)"
+      ]
+    ]
+  },
+  "steps": [
+    {
+      "name": "Use the template",
+      "text": "Go to Workflows → Templates and press Use this template on \"Orders by email\". The draft opens on the canvas with three notes beside the steps.",
+      "screen": "media/screens/workflow-templates.png"
+    },
+    {
+      "name": "Limit it to the orders mailbox",
+      "text": "On the trigger On email received, tick only the mailbox orders arrive in under In these mailboxes."
+    },
+    {
+      "name": "Check the values and the board",
+      "text": "Open Read the order to adjust the Values to find. In Task for the warehouse, pick your board if it is not named Warehouse.",
+      "screen": "media/screens/workflow-ai-extract-step.png"
+    },
+    {
+      "name": "Make the reply yours",
+      "text": "Open Tell them it was received and rewrite What it says."
+    },
+    {
+      "name": "Test on a real order email",
+      "text": "In Tests, pick a real order email and press Run test. Check each value the AI read out of it and the task it would make. Nothing is written or sent."
+    },
+    {
+      "name": "Publish and turn it on",
+      "text": "Press Publish and set the status to Active. New order emails now become tasks on the board.",
+      "screen": "media/screens/crm-tasks-board.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I add more values, such as a shipping method?",
+      "a": "Yes. Add a row under Values to find with a name, a type and a line saying what to look for. Besides Text, Number and Date, a value can be a yes or no, or one of a fixed set of choices, such as Pickup or Delivery. Then use it in the task notes or in a rule."
+    },
+    {
+      "q": "What happens when a customer replies to add another item?",
+      "a": "The trigger starts once per thread, on its first email. A reply on the same thread does not create a second task, so the person handling the order reads the reply in the Inbox and updates the task."
+    },
+    {
+      "q": "Can the task be assigned to a person?",
+      "a": "Yes. Create task has Assign to and Priority fields. The template leaves them empty so the board decides; pick your warehouse lead if one person dispatches everything."
+    },
+    {
+      "q": "Will it confirm the delivery date to the customer?",
+      "a": "The template replies only that the order was received and that the date will be confirmed. That keeps promises with people who know the stock. You can add the extracted date to the reply text if you prefer."
+    },
+    {
+      "q": "How do I check what the AI read?",
+      "a": "Run a test on a real order email before turning it on, and later open Runs. Each run shows the four values the Extract step produced and the task that followed."
+    }
+  ],
+  "related": [
+    "/automations/",
+    "/business-automation/",
+    "/industries/ecommerce/",
+    "/templates/workflow/route-new-email/",
+    "/templates/workflow/website-form/",
+    "/blog/workflow-automation-templates-sales-support/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflow-ai-extract-step.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/templates/orders-by-email.template.ts (origin/main, v4): name, description, sticky notes, trigger EMAIL_RECEIVED, requiresModules workflows+inbox, extract variables orderNumber/product/quantity/deliveryDate, create_task title/notes/board Warehouse/due 1 day before deliveryDate (no date = no due date), send_email reply text",
+    "FE locales/en/workflows-elements.json extract.*: Values to find, Name, What to look for; sendEmail.mode.reply Reply on this run's thread; createTask.* (Task, Notes, Assign to, Due, Board, Priority)",
+    "FE locales/en/workflows-help.json manual.steps.extract.watch and sections.ai.body.empty: a value not found or not fitting its type is left empty; sections.ai.body.reads: an email thread's last message",
+    "FE locales/en/workflows-help.json manual.steps.createTask.watch: a board the organization does not have fails the step",
+    "FE locales/en/workflows-help.json manual.steps.sendEmail.watch: sends once per step, a retried run never writes twice; sendEmail.subject.help: a reply keeps the thread's subject",
+    "FE locales/en/workflows-help.json sections.values.body.emptyList: if empty, use… fallback; sections.values.body.dates: 1 day before the delivery date",
+    "FE locales/en/workflows-help.json manual.triggers.emailReceived.watch: once per thread, a reply does not start it",
+    "FE locales/en/workflows-help.json sections.ai.body.types: text, number, yes or no, date or one of a fixed set of choices",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json templates.intro, templates.card.use / turnOn / turnOnHint: Use this template makes a draft that is off until turned on; Turn it on for ready templates",
+    "FE locales/en/workflows-help.json sections.templates.body.list: draft is the only copy, notes on the canvas say what to change, account owner stands in where a person is needed, templates listed only where the product exists",
+    "FE locales/en/workflows-builder-tools.json status.*: Draft / Active / Paused; more.settings: Settings (Description, Time zone, Steps per run)",
+    "FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.header.publish, builder.header.saveEnable",
+    "FE locales/en/workflows-tests.json editor.run.button Run test, editor.values.change Change values, editor.save.saveTest; FE locales/en/workflows-help.json sections.testing.*: a test writes nothing"
+  ],
+  "updated": "2026-12-10"
+}

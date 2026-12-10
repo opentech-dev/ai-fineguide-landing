@@ -1,0 +1,119 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/dental-reception-calls",
+  "lang": "en",
+  "title": "Dental Reception Call Scorecard (Voice QA Template)",
+  "description": "A weighted scorecard for dental front-desk calls: greeting, identity, booking, red-flag questions on pain calls, a Booked outcome, Needs attention tabs.",
+  "h1": "Dental reception call scorecard",
+  "target_phrase": "dental reception call scorecard",
+  "answer": "This scorecard scores a dental front desk's incoming calls out of 100: General rules on every call (greeting, identity check, no diagnosis, recap), booking rules only on booking calls, and red-flag rules only on pain or injury calls. It adds a Booked outcome with reasons, four call data details and three Needs attention tabs, ready to copy into Voice QA.",
+  "takeaways": [
+    "Points total 100; the heaviest rules are no medical advice and asking red-flag questions.",
+    "Booking and urgent rules are scored only on calls they apply to, so short calls are judged fairly.",
+    "Outcome Booked with reasons such as No suitable slot shows why calls did not book.",
+    "A Needs attention tab lists any red-flag call that was not routed the same day."
+  ],
+  "sections": [
+    {
+      "h2": "The dental reception scorecard",
+      "md": "Copy this into Voice QA as described in the steps. Rule names and pass criteria are written so the AI can judge them from a transcript; points total 100.\n\n```yaml\ndepartment: Front desk\nscoring_type: Weighted Scoring        # rules have their own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Greets with the practice name and own name\n        passes: Opens with \"[Practice name], [first name] speaking\" or close to it\n        type: All Calls\n        points: 10\n      - rule: Identifies the patient before discussing records\n        passes: Confirms full name and date of birth before talking about appointments, balances or treatment\n        type: All Calls\n        points: 10\n      - rule: Gives no diagnosis or medicine advice\n        passes: Does not say what the problem is, and suggests no medicine or dose beyond the practice's written protocol\n        type: All Calls\n        points: 15\n      - rule: Recaps and closes\n        passes: Repeats what was agreed (date, time, next step) and asks if there is anything else\n        type: All Calls\n        points: 5\n\n  - name: Booking and rescheduling\n    scored: Only on calls it applies to\n    what_it_covers: The caller wants to book, move or cancel a check-up, hygiene visit or treatment appointment.\n    rules:\n      - rule: Offers at least two concrete slots\n        passes: Names two or more specific dates and times, not \"sometime next week\"\n        type: Incoming\n        points: 10\n      - rule: Confirms date, time, clinician and site\n        passes: All four are said back to the caller before the call ends\n        type: All Calls\n        points: 10\n      - rule: States the cancellation notice\n        passes: Mentions how much notice the practice needs to move or cancel\n        type: All Calls\n        points: 5\n      - rule: Prepares new patients\n        passes: For a first visit, mentions the medical history form and arriving early\n        type: Incoming\n        points: 5\n\n  - name: Urgent pain or injury\n    scored: Only on calls it applies to\n    what_it_covers: The caller reports toothache, swelling, bleeding, a broken or knocked-out tooth, or a lost crown or filling.\n    rules:\n      - rule: Asks the red-flag questions\n        passes: Asks about swelling near the eye or neck, and difficulty breathing, swallowing or speaking\n        type: Incoming\n        points: 15\n      - rule: Routes the call correctly\n        passes: A red flag is sent to emergency services at once; other urgent cases get the earliest same-day or next-day emergency slot, or a callback from the duty dentist\n        type: Incoming\n        points: 10\n      - rule: Records the symptoms for the dentist\n        passes: Says the symptoms will be noted for the dentist, and repeats them back to check\n        type: Incoming\n        points: 5\n\noutcome:\n  name: Booked\n  what_to_ask_of_each_call: Did the caller book or move an appointment on this call?\n  answer: One of a few choices\n  choices: [Booked, Rescheduled, Cancelled, Information only, Not booked]\n  counts_as_success: [Booked, Rescheduled]\n  when_it_is_not_a_success: [No suitable slot, Price, Insurance not accepted, Will call back, Sent elsewhere]\n\ncall_data:\n  - name: call_reason\n    type: One of a list\n    values: [Check-up, Hygiene, Urgent problem, Treatment, Reschedule or cancel, Billing or insurance, Other]\n  - name: new_patient\n    type: Yes or no\n    what_to_look_for: The caller says it is their first visit to the practice.\n  - name: red_flag_mentioned\n    type: Yes or no\n    what_to_look_for: The caller mentions swelling near the eye or neck, or trouble breathing, swallowing or speaking.\n  - name: insurer\n    type: Text\n    what_to_look_for: The insurer or plan the caller names, empty when none.\n\nneeds_attention_tabs:\n  - name: Red flag not routed\n    list_a_call_when: \"Routes the call correctly\" has 0 of 10 points\n    # next step: Call the patient back now and check they got emergency care.\n  - name: Lost for no slot\n    list_a_call_when: Booked is not a success and the reason is No suitable slot\n    # next step: Offer the next cancellation slot and add them to the short-notice list.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Review the call with the receptionist this week.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It fits any dental practice whose front desk answers the phone: a single-chair practice where the receptionist is also the practice manager, a group practice with a central booking line, or a clinic chain that wants the same standard in every branch. It is written for **incoming** calls: bookings, moves and cancellations, new-patient enquiries and urgent pain or injury calls. Treatment coordinator calls about plans and financing need different rules; see the [dental call scoring page](/industries/dental-clinics/call-scoring/) for those.\n\nThe three categories reflect how dental reception calls actually split. Every call needs a proper greeting, identity check and recap, so those rules sit in **General**. Booking rules make no sense on a call about a lost crown, and red-flag questions make no sense on a reschedule, so those two groups are scored **Only on calls it applies to**: the AI reads \"What it covers\" and decides. A rule that does not apply is left out of that call's score, never counted as zero, so a short rescheduling call is not punished for skipping red-flag questions."
+    },
+    {
+      "h2": "Why do the urgent-call rules carry so many points?",
+      "md": "A missed booking costs one appointment; a missed red flag can cost far more. That is why \"Gives no diagnosis or medicine advice\" is the heaviest General rule and \"Asks the red-flag questions\" the heaviest rule overall. The red flags in the template follow the NHS toothache advice for England, which tells people to go to A&E when the area around the eye or the neck is swollen, or when swelling in the mouth or neck makes it hard to breathe, swallow or speak (NHS, read 10 December 2026). Replace them with your own country's guidance and your practice's written emergency protocol.\n\nThe **Red flag not routed** tab in Needs attention puts any call that scored zero on \"Routes the call correctly\" at the top of the manager's list the same day, with the quote from the call."
+    },
+    {
+      "h2": "How do you adapt it to your practice?",
+      "md": "- **Points**: keep the total at 100. If your practice has no emergency slots, move 5 points from \"Routes the call correctly\" to \"Offers at least two concrete slots\".\n- **Fixed Scoring instead**: if you prefer every rule to count the same (10 points each), choose Fixed Scoring. You lose the weighting of red flags, so keep the Needs attention tab.\n- **Outbound recall calls**: add a fourth category \"Recall calls\" scored Only on calls it applies to, with rules set to type **Outgoing**: says why we are calling (the patient is due a check-up), offers two slots, and respects a \"please don't call me again\".\n- **Insurance-heavy markets**: add a Booking rule \"Checks the insurer before booking\" and use the insurer call data to see which plans come up most.\n- **Language**: rules can stay in English while the calls are in another language. Set the **Report language** under Processing to the language your manager reads; reports can be written in 30 languages.\n- **Outcome choices**: if the front desk also takes payments, add \"Paid deposit\" as a success choice.\n- **Threshold**: 60 is a sensible first line for the Low score tab. After a month, move it to just below your team's average."
+    },
+    {
+      "h2": "What does a scored call show?",
+      "md": "Each call gets a transcript, sentiment, a Pass, Partial or Fail on every rule that applied (N/A where a rule did not), quotes from the call for each result, a conclusion and suggestions. The Outcome, its reason and the four call data values appear on the call as well. From a call, a manager writes a coaching review with **Well done** and **To improve** notes, and the receptionist reads it under **My calls**. Over weeks, **Reports → Rules** shows the weakest rule for the whole desk, and the **Staff** list shows who is scoring under 60.\n\nTo turn low scores into tasks automatically, use the workflow template **Coaching after a low-scoring call** and change its \"Greeting\" rule to \"Asks the red-flag questions\"."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Front desk department",
+      "text": "Go to Voice QA → Departments → Add Department. Enter Department Name \"Front desk\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the General rules",
+      "text": "Open the department → Scoring → Rules → General. Add each General rule with New Rule: paste the pass criteria as the description, set the type (All Calls or Incoming) and the points."
+    },
+    {
+      "name": "Add the two conditional categories",
+      "text": "Use Add Category for \"Booking and rescheduling\" and \"Urgent pain or injury\". Paste the What it covers text, choose Only on calls it applies to, then add their rules and points."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call and enter Booked, the question, the five choices, the two successes and the reasons. Under Call data, use New detail for the four details.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add a New tab for each of the three tabs, set its conditions,. Turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Turn on processing and connect calls",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls and pick the Report language. Exclude lab and supplier numbers under Settings → Excluded numbers, then connect your phone system or upload a few calls under Calls → Upload to test.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do the categories have to match these names?",
+      "a": "No. The names are for people. What matters for categories scored Only on calls it applies to is the text in What it covers, because the AI reads it to decide whether the category applies to a call."
+    },
+    {
+      "q": "Can a short call still score 100?",
+      "a": "Yes. Rules that do not apply are left out of the score, so a rescheduling call that passes the General and Booking rules scores 100 without any urgent-call rules."
+    },
+    {
+      "q": "We record calls on a mobile, not a phone system. Does this still work?",
+      "a": "Yes. Calls can come from the Android recorder app or be uploaded under Calls → Upload, where they are matched to staff and the caller."
+    },
+    {
+      "q": "Should the AI receptionist's own calls be scored with this?",
+      "a": "This scorecard is written for people on the front desk. Score the team's calls, including the callbacks your AI receptionist creates."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/dental-clinics/call-scoring/",
+    "/industries/dental-clinics/ai-receptionist/",
+    "/blog/call-center-qa-checklist/",
+    "/blog/coach-call-center-agents-with-voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.nhs.uk/symptoms/toothache/",
+      "title": "Toothache - NHS",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Scoring Type Fixed Scoring / Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, Score, types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*: General applies to every call; rules.scoring.*: Fixed 10 points each vs own points",
+    "FE locales/en/voiceqa-departments.json category.settings.covers.*, category.scoring.*: What it covers; Only on calls it applies to; not applying left out of score, never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail, types Text / Yes or no / One of a list",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs with conditions (score of 100, a rule's points, outcome or reason), What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, nav.settings.excludedNumbers: Score/Transcribe new calls, Report language, Excluded numbers",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions; reports in 30 languages",
+    "FE locales/en/voiceqa.json review.*, nav.myCalls: Well done, To improve; My calls",
+    "FE locales/en/voiceqa-integration.json new.choices.*; screen voiceqa-upload.png: Android recorder, Calls -> Upload",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: rule \"Greeting\" and threshold 60 to change",
+    "FE locales/en/voiceqa-reports.json: Reports -> Rules weakest; Staff list Scoring under 60"
+  ],
+  "updated": "2026-12-10"
+}

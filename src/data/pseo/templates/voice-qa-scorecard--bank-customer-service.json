@@ -1,0 +1,122 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/bank-customer-service",
+  "lang": "en",
+  "title": "Bank Customer Service Call Scorecard (Voice QA Template)",
+  "description": "A weighted scorecard for a bank's service line: verification, no asking for PINs or codes, disputes heard on the phone, fraud steps, first-call resolution.",
+  "h1": "Bank customer service call scorecard",
+  "target_phrase": "bank customer service call scorecard",
+  "answer": "This scorecard scores bank service-line calls out of 100. General rules on every call check verification before account details, that no PIN, password or one-time code is asked for, and that a dispute or complaint is heard even when the caller never says the word. Fraud, fee and login rules apply only when those topics come up. It adds an outcome, four call data details and four Needs attention tabs.",
+  "takeaways": [
+    "Verification, no secrets and hearing a dispute are the heaviest General rules, 15 points each.",
+    "Fraud, fees and login problems each have their own category, scored only on calls they apply to.",
+    "Resolved first time counts a dispute opened or a card replaced as a success.",
+    "A daily tab lists calls where a dispute was raised and not logged, so the clock does not run unnoticed."
+  ],
+  "sections": [
+    {
+      "h2": "The bank customer service scorecard",
+      "md": "Copy this into Voice QA as described in the steps. Rule names and pass criteria are written so the AI can judge them from a transcript; points total 100.\n\n```yaml\ndepartment: Service line\nscoring_type: Weighted Scoring        # rules carry their own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Opens with the bank's name and own name\n        passes: The agent greets with the bank's name and their first name\n        type: Incoming\n        points: 5\n      - rule: Completes verification before account details\n        passes: The agent finishes the bank's verification steps before confirming any balance, transaction, address or product detail\n        type: All Calls\n        points: 15\n      - rule: Never asks for secrets\n        passes: The agent never asks for a full PIN, a full password or a one-time passcode, and stops a caller who starts reading one out\n        type: All Calls\n        points: 15\n      - rule: Hears a dispute or complaint when it is said\n        passes: When the caller says a payment is wrong, unknown or unfair, or says they are unhappy, the agent names it as a dispute or complaint and logs it, even if the caller never uses those words\n        type: All Calls\n        points: 15\n      - rule: Says what happens next and by when\n        passes: The caller is told the next step and a timeframe that matches the bank's procedure\n        type: All Calls\n        points: 5\n      - rule: Recaps before closing\n        passes: Repeats what was done on the call, any reference number, and asks if there is anything else\n        type: All Calls\n        points: 5\n\n  - name: Unrecognised payment or fraud\n    scored: Only on calls it applies to\n    what_it_covers: The caller reports a card or account payment they did not make or do not recognise, a lost or stolen card, or a suspected scam.\n    rules:\n      - rule: Stops further losses first\n        passes: The agent blocks or freezes the card or access, or offers to, before going through the details\n        type: All Calls\n        points: 10\n      - rule: Takes the details of each payment\n        passes: Date, amount and merchant or payee of every payment the caller disputes are taken and read back\n        type: All Calls\n        points: 10\n      - rule: Gives a reference and the timeline\n        passes: The caller gets a dispute reference and is told when they will hear back\n        type: All Calls\n        points: 5\n\n  - name: Fees and charges\n    scored: Only on calls it applies to\n    what_it_covers: The caller asks about or objects to a fee, interest or charge on their account.\n    rules:\n      - rule: Explains the charge from the published tariff\n        passes: The agent says which fee it is and why it applied, as written in the bank's fee schedule\n        type: All Calls\n        points: 5\n      - rule: Applies the refund policy correctly\n        passes: Offers a review or refund only where the policy allows, and says so plainly when it does not\n        type: All Calls\n        points: 5\n\n  - name: Access and login\n    scored: Only on calls it applies to\n    what_it_covers: The caller is locked out of online or mobile banking, or cannot log in or receive a code.\n    rules:\n      - rule: Resets access through the bank's own channels\n        passes: Guides the caller through the bank's reset steps without asking for their password or code\n        type: All Calls\n        points: 5\n\noutcome:\n  name: Resolved first time\n  what_to_ask_of_each_call: Was the caller's reason for calling dealt with on this call, either fixed or formally opened as a dispute or replacement?\n  answer: One of a few choices\n  choices: [Resolved, Dispute opened, Card blocked and replaced, Passed to another team, Not resolved]\n  counts_as_success: [Resolved, Dispute opened, Card blocked and replaced]\n  when_it_is_not_a_success: [Needs another team, Could not be verified, System not available, Documents needed, Disagrees with the answer]\n\ncall_data:\n  - name: call_reason\n    type: One of a list\n    values: [Card problem, Unrecognised payment, Lost or stolen card, Fees, Login or access, Transfer, Statement or document, Complaint, Other]\n  - name: dispute_raised\n    type: Yes or no\n    what_to_look_for: The caller says a payment is wrong or that they did not make or recognise it.\n  - name: disputed_amount\n    type: Number\n    what_to_look_for: The total amount the caller disputes, empty when none.\n  - name: vulnerability_mentioned\n    type: Yes or no\n    what_to_look_for: The caller mentions illness, bereavement, a disability, money worries or being pressured by someone else.\n\nneeds_attention_tabs:\n  - name: Dispute not logged\n    list_a_call_when: \"Hears a dispute or complaint when it is said\" has 0 of 15 points\n    # next step: Open the dispute today with the date of this call and call the customer with the reference.\n  - name: Secret requested\n    list_a_call_when: \"Never asks for secrets\" has 0 of 15 points\n    # next step: Listen today; brief the agent and the fraud team.\n  - name: Card not stopped\n    list_a_call_when: \"Stops further losses first\" has 0 of 10 points\n    # next step: Freeze the card or access now and call the customer back.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Review with the agent this week.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It fits the people who answer a bank's or a savings institution's main number: card and account servicing, digital banking help desks, and outsourced teams answering for a bank. It is written mainly for **incoming** calls, which is why the greeting rule is set to Incoming and the rest to All Calls, so a callback from the same team is scored on everything except the greeting.\n\nBank service calls are short and varied. A caller who wants a statement should not be scored on fraud steps, and a caller reporting a stolen card should not be scored on fee explanations. So only six rules sit in **General**, and the rest live in three categories scored **Only on calls it applies to**. The AI reads each category's \"What it covers\" and decides; a rule that does not apply is left out of that call's score, never counted as zero."
+    },
+    {
+      "h2": "Why does hearing a dispute on the phone matter so much?",
+      "md": "Because a spoken complaint can be a formal notice. Under the US Electronic Fund Transfer rules, the error resolution procedures apply to \"any oral or written notice of error from the consumer\" received within 60 days after the institution sends the statement showing the error, and the institution must determine whether an error occurred within 10 business days of receiving the notice; it may take up to 45 days only if it provisionally returns the disputed amount to the account within those 10 business days (Regulation E, 12 CFR 1005.11, CFPB, read 10 December 2026). A caller who says \"I didn't buy that\" in the middle of a call about fees has, in many cases, started that process. Rules differ by country and product; check yours.\n\nThat is why \"Hears a dispute or complaint when it is said\" is weighted at 15 and judged on meaning, not keywords, and why `dispute_raised` is picked out of every call. The **Dispute not logged** tab shows each day's misses with the quote, while there is still time to act."
+    },
+    {
+      "h2": "Why is there a rule against asking for PINs and codes?",
+      "md": "Because the safest message a bank can give is a consistent one. The FDIC tells consumers never to give out bank account numbers, Social Security numbers, PINs or passwords unless they initiated the contact through a legitimate webpage or phone number (FDIC, read 10 December 2026). Even on inbound calls, agents who ask for a full PIN or a one-time passcode teach customers that it is normal to be asked, which is exactly what scammers rely on. The rule also passes only when the agent stops a caller who starts reading a code out.\n\nIf your verification uses partial characters of a passphrase, write that into the pass criteria (\"may ask for two characters of the security phrase, never the full phrase\"), so the AI judges against your real procedure."
+    },
+    {
+      "h2": "How do you adapt it to your bank?",
+      "md": "- **Your verification steps**: replace the pass criteria with your exact procedure, for example \"date of birth, postcode and two characters of the passphrase\".\n- **Points**: keep the total at 100. A bank whose app handles most lockouts can move the Access and login category's 5 points to \"Takes the details of each payment\".\n- **Business banking**: add a category \"Business payments\" for bulk payments and authorised users, scored only on calls it applies to.\n- **Complaints**: banks that handle complaints on the same line can add the category from the [complaint handling scorecard](/templates/voice-qa-scorecard/complaint-handling/) instead of keeping complaints in General.\n- **Vulnerability**: if your policy names specific steps for vulnerable customers, add a rule in General: \"Offers the support the policy names\". A workflow on **On call evaluated** with **If / else** on `vulnerability_mentioned` can then create a task to add the support note to the account.\n- **Report language**: set it under Processing; reports can be written in 30 languages.\n\nTo turn misses into review tasks, use the workflow template **Coaching after a low-scoring call** with its rule changed from \"Greeting\" to \"Never asks for secrets\". The [banks and lenders call scoring page](/industries/banks-lenders/call-scoring/) shows how this department sits beside lending and collections."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Service line department",
+      "text": "Go to Voice QA → Departments → Add Department, enter Department Name \"Service line\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the six General rules",
+      "text": "Open the department → Scoring → Rules → General. Add each rule with its pass criteria, rule type and points, writing your own verification steps into the second rule."
+    },
+    {
+      "name": "Add the three topic categories",
+      "text": "Use Add Category for Unrecognised payment or fraud, Fees and charges, and Access and login. Paste each What it covers text, choose Only on calls it applies to, and add the rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call: name Resolved first time, the question, five choices, three successes and five reasons. Under Call data, add call_reason, dispute_raised, disputed_amount and vulnerability_mentioned."
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add four tabs with New tab, set their conditions, and turn on Only quotes found in the transcript.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    },
+    {
+      "name": "Switch on processing",
+      "text": "Under Processing, turn on Score new calls and Transcribe new calls. Under Settings → Excluded numbers, switch off internal and card-processor lines. Connect your phone system through Custom integration, or upload test calls under Calls.",
+      "screen": "media/screens/voiceqa-calls-list.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will a call about a statement lose points for skipping fraud steps?",
+      "a": "No. Fraud steps are in a category scored only on calls it applies to. On a statement call only the General rules count, and the score is out of 100 from those."
+    },
+    {
+      "q": "How does the AI know a dispute was raised if the caller never says dispute?",
+      "a": "The rule and the call data describe what to look for in plain words: a payment the caller says is wrong, unknown or unfair. The AI judges by meaning and quotes the line it relied on."
+    },
+    {
+      "q": "Can we see which agents miss verification most often?",
+      "a": "Yes. Reports → Overview shows Staff by rule, and each agent's coaching panel lists the rules to work on first, with the calls behind them."
+    },
+    {
+      "q": "Can our compliance team see only the calls that matter?",
+      "a": "The Needs attention tabs list the day's calls that meet each condition and the quotes, so a reviewer starts from the misses."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/banks-lenders/call-scoring/",
+    "/industries/banks-lenders/website-chatbot/",
+    "/templates/voice-qa-scorecard/complaint-handling/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/blog/what-is-speech-analytics/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/11/",
+      "title": "§ 1005.11 Procedures for resolving errors (Regulation E) - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.fdic.gov/consumer-resource-center/2025-07/scams-targeting-older-adults",
+      "title": "Scams Targeting Older Adults - FDIC",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-calls-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Department Name, Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: rule types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, rules.addCategory, category.*: General every call; What it covers; Only on calls it applies to; never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, One of a few choices, Counts as a success, reasons",
+    "FE locales/en/voiceqa-departments.json callData.*: One of a list, Yes or no, Number",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: New tab, conditions on rule points / call data / score, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language; Excluded numbers; FEAT: reports in 30 languages",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: change Greeting rule",
+    "FE locales/en/voiceqa-reports.json overview.table.title Staff by rule; voiceqa.json coaching.focus.title Work on these first",
+    "FE locales/en/voiceqa-integration.json new.choices.*: Custom integration; upload under Calls"
+  ],
+  "updated": "2026-12-10"
+}

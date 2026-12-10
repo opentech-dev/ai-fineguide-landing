@@ -1,0 +1,121 @@
+{
+  "set": "templates",
+  "slug": "call-script/open-quote-follow-up",
+  "lang": "en",
+  "title": "Open Quote Follow-Up Call Script (AI Outreach Campaign)",
+  "description": "An AI outreach call script that follows up unsigned quotes for installs and repairs: first message, objection handling from facts, retries, calling hours.",
+  "h1": "Open quote follow-up call script",
+  "target_phrase": "quote follow up call script",
+  "answer": "This call script lets an AI voice assistant follow up written quotes that customers have neither accepted nor declined: it names the company and itself, checks the quote arrived, answers questions only from your facts, notes changes for a revised quote, passes ready buyers and price talks to a person, and records why others said no. It runs as an outreach campaign in Telephony, with one retry.",
+  "takeaways": [
+    "Outreach campaign with {{quote_job}}, {{quote_date}} and {{estimator}} from the contact.",
+    "The script never changes the price, offers a discount or invents a deadline.",
+    "Ready buyers, revised quotes and price talks go to the estimator as a callback.",
+    "One retry; never retried after a decline or a request not to be called."
+  ],
+  "sections": [
+    {
+      "h2": "The open quote follow-up script",
+      "md": "Copy each block into the campaign wizard as the steps show. Replace [brackets] with your details.\n\n```text\nCAMPAIGN DETAILS\nName:           Open quote follow-up – week [number]\nCampaign type:  Outreach (write the call script yourself)\nDescription:    Customers who received a written quote 7–30 days ago and have not accepted\n                or declined it. Goal: answer what is holding them back and agree a next step.\n\nAI AGENT\nAssistant:      [your voice-enabled sales assistant]\nFirst message:  Hi {{firstName}}, this is Jordan, the automated assistant from [Company name].\n                I'm calling about the quote we sent you for your {{quote_job}}. Do you have\n                a couple of minutes?\n\nCustom script:\nYou are calling {{firstName}} {{lastName}} for [Company name]. On {{quote_date}} we sent\nthem a quote for {{quote_job}}, prepared by {{estimator}}. You are an automated assistant\nand you say so in your first sentence.\n\n1. If it is not a good time, ask when would be better, thank them and end the call.\n2. Ask whether they received the quote and had a chance to read it.\n3. Ask an open question: \"Is there anything about it you'd like to talk through?\"\n4. Answer only from the facts you have learned: what the quote includes, warranties,\n   lead times, payment options and how installation day works. Never change the price,\n   offer a discount, invent a deadline or say an offer is ending.\n5. If they want changes to the quote (different equipment, a smaller system, another\n   date), note exactly what they want and say {{estimator}} will send a revised quote.\n6. If they want to talk to a person, say {{estimator}} will call them, and ask for the\n   best day and time.\n7. If they are ready to go ahead, thank them and say the office will call today to book\n   the date and take the deposit. Do not take payment details on this call.\n8. If they have decided not to go ahead, accept it, ask once what the main reason was\n   (price, chose another company, decided to repair instead, timing, finance), thank them\n   and end the call.\n9. If they ask not to be called again, confirm that you will not call again and end the\n   call. Do not ask why.\n10. Before ending, repeat the next step and the office number: [number].\n\nContact-field placeholders: {{firstName}}, {{lastName}} (built in);\n{{quote_job}}, {{quote_date}}, {{estimator}} (contact custom fields; when one is empty the\ncall still goes out and the assistant works without it)\n\nRETRY LOGIC\nMax retry attempts:  1\nRetry on:            No answer – after 2880 min (two days later)\n                     Busy      – after 45 min\n                     Failed    – after 90 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nMaximum parallel calls: 2 (the office must be free to take the callbacks)\n\nSCHEDULE (campaign page)\nCalling hours: Tue–Thu 10:00–12:00 and 17:30–19:30 (the customers' time zone)\n```"
+    },
+    {
+      "h2": "When should you run it?",
+      "md": "Quotes go quiet for ordinary reasons: the customer is waiting for a second quote, a partner has not seen it, the price surprised them, or they simply forgot. A short call a week or two later finds out which, and most firms do not have the office time to make those calls by hand.\n\nIt fits any business that sends a written quote after a home visit or a survey: heating and air conditioning replacements, solar and battery systems, rewires, roofing, windows, kitchens and bathrooms. Run it weekly on quotes that are 7 to 30 days old. Older than that, a person should call, or the quote needs reissuing at today's prices.\n\nTo build the list, filter your open deals at the quote stage, or let the **Stale deals, weekday mornings** workflow template flag the quiet ones, then add those contacts to a segment under **Telephony → Segments**. The custom fields the script reads (quote_job, quote_date, estimator) need to be on the contact; import them with a CSV or XLSX if your quotes live in another system."
+    },
+    {
+      "h2": "Which calling rules should you check first?",
+      "md": "A quote follow-up is a sales call, and an AI voice is an automated call in the eyes of several regulators. Check these points for your own country before launching; this is not legal advice.\n\n**United States.** The FTC's guide to the Telemarketing Sales Rule says that, without prior consent, calls to a person's home are prohibited outside 8 a.m. to 9 p.m. local time at the location called. It says a business relationship based on a consumer's inquiry or application lasts three months from that date, and that it is a violation to call any consumer who has asked not to be called again. It also says prerecorded calls are allowed only to people who gave the seller a signed, written agreement to receive them, and that a business relationship does not replace that agreement (FTC, read 10 December 2026). The FCC treats calls using AI voices as \"artificial\" under the TCPA and says the TCPA requires telemarketers to obtain prior express written consent before robocalling consumers (FCC, February 2024, read 10 December 2026).\n\n**United Kingdom.** Regulation 19 of the Privacy and Electronic Communications Regulations says recorded matter for direct marketing may be sent by an automated calling system only where the subscriber has previously notified the caller that they consent to such calls (legislation.gov.uk, read 10 December 2026).\n\nIn practice: ask for consent to an automated follow-up call on the quote itself, record it on the contact (a tag or a Yes or no field), and put only those contacts in the segment. Call everyone else from a person's phone, or not at all."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Time zones**: the campaign calls every contact on one clock (\"Every contact is called on this clock, wherever they are\"). If your customers span time zones, run one campaign per zone so calling hours hold for each.\n- **Counting results**: an outreach campaign reports how calls ended. If you want each call classified as accepted, declined or callback in a conversion report, run the same script as a **Promotion** campaign with the Offer \"accepting the quote for {{quote_job}}\" and the script as the **Pitch script**.\n- **Solar and long-cycle sales**: allow 14 days before the first call, and add to step 4 the facts about financing and incentives you are allowed to quote, word for word.\n- **Retries**: one retry is enough for a quote. A customer who does not answer twice should get a short email from the estimator instead.\n- **Language**: override the assistant's languages for this campaign under Call languages.\n- **Placeholders**: when quote_job, quote_date or estimator is empty the call still goes out and the assistant talks about the quote without that detail. Fill the fields, or remove them from the script."
+    },
+    {
+      "h2": "How do you use the results?",
+      "md": "The campaign report shows the **Outcome breakdown**: Completed, No answer, Busy, Rejected, Not interested, Failed and Skipped. Export it and update each deal the same day: ready buyers become a booking task for the office, requested changes become a revised-quote task for the estimator, and every no is marked lost in the CRM with the reason the customer gave, so the CRM Dashboard's **Why deals were lost** reflects what customers actually said. If you score your team's calls in Voice QA, the estimator's callbacks after this campaign are worth a category of their own."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start an outreach campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. Enter the name and description and choose Campaign type: Outreach."
+    },
+    {
+      "name": "Write the first message and script",
+      "text": "In AI agent, pick your voice-enabled assistant, paste the First message and the Custom script, and insert {{quote_job}}, {{quote_date}} and {{estimator}} with the Insert a contact field buttons."
+    },
+    {
+      "name": "Add the consented contacts",
+      "text": "In Segments, pick the segment of open quotes whose customers agreed to an automated follow-up call, or import them as a CSV or XLSX with the three custom fields.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the channel",
+      "text": "In Retry logic, set Max retry attempts to 1, the three Retry on delays, and tick all three Do not retry on reasons. In Outbound channel, choose your number and Maximum parallel calls 2, then save on Review."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "On the campaign page, set the calling hours per weekday and the customers' time zone. Make a test call to your own phone with a sample contact, then Launch.",
+      "screen": "media/screens/campaign-outcome-chart.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will the assistant offer a discount to close the deal?",
+      "a": "No. The script forbids changing the price, offering discounts or inventing deadlines. Price talks go to the estimator as a callback."
+    },
+    {
+      "q": "Can it take the deposit on the call?",
+      "a": "The script says the office will call the same day to book the date and take the deposit. Payment details are never taken on the automated call."
+    },
+    {
+      "q": "What if the customer asks not to be called again?",
+      "a": "The assistant confirms it and ends the call, and Do not retry on: Person asked not to be contacted again stops further attempts. Remove them from your segment too."
+    },
+    {
+      "q": "How do I know what the customer will hear?",
+      "a": "Place a test call to your own phone before launching. It uses the campaign's exact assistant, first message, script and outbound number, with your sample contact filling the placeholders."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/home-services/crm/",
+    "/industries/solar-installers/crm/",
+    "/templates/call-script/seasonal-offer-promotion/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule",
+      "title": "Complying with the Telemarketing Sales Rule - FTC",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.fcc.gov/public/attachments/DOC-400393A1.txt",
+      "title": "FCC press release on AI voices in robocalls under the TCPA (February 2024)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/19",
+      "title": "The Privacy and Electronic Communications (EC Directive) Regulations 2003, regulation 19 - legislation.gov.uk",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-outcome-chart.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.outreach / promotion: write the script yourself; promotion outcome accepted / declined / callback becomes a conversion report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.firstMessage.*, step2.script.*: First message, Custom script / Pitch script, Offer, Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; custom-field codes",
+    "FE locales/en/telephony-campaigns-wizard.json step2.languages.*: Call languages override",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: segments, CSV/XLSX import; step5.*: Max retry attempts, Retry on with delay, Do not retry on; step6.*: Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json checklist.timeZone.body: Every contact is called on this clock, wherever they are; schedule calling hours; testCallForm.intro",
+    "FE locales/en/telephony-campaigns.json outcomeChart.*; BRIEF 4.7: Outcome breakdown, Export",
+    "API modules/workflow/templates/stale-deals-weekday-mornings.template.ts: flags open deals quiet more than 7 days",
+    "FE screen crm-dashboard.png: Why deals were lost",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail"
+  ],
+  "updated": "2026-12-10"
+}

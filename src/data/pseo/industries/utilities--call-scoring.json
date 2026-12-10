@@ -1,0 +1,150 @@
+{
+  "set": "industries",
+  "slug": "utilities/call-scoring",
+  "lang": "en",
+  "title": "Utility Call Scoring: Payment Support, Billing and Moves",
+  "description": "How energy and water suppliers score every call in Voice QA: payment-difficulty calls, extra-support needs, billing and moves, outcomes and coaching.",
+  "h1": "Call scoring for energy and water utilities",
+  "target_phrase": "utility call scoring",
+  "answer": "Utility call scoring checks every recorded call against rules that matter to utility customers: was the account holder verified, did the agent ask what the customer can afford, was extra support offered when someone mentioned a health condition or hardship, and was the next bill explained. In FineGuide's Voice QA each desk gets weighted rules, an outcome such as Arrangement agreed, call data and Needs attention tabs.",
+  "takeaways": [
+    "Payment support, billing, home moves and supply problems each get their own department and rules.",
+    "Payment-difficulty calls are judged on affordability questions and the options offered, not on money collected.",
+    "Call data flags customers who mention health, disability or hardship, so missed support offers are caught the same day.",
+    "Outcome reasons show why arrangements were not agreed.",
+    "Workflows turn missed support offers into follow-up tasks."
+  ],
+  "sections": [
+    {
+      "h2": "Which utility calls carry the most risk?",
+      "md": "In an energy or water contact centre, the call that costs the most is rarely the angry one. It is the quiet call where a customer says \"I'm on my own since my husband died and I can't keep up\" and the agent sets a repayment amount without asking what she can afford. Calls worth scoring closely:\n\n- **Payment difficulty**: arrears, missed direct debits, a prepayment meter that cannot be topped up.\n- **Billing disputes**: estimated bills, catch-up bills after a meter reading, a direct debit that jumped.\n- **Home moves**: closing readings, final bills, forwarding addresses.\n- **Supply problems**: no supply, low pressure, discoloured water, planned work.\n- **Smart meter and engineer bookings**: appointments, access, missed visits.\n- **Bereavement and account changes**: who can speak for the account and what happens to it.\n\nVoice QA scores every recorded call, so the support offer that was never made shows up the same day, not in a complaint months later."
+    },
+    {
+      "h2": "How should a utility split its Voice QA departments?",
+      "md": "A department is a set of rules, an outcome, call data and Needs attention tabs. Create one per desk under **Voice QA → Departments → Add Department**, with **Weighted Scoring**:\n\n| Department | Outcome to count | Typical reasons it was not a success |\n|---|---|---|\n| Payment support | Arrangement agreed (Yes or No) | Customer needs debt advice first, Disputes the balance, Will call back after payday, Cannot afford any amount |\n| Billing | Resolved on the call (Yes or No) | Needs a meter reading, Needs investigation, Customer disputes the tariff |\n| Home moves | Move recorded (Yes or No) | No closing reading, Date not confirmed, Not the account holder |\n| Supply problems | One of: Fixed, Engineer booked, Passed to network team, Advice given | |\n\nThe example rules on this page are for payment support. Billing calls have their own [utility billing call scorecard](/templates/voice-qa-scorecard/utility-billing-calls/).\n\nIn each department, rules in **General** are scored on every call. Put situational rules, such as those for prepayment meters, in a category set to **Only on calls it applies to**, with \"What it covers\" written plainly: \"The customer has a prepayment meter and cannot top up or has used up the emergency top-up.\" A rule that does not apply is left out of the score, never counted as zero."
+    },
+    {
+      "h2": "What should a good payment-difficulty call include?",
+      "md": "In Great Britain, Ofgem tells customers who cannot afford their energy bills that they can ask their supplier to agree a payment plan, payment break or reduction, to review their current payments and debt repayments, and to give access to financial support called hardship funds (Ofgem, read 10 December 2026). A good call makes those options real: the agent asks about income and outgoings, offers what fits, and checks the customer can keep to it.\n\nOfgem also describes the Priority Services Register, open to people who have reached state pension age, are pregnant or have young children, struggle with speaking or reading English, live with a disability or long-term medical condition, or whose circumstances have recently changed, for example after an injury, a bereavement or losing a job (Ofgem, read 10 December 2026). When a customer mentions any of these on a payment call, the agent should offer to register their needs. The table on this page turns both points into scored rules; adapt them to the rules that apply where you operate."
+    },
+    {
+      "h2": "Which call data and Needs attention tabs fit utility calls?",
+      "md": "Under **Scoring → Call data**, add details the AI picks out of each call. Each value shows on the call, and workflows can act on it:\n\n- **vulnerability_mentioned** (Yes or no): the customer mentions health, disability, age, a new baby, bereavement, job loss or difficulty reading or speaking English.\n- **support_register_offered** (Yes or no): the agent offered to record extra support needs.\n- **arrangement_amount** (Number): the agreed regular payment, empty when none.\n- **meter_type** (One of a list: Pay after use, Prepayment, Smart prepayment, Smart pay after use, Unknown).\n- **debt_advice_referred** (Yes or no): the agent gave the details of a free debt advice service.\n\nThen, under **Scoring → Needs attention**, add tabs:\n\n- **Need mentioned, no support offered**: the rule \"Offers extra support when a need is mentioned\" scored 0 (on calls where no need came up, the rule does not apply and the call is not listed). Next step: \"Call the customer back today and offer to register their needs.\"\n- **Amount set without asking**: the rule \"Asks what the customer can afford\" scored 0. Next step: \"Review the arrangement with the customer this week.\"\n- **Low score**: calls under 60. Next step: \"Listen with the agent at the next one-to-one.\"\n\nTurn on **Only quotes found in the transcript** so each listed call shows what was actually said."
+    },
+    {
+      "h2": "How do calls get in, and which workflows follow?",
+      "md": "Calls come from a **Custom integration** with your phone system's HTTP API, from the **Android recorder** app used by field staff, or by upload. Under **Processing**, switch on **Score new calls** and **Transcribe new calls**; add internal and engineer numbers under **Settings → Excluded numbers**. If your agents and supervisors read different languages, set **Processing → Report language**; reports can be written in 30 languages.\n\nThree workflows earn their place:\n\n1. **Coaching after a low-scoring call** (Workflows → Templates). It runs **On call evaluated** and creates a review task due in 2 days when a call scores under 60 or fails the rule named \"Greeting\". Change \"Greeting\" to \"Asks what the customer can afford\" and assign the task to the payment support team leader.\n2. A workflow of your own on **On call evaluated**: **If / else** vulnerability_mentioned is Yes and support_register_offered is No → **Create task** \"Offer extra support\" linked to the contact, due today, priority high → **Notify** the support lead.\n3. **Call summary on the contact** (Workflows → Templates): an 80-word summary of each transcribed call on the customer's contact, plus a task on the day a callback was promised. The next agent sees the arrangement before saying hello.\n\nTry each in **Tests** first; a test writes nothing."
+    },
+    {
+      "h2": "Which numbers should a utility contact centre watch?",
+      "md": "- **Arrangement agreed rate** and the reasons it was not: **Voice QA → Reports → Progress**, How calls ended, and **Why calls were not Arrangement agreed**.\n- **Support offers on calls where a need was mentioned**: the two call data values side by side, week by week.\n- **Weakest rules** per department: **Reports → Rules**. If \"Asks what the customer can afford\" is among them, coach that first.\n- **Agents scoring under 60**: the **Staff** list; **Overview** shows staff by rule.\n- **Negative tone after a price change**: the **Over time** chart in Progress, switched to negative tone.\n- **Score on each customer's record**: each CRM contact's calls show their Voice QA score, which helps when a complaint arrives."
+    },
+    {
+      "h2": "What does a week of scored calls look like at a supplier?",
+      "md": "An illustration, not data from a real supplier. A regional energy supplier, the week after winter bills go out:\n\n- **Monday**: billing calls double. \"Needs a meter reading\" is the top reason billing calls were not resolved; the billing lead asks for a clearer reading reminder on the next bill.\n- **Tuesday**: the \"Need mentioned, no support offered\" tab lists four calls. In one, a customer said she was recently widowed; the agent set up a plan but never offered extra support. The workflow has already made a task, and she is called back that afternoon.\n- **Wednesday**: the Coaching template has made seven review tasks, three for the same new starter. The team leader schedules a listening session.\n- **Thursday**: arrangement_amount values show two plans far above the customer's stated income. Both are reviewed with the customers.\n- **Friday**: Progress shows the payment support desk's average up three points and \"Asks what the customer can afford\" out of the weakest three."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for payment-difficulty calls (Weighted, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Verifies the account holder",
+        "Agent confirms identity before discussing the balance",
+        "5"
+      ],
+      [
+        "Acknowledges the difficulty without judgement",
+        "Agent responds calmly, does not blame or rush the customer",
+        "10"
+      ],
+      [
+        "Asks what the customer can afford",
+        "Agent asks about income, outgoings or a comfortable amount before proposing one",
+        "25"
+      ],
+      [
+        "Offers the available options",
+        "Agent mentions the options that fit: a payment plan, a payment break or reduction, a review of payments, or hardship funds",
+        "20"
+      ],
+      [
+        "Offers extra support when a need is mentioned",
+        "When the customer mentions health, age, disability, a young child, bereavement or job loss, agent offers to record their needs",
+        "20"
+      ],
+      [
+        "Gives free debt advice details where needed",
+        "When the customer has several debts, agent gives the details of a free debt advice service",
+        "10"
+      ],
+      [
+        "Confirms the arrangement clearly",
+        "Agent repeats the amount, frequency, first payment date and what happens if a payment is missed",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Does a payment call score badly if the customer could not agree a plan?",
+      "a": "No. The score judges how the agent handled the call. Whether a plan was agreed is the separate outcome, with its own reasons, so a well-handled call with no arrangement can still score high."
+    },
+    {
+      "q": "Can water and energy desks share the same rules?",
+      "a": "They can share the General rules. Water supply problems and energy payment support work differently, so give each its own department with its own outcome."
+    },
+    {
+      "q": "How does Voice QA know a customer mentioned a health condition?",
+      "a": "You describe it in plain words in the call data's What to look for, and the AI reads each call for it. The value shows on the call and in Needs attention."
+    },
+    {
+      "q": "Can field engineers' calls be scored too?",
+      "a": "Yes. Calls made on an Android phone with the recorder app are uploaded and scored like any other. Put engineer calls in their own department with rules that fit them."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/utility-billing-calls/",
+    "/industries/utilities/ai-receptionist/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/best/call-center-qa-software/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ofgem.gov.uk/get-help-if-you-cannot-afford-your-energy-bills",
+      "title": "Get help with your home or business energy bills - Ofgem",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/join-your-suppliers-priority-services-register",
+      "title": "Join your supplier's Priority Services Register - Ofgem",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-reports-coaching.png",
+    "media/screens/voiceqa-staff-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Only on calls it applies to; What it covers; not applying left out, never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Yes or No / One of a few choices, Counts as a success, When it is not a success reasons; voiceqa-reports.json missed.*: Why calls were not <outcome>",
+    "FE locales/en/voiceqa-departments.json callData.*: Number, Yes or no, One of a list; What to look for; value shows on the call; workflows act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs by score, a rule's points, call data; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-integration.json new.choices.*: Custom integration, Android recorder; upload",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language; Excluded numbers",
+    "FEAT: reports in 30 languages; each CRM contact's calls show their Voice QA score",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: On call evaluated, under 60 or failed Greeting, task due in 2 days; change Greeting and threshold",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, Summarize 80 words, callback task on the promised day",
+    "FE locales/en/workflows-elements.json: On call evaluated, If / else, Create task (Due, Priority, Link to contact), Notify; API templates stickyNotes: Tests write nothing",
+    "FE locales/en/voiceqa-reports.json progress.*: How calls ended, Over time, negative tone; Rules weakest; Staff Scoring under 60; Overview staff by rule"
+  ],
+  "updated": "2026-12-10"
+}

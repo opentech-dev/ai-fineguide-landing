@@ -1,0 +1,120 @@
+{
+  "set": "templates",
+  "slug": "workflow/quote-request-from-chat",
+  "lang": "en",
+  "title": "Quote Request from a Chat: Workflow Template",
+  "description": "A FineGuide workflow: when a website chat visitor asks for a quote, a task due in 2 hours, a notice to sales and an email saying the quote is coming.",
+  "h1": "Quote request from a chat: turn a chat into a quote task",
+  "target_phrase": "chatbot quote request workflow",
+  "answer": "Quote request from a chat is a FineGuide workflow template. When your assistant notes that a chat visitor wants a quote, it creates a task to prepare one, due in two hours, with the whole chat transcript in the notes. The person who prepares quotes is notified. If the visitor left an email address, they receive an email saying the quote is on its way.",
+  "takeaways": [
+    "Runs on \"On collected info updated\": once per conversation, using what the assistant collected.",
+    "Reads two Session Variables by name: intent (must contain the word \"quote\") and email.",
+    "The task carries the transcript, so whoever prices the job never has to ask the visitor twice.",
+    "Replace the account owner with your sales person in two places: the task and the notification."
+  ],
+  "sections": [
+    {
+      "h2": "What does the Quote request from a chat template contain?",
+      "md": "One check, then three actions, then a second check that decides whether the visitor is emailed. Every label and text below is the template's own.\n\n```text\nQuote request from a chat                          Workflows → Templates\nNeeds: Workflows (and an assistant that collects \"intent\" and \"email\")\n\nWHEN  On collected info updated\n      Which assistant: any    On these channels: every channel\n      Starts once per conversation, on the first update\n\n1. If / else  \"Asked for a quote?\"\n   Rule: conversation → collected → intent  contains  \"quote\"\n   ├─ Yes, prepare a quote\n   │    Create task  \"Prepare the quote within 2 hours\"\n   │      Task:  Prepare a quote for {{contact.name ?? a website visitor}}\n   │      Notes: Asked in a chat with {{conversation.assistant.name}}.\n   │             Send it to {{conversation.collected.email ?? the address they leave}}.\n   │             {{conversation.transcript}}\n   │      Or a person from the run: the account owner\n   │      Due:   2 hours after\n   │\n   │    Notify  \"Tell whoever prepares quotes\"\n   │      Person from the run: the account owner\n   │      What it says: A quote was asked for in a chat\n   │        ({{conversation.collected.email ?? no email yet}}). It is due in 2 hours.\n   │      Links to: the task just made\n   │\n   │    If / else  \"Did they leave an email?\"\n   │      Rule: conversation → collected → email  is not empty\n   │      ├─ Yes, tell them\n   │      │    Send email  \"Tell the visitor it is on its way\"\n   │      │      Which:   Write a new email\n   │      │      To:      {{conversation.collected.email}}\n   │      │      Subject: Your quote is on its way\n   │      │      What it says: Thanks for asking. We are preparing your quote\n   │      │                    and will send it to you shortly.\n   │      └─ No  → nothing\n   └─ No  → nothing\n\nNotes on the canvas (\"Before you turn it on\")\n  • This reads the value your assistant collects under \"intent\".\n    Change the name if yours differs.\n  • The task goes to the account owner. Change it to your sales person.\n  • This reads the \"email\" value your assistant collects.\n```"
+    },
+    {
+      "h2": "Where do \"intent\" and \"email\" come from?",
+      "md": "They are **Session Variables**, set on the assistant under Assistants → your assistant → Session Variables. The assistant picks them out of each conversation once it ends, and they show on the conversation. FineGuide offers both as presets, **Intent** and **Email**, so on most assistants you add them with one click each.\n\nThe workflow reads them by their names, which are lowercase words joined by underscores. If your assistant already has a variable called `visitor_email`, change the two places that read email in the workflow; the canvas notes point at both.\n\nFor intent, the rule asks whether the value **contains** \"quote\", ignoring capitals. The most dependable set-up is to make intent a **One of a list** variable with values such as *Quote request*, *Booking*, *Question* and *Complaint*, each with a one-line description telling the assistant when it applies. Then every chat where somebody asks for a price for their own job is saved as *Quote request*, and the rule matches it."
+    },
+    {
+      "h2": "Why does it start only once per chat?",
+      "md": "The trigger **On collected info updated** fires on the first update of what the assistant collected in a conversation, and a later update of the same chat starts nothing. That protects your sales team from a second task for the same visitor.\n\nIt also explains a design choice. The template checks intent alone at the start, and checks email in a separate step afterwards. A visitor who asks for a quote without leaving an address still gets a task and a notification. The task notes say *Send it to the address they leave*, which reminds the salesperson to get it from the transcript or from the contact."
+    },
+    {
+      "h2": "What lands on the salesperson's desk?",
+      "md": "A task titled *Prepare a quote for [name]*, or *for a website visitor* when the chat gave no name, due two hours after the chat. Its notes name the assistant the visitor spoke to and include `{{conversation.transcript}}`, the full chat. Measurements, dates, addresses, the photo description: whatever the visitor told the assistant is in front of the person writing the quote.\n\nAt the same time, **Notify** puts a message in that person's bell, and sends it by email unless they switched workflow emails off. Pressing it opens the task. The visitor, meanwhile, has *Your quote is on its way* in their inbox, sent through the Inbox so a reply from them reaches your team."
+    },
+    {
+      "h2": "An example: a removals company's website chat",
+      "md": "As an illustration, consider a removals firm whose website assistant answers questions about packing, storage and insurance. In the evening a visitor writes that she is moving a three-bedroom house across town on the 14th, with a piano, and asks how much it would cost. She leaves her email when the assistant asks for it.\n\nWhen the chat ends, intent is saved as *Quote request* and email as her address. The estimator, set in the template in place of the account owner, finds *Prepare a quote for Maria Lopes* on his board the next morning, with the piano and the date in the transcript. Maria already received the email saying the quote is being prepared, so she does not ask two other firms in the meantime."
+    },
+    {
+      "h2": "How can you adapt it?",
+      "md": "- **A wedding and events venue.** Couples ask for prices for a date and a guest count. Add Session Variables `event_date` and `guest_count` (Number) and put both in the task title: *Quote for [name], [guest count] guests*. Give the events coordinator a due time of 4 hours, since venue quotes need a calendar check.\n- **A commercial cleaning company.** Add `site_size` (Text, \"the floor area or number of rooms mentioned\") and `frequency` (One of a list: Daily, Weekly, One-off). Under **On these channels**, pick only the website widget if WhatsApp chats go to a different team.\n- **A sign and print maker.** Quotes need a designer's look at artwork. Assign the task to the design lead and change the email to: *Thanks for asking. Our designer is looking at your request and will send a quote with a first sketch.*\n\nIf several assistants run on one account, use **Which assistant** on the trigger so only the sales assistant starts this workflow."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Prepare the assistant",
+      "text": "Open Assistants → your assistant → Session Variables and add the presets Intent and Email. Make intent a One of a list with a value that contains the word quote, such as Quote request."
+    },
+    {
+      "name": "Start the draft",
+      "text": "In Workflows → Templates press Use this template on \"Quote request from a chat\".",
+      "screen": "media/screens/workflow-templates.png"
+    },
+    {
+      "name": "Pick the salesperson",
+      "text": "In \"Prepare the quote within 2 hours\" choose your salesperson under Assign to and clear the account owner. Do the same under Tell in \"Tell whoever prepares quotes\".",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Rewrite the email",
+      "text": "Open \"Tell the visitor it is on its way\" and make the subject and What it says yours."
+    },
+    {
+      "name": "Test on a chat",
+      "text": "In Tests pick a recent chat, or press Change values and set intent to Quote request with an email, then Run test. Nothing is written or sent."
+    },
+    {
+      "name": "Publish and turn it on",
+      "text": "Press Publish and set the status to Active."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the assistant write the quote?",
+      "a": "No. The assistant collects the request in the chat; a person prepares the quote. The workflow makes sure that person knows, has the transcript and has a due time."
+    },
+    {
+      "q": "Does it work for WhatsApp and Instagram chats too?",
+      "a": "The trigger listens on every channel unless you narrow it under On these channels, where Facebook and Instagram are listed separately. The confirmation email is sent only when the visitor gave an email address."
+    },
+    {
+      "q": "What if the visitor asks for a quote but gives no email?",
+      "a": "The task and the notification still happen; only the email is skipped. The notification says \"no email yet\", so the salesperson knows to look for a phone number or other details in the transcript inside the task notes."
+    },
+    {
+      "q": "Can the task be linked to a deal?",
+      "a": "Yes. Add a Create deal step before the task in the Yes lane, then use Link to deal in the task. Many teams prefer this so the quote shows on the deals board."
+    },
+    {
+      "q": "Why is the due time two hours?",
+      "a": "It is the template's starting point for a reply while the visitor is still comparing options. Change it under Due in the task step."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/crm/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/templates/workflow/website-form/",
+    "/templates/workflow/after-chat-resolved/",
+    "/automations/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflow-step-settings.png",
+    "media/screens/workflow-templates.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/templates/quote-request-from-chat.template.ts (origin/main, v5): name, description, sticky notes, trigger ASSISTANT_INFO_COLLECTED, requiresModules workflows, condition intent contains quote, create_task title/notes with transcript, assignee organization owner, due 2 hours, notify text linking the task, condition email not empty, send_email new with subject and text",
+    "FE locales/en/workflows-elements.json triggers.infoCollected.*: On collected info updated, starts once per conversation, on the first update; shared.assistantFilter Which assistant; shared.channelFilter On these channels (Facebook and Instagram are separate)",
+    "FE apps/ai-workspace/src/modules/workflows/elements/defs/triggers.ts: ASSISTANT_INFO_COLLECTED has botId and channels filters",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/condition.handler.ts:78 contains compares lower-cased",
+    "FE locales/en/agents-variables.json page.description (picked out once a conversation ends, workflows can act on it), presets Intent / Email, types One of a list, form.nameHint lowercase words joined by underscores",
+    "FE locales/en/workflows-elements.json notify.person.help: in-app plus email unless workflow emails are off; createTask.relatedDeal Link to deal; crm.deal.create Create deal",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/send-email.handler.ts: sent through the inbox send path, filed on a thread",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json templates.intro, templates.card.use / turnOn / turnOnHint: Use this template makes a draft that is off until turned on; Turn it on for ready templates",
+    "FE locales/en/workflows-help.json sections.templates.body.list: draft is the only copy, notes on the canvas say what to change, account owner stands in where a person is needed, templates listed only where the product exists",
+    "FE locales/en/workflows-builder-tools.json status.*: Draft / Active / Paused; more.settings: Settings (Description, Time zone, Steps per run)",
+    "FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.header.publish, builder.header.saveEnable",
+    "FE locales/en/workflows-tests.json editor.run.button Run test, editor.values.change Change values, editor.save.saveTest; FE locales/en/workflows-help.json sections.testing.*: a test writes nothing"
+  ],
+  "updated": "2026-12-10"
+}

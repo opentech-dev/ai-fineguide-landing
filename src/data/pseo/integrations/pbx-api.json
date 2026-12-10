@@ -1,0 +1,136 @@
+{
+  "set": "integrations",
+  "slug": "pbx-api",
+  "lang": "en",
+  "title": "Connect Any PBX API to AI Call Scoring | FineGuide",
+  "description": "Import calls from any phone system with an HTTP API into FineGuide Voice QA: describe its call list once, try it live, map groups, score every call.",
+  "h1": "Custom PBX integration: bring any phone system's calls into AI call scoring",
+  "target_phrase": "pbx api call recording import",
+  "answer": "If your phone system has an HTTP API that lists calls, FineGuide Voice QA can import them. Add a Custom integration under Voice QA → Phone systems, say where the API answers and how it logs in, map each call's id, start, length, direction and outcome, and press Try the connection. New calls are then read every minute, or within seconds with a push address, and scored on your rules.",
+  "takeaways": [
+    "Works with any phone system whose API lists calls: start from a template or from nothing, using the PBX's own API documentation.",
+    "Six login styles: a key in a header, a bearer token, a key in the address, user name and password, an OAuth client (id and secret), or none.",
+    "Try the connection reads today's first page of calls (and the directory, if any) and shows them in a table; nothing is saved.",
+    "The PBX's groups map to Voice QA departments; every five minutes the people in them become or stay staff, with names and numbers kept current.",
+    "Calls are read every minute; a PBX that can call a webhook when a call ends can use a push address to have them read within seconds."
+  ],
+  "sections": [
+    {
+      "h2": "When do you need a custom PBX integration?",
+      "md": "Voice QA, FineGuide's AI call scoring, needs your calls: the recording plus who called whom, when, for how long and how it ended. Many hosted and on-premise phone systems already publish exactly that through an HTTP API, usually documented as a *call history*, *CDR* or *call log* endpoint. The Custom integration is how you connect one of them without waiting for anyone to build a dedicated connector. You describe the API once in a form, check it against your live system, and from then on FineGuide reads new calls by itself.\n\nIt fits contact centres on a virtual PBX from their telecom operator, companies with a phone system built in-house, and anyone whose PBX vendor documents a REST or JSON API. If your system does not record calls into a file or address that the API exposes, Voice QA has other ways in: the Android recorder for mobile phones and manual upload of audio files."
+    },
+    {
+      "h2": "How do you start a custom integration?",
+      "md": "Open **Voice QA → Advanced → Phone systems** and press **Add a phone system**. Choose **Custom integration** (*Any phone system with an API. Start from a template, change whatever your PBX does differently, and try it before saving.*), or **Start from nothing**, where every endpoint and field is filled in by you from your PBX's API documentation.\n\nThe form has three parts. **The phone system**: what it is called here and the **API host** where its API answers. **Credentials**: the secrets the login needs; they are sealed when saved and never shown again, only whether each one is set. **Configuration**: everything about requests and answers, editable as a **Form** or **As text** (one JSON object, applied as you type)."
+    },
+    {
+      "h2": "What does the configuration describe?",
+      "md": "**Address and login.** A base address (https only), a time limit per request, and the login: a key in a header, a bearer token, a key in the address, a user name and password, an OAuth client with id and secret and a token path (the client-credentials flow that the OAuth 2.0 standard, RFC 6749, defines), or no login. Secrets are written as placeholders and entered under Credentials, never in the configuration itself.\n\n**The day's calls.** The method, path, query parameters, headers and an optional JSON body of the request that lists calls, plus *where the list is* in the answer, written as a JMESPath expression (`@` for the whole answer). An optional group filter sends the chosen groups as a repeated parameter, and an optional success check names a field that must hold a given value.\n\n**Which calls each read asks for.** Whether the PBX takes a from-and-to range or only the words for today and yesterday; how dates are written (ISO 8601, the PBX's clock, its day, or seconds or milliseconds since 1970); the PBX's time zone; how far each read reaches back; and how often the whole day is read again.\n\n**Pages.** Whole in one answer, numbered pages, or by records skipped, with the page size and the most pages per read.\n\n**Each call.** JMESPath to the call id, start, length (seconds or milliseconds), direction and outcome, each with a table of what the PBX says and what it means. Optional: the staff member's login or extension and name, the client's number and name, the recording's address or file name, the group, and other ids of the same call.\n\n**Directory.** Optionally, the requests for groups and people: group id, each group's members, and each person's login or extension, name, email and phone."
+    },
+    {
+      "h2": "How do you know it reads your PBX correctly?",
+      "md": "Press **Try the connection**. It reads today's first page of calls, and the directory when there is one, and saves nothing. A good try reports how many calls it read and shows a sample with *Started, Direction, Outcome, Length, Staff member, Client* and *Recording*, so you see at a glance whether each field landed in the right column. A failed try names the kind of problem: **Login refused**, **Not reached**, **Unexpected answer** or **Configuration**, and it counts calls that could not be read with the fields as they are. If you change anything afterwards, the form asks you to try again before saving."
+    },
+    {
+      "h2": "How are groups, departments and staff handled?",
+      "md": "With a directory, the last step is **Which groups to import**: you place each PBX group in a Voice QA department, or choose not to import it, and may include calls made by the PBX's admin login. Without a directory, you name one department and a staff member is made for each person as their calls arrive.\n\nAfter you confirm the departments, every five minutes the people the phone system lists in a placed group become staff of its department, with their names and numbers kept current; nobody is ever removed. **Departments and staff** flags groups that are new in the phone system or no longer in it, and **Sync staff now** runs a sync on demand. Each staff member can then be linked to a colleague in your organization or invited, so their calls are theirs wherever FineGuide shows them."
+    },
+    {
+      "h2": "How quickly do new calls arrive, and what happens to them?",
+      "md": "Every minute the import asks the PBX for the calls since its last read, and every so often reads the whole day again to catch late entries. The phone system's page shows its state, such as *Working, last read* a moment ago or *Failing: the PBX refused the login*. If your PBX can call a webhook when a call ends, make a **push address** on that page: the PBX posts to it and the call is read within seconds instead of at the next minute. Nothing in the post itself is read, calls still come from the API, and the address can be replaced at any time with **Make a new one**.\n\nImported calls are answered calls with a recording and a client number; their recordings are copied into FineGuide. Voice QA transcribes and scores each one against the department's rules, and workflows can start **On call received**, **On call transcribed** or **On call evaluated**."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Add a Custom integration",
+      "text": "Voice QA → Advanced → Phone systems → Add a phone system → Custom integration (or Start from nothing). Name it and enter the API host."
+    },
+    {
+      "name": "Enter credentials and the login style",
+      "text": "Choose how the API logs in (header key, bearer token, key in the address, user name and password, OAuth client or none) and enter the secrets under Credentials."
+    },
+    {
+      "name": "Describe the call list",
+      "text": "Set the request that lists the day's calls, where the list is in the answer (JMESPath), the date window, paging and where each call's id, start, length, direction, outcome and recording are."
+    },
+    {
+      "name": "Try the connection",
+      "text": "Try the connection reads today's first page of calls and shows a sample table; fix any field that lands in the wrong column and try again."
+    },
+    {
+      "name": "Place groups in departments and save",
+      "text": "Choose which groups to import and their departments (or one department without a directory), then Add the phone system.",
+      "screen": "media/screens/voiceqa-calls-list.png"
+    },
+    {
+      "name": "Optional: make a push address",
+      "text": "On the phone system's page make a push address and add it to the PBX's call-ended webhook so calls are read within seconds."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does my PBX's API need to offer?",
+      "a": "A request that lists calls for a day or a date range, with an id, start time, length, direction and outcome for each call, and a recording address or file name. A directory of groups and people is optional."
+    },
+    {
+      "q": "Our PBX uses OAuth. Is that supported?",
+      "a": "Yes. Choose OAuth client (id and secret), give the token path and optional scope, and enter the client id and secret under Credentials."
+    },
+    {
+      "q": "Can I test the setup before anything is imported?",
+      "a": "Yes. Try the connection reads today's first page of calls and shows them in a table, and saves nothing. Saving after a change asks for a fresh try."
+    },
+    {
+      "q": "How often are new calls imported?",
+      "a": "Every minute, with the whole day read again periodically. With a push address, a call is read within seconds of the PBX posting that it ended."
+    },
+    {
+      "q": "Do staff members disappear when they leave a PBX group?",
+      "a": "No. People in placed groups become staff and are kept current every five minutes, but nobody is ever removed; groups gone from the PBX are flagged so you can decide."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/call-center/",
+    "/blog/voiceqa-ai-powered-quality-assurance-analytics-for-pbx-systems/",
+    "/blog/what-is-speech-analytics/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/integrations/android-call-recorder/"
+  ],
+  "sources": [
+    {
+      "url": "https://jmespath.org/specification.html",
+      "title": "JMESPath Specification",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc6749",
+      "title": "IETF RFC 6749: The OAuth 2.0 Authorization Framework",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-calls-list.png",
+    "media/screens/voiceqa-staff-list.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa.json:272 (Voice QA → Advanced → Phone systems)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:36,45-52 (Add a phone system; Custom integration body; Start from nothing body)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:66-80 (The phone system: name, API host; Credentials sealed when saved and never shown again; Configuration)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:88-96 (Try it: reads today's first page of calls and the directory, nothing saved; Try the connection; stale: try again before saving)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:97-112 (Which groups to import / Where its calls go; department made; include admin login calls; Add the phone system)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:189-200 (connection status: Working, last read; Failing: the PBX refused the login)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:225-240 (push address: within seconds; nothing posted is read; Make a new one; never more often than every 30 seconds)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:241-290 (Departments and staff; Sync staff now; new / no longer in the phone system chips; every five minutes; nobody is ever removed)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:333 (link staff to people or invite)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:366-400 (test kinds: Login refused, Not reached, Unexpected answer, Configuration; sample columns)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:420-600 (config: Form / As text; login kinds; base address https only; time limit; JMESPath list; group filter; success check; window styles and formats; time zone; overlap; sweep; paging; call fields; directory)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/phone-systems/custom/custom-config.ts (configuration schema checked server-side)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/call-sources/doorbell.ts:8-36 (push doorbell: post not read, 30 s minimum gap, token rolled)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/call-sources/import-rules.ts:64-78 (new source: answered calls, longer than 3 s, recording and client number required, recordings copied)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/phone-systems/presets.ts:67-72 (Custom integration read by the HTTP adapter from its own configuration)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/workflows-elements.json:145-156 (On call received / transcribed / evaluated)",
+    "features.md: Call sources for Voice QA: Android call-recorder app, any PBX with an HTTP API, or a manual upload"
+  ],
+  "updated": "2026-12-10"
+}

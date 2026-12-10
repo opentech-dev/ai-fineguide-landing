@@ -1,0 +1,158 @@
+{
+  "set": "industries",
+  "slug": "hotels/whatsapp-assistant",
+  "lang": "en",
+  "title": "WhatsApp Assistant for Hotels: Pre-Arrival and In-Stay",
+  "description": "A WhatsApp assistant for hotels: answers guests before arrival and during the stay, checks availability in chat and routes room requests to the right team.",
+  "h1": "WhatsApp assistant for hotels",
+  "target_phrase": "whatsapp assistant for hotels",
+  "answer": "A WhatsApp assistant for a hotel answers guests on the number they already message: arrival times, early check-in, parking, pets, breakfast, late check-out and directions, from the facts you load. In the chat it can check availability in your booking engine through an assistant action. Room problems, complaints, lost property and group requests are handed to the front desk or housekeeping in Messages, with a handover message sent on WhatsApp.",
+  "takeaways": [
+    "The assistant answers on your WhatsApp Business app number while the app keeps working on the front desk phone.",
+    "Availability and rates in the chat come from your booking engine through an assistant action, or from the rate facts you load.",
+    "Room requests and complaints go to the right department in Messages, with a handover message on WhatsApp.",
+    "Pre-arrival messages go out as approved templates from a workflow with the Send WhatsApp template step."
+  ],
+  "sections": [
+    {
+      "h2": "What do hotel guests send on WhatsApp?",
+      "md": "Guests write to a hotel on WhatsApp at three moments, and each moment has its own questions.\n\n**Before they arrive:**\n\n- \"Our flight lands at 6:40. Is there any chance of a room before noon?\"\n- \"Can you send me the exact location? The taxi app shows two addresses.\"\n- \"Is the car park free for guests or do I pay at the machine?\"\n- \"We're celebrating our anniversary. Can you put something in the room?\"\n- \"Do you have a room for two adults and a 3-year-old from the 8th to the 11th?\"\n\n**During the stay:**\n\n- \"Room 507, can we get two more pillows?\"\n- \"The safe won't open.\"\n- \"Can we check out at 14:00 instead of 11:00?\"\n- \"Is the pool open after dinner?\"\n- \"Can you book us a table for four at 20:00?\"\n\n**After they leave:**\n\n- \"I left a phone charger in 312.\"\n- \"Can I have the invoice in my company's name?\"\n\nWritten messages arrive in bursts: after a flight lands, after breakfast, late in the evening. A front desk that is checking in a coach group cannot answer them all at once, which is where the assistant earns its place."
+    },
+    {
+      "h2": "Can the assistant answer on the number guests already use?",
+      "md": "Yes. Connect WhatsApp under **Advanced → Connect Apps**. The assistant can answer on your **WhatsApp Business app** number, and the app keeps working on the front desk phone, so staff can still read and reply from it as they do today.\n\nWhile connecting, you can bring in your chats from the last six months and your contacts from the app. The assistant then starts with the history of who stayed with you and what they asked. The WhatsApp card shows the number's status from Meta: whether the display name is approved, the quality rating, and how many customers a day you can start a conversation with. Guests keep the hotel saved under its name, and confirmation, pre-arrival and in-stay messages stay in one thread."
+    },
+    {
+      "h2": "What does the assistant answer, and what goes to the front desk or housekeeping?",
+      "md": "**It answers** what a guest would otherwise ask at the desk: arrival and departure times, the early check-in and late check-out rules, luggage storage, parking, pets, breakfast and restaurant hours, pool and gym hours, airport transfers and directions with a map link. Load these under **Learning Context**: your website under **Websites**, the in-room guest directory under **Documents** (PDF or Word), and exact answers under **Questions and answers**.\n\n**It hands over** what needs a person or a key. In **Human Handoff**, turn on **Hand chats to your team**. A guest who asks for a person is always handed over. Under **Your own reasons**, write the hotel's cases in plain words:\n\n> Hand over when a guest who is staying now reports something broken, missing or dirty in the room, asks for items to be brought to the room, is locked out, reports noise or a safety problem, wants to complain, asks about a charge on their card or bill, reports lost property, or asks for ten rooms or more.\n\nThe **Message when handing over to a person** is sent once on WhatsApp: \"Thanks, I've passed this to our team. Someone will reply here in a few minutes. For anything urgent in the hotel, dial [extension] from your room phone.\" The assistant stops replying and the chat waits in **Messages → Conversations**.\n\n**Route it to the right team.** In Messages settings, create **Departments**: Front desk, with the hotel's assistant and the receptionists as operators, and Housekeeping, with its own operators. A receptionist who sees a room request uses **Escalate to another department** to pass the chat to Housekeeping. Add **Canned Responses** for the replies your team types twenty times a day, such as \"On its way to your room.\" An internal note with an @-mention brings in the duty manager without the guest seeing it. When nobody writes for 20 minutes the chat goes back to the assistant by default; change that under **When the assistant answers again**."
+    },
+    {
+      "h2": "Can guests check availability and book inside the chat?",
+      "md": "Yes, when your booking engine has an API. Under **Actions**, create an action **From a cURL command** your booking engine documents, through **Connect n8n**, or as a **New action**. Its inputs are arrival date, departure date, adults and children; it returns the room types with their rates. Keep the API key as a secret written `{{secrets.booking_key}}` and run **Test** before you turn it on. During a chat, the assistant calls the action when a guest asks \"do you have a room for…\" and answers with what your booking engine returns, including a booking link when the engine gives one.\n\nWhen a written price goes out, the total should be the number guests see first. In the United States, the FTC's Rule on Unfair or Deceptive Fees covers short-term lodging and requires a business that represents a price to disclose the total price more prominently than any other pricing information, and to disclose any fee left out of that total, its purpose and amount, plus the final amount, before the guest agrees to pay (16 CFR Part 464, read 10 December 2026). Ask your booking engine to return the total with mandatory fees, and tell the assistant in its Custom instructions to lead with that figure. Rules differ by country, so check your own."
+    },
+    {
+      "h2": "How do pre-arrival messages work on WhatsApp?",
+      "md": "Messages the hotel starts go out as Meta-approved templates. A workflow sends them with the **Send WhatsApp template** step (From, Template, To). A simple pre-arrival flow, built in **Workflows → Yours → New workflow**:\n\n- **On a schedule** (every day at 10:00)\n- → **Find records**: contacts tagged \"Arrives in 2 days\", a tag your booking system sets through n8n or an **HTTP request**\n- → **For each** contact\n- → **Send WhatsApp template**: From the hotel number, Template \"pre_arrival\" (\"Hi [name], we look forward to seeing you on [date]. Reply here with your arrival time or any request.\"), To the contact's phone\n- → **Add or remove tags**: remove \"Arrives in 2 days\", add \"Pre-arrival sent\"\n\nWhen the guest replies \"We'll be there at 9, can we drop bags?\", the reply lands in the same thread and the assistant answers from the early check-in facts. Watch the quality rating on the WhatsApp card: if guests block or report the message, Meta may lower the daily limit."
+    },
+    {
+      "h2": "Which in-stay questions and answers should you load?",
+      "md": "In-stay answers can include links and room-specific detail. Add them under **Learning Context → Questions and answers**; replace the [brackets].\n\n1. **Q:** What's the Wi-Fi? **A:** Connect to \"[network name]\". The password is on the card in your key wallet. If it doesn't work, tell me your room number and the desk will help.\n2. **Q:** Can I check out late? **A:** Check-out is at [11:00]. Late check-out until [14:00] is [amount / free for [loyalty level]] when the room isn't needed. Tell me your room number and I'll ask the desk.\n3. **Q:** Can you keep our bags after check-out? **A:** Yes, the desk stores luggage free on the day of departure, until [time].\n4. **Q:** When is the pool open? **A:** [7:00–21:00] daily. Towels are at the pool. Children under [age] need an adult.\n5. **Q:** Can you book us a table in the restaurant? **A:** [Restaurant name] serves dinner [18:30–22:00]. Tell me the time and number of people and the team will confirm here.\n6. **Q:** Can you order us a taxi? **A:** Yes. Tell me when and where to, and the desk will book it and send the details here.\n7. **Q:** Is there laundry? **A:** [Same-day laundry if handed in before [10:00] / A self-service laundry on floor [X]]. The price list is in the guest directory: [link].\n8. **Q:** When are quiet hours? **A:** From [22:00] to [7:00]. If anything disturbs you, tell me your room number and we'll deal with it.\n\nBooking, pets, parking and cancellation answers for every channel are in the [hotel assistant starter](/templates/assistant-starter/hotel/)."
+    },
+    {
+      "h2": "Which workflow follows up complaints and lost property?",
+      "md": "Add **Session Variables** so each chat leaves structured data once it ends: `stay_stage` (One of a list: Before arrival, Staying now, After departure), `room_number` (Text), `request_type` (One of a list: Booking, Arrival, Room request, Complaint, Lost property, Invoice, Other) and the presets **Name**, **Phone** and **Summary**.\n\nThen start from the template **After a chat is resolved** (Workflows → Templates → Use this template). When a chat is marked done, it sorts it into answered, needs follow-up or complaint. A complaint tags the contact \"Complaint\" and makes a task due today; a chat that needs following up waits until the next 9:00 and, if it is still resolved, emails the guest to ask whether their question was answered. Change the task's owner from the account owner to your guest relations manager. Add a second, small workflow for lost property: **On collected info updated** → **If / else** request_type is Lost property → **Create task** \"Check lost property for room [room_number]\" for housekeeping, due today."
+    },
+    {
+      "h2": "How should your team's service-recovery calls be scored?",
+      "md": "Some complaints are better settled by phone. When the guest relations manager calls a guest after a complaint chat, that call can be scored. In **Voice QA → Departments**, add Guest relations with **Weighted Scoring**; in **Scoring → Rules**, create a category \"Service recovery\" scored **Only on calls it applies to**, with \"What it covers\": an outgoing call to a guest who complained. Example rules are in the table. Set the **Outcome** to \"Guest satisfied\", **One of a few choices**: Satisfied, Partly satisfied, Not satisfied, with Satisfied as the success."
+    },
+    {
+      "h2": "Which numbers should a hotel watch on WhatsApp?",
+      "md": "- **Share of chats handed over** and how fast the desk replies: **Messages → Conversations** and the assistant's **Analytics** page.\n- **What guests ask about**: intents on **Analytics**. If \"early check-in\" leads every week, put the rule in the confirmation email.\n- **Pre-arrival messages sent**: the workflow's **Runs** tab.\n- **Complaints per week**: contacts tagged \"Complaint\" and their tasks in **CRM → Tasks**.\n- **Number quality and daily limit**: the WhatsApp card in **Connect Apps**.\n- **Service recovery results**: \"Guest satisfied\" in **Voice QA → Reports → Progress**."
+    },
+    {
+      "h2": "What does a Saturday look like? An example",
+      "md": "An illustration for a 60-room resort hotel, not measured data:\n\n- **10:00**: the pre-arrival workflow sends 22 template messages for Monday's arrivals. By noon, 9 guests have replied with arrival times; the assistant answers their parking and early check-in questions.\n- **11:15**: a guest in 204 writes that the shower drains slowly. The message matches your own reasons, the handover message goes out, and the receptionist escalates the chat to the Housekeeping department, whose operator replies from Messages within 10 minutes.\n- **15:00**: a family asks for a room next weekend. The assistant calls the booking engine action, finds a family room, gives the total for three nights and sends the booking link.\n- **22:30**: a guest complains about noise from a wedding party. The chat is handed over; next morning the After a chat is resolved workflow sorts it as a complaint and creates a task for guest relations, who calls the guest before check-out."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for service-recovery calls after a complaint chat (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Names the complaint",
+        "Opens by saying which problem from the chat they are calling about",
+        "15"
+      ],
+      [
+        "Apologises without blaming",
+        "Apologises once and does not blame the guest, another guest or a colleague",
+        "15"
+      ],
+      [
+        "Asks what went wrong",
+        "Lets the guest explain in their own words before offering anything",
+        "20"
+      ],
+      [
+        "Offers a concrete fix",
+        "Offers a specific remedy: a room move, a repair with a time, or what the hotel policy allows",
+        "25"
+      ],
+      [
+        "Confirms the follow-up",
+        "Says who does what and by when, and that it will be confirmed on WhatsApp",
+        "15"
+      ],
+      [
+        "Checks the guest is satisfied",
+        "Asks whether this resolves the problem before ending the call",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Do our front desk staff have to stop using the WhatsApp Business app?",
+      "a": "No. The assistant answers on your WhatsApp Business app number and the app keeps working on the phone, so staff can still read and reply there."
+    },
+    {
+      "q": "Can the assistant send a message to a guest first, before they write?",
+      "a": "Messages the hotel starts go out as approved WhatsApp templates, sent by a workflow with the Send WhatsApp template step. When the guest replies, the assistant takes over the conversation."
+    },
+    {
+      "q": "What happens when a guest messages at 3 in the morning about a problem in the room?",
+      "a": "Your own reasons in Human Handoff name in-room problems, so the chat is handed to the night team in Messages with the handover message. If nobody is on duty, set Message outside working hours on the Features page so the guest knows what to do."
+    },
+    {
+      "q": "Can it answer in the guest's language?",
+      "a": "Yes. The assistant replies in the language the guest writes in, so one set of answers serves guests from many countries."
+    },
+    {
+      "q": "Can housekeeping see only their own requests?",
+      "a": "Create a Housekeeping department under Messages settings with its own operators. A receptionist passes a room request to it with Escalate to another department, and the housekeeper replies to the guest from Conversations."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/industries/hotels-travel/",
+    "/templates/assistant-starter/hotel/",
+    "/industries/hotels/ai-receptionist/",
+    "/blog/whatsapp-business-app-coexistence-ai/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/blog/ai-customer-service-for-hotels-and-travel/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-464",
+      "title": "16 CFR Part 464 - Rule on Unfair or Deceptive Fees (eCFR)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-connect-apps.png",
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/assistant-action-edit.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp: answers on the WhatsApp Business app number while the app keeps working on your phone",
+    "FE locales/en/agents-apps.json whatsapp.sync.*: chats from the last six months and contacts brought in",
+    "FE locales/en/agents-apps.json whatsapp.chips.*: display name approval, quality rating, customers a day limit from Meta",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, The visitor asks for a person (Always), Your own reasons, Message when handing over (sent once on WhatsApp), Connecting you to an operator, 20 minutes default, When the assistant answers again",
+    "FE locales/en/messages-settings.json tabs.*: Departments, Routing, Canned Responses; FEAT: Messages Conversations, internal notes with @-mentions",
+    "FE modules/agents/actions/ActionsPage.tsx: From a cURL command / Connect n8n / New action; secrets {{secrets.name}}; Test (chat channels per BRIEF section 0)",
+    "FE locales/en/agents-context.json: Websites, Documents, Questions and answers",
+    "FE locales/en/workflows-elements.json sendWhatsapp.* (From, Template, To); API send-whatsapp-template.handler.ts",
+    "FE locales/en/workflows-elements.json: On a schedule, Find records, For each, Add or remove tags, HTTP request, On collected info updated, If / else, Create task",
+    "API modules/workflow/templates/after-chat-resolved.template.ts: answered / needs follow-up / complaint; complaint tags Complaint and task due today; waits until next 9:00 and emails if still resolved; account owner to change",
+    "FE locales/en/agents-variables.json: Session Variables types One of a list, Text; presets Name, Phone, Summary",
+    "FE locales/en/agents-features.json hours.outsideLabel: Message outside working hours on WhatsApp",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.* (One of a few choices, Counts as a success)",
+    "FEAT: replies in the visitor's language; assistant Analytics intents; workflow Runs tab"
+  ],
+  "updated": "2026-12-10"
+}

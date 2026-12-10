@@ -1,0 +1,166 @@
+{
+  "set": "industries",
+  "slug": "insurance/call-scoring",
+  "lang": "en",
+  "title": "Call Scoring for Insurance: Claims, Service and Sales",
+  "description": "How insurers and agencies score claims, policy service and quote calls in Voice QA: licensed-advice rules, claim intake, outcomes and daily review lists.",
+  "h1": "Call scoring for insurance companies and agencies",
+  "target_phrase": "call scoring for insurance",
+  "answer": "Call scoring for insurance means every recorded call on the claims line, the policy service desk and the sales team is transcribed and scored against rules your QA team writes: identity and policy checks, claim details taken in full, cover explained only from the policy wording, advice on choosing cover left to licensed staff. Voice QA scores each team as its own department and lists the calls to review today.",
+  "takeaways": [
+    "Claims, policy service and sales each get their own department, rules and outcome in Voice QA.",
+    "A rule in the service department checks that cover choices are left to licensed staff.",
+    "Quote calls carry an outcome with reasons, so Reports show why quotes were not accepted.",
+    "Call data flags a claim mentioned on a sales or service call, and a workflow sends it to the claims team.",
+    "Coaching notes go to each agent; the weakest rules show up in Reports."
+  ],
+  "sections": [
+    {
+      "h2": "Which insurance calls should be scored, and why?",
+      "md": "Insurance is a phone-heavy business. The US Bureau of Labor Statistics counts insurance carriers and related activities as the second-largest employer of customer service representatives, with 12% of the occupation's jobs in 2025 (U.S. Bureau of Labor Statistics, read 10 December 2026). Those calls fall into three groups with different stakes:\n\n- **Claims**: first notice of loss, claim status, repair and rental questions.\n- **Policy service**: changes, documents, payments, cancellations, renewals.\n- **Sales and quotes**: new business, by phone or after a web quote.\n\nWhat callers say is familiar to anyone who has sat on these lines:\n\n- \"Someone backed into me in a car park. What do I do now?\"\n- \"I sent the photos last week. Where is my claim?\"\n- \"Will my premium go up if I claim for this?\"\n- \"I need proof of insurance for my landlord today.\"\n- \"Can I add my son as a driver for the summer?\"\n- \"My renewal went up by a lot. Why?\"\n- \"Is my bike covered if it's stolen from the garden shed?\"\n- \"Do I need flood cover where I live?\"\n- \"I want to cancel. Do I get money back?\"\n- \"Your website quote was cheaper than what you're saying now.\"\n- \"Is the excess per claim or per year?\"\n- \"Can I pay monthly instead?\"\n\nScoring every call, not a sample, shows which agents explain an excess clearly, which ones drift into recommending cover they are not licensed to recommend, and where claims are mentioned on the wrong line and never reach the claims team."
+    },
+    {
+      "h2": "How should an insurer set up Voice QA departments?",
+      "md": "In **Voice QA → Departments → Add Department**, create a department for each team and pick **Weighted Scoring**: an insurer's rules are not all equal, and a rule worth 20 counts twice as much as one worth 10.\n\n- **Claims**: the first-notice and claim-status line. The ready rules for loss reports are in the [insurance claims FNOL scorecard](/templates/voice-qa-scorecard/insurance-claims-fnol/).\n- **Policy service**: changes, documents, payments, renewals, cancellations.\n- **Sales**: inbound quote calls and outbound calls on web quotes. The example rules in the table below are for this team.\n\nIn **Scoring → Rules**, the **General** category is scored on every call: greeting with the company name, confirming the caller is the policyholder or an authorised person before discussing the policy, and a recap. Add custom categories set to **Only on calls it applies to** for situations that come up on some calls only, such as \"Cancellation\" (\"What it covers\": the caller wants to cancel or not renew) or \"Complaint\". A rule that does not apply to a call is left out of its score, never counted as zero.\n\nUnder **Processing**, turn on **Score new calls** and **Transcribe new calls**, and choose the **Report language**. Under **Settings → Excluded numbers**, switch off repairers', loss adjusters' and brokers' numbers if you do not want those calls scored."
+    },
+    {
+      "h2": "How do you score advice on cover choice?",
+      "md": "Most insurers separate explaining a policy from recommending one. In the United States, the NAIC states that people who wish to sell, solicit or negotiate insurance must be licensed as a producer (NAIC, read 10 December 2026). Rules differ by state and by country, so check which of your staff may advise on cover and write it into the scorecard.\n\nIn the **Policy service** department, add a rule in **General**:\n\n- **Rule**: Leaves cover choices to licensed staff\n- **What passes**: When the caller asks which cover, limit or add-on they should take, the agent explains what the policy wording says and transfers or books a call with a licensed agent, without recommending an option.\n- **Points**: 20\n\nIn the **Sales** department, where agents are licensed, the matching rule checks the opposite: that the agent asked enough about the customer's situation before recommending anything. Voice QA quotes the lines it relied on for each Pass, Partial or Fail, so a manager can see exactly what was said."
+    },
+    {
+      "h2": "Which outcome and call data fit quote calls?",
+      "md": "Under **Scoring → Outcome** for the Sales department, turn on **Count an outcome on each call**:\n\n- **Name**: Quote accepted\n- **What to ask of each call**: \"Did the caller accept a quote and start the policy, or agree a date to decide, on this call?\"\n- **The answer**: One of a few choices: Policy started, Quote sent, Decision date agreed, No sale\n- **Counts as a success**: Policy started\n- **When it is not a success**: Price, Cover not right for them, Excess too high, Renewing with current insurer, Not eligible, Comparing quotes\n\n**Reports → Progress → Why calls were not Quote accepted** counts the reasons. When \"Excess too high\" climbs, agents may be quoting the default excess without offering the alternatives.\n\nUnder **Call data**, add:\n\n- `line_of_business` (One of a list): Car, Home, Renters, Life, Travel, Business, Pet\n- `current_insurer` (Text): the insurer the caller has now, empty when none\n- `renewal_date` (Text): when their current policy ends\n- `claim_mentioned` (Yes or no): the caller describes a loss or an accident that has not been reported\n\nThe last detail matters on every line. A customer who mentions a burst pipe while asking about a renewal has just reported a loss, and it must reach the claims team; a workflow can act on `claim_mentioned` the moment the call is scored."
+    },
+    {
+      "h2": "What should Needs attention show an insurance QA lead?",
+      "md": "Under **Scoring → Needs attention**, set up a **New tab** for each daily list, with conditions on the score, a rule's points, the outcome or its reason. Turn on **Only quotes found in the transcript**.\n\n- **Loss mentioned, not passed on** (Policy service and Sales): add a General rule \"Passes a reported loss to claims\" (the caller describes an unreported loss and the agent transfers them to claims or takes the details for a claim) and list calls where it has 0 points. Next step: \"Check a claim exists; if not, claims team calls the customer today.\"\n- **Cover advice outside licence** (Policy service): \"Leaves cover choices to licensed staff\" scored 0. Next step: \"Licensed agent calls the customer back to review the choice made.\"\n- **Lost on excess** (Sales): Quote accepted is not a success and the reason is Excess too high. Next step: \"Call back with the higher-excess, lower-premium option.\"\n- **Low score**: score of the call under 60."
+    },
+    {
+      "h2": "Which workflows act on scored insurance calls?",
+      "md": "For losses mentioned on the wrong line, build a workflow in **Workflows → Yours → New workflow**:\n\n- **On call evaluated** (In these departments: Policy service, Sales)\n- → **If / else**: call data `claim_mentioned` is Yes\n- → yes: **Find contact** for the caller → **Create task** (Task \"Check claim is open\", Notes: the call's summary, Assign to: claims team lead, Due: today, Priority: high, Link to contact) → **Notify** the claims team lead\n\nTwo real templates under **Workflows → Templates** complete the setup. **Coaching after a low-scoring call** runs on call evaluated and creates a task to review any call under 60 or one that failed the \"Greeting\" rule; change that rule to \"Leaves cover choices to licensed staff\" for the service desk. **Call summary on the contact** writes an 80-word summary on the policyholder's contact after each transcribed call and creates a callback task when a date was promised, which is useful on renewal calls where an agent promises to call back with a revised quote. Try each one from **Tests** before you turn it on."
+    },
+    {
+      "h2": "Which numbers should an insurance contact centre track?",
+      "md": "- **Average score by department**: each department's **Insights → Overview**; agents scoring under 60 in the **Staff** list.\n- **Quote conversion and the reasons**: **Reports → Progress**, \"How calls ended\" and \"Why calls were not Quote accepted\".\n- **Weakest rules**: **Reports → Rules**, and \"Work on these first\" in each agent's coaching panel.\n- **Rule results by agent**: **Reports → Overview → Staff by rule**, for example who explains the excess on every quote.\n- **Losses mentioned outside the claims line**: count of calls with `claim_mentioned` Yes per week.\n- **Effect of training**: **Reports → Progress → What moved**, compared over two months."
+    },
+    {
+      "h2": "What does a week of scored insurance calls look like?",
+      "md": "An illustration for a mid-sized personal-lines insurer, not real data:\n\n- **Monday**: 1,240 calls scored across Claims, Policy service and Sales. Sales has 210 quote calls: 58 Policy started, 71 Quote sent, 19 Decision date agreed.\n- **Monday 09:00**: \"Loss mentioned, not passed on\" lists 4 calls. In one, a customer asking to change their address mentions water damage from the week before. The workflow has already created a task, and the claims team calls by 11:00.\n- **Tuesday**: \"Cover advice outside licence\" shows two service agents telling callers they \"definitely\" need the higher contents limit. A licensed agent calls both customers back; both agents get a **To improve** note with the quote, read under **My calls**.\n- **Thursday**: \"Why calls were not Quote accepted\" shows Excess too high on 23 lost quotes. The sales lead adds a rule \"Offers excess options\" worth 10 points.\n- **Friday**: \"What moved\" shows the new rule passing on more calls by the end of the week."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for insurance quote calls (Sales department, Weighted, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms what needs protecting",
+        "Agent asks what is to be insured, who is covered and from when",
+        "10"
+      ],
+      [
+        "Asks about current cover and claims history",
+        "Agent asks about the current insurer, the renewal date and recent claims",
+        "10"
+      ],
+      [
+        "Explains main exclusions",
+        "Agent names the main exclusions or limits from the policy wording before the price is accepted",
+        "20"
+      ],
+      [
+        "Explains the excess",
+        "Agent states the excess amount and whether it applies per claim",
+        "15"
+      ],
+      [
+        "Recommends only after asking",
+        "Any recommendation follows questions about the customer's situation and is explained",
+        "15"
+      ],
+      [
+        "Offers excess or cover options",
+        "Agent mentions at least one alternative excess or cover level with its price",
+        "10"
+      ],
+      [
+        "States what happens next",
+        "Policy documents, start date and how to pay are explained",
+        "15"
+      ],
+      [
+        "Recaps",
+        "Agent repeats the cover, the price, the excess and the start date",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can claims and sales calls be scored with different rules?",
+      "a": "Yes. Each department has its own rules, categories, outcome, call data and Needs attention tabs, so the claims line is judged on taking a loss report well and the sales team on quoting well."
+    },
+    {
+      "q": "How does the AI know which rules apply to a call?",
+      "a": "General rules apply to every call. For a custom category set to Only on calls it applies to, the AI reads the What it covers text and decides; a rule that does not apply is left out of the score."
+    },
+    {
+      "q": "Our agents call from a dialler. How do calls reach Voice QA?",
+      "a": "Through Custom integration, which takes calls from any phone system with an HTTP API, or by uploading recordings under Calls. Calls are matched to the agent and the caller."
+    },
+    {
+      "q": "Can reports be in another language than the calls?",
+      "a": "Yes. Set the Report language under Processing. Reports can be written in 30 languages, whatever language the call was in."
+    },
+    {
+      "q": "Can scored calls be sent to our policy system?",
+      "a": "Under Settings → Integrations, Other webhooks posts each processed call as JSON to the addresses you add, so your own system can store the score and the call data."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/insurance-claims-fnol/",
+    "/templates/voice-qa-scorecard/complaint-handling/",
+    "/industries/insurance/ai-receptionist/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/blog/call-center-qa-checklist/",
+    "/best/call-center-qa-software/"
+  ],
+  "sources": [
+    {
+      "url": "https://content.naic.org/insurance-topics/producer-licensing",
+      "title": "Producer Licensing - NAIC",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.bls.gov/ooh/office-and-administrative-support/customer-service-representatives.htm",
+      "title": "Customer Service Representatives - U.S. Bureau of Labor Statistics",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-progress.png",
+    "media/screens/workflow-builder-canvas.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa-departments.json list.add, add.form.scoringType.*; rules.scoring.weighted.hint: Weighted Scoring, one worth 20 counts twice as much as one worth 10",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General every call; Only on calls it applies to; What it covers; not applying left out, never zero",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language; Excluded numbers",
+    "FEAT: rule outcomes Pass / Partial / Fail with quotes; reports in 30 languages",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success; voiceqa-reports.json missed.reasons.title",
+    "FE locales/en/voiceqa-departments.json callData.*: Text, Yes or no, One of a list",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: New tab, conditions on score / rule points / outcome / reason, What to do, Only quotes found in the transcript",
+    "FE locales/en/workflows-elements.json; FE modules/workflows/elements/defs/triggers.ts: On call evaluated, In these departments, If / else, Find contact, Create task (Task, Notes, Assign to, Due, Priority, Link to contact), Notify",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: under 60 or failed Greeting, review task",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, 80-word summary on contact, callback task due that day",
+    "FE locales/en/voiceqa-reports.json: Progress (How calls ended, What moved, Why calls were not), Rules, Overview Staff by rule; voiceqa.json coaching.focus.title; Staff Scoring under 60",
+    "FE locales/en/voiceqa.json review.kind.*, nav.myCalls: To improve; My calls",
+    "FE locales/en/voiceqa-integration.json new.choices.*; FEAT: Custom integration, upload under Calls, matched to staff and caller",
+    "FE locales/en/voiceqa-departments.json integrations.other.*: Other webhooks, each call posted as JSON"
+  ],
+  "updated": "2026-12-10"
+}

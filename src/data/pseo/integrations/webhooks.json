@@ -1,0 +1,125 @@
+{
+  "set": "integrations",
+  "slug": "webhooks",
+  "lang": "en",
+  "title": "Webhooks: send FineGuide chat events to your server",
+  "description": "Get a POST on your server when an assistant's chat gets a message, opens, closes or raises a ticket, and start workflows from forms with incoming webhooks.",
+  "h1": "FineGuide webhooks: chat events out, form posts in",
+  "target_phrase": "ai chatbot webhook integration",
+  "answer": "Open an assistant, go to Advanced → Webhooks and press New Webhook. Enter an https Endpoint URL, tick the events you want (Message, Session Open, Session Closed, Ticket, Rate Message, Variable Update, Lead Form, Message Delivery) and optionally name a Security Header whose value FineGuide generates. For incoming posts, a workflow on the trigger On a post to this workflow gets its own address.",
+  "takeaways": [
+    "Outgoing webhooks send a POST to your https address for the assistant events you tick.",
+    "An optional security header with a generated secret value lets your server check each request came from FineGuide.",
+    "Webhooks are set per assistant, so each assistant can report to a different system.",
+    "Incoming webhooks start a workflow: declare the fields you expect, and each post is checked against them.",
+    "The ready Website form template finds or creates the contact, makes a call task due within the hour and emails a confirmation."
+  ],
+  "sections": [
+    {
+      "h2": "What are FineGuide webhooks for?",
+      "md": "A webhook is FineGuide calling **your** server the moment something happens, instead of your server asking again and again whether anything changed. The assistant's **Webhooks** page describes it in one line: get a POST request on your own server when something happens in this assistant's chats.\n\nTeams use it to copy every chat message into their own data warehouse, to open a ticket in their helpdesk when a visitor raises a support request in the chat, to alert a Slack channel or an on-call tool when a conversation closes with a poor rating, or to push contact details into an older CRM as soon as the assistant collects them. Because webhooks are configured per assistant, a sales assistant and a support assistant can report to different systems."
+    },
+    {
+      "h2": "Which events can you subscribe to?",
+      "md": "When you create a webhook you choose from these events, with **Select all** and **Deselect all** to speed things up:\n\n- **Message**: a new message is sent or received in the assistant's chat.\n- **Session Open**: a new chat session starts.\n- **Session Closed**: a chat session ends.\n- **Ticket**: a support ticket is created, for example from the Support requests button in the chat.\n- **Rate Message**: a visitor rates one of the assistant's replies.\n- **Variable Update**: a session variable changes, such as a name, phone number, order number or budget the assistant collected.\n- **Lead Form**: someone submits a lead form of your Facebook page.\n- **Message Delivery**: a team member's reply was refused by Instagram, Messenger or another channel, or got through when sent again.\n\nEach card on the Webhooks page shows its URL with a copy button, the events it listens to, and its security credentials."
+    },
+    {
+      "h2": "How do you check that a webhook really came from FineGuide?",
+      "md": "Name a **Security Header** when you create the webhook, for example X-Webhook-Secret. FineGuide generates the value for you and includes that header in every request it sends. On the card, **Security Credentials** shows the **Header Name** and the **Secret Value**, which you can reveal and copy into your server's configuration. Your endpoint then compares the header with the stored value and rejects anything else.\n\nWhen you edit a webhook later, the header keeps its secret value; clear the name to stop sending the header. FineGuide sends only to https addresses (a plain http address is refused when you save) and only to addresses outside its own network, redirects included. Each request waits up to 15 seconds for your server, and each event is delivered once, so your endpoint should answer quickly and do heavy work afterwards."
+    },
+    {
+      "h2": "How do incoming webhooks start a workflow?",
+      "md": "The other direction is handled by **Workflows**. Choose the trigger **On a post to this workflow**, described in the app as \"a form or another system posts to this workflow's own address\". The workflow gets an address that belongs to it alone; the token in it is 32 random bytes and is the credential, so if the address ever leaks you roll it and update the sender.\n\nUnder **What the post carries** you declare each field you expect, its type (**Text**, **Number**, **Yes or no** or **Date**) and whether it is **Required**. Each post is checked against that list: a post missing a required field is refused with the reason, so whoever sends it can fix it, and a field you never declared is ignored rather than refused, because forms grow fields over time. Every post is its own run, and the declared fields are then available to every later step.\n\nTypical senders are a contact form on your website, a payment provider confirming a payment, a booking engine, or a no-code automation tool."
+    },
+    {
+      "h2": "What does the Website form template do?",
+      "md": "The workflow gallery includes **Website form**, built on this trigger. It expects firstName, lastName, email, phone and product, with email required, and you rename them to match your form. When a post arrives it looks for the contact by email, then by phone, and creates a new contact if neither matches. It then creates a task titled \"Call {name} about {product}\" due one hour later, and sends the person an email saying their request was received and they will be called shortly. Notes on the canvas tell you what to change before turning it on: point your form at the address shown on the trigger and make the confirmation text yours."
+    },
+    {
+      "h2": "Can a workflow call your systems back?",
+      "md": "Yes, with the **HTTP request** step: a method, an address, headers and a body built from what the run carries, with the answer readable by later steps. A 500 error or a timeout is tried again; a refused request is not. API keys for other systems are saved once under **Secrets** on the workflows page, each limited to the addresses it may be sent to, and referred to by name as {{secrets.billing_key}}. They are never shown again and never written into run history. Together, an incoming webhook and an HTTP request step let FineGuide sit in the middle of a process: a form posts in, the CRM is updated, and your billing or warehouse system is told."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Open the assistant's Webhooks page",
+      "text": "In Assistants, open the assistant and choose Advanced → Webhooks, then New Webhook."
+    },
+    {
+      "name": "Enter your endpoint",
+      "text": "Type the https Endpoint URL on your server that should receive the POST requests."
+    },
+    {
+      "name": "Pick the events",
+      "text": "Tick the events you need, such as Message, Session Closed and Ticket, or Select all."
+    },
+    {
+      "name": "Add a security header",
+      "text": "Optionally name a Security Header; FineGuide generates its value. Copy both into your server and verify them on every request."
+    },
+    {
+      "name": "For incoming posts, start a workflow",
+      "text": "In Workflows, use the Website form template or a new workflow with the trigger On a post to this workflow, declare the fields, and point your form at the address on the trigger.",
+      "screen": "media/screens/workflows-list.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can FineGuide send chat messages to my own server?",
+      "a": "Yes. Add a webhook on the assistant's Webhooks page with the Message event, and every new message sent or received in that assistant's chats is posted to your https address."
+    },
+    {
+      "q": "How do I know a webhook request is genuine?",
+      "a": "Give the webhook a Security Header. FineGuide generates the secret value and sends it with every request; your server compares it with the value shown under Security Credentials."
+    },
+    {
+      "q": "Can my website contact form create leads in FineGuide?",
+      "a": "Yes. Start from the Website form workflow template, point your form at the address on its trigger, and each submission finds or creates the contact, makes a call task and emails a confirmation."
+    },
+    {
+      "q": "What happens if my form sends a field the workflow does not expect?",
+      "a": "It is ignored. Only a missing required field makes the post fail, and the answer says which field was missing."
+    },
+    {
+      "q": "Which addresses can receive FineGuide webhooks?",
+      "a": "Any https address on the internet: your own server, a cloud function or an automation tool. Paste it as the Endpoint URL; the same address can be used by only one webhook of the assistant."
+    }
+  ],
+  "related": [
+    "/automations/",
+    "/blog/workflow-automation-templates-sales-support/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/blog/zapier-make-n8n-alternative-ai-workflows/",
+    "/business-automation/",
+    "/integrations/rest-api/",
+    "/integrations/email/"
+  ],
+  "sources": [
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/POST",
+      "title": "MDN: POST request method",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+      "title": "MDN: <form>: The Form element",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-builder-canvas.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend apps/ai-workspace/src/modules/agents/AgentDetailLayout.tsx:92-101 (Advanced → Webhooks)",
+    "locales/en/agents-webhooks.json:2-6 (POST to your server on assistant chat events), :51-75 (Endpoint URL https only, events, Security Header generated value, URL unique), :31-49 (card: URL, events, Security Credentials header name / secret value)",
+    "locales/en/agents-webhooks.json:77-114 (events; Create Lead deliberately not listed: 'Not sent at the moment')",
+    "ai-backoffice-api apps/chat-api/src/@lib/bullmq.ts:94-108 (WEBHOOK_EVENT incl. VARIABLE_UPDATE, LEAD_FORM); apps/chat-api/src/services/webhooks.ts:27-48 (per-assistant webhook configs, only subscribed events)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/webhooks/webhook.consumer.ts:44-62 (POST, configured header, 15 s timeout, outside addresses only incl. redirects), :31-41 + :78 (job processed once)",
+    "locales/en/workflows-elements.json:61-75 (On a post to this workflow; fields Text/Number/Yes or no/Date; required refused with reason; undeclared ignored)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/workflow/workflow-webhook.controller.ts:5-27 (own address per workflow, token 32 random bytes, rollable)",
+    "locales/en/workflows-help.json:56 (each post its own occasion), :172-176 (HTTP request retries on 500/timeout; Secrets with allowed addresses, never in run history; incoming address is the credential, roll it)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/workflow/templates/website-form.template.ts:21-24, :58-66, :68-147 (Website form: fields, find by email then phone, create contact, call task due in 1 hour, confirmation email)"
+  ],
+  "updated": "2026-12-10"
+}

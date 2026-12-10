@@ -1,0 +1,155 @@
+{
+  "set": "industries",
+  "slug": "accounting-firms/crm",
+  "lang": "en",
+  "title": "CRM for Accounting Firms: Engagements, Deadlines, Chasers",
+  "description": "A CRM set up for an accounting practice: a new-client pipeline, deal types per service, document-chase tasks, deadline reminders, your lost reasons.",
+  "h1": "CRM for accounting firms",
+  "target_phrase": "crm for accounting firms",
+  "answer": "A CRM for an accounting firm should show, for every client, which services you are engaged for, which documents are still missing and which deadline is next. In FineGuide that means a new-client pipeline, a deal type per service with its own fields, document-chase and review task types synced to Google Calendar, chat details written onto contacts, and workflows that chase and remind on their own.",
+  "takeaways": [
+    "One pipeline for new clients from enquiry to signed engagement, with the lost reasons your practice actually sees.",
+    "Deal types per service ask for the fields that service needs: tax year, entity type, year end, filing method.",
+    "Document-chase and review task types with deadlines that sync both ways with Google Calendar.",
+    "Workflows chase missing documents and hand each won engagement its onboarding tasks."
+  ],
+  "sections": [
+    {
+      "h2": "What should an accounting firm's CRM answer at a glance?",
+      "md": "In a practice, the hard questions are rarely about sales. They are about status, and they come from partners, staff and clients at the same time:\n\n- \"Which personal returns are still waiting for documents, and since when?\"\n- \"Who sent us their bank statements but not the mortgage interest figure?\"\n- \"How many new clients did we sign this season, and from where?\"\n- \"Which proposals went out last month and were never answered?\"\n- \"Which company clients have a year end in March?\"\n- \"Has anyone called the client whose payroll changes in April?\"\n- \"Why did we lose the three bookkeeping prospects in January?\"\n- \"Which first-time filers still need to register before the deadline?\"\n- \"Who reviewed this return, and when was it filed?\"\n- \"Which clients have we not spoken to since last year's return?\"\n\nA spreadsheet of client names answers none of them for long. Contacts, companies, deals and tasks in FineGuide each keep a timeline, files, comments with @mentions and the linked chats and calls, so whoever picks up the phone sees the whole history of that client in one place."
+    },
+    {
+      "h2": "How do you set up pipelines, deal types and reasons for a practice?",
+      "md": "**A new-client pipeline.** Under **CRM → Deals**, create a pipeline \"New clients\" with stages Enquiry → Discovery call → Proposal sent → Engagement letter sent → Onboarded, and set Enquiry as the **Default stage for new deals**. The column totals show the open pipeline and its weighted value.\n\n**A delivery pipeline per season, if you want one.** Some firms track each annual return as a deal in a second pipeline: Waiting for documents → In preparation → In review → Sent to client for signature → Filed. Others prefer tasks for that; both work.\n\n**Deal types with their own fields.** In **CRM → Settings → Deal types**, a deal type is \"a kind of deal, the fields one asks for, and how it counts in reports\". Make:\n\n- *Personal tax return*: tax year, filing jurisdiction, first-time filer, extension filed (yes/no)\n- *Monthly bookkeeping*: number of bank accounts, transactions per month, accounting software\n- *Payroll*: number of employees, pay frequency, first pay date\n- *Year-end accounts*: entity type, year-end date, filing deadline\n\nEach type's fields are asked for only on deals of that type, so a payroll deal never asks for a tax year.\n\n**Lost reasons, won reasons, lead sources.** Under **Lost reasons**: Fee too high, Chose another firm, Missed our intake date, Outside our services, Doing it themselves, No reply after proposal. Under **Won reasons**: Referral trust, Specialist knowledge, Fixed fee, Speed. Under **Lead sources**: Website chat, Referral from client, Bank or lawyer referral, Search, Returning client. Each list is offered in its picker in the order you set.\n\n**Task types.** Under **Task types**, add Document chase, Preparation, Review and Filing, each with its own fields: a Document chase asks for the items still missing; a Review asks for the reviewer and the result. Tick **Show on card** for the tax year so it appears on every task card on the board. Tasks with a deadline sync both ways with each person's Google Calendar, so a filing date on the task is a date in the calendar."
+    },
+    {
+      "h2": "Which client details should come from the assistant?",
+      "md": "On the website or WhatsApp assistant, add **Session Variables** for what the practice needs before the first call: `client_type` (One of a list: Individual, Freelancer or sole trader, Company, Landlord, Non-profit), `services_wanted` (Several from a list: Tax return, Bookkeeping, Payroll, Year-end accounts, Sales tax or VAT), `year_end` (Text), `employees` (Number) and `prior_year_filed` (Yes or no). Then, in **CRM → Settings → Custom fields**, press **Sync assistant variables**: each becomes a contact field marked with an Assistant badge, synced from the assistant and edited there.\n\nWhen the assistant collects a lead, the contact is found by email, then by phone, or created; the collected values are written onto it; the conversation is linked; and a follow-up task due in 24 hours is made when the chat showed interest. The new-client manager opens the contact and already knows it is a landlord with two properties who has never filed before."
+    },
+    {
+      "h2": "What should the assistant tell clients about their work in progress?",
+      "md": "Clients ask the same status and housekeeping questions every season. Add these pairs under **Learning Context → Questions and answers** so the assistant answers them, and fill the [brackets]:\n\n1. **Q:** I've sent my documents. What happens now? **A:** We check them within [5 working days] and tell you through the portal if anything is missing. Your return is then prepared and reviewed by a second accountant.\n2. **Q:** When will my return be ready to sign? **A:** In peak season about [3 weeks] after we have everything. You get an email when it is ready for your signature.\n3. **Q:** Who is my accountant? **A:** Your named accountant is in your engagement letter. If they're away, [the client manager] covers.\n4. **Q:** How long should I keep my receipts and statements? **A:** In the US, the IRS says to keep records for 3 years in most cases, longer in some situations it lists, and employment tax records for at least 4 years. [Our own advice for your case is in your engagement letter.]\n5. **Q:** Can I add bookkeeping to my engagement? **A:** Yes. We send an updated engagement letter with the extra fee before we start.\n6. **Q:** My circumstances changed this year. Do I need to tell you? **A:** Yes, tell us about a new job, a move, a property sale, a new business or a change in family [through the portal or by replying to our reminder].\n\nThe IRS answer in pair 4 comes from its page on how long to keep records, which gives 3 years as the general period, 6 years for unreported income that should have been reported, 7 years for worthless securities or bad debt claims, and at least 4 years for employment tax records (IRS, read 10 December 2026). Use your own jurisdiction's rule. New-client answers are in the [accounting firm assistant starter](/templates/assistant-starter/accounting-firm/)."
+    },
+    {
+      "h2": "Which workflows should run on the practice's records?",
+      "md": "**Chase missing documents.** In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A deal; Which field: the stage; Only when it becomes: Waiting for documents)\n- → **Wait** 7 days\n- → **If / else**: the deal is still in Waiting for documents\n- → yes: **Send email** to the contact with the list of missing items and the portal link → **Create task** \"Phone about missing documents\", Type of task: Document chase, Due in 2 days, Link to deal\n\n**Before a registration deadline.** In the UK, GOV.UK says people must tell HMRC by 5 October if they need to complete a tax return for the previous year and have not sent one before (GOV.UK, read 10 December 2026). Tag those clients \"First-time filer\" when they sign, and run an **On a schedule** workflow at 9:00 on Mondays through September: **Find records** (Find: Contacts, With any of these tags: First-time filer) → **For each** → **Create task** \"Confirm registration\", due in 2 days, Link to contact. Turn it off once the date has passed.\n\n**Proposals that go quiet.** The template **Stale deals, weekday mornings** finds open deals that have sat in their stage more than 7 days with no open task, makes a task for each owner due tomorrow and tells the manager how many. Set its stale period to 5 days for the Proposal sent stage.\n\n**Engagement signed.** The template **Deal won** fires when a deal becomes won. Point its HTTP request at your practice management or billing system (or remove it), rename the three tasks to Onboarding call, Portal and bank feeds set up, and First-month check-in, and keep the company tag \"Customer\" or rename it \"Client\"."
+    },
+    {
+      "h2": "How are the practice's document-chase calls scored?",
+      "md": "Chasing documents by phone is a large part of deadline season, and the tone decides whether clients answer the next call. Score those calls in **Voice QA → Departments → (Client services) → Scoring → Rules** with **Weighted Scoring**. Put the rules in the table below in a category \"Document chase\" with rule type **Outgoing**, scored **Only on calls it applies to**. Set the **Outcome** to \"Documents promised by a date\" (Yes or No), with reasons Client unreachable, Client disputes what is missing, Client wants to leave, Needs an extension. Calls come from the Android recorder app, from your phone system through a Custom integration, or from uploaded files, and each contact's calls show their Voice QA score on the CRM record."
+    },
+    {
+      "h2": "Which numbers should a practice watch, and where?",
+      "md": "On the **CRM Dashboard**:\n\n- **Win rate** and **Avg. days to win** for the New clients pipeline: how many enquiries become signed engagements, and how long that takes in and out of season.\n- **New deals by source**: whether referrals, the website chat or banks bring the clients who stay.\n- **Why deals were lost**: a rise in \"Missed our intake date\" in March argues for an earlier cut-off message on the website, or more capacity.\n- **Won revenue** and **Open pipeline** by deal type: how much new bookkeeping and payroll work came in, next to one-off returns.\n- **Deals needing attention**: the stuck ones first.\n\nIn **CRM → Tasks**, filter by Document chase to see the chasers due today. In **Voice QA → Reports → Progress**, \"Why calls were not Documents promised by a date\" shows what holds clients back."
+    },
+    {
+      "h2": "What does a week in early April look like? An example",
+      "md": "An illustration for a practice with three accountants and two administrators, not measured data:\n\n- **Monday 09:00**: the Waiting for documents column on the returns board holds 46 deals. The chase workflow has emailed 12 clients whose deals sat there a week and made 12 Document chase tasks for the administrators.\n- **Monday afternoon**: 9 of the 12 promise their documents by Thursday on the phone; Voice QA records that outcome. Two need an extension and their deals get \"extension filed\" ticked.\n- **Tuesday**: the stale-deals workflow makes 4 tasks for proposals sent ten days ago. One prospect has chosen another firm; the deal is marked lost with \"Chose another firm\".\n- **Wednesday**: a bookkeeping proposal is signed. The Deal won workflow sends it to the billing system and creates the onboarding tasks, which appear in the client manager's Google Calendar.\n- **Friday**: the partner opens the Dashboard; 31 new engagements this season, the largest share from client referrals."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for document-chase calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the right person",
+        "Checks they are speaking with the client or an authorised contact before discussing the file",
+        "15"
+      ],
+      [
+        "Names exactly what is missing",
+        "Lists the specific documents or figures still needed",
+        "25"
+      ],
+      [
+        "States the firm's cut-off date",
+        "Gives the date the firm needs them by to finish on time",
+        "20"
+      ],
+      [
+        "Gets a commitment",
+        "Agrees a date the client will send them and how",
+        "20"
+      ],
+      [
+        "Explains the consequence neutrally",
+        "Explains what happens if the date is missed, such as an extension, without blame",
+        "10"
+      ],
+      [
+        "Courteous close",
+        "Thanks the client and says what they will receive next",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can we track each client's annual return as its own record?",
+      "a": "Yes. Make a Personal tax return deal type with a tax year field and use a delivery pipeline, or use Preparation, Review and Filing task types on the client's contact."
+    },
+    {
+      "q": "Do filing deadlines show in our calendars?",
+      "a": "Tasks with a deadline sync both ways with Google Calendar, so a Filing task due on a date appears in the assignee's calendar."
+    },
+    {
+      "q": "Can we see why prospects did not sign?",
+      "a": "When a deal is marked lost, the lost reasons you set up are offered in a picker, and the Dashboard shows why deals were lost."
+    },
+    {
+      "q": "Can we import our existing client list?",
+      "a": "Yes. Contacts and deals can be imported from CSV or Excel, and duplicates are flagged so a client who enquired twice becomes one record."
+    },
+    {
+      "q": "Can a company and its directors be linked?",
+      "a": "Yes. Companies are their own records, with their people, deals, timeline and files in one place."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/accounting-firms/website-chatbot/",
+    "/templates/assistant-starter/accounting-firm/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/templates/workflow/deal-won/",
+    "/blog/what-is-an-ai-crm/",
+    "/best/ai-crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/businesses/small-businesses-self-employed/how-long-should-i-keep-records",
+      "title": "How long should I keep records? - Internal Revenue Service",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.gov.uk/self-assessment-tax-returns/deadlines",
+      "title": "Self Assessment tax returns: Deadlines - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-tasks-board.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm.json nav.*; FEAT: contacts, companies, deals, tasks with timeline, files, comments with @mentions, linked chats and calls; import/export; duplicates",
+    "FE locales/en/crm-pipelines.json: pipelines with own stages; Default stage for new deals; kanban.column.totalsTitle 'Open pipeline · weighted'",
+    "FE locales/en/crm-settings.json dealTypes.hint, typeFields: fields asked for on deals of that type",
+    "FE locales/en/crm-settings.json lostReasons/wonReasons/leadSources: offered in the picker in this order",
+    "FE locales/en/crm-settings.json taskTypes.hint, fieldForm.showOnCard.*",
+    "CLIN CalendarPage: two-way Google Calendar sync of tasks with a deadline",
+    "FE locales/en/agents-variables.json types; FE locales/en/crm-settings.json customFields.sync.* Sync assistant variables, fieldRow.assistantBadge",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created, values written, conversation linked, follow-up task due in 24 hours",
+    "FE locales/en/workflows-elements.json: On a record changing (Which record, Which field, Only when it becomes), Wait, If / else, Send email, Create task (Type of task, Link to deal), On a schedule (times, days), Find records (Find: Contacts, With any of these tags), For each, Add or remove tags",
+    "API modules/workflow/templates/stale-deals-weekday-mornings.template.ts: 7 days, no open task, task due tomorrow, manager told",
+    "API modules/workflow/templates/deal-won.template.ts: HTTP request to billing, three tasks, company tagged Customer, welcome email",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*; FEAT call sources; FEAT contact calls show Voice QA score",
+    "FE screen crm-dashboard.png: Won revenue, Open pipeline, Win rate, Avg. days to win, New deals by source, Why deals were lost, Deals needing attention",
+    "FE locales/en/voiceqa-reports.json missed.*: Why calls were not <outcome>"
+  ],
+  "updated": "2026-12-10"
+}

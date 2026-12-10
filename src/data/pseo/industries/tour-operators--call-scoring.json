@@ -1,0 +1,157 @@
+{
+  "set": "industries",
+  "slug": "tour-operators/call-scoring",
+  "lang": "en",
+  "title": "Call Scoring for Tour Operators: Changes and Cancellations",
+  "description": "Score a tour operator's calls in Voice QA: own rules for sales, changes and cancellations, price revisions and on-tour calls, with outcomes and coaching.",
+  "h1": "Call scoring for tour operators",
+  "target_phrase": "call scoring for tour operators",
+  "answer": "Call scoring for a tour operator means every recorded call is transcribed and scored against rules written for that call type: sales calls on what the package includes, change and cancellation calls on explaining fees and refunds correctly, price-revision calls on giving the reason and the traveller's options. In Voice QA each department has weighted rules, an outcome with reasons, and a list of calls a manager should see today.",
+  "takeaways": [
+    "Split departments by call type: Sales, Reservations and aftercare, Operations; each has its own rules and outcome.",
+    "Change and cancellation rules check that the termination fee, refund timing and alternatives are explained.",
+    "Rules in a category scored Only on calls it applies to never penalise a short call they do not fit.",
+    "A Needs attention tab lists today's cancellation calls where no fee or refund timing was given."
+  ],
+  "sections": [
+    {
+      "h2": "Which calls does a tour operator need to score?",
+      "md": "A tour operator's phones carry very different conversations, and one checklist cannot judge them all:\n\n- **Sales enquiries**: \"What's the difference between the 10-day and 14-day Japan tours?\" The agent needs to qualify the trip and explain what the package includes.\n- **Booking calls**: dates, names as on passports, deposit and balance dates.\n- **Change and cancellation calls**: \"My mother is ill, we can't travel in May. What do we lose?\" Money and emotions in one call.\n- **Price-revision calls**: the operator calls travellers because fuel surcharges or taxes changed.\n- **Balance reminders**: outgoing calls to travellers whose final payment is due.\n- **The on-tour line**: a traveller missed a connection or the hotel has no record of the group.\n- **After-trip complaints**: \"The 4-star hotel was nothing like the photos.\"\n\nEach type has its own risks. A sales call that skips the exclusions creates a complaint four months later; a cancellation call that gets the fee wrong creates a dispute. Voice QA lets you score each with rules that fit it."
+    },
+    {
+      "h2": "How do you set up Voice QA departments for a tour operator?",
+      "md": "In **Voice QA → Departments → Add Department**, create one department per team, each with **Weighted Scoring**, so important rules can count more:\n\n- **Sales**: enquiry and booking calls. The ready-made [tour booking call scorecard](/templates/voice-qa-scorecard/tour-booking-calls/) covers these.\n- **Reservations and aftercare**: changes, cancellations, name changes, price revisions and balance reminders.\n- **Operations**: the line travellers call during a trip.\n\nIn each department, rules live in categories. **General** is scored on every call: greeting, checking the booking reference, recap. Add custom categories such as \"Cancellation\" or \"Price revision\" and choose **Only on calls it applies to**; the AI reads \"What it covers\" and decides per call, and a rule that does not apply is left out of the score, never counted as zero. Each rule can be **Incoming**, **Outgoing** or **All Calls**, so balance-reminder rules only judge calls your team makes.\n\nCalls reach Voice QA from the **Android recorder** app on staff phones, from your phone system through **Custom integration** (any system with an HTTP API), or by uploading files. Under **Settings → Excluded numbers**, list your ground handlers, hotels and airlines' agency desks, so supplier calls are never scored. If your team calls in several languages, set **Processing → Report language** to the language your managers read; reports come in 30 languages."
+    },
+    {
+      "h2": "What should change and cancellation calls be scored on?",
+      "md": "These are the calls with the most money at stake. In the EU, the Package Travel Directive lets a traveller terminate a package contract at any time before it starts, and the organiser may ask for an appropriate and justifiable termination fee, which it must justify at the traveller's request. When unavoidable and extraordinary circumstances at the destination significantly affect the package or the journey there, the traveller can terminate without a fee and is entitled to a full refund. Refunds must be paid without undue delay and in any event within 14 days of termination (Directive (EU) 2015/2302, Article 12(1), (2) and (4), read 10 December 2026).\n\nThe rules in the table turn that into things an agent says on a call: the fee and how it is worked out, when the money comes back, and what the traveller could do instead. Put them in a category \"Changes and cancellations\" with \"What it covers\": the traveller wants to cancel, change dates, change a name or asks about a refund. Write the fees and deadlines from your own booking conditions into the rules' pass criteria, and check the law that applies in your country with your adviser."
+    },
+    {
+      "h2": "How should price-revision calls be scored?",
+      "md": "When fuel surcharges, airport taxes or exchange rates move, some operators call travellers rather than only writing. Under the Package Travel Directive, a price may go up after booking only if the contract reserves that possibility, only as a direct result of fuel or power costs for passenger transport, taxes or fees from third parties such as tourist or landing taxes, or exchange rates, and only if the traveller is told with a justification and a calculation on a durable medium at the latest 20 days before the start. If the increase exceeds 8% of the total package price, the traveller may accept it or terminate the contract without paying a termination fee (Directive (EU) 2015/2302, Articles 10 and 11(2), read 10 December 2026).\n\nA \"Price revision\" category, set to **Outgoing** and **Only on calls it applies to**, could hold:\n\n- **Gives the reason**: names which cost changed (fuel, a tax, the exchange rate). 20 points.\n- **States the amount and the new total**: both numbers said clearly. 20 points.\n- **Refers to the written notice**: says the justification and calculation are sent in writing, or have been. 20 points.\n- **Explains the options when they apply**: when the increase is above the contract's threshold, explains that the traveller can accept or cancel without a fee, and by when. 30 points.\n- **Does not pressure**: leaves the decision to the traveller and agrees how they will reply. 10 points."
+    },
+    {
+      "h2": "Which outcome and call data should the aftercare department track?",
+      "md": "Under **Scoring → Outcome**, turn on **Count an outcome on each call**. Name it \"Resolved on the call\", answered with **One of a few choices**: Changed, Kept the booking, Cancelled with fee, Cancelled without fee, Needs a callback. Mark Changed and Kept the booking as **Counts as a success**, and under **When it is not a success** ask why: Traveller ill, Price, Dates no longer suit, Destination concerns, Unhappy with service. **Reports → Progress** then shows \"Why calls were not Resolved on the call\".\n\nUnder **Call data**, add details the AI picks out of each call:\n\n- `tour_code` (Text): the tour or departure code the traveller names.\n- `days_to_departure` (Number): how many days before the start the call took place, when it is said.\n- `change_reason` (One of a list): Illness, Work, Price, Safety concerns at destination, Other.\n- `alternative_offered` (Yes or no): whether another date or tour was offered.\n\nWorkflows can act on call data, for example creating a task for the product team whenever `change_reason` is Safety concerns at destination."
+    },
+    {
+      "h2": "Which calls should a manager see today?",
+      "md": "**Scoring → Needs attention** builds tabs listing the day's calls that match conditions. Turn on **Only quotes found in the transcript** so every quote shown comes from the call.\n\n- **Fee or refund timing missing**: a call in the Changes and cancellations category where \"States the fee and how it is calculated\" or \"Says when the refund arrives\" lost its points. Next step: call the traveller back today and confirm in writing.\n- **Kept nobody**: the outcome is Cancelled with fee and \"Offers an alternative\" lost its points. Next step: offer a date change or a later departure before the cancellation is processed.\n- **On-tour calls under 60**: Operations calls with a score under 60. Next step: the duty manager checks the traveller is safe and sorted.\n\nThe **Staff** list shows who is **Scoring under 60**. From any call, a manager writes a review with **Well done** and **To improve** notes (or **Managers only** for internal comments), and the agent reads it under **My calls**."
+    },
+    {
+      "h2": "Which workflows turn scores into action?",
+      "md": "Two templates from **Workflows → Templates** fit straight away:\n\n- **Coaching after a low-scoring call** runs on call evaluated. When a call scores under 60, or fails a named rule, it creates a review task due in 2 days and tells the QA lead. Change \"Greeting\" to \"States the fee and how it is calculated\" and pick the aftercare team lead in place of the account owner.\n- **Call summary on the contact** runs on call transcribed. It writes an 80-word summary on the traveller's contact and, when a callback date was promised, creates a task for that day. Reservations sees the whole history before the next call.\n\nOpen **Tests** on either before turning it on: a test runs the steps on a real call without writing anything."
+    },
+    {
+      "h2": "Which reports show whether the team is improving?",
+      "md": "- **Reports → Rules**: the strongest and weakest rules per department. If \"Offers an alternative\" is weakest in aftercare, that is a lost-revenue problem, not a manners problem.\n- **Reports → Progress**: **Over time**, **What moved**, **How calls ended** and **Why calls were not Resolved on the call**.\n- **Reports → By tag**: compare results by tag, for example by season or product line.\n- **Reports → Overview**: staff by rule, to see who explains fees well and can coach others.\n- **Coaching**: \"Work on these first\" lists the rules each agent should improve next.\n- On each CRM contact, the traveller's calls show their Voice QA score next to the booking."
+    },
+    {
+      "h2": "What does a disrupted week look like? An example",
+      "md": "An illustration for an operator with a 12-person reservations team after a storm closes an airport at one destination, not measured data:\n\n- **Monday**: 140 incoming calls to aftercare, 90 of them about the affected departures. Voice QA scores each by Tuesday morning.\n- **Tuesday 9:00**: the Fee or refund timing missing tab lists 14 calls. In 9, agents said \"you'll get your money back\" without a timeframe. The team lead sends a one-line reminder and the agents call those travellers back.\n- **Wednesday**: \"Why calls were not Resolved on the call\" shows Destination concerns as the top reason. The product team, alerted by the call data workflow, publishes an update on the affected tours, and the assistant's dossier is refreshed.\n- **Friday**: the weakest rule for the week is \"Offers an alternative\". Coaching after a low-scoring call has created 11 review tasks; reviews go out under **My calls**."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for change and cancellation calls (Incoming, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Finds the booking first",
+        "Checks booking reference, lead name and departure date before discussing money",
+        "10"
+      ],
+      [
+        "Asks the reason",
+        "Asks why the traveller wants to cancel or change, without judging",
+        "10"
+      ],
+      [
+        "Offers an alternative",
+        "Offers a date change, another departure or a name transfer before processing a cancellation",
+        "20"
+      ],
+      [
+        "States the fee and how it is calculated",
+        "Gives the termination or change fee and explains how it is worked out, from the booking conditions",
+        "25"
+      ],
+      [
+        "Handles destination problems correctly",
+        "When the traveller cites a serious event at the destination, explains the fee-free termination rules that apply or passes it to a supervisor",
+        "15"
+      ],
+      [
+        "Says when the refund arrives",
+        "States how much is refunded and by when",
+        "15"
+      ],
+      [
+        "Confirms in writing",
+        "Says a written confirmation will be sent and to which address",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can we score calls in several languages?",
+      "a": "Yes. Calls are transcribed in the language spoken, and the report language under Processing decides the language managers read the results in, from 30 languages."
+    },
+    {
+      "q": "Do sales calls and cancellation calls need separate departments?",
+      "a": "Separate departments keep the reports clean, because sales and aftercare have different outcomes. Inside one department, categories scored Only on calls they apply to handle the rest."
+    },
+    {
+      "q": "Our tour leaders call the office from their mobiles. Can those calls be scored?",
+      "a": "Yes, with the Android recorder app on their phones, or by uploading the recordings under Calls."
+    },
+    {
+      "q": "Will supplier calls be scored by mistake?",
+      "a": "Add hotels, ground handlers and airline desks under Settings → Excluded numbers. Calls with those numbers are never scored."
+    },
+    {
+      "q": "Is a cancellation call that scores 100 legally correct?",
+      "a": "The score shows the agent followed the rules you wrote. Write those rules from your own booking conditions and the law in your country, checked with your adviser."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/hotels-travel/",
+    "/templates/voice-qa-scorecard/tour-booking-calls/",
+    "/industries/tour-operators/whatsapp-assistant/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://eur-lex.europa.eu/eli/dir/2015/2302/oj",
+      "title": "Directive (EU) 2015/2302 on package travel and linked travel arrangements (EUR-Lex)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-progress.png",
+    "media/screens/voiceqa-staff-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.*: Add Department, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; custom category On every call / Only on calls it applies to; What it covers; not applying left out, never zero",
+    "FE locales/en/voiceqa.json rulesEditor.*: rule types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-integration.json new.choices.*: Android recorder, Custom integration, upload (BRIEF section 0)",
+    "FE locales/en/voiceqa-departments.json excluded.*: Excluded numbers never scored; processing.*: Report language; FEAT reports in 30 languages",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, One of a few choices, Counts as a success, When it is not a success (Ask why)",
+    "FE locales/en/voiceqa-departments.json callData.*: Text, Number, One of a list, Yes or no; workflows act on call data",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: Needs attention tabs, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa.json review.*, coaching.*, nav.myCalls: Well done, To improve, Managers only, My calls, Work on these first; voiceqa-staff: Scoring under 60",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: On call evaluated, score < 60 or failed Greeting, task due in 2 days, notify QA lead",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, 80-word summary on the contact, callback task",
+    "FE locales/en/voiceqa-reports.json: Overview, Progress (Over time, What moved, How calls ended, Why calls were not), By tag, Rules strongest/weakest",
+    "FEAT: each CRM contact's calls show their Voice QA score; API templates stickyNotes: Tests write nothing"
+  ],
+  "updated": "2026-12-10"
+}

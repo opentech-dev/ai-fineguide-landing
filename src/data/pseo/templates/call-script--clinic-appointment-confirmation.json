@@ -1,0 +1,118 @@
+{
+  "set": "templates",
+  "slug": "call-script/clinic-appointment-confirmation",
+  "lang": "en",
+  "title": "Clinic Appointment Confirmation Call Script (AI)",
+  "description": "A ready AI call script that confirms clinic appointments two days ahead: survey questions, a one-minute prompt, opt-out question and retry settings.",
+  "h1": "Clinic appointment confirmation call script",
+  "target_phrase": "appointment confirmation call script for clinics",
+  "answer": "This script lets an AI voice assistant phone patients two days before their appointment, name the clinic and its number first, confirm the date, time and clinician, take a cancellation or a request for another time, read one preparation note, and offer to stop future reminder calls. It runs as a survey campaign, so every answer lands in a report you can export.",
+  "takeaways": [
+    "A survey campaign: confirm, cancel or ask for another time, counted per question.",
+    "The clinic's name and number are in the first sentence; the call stays under a minute.",
+    "Appointment details come from contact fields; nothing clinical or financial is said.",
+    "A yes-or-no question lets patients stop future reminder calls.",
+    "One retry, the next day; never retried after a refusal or an opt-out."
+  ],
+  "sections": [
+    {
+      "h2": "The confirmation call script",
+      "md": "Copy each block into the campaign wizard as the steps show. Replace the [brackets].\n\n```text\nCAMPAIGN DETAILS\nName:           Appointment confirmations - [date]\nCampaign type:  Survey (ask a set of questions; answers extracted per call into a report)\nDescription:    Patients booked in 2 days' time. Confirm, cancel or ask for a new time.\n\nAI AGENT\nAssistant:      [your clinic assistant with voice calls on]\nFirst message:  Hello, this is the automated assistant calling from [Clinic name],\n                on [clinic phone number]. I'm calling for {{firstName}} about an appointment.\nPrompt:\n  You call patients of [Clinic name] to confirm one appointment. Keep the whole call\n  under one minute.\n  - Say nothing about why the appointment was booked, test results, prices or bills.\n  - If the person is not {{firstName}}, ask them to have {{firstName}} call [clinic phone\n    number], thank them and end the call. Give no appointment details.\n  - After a yes, read the preparation note once: {{prep_note}}\n  - If they ask a health question, say the clinic team will help on [clinic phone number].\n  - If they describe an emergency, tell them to call [emergency number] now.\n  - End by repeating the clinic's number.\n\nSURVEY QUESTIONS\nConsent question (required first; a refusal ends the call):\n  \"Is now a good moment to confirm your appointment? It takes less than a minute.\"\n\nQ1  You're booked on {{appointment_date}} at {{appointment_time}} with {{clinician}}.\n    Will you be able to come?\n    Answer type: One of the options you write\n    Options:     Yes, I'll be there / No, please cancel it / I need a different time\n    Follow-up on \"I need a different time\":\n                 \"Which days and times would suit you better? The team will call you to\n                  rebook.\"\n    Required:    on\nQ2  Would you like to stop receiving these automated reminder calls?\n    Answer type: They say yes or no\n    Required:    on\n\nContact-field placeholders: {{firstName}}, {{appointment_date}}, {{appointment_time}},\n{{clinician}}, {{prep_note}}  (the last four are contact custom fields; write \"None\"\nin prep_note when there is nothing to prepare, so the assistant says so plainly)\n\nRETRY LOGIC\nMax retry attempts:  1\nRetry on:            No answer  - after 1440 min (next day)\n                     Busy       - after 1440 min\n                     Failed     - after 1440 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nSCHEDULE\nCalling hours:  Mon-Fri 10:00-12:00 and 16:00-18:30, clinic time zone\nMaximum parallel calls: [3]\n```"
+    },
+    {
+      "h2": "When should a clinic use confirmation calls?",
+      "md": "Use it for appointments where an empty slot hurts: specialist consultations, scans, procedures that need preparation, first visits, and clinics where a reminder message alone still leaves gaps. Two days ahead is the usual sweet spot: early enough to offer a cancelled slot to someone on the waiting list, late enough that the patient knows their plans.\n\nIt is built as a **Survey** rather than an outreach call on purpose. An outreach call ends with a transcript; a survey ends with counted answers. After each batch, the report shows how many patients said \"Yes, I'll be there\", how many cancelled and how many need another time, plus how many asked for no more reminder calls. Reception exports it and works the cancellations and reschedules first."
+    },
+    {
+      "h2": "Which rules shape this script?",
+      "md": "Automated calls to patients are regulated, and the details depend on where you are. In the US, the FCC's rule at 47 CFR 64.1200(a)(9)(iv) sets out conditions for exempted calls by or on behalf of healthcare providers to the wireless number a patient provided (eCFR, read 10 December 2026). Among them:\n\n- the call must state the provider's name and contact information at the beginning;\n- it is limited to listed purposes, which include appointment and exam confirmations and reminders;\n- it must not include telemarketing, solicitation or advertising, nor billing, debt-collection or other financial content;\n- voice calls should generally be one minute or less;\n- no more than one call per day to each patient, and at most three calls or texts combined per week;\n- each call must offer an easy way to opt out, with an automated, interactive voice or key-press opt-out when a person answers, and opt-outs must be honoured immediately.\n\nThat is why the first message carries the clinic name and number, the prompt keeps the call under a minute and away from bills, the retry waits until the next day, and Q2 asks about stopping reminder calls. Other countries have their own rules on automated calls; check yours with your adviser, and only call patients whose number and consent your records support."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Contact fields**: {{firstName}} comes from the contact; appointment_date, appointment_time, clinician and prep_note must exist as contact custom fields. When a field is empty the call still goes out and the assistant works without it, so fill prep_note with \"None\" when there is nothing to prepare, and import the fields with each day's CSV or XLSX.\n- **Preparation**: keep {{prep_note}} to one sentence (\"Please don't eat for 8 hours before\"). Longer instructions belong in the written appointment letter.\n- **Rebooking**: patients who choose \"I need a different time\" give preferred days in the follow-up. Reception calls them back; in the web chat or WhatsApp, the same assistant can check free slots in your booking system through an action.\n- **Languages**: set **Call languages** in the AI agent step to call Spanish- or Polish-speaking patients in their own language.\n- **Several sites**: one campaign per site, each with its own first message and number.\n- **Opt-outs**: after each batch, export the report and mark the patients who answered yes to Q2, so they leave the next day's segment."
+    },
+    {
+      "h2": "How do you read the results each day?",
+      "md": "The campaign report shows the outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) and, for each survey question, the answers given, with the share of yes for a yes-or-no question. A high **Skipped** count almost always means an empty custom field. A rising **No answer** count suggests moving the calling hours later in the afternoon. Export the report after the morning batch: cancellations go back into the diary for the waiting list before lunch."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start a survey campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. In Campaign details, name it after the appointment date and choose Campaign type: Survey."
+    },
+    {
+      "name": "Set the assistant, first message and prompt",
+      "text": "In AI agent, choose the clinic assistant that has voice calls on, paste the First message and the Prompt, and insert each contact field with the field buttons so it is recognised."
+    },
+    {
+      "name": "Write the consent question and two questions",
+      "text": "In Survey questions, paste the consent question first. Add Q1 as One of the options you write with the three options and a follow-up on \"I need a different time\", then Q2 as They say yes or no. Mark both Required."
+    },
+    {
+      "name": "Import tomorrow-plus-one's patients",
+      "text": "In Segments, import a CSV or XLSX of patients booked in two days, with appointment_date, appointment_time, clinician and prep_note columns.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the outbound channel",
+      "text": "In Retry logic, set Max retry attempts to 1 with next-day delays and tick all three Do not retry on reasons. In Outbound channel, pick your SIP, PBX or Twilio channel and the Maximum parallel calls. Check Review and save."
+    },
+    {
+      "name": "Schedule, test call, launch",
+      "text": "Set the start date, last day, weekday calling hours and the clinic's time zone. Place a test call to your own phone with a sample patient, then Launch.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What if someone else answers the phone?",
+      "a": "The prompt tells the assistant to ask that person to have the patient call the clinic, and to give no appointment details."
+    },
+    {
+      "q": "Can the assistant rebook the appointment on the call?",
+      "a": "It records the days and times the patient prefers, and reception rebooks. The report lists every patient who chose \"I need a different time\"."
+    },
+    {
+      "q": "Why ask about stopping reminder calls on every call?",
+      "a": "It gives each patient an easy way to opt out during the call, and the campaign never retries someone who asked not to be contacted again."
+    },
+    {
+      "q": "Can I hear the call before patients do?",
+      "a": "Yes. Before launching, place a test call to your own phone with a sample contact; it uses the campaign's exact assistant, first message, survey and outbound number."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/medical-clinics/ai-receptionist/",
+    "/industries/medical-clinics/call-scoring/",
+    "/templates/call-script/patient-satisfaction-survey/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200",
+      "title": "47 CFR 64.1200 Delivery restrictions - eCFR",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-survey-answers.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.*: Campaign type survey (\"Ask a set of questions; answers are extracted per call into a report\")",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: assistant with voice on, First message, Call languages override, Prompt, placeholders filled per contact",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; custom-field codes from contact custom fields",
+    "FE locales/en/telephony-campaigns-wizard.json questions.*, editor.*: consent question required first, a refusal ends the call; answer types One of the options you write / They say yes or no; Required; follow-up on chosen options",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: segments, CSV/XLSX import",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10; Retry on no answer / busy / failed with a delay each; Do not retry on declined / completed / asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Outbound channel SIP / PBX / Twilio, Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json; BRIEF 3.7: Schedule (start, last day, calling hours per weekday, one time zone), test calls before Launch; outcome breakdown; survey answers per question (yes %); Export",
+    "FE locales/en/telephony-campaigns.json testCallForm.intro: test call uses the campaign's exact assistant, prompt, first message, survey script and outbound number",
+    "FE modules/agents/actions/ActionsPage.tsx: actions check free slots during a chat",
+    "FE locales/en/telephony-campaigns-wizard.json step2.intro.*: Prompt (optional) replaces the assistant's prompt for this campaign; questions asked in order after it; FE Step5Retry.tsx: retry delay in minutes, 0-1440",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail"
+  ],
+  "updated": "2026-12-10"
+}

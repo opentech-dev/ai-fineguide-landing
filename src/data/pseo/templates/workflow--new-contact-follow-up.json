@@ -1,0 +1,114 @@
+{
+  "set": "templates",
+  "slug": "workflow/new-contact-follow-up",
+  "lang": "en",
+  "title": "Follow Up a New Contact: Ready-to-Run Workflow Template",
+  "description": "A FineGuide workflow you can turn on in one click: every new contact with a phone number gets a follow-up task for their owner, due tomorrow.",
+  "h1": "Follow up a new contact: a one-click CRM workflow template",
+  "target_phrase": "new contact follow-up workflow",
+  "answer": "Follow up a new contact is a ready-to-run FineGuide workflow template. When a contact is created in the CRM and has a phone number, it opens a Follow-up task for the contact's owner, due tomorrow. The phone-number rule keeps it from raising tasks for everyone the Inbox adds from email threads, including people in Cc. Press \"Turn it on\" and it runs as it is.",
+  "takeaways": [
+    "One of two templates marked ready: \"Turn it on\" starts it with nothing to set up first.",
+    "Trigger: a contact is created. Step one: a rule that the contact has a phone number.",
+    "The task is of the built-in Follow-up type, on your default board, for the contact's owner.",
+    "Change the rule to a tag, an owner or a company if your contacts rarely have phone numbers."
+  ],
+  "sections": [
+    {
+      "h2": "What is in the template?",
+      "md": "A trigger, one rule and one task. The outline includes the full text of the rose-coloured note that sits beside the rule on the canvas, because that note is the most important part of the template.\n\n```text\nFollow up a new contact                            Workflows → Templates\nNeeds: Workflows            Ready to run: \"Turn it on\"\n\nWHEN  On a record changing\n      Which record: A contact\n      Fire when the record is created: on\n\n1. If / else  \"Worth following up?\"\n   Rule: contact phone  is not empty\n   ├─ Yes\n   │    Create task  \"Raise the follow-up\"\n   │      Task:  Follow up {{contact.name ?? a new contact}}\n   │      Notes: Just added to your CRM. Check who they are and what they\n   │             need before you reach out.\n   │             {{contact.email}}\n   │             {{contact.phone}}\n   │      Type of task: Follow-up\n   │      Board: your default board\n   │      Or a person from the run: the contact's owner\n   │             (no owner = the task stays unassigned)\n   │      Due:   1 day after (tomorrow)\n   └─ No → nothing, on purpose\n\nNote on the canvas (\"Change this rule to suit you\")\n  It asks for a phone number because somebody copied on an email has an\n  address and nothing else, while somebody who filled in a form or talked\n  to your assistant usually left a number. It is a starting point, not a\n  truth. If you collect no phone numbers, use something that is true of the\n  contacts you want: a tag, an owner, or a company. Removing the rule\n  entirely means a task for every person ever copied on an email.\n```"
+    },
+    {
+      "h2": "Why is there a rule in front of the task?",
+      "md": "Because contacts are not only created by people. The Inbox creates a contact for everybody on an email thread, the sender and everyone in Cc. One email from a client who copies three colleagues can add four contacts at once. A workflow that raised a task for every new contact would bury your team in follow-ups for people who never asked to hear from you.\n\nNothing on the contact record says how it was created, so the filter has to be about the contact itself. The template asks for a phone number. A person who only appeared in an email's Cc line has an address and nothing more. A person who filled in a form, talked to your assistant or was typed in by a colleague usually left a number.\n\nThe note on the canvas is candid about it: the rule is a starting point, not a truth. Taking it out entirely means a task for every person ever copied on an email."
+    },
+    {
+      "h2": "What task does it create?",
+      "md": "*Follow up [name]*, or *Follow up a new contact* when no name was given, due the next day on the workflow's calendar. The notes say *Just added to your CRM. Check who they are and what they need before you reach out*, followed by the email and phone, so the person can call straight from the task.\n\nThe task's type is **Follow-up**, a type every account has. That matters more than it looks: the type decides which custom fields a task asks for, and filters by type in CRM → Tasks find it. It lands on your default board. It is assigned to whoever owns the contact; a contact with no owner leaves the task unassigned rather than giving it to someone at random."
+    },
+    {
+      "h2": "Why can it be turned on straight away?",
+      "md": "Most templates point at things only you can name: a mailbox, a board, a person. This one uses only what every account already has: the default board, the Follow-up task type and the phone field on contacts. So the Templates tab shows **Turn it on** instead of only Use this template. The workflow is created switched on, and you can still open it and change it at any time; it is yours from that moment."
+    },
+    {
+      "h2": "An example: a consultancy that lives in email",
+      "md": "As an illustration, picture a small management consultancy. Most new business arrives by email, often with a client's finance director, operations lead and assistant all in Cc. The consultants also meet people at events and type them into the CRM from their phones, with a number.\n\nWith the template on, the Cc'd colleagues become contacts quietly, with no tasks. The managing partner adds a prospect she met at a conference, with his mobile number, and assigns him to herself; the next morning she has *Follow up David Chen* with his number in the notes. A visitor who asks the website assistant about a workshop and leaves her phone number becomes a contact too, and a follow-up appears for whoever owns her."
+    },
+    {
+      "h2": "How do you change the rule for your business?",
+      "md": "- **An IT services company that rarely stores phone numbers.** Change the rule to *contact tags contain \"Prospect\"* and ask the team to tag new prospects. Contacts from support threads stay untouched.\n- **A recruitment agency.** Candidates are added with phones, but so are the hiring managers who email in. Add a second rule so both must hold: phone is not empty **and** the contact has an owner. Recruiters own their candidates; inbound managers start without one.\n- **A wholesale supplier.** Only contacts at a company you sell to need a call. Use *contact company is not empty* and add a second step to the Yes lane: a Notify to the company's account manager.\n\nYou can also change what the task says, its due date or its priority. If you want follow-ups only for people who first spoke to your assistant, use the trigger **On contact created from chat** instead, through Change trigger on the canvas."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Find the template",
+      "text": "Go to Workflows → Templates. \"Follow up a new contact\" shows Turn it on because it works as it is.",
+      "screen": "media/screens/workflow-templates.png"
+    },
+    {
+      "name": "Turn it on",
+      "text": "Press Turn it on. The workflow appears under Yours with the status Active.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Read the rule",
+      "text": "Open the workflow and read the note beside \"Worth following up?\". Change the rule if phone numbers are not what tells your wanted contacts apart."
+    },
+    {
+      "name": "Test on a contact",
+      "text": "Open Tests, pick a contact and press Run test. Try one with a phone and one without. Nothing is written by a test."
+    },
+    {
+      "name": "Publish any change",
+      "text": "If you edit the workflow while it is on, press Publish to make your changes the version that runs.",
+      "screen": "media/screens/crm-tasks-board.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does it include contacts created from website chats?",
+      "a": "Yes. When the assistant collects a visitor's details, a contact is found or created and the values are written on it. If the visitor left a phone number, the new contact passes the rule and its owner gets the follow-up."
+    },
+    {
+      "q": "What happens to contacts without an owner?",
+      "a": "The task is created but left unassigned, so it waits on the default board for someone to take it."
+    },
+    {
+      "q": "Can I stop it later?",
+      "a": "Yes. Open it under Workflows → Yours and set the status to Paused. Nothing starts it while it is paused, and it keeps its settings."
+    },
+    {
+      "q": "Does it change the contact in any way?",
+      "a": "No. It only reads the contact and creates a task linked to it."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/blog/what-is-an-ai-crm/",
+    "/templates/workflow/website-form/",
+    "/templates/workflow/support-request-task/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/automations/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/templates/new-contact-follow-up.template.ts (origin/main, v1): name, description, sticky notes (rose note text), trigger RECORD_CHANGED contact onCreate, readyToRun true, condition contact.phone not empty, create_task title/notes, taskType follow_up, due 1 day, assignee contact owner (no owner = unassigned); Inbox creates a contact for everybody on a thread incl. Cc; a Contact records no origin",
+    "API apps/backoffice-api/src/modules/crm/record-type/record-type-keys.ts:37 system task type follow_up named Follow-up",
+    "FE locales/en/workflows-list.json templates.card.turnOn Turn it on, turnOnHint: works as it is, can still open and change it; templates.start.on \"{name}\" is on",
+    "FE locales/en/workflows-help.json manual.steps.createTask.watch: the type decides custom fields and which type filters find it",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.onCreate Fire when the record is created; triggers.contactCreated On contact created from chat; FE workflows.json canvas.card.changeTrigger Change trigger",
+    "FE locales/en/workflows-builder-tools.json status.paused: Kept as it is; nothing starts it",
+    "FE locales/en/workflows.json builder.draft.whenActive: version that runs unchanged until you publish",
+    "BRIEF 4.2 lead capture (CLIN: API modules/crm/lead/lead.service.ts createInternal): contact found or created by email then phone, collected values written on it",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json templates.intro, templates.card.use / turnOn / turnOnHint: Use this template makes a draft that is off until turned on; Turn it on for ready templates",
+    "FE locales/en/workflows-help.json sections.templates.body.list: draft is the only copy, notes on the canvas say what to change, account owner stands in where a person is needed, templates listed only where the product exists",
+    "FE locales/en/workflows-builder-tools.json status.*: Draft / Active / Paused; more.settings: Settings (Description, Time zone, Steps per run)",
+    "FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.header.publish, builder.header.saveEnable",
+    "FE locales/en/workflows-tests.json editor.run.button Run test, editor.values.change Change values, editor.save.saveTest; FE locales/en/workflows-help.json sections.testing.*: a test writes nothing"
+  ],
+  "updated": "2026-12-10"
+}

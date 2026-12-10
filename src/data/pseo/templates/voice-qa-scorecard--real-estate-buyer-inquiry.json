@@ -1,0 +1,120 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/real-estate-buyer-inquiry",
+  "lang": "en",
+  "title": "Real Estate Buyer Inquiry Call Scorecard (Voice QA)",
+  "description": "A weighted scorecard for estate agents' buyer enquiry calls: listing status, fair-housing wording, buyer position, viewing booking and its outcome.",
+  "h1": "Real estate buyer inquiry call scorecard",
+  "target_phrase": "real estate buyer inquiry call scorecard",
+  "answer": "This scorecard scores an estate agency's buyer enquiry calls out of 100. General rules apply to every call: the greeting, the property's status, describing homes rather than people, no lending advice, a recap. Rules for qualifying the buyer and booking the viewing count only where they apply. It adds a Viewing booked outcome with reasons, four call data details and three Needs attention tabs.",
+  "takeaways": [
+    "The heaviest rule (20 of 100) is describing the home and area, never the people who live there.",
+    "Qualifying and booking rules count only on calls they apply to, so a quick status check can still score 100.",
+    "The Viewing booked outcome records why buyers did not progress: price, location, finance, already sold.",
+    "A Needs attention tab lists ready buyers (cash or mortgage in principle) who were not offered a viewing."
+  ],
+  "sections": [
+    {
+      "h2": "The buyer inquiry scorecard",
+      "md": "Copy it into Voice QA as the steps below show. Pass criteria are written so the AI can judge them from a transcript; points total 100.\n\n```yaml\ndepartment: Sales negotiators\nscoring_type: Weighted Scoring        # rules have their own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Answers with the agency and own name\n        passes: Opens with \"[Agency], [first name] speaking\" or close to it\n        type: Incoming\n        points: 5\n      - rule: Pins down the property and its status\n        passes: Confirms which address or reference the caller means and says whether it is available, under offer or sold, as the listing shows\n        type: All Calls\n        points: 10\n      - rule: Describes homes, not people\n        passes: Talks about the property, transport, parks and amenities; makes no remark about who lives in the area or who would \"fit in\"; for schools or crime, points to the official public source\n        type: All Calls\n        points: 20\n      - rule: Gives no valuation or lending advice\n        passes: Does not say what the caller can borrow or which mortgage to take; offers an introduction to an adviser or lender instead\n        type: All Calls\n        points: 10\n      - rule: Recaps the next step\n        passes: Repeats what happens next (viewing time, callback, details by message) before the call ends\n        type: All Calls\n        points: 5\n\n  - name: Qualifying the buyer\n    scored: Only on calls it applies to\n    what_it_covers: The caller is interested in buying a listed property or wants to register as a buyer.\n    rules:\n      - rule: Asks the buying position\n        passes: Asks whether they are a cash buyer, have a mortgage agreed in principle or preapproval, or need to sell first\n        type: Incoming\n        points: 15\n      - rule: Records needs and budget\n        passes: Asks budget, area, bedrooms and one must-have, and says they will be told about matching listings\n        type: Incoming\n        points: 10\n\n  - name: Booking the viewing\n    scored: Only on calls it applies to\n    what_it_covers: The caller asks to see a property or the negotiator offers a viewing.\n    rules:\n      - rule: Offers two concrete times\n        passes: Names at least two specific dates and times\n        type: All Calls\n        points: 10\n      - rule: Confirms where and with whom\n        passes: Says the address, where to meet and which negotiator will be there\n        type: All Calls\n        points: 5\n      - rule: Offers alternatives when it does not fit\n        passes: If the property is under offer or does not match, suggests at least one similar listing\n        type: All Calls\n        points: 10\n\noutcome:\n  name: Viewing booked\n  what_to_ask_of_each_call: Did the caller book a viewing or pass an offer on this call?\n  answer: One of a few choices\n  choices: [Viewing booked, Offer passed to negotiator, Registered for new listings, Information only, Not progressed]\n  counts_as_success: [Viewing booked, Offer passed to negotiator]\n  when_it_is_not_a_success: [Already under offer or sold, Price, Location, Finance not ready, Wants to think]\n\ncall_data:\n  - name: buyer_position\n    type: One of a list\n    values: [Cash, Mortgage in principle, Must sell first, Not started, Not asked]\n  - name: budget\n    type: Number\n    what_to_look_for: The top price the caller says they can pay. Empty when not said.\n  - name: property_reference\n    type: Text\n    what_to_look_for: The address or listing reference the caller asked about.\n  - name: area_question\n    type: Yes or no\n    what_to_look_for: The caller asked who lives in the area, whether it is \"safe\", or whether it suits people like them.\n\nneeds_attention_tabs:\n  - name: Area question to review\n    list_a_call_when: \"Describes homes, not people\" has 0 of 20 points\n    # next step: Listen with the negotiator today and agree the wording for next time.\n  - name: No viewing booked\n    list_a_call_when: Viewing booked is not a success\n    # next step: Call back with two similar listings and two viewing times.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Review the call in this week's one-to-one.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It is written for negotiators who take **incoming calls from buyers**: someone who saw a listing on a portal, a board outside a house, or a newspaper advert and wants to know more. It suits a high-street agency with three negotiators as well as a central enquiry desk that answers for many branches. Valuation calls from sellers and follow-up calls after viewings need different rules; the [real estate CRM page](/industries/real-estate/crm/) and the [real estate WhatsApp page](/industries/real-estate/whatsapp-assistant/) have example rules for those.\n\nBuyer enquiry calls split three ways. Some callers only want to know whether a home is still available and hang up. Some want to register and hear about new listings. Some want to see a property this week. The **General** rules apply to all three. **Qualifying the buyer** and **Booking the viewing** are scored **Only on calls it applies to**: the AI reads \"What it covers\" and decides. A rule that does not apply is left out of that call's score, never counted as zero, so a 40-second status call is judged only on what it was."
+    },
+    {
+      "h2": "Why does \"Describes homes, not people\" carry 20 points?",
+      "md": "It is the rule with the most at stake on a buyer's call. In the US, the fair housing regulation at 24 CFR 100.70 lists unlawful steering practices, including discouraging a person from inspecting, buying or renting a dwelling because of race, color, religion, sex, handicap, familial status or national origin, or because of those characteristics of people in a neighborhood; exaggerating drawbacks or failing to mention desirable features; and telling a prospective purchaser that they would not be comfortable or compatible with existing residents (eCFR, read 10 December 2026). Questions like \"Is it a good area for families like ours?\" or \"What kind of people live on that street?\" come up every week, and a friendly off-the-cuff answer can cross that line.\n\nThe pass criterion gives negotiators a safe answer pattern: talk about the home, the transport, the parks and the shops, and point to official sources for schools and crime. The `area_question` call data marks every call where the topic came up, and the **Area question to review** tab puts any such call that scored zero on the rule in front of the manager the same day, with the quote from the call. Other countries have their own equality laws; check yours and adjust the wording."
+    },
+    {
+      "h2": "How do you adapt it to your agency?",
+      "md": "- **Points**: keep the total at 100. An agency where most calls come from portals may move 5 points from \"Records needs and budget\" to \"Offers alternatives when it does not fit\", because many portal callers ring about homes already under offer.\n- **Lettings**: for tenant enquiries, rename \"Asks the buying position\" to \"Asks move date and income or guarantor\" and change the outcome choices to Viewing booked, Application started, Information only and Not progressed.\n- **New-build sales**: add a General rule \"Names the incentives correctly\" if the developer's offers change often, and keep them in a document the negotiators can see.\n- **Fixed Scoring**: choose it if you prefer every rule to count 10 points. You lose the weight on the area rule, so keep its Needs attention tab.\n- **Report language**: rules can stay in English while calls are in another language; set **Report language** under Processing. Reports can be written in 30 languages.\n- **Threshold**: start the Low score tab at 60 and move it to just under the team's average after a month."
+    },
+    {
+      "h2": "What does a scored call show, and what can follow?",
+      "md": "Each call gets a transcript, sentiment, a Pass, Partial or Fail on each rule that applied (N/A where one did not), quotes from the call behind each result, a conclusion and suggestions. The outcome, its reason and the four call data values sit on the call. A sales manager writes a coaching review with **Well done** and **To improve** notes, and the negotiator reads it under **My calls**. **Reports → Rules** shows the weakest rule across the team, and the Progress report shows \"Why calls were not Viewing booked\" over time.\n\nCall data also feeds workflows. With the trigger **On call evaluated**, a workflow can **Create task** \"Send matching listings\" for every call where `buyer_position` is Cash or Mortgage in principle and no viewing was booked. To turn low scores into coaching tasks, start from the template **Coaching after a low-scoring call** and change its rule from \"Greeting\" to \"Describes homes, not people\"."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "Go to Voice QA → Departments → Add Department. Enter Department Name \"Sales negotiators\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the five General rules",
+      "text": "Open the department → Scoring → Rules → General and add each rule with its pass criteria, type and points."
+    },
+    {
+      "name": "Add the two conditional categories",
+      "text": "Use Add Category for \"Qualifying the buyer\" and \"Booking the viewing\". Paste the What it covers text, choose Only on calls it applies to, then add their rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, enter Viewing booked, its question, five choices, the two successes and the five reasons. Under Call data, use New detail for buyer_position, budget, property_reference and area_question.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the three tabs with their conditions, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Switch on processing and send calls",
+      "text": "Under Processing, turn on Score new calls and Transcribe new calls. Connect calls from the Android recorder app or a phone system through Custom integration, or upload a few under Calls to try it.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a short \"is it still available?\" call get a low score?",
+      "a": "No. Only the General rules apply to it; the qualifying and booking categories are left out because they do not apply, so the call can still score 100."
+    },
+    {
+      "q": "Can we use it for lettings enquiries too?",
+      "a": "Yes, with a few changes: swap the buying position rule for move date and referencing, and change the outcome choices. A separate Lettings department keeps the reports apart."
+    },
+    {
+      "q": "Our negotiators work from mobiles. Can their calls be scored?",
+      "a": "Yes. Calls recorded with the Android recorder app are scored like any other, and recordings from elsewhere can be uploaded under Calls."
+    },
+    {
+      "q": "Why are lending questions a General rule?",
+      "a": "Because buyers ask what they can borrow on all kinds of calls, including quick status checks. The rule checks that the negotiator offers an adviser instead of a figure."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/real-estate/ai-receptionist/",
+    "/industries/real-estate/crm/",
+    "/industries/real-estate/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/coach-call-center-agents-with-voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ecfr.gov/current/title-24/section-100.70",
+      "title": "24 CFR 100.70 Other prohibited sale and rental conduct - eCFR",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Scoring Type Fixed Scoring / Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: rule types All Calls / Incoming / Outgoing, points",
+    "FE locales/en/voiceqa-departments.json rules.general.*: General applies to every call; rules.addCategory; rules.scoring.*: Fixed 10 points each vs own points",
+    "FE locales/en/voiceqa-departments.json category.*: What it covers; Only on calls it applies to; not applying left out, never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; types Text, Number, Yes or no, One of a list; What to look for",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: Needs attention tabs, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; FEAT reports in 30 languages",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions, sentiment",
+    "FE locales/en/voiceqa.json review.*, nav.myCalls: Well done, To improve, My calls; FE locales/en/voiceqa-reports.json: Rules, Progress Why calls were not <outcome>",
+    "FE locales/en/workflows-elements.json triggers.callEvaluated: On call evaluated; createTask",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: rule \"Greeting\" and threshold 60 to change",
+    "FE locales/en/voiceqa-integration.json new.choices.*: Android recorder, Custom integration; Calls upload"
+  ],
+  "updated": "2026-12-10"
+}

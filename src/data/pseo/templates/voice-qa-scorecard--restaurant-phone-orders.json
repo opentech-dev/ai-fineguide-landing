@@ -1,0 +1,120 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/restaurant-phone-orders",
+  "lang": "en",
+  "title": "Restaurant Phone Order Scorecard (Voice QA Template)",
+  "description": "A weighted scorecard for restaurant phone orders: allergy question before the order is done, read-back, address and zone, total, time, and outcome.",
+  "h1": "Restaurant phone order scorecard",
+  "target_phrase": "restaurant phone order scorecard",
+  "answer": "This scorecard scores your staff's delivery and collection phone orders out of 100. A short General set applies to every call; order-taking rules (allergy question before the order is complete, read-back, address and delivery zone, total, realistic time) apply only to order calls; two allergy rules apply only when an allergy comes up. It adds an Order placed outcome, four call data details and three Needs attention tabs.",
+  "takeaways": [
+    "Points total 100; asking about allergies before the order is complete is the heaviest rule.",
+    "Order and allergy rules are scored only on calls they apply to, so a quick opening-hours call is judged fairly.",
+    "The Order placed outcome records why calls did not become orders, such as Outside delivery area.",
+    "An Allergy not checked tab lists any call where an allergy came up and nobody checked the written information."
+  ],
+  "sections": [
+    {
+      "h2": "The restaurant phone order scorecard",
+      "md": "Copy this into Voice QA following the steps below. Rules and pass criteria are written so the AI can judge them from a transcript.\n\n```yaml\ndepartment: Phone orders\nscoring_type: Weighted Scoring        # rules carry their own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Answers with the restaurant's name\n        passes: Opens with \"[Restaurant], [first name] speaking\" or close to it, within the first ring or two of speech\n        type: Incoming\n        points: 5\n      - rule: Takes a name and a phone number\n        passes: Asks for the caller's name and a phone number before the call ends, and reads the number back\n        type: Incoming\n        points: 10\n      - rule: Stays polite under pressure\n        passes: No sighs, no \"hold on\" without explanation, no rushing the caller off the line during service\n        type: Incoming\n        points: 5\n\n  - name: Taking the order\n    scored: Only on calls it applies to\n    what_it_covers: The caller places, changes or adds to a delivery or collection order.\n    rules:\n      - rule: Asks about allergies before the order is complete\n        passes: Asks whether anyone eating has a food allergy or intolerance before the order is finished, not after\n        type: Incoming\n        points: 20\n      - rule: Repeats every item back\n        passes: Reads back each dish with its size, options and quantity, and the caller confirms\n        type: Incoming\n        points: 15\n      - rule: Confirms the delivery address and zone\n        passes: For delivery, repeats the full address with door number and checks it is inside the delivery area\n        type: Incoming\n        points: 10\n      - rule: Gives the total and the payment method\n        passes: States the order total, any delivery charge, and how the caller will pay\n        type: Incoming\n        points: 10\n      - rule: Quotes a realistic time\n        passes: Gives a delivery or collection time in minutes or a clock time, based on the kitchen's current wait\n        type: Incoming\n        points: 10\n\n  - name: Allergy questions\n    scored: Only on calls it applies to\n    what_it_covers: The caller mentions a food allergy, intolerance or coeliac disease, or asks whether a dish contains an allergen.\n    rules:\n      - rule: Uses the written allergen information\n        passes: Answers from the restaurant's allergen matrix or checks with the kitchen; never guesses or says \"it should be fine\"\n        type: Incoming\n        points: 10\n      - rule: Marks the allergy on the order\n        passes: Says the allergy will be written on the order ticket for the kitchen\n        type: Incoming\n        points: 5\n\noutcome:\n  name: Order placed\n  what_to_ask_of_each_call: Did the caller place an order on this call?\n  answer: One of a few choices\n  choices: [Delivery order, Collection order, Order changed, Question only, No order]\n  counts_as_success: [Delivery order, Collection order, Order changed]\n  when_it_is_not_a_success: [Outside delivery area, Wait too long, Item not available, Allergy could not be confirmed, Price, Caller hung up]\n\ncall_data:\n  - name: order_type\n    type: One of a list\n    values: [Delivery, Collection, Change to an order, Complaint about an order, Question]\n  - name: order_total\n    type: Number\n    what_to_look_for: The order total the staff member states, without currency. Empty when no total is given.\n  - name: allergy_mentioned\n    type: Yes or no\n    what_to_look_for: The caller or the staff member mentions an allergy, intolerance or coeliac disease.\n  - name: quoted_wait_minutes\n    type: Number\n    what_to_look_for: The delivery or collection time quoted, in minutes from now.\n\nneeds_attention_tabs:\n  - name: Allergy not checked\n    list_a_call_when: \"Uses the written allergen information\" has 0 of 10 points\n    # next step: Call the customer back before the food leaves and confirm the allergens from the matrix.\n  - name: Lost to the delivery area\n    list_a_call_when: Order placed is not a success and the reason is Outside delivery area\n    # next step: Note the street; review the delivery area at the monthly menu meeting.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Listen to the call with the staff member before their next shift.\n```"
+    },
+    {
+      "h2": "Which restaurants is this scorecard for?",
+      "md": "It fits any restaurant, takeaway or dark kitchen whose staff take orders by phone: a pizzeria with two phones by the pass, a curry house where the owner answers between tables, a group running one central order line for several kitchens. It scores **incoming** calls handled by people. Calls your AI receptionist answers are a different matter: the receptionist hands order calls and allergy questions to your staff, and these are the calls that follow.\n\nPhone orders go wrong in a few predictable ways. A dish is misheard (a large instead of a medium, no onions missed). An address is incomplete, so the driver phones from the street. The caller is promised 30 minutes on a Friday when the kitchen is running at 70. And, most serious, an allergy is mentioned too late or not at all. The order rules map to those failures one by one, and the General set stays short, because a 90-second order call should not lose points for missing small talk."
+    },
+    {
+      "h2": "Why does the allergy question carry the most points?",
+      "md": "A mistake with an allergen can put a customer in hospital, and on the phone it is easy to skip the question when the kitchen is busy. Food law also expects it. In the UK, the Food Standards Agency's allergen guidance for food businesses says that for food sold online or by phone through distance selling, allergen information must be provided at two stages: before the purchase is completed and when the food is delivered (Food Standards Agency guidance on GOV.UK, read 10 December 2026). The rule \"Asks about allergies before the order is complete\" checks the first stage on every order call; your delivery packaging and labels cover the second.\n\nThe separate **Allergy questions** category is scored only when an allergy comes up. It does not test whether the staff member knows the recipes. It tests whether they answered from the written allergen information or checked with the kitchen, and whether the allergy reached the order ticket. Check the rules for your own country and adjust the wording to your restaurant's process."
+    },
+    {
+      "h2": "How do you adapt it to your restaurant?",
+      "md": "- **Collection only**: delete \"Confirms the delivery address and zone\" and give its 10 points to \"Repeats every item back\" (now 25).\n- **Card payment taken on the phone**: add a General rule \"Never reads the full card number back\" for 5 points and take 5 from \"Quotes a realistic time\".\n- **Upselling**: if you want staff to offer sides or drinks, add a rule \"Offers one addition\" to Taking the order for 5 points, taken from \"Gives the total and the payment method\". Keep it to one offer; customers ordering at 21:30 want speed.\n- **Fixed Scoring**: choosing Fixed Scoring gives every rule 10 points, which flattens the allergy weighting. Keep the Allergy not checked tab if you switch.\n- **Several sites on one line**: add call data \"site\" (One of a list) with your locations, so every scored call shows which kitchen it was for.\n- **Language**: write the rules in English and keep calls in any language. Set the **Report language** under Processing to the language your managers read; reports come in 30 languages.\n- **Threshold**: start the Low score tab at 60 and move it to just below your team's average after a month."
+    },
+    {
+      "h2": "What do managers see after a shift?",
+      "md": "Each scored call shows the transcript, sentiment, Pass, Partial or Fail for each rule that applied (N/A for those that did not), quotes from the call beside each result, a conclusion and suggestions. The outcome with its reason and the four call data values sit on the call too.\n\nOn the department's **Insights**, the **Rule results** view shows which rule fails most often across the shift; in **Reports → Progress**, **Why calls were not Order placed** shows whether lost calls come from the delivery area, the wait or missing items. A manager can open a call and write a coaching review with **Well done** and **To improve**; the staff member reads it under **My calls**. To turn low scores into tasks, use the workflow template **Coaching after a low-scoring call** and change its rule from \"Greeting\" to \"Asks about allergies before the order is complete\"."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Phone orders department",
+      "text": "Go to Voice QA → Departments → Add Department. Name it \"Phone orders\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the three General rules",
+      "text": "Open the department → Scoring → Rules → General and add the three rules with New Rule: name, the pass criteria as the description, type Incoming, and the points 5, 10 and 5."
+    },
+    {
+      "name": "Add Taking the order and Allergy questions",
+      "text": "Use Add Category twice. Paste each What it covers text, choose Only on calls it applies to, then add the five order rules and the two allergy rules with their points."
+    },
+    {
+      "name": "Set the Order placed outcome",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, enter Order placed and its question, choose One of a few choices with the five choices, tick the three successes and add the six reasons under When it is not a success.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Add the call data and Needs attention tabs",
+      "text": "Under Call data, use New detail for order_type, order_total, allergy_mentioned and quoted_wait_minutes. Under Needs attention, add a New tab for each of the three tabs with its conditions, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Switch on processing and send calls",
+      "text": "Under Processing, turn on Score new calls and Transcribe new calls. Add supplier and delivery-driver numbers under Settings → Excluded numbers, then connect your phone system or upload a few recorded order calls under Calls to test.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "A caller only asked for opening hours. Will the call score badly?",
+      "a": "No. Taking the order and Allergy questions are scored only on calls they apply to, and a rule that does not apply is left out of the score. An hours call is scored on the three General rules alone."
+    },
+    {
+      "q": "Does the AI know our menu?",
+      "a": "It does not need to. The rules check how the order was taken (read-back, allergy question, address, total, time), which the AI judges from the transcript."
+    },
+    {
+      "q": "Our phones don't record calls. Can we still use this?",
+      "a": "Yes. Calls can come from the Android recorder app on a phone used for orders, from any phone system with an HTTP API through a custom integration, or by uploading recordings."
+    },
+    {
+      "q": "Can the order total feed our reports?",
+      "a": "Yes. order_total is a Number call data detail, so it is stored on each call, and workflows can act on call data, for example to tag large orders."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/restaurants/ai-receptionist/",
+    "/industries/restaurants/whatsapp-assistant/",
+    "/blog/call-center-qa-checklist/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/templates/assistant-starter/restaurant/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/allergen-guidance-for-food-businesses/allergen-guidance-for-food-businesses",
+      "title": "Allergen guidance for food businesses - Food Standards Agency (GOV.UK)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Weighted Scoring / Fixed Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Add Category, What it covers, Only on calls it applies to, not applying left out never zero; Fixed 10 points each",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, Name, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail, Text / Number / Yes or no / One of a list, What to look for",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: New tab, conditions, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*, nav.* (Insights: Rule results): Score new calls, Transcribe new calls, Report language, Excluded numbers",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions, sentiment; reports in 30 languages",
+    "FE locales/en/voiceqa-reports.json missed.*, nav: Progress, Why calls were not …, By tag",
+    "FE locales/en/voiceqa.json review.*, nav.myCalls: Well done, To improve, My calls",
+    "BRIEF 0: call sources Android recorder, Custom integration (HTTP API), manual upload",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: change rule 'Greeting' and threshold 60",
+    "FE locales/en/voiceqa-departments.json callData.*: workflows act on call data (BRIEF 4.6)"
+  ],
+  "updated": "2026-12-10"
+}

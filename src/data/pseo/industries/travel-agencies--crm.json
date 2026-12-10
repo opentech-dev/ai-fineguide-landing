@@ -1,0 +1,155 @@
+{
+  "set": "industries",
+  "slug": "travel-agencies/crm",
+  "lang": "en",
+  "title": "CRM for Travel Agencies: Quotes, Deposits and Documents",
+  "description": "Set up a travel agency CRM: a booking pipeline from enquiry to travel, deal types per trip, deposit and balance tasks, document checks and lost reasons.",
+  "h1": "CRM for travel agencies",
+  "target_phrase": "crm for travel agencies",
+  "answer": "A CRM for a travel agency follows each trip from enquiry to home again: a deals board with stages such as Quote sent, Deposit paid, Balance paid and Documents issued, deal types for flights-only, packages, multi-stop trips and groups, each with its own fields, tasks for balance reminders and document checks, and lost reasons that show why quotes do not book. Chat enquiries arrive with dates and travellers filled in.",
+  "takeaways": [
+    "One deals board with your booking stages; deal types add the fields each kind of trip needs.",
+    "Moving a deal to Deposit paid can create the balance reminder and document tasks automatically.",
+    "Lost reasons such as Booked direct online or No reply to quote show where enquiries leak.",
+    "Trip details collected by the assistant become contact fields through Sync assistant variables."
+  ],
+  "sections": [
+    {
+      "h2": "What should a travel agency's CRM be able to answer?",
+      "md": "A customer rings and says \"It's Sarah, about our trip.\" Whoever picks up should be able to open one record and answer:\n\n- \"Which trip? The Lisbon city break or the Japan tour in October?\"\n- \"Have we paid the deposit, and how much is left?\"\n- \"When is the balance due?\"\n- \"Did you get our passport details? My husband's middle name was missing.\"\n- \"When do the hotel vouchers arrive?\"\n- \"Did the airline's schedule change affect our connection in Doha?\"\n- \"Who quoted us last week? We want to go ahead.\"\n\nAnd the owner of the agency asks different questions on Monday morning:\n\n- \"How many quotes went out last week, and how many booked?\"\n- \"Why are we losing quotes: price, or people booking online themselves?\"\n- \"Which balances fall due in the next 30 days?\"\n- \"Which source brings the bookings: the website chat, walk-ins or repeat customers?\"\n\nIn FineGuide's CRM, contacts, companies, deals and tasks each keep a timeline, files, comments with @-mentions and the chats and calls linked to them. The answers sit on the deal, not in a consultant's inbox."
+    },
+    {
+      "h2": "How should a travel agency set up its pipeline and deal types?",
+      "md": "**Stages.** Under **CRM → Deals**, give the board the stages a booking actually moves through:\n\nEnquiry → Quote sent → Deposit paid → Balance paid → Documents issued → Travelling → Back home\n\nThe deals board shows each column's open value, so the Monday meeting starts from the same numbers.\n\n**Deal types.** In **CRM → Settings → Deal types**, a deal type is a kind of deal, the fields one asks for, and how it counts in reports. Fields added to a type are asked for only on deals of that type. For an agency:\n\n| Deal type | Its own fields |\n|---|---|\n| Flights only | Route, airline booking reference, ticketing deadline |\n| Package holiday | Departure date (date), nights, tour operator, operator booking reference, balance due date (date) |\n| Multi-stop trip | Legs (text), departure date, return date, supplier references, balance due date |\n| Cruise | Cruise line, ship, sailing date, cabin grade, balance due date |\n| Group or corporate | Organiser, number of travellers, rooming list received (checkbox), invoice to company |\n\nCorporate travel accounts go under **CRM → Companies**, with every traveller as a contact of that company."
+    },
+    {
+      "h2": "Which lost reasons, won reasons and task types fit an agency?",
+      "md": "**Lost reasons** (CRM → Settings → Lost reasons) are offered in the picker when a deal is marked lost, in your order. For an agency: No reply to quote, Booked direct online, Price, Dates or availability, Trip postponed, Chose another agency, Visa or documents problem. After a quarter, \"Booked direct online\" against \"Price\" tells you whether to compete on fares or on service.\n\n**Won reasons**: Consultant's knowledge, Multi-stop planning, Price match, Repeat customer, Recommended. **Lead sources**: Website chat, WhatsApp, Phone, Walk-in, Referral, Repeat customer, Corporate account.\n\n**Task types** (CRM → Settings → Task types) give tasks their own fields and defaults:\n\n- **Prepare quote**: fields for destinations and travel dates; default due in 1 day.\n- **Balance reminder**: amount due and due date, with **Show on card**, so the board shows what is owed.\n- **Passport check**: names as on passports confirmed (checkbox), passport expiry dates (date).\n- **Send documents**: e-tickets sent, vouchers sent, insurance certificate sent.\n\nTasks with a deadline sync both ways with Google Calendar, so consultants see balance dates in the calendar they already use."
+    },
+    {
+      "h2": "How do chat and phone enquiries arrive with the trip details?",
+      "md": "When your website or WhatsApp assistant collects a lead, the contact is found by email, then by phone, or created; the values it collected are written onto it; the conversation is linked; and when the chat showed interest, a follow-up task due in 24 hours lands on the board.\n\nTo make those values useful, add **Session Variables** on the assistant for what a consultant needs: `destinations`, `travel_dates`, `departure_airport`, `adults`, `children_ages`, `trip_type`. Then, in **CRM → Settings → Custom fields**, press **Sync assistant variables**: each becomes a contact field marked with an Assistant badge, synced from the assistant and edited there. The consultant who opens the contact sees dates, airport and ages without reading the chat. On a deal, the **Came from** line shows whether it started in a chat or a call, and **The chat it came from** opens the conversation."
+    },
+    {
+      "h2": "How should the CRM handle travel documents and ATOL certificates?",
+      "md": "Documents are where agencies get calls at 10 pm before departure. Make them visible: when a deal reaches **Documents issued**, every Send documents task for it should be closed. A Passport check task at booking catches name mismatches before ticketing, when corrections cost least.\n\nIn the UK, ATOL protection applies when people book a package trip that includes a flight, and it is not travel insurance. The scheme is run by the UK Civil Aviation Authority, which tells consumers that they should be given an ATOL Certificate when they buy an ATOL-protected trip and that it is sent after they make a payment (UK Civil Aviation Authority, ATOL, read 10 December 2026). An agency selling flight-inclusive packages can add a checkbox field \"ATOL Certificate sent\" to the Package holiday deal type and a workflow that creates the task as soon as the deposit is recorded. Agencies elsewhere should check which documents their own country's rules require after payment."
+    },
+    {
+      "h2": "Which workflows should run on the agency's records?",
+      "md": "**When the deposit is paid.** In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A deal; Which field: the stage; **Only when it becomes**: Deposit paid)\n- → **Create task** \"Send booking confirmation and ATOL Certificate\", Type of task: Send documents, due today, Link to deal\n- → **Create task** \"Balance reminder\", Type of task: Balance reminder, due in [X] days so it lands two weeks before your usual balance date, Link to deal\n- → **Add or remove tags** on the contact: add \"Booked 2027\"\n\n**Quotes nobody answered.** The template **Stale deals, weekday mornings** finds open deals that have sat in their stage for more than 7 days with no open task, makes a follow-up task for each deal's owner due tomorrow, and tells the sales manager how many there are. For quotes, 3 days may be a better idea of stale: change it in the step its note points to, and rename the task \"Chase quote: ask if they want to go ahead\".\n\n**Welcome home.** Use **On a record changing** for the stage Back home, then **Wait** 2 days, then **Send WhatsApp template** (From, Template, To) with a short \"Welcome back, how was the trip?\" template, and **Create task** \"Ask for a review\" for the consultant. Test each with **Tests** first: a test runs the steps on a real deal without writing anything."
+    },
+    {
+      "h2": "How are balance reminder calls scored?",
+      "md": "Many agencies call customers before the balance falls due. The call collects money, checks documents and catches changes early, so it is worth scoring. Record calls with the **Android recorder** app, through **Custom integration** with your phone system, or by upload; in **Voice QA → Departments**, add Bookings with **Weighted Scoring**, and in **Scoring → Rules** a category \"Balance reminders\" set to **Outgoing** and **Only on calls it applies to**. Example rules are in the table. Set the **Outcome** to \"Balance paid\" (**Yes or No**) with reasons such as Will pay later this week, Wants to change the trip, Financial difficulty, Unreachable. Each contact's calls show their Voice QA score on the CRM record."
+    },
+    {
+      "h2": "Which numbers should an agency owner watch?",
+      "md": "The **CRM Dashboard** shows them in one place:\n\n- **Won revenue** this month and **Open pipeline** across Quote sent and Enquiry.\n- **Win rate**: quotes that became bookings. **Avg. days to win**: how long people take to decide; a jump means quotes are going out too late or too high.\n- **New deals by source**: website chat, WhatsApp, walk-ins, repeat customers.\n- **Why deals were lost**: the lost reasons in order.\n- **Weighted forecast** and **Deals needing attention**: what is likely to book this quarter and which deals to look at first.\n\nIn **CRM → Tasks**, filter by the Balance reminder type to see what falls due this month, and in **Voice QA → Reports → Progress** read \"Why calls were not Balance paid\"."
+    },
+    {
+      "h2": "What does a Monday at a four-person agency look like? An example",
+      "md": "An illustration, not measured data:\n\n- **8:45**: the stale-deals workflow has made 9 chase tasks: quotes sent last week with no reply. The manager's notification says 9.\n- **9:00 meeting**: the board shows 38 deals in Quote sent and 21 in Deposit paid. The Dashboard's Why deals were lost lists \"Booked direct online\" first for flights-only, \"Price\" first for cruises.\n- **10:30**: a couple confirm the Japan tour by phone. The consultant moves the deal to Deposit paid; the workflow creates the confirmation task and a balance reminder for August.\n- **13:00**: 6 weekend chat leads are on the board with destinations, dates and ages on the contacts. Two are multi-stop trips, so the consultant opens **The chat it came from** to read the legs the visitor confirmed.\n- **16:00**: a balance reminder call ends with \"we want to add two nights in Kyoto\". The outcome is \"Wants to change the trip\", and a Prepare quote task goes to the same consultant."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for balance reminder calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Names the trip and amount",
+        "Says which booking, the amount still due and the due date",
+        "20"
+      ],
+      [
+        "Offers ways to pay",
+        "Explains the payment options and how to pay today",
+        "15"
+      ],
+      [
+        "Checks passport details",
+        "Confirms names as on passports and that passports are valid for the trip dates",
+        "20"
+      ],
+      [
+        "Asks about changes",
+        "Asks whether anything about the trip or travellers has changed",
+        "15"
+      ],
+      [
+        "Explains what happens if unpaid",
+        "States what the booking conditions say about late balances, without pressure",
+        "15"
+      ],
+      [
+        "Confirms next step in writing",
+        "Says a receipt or reminder will follow by email or WhatsApp",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can one customer have several trips at once?",
+      "a": "Yes. Each trip is its own deal linked to the same contact, so the Lisbon break and the Japan tour sit side by side with their own stages and tasks."
+    },
+    {
+      "q": "How do we handle corporate clients with many travellers?",
+      "a": "Add the client under Companies, each traveller as a contact of that company, and use a Group or corporate deal type with fields such as organiser and invoice to company."
+    },
+    {
+      "q": "Can we invoice from the CRM?",
+      "a": "The CRM has an Invoices section, with your details, payment details, numbering and VAT defaults set under CRM → Settings → Invoicing."
+    },
+    {
+      "q": "Will balance reminders show in our calendars?",
+      "a": "Yes. Tasks with a deadline sync both ways with Google Calendar."
+    },
+    {
+      "q": "Can we bring in our existing customer list?",
+      "a": "Yes. Contacts can be imported and exported, and the Duplicates view finds the same customer entered twice."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/hotels-travel/",
+    "/industries/travel-agencies/website-chatbot/",
+    "/templates/assistant-starter/tour-operator/",
+    "/blog/what-is-an-ai-crm/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/blog/workflow-automation-templates-sales-support/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.atol.org/about-atol/what-does-atol-protection-mean/",
+      "title": "What does ATOL protection mean? - UK Civil Aviation Authority",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-dashboard.png",
+    "media/screens/crm-deal-page.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm.json nav.*: Dashboard, Contacts, Companies, Duplicates, Tasks, Deals, Invoices, Reports, Settings; FEAT: timelines, files, linked chats and calls, comments with @mentions, import/export",
+    "FE locales/en/crm-pipelines.json: pipelines with own stages; kanban column totals (open pipeline)",
+    "FE locales/en/crm-settings.json dealTypes.hint: a kind of deal, the fields one asks for, and how it counts in reports; typeFields.*: asked for whenever a deal of this type is made",
+    "FE locales/en/crm-settings.json lostReasons/wonReasons/leadSources: offered in the picker, in this order",
+    "FE locales/en/crm-settings.json taskTypes.hint, typePage.defaults.* (Due in (days)), fieldForm.showOnCard.*: Show on card",
+    "CLIN CalendarPage: two-way Google Calendar sync of tasks with a deadline",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked, follow-up task due in 24 hours on interest",
+    "FE locales/en/crm-settings.json customFields.sync.*, fieldRow.assistantBadge.*: Sync assistant variables, Assistant badge",
+    "FE locales/en/crm-deals.json overview.glance.origin.* (Came from: Chat / calls), overview.chat.title (The chat it came from)",
+    "FE locales/en/workflows-elements.json: On a record changing (A deal, Which field, Only when it becomes), Create task (Type of task, Due, Link to deal), Add or remove tags, Wait, Send WhatsApp template (From, Template, To)",
+    "API modules/workflow/templates/stale-deals-weekday-mornings.template.ts: open deals in stage > 7 days with no open task, task due tomorrow for owner, tells sales manager; 7 days to change",
+    "API templates stickyNotes: Tests write nothing",
+    "FE locales/en/voiceqa-integration.json: Android recorder, Custom integration, upload; FE voiceqa-departments.json rules.*, category.*, outcome.*; FEAT contact calls show Voice QA score",
+    "FE screen crm-dashboard.png: Won revenue, Open pipeline, Weighted forecast, Win rate, Avg. days to win, New deals by source, Why deals were lost, Deals needing attention",
+    "FE locales/en/crm-settings.json invoicing.*: Your details, Payment details, Numbering, Defaults (VAT %)"
+  ],
+  "updated": "2026-12-10"
+}

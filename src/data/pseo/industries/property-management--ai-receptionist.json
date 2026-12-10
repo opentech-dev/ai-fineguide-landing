@@ -1,0 +1,156 @@
+{
+  "set": "industries",
+  "slug": "property-management/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Property Management: Repairs, Rent",
+  "description": "An AI receptionist for property managers: logs repairs, answers rent and lease questions, and puts gas, flood and no-heat calls through to on-call staff.",
+  "h1": "AI receptionist for property management companies",
+  "target_phrase": "ai receptionist for property management",
+  "answer": "An AI receptionist for a property management company answers the tenant line around the clock. It logs routine repairs as callback tasks with the address, the fault and access details, answers rent, lease and vacancy questions from your own documents, and puts emergencies such as a gas smell, a flood or no heating straight through to your on-call number, after reading your safety wording.",
+  "takeaways": [
+    "Emergency calls (gas, water coming in, no heat, electrical danger) are transferred live to the on-call phone at any hour.",
+    "Routine repairs become CRM tasks with the unit, the fault, since when, and whether the team may enter.",
+    "Rent, renewal and vacancy questions are answered from your own policies; balances and disputes go to a person.",
+    "A maintenance line and a leasing line can ring different assistants through Number Routing.",
+    "A workflow sorts each repair task by urgency so emergencies are never left for the morning list."
+  ],
+  "sections": [
+    {
+      "h2": "What do tenants and applicants ask a property manager on the phone?",
+      "md": "A property management phone line mixes three audiences: tenants who live in the homes you manage, applicants who want to rent a vacant unit, and the owners you manage for. A typical week sounds like this:\n\n- \"There's water coming through my kitchen ceiling from the flat upstairs.\"\n- \"I can smell gas on the landing. What do I do?\"\n- \"The boiler's stopped and we've had no heating since last night.\"\n- \"The front door lock is broken and I can't lock the flat.\"\n- \"My bathroom extractor fan has stopped working. Who fixes that?\"\n- \"When is the plumber coming, and do I need to be in?\"\n- \"My rent is due on Saturday. Can I pay by card, or only by transfer?\"\n- \"Why is my rent going up, and when does the new amount start?\"\n- \"My lease ends in March. How do I renew?\"\n- \"Is the one-bedroom on Park Road still available, and does it allow pets?\"\n- \"Can I see the flat this week? I work until six.\"\n- \"The neighbours have been playing music until 3 a.m. every night.\"\n\nMost of that is routine and repeats every week. A few calls are emergencies where minutes matter, and some are about one tenant's own money or lease. The receptionist has to tell those apart on the first call."
+    },
+    {
+      "h2": "Which calls are emergencies, and how do they reach a person at 3 a.m.?",
+      "md": "Write your emergency list into **Voice → Call settings → Instructions for calls**, which the assistant uses instead of the Persona instructions while it is on a call:\n\n> An emergency is: a smell of gas; water coming through a ceiling, a wall or a light fitting; no heating or no hot water in cold weather; no water at all; sparks, burning smells or exposed wires; a front door or window that cannot be locked; sewage coming back up. For a gas smell, read the gas safety wording first. Then transfer the call to the team. For anything else, take the details and a callback request. Never tell a tenant to repair gas, electrical or structural faults themselves.\n\nThen, under **Transfer to a person**, choose **Transfer the call to your team**, put your **on-call phone** in **Team number** (with its country code), and set **When** to **Any time the assistant answers**. That is the difference from an office line: the on-call manager carries that phone overnight, so emergencies go to a person at any hour, and the assistant handles everything that can wait.\n\n**Gas wording.** In Great Britain, the Health and Safety Executive tells anyone who suspects a gas leak to call the gas emergency freephone on 0800 111 999 immediately, open all doors and windows, and shut off the supply at the meter control valve if they know where it is (HSE, read 10 December 2026). Use the official advice for your own country, word for word, in the instructions.\n\n**Why the clock matters.** In England, Awaab's Law applies to almost all social housing let by a registered provider: for an emergency hazard, the investigation and the safety work must both be completed within 24 hours of the landlord becoming aware of it, and potential significant hazards must be investigated within 10 working days (GOV.UK guidance, read 10 December 2026). A call answered at 23:40 and logged with a time stamp is when the landlord became aware. Landlords outside social housing, and other countries, have their own repair rules; check which apply to the homes you manage."
+    },
+    {
+      "h2": "What does the assistant handle without a person?",
+      "md": "**Routine repairs.** A dripping tap, a broken extractor fan, a stuck window. The assistant asks the address and unit, what is wrong, since when, whether it is getting worse, and whether the team may enter with a key if nobody is home. It saves all of that as a callback task in your CRM, so the maintenance coordinator starts the next morning with a list that needs no second phone call.\n\n**Rent questions.** Due dates, how to pay, what happens when the due date falls on a holiday, where to send proof of payment: all from your rent policy, uploaded under **Learning Context → Documents** (PDF or Word). A question about one tenant's own balance, a late fee or a payment plan becomes a callback request for the accounts team.\n\n**Lease renewals.** The assistant explains your renewal process and timings from the policy. What the new rent will be for a particular unit is a conversation for the property manager.\n\n**Vacant units.** The listing pages under **Learning Context → Websites** stay in sync, so the assistant answers size, rent, pets, parking and the available-from date. Viewing requests are taken with two preferred times and saved as callback tasks.\n\n**Noise and neighbour complaints.** Logged as a callback task with dates and times, never answered with a promise of what you will do to the neighbour."
+    },
+    {
+      "h2": "How do you set up the numbers and the Voice page?",
+      "md": "1. **Two lines, two assistants.** Many property managers publish a maintenance number for tenants and a leasing number on their vacancy listings. Under **Telephony → Number Routing**, send each to its own assistant. Build the second with **Clone this assistant** on the Persona page and change its facts and instructions. Calls come in over Twilio or your own SIP trunk, so tenants keep dialling the numbers on their lease paperwork.\n2. **Answering hours.** **Always** on the maintenance line: emergencies do not keep office hours. On the leasing line, **On a schedule** with **Play a message, then take a callback request** outside it works well.\n3. **Greeting.** Put the emergency route first: \"[Company] maintenance line. If you smell gas or water is coming in, say 'emergency' now. Otherwise, tell me your address and what's wrong.\"\n4. **Languages.** Add the languages your tenants speak; the assistant answers in the language the caller speaks.\n5. **Greet returning callers by name.** Once tenants' numbers are saved in Contacts, a repeat caller is greeted by name.\n6. **Longest call.** Repair reports take longer than sales calls; allow enough time for an address, a fault and access details."
+    },
+    {
+      "h2": "Which questions and answers should the maintenance line load?",
+      "md": "Add these under **Learning Context → Questions and answers**, with your own facts in place of the [brackets]. Keep them short enough to say aloud.\n\n1. **Q:** How do I report a repair? **A:** Tell me now: your address, what's wrong and since when. You can also use [tenant portal link]. You'll get a reference and a call back within [one working day].\n2. **Q:** Do I need to be home for the contractor? **A:** Not if you give us permission to enter with our key. Tell me if you have pets or an alarm code we need.\n3. **Q:** When will someone come? **A:** Emergencies are attended [within hours]. Urgent repairs within [3 working days], routine ones within [20 working days]. The coordinator confirms the date with you.\n4. **Q:** I've locked myself out. Can you help? **A:** [Our out-of-hours lock-out service costs [amount] and is charged to the tenant.] I can pass your number to the on-call team.\n5. **Q:** My rent is due on a holiday. When should I pay? **A:** [Pay on the working day before. Payments reach us within [one] working day.]\n6. **Q:** Can I pay rent by card? **A:** [We accept bank transfer and [the tenant portal]. Card payments are taken by phone with the accounts team.]\n7. **Q:** Who do I call about bins and the communal hallway? **A:** Report it here. Communal areas are [managed by us / by the building's management company, [name]].\n8. **Q:** The smoke alarm keeps beeping. **A:** A short beep every minute usually means a low battery. Don't remove the alarm. I'll log a repair so our team replaces it.\n\nThe starter set for a property manager's chat and phone, with persona text and variables, is in the [property management assistant starter](/templates/assistant-starter/property-management/)."
+    },
+    {
+      "h2": "How should the on-call team's emergency calls be scored?",
+      "md": "When the assistant transfers an emergency, the on-call manager takes over. Those calls carry the most risk, so score them. In **Voice QA → Departments**, add an \"On-call maintenance\" department with **Weighted Scoring**. Under **Scoring → Rules**, add a category \"Emergency calls\" whose \"What it covers\" describes a tenant reporting gas, water ingress, loss of heat or power, or a home that cannot be secured, and set it to **Only on calls it applies to**.\n\nUnder **Scoring → Outcome**, count \"Made safe or attended\" (One of a few choices: Contractor sent, Tenant given safety steps only, Emergency services called, Not an emergency), with Contractor sent and Emergency services called as successes. Add **Call data** `emergency_type` (One of a list: Gas, Water, Heating, Electrical, Security, Other). In **Needs attention**, add a tab listing any Gas call where the safety-wording rule scored zero: call the tenant back now."
+    },
+    {
+      "h2": "Which workflow sorts repair tasks by urgency?",
+      "md": "In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A task; Fire when the record is created)\n- → **Classify** (Which text: the task's notes; Categories: Emergency, Urgent repair, Routine repair, Rent or lease, Viewing). Each category is its own lane, and anything unclear goes to Other.\n- → Emergency: **Notify** the on-call manager and the maintenance lead with the address and the fault. This catches emergencies left as callbacks, for example when the caller hung up before the transfer.\n- → Urgent repair: **Create task** \"Book contractor\", Priority High, Due today, Assign to the maintenance coordinator\n- → Routine repair: **Extract** the unit number (Text) and access permission (Yes or no) → **Create task** \"Schedule repair\", Due in 3 days, with both values in the Notes\n- → Rent or lease: **Create task** for the accounts or leasing team\n- → Viewing: **Notify** the leasing agent\n\nOpen **Tests** and run it on last week's tasks first. A test runs the steps on a real record without writing anything."
+    },
+    {
+      "h2": "Which numbers tell you the line is working?",
+      "md": "- **Repair tasks created per day, by lane**: **CRM → Tasks**, filtered by board and type. A sudden cluster at one address often means a building-wide fault.\n- **Emergency calls and how they ended**: the \"Made safe or attended\" outcome in **Voice QA → Reports → Progress**, and Why calls were not … for the rest.\n- **Weakest rule for the on-call team**: **Voice QA → Reports → Rules**.\n- **Time from call to task closed**: the task's created and closed times in **CRM → Tasks**. Compare them with the repair timescales you promise in your tenant handbook.\n- **What tenants call about**: intents and sentiment on the assistant's **Analytics** page. Many calls about rent dates in one week usually mean the rent reminder letter was unclear."
+    },
+    {
+      "h2": "What does one night and morning look like? An illustration",
+      "md": "An example for a company managing 600 units across 14 buildings, not measured data:\n\n- **19:30**: a tenant reports a dripping kitchen tap. The assistant takes the unit, the fault and permission to enter; a callback task is created and the workflow files it as a routine repair.\n- **22:10**: an applicant asks whether a two-bedroom flat allows cats. The leasing assistant answers from the listing and takes a viewing request for Thursday evening.\n- **23:40**: a caller says there is a strong smell of gas in the stairwell. The assistant reads the gas safety wording, then transfers the call to the on-call phone. The on-call manager confirms the tenant has called the gas emergency line and sends a contractor.\n- **02:15**: water is coming through a bathroom ceiling. Transferred at once; the on-call manager calls the plumber and the tenant upstairs.\n- **08:30**: the maintenance coordinator opens **CRM → Tasks**: nine routine repairs with access details, two urgent ones already due today, one noise complaint for the housing officer. Voice QA has scored both emergency calls by mid-morning."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for on-call emergency calls (Incoming, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Safety first",
+        "For gas, checks the tenant has left the area or opened windows and called the emergency number before discussing anything else",
+        "25"
+      ],
+      [
+        "Confirms the exact location",
+        "Gets the building, unit and where in the home the problem is",
+        "15"
+      ],
+      [
+        "Asks who is at risk",
+        "Asks whether anyone is hurt, elderly, very young or unable to leave",
+        "15"
+      ],
+      [
+        "Gives a time",
+        "Tells the tenant who is coming and roughly when",
+        "20"
+      ],
+      [
+        "Explains what to do meanwhile",
+        "Gives one clear instruction, such as turning off the water at the stopcock",
+        "15"
+      ],
+      [
+        "Logs and closes",
+        "Repeats the reference and says a written update will follow",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "What if a tenant calls about a gas smell at night?",
+      "a": "Your instructions for calls tell the assistant to read the official gas safety wording first and then transfer the call to the on-call phone, which is set to receive transfers any time the assistant answers."
+    },
+    {
+      "q": "Can the assistant send a contractor itself?",
+      "a": "On calls it records the fault, the unit and access details as a callback task, and a workflow notifies the right person. Your coordinator or on-call manager sends the contractor."
+    },
+    {
+      "q": "Will it discuss a tenant's arrears?",
+      "a": "It explains how and when to pay from your rent policy. Any question about one tenant's own balance, fees or a payment plan becomes a callback request for your accounts team."
+    },
+    {
+      "q": "Can tenants report repairs in other languages?",
+      "a": "Yes. Add the languages on the Voice page; the assistant answers in the language the caller speaks."
+    },
+    {
+      "q": "Can owners and tenants reach different assistants?",
+      "a": "Yes. Give owners their own number and route it to a separate assistant in Telephony → Number Routing."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/industries/real-estate/",
+    "/templates/assistant-starter/property-management/",
+    "/industries/property-management/whatsapp-assistant/",
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/blog/connect-ai-voice-agent-sip-pbx/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.hse.gov.uk/gas/domestic/faqs.htm",
+      "title": "Domestic gas: frequently asked questions - HSE",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/awaabs-law-phase-2-guidance-for-social-housing-landlords/awaabs-law-phase-2-guidance-for-social-landlords",
+      "title": "Awaab's Law Phase 2: guidance for social landlords - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/crm-tasks-board.png",
+    "media/screens/voiceqa-call-evaluation.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json callSettings.*: Instructions for calls used instead of the Persona instructions on calls; Longest call",
+    "FE locales/en/agents-voice.json handoff.*: Transfer the call to your team, Team number with country code, When: Any time the assistant answers; Take a callback request (task in your CRM)",
+    "CLIN: API modules/voice/voice.service.ts createCallbackTask: callback task on the default CRM board with phone, name, request",
+    "FE locales/en/agents-context.json tabs.*: Documents (PDF, Word), Websites kept in sync, Questions and answers",
+    "FE locales/en/telephony.json routing.*: Number Routing maps each number to an assistant; FEAT: Twilio or SIP",
+    "FE locales/en/agents.json persona.copyDelete.clone.*: Clone this assistant",
+    "FE locales/en/agents-voice.json answering.*: Always / On a schedule; Play a message, then take a callback request",
+    "FE locales/en/agents-voice.json sound.*: Greeting, Languages (answers in the language the caller speaks), Greet returning callers by name when number saved in Contacts",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*, callData.*, attention.*: Weighted, Only on calls it applies to, Outcome One of a few choices with successes, call data One of a list, Needs attention tabs with What to do",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.* (A task; Fire when the record is created), classify.* (Which text, Categories as lanes, Other), extract.* (Text, Yes or no), createTask.* (Priority High, Due, Assign to, Notes), notify; API templates stickyNotes: Tests write nothing",
+    "FE locales/en/voiceqa-reports.json: Reports Progress (Why calls were not), Rules; FEAT Analytics intents and sentiment"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,131 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/debt-collection-calls",
+  "lang": "en",
+  "title": "Debt Collection Call Scorecard (Voice QA Template)",
+  "description": "A weighted Voice QA scorecard for collection calls: right-party check, collector disclosure, contact limits, disputes, a Payment agreed outcome.",
+  "h1": "Debt collection call scorecard",
+  "target_phrase": "debt collection call scorecard",
+  "answer": "This scorecard scores collection calls out of 100. General rules on every call check the right-party check, the collector disclosure, a calm tone without threats, and that contact limits are respected. Payment rules apply only when payment is discussed, dispute and hardship rules only when they come up. It adds a Payment agreed outcome, four call data details and four Needs attention tabs.",
+  "takeaways": [
+    "The heaviest rules protect the person: right-party check, disclosure and no threats, 15 points each.",
+    "Payment, dispute and hardship rules are scored only on calls they apply to.",
+    "A Payment agreed outcome with reasons shows why calls end without an arrangement.",
+    "Contact limits are picked out of every call as call data, and a workflow can act on them the same day.",
+    "Write in your own country's disclosure wording; the US Regulation F wording is shown as an example."
+  ],
+  "sections": [
+    {
+      "h2": "The debt collection call scorecard",
+      "md": "Copy this into Voice QA as described in the steps. Rule names and pass criteria are written so the AI can judge them from a transcript; points total 100.\n\n```yaml\ndepartment: Collections\nscoring_type: Weighted Scoring        # rules carry their own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Gives own name and the company's name\n        passes: The agent says who they are and which company they work for near the start of the call\n        type: All Calls\n        points: 5\n      - rule: Confirms the right person before discussing the debt\n        passes: The agent confirms they are speaking to the account holder, using the company's procedure, before saying anything about the debt\n        type: All Calls\n        points: 15\n      - rule: Gives the required collector disclosure\n        passes: On a first conversation, says the call is an attempt to collect a debt and information obtained will be used for that purpose; on later calls, says the call is from a debt collector (use your own country's wording)\n        type: All Calls\n        points: 15\n      - rule: No threats, pressure or misleading statements\n        passes: Makes no threat of action the company cannot or will not take, does not overstate consequences, keeps a calm, respectful tone\n        type: All Calls\n        points: 15\n      - rule: Acts on contact preferences\n        passes: When the person says a time, place or way of contact is inconvenient, or asks to stop being called, the agent confirms it will be recorded and does not argue\n        type: All Calls\n        points: 10\n\n  - name: Payment arrangement\n    scored: Only on calls it applies to\n    what_it_covers: The person is willing to discuss paying, or asks what they owe or what options they have.\n    rules:\n      - rule: States the balance and the creditor accurately\n        passes: Gives the amount owed and who it is owed to, as on the account, without adding fees that are not on it\n        type: All Calls\n        points: 10\n      - rule: Offers the options the policy allows\n        passes: Describes at least one arrangement the company's policy allows (full payment, instalments, a later date) and asks what is affordable\n        type: All Calls\n        points: 10\n      - rule: Confirms the arrangement back\n        passes: Repeats the amount, the date or dates, and the payment method before the call ends\n        type: All Calls\n        points: 5\n\n  - name: Dispute or hardship\n    scored: Only on calls it applies to\n    what_it_covers: The person says the debt is not theirs, the amount is wrong, it was already paid, or they cannot pay because of illness, job loss, bereavement or similar.\n    rules:\n      - rule: Recognises a dispute and explains the next step\n        passes: Treats a statement that the debt is wrong as a dispute, stops pressing for payment on it, and says how the dispute will be handled\n        type: All Calls\n        points: 10\n      - rule: Responds to hardship with care\n        passes: Listens, asks only what is needed, and offers the hardship options or free debt advice services your policy names\n        type: All Calls\n        points: 5\n\noutcome:\n  name: Payment agreed\n  what_to_ask_of_each_call: Did the person pay, agree a payment plan, or promise a payment with a date on this call?\n  answer: One of a few choices\n  choices: [Paid in full, Payment plan agreed, Promise to pay, Dispute raised, No agreement]\n  counts_as_success: [Paid in full, Payment plan agreed, Promise to pay]\n  when_it_is_not_a_success: [Cannot afford now, Disputes the debt, Wrong person, Asked to be called another time, Refused to discuss]\n\ncall_data:\n  - name: right_party_confirmed\n    type: Yes or no\n    what_to_look_for: The agent confirmed they were speaking to the account holder before discussing the debt.\n  - name: contact_limits\n    type: Several from a list\n    values: [Stop calling, Not at work, Not before a time, Not after a time, Writing only, Contact my representative]\n    what_to_look_for: Every limit on contact the person asks for on this call.\n  - name: promised_amount\n    type: Number\n    what_to_look_for: The amount the person agreed to pay, empty when none.\n  - name: promised_date\n    type: Text\n    what_to_look_for: The date of the first payment agreed, empty when none.\n\nneeds_attention_tabs:\n  - name: Disclosure missing\n    list_a_call_when: \"Gives the required collector disclosure\" has 0 of 15 points\n    # next step: Listen to the call today and coach the agent before their next shift.\n  - name: Contact preference not acted on\n    list_a_call_when: \"Acts on contact preferences\" has under 10 of 10 points\n    # next step: Record the limit on the account and in the dialler today, then coach the agent.\n  - name: Dispute raised\n    list_a_call_when: Payment agreed is Dispute raised, or \"Recognises a dispute and explains the next step\" has under 10 of 10 points\n    # next step: Put the account on hold for collection and send it to the disputes team.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Review with the agent this week.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It is written for teams that phone people about money they owe, and take their calls: a collection agency, the collections team of a lender or utility, a debt buyer, or a call center running a collections program for a client. It works for inbound and outbound calls, so every rule is set to **All Calls**.\n\nThe structure follows how collection calls really go. Some calls never get past \"Is this John Smith?\". Some turn into a payment plan, some into an argument about whether the debt is right, some into a conversation about a lost job. Putting payment, dispute and hardship rules in categories scored **Only on calls it applies to** means each call is judged only on what happened. A rule that does not apply is left out of the score, never counted as zero, so a short wrong-number call is not marked down for not offering a payment plan."
+    },
+    {
+      "h2": "Why do the disclosure and contact rules carry so many points?",
+      "md": "Because they are where collection calls go wrong, and the rules are written into law in many countries. In the US, Regulation F gives these examples:\n\n- **Disclosure**: a debt collector must disclose in its initial communication that it is attempting to collect a debt and that any information obtained will be used for that purpose, and in each later communication that the communication is from a debt collector (12 CFR 1006.18(e), CFPB, read 10 December 2026).\n- **Inconvenient times**: absent knowledge of circumstances to the contrary, a time before 8:00 a.m. and after 9:00 p.m. local time at the consumer's location is inconvenient (12 CFR 1006.6(b)(1)(i), CFPB, read 10 December 2026).\n- **Call frequency**: a debt collector is presumed to comply with the frequency limit if it does not place a telephone call to a person about a particular debt more than seven times within seven consecutive days, nor within seven consecutive days after a telephone conversation about it (12 CFR 1006.14(b)(2), CFPB, read 10 December 2026).\n\nThe first point is checked on each call by \"Gives the required collector disclosure\". The second and third depend on when and how often your dialler calls, which is a dialler setting; the scorecard helps by picking every spoken request about timing or contact out of the call as `contact_limits`, so a workflow can get the dialler updated the same day. Rules differ by country and change over time: replace the wording with what applies to you and check it with your compliance lead."
+    },
+    {
+      "h2": "How do you adapt it to your collections team?",
+      "md": "- **Your disclosure wording**: paste your exact script line into the pass criteria of the disclosure rule, so the AI checks for your wording or something close to it.\n- **First-party collections**: if your own staff collect your own customers' debts and your rules do not require a collector disclosure, rename the rule \"States the purpose of the call\" and keep its points.\n- **Points**: keep the total at 100. If your policy offers no instalments, move 5 points from \"Offers the options the policy allows\" to \"Confirms the arrangement back\".\n- **Fixed Scoring instead**: every rule counts 10 points. The protection rules then count as much as the recap, so keep the Needs attention tabs.\n- **Several clients**: a call center running collections for several creditors makes one department per client and copies the scorecard into each, changing the creditor's name and options.\n- **Report language**: set it under Processing to the language your compliance lead reads; reports can be written in 30 languages, whatever language the calls are in."
+    },
+    {
+      "h2": "What does a scored collection call show?",
+      "md": "Each call gets a transcript, sentiment, a Pass, Partial or Fail on every rule that applied (N/A where it did not), quotes from the call, a conclusion and suggestions. The outcome, its reason and the four call data values show on the call. A supervisor writes a coaching review with **Well done** and **To improve** notes, plus **Managers only** notes for the file, and the agent reads it under **My calls**. **Reports → Progress → Why calls were not Payment agreed** shows whether calls end on affordability, disputes or wrong numbers, and **Reports → Rules** shows the weakest rule for the team.\n\nTwo workflows make the call data useful. Start from the template **Coaching after a low-scoring call** and change its \"Greeting\" rule to \"Gives the required collector disclosure\", so every miss becomes a review task due in 2 days. Then build a second one: **On call evaluated** → **If / else** on `contact_limits` not empty → **Add or remove tags** on the contact (for example \"no-calls-at-work\") → **Create task** for the dialler administrator, due today."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Collections department",
+      "text": "Go to Voice QA → Departments → Add Department. Enter Department Name \"Collections\" (or the client's name) and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the five General rules",
+      "text": "Open the department → Scoring → Rules → General. Add each rule with its pass criteria, type All Calls and points; paste your own disclosure wording into the disclosure rule."
+    },
+    {
+      "name": "Add Payment arrangement and Dispute or hardship",
+      "text": "Use Add Category for each, paste the What it covers text, choose Only on calls it applies to, then add their rules and points."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, name it Payment agreed, add the question, the five choices, the three successes and the five reasons. Under Call data, add the four details with New detail.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the four Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add a New tab for each list with its conditions. Turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Start scoring",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Exclude internal and client numbers under Settings → Excluded numbers, connect your dialler through Custom integration or upload a few calls under Calls to test.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is this scorecard legal advice?",
+      "a": "No. It checks each call against the rules you write and lists the calls that missed them, with quotes, so your compliance team can act. Write the rules from your own legal requirements."
+    },
+    {
+      "q": "Can it check how often we call someone?",
+      "a": "Call frequency is counted across calls by your dialler. The scorecard picks out contact limits a person asks for on each call, so you can update the dialler the same day."
+    },
+    {
+      "q": "What about calls where we reach the wrong person?",
+      "a": "Only General rules apply. The right-party rule passes when the agent confirmed identity before saying anything about the debt, and the outcome is No agreement with the reason Wrong person."
+    },
+    {
+      "q": "Our agents speak Spanish and English. Does that matter?",
+      "a": "No. Calls are transcribed and scored in whatever language they were in, and the report is written in the Report language you choose."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/banks-lenders/call-scoring/",
+    "/industries/call-centers/call-scoring/",
+    "/templates/voice-qa-scorecard/complaint-handling/",
+    "/blog/call-center-qa-checklist/",
+    "/best/call-center-qa-software/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1006/18/",
+      "title": "§ 1006.18 False, deceptive, or misleading representations (Regulation F) - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1006/6/",
+      "title": "§ 1006.6 Communications in connection with debt collection (Regulation F) - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1006/14/",
+      "title": "§ 1006.14 Harassing, oppressive, or abusive conduct (Regulation F) - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Department Name, Scoring Type Fixed / Weighted",
+    "FE locales/en/voiceqa.json rulesEditor.*: rule types All Calls / Incoming / Outgoing, points",
+    "FE locales/en/voiceqa-departments.json rules.general.*, rules.addCategory, category.*: General every call; Add Category; What it covers; Only on calls it applies to; not applying left out, never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; types Text, Number, Yes or no, Several from a list",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: New tab, conditions, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, nav.settings.excludedNumbers: Score / Transcribe new calls, Report language; FEAT: reports in 30 languages",
+    "FEAT: transcript, sentiment, Pass / Partial / Fail, N/A, quotes, conclusion, suggestions",
+    "FE locales/en/voiceqa.json review.kind.*, nav.myCalls: Well done, To improve, Managers only; My calls",
+    "FE locales/en/voiceqa-reports.json: Progress Why calls were not <outcome>; Rules",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: change Greeting rule; review task due in 2 days",
+    "FE locales/en/workflows-elements.json: On call evaluated, If / else, Add or remove tags, Create task",
+    "FE locales/en/voiceqa-integration.json new.choices.*: Custom integration; upload under Calls"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,158 @@
+{
+  "set": "industries",
+  "slug": "car-rental/whatsapp-assistant",
+  "lang": "en",
+  "title": "WhatsApp Assistant for Car Rental: Deposits, Pickups, Cover",
+  "description": "A WhatsApp assistant for car rental firms: deposits, driver age, one-way and cross-border trips, cover quoted from your terms, accidents to a person.",
+  "h1": "WhatsApp assistant for car rental companies",
+  "target_phrase": "whatsapp assistant for car rental",
+  "answer": "A WhatsApp assistant for a car rental company answers renters on the number printed on the booking: how big the deposit is, whether a 21-year-old can drive, where to find the desk, whether the car may cross a border. It explains insurance cover only in the words of your loaded rental terms, checks availability through an assistant action, and hands accidents, breakdowns and damage disputes to a person at once.",
+  "takeaways": [
+    "Deposit, driver age, licence, fuel and one-way rules are answered from your rental terms, word for word.",
+    "Insurance cover is explained only from the terms you load; the assistant never says whether a case is covered.",
+    "Accidents, breakdowns and damage disputes are handed to your team, with a message pointing to your roadside number.",
+    "A workflow sends pickup details as a WhatsApp template when a booking deal is confirmed.",
+    "Your team's quote calls for long rentals are scored in Voice QA."
+  ],
+  "sections": [
+    {
+      "h2": "What do renters ask a car rental company on WhatsApp?",
+      "md": "Renters write on WhatsApp in three moments: while comparing offers, the day before pickup, and when something goes wrong on the road. The questions are specific and often urgent:\n\n- \"How much is the deposit, and is it blocked on my card or charged?\"\n- \"I'm 22. Can I rent the SUV, and is there a young driver fee?\"\n- \"Do I need an international driving permit with a UK licence?\"\n- \"Can my wife drive too? What do you need from her?\"\n- \"Can I pick up at the airport and drop off in the city centre?\"\n- \"We want to drive into Austria for two days. Is that allowed?\"\n- \"What does the basic insurance cover? Do I need the extra one?\"\n- \"My flight lands at 23:40. Will the desk still be open?\"\n- \"Full to full or full to empty?\"\n- \"There's a scratch on the bumper already. Should I tell someone?\"\n- \"The tyre pressure warning just came on. What do I do?\"\n- \"Someone backed into me in a car park. Who do I call?\"\n- \"I returned the car three days ago. When is my deposit released?\"\n\nThe first group has fixed answers in your rental terms and price list. The middle group (cover, existing damage) is where misunderstandings start, so the answer must be your terms, quoted, and anything beyond them must go to a person. The last group (warning lights, accidents, deposit disputes) needs a person straight away."
+    },
+    {
+      "h2": "How does the assistant answer without misstating insurance cover?",
+      "md": "Load your rental terms and conditions, your cover and excess table and your price list under **Learning Context → Documents** (PDF or Word), and your booking pages under **Websites**. Then set two guard rails.\n\nOn **Features**, set **What it answers** to **Only what it has learned** and write a **Reply to other questions** such as \"I can answer from our rental terms. For anything else, our team will reply here.\" In **Custom instructions** on **Assistant Persona**:\n\n> Explain cover, excess and deposit only by quoting or closely restating our rental terms, and name the section. Never say whether a particular damage, event or driver is covered: hand that question to the team. Never recommend or discourage an extra cover product. Never estimate repair costs or deductions.\n\nCover is what renters misunderstand most, and the rules differ by country. On the EU's Your Europe page about hiring a car, the European Commission says there are no specific EU rules on hiring cars, but basic consumer rights apply; third-party liability insurance should be included in the rental price; optional insurance covering other risks can be added; and renters who plan to drive through several countries must tell the rental company when booking (Your Europe, read 10 December 2026). Check the rules for the countries you rent in, and make sure your own terms say plainly what each product includes."
+    },
+    {
+      "h2": "Which chats go to a person, and what does the renter see?",
+      "md": "On **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**:\n\n> Hand over at once when the renter reports an accident, a breakdown, a warning light, a flat tyre, a lost key or a theft; when they dispute a damage charge, a fuel charge or a deposit deduction; when they ask whether a specific situation is covered; when they want to extend a rental that is already running; or when they are upset.\n\nWrite a **Message when handing over to a person**, sent once on WhatsApp when the chat passes to your team: \"I've passed this to our team now. If anyone is hurt, call [emergency number] first. For a breakdown or accident, our 24-hour roadside line is [number]; it is also on the key tag.\" The chat then waits in **Messages → Conversations**; the duty agent replies from there and the answer reaches the renter in the same WhatsApp thread.\n\nRoad problems happen at night. Under **When the assistant answers again**, consider **Never** for this assistant, so a handed-over breakdown chat stays with your team however long it takes, and set a **Message outside working hours** on **Features → Chat hours** that repeats the roadside number. It is sent once each time you are closed."
+    },
+    {
+      "h2": "How do you connect the WhatsApp number and check availability?",
+      "md": "In **Assistants → (your assistant) → Advanced → Connect Apps**, open the **WhatsApp** card. Branch offices often run a **WhatsApp Business app** number; the assistant answers on it while **the app keeps working on the phone** at the desk. Share your **chats from the last six months** and **contacts** when connecting, so returning renters are recognised. The card shows the number's **Status from Meta** (display name, quality rating, daily limit).\n\n**Availability and quotes in the chat.** When your fleet or reservation system has an API, add an assistant action under **Actions** that checks free cars for a pickup place, a return place and the dates. Its inputs are those four details plus the car group; its **When to use it** line: \"Checks which car groups are free when a renter gives pickup and return places and dates.\" The renter then gets \"Compact and SUV are free; the estate is not\" in the chat. Test it with **Test** on a real date range before turning it on.\n\nFor one-way rentals, load your drop-off fee table and the list of return locations under **Documents**, so \"can I drop off in [city]?\" gets the fee and the address from your own list."
+    },
+    {
+      "h2": "Which questions and answers should a rental company load?",
+      "md": "Add these under **Learning Context → Questions and answers**. They are WhatsApp answers: short and exact. Replace everything in [brackets].\n\n1. **Q:** Is the deposit charged or just blocked? **A:** We place a hold of [amount] on [a card in the main driver's name] at pickup. It is released [within [7] days] after return when there are no new charges. Your bank decides when the hold disappears from your statement.\n2. **Q:** Can I pay the deposit by debit card? **A:** [We accept debit cards for car groups [A–C] only. Larger groups need a card in the driver's name with enough limit.]\n3. **Q:** How old do I need to be? **A:** The minimum age is [21], with a young driver fee for drivers under [25]. Drivers need to have held a full licence for [1] year, [2] years for [premium] groups.\n4. **Q:** Can I add a second driver? **A:** Yes, for [amount] per day. They must come to the desk with their licence and ID at pickup.\n5. **Q:** Can I drive the car into another country? **A:** [Driving to [countries] is allowed when you tell us at booking; a cross-border fee of [amount] applies.] Other countries are not allowed.\n6. **Q:** Where do I find the desk at the airport? **A:** [After customs, follow \"Car rental\" to [hall/level]. We are desk [number].] Opening hours: [hours].\n7. **Q:** My flight is late. Will you wait? **A:** Add your flight number to the booking and we wait up to [2 hours] after landing at no charge.\n8. **Q:** What's the fuel policy? **A:** [Full to full. If the tank is not full on return, we charge the missing fuel at [rate] plus a refuelling fee.]\n9. **Q:** Can I return the car outside opening hours? **A:** [Yes, park in [area] and drop the key in the box at [location]. The car stays your responsibility until we check it the next morning.]\n\nThe full starter, with persona text and session variables, is the [car rental assistant starter](/templates/assistant-starter/car-rental/)."
+    },
+    {
+      "h2": "Which workflow sends pickup details on WhatsApp?",
+      "md": "Many rental firms keep each booking as a deal in **CRM → Deals**, with stages such as Quote, Confirmed, On rent and Returned. A workflow can then message the renter at the right moment. In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A deal; Which field: the deal's stage; Only when it becomes: Confirmed)\n- → **Send WhatsApp template** (From: the assistant with WhatsApp connected; Template: your approved \"pickup_details\" with the desk address, opening hours and the documents to bring; To: left empty, so it goes to the deal's contact)\n- → **Create task** \"Prepare car for [contact name]\", due the day before pickup, Board: Fleet, Link to deal\n- → **Wait** until the pickup day, 08:00 → **Send WhatsApp template** \"pickup_today\" with the desk phone\n\nA second workflow on the stage becoming **Returned** can **Wait** [7] days and then send a template saying the deposit hold has been released, which answers the most common post-rental message before it is asked. Run both from **Tests** on a real deal first; a test runs the steps without writing anything."
+    },
+    {
+      "h2": "How should quote calls for long rentals be scored?",
+      "md": "Monthly rentals, van hire for a house move and company accounts often start in WhatsApp and end in a phone call from your sales desk. Those calls carry larger amounts, so score them. In **Voice QA → Departments**, add a department such as \"Rental sales\" with **Weighted Scoring**. Under **Scoring → Rules**, create a category \"Long-term and business quotes\" with \"What it covers\": \"A call quoting a rental of [28] days or more, or a company account\", scored **Only on calls it applies to**, with the rules in the table below.\n\nAdd **Call data** \"Rental length in days\" (Number) and \"Car group\" (One of a list), and an **Outcome** \"Booked\" (Yes or No) with reasons such as \"Price\", \"No car free\", \"Deposit too high\" and \"Chose another company\". **Reports → Progress → Why calls were not Booked** shows which reason costs the most deals."
+    },
+    {
+      "h2": "Which numbers show the WhatsApp assistant is working?",
+      "md": "- **Questions answered from your terms**: intents on the assistant's **Analytics** page (deposit, age, cross-border, fuel) against handed-over chats in **Messages → Conversations**.\n- **Road incidents and response time**: handed-over breakdown and accident chats, and how long each waited for a reply, in **Messages**.\n- **Bookings from WhatsApp**: deals created from chats on **CRM → Deals**, and the **Win rate** and **New deals by source** on the **CRM Dashboard**.\n- **Pickup messages delivered**: the pickup workflow's **Runs** tab; the WhatsApp card's quality rating shows whether renters welcome them.\n- **Long-rental quote calls**: the Booked outcome and its reasons in **Voice QA → Reports**."
+    },
+    {
+      "h2": "What does a day of WhatsApp look like for a rental branch?",
+      "md": "An illustration, not data from a real company. An airport branch with 120 cars, a Friday in July:\n\n- **06:00–09:00**: 19 messages. Eight ask about deposits and card types and get the answers from the terms. Five give a flight number for a late landing. Three ask whether they can drive into a neighbouring country; the assistant quotes the cross-border section and the fee.\n- **10:30**: a renter asks whether a chipped windscreen \"is covered by the basic insurance\". The assistant quotes the cover section of the terms, then hands the chat over because it asks about a specific case. An agent answers from **Messages**.\n- **14:00**: 11 bookings move to Confirmed in the CRM; each renter receives the pickup template and the fleet team gets 11 preparation tasks.\n- **22:50**: a renter writes that a warning light came on, 80 km away. The handover message gives the roadside number at once; the night duty agent takes the chat.\n- **Saturday**: the sales desk calls a builder asking about two vans for three months. Voice QA scores the call: the quote was clear, but the deposit was not explained."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for long-term and business rental quote calls (scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Asks about the need",
+        "Agent asks about dates, mileage, number of drivers and what the vehicle is for before quoting",
+        "15"
+      ],
+      [
+        "Checks driver eligibility",
+        "Agent confirms age and licence rules for every named driver",
+        "15"
+      ],
+      [
+        "Quotes the full price",
+        "Agent states the total including mandatory fees, not only the daily rate",
+        "20"
+      ],
+      [
+        "Explains deposit and excess",
+        "Agent states the deposit, how it is taken and the excess, as written in the terms",
+        "20"
+      ],
+      [
+        "Explains what cover is included",
+        "Agent describes the included cover from the terms and does not pressure the caller into extras",
+        "15"
+      ],
+      [
+        "Agrees the next step",
+        "Agent agrees when the quote is sent in writing and when to follow up",
+        "10"
+      ],
+      [
+        "Confirms contact details",
+        "Agent confirms the email or WhatsApp number the quote goes to",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will the assistant tell a renter whether damage is covered?",
+      "a": "No. It quotes your cover and excess terms, names the section, and hands any question about a specific case to your team. Your custom instructions and handoff reasons say so."
+    },
+    {
+      "q": "Can it check which cars are free?",
+      "a": "Yes, when your fleet or reservation system has an API. An assistant action checks free car groups for the pickup and return places and dates during the chat."
+    },
+    {
+      "q": "What happens when a renter writes about an accident at night?",
+      "a": "The accident is one of your handoff reasons, so the chat goes straight to your team and the renter receives your handover message with the roadside number. With the return-to-assistant setting on Never, the chat stays with your team."
+    },
+    {
+      "q": "Can we message renters before pickup?",
+      "a": "Yes. A workflow on a deal becoming Confirmed uses the Send WhatsApp template step to send your approved pickup template, and a Wait step can send a second one on the morning of pickup."
+    },
+    {
+      "q": "Do our desk staff keep using WhatsApp on the branch phone?",
+      "a": "Yes. The assistant answers on your WhatsApp Business app number, and the app keeps working on the phone."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/industries/hotels-travel/",
+    "/templates/assistant-starter/car-rental/",
+    "/industries/car-rental/ai-receptionist/",
+    "/blog/whatsapp-business-app-coexistence-ai/",
+    "/blog/ai-assistant-actions-call-your-systems/"
+  ],
+  "sources": [
+    {
+      "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/car-rental-abroad/index_en.htm",
+      "title": "Hiring and driving a car in another EU country - Your Europe",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/learning-context-documents.png",
+    "media/screens/crm-deal-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Documents (PDF, Word), Websites, Questions and answers",
+    "FE locales/en/agents-features.json scope.*: Only what it has learned, Reply to other questions; hours.*: Message outside working hours (WhatsApp, once each time you are closed)",
+    "FE locales/en/agents.json persona.*: Custom instructions",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person (sent once on WhatsApp), chat waits in Messages, When the assistant answers again: Never",
+    "FEAT: Messages reply goes to the original channel",
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp, whatsapp.sync.*, whatsapp.chips.*",
+    "FE modules/agents/apps/types.ts: Advanced -> Connect Apps",
+    "FE locales/en/agents-actions.json: inputs, When to use it, Test; BRIEF 0: actions confirmed for chat channels",
+    "FE locales/en/crm.json nav.*: Deals; FEAT: deals board with your stages",
+    "FE locales/en/workflows-elements.json: On a record changing (A deal, Which field, Only when it becomes), Send WhatsApp template (From, Template, To empty = the run's contact; in deals the deal's contact), Create task (Due, Board, Link to deal), Wait (Until, Time of day)",
+    "API templates stickyNotes: Tests run without writing anything",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*, outcome.*; voiceqa-reports.json missed.*",
+    "screen crm-dashboard.png: Win rate, New deals by source; FEAT: Analytics intents"
+  ],
+  "updated": "2026-12-10"
+}

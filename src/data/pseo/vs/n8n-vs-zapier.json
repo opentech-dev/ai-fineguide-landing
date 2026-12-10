@@ -1,0 +1,260 @@
+{
+  "set": "vs",
+  "slug": "n8n-vs-zapier",
+  "title": "n8n vs Zapier: self-hosted control or 10,000+ apps?",
+  "description": "n8n vs Zapier from their own docs: hosting, app count, code, AI agents, MCP and data location, with a clear answer on who should pick which.",
+  "h1": "n8n vs Zapier: run it yourself, or rent the widest app catalogue",
+  "target_phrase": "n8n vs zapier",
+  "answer": "Pick n8n if you want to run the automation software yourself (Docker or on-prem), write JavaScript or Python inside workflows and version them in Git. Pick Zapier if you want nothing to host and the widest catalogue: 10,000+ apps and 90,000+ triggers and actions. Both now build AI agents and speak MCP; n8n can also act as an MCP server.",
+  "takeaways": [
+    "Hosting decides most cases: n8n can run on your own servers or n8n Cloud; Zapier runs on AWS servers in the United States (both read 10 December 2026).",
+    "Catalogue: Zapier lists 10,000+ apps; n8n lists 500+ native integrations, plus an HTTP Request node and custom nodes for the rest.",
+    "Developers: n8n adds a JavaScript/Python Code node, JSON workflows and Git-based environments; Zapier offers Python or JavaScript code steps and building Zaps with your own AI agent.",
+    "If you want n8n's flexibility without hosting it, and the work centres on customers, FineGuide runs a managed n8n next to its AI assistants and CRM."
+  ],
+  "sections": [
+    {
+      "h2": "What is the core difference between n8n and Zapier?",
+      "md": "It comes down to ownership. n8n hands you the engine; Zapier hands you a service.\n\nAs of 10 December 2026, n8n.io invites you to \"access the source code on GitHub, or use the hosted version\", and to \"deploy on-prem or with Docker to keep your data in your own environment.\" It counts 213.5k GitHub stars and a community of 250k+ developers. Its users are typically comfortable with a terminal, or have someone who is.\n\nZapier, as of the same date, describes itself as \"the most connected AI orchestration platform\", reaching 10,000+ apps, used by more than 3 million businesses. You never see a server: Zaps run on Zapier \"even after you close your laptop\", on events and schedules.\n\nEverything else, from code to AI agents, sits on top of that first choice. If your security team insists that workflow data stays inside your network, the decision is already made. If nobody on the team wants to patch a server, it is made the other way."
+    },
+    {
+      "h2": "Who runs the software, and where does the data sit?",
+      "md": "**n8n** (docs.n8n.io, read 10 December 2026) gives two paths. Self-hosted, you install with Docker Compose or another supported method, and you \"provide and manage infrastructure\"; every self-hosted install uses the same core, running as the Community edition until a Business or Enterprise license key unlocks more. n8n Cloud is \"fully managed, no setup or maintenance required\", with n8n handling hosting, updates and scaling. Self-hosting means the data stays wherever you put the server: your own data centre, a cloud region you pick, or a machine on-prem. The community edition's Sustainable Use License allows using n8n to run your business and building workflows for clients on your own instance.\n\n**Zapier** (zapier.com/legal/data-privacy, read 10 December 2026) says it \"hosts data in AWS servers located in the United States\" and does not support an EU-only option. In return it lists SOC 2 Type II, SOC 3, GDPR and CCPA on its home page, and governance aimed at builders who are not security experts: managed connections for designated apps and sign-off before anything ships."
+    },
+    {
+      "h2": "Which connects to more apps, and what happens when one is missing?",
+      "md": "On raw numbers, Zapier: its home page lists 10,000+ apps and 90,000+ triggers and actions (read 10 December 2026). n8n's home page lists 500+ native integrations, and its AI agents page speaks of 600+ native integrations that agents can use as tools.\n\nThe interesting question is what you do at the edge of each catalogue:\n\n- **In n8n**, the HTTP Request node lets you call any API and respond to webhooks, and you can build custom nodes, install them on your instance and publish them to npm (docs.n8n.io, read 10 December 2026). A developer can close a gap in an afternoon.\n- **In Zapier**, the gap is rarer because the catalogue is so large, and Webhooks by Zapier and Code steps cover the cases where it still happens.\n\nRule of thumb: count the apps in your stack that are niche or regional. The more there are, the more Zapier's catalogue matters; the more custom internal APIs you have, the more n8n's extensibility does."
+    },
+    {
+      "h2": "How do they treat code and developers?",
+      "md": "**n8n** treats code as a first-class citizen. The Code node adds JavaScript or Python to a workflow, and expressions accept JavaScript plus n8n's built-in methods (docs.n8n.io, read 10 December 2026). Workflows are saved as JSON, so they can be exported, reviewed and imported, copied node by node, or moved through the n8n API. On Business and Enterprise editions, instances link to a Git repository, so development, staging and production can live on separate branches. The home page adds SAML SSO, LDAP, encrypted secret stores and role-based permissions.\n\n**Zapier** treats code as an escape hatch inside a no-code product: Code steps \"allow Classic Zaps to run small snippets of Python or JavaScript\" (Zapier Help Center, read 10 December 2026). Its newer developer story is different: zapier.com/how-it-works says you can build \"with your go-to AI agent, in Zapier's editor, or in code\", and shows Claude building and testing a Zap in a few minutes, then switching it on after you approve.\n\nA team with engineers who want pull requests and environments will feel at home in n8n; a team that wants an AI to draft the automation and a person to approve it will like Zapier's direction."
+    },
+    {
+      "h2": "How do n8n's and Zapier's AI agents compare?",
+      "md": "**n8n** (n8n.io/ai-agents and docs.n8n.io, read 10 December 2026) builds agents from parts. Its docs cover agents, chains, tools, memory and vector databases, combine several models in one workflow, and connect providers such as OpenAI, Anthropic and Google. You can describe an agent to n8n's AI Assistant, prompt it through the MCP server, or build it by hand; set which tools it can reach and which actions need a human; and add guardrails and evaluations. A Chat Trigger node puts a chatbot in front of it, using n8n's hosted chat interface or your own.\n\n**Zapier** (zapier.com/agents, read 10 December 2026) builds agents as \"teammates\": you create them with Zapier Copilot, give them company knowledge, and they act across 10,000+ apps on the web, in chat or through a Chrome extension. Zapier's examples are business tasks: enrich new leads, watch pull requests and notify Slack, draft customer replies from a knowledge base. Zapier Chatbots, separately, answer from your FAQs, docs and public links.\n\nn8n gives you more knobs; Zapier gives you a faster path to an agent that does a recognisable office job."
+    },
+    {
+      "h2": "Can either one work with Claude, ChatGPT or other AI clients?",
+      "md": "Both, in different directions.\n\n**Zapier MCP** (zapier.com/mcp, read 10 December 2026) brings Zapier into the AI tool you already use: add it in Claude, Claude Code, ChatGPT, Codex, Cursor or another supported client, and it finds and runs the right action among 90,000+ triggers and actions, or builds an automation from the conversation.\n\n**n8n** works on both sides of the protocol (docs.n8n.io, read 10 December 2026). Its agents can connect to an MCP registry server in one click, using external MCP tools; and the **MCP Server Trigger** node lets n8n itself act as an MCP server, so an AI client can call the workflows you expose. For a company that wants its own internal AI assistant to run vetted, self-hosted workflows, that second direction is the notable one."
+    },
+    {
+      "h2": "A third option: n8n without the server, next to your customers",
+      "md": "Some teams reading an n8n vs Zapier comparison want n8n's flexibility but not its maintenance, and their workflows are mostly about leads, chats and support. **FineGuide** covers that combination.\n\nFineGuide can run a **managed n8n** for you, or connect the instance you already self-host, so your n8n workflows and their integrations keep working. On top of that it adds the customer side that both n8n and Zapier normally reach through connectors: AI assistants on the website chat, WhatsApp Business, Telegram, Instagram, Messenger, Slack, Discord, email and AI phone calls, with a CRM of contacts, companies, deals and tasks. An n8n workflow can be imported as an **assistant action**, so the assistant calls it while talking to a customer, with secrets stored in FineGuide and a test panel to try it. Outgoing webhooks send messages, leads, ratings and closed chats to any n8n Webhook node.\n\nFor automations that live entirely inside FineGuide, its own visual builder starts from chats, collected information, emails, calls and record changes, and runs AI classify, summarise and extract steps. Companies that need it all on their own servers can deploy FineGuide on-premise under an Enterprise contract. See [Automations](/automations/), the [n8n guide](/blog/connect-fineguide-ai-with-n8n-the-ultimate-automation-powerhose/) and [pricing](https://fineguide.ai/pricing/)."
+    },
+    {
+      "h2": "Which should you pick?",
+      "md": "- **If your data must stay on your own servers or in your own cloud account**, pick **n8n**, self-hosted with Docker or on-prem.\n- **If nobody on the team wants to run infrastructure and you connect many SaaS tools**, pick **Zapier**.\n- **If you have engineers who want Git, environments and code review for automations**, pick **n8n** on a Business or Enterprise edition.\n- **If you want an AI client such as Claude to run automations across hundreds of apps without building them first**, pick **Zapier MCP**.\n- **If you want your own AI assistant to call self-hosted workflows**, pick **n8n** with the MCP Server Trigger.\n- **If you like n8n but would rather not host it, and the work is about customers**, pick **FineGuide** with its managed n8n, AI assistants and CRM."
+    }
+  ],
+  "table": {
+    "caption": "n8n vs Zapier, with FineGuide as a third option (vendor pages read 10 December 2026)",
+    "columns": [
+      "Capability",
+      "n8n",
+      "Zapier",
+      "FineGuide"
+    ],
+    "rows": [
+      [
+        "Where it runs",
+        "Self-hosted (Docker, on-prem) or n8n Cloud",
+        "Zapier's service on AWS in the United States",
+        "FineGuide cloud, or on-premise under an Enterprise contract"
+      ],
+      [
+        "App connections",
+        "500+ native integrations; HTTP Request node; custom nodes on npm",
+        "10,000+ apps; 90,000+ triggers and actions",
+        "Own channels and CRM; other apps through n8n, managed or your own"
+      ],
+      [
+        "Code",
+        "Code node in JavaScript or Python; JavaScript expressions",
+        "Code steps in Python or JavaScript",
+        "HTTP request step; assistant actions from cURL or an n8n workflow"
+      ],
+      [
+        "Versioning",
+        "Workflows as JSON; Git-based environments (Business, Enterprise)",
+        "Not compared here",
+        "Workflows published, copied and tested; runs readable through MCP"
+      ],
+      [
+        "AI agents",
+        "Agents with tools, memory, vector databases, guardrails, evaluations",
+        "Zapier Agents built with Copilot; Chrome extension",
+        "AI assistants on chat, email and phone; in-app agent that asks before changing anything"
+      ],
+      [
+        "MCP",
+        "MCP client for agents; MCP Server Trigger exposes workflows",
+        "Zapier MCP for Claude, ChatGPT, Codex, Cursor",
+        "MCP server for ChatGPT, Claude, Cursor, VS Code and others"
+      ],
+      [
+        "Chat front end",
+        "Chat Trigger: hosted or embedded chat",
+        "Zapier Chatbots from FAQs, docs and links",
+        "Website widget, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord"
+      ],
+      [
+        "Access control",
+        "SAML SSO, LDAP, role-based permissions, encrypted secret stores",
+        "Managed connections; sign-off before shipping",
+        "MCP acts with each person's own role and permissions"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Is n8n or Zapier better for a team without developers?",
+      "a": "Zapier is built for that team: nothing to install, a step-by-step editor, and Claude or Copilot can draft the automation. n8n Cloud removes hosting from n8n too, but n8n's strengths, such as the Code node, custom nodes and Git environments, reward having someone technical."
+    },
+    {
+      "q": "Can I move my Zaps to n8n?",
+      "a": "Not by import; you rebuild them. Webhook-triggered Zaps move most easily, because n8n's Webhook node gives you a test and a production URL. Code steps map to the Code node in the same language, and Paths to a Switch node."
+    },
+    {
+      "q": "Which is better for AI agents, n8n or Zapier?",
+      "a": "n8n suits teams that want to assemble agents themselves, with chosen models, memory, guardrails and evaluations. Zapier suits teams that want an agent built with Copilot to act across 10,000+ apps quickly."
+    },
+    {
+      "q": "Is n8n really open source?",
+      "a": "Its source code is on GitHub, and the self-hosted community edition runs under the Sustainable Use License, which n8n's FAQ describes as allowing internal business use and building workflows for clients on your own instance. Read the FAQ for anything beyond that."
+    },
+    {
+      "q": "Can I use n8n without hosting it myself?",
+      "a": "Yes: n8n Cloud is n8n's own managed option, and FineGuide can run a managed n8n for you alongside its AI assistants, workflow builder and CRM."
+    }
+  ],
+  "related": [
+    "/automations/",
+    "/blog/connect-fineguide-ai-with-n8n-the-ultimate-automation-powerhose/",
+    "/blog/zapier-make-n8n-alternative-ai-workflows/",
+    "/compare/zapier-make/",
+    "/best/ai-business-automation-platforms/",
+    "/mcp/"
+  ],
+  "sources": [
+    {
+      "url": "https://n8n.io/",
+      "title": "n8n: home page",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/hosting/",
+      "title": "n8n Docs: Hosting n8n",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/choose-n8n/",
+      "title": "n8n Docs: Choose n8n Cloud or self-hosted",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/n8n-community-license/community-license/license-faq/",
+      "title": "n8n Docs: Community license (Sustainable Use License) FAQ",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/code/",
+      "title": "n8n Docs: Code in n8n",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/workflows/export-import/",
+      "title": "n8n Docs: Export and import workflows",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/administer/use-source-control-and-environments/",
+      "title": "n8n Docs: Source control and environments",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/advanced-ai/",
+      "title": "n8n Docs: Advanced AI",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://n8n.io/ai-agents/",
+      "title": "n8n: AI agents",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.chattrigger/",
+      "title": "n8n Docs: Chat Trigger node",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcptrigger/",
+      "title": "n8n Docs: MCP Server Trigger node",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/",
+      "title": "n8n Docs: Webhook node",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.switch/",
+      "title": "n8n Docs: Switch node",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://zapier.com/",
+      "title": "Zapier: AI orchestration platform (home page)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://zapier.com/how-it-works",
+      "title": "Zapier: How it works",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://help.zapier.com/hc/en-us/articles/8496310939021-Use-JavaScript-code-in-Zaps",
+      "title": "Zapier Help Center: Use JavaScript code in Zaps",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://zapier.com/agents",
+      "title": "Zapier: Agents",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://zapier.com/ai/chatbot",
+      "title": "Zapier: Chatbots",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://zapier.com/mcp",
+      "title": "Zapier: MCP",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://zapier.com/legal/data-privacy",
+      "title": "Zapier: Data privacy (where data is hosted)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://help.zapier.com/hc/en-us/articles/8496288555917-Add-branching-logic-to-Zaps-with-Paths",
+      "title": "Zapier Help Center: Add branching logic to Zaps with Paths",
+      "read": "2026-12-10"
+    }
+  ],
+  "facts_from_code": [
+    "fineguide-facts-2026-12-10.md: 'n8n: a managed n8n, or connect your own — its hundreds of integrations become yours.'",
+    "fineguide-facts-2026-12-10.md: 'Assistant actions built from a pasted cURL command or an imported n8n workflow, with stored secrets and a test panel.'",
+    "fineguide-facts-2026-12-10.md: 'Outgoing webhooks on messages, tickets, ratings, chats opened/closed, leads, variables, lead forms, deliveries.'",
+    "fineguide-facts-2026-12-10.md: 'WhatsApp Business, Telegram (as a bot, or as a Telegram user account), Instagram (DMs and comments), Facebook (Messenger, page comments and lead forms), Slack, Discord.'",
+    "fineguide-facts-2026-12-10.md: 'Contacts, companies, deals and tasks, each with a timeline, files, and the chats and calls linked to it.'",
+    "fineguide-facts-2026-12-10.md: 'A visual workflow builder. Triggers: new chat, chat resolved, information collected, contact created from a chat, record changed, schedule, incoming webhook, call received / transcribed / evaluated, email received, support request.'",
+    "fineguide-facts-2026-12-10.md: 'Steps: AI classify / summarise / extract, create a task, add a comment, find a contact or records, add or remove tags, move a deal to a pipeline stage, send an email, notify, HTTP request; logic: if/else, for-each, wait, split. A gallery of ready templates.'",
+    "BRIEF.md / src/data/compare.ts FINEGUIDE_FACTS: 'on-premise deployment under an Enterprise contract'",
+    "fineguide-facts-2026-12-10.md: 'MCP server ...: connect ChatGPT, Claude, Cursor, VS Code with GitHub Copilot, Windsurf or any remote-MCP client; sign in with your FineGuide account (OAuth); ... it acts with your own role and permissions; you can connect it read-only'",
+    "fineguide-facts-2026-12-10.md: 'Workflows (26): list, create, edit, turn on/off, publish, copy, run tests, read runs, start from a template.'",
+    "fineguide-facts-2026-12-10.md: 'An in-app AI agent that works the workspace for you and asks before it changes anything.'"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

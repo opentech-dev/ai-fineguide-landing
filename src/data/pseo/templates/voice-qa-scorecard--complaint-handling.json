@@ -1,0 +1,119 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/complaint-handling",
+  "lang": "en",
+  "title": "Complaint Handling Call Scorecard (Voice QA Template)",
+  "description": "A weighted Voice QA scorecard for complaint calls in any industry: recognising a complaint, checking understanding, timelines, remedies and escalation.",
+  "h1": "Complaint handling call scorecard",
+  "target_phrase": "complaint handling call scorecard",
+  "answer": "This scorecard scores complaint calls out of 100 in any industry. General rules on every call check that the agent lets the customer explain, treats dissatisfaction as a complaint even without the word, checks understanding, explains the timeline and gives a reference. Remedy and escalation rules apply only when they come up. Use it as its own department or add it as a category to an existing one.",
+  "takeaways": [
+    "Naming a complaint and explaining the timeline weigh most, 15 points each.",
+    "Remedy and escalation rules are scored only on calls they apply to.",
+    "A Complaint handled outcome counts complaints that were never logged.",
+    "Works as its own department, or as one category added to a service, sales or collections department."
+  ],
+  "sections": [
+    {
+      "h2": "The complaint handling scorecard",
+      "md": "Copy this into Voice QA as described in the steps. Rule names and pass criteria are written so the AI can judge them from a transcript; points total 100.\n\n```yaml\ndepartment: Complaints\nscoring_type: Weighted Scoring        # rules carry their own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Lets the customer explain\n        passes: The agent lets the customer describe the problem without interrupting or correcting them before they have finished\n        type: All Calls\n        points: 10\n      - rule: Names it as a complaint\n        passes: When the customer expresses dissatisfaction, the agent treats it as a complaint and says so, whether or not the customer used the word\n        type: All Calls\n        points: 15\n      - rule: Checks understanding\n        passes: The agent sums up the complaint in their own words, including what the customer wants, and asks if that is right\n        type: All Calls\n        points: 10\n      - rule: Responds with empathy in plain words\n        passes: The agent acknowledges the effect on the customer once, sincerely, without a scripted phrase repeated\n        type: All Calls\n        points: 5\n      - rule: Explains how it will be handled and by when\n        passes: The agent describes the next steps and the time the company has to respond, as in the complaints policy\n        type: All Calls\n        points: 15\n      - rule: Gives a reference and a contact\n        passes: The customer gets a complaint reference and knows who will contact them or how to follow up\n        type: All Calls\n        points: 10\n      - rule: Never discourages a complaint\n        passes: The agent does not argue, blame the customer, or suggest that complaining is pointless\n        type: All Calls\n        points: 10\n\n  - name: Put right on the call\n    scored: Only on calls it applies to\n    what_it_covers: The agent can fix the problem or offer a remedy during the call.\n    rules:\n      - rule: Offers a remedy within authority\n        passes: The agent offers a fix, refund or gesture that the policy allows them to give, and states it clearly\n        type: All Calls\n        points: 10\n      - rule: Confirms the customer accepts\n        passes: The agent asks whether the remedy settles the complaint and records the answer\n        type: All Calls\n        points: 5\n\n  - name: Escalation\n    scored: Only on calls it applies to\n    what_it_covers: The customer asks for a manager, says they will go to a regulator or ombudsman, or the complaint is outside the agent's authority.\n    rules:\n      - rule: Escalates correctly\n        passes: The agent passes the complaint to the right person or team as the policy says, and explains any outside route the customer has if the complaint is not resolved\n        type: All Calls\n        points: 10\n\noutcome:\n  name: Complaint handled\n  what_to_ask_of_each_call: Was the customer's complaint resolved on the call, logged for investigation, or escalated?\n  answer: One of a few choices\n  choices: [Resolved on the call, Logged for investigation, Escalated, Not logged]\n  counts_as_success: [Resolved on the call, Logged for investigation, Escalated]\n  when_it_is_not_a_success: [Not recognised as a complaint, Customer declined to complain, Wrong team, Call ended early]\n\ncall_data:\n  - name: complaint_topic\n    type: One of a list\n    values: [Fees or charges, Billing error, Service failure, Delay, Staff behaviour, Product fault, Data or privacy, Other]\n  - name: customer_wants\n    type: Several from a list\n    values: [Apology, Explanation, Fix, Refund, Compensation, Account closed]\n  - name: repeat_complaint\n    type: Yes or no\n    what_to_look_for: The customer says they have complained about this before.\n  - name: remedy_offered\n    type: Text\n    what_to_look_for: The fix, refund or gesture the agent offered, empty when none.\n\nneeds_attention_tabs:\n  - name: Complaint not logged\n    list_a_call_when: Complaint handled is Not logged, or \"Names it as a complaint\" has 0 of 15 points\n    # next step: Log the complaint today with the date of this call and contact the customer.\n  - name: Customer discouraged\n    list_a_call_when: \"Never discourages a complaint\" has under 10 of 10 points\n    # next step: Team lead listens today and calls the customer if needed.\n  - name: Escalated\n    list_a_call_when: Complaint handled is Escalated\n    # next step: Manager contacts the customer by the end of the next working day.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Review with the agent this week.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "Any team that takes complaints by phone: a bank's or insurer's complaints unit, a telecom or utility's customer care line, a retailer's customer service, or a call center that handles complaints for several clients. It is written for the agent's behaviour, not the product, so the same rules work whether the complaint is about a fee, a missed engineer visit or a rude driver.\n\nThere are two ways to use it:\n\n- **As its own department**, for a dedicated complaints team. Copy the scorecard as it is.\n- **As one category in an existing department**, because most complaints arrive on ordinary service calls. Add a category \"Complaint\" scored **Only on calls it applies to**, with \"What it covers\" set to \"the customer expresses dissatisfaction with the company, a product, a charge or a person\", and move the General rules into it. A rule that does not apply is left out of the score, never counted as zero, so calls without a complaint are scored on the department's own rules only."
+    },
+    {
+      "h2": "Why are recognising a complaint and the timeline weighted most?",
+      "md": "Most complaint handling goes wrong at the start: the customer says \"this is ridiculous, I was charged twice\" and the agent fixes the charge without ever logging a complaint, so the clock, the reporting and the root-cause work never start. \"Names it as a complaint\" is judged on meaning, not keywords, and the **Complaint not logged** tab lists every miss the next morning.\n\nTimelines matter because customers are often entitled to an answer within a set time. In the UK, the Financial Conduct Authority tells consumers that, in general, firms must get back to them in writing with the outcome of a complaint within 8 weeks, and that they should contact the Financial Ombudsman within 6 months of receiving a final response from the firm (FCA, read 10 December 2026). Other industries and countries have their own rules; write the time your policy promises into \"Explains how it will be handled and by when\", so agents are scored against the right promise."
+    },
+    {
+      "h2": "How do you adapt it to your team?",
+      "md": "- **Authority limits**: write the remedies an agent may give into \"Offers a remedy within authority\", for example \"a refund of a duplicated charge, or a goodwill gesture up to [amount]\".\n- **Your escalation route**: name the team and any outside body (an ombudsman or regulator) in \"Escalates correctly\".\n- **Points**: keep the total at 100. A team that never resolves on the call can delete that category and add its 15 points to \"Gives a reference and a contact\" and \"Checks understanding\".\n- **Outcome**: keep \"Not logged\" as a choice. It is the number a complaints manager most needs to see fall.\n- **Language**: complaints often come from customers who are more comfortable in another language. Calls are scored whatever language they were in, and the Report language under Processing sets the language of the report; reports can be written in 30 languages."
+    },
+    {
+      "h2": "What does a scored complaint call show, and what happens next?",
+      "md": "Each call gets a transcript, sentiment, a Pass, Partial or Fail on every rule that applied (N/A where it did not), quotes, a conclusion and suggestions, with the outcome, its reason and the four call data values. **Reports → Progress → Why calls were not Complaint handled** shows whether misses come from complaints not recognised or from calls on the wrong team, and the coaching panel's **Work on these first** shows each agent's weakest rule. Managers write **Well done** and **To improve** notes, and agents read them under **My calls**.\n\nTo act on each complaint, build a workflow: **On call evaluated** → **If / else** on `complaint_topic` not empty → **Find contact** → **Add or remove tags** (\"Complaint\") → **Create task** (Task \"Investigate complaint\", Notes with the remedy offered, Assign to: complaints lead, Due: in 2 days). Complaints that arrive by chat are handled by the template **After a chat is resolved**, which tags the contact \"Complaint\" and creates a task due today. See how this fits next to other call types on the [call center call scoring page](/industries/call-centers/call-scoring/)."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Decide: own department or a category",
+      "text": "For a complaints team, go to Voice QA → Departments → Add Department, name it Complaints and choose Weighted Scoring. Otherwise open an existing department and use Add Category for a Complaint category.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the seven core rules",
+      "text": "In General (own department) or in the Complaint category (existing department), add each rule with its pass criteria, type All Calls and points."
+    },
+    {
+      "name": "Add Put right on the call and Escalation",
+      "text": "Use Add Category for each, paste the What it covers text, choose Only on calls it applies to, then add the rules, with your own authority limits and escalation route."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call: Complaint handled, the question, four choices, three successes and four reasons. Under Call data, add complaint_topic, customer_wants, repeat_complaint and remedy_offered.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the four tabs with New tab, their conditions, and turn on Only quotes found in the transcript.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    },
+    {
+      "name": "Turn on processing",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls and choose the Report language. Then let calls arrive from your phone system, or upload a week of known complaint calls under Calls to calibrate."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How does the AI tell a complaint from a normal question?",
+      "a": "From the What it covers text and the pass criteria, both written in plain words. It judges by meaning, so \"I've been waiting three weeks and nobody calls me back\" counts as dissatisfaction even without the word complaint, and the quote is shown with the result."
+    },
+    {
+      "q": "Should every complaint call score high if the customer stays angry?",
+      "a": "Scores measure what the agent did: listening, naming the complaint, the timeline, the reference. An agent can do everything right with a customer who stays upset, and the score reflects that."
+    },
+    {
+      "q": "Can we see which topics cause the most complaints?",
+      "a": "Yes. complaint_topic is picked out of every complaint call and shows on each call; workflows can act on it, for example tagging the contact or creating an investigation task."
+    },
+    {
+      "q": "Can a call center use one scorecard for several clients?",
+      "a": "Copy the Complaint category into each client's department and change the timelines and authority limits to that client's policy."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/call-centers/call-scoring/",
+    "/industries/banks-lenders/call-scoring/",
+    "/industries/insurance/call-scoring/",
+    "/templates/workflow/after-chat-resolved/",
+    "/blog/coach-call-center-agents-with-voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.fca.org.uk/consumers/how-complain",
+      "title": "How to complain - Financial Conduct Authority",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-reports-coaching.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*, rules.addCategory, category.*: General; Add Category; What it covers; Only on calls it applies to; never zero",
+    "FE locales/en/voiceqa.json rulesEditor.*: rule type All Calls",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, One of a few choices, Counts as a success, reasons",
+    "FE locales/en/voiceqa-departments.json callData.*: One of a list, Several from a list, Yes or no, Text; workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: New tab, conditions (score, rule points, outcome), What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score / Transcribe new calls, Report language; FEAT: reports in 30 languages",
+    "FEAT: transcript, sentiment, Pass / Partial / Fail, N/A, quotes, conclusion, suggestions",
+    "FE locales/en/voiceqa-reports.json: Progress Why calls were not <outcome>; voiceqa.json coaching.focus.title Work on these first; review.kind.*; nav.myCalls",
+    "FE locales/en/workflows-elements.json: On call evaluated, If / else, Find contact, Add or remove tags, Create task (Task, Notes, Assign to, Due)",
+    "API modules/workflow/templates/after-chat-resolved.template.ts: classify, complaint tags contact Complaint and creates a task due today",
+    "FE locales/en/voiceqa-integration.json: upload under Calls"
+  ],
+  "updated": "2026-12-10"
+}

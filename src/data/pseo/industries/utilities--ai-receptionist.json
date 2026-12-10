@@ -1,0 +1,165 @@
+{
+  "set": "industries",
+  "slug": "utilities/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Utilities: Bills, Readings, Outages",
+  "description": "An AI phone assistant for energy and water suppliers: readings, bills, moving home and outages answered; gas smells sent to the emergency line at once.",
+  "h1": "AI receptionist for energy and water utilities",
+  "target_phrase": "ai receptionist for utilities",
+  "answer": "An AI receptionist for energy or water suppliers answers the account line day and night: how to give a meter reading, why a bill is estimated, moving home, payment dates and planned work. It never handles emergencies; the greeting tells anyone who smells gas to hang up and ring the gas emergency number. Payment difficulty, vulnerable customers and complaints go to your team, or to callback tasks out of hours.",
+  "takeaways": [
+    "The greeting sends gas smells to the emergency number before anything else is said.",
+    "Meter readings, estimated bills, moving home and payment dates are answered from facts you load.",
+    "Callers who cannot pay or who need extra support reach a person, by transfer or callback task.",
+    "Storm and outage days: one edited answer gives every caller the same status and the right number.",
+    "Moving-home callbacks are scored in Voice QA so final readings and bills are right."
+  ],
+  "sections": [
+    {
+      "h2": "What do customers ask when they phone an energy or water supplier?",
+      "md": "Utility account lines hear the same dozen questions all year, with peaks after bills go out and on storm days:\n\n- \"My bill says 'estimated'. How do I give you a reading?\"\n- \"Why is this quarter's bill double the last one?\"\n- \"I'm moving out on Friday. What do I need to do?\"\n- \"Can I change the date my direct debit goes out?\"\n- \"I can't pay this bill in one go.\"\n- \"There's no power on our street. Is it just us?\"\n- \"There's brown water coming out of the kitchen tap.\"\n- \"When is the smart meter engineer coming?\"\n- \"My prepayment meter isn't taking my top-up.\"\n- \"My dad has died and the account is in his name.\"\n- \"I use oxygen equipment at home. Can you put me on a list?\"\n- \"I can smell gas in the hallway.\"\n\nThe last call is not an account call at all. It must never wait in a queue or talk to an assistant, which is why the setup below starts with it."
+    },
+    {
+      "h2": "How do you make sure gas and safety emergencies never stay with the assistant?",
+      "md": "Put the emergency instruction first, in three places.\n\n1. **The greeting** on **Assistants → (assistant) → Voice**: \"You're through to [Supplier] customer service. If you can smell gas, hang up now and call [gas emergency number]. For a power cut, call [power cut number]. Otherwise, how can I help?\"\n2. **Voice → Call settings → Instructions for calls**, used instead of the Persona instructions on calls:\n\n> If the caller mentions a smell of gas, a gas leak, carbon monoxide, sparking, exposed cables, flooding from a burst main or anything else that sounds dangerous, stop. Tell them to hang up and call [emergency number] now, and say it twice. Do not take details, do not offer a callback, do not continue the call.\n\n3. **Number Routing**: keep your emergency lines out of it entirely, so they never reach an assistant.\n\nIn Great Britain, the HSE tells people who suspect a gas leak to call National Grid's Gas Emergency Freephone number, 0800 111 999, open all doors and windows, and shut off the gas at the meter control valve if they know where it is (HSE, read 10 December 2026). Ofgem tells people in a power cut to call 105 for free, which puts them through to their electricity network operator (Ofgem, read 10 December 2026). Use the numbers that apply in your own country and service area."
+    },
+    {
+      "h2": "Which account calls does the assistant handle, and which go to your team?",
+      "md": "**It answers** from your website and tariff documents, loaded under **Learning Context**: how and when to give a meter reading, what an estimated bill means, when bills go out, payment methods and dates, what happens when you move home, how smart meter appointments work, planned works in an area, and where to find the price of a tariff. When a caller wants to give a reading on the phone, the assistant takes it with the date as a callback request, so the billing team enters it.\n\n**It transfers** anything where the person needs care or the account needs changing. On the Voice page, choose **Transfer the call to your team**, add the **Team number**, set **When** to **Only during team hours** and tick **Also take callback requests**. Your instructions for calls name the reasons: the caller cannot afford a bill or is already behind; they mention a health condition, disability, a new baby, an elderly relative or a bereavement; their prepayment meter has run out and they cannot top up; they want to complain; or they want to change who holds the account.\n\nIn Great Britain, energy customers can join their supplier's Priority Services Register. Ofgem lists the help it can bring, including priority support in an emergency, advance notice of scheduled power cuts wherever possible, an identification and password scheme, nominating someone to receive bills, and regular meter reading services, and says people can join by contacting their supplier or network operator (Ofgem, read 10 December 2026). A caller who mentions any of these needs should reach a person who can register them."
+    },
+    {
+      "h2": "How do you set up the Voice page and numbers for a supplier?",
+      "md": "- **Telephony → Number Routing**: route the account line to the receptionist assistant. A water company might route its billing line to one assistant and its supply-problems line to another whose answers cover discoloured water, low pressure and planned works.\n- **Voice and languages**: pick a clear, unhurried voice and the languages your customers speak; it answers in the language the caller speaks. **Greet returning callers by name** works when their number is saved in Contacts.\n- **Answering hours**: **Always** suits suppliers, because meter readings and moving-home questions arrive in the evening. If your team wants daytime calls, choose **On a schedule** and set **Outside these hours** to **Play a message, then take a callback request**.\n- **Longest call**: give it enough time for a caller reading out a long meter serial number, but not so long that a line left open stays open.\n\nCalls arrive over Twilio or your own SIP trunk."
+    },
+    {
+      "h2": "Which questions and answers should a supplier load?",
+      "md": "Exact answers go under **Learning Context → Questions and answers**. Replace the [brackets].\n\n1. **Q:** Why is my bill estimated? **A:** We didn't have a reading for this period, so we estimated your use from [your past bills]. Give us a reading and we'll send a corrected bill.\n2. **Q:** How do I give a meter reading? **A:** In the [app] or at [web address], or tell me now: I'll pass it to the billing team with today's date.\n3. **Q:** What do I do when I move house? **A:** Tell us your moving date at least [X] days ahead. On the day, take a photo of the meter reading. We send a final bill to your new address within [X] weeks.\n4. **Q:** Can I change my payment date? **A:** Yes, to any day between [X] and [Y]. Our team can do that for you; shall I take a callback request?\n5. **Q:** Is there a power cut in my area? **A:** [Current status, or: For power cuts call [number]; they can tell you the fix time.]\n6. **Q:** My water is discoloured. Is it safe? **A:** [Your company's approved wording and the number for supply problems.]\n7. **Q:** When will the smart meter engineer come? **A:** Your appointment is in your confirmation [email / letter]. To move it, I can take a callback request.\n8. **Q:** I'm struggling to pay. **A:** You're not alone, and we can help. I'll put you through to our payment support team now.\n\nOn storm days, edit answer 5 with the latest status so every caller hears the same thing."
+    },
+    {
+      "h2": "How should moving-home callbacks be scored?",
+      "md": "Moving-home requests often arrive as callback tasks. A wrong closing reading or a missing forwarding address becomes a disputed final bill months later, so score these calls. Under **Voice QA → Departments → Add Department**, create \"Home moves\" with **Weighted Scoring** and add the rules in the table below. Add call data \"move_date\" (Text) and \"closing_reading_taken\" (Yes or no), and a **Needs attention** tab for calls where \"Takes or arranges closing readings\" scored zero. Billing desk calls have their own [utility billing call scorecard](/templates/voice-qa-scorecard/utility-billing-calls/)."
+    },
+    {
+      "h2": "Which workflow gets payment-difficulty callbacks to the right people?",
+      "md": "Callback tasks land on your default CRM board. Payment-difficulty and extra-support requests should not wait behind meter readings. In **Workflows → Yours → New workflow**:\n\n- Trigger **On a record changing** (Which record: task; **Fire when the record is created**).\n- **If / else**: the task notes mention not being able to pay, being behind, debt, a prepayment meter that has run out, a health condition or a bereavement.\n- Yes: **Create task** on your payment support board with **Priority** high, **Due** today, **Assign to** the payment support lead, linked to the contact; then **Notify** the lead.\n- No: the task stays on the default board for the billing team.\n\nTry it in **Tests** on a real task; nothing is written by a test. The template **Call summary on the contact** is a useful second workflow: after each transcribed agent call it writes a short summary on the customer's contact, so the next person sees what was agreed."
+    },
+    {
+      "h2": "Which numbers show the receptionist is working?",
+      "md": "- **Calls answered without a callback** versus **callback tasks created**: the assistant's **Analytics** (intents, sentiment) and **CRM → Tasks**.\n- **Payment support tasks closed the same day**: **CRM → Tasks**, filtered to the payment support board.\n- **Home-move calls with a closing reading**: closing_reading_taken in **Voice QA → Reports → Progress**.\n- **Callback score**: average and weakest rules in **Voice QA → Reports → Rules**.\n- **Peaks after billing runs**: intents about high or estimated bills in **Analytics** in the week after bills go out; a jump points to a confusing bill, not to the phone line."
+    },
+    {
+      "h2": "What does a storm day look like with an AI receptionist?",
+      "md": "An illustration, not data from a real supplier. An energy supplier, a windy Saturday:\n\n- **05:00–08:00**: power cuts across two counties. Callers hear the power cut number in the greeting; most hang up and ring it. The assistant answers the rest from the updated status answer.\n- **09:30**: a caller says he smells gas in the kitchen. The assistant tells him to hang up and call the emergency number, twice, and ends the call.\n- **11:00**: a caller on oxygen equipment at home asks whether she will get warning of planned cuts. Team hours exclude Saturday, so it becomes a callback task; the workflow puts it on the payment and support board for Monday morning, top priority.\n- **All day**: 140 meter reading and moving-home calls, answered or taken as callback tasks.\n- **Monday**: the support lead calls the oxygen-equipment customer first and registers her needs."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for moving-home callbacks (Weighted, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms identity and the supply address",
+        "Agent confirms account holder and the address being left before any change",
+        "10"
+      ],
+      [
+        "Confirms the moving date",
+        "Agent repeats the exact date the customer stops being responsible",
+        "15"
+      ],
+      [
+        "Takes or arranges closing readings",
+        "Agent takes readings for every meter with the date, or explains how to send them on the day",
+        "25"
+      ],
+      [
+        "Gets the forwarding address",
+        "Agent records where the final bill should go",
+        "15"
+      ],
+      [
+        "Explains the final bill",
+        "Agent says when the final bill comes and how any balance or refund is settled",
+        "15"
+      ],
+      [
+        "Asks about extra needs at the new home",
+        "Agent asks whether the customer needs extra support and offers to carry it over",
+        "10"
+      ],
+      [
+        "Recaps and gives a reference",
+        "Agent repeats what was agreed and gives a reference",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will the assistant ever handle a gas emergency call?",
+      "a": "No. The greeting gives the emergency number before anything else, the instructions for calls tell it to stop and repeat the number when anything dangerous is mentioned, and your emergency lines are kept out of Number Routing."
+    },
+    {
+      "q": "Can callers give a meter reading to the assistant?",
+      "a": "Yes. The assistant takes the reading and the date as a callback request, which lands as a task for your billing team to enter."
+    },
+    {
+      "q": "What happens when someone says they cannot pay?",
+      "a": "Your instructions for calls list payment difficulty as a reason to transfer. During team hours the call goes to your team number; outside them it becomes a callback task that a workflow can move to your payment support board."
+    },
+    {
+      "q": "Does it work for water companies as well as energy suppliers?",
+      "a": "Yes. Load your own answers about supply problems, discoloured water and planned works, and route the water supply line to its own assistant."
+    },
+    {
+      "q": "Can we keep our existing phone numbers?",
+      "a": "Yes. Calls arrive over Twilio or your own SIP trunk, and Number Routing sends each number to the assistant you choose."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/industries/utilities/call-scoring/",
+    "/templates/voice-qa-scorecard/utility-billing-calls/",
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/blog/connect-ai-voice-agent-sip-pbx/",
+    "/call-center/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.hse.gov.uk/gas/domestic/faqs.htm",
+      "title": "Domestic gas: frequently asked questions - HSE",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.ofgem.gov.uk/your-energy-supply/problems-your-energy-supply/check-if-you-can-get-payment-power-cut",
+      "title": "Check if you can get a payment for a power cut - Ofgem",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/join-your-suppliers-priority-services-register",
+      "title": "Join your supplier's Priority Services Register - Ofgem",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json sound.*: Greeting, Voice, Languages (answers in the caller's language), Greet returning callers by name when number saved in Contacts",
+    "FE locales/en/agents-voice.json callSettings.*: Instructions for calls used instead of Persona instructions on calls; Longest call",
+    "FE locales/en/telephony.json routing.*: Number Routing, each number to the assistant you choose; FEAT: Twilio and SIP",
+    "FE locales/en/agents-context.json: Learning Context Documents, Websites, Questions and answers",
+    "FE locales/en/agents-voice.json handoff.*: Transfer the call to your team, Team number, Only during team hours, Also take callback requests (callback task in the CRM)",
+    "FE locales/en/agents-voice.json answering.*: Always / On a schedule; Play a message, then take a callback request",
+    "CLIN: API modules/voice/voice.service.ts createCallbackTask: callback task on default CRM board with phone, name, request",
+    "FE locales/en/voiceqa-departments.json rules.*, callData.*, attention.*: Weighted, call data Text / Yes or no, Needs attention tabs",
+    "FE locales/en/workflows-elements.json: On a record changing (task, Fire when the record is created), If / else, Create task (Board, Priority, Due, Assign to, Link to contact), Notify",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts; API templates stickyNotes: Tests write nothing",
+    "FEAT: Analytics intents, sentiment; FE locales/en/voiceqa-reports.json progress.*, Rules"
+  ],
+  "updated": "2026-12-10"
+}

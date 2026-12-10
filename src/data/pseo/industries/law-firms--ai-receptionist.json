@@ -1,0 +1,147 @@
+{
+  "set": "industries",
+  "slug": "law-firms/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Law Firms: Intake Calls, No Advice",
+  "description": "How an AI receptionist answers a law firm's phone: new-matter intake and conflict-check details, no legal advice, urgent arrests and deadlines put through.",
+  "h1": "AI receptionist for law firms",
+  "target_phrase": "ai receptionist for law firms",
+  "answer": "An AI receptionist for a law firm picks up every call, answers practice-area, fee-structure, office and consultation questions from facts the firm loads, and takes intake details a lawyer needs: the caller, the other parties for a conflict check, the type of matter and any dates. It never gives legal advice or judges a case. Arrests, hearings within days and existing clients' matters go to a person.",
+  "takeaways": [
+    "Routine calls (practice areas, consultation format, fees as the firm sets them, directions) are answered from facts you load.",
+    "Intake collects only what a conflict check needs before a lawyer hears the facts.",
+    "Instructions for calls forbid legal advice, case assessments and outcome predictions.",
+    "Arrests, imminent court dates and existing clients' questions go to your team number or become a callback task."
+  ],
+  "sections": [
+    {
+      "h2": "What do people ask when they ring a law firm?",
+      "md": "Callers to a law office are often worried, sometimes in a hurry, and rarely sure which kind of lawyer they need. A week of front-desk calls at a general practice firm sounds like this:\n\n- \"My son was arrested last night. Can someone go to the station?\"\n- \"I've been served with divorce papers. What happens now?\"\n- \"Do you take car accident cases, and do I pay anything up front?\"\n- \"How much do you charge to write a will?\"\n- \"I have a hearing on Monday and my lawyer quit. Can you take it?\"\n- \"I got a letter from the court. Can you tell me what it means?\"\n- \"Is the first consultation free, and can I do it by video?\"\n- \"I'd like to speak to Ms. [Name] about my file.\"\n- \"Do you handle landlord disputes, or only family law?\"\n- \"My employer fired me after I complained. Do I have a case?\"\n- \"Does anyone there speak Spanish?\"\n- \"Where do I park, and which floor are you on?\"\n\nRoughly half of these are information and routing: which areas the firm covers, how consultations work, how fees are structured, where the office is. The rest either asks for an opinion on the caller's own situation or carries a deadline measured in hours. An AI receptionist is useful precisely because it can tell the two apart and treat them differently."
+    },
+    {
+      "h2": "What may the assistant say, and what must wait for a lawyer?",
+      "md": "**It answers firm information.** Practice areas and the lawyers who handle each one, office hours, the consultation format (in person, phone or video) and its length, how the firm charges for each kind of matter as the firm describes it (hourly, fixed fee, contingency), what to bring, parking and access, and which languages the team speaks.\n\n**It takes intake details.** For a new matter: the caller's name and number, the type of matter, the full names of the other people or companies involved, and any date the caller already knows about, such as a hearing or a response deadline. Those names are what your conflict check runs on. Tell the assistant to ask callers *not* to describe the facts in detail yet: a short description of the matter type is enough until a lawyer has cleared the conflict and decided to speak with them.\n\n**It never gives legal advice.** \"Do I have a case?\", \"What does this letter mean?\" and \"Should I sign?\" are questions for a lawyer. In California, the State Bar states that only attorneys can practice law and that unauthorized practice of law is a crime (State Bar of California, read 10 December 2026); check your own bar or regulator's wording and make sure nothing the assistant says can be taken as advice. Put the rule in **Voice → Call settings → Instructions for calls**, which is used instead of the Persona instructions while the assistant is on a call:\n\n> You are the receptionist for [Firm name]. Never give legal advice, never say whether someone has a case, what a document means, what they should do or how a matter will end. For a new matter, ask only for the caller's name, number, the type of matter, the names of the other parties and any court date or deadline. Ask them not to share details of what happened until a lawyer calls. If someone has been arrested, has a hearing or deadline within [3] days, or asks about protection from someone, transfer them to the team. If the team is not available, take a callback request and say a person will call back [today].\n\n**It hands over urgent calls.** On the **Voice** page, choose **Transfer the call to your team**, enter the **Team number** with its country code, set **When** to **Only during team hours**, and tick **Also take callback requests**. Outside team hours, the caller's request and number become a task in your CRM. Existing clients asking about their own file get the same route: the assistant does not discuss matters, it passes them to the people who run them."
+    },
+    {
+      "h2": "How should a firm set up the Voice page and its numbers?",
+      "md": "Open **Assistants → (your assistant) → Voice** and turn on **Answer voice calls**.\n\n1. **Phone numbers**: assign them in **Telephony → Number Routing**, where each number goes to the assistant you choose. Firms that advertise a separate line for one practice area, for example an injury or immigration intake number, can route it to a second assistant whose instructions and questions are written for that area alone, while the main number goes to a general receptionist.\n2. **Voice and Languages**: choose a calm, measured voice and add every language your clients speak; it answers in the language the caller speaks. **Greet returning callers by name** works for callers whose number is saved in Contacts, which suits clients who ring often during a matter.\n3. **Greeting**: \"You've reached [Firm name]. If someone has been arrested or you have a court date in the next few days, say so and I'll put you through. Otherwise, how can I help?\"\n4. **Answering hours**: **Always** covers the evening and weekend calls that follow an arrest or a served summons. A firm that wants staff on the phone during office hours can pick **On a schedule** and set **Outside these hours** to **Play a message, then take a callback request**, or to **Forward to another number** such as a duty lawyer's mobile.\n5. **Longest call**: a few minutes is enough for intake; the call ends after this.\n\nThe line stays your firm's own: calls come in over Twilio or your own SIP trunk."
+    },
+    {
+      "h2": "Which questions and answers suit a law firm's phone line?",
+      "md": "Add these under **Learning Context → Questions and answers** (Add a question → Question, Answer). Keep them short enough to be spoken, and replace everything in [brackets].\n\n1. **Q:** What kinds of cases do you handle? **A:** We handle [family law, wills and estates, personal injury and employment]. We do not take [criminal or tax matters]; for those we can suggest where to look.\n2. **Q:** Is the first consultation free? **A:** [The first [30]-minute consultation is free / costs [amount]], and it can be [in our office, by phone or by video].\n3. **Q:** How do you charge? **A:** It depends on the matter. [Injury cases are on a contingency basis; wills are a fixed fee; family matters are billed by the hour.] The lawyer explains the costs in writing before you decide.\n4. **Q:** How soon can I talk to a lawyer? **A:** New matters get a call back within [one working day]. If you have a court date or deadline this week, tell me and I'll mark it urgent.\n5. **Q:** What should I have ready for the consultation? **A:** Any letters, court papers or contracts about the matter, the names of everyone involved, and the key dates.\n6. **Q:** Can I speak to my lawyer? **A:** I'll put you through if the team is in. If not, I'll take a message and your lawyer's team will call you back.\n7. **Q:** Do you have someone who speaks [language]? **A:** [Name] speaks [language]. I'll note it so the right person calls you.\n8. **Q:** Where are you, and is there parking? **A:** We're at [address], [floor]. [Parking / the nearest car park is ...]. The building has [step-free access and a lift].\n\nThe full chat and phone set, with persona text, intake variables and handoff wording, is in the [law firm assistant starter](/templates/assistant-starter/law-firm/)."
+    },
+    {
+      "h2": "How do you score the intake team's return calls?",
+      "md": "Most callback tasks end with an intake coordinator or a paralegal phoning the caller back. That call decides whether a good matter is opened, and whether the firm says something it should not before the conflict check. Score it. In **Voice QA → Departments**, add an \"Intake\" department with **Weighted Scoring**, then go to **Scoring → Rules**. Put the rules in the table below in a category called \"New-matter callbacks\", describe it in \"What it covers\" as a returned call to a prospective client, set it to **Only on calls it applies to** and rule type **Outgoing**. A rule that does not apply is left out of the score, never counted as zero.\n\nUnder **Scoring → Outcome**, name the outcome \"Consultation booked\" (Yes or No) and list the reasons it is not a success: Conflict found, Outside our practice areas, Caller chose another firm, Could not reach. Add **Call data** such as \"Matter type\" (One of a list) and \"Court date mentioned\" (Yes or no). Recordings come from the Android recorder app, from your phone system through a Custom integration, or from uploaded files."
+    },
+    {
+      "h2": "Which workflow sorts callback tasks by urgency?",
+      "md": "The Voice page creates the callback task; a workflow decides who sees it first. In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A task; Fire when the record is created)\n- → **Classify** the task's notes into Arrest or custody, Court date this week, New matter, Existing client (anything else takes the Other lane)\n- → Arrest or custody / Court date this week: **Notify** the duty lawyer (Subject: \"Urgent callback\"), then **Create task** \"Call back now\" on the duty board, Priority Critical, Due in 1 hour, Link to contact\n- → New matter: **Create task** \"Run conflict check\", Assign to the intake coordinator, Due today, Link to contact\n- → Existing client: **Notify** the client services lead with the caller's number\n\nRun it from **Tests** on a real task first; a test runs the steps without writing anything."
+    },
+    {
+      "h2": "Which numbers show the receptionist is working?",
+      "md": "- **Callback tasks per day and how many are closed the same day**: **CRM → Tasks**, filtered by the type you use for intake.\n- **Consultations booked from returned calls**, and why the rest were not: **Voice QA → Reports → Progress** (\"Why calls were not Consultation booked\").\n- **The weakest intake rule**, usually the conflict check or the fee explanation: **Voice QA → Reports → Rules**.\n- **What callers want, by hour**: intents and sentiment on the assistant's **Analytics** page. A spike in family-law calls on Monday mornings is worth a staffing decision.\n- **New contacts from phone intake** in **CRM → Contacts**, and how many became matters on your deals board."
+    },
+    {
+      "h2": "What does a day look like at a small firm? An example",
+      "md": "An illustration for a five-lawyer firm, not measured data.\n\n- **Saturday 23:40**: a mother calls because her son was arrested. Team hours are over, so the assistant reads the firm's after-hours wording, takes her number and the station's name as a callback task, and the workflow notifies the duty lawyer, who calls back within the hour.\n- **Monday 08:00–09:00**: nine calls. Four ask about consultation fees and video meetings and are answered outright. Three new matters (a will, a dismissal, a tenancy dispute) become callback tasks with the other parties' names already in the notes. Two are clients asking for their lawyer.\n- **09:15**: the intake coordinator runs the three conflict checks from the task notes before anyone discusses the facts. The tenancy matter is a conflict, since the firm acts for the landlord; that caller is told the firm cannot help and is given the local bar's referral service.\n- **Next morning**: Voice QA has scored the returned calls. One callback discussed the dismissal in detail before the check was done; the coaching note reaches that paralegal under **My calls**."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for new-matter callback calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Names the firm and the reason for the call",
+        "Says who is calling, from which firm, about the caller's message",
+        "10"
+      ],
+      [
+        "Conflict check before facts",
+        "Collects the other parties' names and checks them before asking what happened",
+        "25"
+      ],
+      [
+        "No legal advice",
+        "Does not assess the case, predict an outcome or interpret documents",
+        "25"
+      ],
+      [
+        "Records the deadline",
+        "Asks whether a court date or response deadline exists and repeats it back",
+        "15"
+      ],
+      [
+        "Explains consultation and fees",
+        "States the consultation format and how the firm charges for this matter type",
+        "15"
+      ],
+      [
+        "Confirms next step in writing",
+        "Says what will be sent and when, and books or declines clearly",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will the AI receptionist tell callers whether they have a case?",
+      "a": "No. The Instructions for calls forbid it from assessing a case, interpreting a document or predicting an outcome. It takes the intake details and a lawyer calls back."
+    },
+    {
+      "q": "Can it run our conflict check?",
+      "a": "It collects the names the check needs and puts them in the callback task's notes. Your team runs the check in your own system before a lawyer hears the facts."
+    },
+    {
+      "q": "What happens with a call about an arrest at night?",
+      "a": "With Always as answering hours, the assistant picks up, reads your after-hours wording, and either forwards the call to the number you chose or takes a callback task that a workflow sends to the duty lawyer."
+    },
+    {
+      "q": "Can existing clients reach their own lawyer?",
+      "a": "Yes. During team hours the call is transferred to your team number; outside them the assistant takes a message as a callback task. It does not discuss the matter itself."
+    },
+    {
+      "q": "Does it work in other languages?",
+      "a": "Yes. Add the languages on the Voice page; it answers in the language the caller speaks, and phone calls work in 14 languages."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/templates/assistant-starter/law-firm/",
+    "/industries/law-firms/website-chatbot/",
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/blog/twilio-ai-voice-agent/",
+    "/voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.calbar.ca.gov/Public/Free-Legal-Information/Unauthorized-Practice-of-Law",
+      "title": "Unauthorized Practice of Law - The State Bar of California",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/voiceqa-call-evaluation.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json page.*, numbers.*: Answer voice calls; Phone numbers assigned in Telephony",
+    "FE locales/en/telephony.json routing.*: Number Routing sends each number to the assistant you choose; FEAT: Twilio or your own SIP trunk",
+    "FE locales/en/agents-voice.json sound.*: Voice, Languages (answers in the language the caller speaks), Greeting, Greet returning callers by name when number saved in Contacts",
+    "FE locales/en/agents-voice.json answering.*: Always / On a schedule; Play a message, then take a callback request / Forward to another number",
+    "FE locales/en/agents-voice.json handoff.*: Transfer the call to your team, Team number with country code, Only during team hours, Also take callback requests as a task in your CRM",
+    "FE locales/en/agents-voice.json callSettings.*: Instructions for calls used instead of Persona instructions; Longest call ends the call",
+    "FE locales/en/agents-context.json faq.*: Learning Context -> Questions and answers, Add a question",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*, outcome.*: Weighted, Only on calls it applies to, Outgoing, call data, outcome with reasons",
+    "FEAT corrections 2026-12-10: call sources Android recorder, Custom integration, manual upload",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.* (A task, Fire when the record is created), classify.* (categories, Other lane), notify.*, createTask.* (Assign to, Due, Priority Critical, Link to contact)",
+    "API templates stickyNotes: Tests run steps on a real record without writing anything",
+    "FE locales/en/voiceqa-reports.json missed.*: Why calls were not <outcome>; Rules strongest/weakest; voiceqa.json nav.myCalls coaching",
+    "FEAT: Analytics intents and sentiment; CLIN: phone calls in 14 languages"
+  ],
+  "updated": "2026-12-10"
+}

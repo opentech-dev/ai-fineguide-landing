@@ -1,0 +1,147 @@
+{
+  "set": "integrations",
+  "slug": "email",
+  "lang": "en",
+  "title": "Email integration: connect Gmail or IMAP to a team inbox",
+  "description": "Connect Gmail, Google Workspace or any IMAP/SMTP mailbox to FineGuide's shared inbox, then sort, route and answer email with rules and AI workflows.",
+  "h1": "Connect your mailbox to FineGuide: shared inbox, rules and AI email workflows",
+  "target_phrase": "email integration shared inbox imap",
+  "answer": "In Inbox → Configuration → Mailboxes, press Add mailbox and choose Connect a mailbox you already use. Enter the address and its password (an app password for Gmail, Yahoo or iCloud); FineGuide fills in the server settings, tests receiving and sending, then brings the mail into a shared inbox. Rules, templates and email workflows with AI Classify, Summarize and Extract then sort and answer it.",
+  "takeaways": [
+    "Connect Gmail, Google Workspace, Yahoo, Zoho, iCloud or any IMAP/SMTP server; replies still land in your own Sent folder.",
+    "Server settings are worked out from the address, and both receiving and sending are tested before the mailbox is saved.",
+    "Each mailbox can feed a department, and Rules assign, route and tag new mail as it arrives.",
+    "Workflows start On email received and can classify, summarize, extract values, reply, route the thread and create CRM tasks.",
+    "Every email also shows on the matching contact's CRM profile."
+  ],
+  "sections": [
+    {
+      "h2": "What does the email integration do?",
+      "md": "It turns the addresses your customers already write to, such as support@ or sales@, into one inbox your whole team works from. Mail arriving at any connected mailbox appears in **Inbox** and on the matching contact's profile in the CRM, so a salesperson opening a deal sees the emails next to the chats and calls.\n\nInside the inbox, threads move between **Open**, **Pending** (waiting on the customer), **Snoozed** (they come back to Open on their own) and **Resolved**. People take a thread with **Assign to me**, leave internal notes with @-mentions for colleagues, tag it, and see views such as *Waiting on your team* and *Waiting on the customer*. Your teammates get a notification when a thread is assigned to them or when they are mentioned in a note."
+    },
+    {
+      "h2": "Which mailboxes can you connect?",
+      "md": "The **Add a mailbox** screen offers two ways to receive mail, and you can use both:\n\n- **Connect a mailbox you already use.** You keep your own address and provider, and replies sent from FineGuide land in your Sent folder as usual. FineGuide knows the server settings of Google (Gmail and Google Workspace), Yahoo, Zoho and iCloud, so for them the address is enough. A company domain it does not recognise is tried as Google Workspace first, since most support@ addresses on a company domain are hosted there.\n- **Use an address we host.** Nothing to install and nothing to configure: FineGuide looks after the sending domain.\n\nAny other provider works through **Server settings and login name**: an **Incoming server (IMAP)** and an **Outgoing server (SMTP)**, plus a **Login name** if your server does not sign in with the email address."
+    },
+    {
+      "h2": "Do you need an app password?",
+      "md": "For several providers, yes, and the connect form says so for the provider it detects. Google needs 2-Step Verification switched on and an app password rather than your normal password; on a company Google Workspace an administrator can switch app passwords off, so check with them first. Yahoo asks for an app password generated in your Yahoo account security settings, and iCloud for an app-specific password from your Apple account.\n\nWhen you press **Connect mailbox**, FineGuide signs in to the incoming server and checks the outgoing server before anything is saved, so a wrong password or a wrong server shows up on the spot with the reason, not days later as missing mail. If a password is changed later, the mailbox shows **Needs reconnecting** and **Reconnect** lets you enter the new one."
+    },
+    {
+      "h2": "How do mailboxes, departments and rules route email?",
+      "md": "Open a mailbox from **Mailboxes** to set its **Display name**, the sender name on replies, and whether new email is sent from it by default. Under **Where mail goes**, a manager picks the **Department** that new mail to this address lands in; only that department's people and the managers then see it. When you change the department, the app asks whether to move the conversations already open there too, or only new mail.\n\n**Rules** decide what happens to a new conversation before anybody opens it. A rule matches on the mailbox, on *From contains* and on *Subject contains*, and then can **Assign to** a person, **Route to department** and **Tag with** tags. Every matching rule runs from top to bottom: the first that assigns or routes wins, and tags add up. Examples from the app: mail from @bigclient.com goes to Ana and is tagged VIP, or anything with \"invoice\" in the subject goes to Billing. Replies to an existing thread keep their owner."
+    },
+    {
+      "h2": "How do templates and signatures save the team time?",
+      "md": "**Templates** are emails the team writes again and again, with the contact's and the deal's details filled in for each customer: a quote after someone asks for prices, or what to say when a delivery is late. You insert values such as the customer's name or the deal's value, say what to write when a value is empty, and see a preview filled in from a real deal. A template belongs to the whole team unless its author keeps it to themselves, and it is picked from **Templates** in the reply box or in a new email.\n\n**My signature** is each teammate's own, added under the replies and new email they write after a \"-- \" line, so the other side's mail client can fold it."
+    },
+    {
+      "h2": "What can workflows do with incoming email?",
+      "md": "In **Workflows**, the trigger **On email received** starts once per thread, on its first email, and hands the workflow the thread, its mailbox and the contact it is filed under. You can limit it to some mailboxes. From there the AI steps read the email:\n\n- **Classify** sorts the text into your own categories, each with its own lane;\n- **Summarize** writes a short summary of at most the number of words you choose;\n- **Extract** pulls named values out of the text, each as the type you declare, such as an order number, a quantity or a delivery date.\n\nAction steps then **Update the thread** (assign it, set its department or tag it), **Send email** (reply on the run's thread or write a new email), **Create task**, **Add a comment**, **Notify** a teammate or call another system with **HTTP request**. Ready templates show how: *Route a new email* sends key accounts straight to their owner marked Priority and sorts everyone else into Billing, Support or Sales; *Escalate an unanswered email* tells whoever has a thread when a day passes with no answer; *Orders by email* reads the order number, product, quantity and delivery date, puts a task on a Warehouse board due the day before delivery and replies that the order was received."
+    },
+    {
+      "h2": "Can other systems leave replies for a person to send?",
+      "md": "Yes. Through the REST API, an outside system can leave a reply on a thread as a draft. Nothing is sent: the draft shows in the Inbox with **Send**, **Edit** and **Discard** and under **Drafts**, and a person sends it as their own reply. The same API lists threads, adds notes and sets tags, which is how a helpdesk or an AI app connected over MCP can prepare work for your team."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Open Mailboxes",
+      "text": "In Inbox, under Configuration, open Mailboxes and press Add mailbox.",
+      "screen": "media/screens/shared-inbox.png"
+    },
+    {
+      "name": "Choose Connect a mailbox you already use",
+      "text": "Enter the email address, its password or app password, and optionally a display name."
+    },
+    {
+      "name": "Check the server settings if needed",
+      "text": "For an unknown provider, open Server settings and login name and enter the IMAP and SMTP servers."
+    },
+    {
+      "name": "Connect and test",
+      "text": "Press Connect mailbox. FineGuide tests receiving and sending before it saves the mailbox."
+    },
+    {
+      "name": "Route and automate",
+      "text": "Pick the mailbox's department, add Rules, and start a workflow On email received from a template such as Route a new email.",
+      "screen": "media/screens/workflow-templates.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I connect my Gmail to FineGuide?",
+      "a": "Yes. Turn on 2-Step Verification in your Google account, create an app password, and enter your Gmail address with that app password under Connect a mailbox. Google Workspace addresses on your own domain work the same way."
+    },
+    {
+      "q": "Will my replies still show in my normal mail app?",
+      "a": "Yes. A connected mailbox sends through your own account, so replies land in your Sent folder and you can keep using the mailbox as you do now."
+    },
+    {
+      "q": "Can different emails go to different teams automatically?",
+      "a": "Yes. Give each mailbox a department, and add Rules that route on the sender or the subject. For sorting by meaning, a workflow with the Classify step can file each new email under Billing, Support or Sales."
+    },
+    {
+      "q": "Does every email show up on the customer's CRM record?",
+      "a": "Mail arriving at a connected mailbox appears in the inbox and on the matching CRM profile, so the email history sits next to the contact's deals, chats and calls."
+    },
+    {
+      "q": "My mailbox says Needs reconnecting. What do I do?",
+      "a": "The password was refused, usually because it changed. Open the mailbox, choose Reconnect and enter the new password or app password."
+    }
+  ],
+  "related": [
+    "/ai-email-assistant/",
+    "/blog/ai-email-assistant-shared-inbox/",
+    "/blog/omnichannel-team-inbox/",
+    "/help-desk/",
+    "/automations/",
+    "/blog/workflow-automation-templates-sales-support/",
+    "/crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://support.google.com/accounts/answer/185833",
+      "title": "Google Account Help: Sign in with app passwords",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://support.google.com/mail/answer/7126229",
+      "title": "Gmail Help: Add Gmail to another email client",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://help.yahoo.com/kb/SLN15241.html",
+      "title": "Yahoo Help: Generate and manage 3rd-party app passwords",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://support.apple.com/en-us/102654",
+      "title": "Apple Support: Sign in to apps with your Apple Account using app-specific passwords",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/shared-inbox.png",
+    "media/screens/workflow-templates.png",
+    "media/screens/workflow-ai-extract-step.png"
+  ],
+  "facts_from_code": [
+    "locales/en/inbox-settings.json:2-25 (Mailboxes: mail appears in inbox and on matching CRM profile; health states)",
+    "locales/en/inbox-settings.json:27-52 (Add a mailbox: hosted vs Connect a mailbox you already use; Sent folder)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/inbox/mail-providers.ts:28-35 (Google preset, 2-step + app password, Workspace admin can switch off)",
+    "mail-providers.ts:65-92 (Yahoo, Zoho, iCloud presets and notes); :94-116 (unknown domain guessed as Google Workspace)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/inbox/mailbox-connect.service.ts:39-64 (verifyIncoming + verifyOutgoing before saving)",
+    "locales/en/inbox-settings.json:305-340 (connect form: Email address, Password, Display name, Login name, IMAP, SMTP, Connect mailbox, Testing the connection)",
+    "locales/en/inbox-settings.json:60-121 (mailbox page: display name, default sender, Reconnect, Where mail goes → Department, move open conversations)",
+    "locales/en/inbox-settings.json:122-184 (Rules: At mailbox, From contains, Subject contains; Assign, Route, Tag; order semantics; examples)",
+    "locales/en/inbox-settings.json:185-200 (My signature after '-- ' line); :201-304 (Templates with values, fallbacks, preview, team or only me)",
+    "locales/en/inbox.json:20-75 (views: Drafts, Snoozed, Pending, Resolved, Waiting on your team / customer)",
+    "locales/en/settings.json:124-125 (Email Thread Assigned, Mentioned in Email Note notifications)",
+    "locales/en/workflows-elements.json:161-170 (On email received: once per thread, mailboxes filter); :546 Update the thread; :632 Send email; :725-770 Classify, Summarize, Extract",
+    "ai-backoffice-api apps/backoffice-api/src/modules/workflow/templates/route-new-email.template.ts:20-23, escalate-unanswered-email.template.ts:21-24, orders-by-email.template.ts:19-22",
+    "ai-backoffice-api apps/backoffice-api/src/modules/rest-api/inbox/inbox.controller.ts:167-180 (REST drafts: nothing sent, person sends with Send/Edit/Discard)",
+    "NOT claimed: AI drafting/auto-sending replies — mailbox assistant removed 2026-12-03 (inbox/thread-collab.service.ts:376-381); Microsoft mailboxes — mail-providers.ts:37-61 marks Microsoft password sign-in unsupported"
+  ],
+  "updated": "2026-12-10"
+}

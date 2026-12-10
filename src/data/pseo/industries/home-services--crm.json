@@ -1,0 +1,161 @@
+{
+  "set": "industries",
+  "slug": "home-services/crm",
+  "lang": "en",
+  "title": "CRM for Home Services: Estimates, Dispatch and Follow-ups",
+  "description": "A CRM set up for plumbing, HVAC and electrical firms: repair and replacement pipelines, dispatch tasks, estimate follow-ups and lost reasons that teach.",
+  "h1": "CRM for home services companies",
+  "target_phrase": "crm for home services",
+  "answer": "A CRM for a home services company keeps two flows apart: quick repair jobs, run as tasks with an address and an arrival window, and larger replacement or installation sales, run as deals from estimate to install. Chats and calls write the job details onto the contact, open estimates get a follow-up task when they go quiet, and lost reasons show why quotes were not accepted.",
+  "takeaways": [
+    "Two pipelines: repairs move in hours, replacements and installs take weeks; give each its own stages.",
+    "Dispatch runs on task types with fields such as Arrival window and Job address, shown on the card.",
+    "Job details from chats and calls become contact fields through session variables.",
+    "The Stale deals template gives every quiet estimate an owner and a follow-up task.",
+    "Lost reasons such as Repaired instead of replaced explain the gap between estimates and sales."
+  ],
+  "sections": [
+    {
+      "h2": "What should a home services CRM tell the office every morning?",
+      "md": "A plumbing, heating, electrical or HVAC office runs on a few questions that a whiteboard and a job sheet cannot answer for long:\n\n- Which jobs are booked today, in which window, and which engineer has each one?\n- Which estimates went out more than a week ago and have not been accepted or refused?\n- Which customers had a new boiler or air conditioner fitted 11 months ago and are due their first service?\n- Who called twice about the same leak, and was the second visit free under our workmanship warranty?\n- How many replacement estimates did we lose last quarter, and why?\n- Which lead sources (van signs, search ads, the website chat, referrals from a builder) bring jobs that turn into installations?\n- Which landlords have several properties with us, and when are their yearly safety checks due?\n\nFineGuide's CRM keeps contacts, companies, deals and tasks, each with a timeline, files, and the chats and calls linked to it. The rest of this page is a working setup for a home services firm."
+    },
+    {
+      "h2": "How should repairs and replacements be split across pipelines?",
+      "md": "Repairs and replacements have different speeds and different people. A dripping tap is booked, done and invoiced in a day; a heat pump or a new consumer unit takes a survey, a written quote, sometimes finance and a permit, and an install date weeks away. Put them in separate pipelines (CRM → Deals → Create New Pipeline):\n\n| Pipeline | Stages |\n|---|---|\n| Replacements and installs | Enquiry → Survey booked → Quote sent → Accepted → Install booked → Installed |\n| Service plans | Offered → Signed up → Active |\n\nSmall repairs usually do not need a deal at all: they live as tasks (next section). Keep a deal only when there is a quote to win.\n\nUnder **CRM → Settings**:\n\n- **Deal types** (each with its own fields, asked for whenever a deal of that type is made): *Boiler or furnace replacement* (fuel, current system age, flue position); *AC or heat pump install* (property size, number of rooms); *Rewire or consumer unit* (property age, number of circuits); *Bathroom refit*.\n- **Lost reasons**, offered in this order when a deal is marked lost: Price, Chose another installer, Repaired instead of replaced, Finance not approved, Customer postponed, No reply after quote. \"Repaired instead of replaced\" matters: it tells you how often your own engineers talk customers out of the sale, which is sometimes right and sometimes a training issue.\n- **Lead sources**: Van or yard sign, Search ads, Website chat, Phone, Builder or letting agent referral, Repeat customer.\n- Give each stage a **Probability %** on the deal form so the Weighted forecast means something: a quote sent might be 30%, an accepted quote waiting for an install date 90%."
+    },
+    {
+      "h2": "How do dispatch tasks work for repair jobs?",
+      "md": "Repair visits are tasks. Under **CRM → Settings → Task types**, create a type for each kind of visit and give it the fields a dispatcher needs:\n\n- *Repair visit*: Arrival window (Morning, Afternoon, Evening), Job address, Access notes, Fault description.\n- *Survey for a quote*: Arrival window, Job address, Systems to look at.\n- *Annual service*: Arrival window, Job address, Appliance make and model.\n- *Warranty return*: original job date, what came back.\n\nTick **Show on card** for Arrival window and Job address, so the tasks board reads like a dispatch sheet. Assign each task to the engineer and set the deadline to the visit day; tasks with a deadline sync both ways with Google Calendar, so an engineer sees the day's jobs on their phone calendar and a move in the calendar moves the task.\n\nThe callback tasks your AI receptionist creates land on the default board with the caller's number and request. The dispatcher turns each into a *Repair visit* by setting the type, the engineer and the day."
+    },
+    {
+      "h2": "Which job details should come from chats and calls?",
+      "md": "Retyping an address from a call is where jobs go wrong. Let the assistant collect it. Under **Assistants → (your assistant) → Session Variables**, add:\n\n| Variable | Type | What to look for |\n|---|---|---|\n| job_type | One of a list | Repair, Replacement quote, Annual service, Safety check, Other |\n| urgency | One of a list | Emergency today, This week, Flexible |\n| job_address | Text | Full address with postcode or ZIP |\n| system_make | Text | Boiler, furnace or AC brand and model if the customer says it |\n| is_landlord | Yes or no | The customer says the property is rented out |\n\nSession variables are filled once a conversation ends. Under **CRM → Settings → Custom fields**, use \"Create or refresh contact fields from what your assistants collect\" to turn them into contact fields; they are then synced from the assistant and edited there. When the assistant collects leads, the contact is found by email, then by phone, or created, the values are written on it, and the conversation is linked; a follow-up task due in 24 hours is created when the conversation showed interest."
+    },
+    {
+      "h2": "Do in-home sales need a cancellation step in your process?",
+      "md": "Often, yes, and your CRM is where you keep track of it. In the United States, the FTC's Cooling-Off Rule covers certain sales made at the customer's home, including when the customer invites a salesperson to present there, for sales of 25 dollars or more. The buyer has until midnight of the third business day after the sale to cancel for a full refund, and the seller must tell them about this right at the time of sale and give two copies of a cancellation form. The FTC also says sales made because the customer asked the seller to visit for repair or maintenance are not covered, though other items bought beyond that request are, and sales made to meet an emergency are not covered (FTC, read 10 December 2026).\n\nThat maps neatly onto the two pipelines: a repair the customer called you for is usually outside the rule, while a replacement boiler or heat pump sold at the kitchen table after a survey usually sits inside it. A practical setup:\n\n- add a Yes or no field \"Sold in the home\" to the replacement deal types;\n- when such a deal is marked won, add a task \"Cancellation window ends\" due on the day the window closes, and book the install after it;\n- attach the signed cancellation form to the deal as a file.\n\nCheck the rules that apply in your own state or country, including any longer local window, with your adviser; this is not legal advice."
+    },
+    {
+      "h2": "Which workflows should run on the records?",
+      "md": "Three workflows cover most of a home services office. Start each from **Workflows → Templates → Use this template**, which makes a draft copy.\n\n**1. Stale deals, weekday mornings.** At 9:00 on weekdays it finds open deals that have sat in their stage for more than 7 days with no open task, gives each deal's owner a follow-up task due tomorrow, and tells the sales manager how many there were. For home services, change 7 days to 5: a quote for a broken boiler in November goes cold fast. Change the sales manager from the account owner to your sales lead.\n\n**2. Deal won.** When a deal is marked won, it makes three tasks for the owner (kickoff tomorrow, setup in 3 days, check-in in 14 days), tags the company \"Customer\" and emails the contact a welcome. Rename the tasks to *Order equipment*, *Install* and *Check-in call after the install*, and read the welcome email text before turning it on. The template's first step sends the deal to a billing system: point it at yours, with your key saved under Workflow secrets as \"billing_key\", or remove it if you invoice from CRM → Invoices.\n\n**3. A first-service reminder, built by hand.** **On a record changing** (Which record: A deal; Which field: status; Only when it becomes: WON) → **If / else** on the deal type being a replacement → **Create task** *Annual service* for the office, with **Due** set to In 11 months, **Type of task** Annual service, linked to the contact and the deal. Customers who buy a heat pump from you are far more likely to book its service with you if you call first.\n\nRun each one in **Tests** before turning it on: tests run the steps on a real record without writing anything."
+    },
+    {
+      "h2": "How are the follow-up calls on open estimates scored?",
+      "md": "The calls that decide most replacement sales are the follow-ups after a quote. Score them in **Voice QA → Departments → (Sales) → Scoring → Rules**, Weighted, with the rules in the table below in a category \"Quote follow-ups\" scored **Only on calls it applies to**, type Outgoing. Add an **Outcome** \"Quote accepted\" with the choices Accepted, Booked a second visit, Thinking it over, Declined, and use the same reasons as your lost reasons, so **Reports → Progress → Why calls were not Quote accepted** reads in the same words as the CRM dashboard. Each CRM contact's calls show their Voice QA score on the contact.\n\nFor booking calls on the office line, use the [home services booking scorecard](/templates/voice-qa-scorecard/home-services-booking/); for the call itself, the [open quote follow-up script](/templates/call-script/open-quote-follow-up/) works as an AI campaign."
+    },
+    {
+      "h2": "Which numbers should the owner watch, and where?",
+      "md": "- **Win rate** and **Avg. days to win** on the **CRM Dashboard**, filtered to the replacements pipeline. A rising time to win in winter usually means surveys are booked too far out.\n- **Why deals were lost**: if \"Repaired instead of replaced\" grows, read a sample of those deals before you decide whether it is good service or a missed sale.\n- **New deals by source**: which marketing produces installs, not just calls.\n- **Weighted forecast** and **Open pipeline**: how much install work is coming, for planning engineers and stock.\n- **Deals needing attention**: the dashboard's list of deals that need a look.\n- **Open tasks per engineer** on **CRM → Tasks**: a board that grows every day means dispatch is overbooking."
+    },
+    {
+      "h2": "What does a week in the office look like with this setup? An example",
+      "md": "An illustration, not a real firm's data. A six-engineer heating and air conditioning company in October:\n\n- **Monday 9:00**: the Stale deals workflow finds 8 replacement quotes with no activity for 5 days. Each salesperson gets follow-up tasks due Tuesday; the sales lead gets one notification with the count.\n- **Monday**: 23 repair visits on the tasks board, each card showing the arrival window and address. Two engineers move jobs in Google Calendar when a part is late; the board follows.\n- **Tuesday**: four of the eight quotes are chased. One customer accepts, one wants a second visit to look at radiators, two decline: one marked lost with \"Chose another installer\", one with \"Repaired instead of replaced\".\n- **Wednesday**: the accepted heat pump deal is marked won; the Deal won workflow creates the order, install and check-in tasks. Because it was sold at the kitchen table, the \"Cancellation window ends\" task is due Saturday and the install is booked for the week after.\n- **Friday**: the owner opens the CRM Dashboard. Win rate on replacements is steady, but three of five lost deals this month cite Finance not approved, so next week's quotes go out with the finance options explained on the first page."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for quote follow-up calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Names the quote",
+        "Agent says which quote they are calling about: the job, the date of the survey and the total",
+        "10"
+      ],
+      [
+        "Asks what is holding the decision",
+        "Agent asks an open question about what the customer still needs to decide",
+        "20"
+      ],
+      [
+        "Answers the real objection",
+        "Agent responds to the stated concern (price, timing, a second opinion) with facts from the quote",
+        "20"
+      ],
+      [
+        "Explains options without pressure",
+        "Agent mentions alternatives (repair, a different system, payment options) and does not invent a deadline",
+        "15"
+      ],
+      [
+        "Offers a concrete next step",
+        "Agent offers an install date, a second visit or a revised quote with a date",
+        "20"
+      ],
+      [
+        "Respects a no",
+        "When the customer declines or asks not to be called, agent accepts it and records the reason",
+        "10"
+      ],
+      [
+        "Recaps",
+        "Agent repeats what was agreed and when the customer will hear next",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Should every repair job be a deal?",
+      "a": "Usually not. A repair is faster as a task with a type, an arrival window and an engineer. Keep deals for quotes you have to win, such as replacements, installs and service plans."
+    },
+    {
+      "q": "Can engineers see their jobs on their phones?",
+      "a": "Yes. Tasks with a deadline sync both ways with Google Calendar, so the day's visits show in the engineer's calendar, and moving one there moves the task."
+    },
+    {
+      "q": "How do details from a phone call get into the CRM?",
+      "a": "The AI receptionist's callback task carries the caller's number and request. In chats, session variables such as job_type and job_address are filled when the conversation ends and can become contact fields under CRM → Settings → Custom fields."
+    },
+    {
+      "q": "Can we see which marketing brings installations?",
+      "a": "Set a lead source on each deal. The CRM Dashboard shows new deals by source, and won revenue and win rate show which sources turn into installs."
+    },
+    {
+      "q": "Does it connect to our accounting or job software?",
+      "a": "Through workflows: an HTTP request step can send a won deal to any system with an API (the Deal won template starts with one), and n8n, managed or your own, connects many more."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/home-services/ai-receptionist/",
+    "/templates/call-script/open-quote-follow-up/",
+    "/templates/voice-qa-scorecard/home-services-booking/",
+    "/blog/workflow-automation-templates-sales-support/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://consumer.ftc.gov/articles/buyers-remorse-ftcs-cooling-rule-may-help",
+      "title": "Buyer's Remorse: The FTC's Cooling-Off Rule May Help - FTC Consumer Advice",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-tasks-board.png",
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm.json nav.*; FEAT CRM with AI: contacts, companies, deals, tasks each with timeline, files, linked chats and calls",
+    "FE locales/en/crm-pipelines.json selector.create 'Create New Pipeline'; create.stages; form.fields.probability 'Probability %'; kanban.column.totalsTitle weighted",
+    "FE locales/en/crm-settings.json dealTypes.hint, typeFields.description: fields asked for whenever a deal/task of this type is made; taskTypes.hint",
+    "FE locales/en/crm-settings.json lostReasons.description / leadSources.description: offered in the picker, in this order",
+    "FE locales/en/crm-settings.json fieldForm.showOnCard.*: Show this field's value on each task's card on the board",
+    "FEAT / CLIN CalendarPage: two-way Google Calendar sync of tasks with a deadline",
+    "CLIN: API modules/voice/voice.service.ts createCallbackTask: callback task on the default CRM board",
+    "FE locales/en/agents-variables.json: types Text, One of a list, Yes or no; filled once a conversation ends; FE locales/en/crm-settings.json customFields.sync.title, fieldRow.assistantBadge",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked, follow-up task due in 24 hours",
+    "API modules/workflow/templates/stale-deals-weekday-mornings.template.ts: 9:00 weekdays, more than 7 days in stage, no open task, task due tomorrow, notify account owner",
+    "API modules/workflow/templates/deal-won.template.ts: billing HTTP request with billing_key secret, kickoff tomorrow / setup in 3 days / check-in in 14 days, company tagged Customer, welcome email",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.* (Which record, Which field, Only when it becomes), If / else, Create task (Due, Link to contact, Link to deal); HTTP request step",
+    "API templates stickyNotes: Tests run steps on a real record without writing anything",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*; voiceqa-reports.json missed.*: Why calls were not <outcome>; FEAT each CRM contact's calls show their Voice QA score",
+    "FE screen crm-dashboard.png: Won revenue, Open pipeline, Weighted forecast, Win rate, Avg. days to win, New deals by source, Why deals were lost, Deals needing attention",
+    "FE locales/en/crm.json nav.invoices: CRM -> Invoices; FEAT n8n managed or your own"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,158 @@
+{
+  "set": "industries",
+  "slug": "restaurants/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Restaurants: Calls During Service",
+  "description": "How an AI receptionist answers restaurant calls during service: hours, menu, delivery areas, group bookings as tasks, and allergy questions put to staff.",
+  "h1": "AI receptionist for restaurants",
+  "target_phrase": "ai receptionist for restaurants",
+  "answer": "An AI receptionist for a restaurant picks up the phone when the floor is too busy to: it answers opening hours, directions, menu, delivery areas and walk-in questions from facts you load, transfers table bookings to the host stand during team hours, and takes group bookings and evening calls as callback tasks. Allergy questions always go to a member of staff; it only repeats the allergen information you wrote.",
+  "takeaways": [
+    "Information calls (hours, parking, menu, delivery zones, walk-ins) are answered from facts you load.",
+    "Table bookings are put through to the host stand during team hours, or taken as callback tasks.",
+    "Allergy questions go to staff; the assistant never says a dish is safe for someone.",
+    "Each site's number can ring its own assistant through Telephony → Number Routing.",
+    "Your team's callbacks on group bookings are scored in Voice QA."
+  ],
+  "sections": [
+    {
+      "h2": "What do people ask when they ring a restaurant?",
+      "md": "The phone at a restaurant rings hardest exactly when nobody can answer it: 12:15 and 19:30, when the host is seating a table and the floor manager is carrying plates. A week of calls usually looks like this:\n\n- \"Are you open on Monday? And until what time does the kitchen take orders?\"\n- \"Have you got a table for four at eight tonight?\"\n- \"We're a group of 14 for a birthday on the 20th. Can you do that?\"\n- \"Is there a set menu for groups, and do you take a deposit?\"\n- \"Do you have vegan or gluten-free options?\"\n- \"My daughter has a severe nut allergy. Is the curry safe for her?\"\n- \"Do you deliver to [district]? What's the minimum order?\"\n- \"I ordered 40 minutes ago and nothing has arrived.\"\n- \"Can I bring my own cake? Is there a charge?\"\n- \"Is there parking, or a step-free entrance for a wheelchair?\"\n- \"Do you take walk-ins at lunch?\"\n- \"Can I buy a gift voucher by phone?\"\n\nHalf of these are information the restaurant already has in writing: hours, address, menu, delivery zones, corkage and cake rules. A quarter are booking requests, which need a decision from whoever holds the reservation book. The rest (allergies, missing deliveries, complaints) need a person. An AI receptionist takes the information calls off the floor and makes sure the rest reach the right person, with the details written down."
+    },
+    {
+      "h2": "Which calls does the assistant answer, and which go to staff?",
+      "md": "**It answers** from what you load: your website under **Learning Context → Websites**, the current menus as PDFs under **Documents**, and short spoken answers under **Questions and answers**. Hours, the last kitchen order, parking, accessibility, children's menus, corkage, delivery zones and minimum order, private dining capacity: all of it is said the same way on every call.\n\n**Table bookings go to the host stand.** On the **Voice** page, choose **Transfer the call to your team**, enter the **Team number** (the host stand's phone, with its country code) and set **When** to **Only during team hours**. Set the team hours to the times someone is actually at the stand, for example 11:00–15:00 and 17:00–22:30. Tick **Also take callback requests**: outside those hours, the assistant takes the caller's request, the date, the time, the number of guests and their phone number as a task in your CRM. Callers who ask for a person are put through the same way.\n\n**Allergy questions always go to a person.** Write it into **Voice → Call settings → Instructions for calls**, which are used instead of the Persona instructions on calls:\n\n> You may read out the allergens listed for a dish in our allergen information, word for word. Never say that a dish is safe, suitable or free from an allergen, and never guess about ingredients, cooking oil or cross-contact. If a caller mentions an allergy or intolerance, transfer the call to the team. If the team is not available, take a callback request and say that a member of staff will call back before they order or visit.\n\n**Delivery problems and complaints** (a late order, a wrong dish, a refund) are reasons to transfer too. Put them in the same instructions, so the caller reaches the manager instead of hearing the delivery-zone answer again."
+    },
+    {
+      "h2": "What do food information rules say about phone orders?",
+      "md": "Allergen information is a legal duty for food businesses in many countries, and it applies to orders taken by phone. In the UK, the Food Standards Agency's allergen guidance for food businesses says that when food is sold online or by phone through distance selling, allergen information must be provided at two stages: before the purchase of the food is completed, and when the food is delivered. For food that is not prepacked, the same guidance says the information can be given verbally, together with a clearly visible written notice explaining how customers can get it (Food Standards Agency guidance on GOV.UK, read 10 December 2026).\n\nThat is why the assistant above hands allergy questions to staff instead of answering them: the person who knows today's kitchen, today's supplier and today's fryer is on your team. Check the rules for your own country, write your restaurant's allergen information in one document, load that document, and keep it current when the menu changes."
+    },
+    {
+      "h2": "How do you set up the Voice page for a restaurant?",
+      "md": "On **Assistants → (your assistant) → Voice**:\n\n1. **Answer voice calls**: on. **Phone numbers** shows the numbers that ring this assistant. A group with several sites assigns each site's number in **Telephony → Number Routing**, either to one shared assistant or to one assistant per site with its own menu and hours.\n2. **Voice and languages**: a warm voice, and the languages your guests speak. It answers in the language the caller speaks, which helps in city-centre and tourist locations.\n3. **Greeting**: \"Thanks for calling [Restaurant] in [district]. I can help with opening hours, the menu, delivery and bookings. If you have a food allergy question, say so and I'll get a member of staff.\"\n4. **Greet returning callers by name**: on. It works for regulars whose number is saved in Contacts.\n5. **Answering hours**: **Always** suits most restaurants, because calls about tomorrow's booking arrive at 23:00. If you only want help during service, choose **On a schedule** and set **Outside these hours** to **Play a message, then take a callback request**.\n6. **Longest call**: about four minutes; a call about hours or parking takes under one.\n\nCalls reach FineGuide over Twilio or your own SIP trunk, so the restaurant keeps its listed number."
+    },
+    {
+      "h2": "Which questions and answers should a restaurant load for calls?",
+      "md": "Add these under **Learning Context → Questions and answers** (Add a question → Question, Answer). Keep them short: they are spoken. Replace everything in [brackets].\n\n1. **Q:** What time does the kitchen close? **A:** We're open until [23:00]; the kitchen takes last orders at [22:00], and [21:00] on Sundays.\n2. **Q:** Do you take walk-ins? **A:** [Yes, at lunch we keep most tables for walk-ins. In the evening we recommend booking, especially Thursday to Saturday.]\n3. **Q:** Can I bring my own birthday cake? **A:** [Yes. We charge [amount] per person for plating and candles.] Please tell us when you book.\n4. **Q:** Do you deliver to my area? **A:** We deliver within [3 km] of the restaurant, including [districts]. The minimum order is [amount] and delivery takes about [40] minutes.\n5. **Q:** Is there parking? **A:** [The [name] car park is two minutes away; it is free after 18:00.]\n6. **Q:** Can I come in with a wheelchair or a pram? **A:** [The entrance is step-free and there is an accessible toilet on the ground floor.]\n7. **Q:** Do you have a private room? **A:** [Our upstairs room seats up to [24] people. For groups we offer set menus and ask for a deposit; our events team calls you back with the details.]\n8. **Q:** Can I buy a gift voucher? **A:** Vouchers are sold [on our website / at the restaurant] in any amount from [amount] and are valid for [12] months.\n\nThe chat and WhatsApp version, with persona text and session variables, is in the [restaurant assistant starter](/templates/assistant-starter/restaurant/)."
+    },
+    {
+      "h2": "How should callbacks on group bookings be scored?",
+      "md": "Large parties and private events carry the most money and the most risk of a no-show, and they are usually arranged on a callback. Score those calls. In **Voice QA → Departments**, add a department such as \"Reservations\" with **Weighted Scoring**. Under **Scoring → Rules**, add a custom category \"Group and event bookings\" with \"What it covers\": \"A call about a booking for [8] or more people, a private room or an event\", scored **Only on calls it applies to**, with the rules in the table below. A rule that does not apply to a call is left out, never counted as zero.\n\nAdd **Call data**: \"Party size\" (Number), \"Deposit agreed\" (Yes or no) and \"Dietary needs mentioned\" (Yes or no). Phone orders taken by your staff need a different set of rules; they are in the [restaurant phone order scorecard](/templates/voice-qa-scorecard/restaurant-phone-orders/)."
+    },
+    {
+      "h2": "Which workflow gets each callback to the right person?",
+      "md": "Each callback the assistant takes is a task in your CRM. A workflow sorts them, so the events manager is not reading delivery complaints. In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A task; Fire when the record is created)\n- → **Classify** the task's notes into Group or event, Allergy question, Delivery problem, Table booking (anything else takes the Other lane)\n- → **Group or event**: **Notify** the events manager, then **Create deal** for the event with the date and party size, so it shows on your deals board\n- → **Allergy question**: **Notify** the duty manager at once, so the guest is called back before they order\n- → **Delivery problem**: **Notify** the shift manager\n- → **Table booking**: leave it on the front-of-house board for the host to call back\n\nIf your phone system records the team's calls, add the template **Call summary on the contact** (Workflows → Templates → Use this template): on call transcribed it writes an 80-word summary on the guest's contact and makes a task due on the day a callback was promised. Run both from **Tests** first; a test runs the steps on a real record without writing anything."
+    },
+    {
+      "h2": "Which numbers tell you the receptionist is helping?",
+      "md": "- **Calls answered during service**: compare the time of the conversations on the assistant's **Analytics** page with your service hours.\n- **What callers want**: the intents on **Analytics**. A rise in delivery-zone questions may mean your listing on a delivery platform shows the wrong area.\n- **Callback tasks by type and how fast they are closed**: **CRM → Tasks**. Allergy callbacks should close within the hour.\n- **Group bookings won**: event deals on **CRM → Deals** and the **Won revenue** on the **CRM Dashboard**.\n- **Quality of group-booking calls**: the average score and the weakest rule in **Voice QA → Reports → Rules**, and \"Deposit agreed\" over time under **Reports → Progress**."
+    },
+    {
+      "h2": "What does a Friday look like with an AI receptionist?",
+      "md": "An illustration, not data from a real restaurant. A 70-cover bistro with delivery, one Friday:\n\n- **10:00–11:00**: 9 calls before opening. Five ask about hours and parking, two about delivery to a suburb (one is inside the zone, one is not). Two want a table tonight: the host stand opens at 11:00, so both become callback tasks with date, time and party size.\n- **12:00–14:00**: 16 calls during lunch. The assistant answers eleven itself. Four booking calls are transferred to the host stand. One caller asks whether the risotto contains nuts for a child with an allergy; the assistant reads the allergens listed for the dish, then transfers the call to the manager.\n- **15:30**: a caller wants a private room for 22 on a Saturday next month. The task is classified as Group or event; the events manager gets a notification and a new deal appears on the deals board.\n- **19:00–21:30**: 21 calls in service. Most are \"are you still serving\" and delivery-time questions. One delivery is late; the call is transferred to the shift manager.\n- **Monday**: Voice QA has scored the events manager's callback; the deposit was agreed, but dietary needs were not asked, and the coaching note says so."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for callbacks on group and event bookings (category scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms date, time and party size",
+        "Agent repeats the date, arrival time and number of guests back to the caller",
+        "15"
+      ],
+      [
+        "Explains the group terms",
+        "Agent explains the set menu or minimum spend and the time the table is held for",
+        "15"
+      ],
+      [
+        "Asks about dietary needs and allergies",
+        "Agent asks whether anyone in the group has allergies or dietary needs and says the kitchen will be told",
+        "25"
+      ],
+      [
+        "Explains the deposit and cancellation terms",
+        "Agent states the deposit, when it is due and the cancellation notice",
+        "20"
+      ],
+      [
+        "Offers an alternative when full",
+        "When the requested slot is full, agent offers another date, time or room",
+        "10"
+      ],
+      [
+        "Takes a contact for the day",
+        "Agent takes a mobile number for the organiser for the day of the booking",
+        "10"
+      ],
+      [
+        "Says what happens next",
+        "Agent says how the booking will be confirmed in writing",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the assistant take table bookings itself?",
+      "a": "On calls, the assistant puts booking callers through to your host stand during team hours and takes the request as a callback task outside them. In web chat and WhatsApp, an assistant action can check free tables in your booking system when it has an API."
+    },
+    {
+      "q": "What does it say when someone asks about a food allergy?",
+      "a": "It can read out the allergens you have listed for a dish, word for word, but it never says a dish is safe. Your Instructions for calls tell it to transfer the caller to staff, or to take a callback request when nobody is available."
+    },
+    {
+      "q": "We have three restaurants. Do we need three assistants?",
+      "a": "Not necessarily. Telephony → Number Routing sends each number to the assistant you choose. Use one assistant when menus and hours are shared, or one per site when they differ."
+    },
+    {
+      "q": "Will guests from abroad be understood?",
+      "a": "Add the languages on the Voice page. The assistant answers in the language the caller speaks, and AI phone calls work in 14 languages."
+    },
+    {
+      "q": "Can we keep our listed phone number?",
+      "a": "Yes. Calls arrive over your Twilio account or your own SIP trunk, so the number on your website and your listings stays the same."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/templates/assistant-starter/restaurant/",
+    "/templates/voice-qa-scorecard/restaurant-phone-orders/",
+    "/industries/restaurants/whatsapp-assistant/",
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/blog/connect-ai-voice-agent-sip-pbx/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/allergen-guidance-for-food-businesses/allergen-guidance-for-food-businesses",
+      "title": "Allergen guidance for food businesses - Food Standards Agency (GOV.UK)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json handoff.*: Transfer the call to your team, Team number (country code), When: Only during team hours, Also take callback requests (task in your CRM)",
+    "FE locales/en/agents-voice.json callSettings.*: Instructions for calls used instead of the Persona instructions on calls; Longest call",
+    "FE locales/en/agents-voice.json sound.*: Voice, Languages (answers in the language the caller speaks), Greeting, Greet returning callers by name (number saved in Contacts)",
+    "FE locales/en/agents-voice.json answering.*: Always / On a schedule; Play a message, then take a callback request",
+    "FE locales/en/agents-voice.json numbers.*; FE locales/en/telephony.json routing.*: numbers assigned in Telephony, Number Routing to the assistant you choose; Twilio or SIP",
+    "BRIEF 0: on calls describe callback request / task, actions confirmed for chat channels",
+    "FE locales/en/agents-context.json: Websites, Documents (PDF), Questions and answers, Add a question",
+    "CLIN: API modules/voice/voice.service.ts createCallbackTask: callback task with phone, name, request",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.* (Number, Yes or no): Weighted, Only on calls it applies to, left out never zero",
+    "FE locales/en/workflows-elements.json: On a record changing (A task, Fire when the record is created), Classify (categories, Other lane), Notify, Create deal",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, 80-word summary on the contact, task due on callback date",
+    "FEAT; CLIN: AI phone calls in 14 languages",
+    "screen crm-dashboard.png: Won revenue; FEAT: Analytics intents",
+    "FE locales/en/voiceqa-reports.json: Reports Rules, Progress"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,158 @@
+{
+  "set": "industries",
+  "slug": "telecom/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Telecom: Outage Peaks and Callbacks",
+  "description": "An AI phone assistant for telecom operators and resellers: outage-day call peaks, roaming and bill questions, lost phones put through to a person at once.",
+  "h1": "AI receptionist for telecom operators",
+  "target_phrase": "ai receptionist for telecom",
+  "answer": "An AI receptionist for a telecom operator answers every customer-line call, answers coverage, roaming, porting and billing questions from what you load, and reads out the current outage notice on busy days. Lost or stolen phones, SIM requests and disputes are transferred to your team number; outside team hours they become callback tasks in your CRM. Each number can go to its own assistant through Number Routing.",
+  "takeaways": [
+    "Outage days: update one question and answer and every caller hears the same status at once.",
+    "Lost phones, SIM requests and fraud are transferred to a person; the assistant never changes an account.",
+    "Separate numbers for consumers, businesses and resellers each go to their own assistant.",
+    "Callback tasks carry the caller's number and request, so agents do not start from zero.",
+    "Agents' callbacks are scored in Voice QA so the promise made by the assistant is kept."
+  ],
+  "sections": [
+    {
+      "h2": "Why do telecom phone lines need an AI receptionist most on outage days?",
+      "md": "Because the call curve of an operator is not smooth. On a normal day the customer line carries bill questions, upgrades and router problems. When a mast or a fibre link goes down, thousands of customers in one area ring within the hour, all with the same question, and the queue for everyone else, including the customer whose phone was just stolen, grows behind them.\n\nAn AI receptionist answers each of those calls at once. Load the outage status as an exact answer under **Learning Context → Questions and answers**, for example \"Is there an outage in [town]?\" with the area, the cause in plain words and the expected fix time. Edit that answer as the incident moves on, and every caller hears the latest version. Your status page can also be loaded under **Learning Context → Websites**, which crawls sub-pages and keeps them in sync. Most outage callers hang up satisfied in under a minute, and your people stay free for the calls that need them."
+    },
+    {
+      "h2": "What do callers ask a telecom operator's phone line?",
+      "md": "- \"My internet has been down since this morning. Is it a problem in my area?\"\n- \"I've been charged for roaming in Switzerland. Isn't that in Europe?\"\n- \"I'm switching to you. How do I bring my number?\"\n- \"My phone was stolen an hour ago. Can you block the SIM?\"\n- \"I want a new SIM for my existing number. I'm abroad.\"\n- \"When does my contract finish, and can I upgrade early?\"\n- \"Why has my monthly price gone up?\"\n- \"The engineer didn't turn up today. What happened?\"\n- \"My mum is in hospital; can I manage her account?\"\n- \"I run a shop with six lines. Who do I talk to about a business account?\"\n- \"What are your opening hours in the [city] store?\"\n\nThe first group is information the assistant gives from your loaded facts. The middle group, stolen phones, SIM requests on an existing number and account access for someone else, must reach a person who can verify the caller."
+    },
+    {
+      "h2": "Which calls go straight to a person, and how is that set up?",
+      "md": "Write the boundary into **Voice → Call settings → Instructions for calls**, which are used instead of the Persona instructions while the assistant is on a call:\n\n> You never change an account, a SIM, a number transfer, a payment method or a contract, and you never confirm account details. If the caller reports a lost or stolen phone, asks for a new SIM or eSIM on an existing number, mentions fraud or a charge they did not make, asks to act for another account holder, or wants to cancel, transfer the call to the team. If the team is not available, take a callback request, and for a lost or stolen phone also give the 24-hour number [number].\n\nThen, under **Transfer to a person**, choose **Transfer the call to your team**, enter the **Team number** with its country code and set **When** to **Only during team hours**. Tick **Also take callback requests** so out-of-hours requests become callback tasks in your CRM with the caller's number, name and request.\n\nThe reason for drawing the line here is SIM swap fraud: a convincing caller who gets a number moved to their own SIM receives the victim's calls and security codes. In the United States, the FCC's November 2023 rules require wireless providers to authenticate customers before redirecting a phone number to a new device or provider, and to notify customers right away of SIM change and port-out requests (FCC, read 10 December 2026). Keep verification with trained staff and the systems built for it."
+    },
+    {
+      "h2": "How do you set up the Voice page and numbers for an operator?",
+      "md": "1. **Telephony → Number Routing**: each number goes to the assistant you choose. A common split is the consumer care line on one assistant, the business line on a second assistant with its own Persona and instructions, and the lost-or-stolen line on a third assistant whose instructions transfer every call to the team at once.\n2. **Assistants → (assistant) → Voice**: turn on **Answer voice calls**. Pick a voice and the languages your customers speak; it answers in the language the caller speaks. Turn on **Greet returning callers by name**, which works when the number is saved in Contacts.\n3. **Greeting**: \"You're through to [Operator] customer care. If your phone was lost or stolen, say 'stolen' and I'll connect you. Otherwise, how can I help?\"\n4. **Answering hours**: **Always**. If the assistant should cover only nights and weekends, choose **On a schedule** and set **Outside these hours** to **Forward to another number** so daytime calls ring your queue.\n5. **Longest call**: a few minutes is enough for status and billing answers.\n\nCalls arrive over Twilio or your own SIP trunk, so existing numbers stay as they are."
+    },
+    {
+      "h2": "Which questions and answers should an operator load for the phone?",
+      "md": "Spoken answers must be short. Add these under **Learning Context → Questions and answers** and replace the [brackets].\n\n1. **Q:** Is there an outage near me? **A:** [Today we have a fault affecting broadband in [area], caused by [cause]. Engineers expect it fixed by [time]. You don't need to report it.] / [We have no known faults right now. I can take a callback request for a technician.]\n2. **Q:** Which countries are included in roaming? **A:** On [plans], your allowance works in [zone]. [Country] is [in / not in] that zone. Add [add-on] before you travel.\n3. **Q:** How do I bring my number from another network? **A:** Get your [porting code] from your current provider, then give it to us when you order. The move usually completes within [one working day].\n4. **Q:** Why did my price go up? **A:** Your plan has a yearly change on [month] of [rule]. It is in your contract terms under [section].\n5. **Q:** When does my contract end? **A:** I can't see your account on this call. Our team can tell you, and our app shows it under [path]. Shall I take a callback request?\n6. **Q:** Where is your nearest shop? **A:** [Store list with opening hours].\n7. **Q:** Do you have business plans? **A:** Yes, from [X] lines. I can take your name and number for our business team.\n\nWhen the incident ends, change answer 1 back to the no-fault version straight away."
+    },
+    {
+      "h2": "How should agents' callbacks be scored?",
+      "md": "The assistant promises a callback; your agents keep that promise. Score those calls in Voice QA so the promise means something. Add a department \"Callbacks\" under **Voice QA → Departments → Add Department** with **Weighted Scoring**, and enter the rules in the table below. Calls from field engineers and internal lines go under **Settings → Excluded numbers** so they are never scored.\n\nAdd call data \"request_type\" (One of a list: Fault, Billing, Upgrade, Leaving, Account access, Other) and \"resolved_on_callback\" (Yes or no). Make \"Resolved on the callback\" the department's **Outcome** (Yes or No), and a **Needs attention** tab lists the day's callbacks where it is not a success. For the operator's main service desks, see [telecom call scoring](/industries/telecom/call-scoring/)."
+    },
+    {
+      "h2": "Which workflow routes callback tasks to the right team?",
+      "md": "Callback tasks from the Voice page land on your default CRM board. A workflow can send each one to the right desk. In **Workflows → Yours → New workflow**:\n\n- Trigger **On a record changing** (Which record: task; **Fire when the record is created**).\n- **Classify** the task's notes into Fault, Billing, Upgrade and Leaving; anything else takes the Other lane.\n- Fault: **Add or remove tags** \"fault\" and **Notify** the technical support lead.\n- Upgrade and Leaving: **Create deal** linked to the contact and **Notify** the retention team, because a customer asking about their contract end is worth a call within the hour.\n- Billing: **Notify** the billing desk.\n\nRun it from **Tests** on a real task first; a test writes nothing. Pair it with the template **Call summary on the contact**, which writes a short summary of each transcribed agent call on the customer's contact."
+    },
+    {
+      "h2": "Which numbers show the receptionist is working?",
+      "md": "- **Calls answered by the assistant on an outage day** compared with callback tasks created: if callers still ask for callbacks, the outage answer is not clear enough. Intents and sentiment are on the assistant's **Analytics** page.\n- **Callback tasks created and closed** per day: **CRM → Tasks**.\n- **Callback score and resolved_on_callback**: **Voice QA → Reports → Progress** and **Rules**.\n- **Retention deals from callbacks** and how many were won: **CRM → Dashboard**, Win rate and Why deals were lost."
+    },
+    {
+      "h2": "What does an outage day look like with an AI receptionist?",
+      "md": "An illustration, not data from a real operator. A fixed-line and mobile provider, Tuesday:\n\n- **06:40**: a fibre fault cuts broadband for several streets. At 07:05 the duty manager edits the outage answer with the area and \"fixed by 13:00\".\n- **07:00–10:00**: 900 calls, most about the outage. The assistant answers each from the updated answer; about one in ten asks for a callback anyway.\n- **08:15**: a caller says their phone was stolen on the train. The assistant transfers at once to the team number; the agent verifies the caller and blocks the SIM.\n- **11:00**: a caller asks to act for her father's account. The instructions treat that as account access, so it becomes a callback task for the account team.\n- **13:10**: the fault is fixed; the answer goes back to \"no known faults\".\n- **Next day**: Voice QA has scored the agents' callbacks; the retention team works the deals the workflow created."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for agents' callbacks on assistant-created tasks (Weighted, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Calls back within the promised time",
+        "Agent calls on the day or in the slot the assistant promised and says so",
+        "15"
+      ],
+      [
+        "Introduces self and the operator",
+        "Agent gives their name, the operator's name and why they are calling",
+        "5"
+      ],
+      [
+        "Verifies before account details",
+        "Agent completes verification before discussing or changing anything on the account",
+        "25"
+      ],
+      [
+        "Uses the logged request",
+        "Agent refers to what the caller asked for and does not make them repeat it all",
+        "15"
+      ],
+      [
+        "Resolves or gives a dated next step",
+        "The request is resolved, or the agent gives a date and who will act",
+        "20"
+      ],
+      [
+        "Checks the outage status where relevant",
+        "On fault callbacks, agent checks for a known outage before troubleshooting",
+        "10"
+      ],
+      [
+        "Gives a reference number",
+        "Agent gives a case or reference number before ending the call",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the assistant look up a customer's account on a call?",
+      "a": "On calls, the assistant answers from what you load and takes requests as callback tasks; account questions go to your team. In web chat, an assistant action can check status in your systems when they have an API."
+    },
+    {
+      "q": "What happens to a stolen-phone call at 3 a.m.?",
+      "a": "Your instructions for calls give the 24-hour number for lost and stolen phones and take a callback request. You can also give lost and stolen phones their own number in Number Routing, on an assistant that transfers every call to your team."
+    },
+    {
+      "q": "Can business customers get a different assistant?",
+      "a": "Yes. Telephony → Number Routing sends each number to the assistant you choose, so the business line can have its own Persona, greeting and instructions."
+    },
+    {
+      "q": "Does it speak the languages our customers use?",
+      "a": "AI phone calls work in 14 languages, and the assistant answers in the language the caller speaks."
+    },
+    {
+      "q": "How quickly can we change what callers hear during an incident?",
+      "a": "Edit the outage question and answer under Learning Context; the next caller hears the new wording."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/industries/telecom/call-scoring/",
+    "/industries/telecom/website-chatbot/",
+    "/blog/ai-customer-service-for-telecom-operators/",
+    "/templates/voice-qa-scorecard/telecom-technical-support/",
+    "/blog/connect-ai-voice-agent-sip-pbx/",
+    "/call-center/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/DOC-398483A1.txt",
+      "title": "FCC Adopts Rules to Protect Consumers' Cell Phone Accounts (news release, 15 November 2023)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Questions and answers (exact answers), Websites crawled with sub-pages and kept in sync",
+    "FE locales/en/agents-voice.json callSettings.*: Instructions for calls used instead of Persona instructions on calls; Longest call",
+    "FE locales/en/agents-voice.json handoff.*: Transfer the call to your team, Team number, When: Only during team hours, Also take callback requests (callback task in the CRM)",
+    "FE locales/en/agents-voice.json answering.*: Always / On a schedule; Outside these hours: Forward to another number",
+    "FE locales/en/agents-voice.json sound.*: Voice, Languages (answers in the caller's language), Greeting, Greet returning callers by name when number saved in Contacts",
+    "FE locales/en/telephony.json routing.*: Number Routing, each number to the assistant you choose; FEAT: Twilio and SIP",
+    "CLIN: API modules/voice/voice.service.ts createCallbackTask: callback task on default CRM board with phone, name, request",
+    "BRIEF 0: on phone calls describe outcomes as callback request / task, not live lookups; actions confirmed for chat channels",
+    "FE locales/en/voiceqa-departments.json rules.*, callData.*, attention.*, excluded.*: Weighted, call data One of a list / Yes or no, Needs attention, Excluded numbers",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.* (task, Fire when the record is created), classify.* (categories each a lane, Other), Add or remove tags, Notify, Create deal",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: summary of each transcribed call on the contact; API templates stickyNotes: Tests write nothing",
+    "FEAT; CLIN: AI phone calls in 14 languages; Analytics intents, sentiment",
+    "FE screen crm-dashboard.png: Win rate, Why deals were lost"
+  ],
+  "updated": "2026-12-10"
+}

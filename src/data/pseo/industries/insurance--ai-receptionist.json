@@ -1,0 +1,165 @@
+{
+  "set": "industries",
+  "slug": "insurance/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Insurance: Claims and Policy Calls",
+  "description": "How an AI receptionist answers an insurer's phones: loss reports day and night, policy questions from your documents, cover advice left to agents.",
+  "h1": "AI receptionist for insurance companies and agencies",
+  "target_phrase": "ai receptionist for insurance",
+  "answer": "An AI receptionist for an insurer or agency answers every call in the caller's language. It takes the first details of a loss at any hour, tells the caller what to do next from your claims guidance, answers policy and payment questions from the documents you load, and leaves the choice of cover to licensed staff. Urgent losses go to your claims team's number; everything else becomes a callback task.",
+  "takeaways": [
+    "Loss reports at night or during a storm get answered, recorded as callback tasks and flagged to the claims team.",
+    "Policy, excess and payment questions are answered from the policy wording and guides you load.",
+    "Instructions for calls keep cover recommendations with licensed agents.",
+    "Number Routing sends the claims line and the sales line to different assistants.",
+    "Your team's callbacks on renewal questions are scored in Voice QA."
+  ],
+  "sections": [
+    {
+      "h2": "What do people ask when they phone an insurer or agency?",
+      "md": "Insurance calls bunch up at the worst moments: after a storm, on a Monday morning after weekend accidents, and in the weeks before renewals. Most of them sound like this:\n\n- \"A tree came down on my car last night. How do I claim?\"\n- \"Water is coming through the kitchen ceiling. Am I covered, and what should I do right now?\"\n- \"I've been in an accident. Do I need to call the police first?\"\n- \"Can you send me my insurance certificate? I need it for the rental company.\"\n- \"What's my excess for windscreen damage?\"\n- \"Does my travel policy cover skiing?\"\n- \"My renewal letter says the price went up. Can someone explain why?\"\n- \"I've sold my car. How do I cancel?\"\n- \"Can I change my payment date to the 15th?\"\n- \"I'm getting a new van for the business. What cover do I need?\"\n- \"Where is my claim? The assessor came on Tuesday.\"\n- \"Is the courtesy car included?\"\n\nA receptionist that answers all of these at 2:00 in the morning, in the caller's language, takes the pressure off a claims team that is already full. What it must never do is decide a claim or pick cover for someone."
+    },
+    {
+      "h2": "What does the assistant handle, and what goes to a person?",
+      "md": "**It takes the first notice of a loss.** The assistant asks what happened, when and where, whether anyone was hurt, the policy number if the caller has it, and the best number to call back. It reads your claims guidance: what to photograph, what receipts to keep, how to stop the damage getting worse. The Texas Department of Insurance, for example, tells consumers to file a claim as soon as they can, take photos and videos of all damage, do what they need to keep the damage from getting worse, and keep receipts for all expenses (TDI, read 10 December 2026). Load your own version, for your country, as a document or as questions and answers.\n\n**It answers policy questions from your wording.** Upload policy wordings, key facts documents and payment guides under **Learning Context → Documents**, and add your website under **Websites**. Questions about excesses, what a policy includes, how to cancel, or what to bring for a certificate are answered from those.\n\n**It leaves cover choice to licensed staff.** In the US, the NAIC states that people who wish to sell, solicit or negotiate insurance must be licensed as a producer (NAIC, read 10 December 2026). Rules differ by state and country; write yours into **Voice → Call settings → Instructions for calls**, which are used instead of the Persona instructions on calls:\n\n> Explain what a policy covers and excludes only from the documents you have. Never say whether a claim will be paid. If the caller asks which cover, limit or add-on to choose, say a licensed agent will help and transfer the call, or take a callback request. If someone is hurt or in danger, tell them to call the emergency services first.\n\n**It never decides a claim.** \"Will you pay for this?\" gets a clear answer: a claims handler assesses every claim, and here is what happens next."
+    },
+    {
+      "h2": "How do you set up the Voice page for an insurance line?",
+      "md": "On **Assistants → (your assistant) → Voice**:\n\n1. **Answer voice calls**: on. Under **Phone numbers**, check which numbers ring the assistant. In **Telephony → Number Routing**, map each number to an assistant: the claims line to a claims assistant, the sales and service line to a second one with its own instructions. A number not mapped rings no assistant. **Clone this assistant** on the Persona page copies the setup to start the second one.\n2. **Voice and language**: add the languages your policyholders speak. It answers in the language the caller speaks; AI phone calls work in 14 languages. Turn on **Greet returning callers by name**, which works when the number is saved in Contacts.\n3. **Greeting**: \"You've reached [Insurer] claims. If anyone is hurt, hang up and call [emergency number]. Otherwise, tell me what happened.\"\n4. **Answering hours**: **Always** on the claims line, because losses happen at night. On the sales line, **On a schedule** with **Outside these hours** set to **Play a message, then take a callback request** works well.\n5. **Transfer to a person**: **Transfer the call to your team**, with the claims team's **Team number** and **When** set to **Only during team hours**. Tick **Also take callback requests**: outside team hours the assistant takes the caller's request and number instead, as a task in your CRM.\n6. **Longest call**: allow enough minutes for a loss report; the call ends after this, so a forgotten line does not stay open.\n\nCalls come in over your Twilio account or your own SIP trunk, so the published claims number stays the same."
+    },
+    {
+      "h2": "Which questions and answers should an insurer load?",
+      "md": "Short, spoken answers go under **Learning Context → Questions and answers** (Add a question → Question, Answer). The assistant gives these exact answers when a caller asks one in their own words. Replace everything in [brackets]:\n\n1. **Q:** How do I make a claim? **A:** I can take the first details now, and a claims handler will call you back [within [X] hours / the next business day]. You can also claim [in the app or at [web address]].\n2. **Q:** What should I do while I wait? **A:** Make the place safe, take photos and videos of the damage, keep receipts for anything you pay for, and don't throw away damaged items until we say so.\n3. **Q:** Can I get a copy of my insurance certificate? **A:** You can download it [in the app under Documents]. If you need it sent, I'll take a request and the team will email it [today].\n4. **Q:** What is an excess? **A:** It's the part of each claim you pay yourself. Your excess is shown on your policy schedule under [section name].\n5. **Q:** How do I cancel my policy? **A:** You can cancel [by phone or in writing]. [Within the first [14] days you get a full refund if you have not claimed / After that, [your terms]].\n6. **Q:** Can I change my payment date? **A:** Yes, to any day between [1] and [28]. I'll take a request and the team will confirm by [email].\n7. **Q:** Is a courtesy car included? **A:** [It is included on [Comprehensive] policies while your car is repaired by our approved repairer / It is an optional extra].\n8. **Q:** Which cover should I take for my new business van? **A:** A licensed agent will help you choose. Shall I put you through or arrange a call back?\n\nQuestion 8 is there on purpose: it gives the assistant a clear, kind way to hand over."
+    },
+    {
+      "h2": "How are your team's renewal callbacks scored?",
+      "md": "Calls about renewal prices often arrive after hours and become callback tasks. Someone on your team returns them, and those calls decide whether the customer stays. Score them in **Voice QA → Departments**: open the policy service department, choose **Weighted Scoring**, and under **Scoring → Rules** add a category \"Renewal callbacks\" scored **Only on calls it applies to**, with \"What it covers\" set to \"an agent calls a customer back about their renewal price or terms\", rule type **Outgoing**. A rule that does not apply is left out of the score, never counted as zero.\n\nAdd an outcome \"Renewed\" (One of a few choices: Renewed, Renewed with changes, Will decide by date, Leaving) and call data `renewal_change_reason` (One of a list: Claims, Rating changes, Added driver or item, Address, Other). The [insurance call scoring page](/industries/insurance/call-scoring/) covers claims, service and quote calls, and the [claims FNOL scorecard](/templates/voice-qa-scorecard/insurance-claims-fnol/) covers loss reports taken by people."
+    },
+    {
+      "h2": "Which workflow gets an overnight loss to the claims team first?",
+      "md": "The Voice page creates the callback task. A workflow sorts it. In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A task; Fire when the record is created)\n- → **Classify** the task notes into: New loss, Claim status, Policy change, Renewal question, Other\n- → New loss: **Notify** the claims duty handler with the caller's number and what they said; **Add or remove tags** on the contact (\"open-loss\")\n- → Renewal question: **Notify** the retention team\n- → the rest stay on the service board for the morning\n\nFor calls your team takes on a recorded line, the template **Call summary on the contact** (Workflows → Templates → Use this template) writes an 80-word summary on the policyholder's contact after each transcribed call and creates a task on the day a callback was promised. Run both from **Tests** first: a test runs the steps on a real record without writing anything."
+    },
+    {
+      "h2": "Which numbers show the receptionist is working?",
+      "md": "- **Callback tasks per day, by type**: **CRM → Tasks**, filtered by the tags the workflow adds; how many new-loss tasks were picked up within your target.\n- **Calls answered outside office hours**: the time on callback tasks against your team hours; storm nights show up at once.\n- **What callers wanted**: intents and sentiment on the assistant's **Analytics** page.\n- **Renewal callbacks that kept the customer**: the \"Renewed\" outcome in **Voice QA → Reports → Progress**, and \"How calls ended\".\n- **Weakest rule on renewal calls**: **Voice QA → Reports → Rules**."
+    },
+    {
+      "h2": "What does a storm night look like with an AI receptionist?",
+      "md": "An illustration for a regional home and motor insurer, not real data:\n\n- **21:00–23:00**: high winds. 63 calls to the claims line. The assistant takes 48 loss reports: fallen trees, roof tiles, a garage door. Each caller hears what to photograph and to keep receipts for emergency repairs. Every report becomes a callback task; the workflow classifies them as New loss and notifies the duty handler.\n- **23:10**: a caller says water is coming into the electrics. The assistant tells them to switch off at the mains if it is safe and call the emergency services, and the duty handler gets the task first.\n- **02:00–06:00**: 19 calls, mostly people checking whether their report was received; the assistant confirms the callback and repeats the timeline from your guidance.\n- **08:00**: the claims team opens **CRM → Tasks** with 52 new-loss tasks sorted and the duty handler's notes on the urgent ones.\n- **10:00**: the sales line opens. Four overnight renewal questions are returned; Voice QA scores those calls the same afternoon."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for renewal callback calls (Outgoing, scored only on calls it applies to, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the customer's request",
+        "Agent says they are calling back about the renewal question the customer left",
+        "10"
+      ],
+      [
+        "Confirms identity",
+        "Agent confirms the policyholder before discussing the policy",
+        "10"
+      ],
+      [
+        "Explains why the price changed",
+        "Agent gives the reasons shown on the renewal, such as a claim or a change in details",
+        "20"
+      ],
+      [
+        "Checks the details are still right",
+        "Agent checks address, drivers or items, and use, and corrects anything out of date",
+        "15"
+      ],
+      [
+        "Offers the options available",
+        "Agent mentions options such as a different excess or paying annually",
+        "15"
+      ],
+      [
+        "Keeps cover choice with a licensed person",
+        "Recommendations come from a licensed agent, or the call is booked with one",
+        "15"
+      ],
+      [
+        "Agrees the decision and the date",
+        "Customer renews, changes or says by when they will decide",
+        "10"
+      ],
+      [
+        "Recaps",
+        "Agent repeats the new price, the cover and the renewal date",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the AI receptionist open a claim in our claims system?",
+      "a": "On phone calls the assistant takes the loss details and the caller's number as a callback task in your CRM, and your claims team opens the claim. Workflows can notify the right person or post the details on to your own system with an HTTP request step."
+    },
+    {
+      "q": "Will it tell a caller whether they are covered?",
+      "a": "It explains what the policy wording you loaded says about a type of loss, and is told never to say whether a claim will be paid. Assessing the claim stays with your handlers."
+    },
+    {
+      "q": "Can we keep our claims number?",
+      "a": "Yes. Calls arrive over your Twilio account or your own SIP trunk, and Telephony → Number Routing sends the number to the assistant you choose."
+    },
+    {
+      "q": "What if a caller is in danger?",
+      "a": "Your greeting and Instructions for calls tell callers to contact the emergency services first. During team hours the call can be transferred straight to your team number."
+    },
+    {
+      "q": "Can it speak to policyholders in other languages?",
+      "a": "Yes. Add the languages on the Voice page; the assistant answers in the language the caller speaks."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/industries/insurance/call-scoring/",
+    "/templates/voice-qa-scorecard/insurance-claims-fnol/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/blog/twilio-ai-voice-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.tdi.texas.gov/tips/getting-your-insurance-claim-paid.html",
+      "title": "Steps to getting your home or car insurance claim paid - Texas Department of Insurance",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://content.naic.org/insurance-topics/producer-licensing",
+      "title": "Producer Licensing - NAIC",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/crm-tasks-board.png",
+    "media/screens/learning-context-documents.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json page.*, numbers.*: Answer voice calls, Phone numbers assigned in Telephony",
+    "FE locales/en/telephony.json routing.*: Number Routing, inbound calls only ring an assistant when the number is mapped",
+    "FE locales/en/agents.json persona.*: Clone this assistant",
+    "FE locales/en/agents-voice.json sound.*: Languages (answers in the caller's language), Greeting, Greet returning callers by name when saved in Contacts; FEAT/CLIN: phone calls in 14 languages",
+    "FE locales/en/agents-voice.json answering.*: Always / On a schedule; Play a message, then take a callback request",
+    "FE locales/en/agents-voice.json handoff.*: Transfer the call to your team, Team number, Only during team hours, Also take callback requests (task in your CRM)",
+    "FE locales/en/agents-voice.json callSettings.*: Instructions for calls instead of Persona instructions; Longest call",
+    "FEAT; FE locales/en/telephony.json: Twilio or your own SIP trunk",
+    "FE locales/en/agents-context.json: Documents, Websites, Questions and answers (Add a question -> Question, Answer)",
+    "CLIN: API modules/voice/voice.service.ts createCallbackTask: callback task with phone, name, request",
+    "FE locales/en/workflows-elements.json: On a record changing (A task, Fire when the record is created), Classify, Notify, Add or remove tags, HTTP request; API templates stickyNotes: Tests write nothing",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: 80-word summary on contact, task due on promised day",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*, callData.*: Weighted, Only on calls it applies to, What it covers, Outgoing, One of a few choices, One of a list",
+    "FE locales/en/voiceqa-reports.json: Progress How calls ended, Rules; FEAT: assistant Analytics intents, sentiment"
+  ],
+  "updated": "2026-12-10"
+}

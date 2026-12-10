@@ -1,0 +1,128 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/auto-service-advisor-calls",
+  "lang": "en",
+  "title": "Service Advisor Call Scorecard for Garages (Voice QA)",
+  "description": "A weighted scorecard for garage service desks: booking, estimate and approval, ready and comeback calls, a Next step agreed outcome and three tabs.",
+  "h1": "Service advisor call scorecard",
+  "target_phrase": "service advisor call scorecard",
+  "answer": "This scorecard scores a garage's service desk calls out of 100: three General rules on every call, plus three categories that apply only when relevant: booking a service, MOT or repair; estimates and approvals for work found on the ramp; and ready, delayed or comeback calls. It adds a Next step agreed outcome with seven reasons, four call data details and three Needs attention tabs.",
+  "takeaways": [
+    "Points total 100; stating each price with the new total and recording a clear decision weigh most.",
+    "Booking rules check the MOT or service due date and offer a recall check by registration.",
+    "Outcome Next step agreed counts bookings, approvals and arranged collections as successes.",
+    "The declined_items detail shows which kinds of work customers put off most."
+  ],
+  "sections": [
+    {
+      "h2": "The scorecard",
+      "md": "Copy it into Voice QA as the steps show. Every pass description is written so the AI can judge it from the words of the call.\n\n```yaml\ndepartment: Service desk\nscoring_type: Weighted Scoring        # every rule has its own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Opens with the garage and own name\n        passes: First line names the garage (or dealer service department) and the advisor\n        type: All Calls\n        points: 5\n      - rule: Ties the call to the right vehicle\n        passes: Gets or confirms the registration (or VIN) and the customer's name before talking about the car\n        type: All Calls\n        points: 10\n      - rule: Leaves the customer with a time\n        passes: Ends with a specific time for drop-off, the next update or collection\n        type: All Calls\n        points: 5\n\n  - name: Booking a service, MOT or repair\n    scored: Only on calls it applies to\n    what_it_covers: The customer wants to book a service, an MOT or inspection, tyres or a repair, or move an existing booking.\n    rules:\n      - rule: Asks what the car is doing\n        passes: For a fault, asks when it happens, what the customer hears, feels or sees, and which warning lights are on\n        type: Incoming\n        points: 10\n      - rule: Checks the due date and open recalls\n        passes: Asks when the MOT or service is due, and offers to check the registration for open recalls\n        type: All Calls\n        points: 5\n      - rule: Sets up the day of the visit\n        passes: Agrees drop-off time, and whether the customer waits, takes a courtesy car or needs a lift\n        type: All Calls\n        points: 10\n      - rule: Prices as a starting point\n        passes: Gives the published price or diagnostic fee, and says that extra work is always priced and approved first\n        type: All Calls\n        points: 5\n\n  - name: Estimate and approval\n    scored: Only on calls it applies to\n    what_it_covers: The advisor phones about work found during a job, or a customer calls back to approve or refuse it.\n    rules:\n      - rule: Separates urgent from advisory\n        passes: Says for each item whether it is unsafe now, due soon or only advisory\n        type: All Calls\n        points: 10\n      - rule: States each price and the new total\n        passes: Gives parts and labour (with tax) per item and the new total for the job\n        type: All Calls\n        points: 15\n      - rule: Records a clear decision\n        passes: The customer says which items to do; the advisor repeats the decision with the total and the customer confirms\n        type: All Calls\n        points: 15\n\n  - name: Ready, delayed or comeback\n    scored: Only on calls it applies to\n    what_it_covers: The car is ready or delayed, or the customer reports that a fault came back after a repair.\n    rules:\n      - rule: Explains the invoice or the delay\n        passes: Says what was done and what it cost, or why the car is late and the new ready time\n        type: All Calls\n        points: 5\n      - rule: Books a comeback without arguing\n        passes: For a repeat fault, apologises, books the car in to be checked and does not blame the customer\n        type: All Calls\n        points: 5\n\noutcome:\n  name: Next step agreed\n  what_to_ask_of_each_call: Did the call end with the car booked in, work approved or a collection arranged?\n  answer: One of a few choices\n  choices: [Booked in, Work approved, Collection arranged, Callback agreed, Nothing agreed]\n  counts_as_success: [Booked in, Work approved, Collection arranged]\n  when_it_is_not_a_success: [Price, No slot soon enough, No courtesy car, Going to the main dealer, Going to another garage, Waiting on parts, Wants to think]\n\ncall_data:\n  - name: registration\n    type: Text\n    what_to_look_for: The registration or VIN given on the call.\n  - name: mileage\n    type: Number\n    what_to_look_for: The mileage the customer gives; empty when not said.\n  - name: courtesy_car_requested\n    type: Yes or no\n    what_to_look_for: The customer asks for a courtesy or loan car.\n  - name: declined_items\n    type: Several from a list\n    values: [Brakes, Tyres, Suspension, Exhaust, Timing belt, Battery, Fluids and filters, Other]\n\nneeds_attention_tabs:\n  - name: Decision not recorded\n    list_a_call_when: '\"Records a clear decision\" has 0 of 15 points'\n    # next step: Stop the extra work and call the customer before the technician continues.\n  - name: Lost for a courtesy car\n    list_a_call_when: Next step agreed is not a success and the reason is No courtesy car\n    # next step: Offer a drop-off on a day a courtesy car is free, or a lift to the station.\n  - name: Score under 60\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Go through the call with the advisor at the next team huddle.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It fits the front of any workshop where people answer the phone about cars already booked or on the ramp: an independent garage with one advisor who is also the owner, a dealer service department with a team of advisors, a fast-fit tyre and exhaust centre, or a fleet workshop. It scores the whole desk, not one call type, so the four categories mirror the four reasons the workshop phone rings.\n\nOnly **General** is scored on every call. The three other categories are scored **Only on calls it applies to**: the AI reads each \"What it covers\" and leaves out a category that does not fit, so a two-minute call to say the car is ready is judged only on General and on ready, delayed or comeback rules. A rule that does not apply never counts as zero. For a deeper look at the approval call alone, with its own outcome and a deferred-work workflow, see the [auto repair call scoring page](/industries/auto-repair/call-scoring/)."
+    },
+    {
+      "h2": "Why do the booking rules ask about due dates and recalls?",
+      "md": "Because a few seconds on the booking call save a second visit. In Great Britain, GOV.UK says you can get an MOT up to a month (minus a day) before it runs out and keep the same renewal date, and that a vehicle with an expired MOT cannot be driven or parked on the road, except to or from a repair or to a pre-arranged MOT test (GOV.UK, read 10 December 2026). An advisor who asks \"when is your MOT due?\" can book the service and the test on one day without costing the customer any months of their certificate.\n\nRecalls work the same way. The DVSA's recall check on GOV.UK takes a car's registration number, and the page says owners will not usually have to pay for recall repairs or parts (GOV.UK, read 10 December 2026). Offering to look the registration up on the booking call means a car that needs recall work arrives on a day the right parts and an authorised workshop are ready for it.\n\nOutside Great Britain, rewrite the rule for your own inspection scheme and official recall lookup; the 5 points stay the same."
+    },
+    {
+      "h2": "Why are price and decision worth 30 points between them?",
+      "md": "Most service-desk disputes are about money nobody remembers agreeing. The two heaviest rules make the approval call unambiguous: the price of each item plus the new total, then the customer's own words saying which items to do, repeated back and confirmed. \"Records a clear decision\" also feeds the **Decision not recorded** tab, which puts any approval call without a clear yes or no in front of the workshop manager the next morning, with the quote, before the work goes further. Some places set written rules for repair approvals; check what applies where you trade."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **No MOT where you are**: rename the rule \"Checks the inspection or service due date\" and replace MOT in What it covers with your local inspection.\n- **Tyre and fast-fit centres**: replace \"Asks what the car is doing\" with \"Confirms tyre size, load and speed rating\", and add Tyres to the outcome reasons as \"Size not in stock\".\n- **Dealer service departments**: add a booking rule \"Checks warranty and service plan cover\" worth 5, taken from \"Leaves the customer with a time\".\n- **Courtesy car shortage**: if the Lost for a courtesy car tab fills every week, it is a fleet problem, not a call problem; use the count to justify another loan car.\n- **Fixed Scoring**: every rule then counts 10 points. Keep the Decision not recorded tab, because the approval rule loses its weight.\n- **Language**: set the **Report language** under Processing; reports come in 30 languages whatever language the call was in."
+    },
+    {
+      "h2": "What does each scored call give the service manager?",
+      "md": "A transcript, sentiment, a Pass, Partial or Fail for each rule that applied with a quote, a conclusion and suggestions. The outcome, its reason, and the four call data values sit on the call. After a few weeks, **Reports → Rules** shows the weakest rule on the desk, **Reports → Overview → Staff by rule** shows which advisor skips the recall question, and the **Staff** list shows anyone scoring under 60. A manager writes a coaching review with **Well done** and **To improve**; the advisor reads it under **My calls**.\n\nThe workflow template **Coaching after a low-scoring call** turns a low score into a review task. Change its rule from \"Greeting\" to \"Records a clear decision\" so every unclear approval gets reviewed, not just the low scores."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Service desk department",
+      "text": "Voice QA → Departments → Add Department. Department Name \"Service desk\", Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add General and three categories",
+      "text": "In the department, open Scoring → Rules. Add the three General rules with New Rule. Then Add Category three times, paste each What it covers, choose Only on calls it applies to, and add the rules, types and points."
+    },
+    {
+      "name": "Set Next step agreed",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call. Enter the name, the question, the five choices, tick Booked in, Work approved and Collection arranged as successes, and add the seven reasons.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Add the call data",
+      "text": "Under Call data, use New detail for registration (Text), mileage (Number), courtesy_car_requested (Yes or no) and declined_items (Several from a list with its eight values)."
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add a New tab for each of the three tabs with its condition, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Bring in calls",
+      "text": "Under Processing, turn on Score new calls and Transcribe new calls. List parts suppliers and recovery firms under Excluded numbers. Connect the workshop phone with Custom integration, add the advisors' work mobiles with the Android recorder, or test with Calls → Upload.",
+      "screen": "media/screens/voiceqa-upload.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Should the receptionist's calls and the advisors' calls share this scorecard?",
+      "a": "Yes, if the same people answer the phone and phone customers about work. If a separate receptionist only books, copy the department and keep just General and the booking category for them."
+    },
+    {
+      "q": "Why is the MOT and recall rule worth only 5 points?",
+      "a": "It is a good habit, not the heart of the call. Raise it if recall work or MOT bookings are a large share of your revenue."
+    },
+    {
+      "q": "Can we see which work customers turn down most?",
+      "a": "Yes. declined_items is Several from a list, so the AI picks every type of work the customer refused on the call, and each value shows on the call, where workflows can act on it."
+    },
+    {
+      "q": "Do calls have to be in English?",
+      "a": "No. Rules can stay in English, and the report is written in the Report language you choose under Processing, whatever language the call was in."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/auto-repair/call-scoring/",
+    "/industries/auto-repair/ai-receptionist/",
+    "/templates/call-script/service-appointment-confirmation/",
+    "/blog/call-center-qa-checklist/",
+    "/blog/what-is-speech-analytics/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/getting-an-mot/when-to-get-an-mot",
+      "title": "Getting an MOT: When to get an MOT - GOV.UK",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.gov.uk/check-vehicle-recall",
+      "title": "Check if a vehicle, part or accessory has a recall - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-upload.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Department Name, Weighted Scoring / Fixed Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General every call; Add Category; What it covers; Only on calls it applies to; not applying left out, never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; Text, Number, Yes or no, Several from a list (AI picks every value that applies)",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: New tab, conditions on a rule's points / outcome reason / score of 100, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language, Excluded numbers",
+    "FE locales/en/voiceqa-integration.json; BRIEF 0: Custom integration, Android recorder, Calls -> Upload",
+    "FEAT: Pass / Partial / Fail, quotes, conclusion, suggestions, sentiment; reports in 30 languages",
+    "FE locales/en/voiceqa-reports.json: Reports -> Rules, Overview Staff by rule; Staff list Scoring under 60",
+    "FE locales/en/voiceqa.json review.*, nav.myCalls: Well done, To improve; My calls",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: rule \"Greeting\" to change"
+  ],
+  "updated": "2026-12-10"
+}

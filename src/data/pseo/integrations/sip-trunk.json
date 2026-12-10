@@ -1,0 +1,131 @@
+{
+  "set": "integrations",
+  "slug": "sip-trunk",
+  "lang": "en",
+  "title": "SIP Trunk AI Voice Agent: Connect Any Carrier | FineGuide",
+  "description": "Connect any SIP trunk or VoIP carrier to a FineGuide AI assistant: host, login and transport, one channel per line, numbers routed to an assistant.",
+  "h1": "SIP trunk integration: put an AI assistant on any carrier's lines",
+  "target_phrase": "sip trunk ai voice agent",
+  "answer": "Choose Generic SIP under Telephony → Integrations and enter your provider's SIP host, port, username, password and transport. FineGuide's voice server signs in to that account the way a desk phone would. Add a SIP trunk channel per line, map its number to an assistant in Number Routing, and calls to it are answered by AI; campaigns can dial out through it too.",
+  "takeaways": [
+    "Generic SIP works with any carrier or VoIP provider that gives you a SIP account: host, port, username, password and UDP, TCP or TLS transport.",
+    "FineGuide registers to the account like a phone, so the provider sends calls for that line straight to the assistant.",
+    "Each line is a channel with its own SIP URI, optional caller ID, optional inbound number (DID) and a concurrency limit.",
+    "Number Routing decides which assistant answers each number; any E.164 number can also be mapped by hand.",
+    "The same SIP channel can be the outbound channel of AI call campaigns."
+  ],
+  "sections": [
+    {
+      "h2": "What is a SIP trunk, and what does FineGuide do with it?",
+      "md": "SIP is the signalling standard most phone carriers and business phone systems use to set up calls over the internet (it is defined in the IETF's RFC 3261). A *SIP trunk* is the account a carrier gives you for that: a server address, a login and a set of phone numbers. Phones and phone systems *register* to the server with the login, and the carrier then sends the calls for those numbers to whoever registered.\n\nFineGuide uses exactly that mechanism. When you save a **Generic SIP** integration, FineGuide's voice server registers to your provider with the credentials you entered, as a desk phone or softphone would. Calls that the provider delivers to that account are handed to the FineGuide assistant you chose for the number, and the assistant talks with the caller in real time. No extra hardware and no change of carrier are needed: if your provider can give you SIP credentials for a line, an assistant can answer it."
+    },
+    {
+      "h2": "Who uses the Generic SIP option?",
+      "md": "Businesses whose phone numbers come from a local carrier or a VoIP provider rather than from a cloud API platform. That includes regional operators, hosted PBX services that hand out SIP accounts per line, and companies that keep a spare line for a dedicated AI number. It is also the simplest choice when you want one specific line answered by AI while every other line stays on your existing phones: give that one SIP account to FineGuide and leave the rest alone.\n\nBecause each channel carries its own number and caller ID, a team can run several assistants side by side, for example one answering a sales line in English and another answering a service line in Spanish, all through the same provider."
+    },
+    {
+      "h2": "Which fields does the Generic SIP form ask for?",
+      "md": "Go to **Telephony → Integrations → Connect integration** and pick **Generic SIP**. Besides a **Name** and an optional **Hostname**, the provider's credentials are:\n\n- **SIP host**: the provider's server, for example `sip.example.com`. Required.\n- **Port**: optional; leave it empty for the transport's standard port.\n- **Username**: required. Enter just the user, the part before the @. If your provider wrote it as a full address, the domain belongs in SIP host, and anything after the @ is dropped for you.\n- **Password**: required.\n- **Transport**: UDP, TCP or TLS, whichever your provider uses.\n\nCredentials are encrypted at rest and saving does not place a call. The page then shows *Next: finish the setup in your provider*, with three short steps: point your SIP trunk at the destination address FineGuide shows, create a channel for each line, and route each number to an assistant."
+    },
+    {
+      "h2": "How do channels, numbers and routing fit together?",
+      "md": "The integration holds the login; a **channel** is one line that uses it. Open **Telephony → Channels → New channel**, choose the kind **SIP trunk**, and fill in:\n\n- **Name**, such as \"Sales outbound - US East\".\n- **SIP URI**: the line's SIP address. Required for this kind.\n- **Caller ID (optional)**: the number shown to the people the line calls.\n- **Inbound number / DID (optional)**: the number callers dial. Fill it in when your provider addresses incoming calls to the SIP account rather than to the number itself, so FineGuide still knows which number was called.\n- **Integration**: the Generic SIP integration that carries the credentials. SIP channels require one.\n- **Concurrency limit**: the most calls this line takes at once across all campaigns.\n\nNumbers from your channels then appear on **Telephony → Number Routing**, where each one gets an assistant. The page counts numbers, routed and unrouted. You can also map any number in E.164 form (plus sign, country code, number, as the ITU-T E.164 recommendation defines) that is not backed by a channel. If a number already rings another assistant, FineGuide asks before it reassigns it. A number with no assistant is ignored, which keeps a half-finished setup from answering real callers."
+    },
+    {
+      "h2": "What will callers experience on a SIP line?",
+      "md": "The assistant's **Voice** page decides. It answers either around the clock or on a schedule, and outside those hours it can play your closing message and take a callback request, let the line ring, or forward the call to another number. It greets callers with your sentence or its own, speaks the languages you list and answers in the caller's language. When the calling number is saved in your CRM, it knows the caller's name and company and can greet them by name. If someone asks for a person, it can transfer the live call to your team number, or note the request and the number as a callback task in the CRM. Separate instructions for calls and a maximum call length keep phone conversations focused."
+    },
+    {
+      "h2": "Can a SIP line also make outbound AI calls?",
+      "md": "Yes. In a **Call Campaign** the outbound channel is the SIP, PBX or Twilio line the campaign dials through, and each call uses that channel's caller ID. Pick the SIP channel, the assistant, the contacts or segment, the calling hours and retry rules, and the campaign runs within the channel's concurrency limit. Survey campaigns then report the answers per question, and every campaign shows its outcome breakdown: completed, no answer, busy, rejected, not interested and the rest."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Get SIP credentials from your provider",
+      "text": "Ask your carrier or VoIP provider for the SIP host, username, password, port and transport of the line the assistant should answer."
+    },
+    {
+      "name": "Save a Generic SIP integration",
+      "text": "Telephony → Integrations → Connect integration → Generic SIP. Enter the SIP host, port, username (only the part before @), password and transport, then Connect."
+    },
+    {
+      "name": "Create a SIP trunk channel",
+      "text": "Telephony → Channels → New channel, kind SIP trunk: name, SIP URI, optional caller ID and inbound number, the integration, and a concurrency limit."
+    },
+    {
+      "name": "Route the number to an assistant",
+      "text": "On Telephony → Number Routing pick the assistant that answers the number. Only assistants with voice switched on are listed.",
+      "screen": "media/screens/number-routing.png"
+    },
+    {
+      "name": "Set how the assistant answers",
+      "text": "On the assistant's Voice page choose answering hours, greeting, voice, languages, transfer to your team and callback requests, then call the number to try it."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does this work with my local phone carrier?",
+      "a": "If the carrier can give you SIP credentials for a line (a server, a username and a password), yes. Choose Generic SIP, enter them, and FineGuide registers to the line like a desk phone."
+    },
+    {
+      "q": "My provider gave me the username as user@domain. What do I type?",
+      "a": "Only the part before the @ goes in Username. The domain is the SIP host. If you paste the full address, FineGuide keeps the user part and drops the rest."
+    },
+    {
+      "q": "When do I need the Inbound number / DID field?",
+      "a": "When your provider sends incoming calls addressed to the SIP account instead of the dialled number. Entering the DID lets FineGuide match the call to the right number in Number Routing."
+    },
+    {
+      "q": "Can two assistants share one SIP account?",
+      "a": "Each number is routed to one assistant. Give each number its own channel and map each to the assistant that should answer it; one integration can carry many channels."
+    },
+    {
+      "q": "How many calls can one SIP line take at once?",
+      "a": "You set it per channel with the Concurrency limit, from 1 upward. It counts calls across all campaigns that use the line."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/call-center/",
+    "/campaigns/",
+    "/blog/connect-ai-voice-agent-sip-pbx/",
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/integrations/twilio/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc3261",
+      "title": "IETF RFC 3261: SIP, Session Initiation Protocol",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.itu.int/rec/T-REC-E.164",
+      "title": "ITU-T Recommendation E.164: the international public telecommunication numbering plan",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/campaign-survey-answers.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/telephony/integrations/pages/IntegrationNewPage.tsx:60-66 (Generic SIP fields: host required, port, username required with sip-user note, password required, transport UDP / TCP / TLS)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:392-399 (SIP host, Port, Username, Password, Transport; just the user before @, domain is the host)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/telephony/sip-username.ts + telephony-integration.service.ts:192-193 (pasted full address keeps only the user part)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/telephony/integrations/telephony-integration.service.ts:36-42 (GENERIC_SIP requires host, username, password)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice/voice.service.ts:1995-2044 (SIP/PBX channels fed to the voice server with host, port, transport, username, password, register=true for non-Twilio, caller_id, concurrency_limit, dids)",
+    "ai-gptcrawler/voice_ai_go/ARCHITECTURE.md:3,16 (SIP digest REGISTER and inbound bridge)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:419,455-466 (encrypted at rest; other-provider steps: point at Destination, channel per line, route the number)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:206,225-248 (SIP trunk URI kind; caller ID; SIP URI required; Inbound number / DID hint; integration required for SIP; concurrency limit)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/telephony/channels/pages/ChannelFormPage.tsx:69-83 (SIP requires SIP URI and an integration)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/telephony/channels/channel.dto.ts:61-67 (concurrency 1-100)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:253-300 (Number Routing: numbers/routed/unrouted, manual E.164 mapping, reassign confirmation, unmapped numbers ignored)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-voice.json:5,33,37,47-95,105-109 (answering hours, outside-hours options, greeting, languages, greet by name, transfer, callback task, call instructions, longest call)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice/voice.service.ts:620-656 (caller identity from CRM: name and company)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony-campaigns-wizard.json:249-255 (outbound channel: SIP / PBX / Twilio; caller ID per channel)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:labels.contactCallStatus (Completed, No answer, Busy, Rejected, Not interested ...)"
+  ],
+  "updated": "2026-12-10"
+}

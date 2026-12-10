@@ -1,0 +1,155 @@
+{
+  "set": "industries",
+  "slug": "home-services/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Home Services: Emergencies and Bookings",
+  "description": "AI receptionist for plumbers, heating, electrical and HVAC firms: books call-outs, explains arrival windows and estimates, sends emergencies to a person.",
+  "h1": "AI receptionist for home services companies",
+  "target_phrase": "ai receptionist for home services",
+  "answer": "An AI receptionist for a plumbing, heating, electrical or HVAC company answers every call, explains call-out windows, estimates and service areas from facts you load, and takes each job request as a callback task with the address and the problem. A gas smell gets your safety wording and the gas emergency number; a flood or a no-heat call in winter is put through to your on-call engineer.",
+  "takeaways": [
+    "Routine calls (service area, arrival windows, estimates, annual servicing) are answered from facts you load.",
+    "Every job request becomes a CRM callback task with the address, the problem and the time that suits the customer.",
+    "Gas smells get your safety wording first; floods and no-heat calls go straight to the on-call engineer.",
+    "A separate emergency number can ring its own assistant through Number Routing.",
+    "Your dispatchers' returned calls are scored in Voice QA with rules for urgent jobs."
+  ],
+  "sections": [
+    {
+      "h2": "What do people ask when they ring a plumber, heating or HVAC company?",
+      "md": "A home services phone line carries two very different kinds of call. Most are routine and can wait a few hours. A few are urgent, and a slow answer costs a ceiling, a frozen pipe or someone's safety. Typical calls in a week:\n\n- \"Water is coming through my kitchen ceiling. Can someone come now?\"\n- \"My boiler is showing an error code and there's no hot water.\"\n- \"I can smell gas near the cooker. What do I do?\"\n- \"The air conditioning is blowing warm air. Do you work Saturdays?\"\n- \"Do you cover [town]? What's your call-out charge?\"\n- \"If you come between 8 and 12, can the engineer ring 30 minutes before?\"\n- \"Is the estimate free, or do I pay for the visit?\"\n- \"How much does a new combi boiler cost, roughly?\"\n- \"My annual service is due. Can I book it for next month?\"\n- \"Half the sockets in the house have gone off and the switch won't reset.\"\n- \"Your engineer was here on Tuesday and the leak is back.\"\n- \"I'm a landlord. Can you do the yearly gas safety check at my rental and send me the certificate?\"\n- \"Do you take card payment on the day, or is it an invoice?\"\n\nAbout three quarters of these are information or a request to book a visit. The rest are emergencies, warranty call-backs or complaints. The receptionist's job is to answer the first group well, get the address and the problem written down for every job, and move the second group to a person in seconds."
+    },
+    {
+      "h2": "Which calls does the assistant handle, and which go to the on-call engineer?",
+      "md": "**It answers** from the facts you load: postcodes or towns you cover, working days, the call-out charge and what it includes, whether estimates are free, typical arrival windows, the brands you service, payment methods, and what happens at an annual service. Job requests are taken with the address, the problem in the customer's words, access notes (keys, pets, parking) and the windows that suit them. They land as **callback tasks** in your CRM, so a dispatcher confirms the slot in the diary. The assistant never promises an exact arrival time or a price for a repair it has not seen.\n\n**Gas comes first.** Write your safety wording into **Voice → Call settings → Instructions for calls** (used instead of the Persona instructions while the assistant is on a call). In Great Britain, the Health and Safety Executive tells people who smell gas or suspect a leak to call the gas emergency freephone number 0800 111 999, open all doors and windows, and shut off the supply at the meter control valve if they know where it is (HSE, read 10 December 2026). The same page says anyone employed to work on gas appliances in homes must be a Gas Safe registered engineer. Use the wording that applies in your own country; a gas leak is the network's emergency first and your booking second.\n\n**Floods, no heat and dangerous electrics go to a person.** On the Voice page choose **Transfer the call to your team** and enter the on-call mobile as the **Team number**, with its country code. Set **When** to **Any time the assistant answers** if someone is always on call, or **Only during team hours** with **Also take callback requests**, so outside team hours the caller's request and number become a task in your CRM. An example instruction text:\n\n> Never diagnose a fault or tell a caller to open up an appliance. If the caller smells gas, read the gas safety message first, then take their details. If water is coming through a ceiling or cannot be stopped, if there is no heating or hot water and someone in the home is elderly, a baby or unwell, or if there is burning smell, sparking or a socket that is hot, transfer the call to the team. Ask the caller if they know where the stopcock is."
+    },
+    {
+      "h2": "How should the Voice page be set up for a home services firm?",
+      "md": "Everything here is under **Assistants → (your assistant) → Voice**.\n\n1. **Answer voice calls**: on. Numbers are assigned in **Telephony → Number Routing**. Many firms run two numbers: the main line printed on vans and the website, and an emergency line given to service-plan customers. Point each number at its own assistant: the emergency assistant has short instructions and transfers almost every call.\n2. **Greeting**: lead with the safety question so urgent callers do not wait. For example: \"Thanks for calling [Company]. If you smell gas or water is pouring in, tell me now. Otherwise, what can we help with?\"\n3. **Greet returning callers by name**: on. It works when the customer's number is saved in Contacts, which most past customers' numbers are.\n4. **Answering hours**: **Always** is the usual choice: the first calls of a cold morning start at 6:00. If your office answers in the day, choose **On a schedule** and set **Outside these hours** to **Forward to another number** for the on-call engineer, or **Play a message, then take a callback request** for firms with no night service.\n5. **Languages**: add the languages your customers speak. It answers in the language the caller speaks.\n6. **Longest call**: keep it short; a booking request takes two or three minutes.\n\nCalls reach FineGuide over Twilio or your own SIP trunk, so the number on your vans stays the same."
+    },
+    {
+      "h2": "How should it explain call-out windows, charges and estimates?",
+      "md": "Most complaints to a home services office are about time and money that were not explained: the engineer arrived at 11:55 inside an \"8 to 12\" window, or the customer did not expect to pay for a diagnostic visit. Load the answers word for word so every caller hears the same thing. Add them under **Learning Context → Questions and answers** (Add a question → Question, Answer); the assistant gives these exact answers when a caller asks one of them in their own words.\n\n1. **Q:** What are your arrival windows? **A:** We book [morning 8:00–12:00 or afternoon 12:00–17:00] visits. The engineer calls [30] minutes before arriving.\n2. **Q:** Is there a call-out charge? **A:** [Yes. The call-out covers the first [hour] of labour; parts are extra and the engineer tells you the price before fitting anything.]\n3. **Q:** Are your estimates free? **A:** [Estimates for new installations are free. Diagnosing a fault on an existing system is charged as a normal visit.]\n4. **Q:** Can you give me a price for a new boiler over the phone? **A:** We give a written quote after a home survey, because the price depends on the pipework, flue and controls. The survey takes about [45] minutes.\n5. **Q:** Which areas do you cover? **A:** [List towns or postcode areas.] Outside these we can [refer you to a partner / add a travel charge].\n6. **Q:** Do you work weekends? **A:** [Saturday mornings for repairs; emergencies [every day / for service-plan customers only].]\n7. **Q:** What happens if the problem comes back after your repair? **A:** Repairs carry a [90-day] workmanship warranty. Call us and we book a return visit at no labour charge.\n8. **Q:** How do I pay? **A:** [Card on the day / invoice within 14 days for landlords and businesses.]\n9. **Q:** Can you do my landlord gas safety check? **A:** Yes. Our engineers are Gas Safe registered. We send the record to [the landlord's email] after the visit.\n\nA full persona, 21 answers and the details to collect are in the [home services assistant starter](/templates/assistant-starter/home-services/)."
+    },
+    {
+      "h2": "How should your dispatchers' urgent callbacks be scored?",
+      "md": "When the assistant takes a callback request for an urgent job overnight, a dispatcher or the on-call engineer returns that call. Those calls decide whether the customer waits for you or rings the next firm on the search results. In **Voice QA → Departments**, add a department for dispatch, choose **Weighted Scoring**, and open **Scoring → Rules**. Put the rules in the table below in a custom category such as \"Urgent job callbacks\", with \"What it covers\" set to returned calls about leaks, no heat, no power or gas, scored **Only on calls it applies to**. A rule that does not apply is left out of the score, never counted as zero.\n\nAdd two **Call data** details: \"Attended today\" (Yes or no) and \"Reason not attended\" (One of a list: No engineer free, Outside area, Customer fixed it, Referred to gas emergency service, Price). Routine booking calls have their own scorecard: the [home services booking scorecard](/templates/voice-qa-scorecard/home-services-booking/)."
+    },
+    {
+      "h2": "Which workflow puts urgent callback tasks in front of the on-call engineer?",
+      "md": "The Voice page already creates the callback task. A short workflow makes sure an urgent one is not left on the board until 8:00. In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A task; Fire when the record is created)\n- → **If / else**: the task's notes contain \"leak\", \"flood\", \"no heat\", \"sparking\" or \"gas\"\n- → yes: **Notify** the on-call engineer and the office manager with the caller's number, address and what they said; the task itself stays on the board for the morning record\n- → no: leave it for the dispatcher's morning run\n\nIf your engineers record calls on the Android recorder, the ready-made template **Call summary on the contact** (Workflows → Templates → Use this template) writes an 80-word summary of each transcribed call on the customer's contact and makes a task due on the day a return visit was promised. Try either one in **Tests** first: a test runs the steps on a real record without writing anything."
+    },
+    {
+      "h2": "Which numbers show the receptionist is working?",
+      "md": "- **Job requests per day**, and how many were booked the same day: **CRM → Tasks**, filtered to callback tasks.\n- **Urgent callbacks attended today**: the \"Attended today\" call data in **Voice QA → Reports → Progress**, and \"Why calls were not …\" for the reasons.\n- **The weakest rule on urgent callbacks**: **Voice QA → Reports → Rules** (Strongest rules / Weakest rules).\n- **What callers want, by week**: intents and sentiment on the assistant's **Analytics** page. A jump in \"no heating\" intents after the first frost tells you to put a second engineer on call.\n- **Calls outside office hours**: the times on the callback tasks. Firms that see many requests between 18:00 and 21:00 often add an evening slot."
+    },
+    {
+      "h2": "What does a cold Monday look like with an AI receptionist?",
+      "md": "An illustration, not data from a real firm. A heating and plumbing company with six engineers, the first frost of the year:\n\n- **05:50–08:00**: 19 calls. Eleven are \"no heating\" or \"no hot water\". The assistant takes each as a callback task with the boiler make and error code where the caller knows it. Three callers mention an elderly parent or a baby at home, so they are transferred to the on-call engineer, who books two of them first thing.\n- **07:20**: a caller smells gas in the hallway. The assistant reads the safety message with the gas emergency number, then takes the address as a callback task for a follow-up visit once the network has made it safe.\n- **08:00**: the dispatcher opens **CRM → Tasks**, sorts the morning list by area, and calls back the remaining no-heat jobs in order.\n- **12:00–14:00**: the office is on lunch. Fourteen calls: nine about service areas, prices and annual servicing, answered by the assistant; five booking requests, taken as tasks.\n- **19:30**: a burst pipe under a sink. The caller is transferred to the on-call engineer who talks them through finding the stopcock.\n- **Tuesday morning**: Voice QA has scored the urgent callbacks. One missed asking whether anyone vulnerable was in the home; the dispatcher gets a coaching note under **My calls**."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for urgent job callbacks (category scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms address and access",
+        "Agent confirms the full address, postcode and how to get in (keys, gate code, pets)",
+        "10"
+      ],
+      [
+        "Checks safety first",
+        "On a gas, electrical or water call, agent asks whether it is safe now before talking about booking",
+        "25"
+      ],
+      [
+        "Asks who is in the home",
+        "Agent asks whether anyone elderly, very young or unwell is in the home",
+        "15"
+      ],
+      [
+        "Gives a first instruction",
+        "Agent tells the caller what to do now (stopcock, isolate the circuit, leave the property and call the gas emergency number)",
+        "20"
+      ],
+      [
+        "Gives an honest arrival window",
+        "Agent gives a window or a time to expect a call, not an exact minute it cannot keep",
+        "15"
+      ],
+      [
+        "States the cost before the visit",
+        "Agent states the call-out charge or that the visit is covered by the service plan",
+        "10"
+      ],
+      [
+        "Recaps the job",
+        "Agent repeats the problem, the window and the number the engineer will ring",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the assistant book jobs straight into our job management software?",
+      "a": "On phone calls it takes the job as a callback task with the address, problem and preferred windows, and your dispatcher confirms it. In website chats and WhatsApp, an assistant action can check free slots in your own system when that system has an API, from a cURL command or through n8n."
+    },
+    {
+      "q": "What does it say to someone who smells gas?",
+      "a": "Whatever safety wording you write in Instructions for calls. In Great Britain that is usually the HSE advice: call the gas emergency number, open doors and windows, and turn off the supply at the meter if you know where it is. It then takes the details for a follow-up visit."
+    },
+    {
+      "q": "We only have one person on call at night. Will they get every call?",
+      "a": "No. Only the calls your instructions list as urgent, or callers who ask for a person, are transferred. Everything else is answered or becomes a task for the morning."
+    },
+    {
+      "q": "Can it give customers a price for a repair?",
+      "a": "It gives the call-out charge, the hourly rate and any fixed prices you load. It does not price a repair it has not seen; it says the engineer confirms the price before starting work."
+    },
+    {
+      "q": "Does it keep our existing phone number?",
+      "a": "Yes. Calls come in over your Twilio account or your own SIP trunk, and Telephony → Number Routing sends each number to the assistant you choose."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/templates/assistant-starter/home-services/",
+    "/templates/voice-qa-scorecard/home-services-booking/",
+    "/industries/home-services/crm/",
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/blog/connect-ai-voice-agent-sip-pbx/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.hse.gov.uk/gas/domestic/faqs.htm",
+      "title": "Domestic gas: frequently asked questions - HSE",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json callSettings.*: Instructions for calls used instead of the Persona instructions on calls; Longest call",
+    "FE locales/en/agents-voice.json handoff.*: Transfer the call to your team, Team number with country code, When: Any time the assistant answers / Only during team hours, Also take callback requests (task in your CRM)",
+    "FE locales/en/agents-voice.json answering.*: Always / On a schedule; Outside these hours: Play a message, then take a callback request / Let it ring / Forward to another number",
+    "FE locales/en/agents-voice.json sound.*: Greeting, Languages (answers in the language the caller speaks), Greet returning callers by name when number saved in Contacts",
+    "FE locales/en/agents-voice.json numbers.description: numbers assigned in Telephony; FE locales/en/telephony.json routing.*: Number Routing",
+    "BRIEF section 0 / 4.1: Twilio or your own SIP trunk",
+    "CLIN: API modules/voice/voice.service.ts createCallbackTask: callback task with phone, name, request",
+    "FE locales/en/agents-context.json faq.*: Learning Context -> Questions and answers, Add a question",
+    "FE modules/agents/actions/ActionsPage.tsx: From a cURL command / Connect n8n; BRIEF section 0: actions confirmed for chat channels",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*: weighted scoring, Only on calls it applies to, Yes or no / One of a list",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.* (A task, Fire when the record is created), If / else, Notify",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, summary on the contact, callback task on the promised day",
+    "API templates stickyNotes: Tests run steps on a real record without writing anything",
+    "FE locales/en/voiceqa-reports.json: Reports Progress, Why calls were not, Rules strongest / weakest; voiceqa.json nav.myCalls",
+    "FEAT Team, handoff, analytics: Analytics intents and sentiment; FEAT call sources: Android call-recorder app"
+  ],
+  "updated": "2026-12-10"
+}

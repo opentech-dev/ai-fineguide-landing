@@ -1,0 +1,147 @@
+{
+  "set": "templates",
+  "slug": "workflow/escalate-unanswered-email",
+  "lang": "en",
+  "title": "Escalate an Unanswered Email: Workflow Template",
+  "description": "A FineGuide workflow that waits a day after a new email, then reminds whoever has the thread, or hands an unowned one to your support lead.",
+  "h1": "Escalate an unanswered email: a workflow template for the Inbox",
+  "target_phrase": "unanswered email escalation workflow",
+  "answer": "Escalate an unanswered email is a FineGuide workflow template. When an email opens a thread, it waits 24 hours, then looks again. If it is still open, unanswered and assigned, that person gets a reminder. If nobody has it, the thread goes to the account owner, who is told it is now theirs. Before turning it on, put your support lead in the account owner's place.",
+  "takeaways": [
+    "One wait of 24 hours, then a Split path with two lanes: assigned or unassigned.",
+    "The thread is read again after the wait, so an answer sent in the meantime ends the run quietly.",
+    "Reminders arrive as notifications in the app, and by email unless the person switched workflow emails off.",
+    "Change two things before you turn it on: the length of the wait, and who catches unowned mail."
+  ],
+  "sections": [
+    {
+      "h2": "What is in the template?",
+      "md": "Two steps do the work: a wait and a split. Here is the whole workflow with its labels and the exact notification texts, as it opens from Workflows → Templates.\n\n```text\nEscalate an unanswered email                       Workflows → Templates\nNeeds: Workflows and the Inbox\n\nWHEN  On email received\n      In these mailboxes: none picked = every mailbox\n\n1. Wait  \"Give the team a day\"\n     For a duration: 24 hours\n     (the thread is read again, fresh, when the wait ends)\n\n2. Split path  \"Still unanswered?\"\n   ├─ Path \"Open, unanswered, and somebody has it\"\n   │    Take this path when: status is Open AND first answer is empty\n   │                         AND the thread has an assignee\n   │    Notify  \"Remind whoever has it\"\n   │      Person from the run: the thread's assignee\n   │      What it says: Nobody has answered \"{{thread.subject}}\" in a day.\n   │      Links to: the email thread\n   │\n   └─ Path \"Open, unanswered, and nobody has it\"\n        Take this path when: status is Open AND first answer is empty\n                             AND the thread has no assignee\n        Update the thread  \"Hand it to the account owner\"\n          Or a person from the run: the account owner\n        Notify  \"Tell them\"\n          Person from the run: the account owner\n          What it says: Unanswered for a day and nobody had it:\n                        \"{{thread.subject}}\". It is yours now.\n          Links to: the email thread\n\nNotes on the canvas (\"Before you turn it on\")\n  • A day is how long it waits before anybody is told. Change it here.\n  • The account owner stands in for your support lead.\n    Change who an unowned conversation goes to.\n  • The same person is told; change them here too.\n```"
+    },
+    {
+      "h2": "Why wait first and check later?",
+      "md": "Most mail is answered within the day. Escalating every new thread at once would bury the team in notices about messages they were about to handle. So the run begins with **Wait**, set to **For a duration** of 24 hours, and does nothing else until then.\n\nThe wait does not freeze the thread as it was. When the day is up, the run reads the thread again from the Inbox. If somebody replied in the afternoon, the thread now has a first answer and matches neither path of the split, so the run simply finishes. If the customer's problem was resolved and the thread closed, it is no longer open, and again nobody is bothered.\n\nOnly a thread that is still **open**, still has **no first answer**, and has sat there for a full day goes any further."
+    },
+    {
+      "h2": "What happens on each of the two paths?",
+      "md": "**Split path** sends the run down the first path whose rule matches. The two rules differ in one condition only: whether the thread has an assignee.\n\n- **Somebody has it.** The person who took the thread forgot it, or is away. The **Notify** step \"Remind whoever has it\" reads the assignee from the run and tells them: *Nobody has answered \"[subject]\" in a day.* Pressing the notification opens the thread. Nothing is reassigned, because the owner may know something the workflow cannot, such as waiting for a supplier.\n- **Nobody has it.** The mail fell between people. **Update the thread**, \"Hand it to the account owner\", assigns it, and a second Notify, \"Tell them\", says: *Unanswered for a day and nobody had it: \"[subject]\". It is yours now.*\n\nNotify puts the message in the person's bell inside FineGuide and also sends an email, unless that person turned workflow emails off. If the person the run reads turns out to be nobody, the notification is skipped and the run carries on."
+    },
+    {
+      "h2": "Who is the \"account owner\", and who should it be?",
+      "md": "The account owner is the one person every FineGuide account has: whoever owns the workspace. The template uses that person because it cannot know your team. In most businesses it should be the support lead, the office manager, or whoever is on duty for the shared mailbox.\n\nTo change it, open **Hand it to the account owner** and pick a teammate under **Assign to**, then clear the person from the run. Do the same in **Tell them** under **Tell**. The canvas notes point at both steps, because changing only one would hand the thread to your support lead while telling the account owner about it."
+    },
+    {
+      "h2": "An example from a tax-season inbox",
+      "md": "As an illustration, think of a small accounting practice in the weeks before a filing deadline. Clients write to one shared address with scanned receipts, questions about a missing form, and requests for a call. Four people work the Inbox; each takes threads as they come.\n\nOn a Monday, a client asks whether her rental income goes on this year's return. A junior accountant assigns the thread to himself, then spends the day on a payroll emergency. On Tuesday morning the workflow's day is up: the thread is open, unanswered and assigned, so he gets \"Nobody has answered\" in his bell and in his email. The same Monday, a new prospect writes in asking for a quote for bookkeeping. Nobody takes it. On Tuesday it lands in the practice manager's list with \"It is yours now\", instead of sitting unread until the prospect hires someone else."
+    },
+    {
+      "h2": "How do you adapt it for different teams?",
+      "md": "- **A hotel reservations mailbox.** Guests asking about dates expect an answer the same day. Change the wait to 4 hours and pick only the reservations mailbox under **In these mailboxes**. Unowned threads go to the front office manager instead of the account owner.\n- **A spare-parts distributor.** Trade customers email part numbers overnight and the counter opens at 8:00. Switch the wait to **Until a time of day** and type 10:00. Every thread that arrived overnight is checked mid-morning, after the team had two hours, and the time is read on the workflow's own time zone (Settings, in the builder's More menu).\n- **A university admissions office.** In application season the office promises an answer within two working days. Set the wait to 48 hours. In **Hand it to the account owner**, also fill **Add tags** with \"Escalated\", so the office can filter those threads in the Inbox at the end of the season and see how many slipped.\n\nA second layer for very old threads is easy too: start the same template a second time, set its wait to three days, and point both notifications at a manager. The first copy nudges the person who has the thread; the second tells the manager when even the nudge did not help."
+    }
+  ],
+  "table": {
+    "caption": "What the template does with a thread after the wait",
+    "columns": [
+      "State of the thread after 24 hours",
+      "Path taken",
+      "Result"
+    ],
+    "rows": [
+      [
+        "Answered at least once",
+        "Neither",
+        "Run ends, nobody is told"
+      ],
+      [
+        "Resolved or no longer open",
+        "Neither",
+        "Run ends, nobody is told"
+      ],
+      [
+        "Open, no answer, assigned to someone",
+        "Open, unanswered, and somebody has it",
+        "The assignee gets \"Nobody has answered … in a day.\""
+      ],
+      [
+        "Open, no answer, nobody assigned",
+        "Open, unanswered, and nobody has it",
+        "Assigned to the account owner, who is told \"It is yours now.\""
+      ]
+    ]
+  },
+  "steps": [
+    {
+      "name": "Start a draft",
+      "text": "In Workflows → Templates, press Use this template on \"Escalate an unanswered email\". The copy is yours and stays off until you turn it on.",
+      "screen": "media/screens/workflow-templates.png"
+    },
+    {
+      "name": "Choose the mailboxes",
+      "text": "On the trigger On email received, tick the mailboxes this should watch. With none ticked, every connected mailbox starts it."
+    },
+    {
+      "name": "Set the wait and the person",
+      "text": "Open \"Give the team a day\" to change 24 hours. In \"Hand it to the account owner\" and \"Tell them\", pick your support lead instead of the account owner."
+    },
+    {
+      "name": "Run a test",
+      "text": "Open Tests, pick a recent email thread and press Run test. A test does not wait a day: it runs the steps at once and shows who it would tell."
+    },
+    {
+      "name": "Publish and switch it on",
+      "text": "Press Publish and set the status to Active. Check Runs over the next days to see which threads were escalated.",
+      "screen": "media/screens/workflows-list.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does an internal note count as an answer?",
+      "a": "The rule reads the time of the first reply a teammate sent on the thread. An internal note is a conversation inside the team, so a thread that only has notes still counts as unanswered."
+    },
+    {
+      "q": "Will a long thread be escalated every day?",
+      "a": "No. The trigger starts once per thread, on its first email, and the run checks once after the wait. A thread that gets a reply and then goes quiet again is not chased by this template."
+    },
+    {
+      "q": "Does it count weekends?",
+      "a": "The 24 hours are clock hours. If Saturday mail should wait for Monday, switch the wait to Until a time of day, or use the Split path to treat weekend threads differently."
+    },
+    {
+      "q": "Can it email the customer to apologise for the delay?",
+      "a": "You can add a Send email step on either path, set to Reply on this run's thread, with your own wording. The template itself only tells your team."
+    },
+    {
+      "q": "How do I see which threads were escalated?",
+      "a": "Open the workflow and go to Runs. Each new thread has one run, and you can see which path it took after the wait and who was told."
+    }
+  ],
+  "related": [
+    "/help-desk/",
+    "/blog/omnichannel-team-inbox/",
+    "/automations/",
+    "/templates/workflow/route-new-email/",
+    "/templates/workflow/support-request-task/",
+    "/blog/workflow-automation-templates-sales-support/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflow-templates.png",
+    "media/screens/workflows-list.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/templates/escalate-unanswered-email.template.ts (origin/main, v4): name, description, sticky notes, trigger EMAIL_RECEIVED, requiresModules workflows+inbox, wait 24 hours, split with two paths (status OPEN, firstAnsweredAt empty, assignee set / empty), notify texts, update_thread to organization.owner.id",
+    "FE locales/en/workflows-help.json manual.steps.wait.watch: records are read afresh after a wait, a test run never waits",
+    "FE locales/en/workflows-elements.json wait.mode.for / until / at, wait.time.help: next time the workflow clock shows it; split.description: first path whose rule matches",
+    "FE locales/en/workflows-elements.json notify.person.help: in-app notification and an email unless workflow emails are turned off; FE workflows-help.json manual.steps.notify.watch: telling nobody is not a failure",
+    "FE locales/en/workflows-elements.json updateThread.addTags (Add tags on the thread), updateThread.assignee.label Assign to; notify.person.label Tell",
+    "FE locales/en/workflows-help.json sections.triggers.body.oncePerThing and manual.triggers.emailReceived.watch: once per thread, a reply does not start it",
+    "FE locales/en/workflows-builder-tools.json settings.timeZone; FE workflows-help.json sections.templates.body.list: start from the same template twice",
+    "API apps/backoffice-api/src/modules/workflow/workflow-run-data.service.ts:583 firstAnsweredAt = thread firstAgentReplyAt (first teammate reply)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json templates.intro, templates.card.use / turnOn / turnOnHint: Use this template makes a draft that is off until turned on; Turn it on for ready templates",
+    "FE locales/en/workflows-help.json sections.templates.body.list: draft is the only copy, notes on the canvas say what to change, account owner stands in where a person is needed, templates listed only where the product exists",
+    "FE locales/en/workflows-builder-tools.json status.*: Draft / Active / Paused; more.settings: Settings (Description, Time zone, Steps per run)",
+    "FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.header.publish, builder.header.saveEnable",
+    "FE locales/en/workflows-tests.json editor.run.button Run test, editor.values.change Change values, editor.save.saveTest; FE locales/en/workflows-help.json sections.testing.*: a test writes nothing"
+  ],
+  "updated": "2026-12-10"
+}

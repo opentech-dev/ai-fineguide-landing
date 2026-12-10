@@ -1,0 +1,126 @@
+{
+  "set": "integrations",
+  "slug": "zendesk",
+  "lang": "en",
+  "title": "Zendesk AI chatbot integration: tickets from chat",
+  "description": "Send support requests from a FineGuide AI assistant to Zendesk as tickets, with the visitor's details and the whole chat, in the group you choose.",
+  "h1": "Zendesk integration: turn AI chat support requests into Zendesk tickets",
+  "target_phrase": "zendesk ai chatbot integration",
+  "answer": "Connect Zendesk in FineGuide under Settings → Integrations → Zendesk with your Zendesk subdomain, sign-in email and API token, then choose the Zendesk group that receives tickets. From then on, every support request a visitor raises in an assistant's chat also becomes a Zendesk ticket with the visitor as requester and the full conversation in the ticket.",
+  "takeaways": [
+    "Set up once per organization in Settings → Integrations → Zendesk: API key, Username and Organization ID (your zendesk.com subdomain).",
+    "You pick one Zendesk group; every ticket FineGuide creates is assigned to it.",
+    "Each assistant has its own Send to Zendesk switch in Features → Support requests.",
+    "The ticket carries the visitor's name and email, their message, what the assistant had already asked, and the whole chat transcript.",
+    "Requests that could not be delivered are sent again once the API token or group is fixed."
+  ],
+  "sections": [
+    {
+      "h2": "Who should connect Zendesk to an AI assistant?",
+      "md": "Zendesk is where many support teams keep their queue, their SLAs and their macros. The FineGuide assistant answers the bulk of questions on your website on its own, from your pages, documents and exact answers. Some conversations still need a person: a refund, a broken order, an account problem. The Zendesk integration sends exactly those conversations to your Zendesk queue, so agents keep working in the tool they are measured in and never have to open a second inbox to find the visitor's story.\n\nIt suits:\n\n- **Support teams already on Zendesk** that add an AI assistant to the website and want escalations in the same queue as email and phone.\n- **E-commerce and SaaS teams** whose agents need the full chat before they reply, without asking the customer to repeat it.\n- **Teams with specialist groups** (billing, technical, returns) that want the assistant's requests to land with one group."
+    },
+    {
+      "h2": "What exactly turns into a Zendesk ticket?",
+      "md": "A **support request**. In an assistant's **Features** page, the **Support requests** section switches on a *Support request button* in the chat: visitors leave their details and describe the problem. The section also covers *Calls and contact requests*, when a visitor asks for a call or to get in touch, from a link in the chat or by asking the assistant.\n\nEach request is first recorded in FineGuide: it opens in your Inbox and a task is made on your default board. With Zendesk connected and **Send to Zendesk** switched on for that assistant (*Each request also becomes a Zendesk ticket.*), FineGuide also creates the ticket through Zendesk's API:\n\n- **Requester:** the visitor's name and email.\n- **Group:** the Zendesk group you chose in FineGuide.\n- **First comment:** the visitor's own message; under it, the details the assistant had already collected in the chat; then the whole conversation, line by line, with the FineGuide conversation id.\n\nAn agent opening the ticket reads the problem, the facts and the chat in one place. A support request sent to Zendesk is answered there, so FineGuide does not also email your team about it. Call and contact requests are still emailed to your team as well, because someone is waiting for a call."
+    },
+    {
+      "h2": "Where do I find the API key, Username and Organization ID?",
+      "md": "The FineGuide form has three fields. Here is what each one means on the Zendesk side:\n\n- **Organization ID** is your Zendesk subdomain, the first part of your Zendesk address. For `acme.zendesk.com`, type `acme`. FineGuide builds the address from it.\n- **Username** is the email address of the Zendesk user the tickets are created with.\n- **API key** is a Zendesk API token. Zendesk's help centre places them under *Admin Center → Apps and integrations → APIs → API tokens*, where an admin presses *Add API token*. Zendesk describes API tokens as auto-generated passwords used together with an email address, which is how FineGuide signs its requests.\n\nWhen you press **Submit**, FineGuide checks the credentials against your Zendesk account before saving them. If the check fails, the form says the credentials are invalid or the groups could not be fetched."
+    },
+    {
+      "h2": "How do I choose the group that receives tickets?",
+      "md": "After the credentials are accepted, the **Zendesk group** section lists your account's groups (*Choose the group that will receive tickets. Selecting a group saves automatically.*). Pick one, confirm *Set this group as the group that will receive tickets?*, and the integration becomes active.\n\nGroups are created in Zendesk under *Admin Center → People → Team → Groups*. Many teams make a dedicated group such as *Website chat* or route to an existing first-line group. You can change the group at any time from the same page; new tickets go to the new group from that moment."
+    },
+    {
+      "h2": "What if a ticket cannot be created?",
+      "md": "If Zendesk refuses a ticket, for example because the API token was revoked or the group was deleted, FineGuide keeps the request and records the failure. It tells you in the app under the **Integrations** notifications (*Third-party integration status and configuration issues*), and you can also choose to get these by email in Settings → Notifications.\n\nFix the cause on the same settings page: paste a new API key or choose another group. Saving the fix sends the requests that failed again, so a broken token does not cost you tickets. The request itself was never lost: it is still in your FineGuide Inbox and on the task board."
+    },
+    {
+      "h2": "Can some assistants use Zendesk and others not?",
+      "md": "Yes. The Zendesk connection belongs to the organization and is made once. Each assistant then has its own **Send to Zendesk** switch next to a **Settings** link in Features → Support requests. A sales assistant can keep its requests in FineGuide only, while the support assistant on your help centre sends everything to Zendesk.\n\nTo disconnect, open **Remove integration** on the Zendesk page and press **Disconnect** (*You will no longer receive newly created tickets in Zendesk.*). Requests keep arriving in FineGuide's Inbox as before."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create a Zendesk API token",
+      "text": "In Zendesk Admin Center open Apps and integrations → APIs → API tokens and add a token. Copy it."
+    },
+    {
+      "name": "Open the Zendesk settings in FineGuide",
+      "text": "Go to Settings → Integrations → Zendesk. Fill in API key (the token), Username (the Zendesk user's email) and Organization ID (your subdomain), then press Submit."
+    },
+    {
+      "name": "Choose the group",
+      "text": "In the Zendesk group list, select the group that should receive tickets and confirm. Selecting a group saves automatically."
+    },
+    {
+      "name": "Switch it on for an assistant",
+      "text": "Open the assistant → Features → Support requests. Turn on the Support request button and make sure Send to Zendesk is on."
+    },
+    {
+      "name": "Raise a test request",
+      "text": "Open the assistant's chat, use the support request button with a test email, and check the new ticket in your Zendesk group with the chat transcript inside."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does every chat create a Zendesk ticket?",
+      "a": "No. Only support requests and contact requests do: when a visitor uses the support request button, or asks for a call or to get in touch. Questions the assistant answers on its own stay in FineGuide."
+    },
+    {
+      "q": "What is the Organization ID field in the Zendesk form?",
+      "a": "It is your Zendesk subdomain. If your Zendesk address is acme.zendesk.com, enter acme."
+    },
+    {
+      "q": "Will my agents see what the customer said to the bot?",
+      "a": "Yes. The ticket's first comment holds the customer's message, the details the assistant collected, and the full conversation with its id."
+    },
+    {
+      "q": "Can tickets go to different Zendesk groups?",
+      "a": "FineGuide sends all tickets to the one group you select. Use Zendesk's own triggers or views to route them further inside Zendesk."
+    },
+    {
+      "q": "I changed my Zendesk API token. Are tickets lost?",
+      "a": "No. Paste the new token in Settings → Integrations → Zendesk. The requests that failed in the meantime are sent again when you save."
+    }
+  ],
+  "related": [
+    "/integrations/helpscout/",
+    "/compare/zendesk/",
+    "/help-desk/",
+    "/website-ai-chatbot/",
+    "/messages/",
+    "/blog/human-handoff-ai-to-live-agent/",
+    "/automations/"
+  ],
+  "sources": [
+    {
+      "url": "https://support.zendesk.com/hc/en-us/articles/4408889192858-Managing-access-to-the-Zendesk-API",
+      "title": "Zendesk help: Managing API token access to the Zendesk API",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://support.zendesk.com/hc/en-us/articles/4408894175130-Creating-groups",
+      "title": "Zendesk help: Creating groups",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/",
+      "title": "Zendesk developer docs: Tickets API",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [],
+  "facts_from_code": [
+    "ai-backoffice-frontend apps/ai-workspace/src/modules/settings/SettingsLayout.tsx:43-56 (Settings → Integrations → Zendesk / HelpScout); modules/settings/index.tsx:17",
+    "ai-backoffice-frontend apps/ai-workspace/src/locales/en/settings.json:309-355 (fields API key, Username, Organization ID; Submit; Zendesk group; Remove integration)",
+    "ai-backoffice-frontend apps/ai-workspace/src/modules/settings/integrations/ZendeskPage.tsx:26,50-51 (Organization ID field = userUrlIdentifier)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/inbox/integrations/zendesk/zendesk.service.ts:126-160 (https://<subdomain>.zendesk.com, credentials validated before saving), :316-323 (email/token basic auth), :167-233 (group/API key update sends failed tickets again)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/ticket/ticket.service.ts:288-318 (ticket: requester name+email, comment body, group_id), :359-381 (body = customer message + conversation transcript with id)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/ticket/ticket.consumer.ts:180-232 (request mirrored to Inbox, task on default board unless own workflow, collected details under the message), :237-266 (per-assistant useZendeskIntegration, push, no extra email for support requests)",
+    "ai-backoffice-frontend apps/ai-workspace/src/modules/agents/features/FeaturesPage.tsx:506-518 + locales/en/agents-features.json requests.* (Support requests, Send to Zendesk switch, on by default)",
+    "ai-backoffice-frontend apps/ai-workspace/src/locales/en/settings.json:99-102 (Integrations notification category)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/ticket/failed-ticket.service.ts + resend-failed-tickets.service.ts:22-127 (failed tickets kept and resent)"
+  ],
+  "updated": "2026-12-10"
+}

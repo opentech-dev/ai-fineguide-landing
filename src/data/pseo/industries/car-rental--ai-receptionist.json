@@ -1,0 +1,157 @@
+{
+  "set": "industries",
+  "slug": "car-rental/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Car Rental: Branch and Airport Calls",
+  "description": "How an AI receptionist answers car rental calls: desk hours, late flights, deposits and driver rules, with breakdowns and damage disputes sent to staff.",
+  "h1": "AI receptionist for car rental companies",
+  "target_phrase": "ai receptionist for car rental",
+  "answer": "An AI receptionist for a car rental company answers branch and airport lines around the clock: desk hours, late arrivals, deposits, driver age, one-way fees and documents, all from your own terms. Booking changes and extensions become callback tasks for the desk, while accidents, breakdowns and damage-charge disputes are transferred to your team number the moment the caller mentions them.",
+  "takeaways": [
+    "Desk hours, late flights, deposits, driver rules and one-way fees are answered from your rental terms.",
+    "Accidents and breakdowns are transferred to your duty team number at any hour.",
+    "Extensions, changes and damage disputes become callback tasks when nobody is free.",
+    "Each branch number rings its own assistant through Telephony → Number Routing.",
+    "Your team's damage-dispute calls are scored in Voice QA, with a coaching workflow on low scores."
+  ],
+  "sections": [
+    {
+      "h2": "Who calls a car rental branch, and what do they want?",
+      "md": "A rental branch's phone serves three kinds of caller: people about to rent, people renting right now, and people who returned a car and have a question about the bill. Calls cluster around flight arrivals and early mornings, when the desk is busiest handing out keys:\n\n- \"I've landed early. Can I pick up at 7 instead of 9?\"\n- \"My flight is delayed until midnight. Will someone be at the desk?\"\n- \"Which documents do I need? I have a licence from outside the EU.\"\n- \"How long can I keep the car if I want two more days?\"\n- \"Is there a fee to leave the car at your city branch?\"\n- \"Do you have child seats, and do I need to book one?\"\n- \"Can I pay the deposit by debit card?\"\n- \"I'm on the motorway and the engine light is flashing.\"\n- \"Someone hit me at a roundabout. What do I do with the car?\"\n- \"You charged me for a scratch that was already there.\"\n- \"When will the deposit hold be released?\"\n- \"I left my sunglasses in the car I returned this morning.\"\n\nMost pre-rental calls are about rules you have already written: opening hours, documents, deposits, age limits, extras, one-way fees. A receptionist that reads those rules out correctly frees the desk for the renters standing in front of it. On-road problems and billing disputes need a person, quickly."
+    },
+    {
+      "h2": "Which calls does the assistant answer, and which go to a person?",
+      "md": "**It answers** from your rental terms, price list, extras list and branch details, loaded under **Learning Context → Documents** and **Websites**, plus short spoken answers under **Questions and answers**. That covers opening hours per branch, late-arrival rules, documents, deposit amounts and card types, minimum age and licence years, additional drivers, child seats, fuel policy, cross-border and one-way fees.\n\n**Road problems go to a person at once.** On the **Voice** page, choose **Transfer the call to your team**, set the **Team number** to your 24-hour duty phone with its country code, and set **When** to **Any time the assistant answers**. In **Voice → Call settings → Instructions for calls** (used instead of the Persona instructions on calls), write:\n\n> If the caller mentions an accident, an injury, a breakdown, a warning light, a flat tyre, a lost or locked-in key, or a theft, first ask whether anyone is hurt. If someone is hurt, tell them to call [emergency number] now. Then transfer the call to the team. Never give technical advice about the car.\n\n**Bills and cover go to a person too.** Disputed damage or fuel charges, deposit deductions and \"is this covered?\" questions need someone who can see the check-out and check-in records. Add to the same instructions: \"Never say whether a specific damage or event is covered, never estimate a charge, and never argue about a charge. Quote the relevant section of the rental terms, then transfer the call. If the team is busy, take a callback request.\" Tick **Also take callback requests**: when a transfer is not possible, the assistant notes the caller's request and number as a task in your CRM."
+    },
+    {
+      "h2": "What does consumer guidance say about deposits and damage charges?",
+      "md": "Damage charges are the most common source of rental complaints, and good call handling starts with the same steps regulators give renters. The UK Competition and Markets Authority's guidance \"Renting a car: what to look out for\" explains that the excess is the most a renter has to pay if the car is damaged, that the deposit is the amount the renter makes available on a card, and that in the event of damage the rental company deducts the cost of repairs from the deposit. It advises renters to inspect the car for dents and scratches at pickup, to take photos or video if they can, to make sure all defects are noted on the pre-rental inspection form, and, when disputing a charge, to ask for evidence of the damage and an invoice for the repair. It also notes that a collision damage waiver often excludes items such as tyres or glass (CMA guidance on GOV.UK, read 10 December 2026).\n\nTwo things follow for your phone line. The assistant's answers about excess and deposits should quote your terms in that plain language. And the person who calls back about a disputed charge should be ready to send the check-in photos and the repair invoice; the Voice QA rules below check for exactly that."
+    },
+    {
+      "h2": "How do you set up the Voice page for rental branches?",
+      "md": "On **Assistants → (your assistant) → Voice**:\n\n1. **Answer voice calls**: on. Each branch and airport desk number is assigned in **Telephony → Number Routing**. Branches with different hours and extras usually get their own assistant, cloned from the first one with **Clone this assistant** on the Persona page and then edited.\n2. **Languages**: add every language your renters speak. It answers in the language the caller speaks, which matters at airport desks.\n3. **Greeting**: \"Thanks for calling [Company] at [Airport/branch]. If you've had an accident or a breakdown, say so now and I'll put you through. Otherwise, how can I help?\"\n4. **Greet returning callers by name**: on, for renters whose number is saved in Contacts.\n5. **Answering hours**: **Always**. Calls about early pickups and delayed flights come at night.\n6. **Transfer to a person**: the duty number, **Any time the assistant answers**, with **Also take callback requests** ticked.\n7. **Longest call**: five or six minutes; document and deposit questions are detailed.\n\nCalls come in over Twilio or your own SIP trunk, so the numbers on your booking confirmations stay the same."
+    },
+    {
+      "h2": "Which questions and answers suit a rental phone line?",
+      "md": "Add these under **Learning Context → Questions and answers**, written to be spoken. Replace everything in [brackets].\n\n1. **Q:** What documents do I need at pickup? **A:** Your full driving licence, held for at least [1] year, your passport or ID card, and [a card in the main driver's name] for the deposit. [Licences from [countries] need an international driving permit as well.]\n2. **Q:** Can I pick up earlier than booked? **A:** [Yes, if a car of your group is ready. Call when you land and the desk will check.] The rental days are counted from the new pickup time.\n3. **Q:** My flight is delayed. What happens to my booking? **A:** If your flight number is on the booking, we hold the car until [2 hours] after landing, [even after the desk's usual closing time].\n4. **Q:** How do I extend my rental? **A:** Call before the original return time. The team checks availability and the new price, and the deposit hold may be [increased].\n5. **Q:** Do you have child seats? **A:** Yes, [infant, child and booster seats] for [amount] per day, up to [amount] per rental. Please book them in advance.\n6. **Q:** Can I return the car at another branch? **A:** [Yes, at [branches]. A one-way fee of [amount] applies and is shown when you book.]\n7. **Q:** What happens if I return the car late? **A:** [We allow [59] minutes. After that, an extra day is charged.]\n8. **Q:** I left something in the car. **A:** Tell me what it is and the car's registration or your booking reference, and the branch will call you back once they have checked.\n\nFor chat and WhatsApp, with persona and session variables, use the [car rental assistant starter](/templates/assistant-starter/car-rental/)."
+    },
+    {
+      "h2": "How should your team's damage-dispute calls be scored?",
+      "md": "Calls about disputed damage, fuel or late-return charges decide whether a renter comes back, leaves a review, or files a complaint. In **Voice QA → Departments**, add a department such as \"Customer relations\" with **Weighted Scoring**. Under **Scoring → Rules**, create a category \"Charge disputes\" with \"What it covers\": \"The caller questions a damage, fuel, late-return or other charge after a rental\", scored **Only on calls it applies to**, and add the rules in the table below. A rule that does not apply is left out of the score, never counted as zero.\n\nAdd **Call data**: \"Charge type\" (One of a list: Damage, Fuel, Late return, Cleaning, Traffic fine admin, Other) and \"Evidence sent\" (Yes or no). Then make a **Needs attention** tab for calls where \"Offers the evidence\" scored zero: \"Send the check-out and check-in photos and the repair invoice today.\""
+    },
+    {
+      "h2": "Which workflows support the phone line?",
+      "md": "**Urgent callbacks first.** When a transfer is not possible, an accident or breakdown call becomes a callback task. Make sure it is seen. In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A task; Fire when the record is created)\n- → **If / else**: the task's notes mention an accident, breakdown, warning light, key or theft\n- → yes: **Notify** the duty manager with the caller's number, and **Add or remove tags** on the contact: \"Road incident\"\n- → no: leave the task on the branch board for the desk\n\n**Coaching on dispute calls.** Start from the template **Coaching after a low-scoring call** (Workflows → Templates → Use this template). It runs **On call evaluated** and makes a review task, due in 2 days, when a call scores under 60 or fails the rule \"Greeting\". Change \"Greeting\" to \"Offers the evidence\", and change the account owner to your customer relations lead. Run both from **Tests** first; a test runs the steps without writing anything."
+    },
+    {
+      "h2": "Which numbers show the receptionist is working?",
+      "md": "- **Calls handled while the desk is closed or busy**: callback tasks created outside desk hours in **CRM → Tasks**, and the sessions analysed on the assistant's **Analytics** page.\n- **What callers ask**: intents on **Analytics**. A spike in \"documents\" questions from one country can mean your booking confirmation is unclear for those renters.\n- **Road incidents**: contacts tagged \"Road incident\" and how quickly their callback tasks closed, in **CRM → Tasks**.\n- **Dispute calls**: average score and the weakest rule in **Voice QA → Reports → Rules**; \"Evidence sent\" over time in **Reports → Progress**.\n- **Coaching follow-through**: review tasks from the coaching workflow, and coaching reviews read by agents under **My calls**."
+    },
+    {
+      "h2": "What does a day at an airport branch look like with an AI receptionist?",
+      "md": "An illustration, not data from a real company. An airport branch open 06:00–24:00, a Sunday in August:\n\n- **00:30–06:00**: 12 calls while the desk is closed. Seven ask about documents and deposits; three report delayed flights and get the late-arrival answer; one renter's car will not start in a hotel car park, so the assistant asks whether anyone is hurt and transfers the call to the duty phone; one asks to extend tomorrow and becomes a callback task.\n- **06:00–10:00**: 31 calls, the desk serving a queue. The assistant answers 24 itself; 5 extension and pickup-change requests become callback tasks; 2 are transferred.\n- **13:00**: a renter calls about a charge for a scratched rim, saying it was already there. The assistant quotes the damage section of the terms and transfers the call. The agent promises the photos by email.\n- **Monday 09:00**: Voice QA has scored the dispute call. The evidence was offered and sent; the excess was not explained in the terms' own words, and the coaching note goes to the agent under **My calls**."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for calls disputing a rental charge (category scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Identifies the rental",
+        "Agent confirms the booking reference, the car and the dates before discussing the charge",
+        "10"
+      ],
+      [
+        "Lets the renter explain",
+        "Agent asks what the renter believes is wrong and listens without interrupting",
+        "15"
+      ],
+      [
+        "Explains the charge from the terms",
+        "Agent explains what was charged and which section of the rental terms it falls under",
+        "20"
+      ],
+      [
+        "Offers the evidence",
+        "Agent offers the check-out and check-in records or photos and, for damage, the repair invoice or estimate",
+        "25"
+      ],
+      [
+        "Explains excess and deposit correctly",
+        "Agent states the excess and how the deposit is used, consistent with the terms",
+        "15"
+      ],
+      [
+        "States the next step and timing",
+        "Agent says what happens next (review, refund, written reply) and by when",
+        "10"
+      ],
+      [
+        "Does not argue or blame",
+        "Agent stays neutral and does not accuse the renter",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the assistant extend a rental on the phone?",
+      "a": "On calls it takes the extension request with the booking reference and the new return date as a callback task, and the desk confirms availability and price. In web chat and WhatsApp, an assistant action can check availability in your system when it has an API."
+    },
+    {
+      "q": "What happens if a renter calls about an accident at 3 am?",
+      "a": "The assistant answers, asks whether anyone is hurt, tells them to call emergency services if so, and transfers the call to your duty number. With When set to Any time the assistant answers, the transfer works at any hour."
+    },
+    {
+      "q": "Will it tell a renter what their insurance covers?",
+      "a": "It quotes the cover and excess sections of your rental terms. It never says whether a particular damage or event is covered; those calls go to your team."
+    },
+    {
+      "q": "We have six branches. How do the calls get to the right place?",
+      "a": "Telephony → Number Routing sends each branch number to the assistant you choose, so each branch's hours, extras and address are answered correctly."
+    },
+    {
+      "q": "Which languages can it speak?",
+      "a": "Add them on the Voice page. It answers in the language the caller speaks, and AI phone calls work in 14 languages."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/industries/hotels-travel/",
+    "/templates/assistant-starter/car-rental/",
+    "/industries/car-rental/whatsapp-assistant/",
+    "/blog/twilio-ai-voice-agent/",
+    "/blog/coach-call-center-agents-with-voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/renting-a-car-advice-for-consumers/hiring-a-car-what-to-watch-out-for",
+      "title": "Renting a car: what to look out for - Competition and Markets Authority (GOV.UK)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/voiceqa-call-evaluation.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json handoff.*: Transfer the call to your team, Team number with country code, When: Any time the assistant answers, Also take callback requests (task in your CRM)",
+    "FE locales/en/agents-voice.json callSettings.*: Instructions for calls instead of Persona instructions; Longest call",
+    "FE locales/en/agents-voice.json sound.*: Languages (answers in the language the caller speaks), Greeting, Greet returning callers by name",
+    "FE locales/en/agents-voice.json answering.*: Always",
+    "FE locales/en/telephony.json routing.*; FEAT: Number Routing, Twilio or SIP",
+    "FE locales/en/agents.json persona.*: Clone this assistant",
+    "FE locales/en/agents-context.json: Documents, Websites, Questions and answers",
+    "BRIEF 0: on calls, callback request / task; actions for chat channels",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*, attention.* (tab conditions on a rule's points, What to do)",
+    "FE locales/en/workflows-elements.json: On a record changing (A task, Fire when the record is created), If / else, Notify, Add or remove tags",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: On call evaluated, score under 60 or failed 'Greeting', review task due in 2 days, change rule and account owner",
+    "FE locales/en/voiceqa-reports.json: Reports Rules, Progress; voiceqa.json nav.myCalls",
+    "FEAT; CLIN: AI phone calls in 14 languages; Analytics intents"
+  ],
+  "updated": "2026-12-10"
+}

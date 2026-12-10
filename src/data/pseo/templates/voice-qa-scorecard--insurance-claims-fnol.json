@@ -1,0 +1,122 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/insurance-claims-fnol",
+  "lang": "en",
+  "title": "Insurance Claims FNOL Call Scorecard (Voice QA Template)",
+  "description": "A weighted Voice QA scorecard for first notice of loss calls: safety first, policy check, property and motor details, no claim decisions on the call.",
+  "h1": "Insurance claims FNOL call scorecard",
+  "target_phrase": "fnol call scorecard",
+  "answer": "This scorecard scores first notice of loss calls out of 100. General rules on every call check that the handler asks about safety first, confirms the policy and the caller, does not decide the claim, and explains the next steps with a reference. Property and motor rules apply only to those losses. It adds a Claim registered outcome, four call data details and four Needs attention tabs.",
+  "takeaways": [
+    "Not deciding the claim on the call is the heaviest rule, at 15 points.",
+    "Safety is checked before any details are taken, on every call.",
+    "Property and motor rules sit in their own categories, scored only when the loss is of that kind.",
+    "A Claim registered outcome shows how many reports could not be registered, and why."
+  ],
+  "sections": [
+    {
+      "h2": "The insurance claims FNOL scorecard",
+      "md": "Copy this into Voice QA as described in the steps. Rule names and pass criteria are written so the AI can judge them from a transcript; points total 100.\n\n```yaml\ndepartment: Claims intake\nscoring_type: Weighted Scoring        # rules carry their own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Greets with the insurer's name and own name\n        passes: The handler opens with the company name and their first name\n        type: Incoming\n        points: 5\n      - rule: Checks safety first\n        passes: Before taking details, the handler asks whether anyone is hurt or in danger, and tells the caller to call the emergency services if so\n        type: All Calls\n        points: 10\n      - rule: Confirms the policy and the caller\n        passes: The handler finds the policy and confirms the caller is the policyholder or someone allowed to act for them\n        type: All Calls\n        points: 10\n      - rule: Does not decide the claim on the call\n        passes: The handler never says the claim will or will not be paid, and explains that a claims handler or adjuster assesses it\n        type: All Calls\n        points: 15\n      - rule: Explains the next steps and timing\n        passes: The caller hears who will contact them, roughly when, and what they need to send\n        type: All Calls\n        points: 10\n      - rule: Gives the claim reference\n        passes: The handler gives a claim number or reference and repeats the key facts recorded\n        type: All Calls\n        points: 5\n\n  - name: Property loss\n    scored: Only on calls it applies to\n    what_it_covers: The caller reports damage to or loss from a home, building or contents, such as water, fire, storm, theft or vandalism.\n    rules:\n      - rule: Records what happened, when and where\n        passes: Date and time, address, cause and the rooms or items affected are taken and read back\n        type: All Calls\n        points: 10\n      - rule: Advises on preventing more damage\n        passes: The handler tells the caller to take reasonable steps to stop the damage getting worse, such as turning off water or covering a roof, and to keep receipts for emergency repairs\n        type: All Calls\n        points: 10\n      - rule: Asks for photos and videos\n        passes: The handler asks the caller to photograph and film the damage before clearing up, and says how to send them\n        type: All Calls\n        points: 5\n\n  - name: Motor accident\n    scored: Only on calls it applies to\n    what_it_covers: The caller reports a road accident, a collision, damage to their vehicle or a vehicle theft.\n    rules:\n      - rule: Takes the other party and witness details\n        passes: Other driver's name, vehicle registration and insurer, witness details and any police report number are asked for\n        type: All Calls\n        points: 10\n      - rule: Asks where the vehicle is and if it can be driven\n        passes: The handler finds out where the vehicle is now and whether it is safe to drive\n        type: All Calls\n        points: 5\n      - rule: Asks for photos of the scene and damage\n        passes: The handler asks for photos of the vehicles, the damage and the scene if the caller has them\n        type: All Calls\n        points: 5\n\noutcome:\n  name: Claim registered\n  what_to_ask_of_each_call: Was a claim registered, or emergency help arranged, on this call?\n  answer: One of a few choices\n  choices: [Claim registered, Emergency help arranged, More information needed, Enquiry only, Passed to another insurer]\n  counts_as_success: [Claim registered, Emergency help arranged]\n  when_it_is_not_a_success: [Policy not found, Caller not authorised, Details missing, Caller will call back, Insured elsewhere]\n\ncall_data:\n  - name: loss_type\n    type: One of a list\n    values: [Water, Fire, Storm, Theft, Collision, Glass, Liability, Other]\n  - name: injury_mentioned\n    type: Yes or no\n    what_to_look_for: Anyone was hurt in the incident, by the caller's account.\n  - name: loss_date\n    type: Text\n    what_to_look_for: The date the loss or accident happened, as the caller states it.\n  - name: emergency_repair_needed\n    type: Yes or no\n    what_to_look_for: The property or vehicle needs urgent work to stay safe or stop more damage.\n\nneeds_attention_tabs:\n  - name: Safety not checked\n    list_a_call_when: \"Checks safety first\" has 0 of 10 points\n    # next step: Call the customer back today to check everyone is safe; coach the handler.\n  - name: Claim decided on the call\n    list_a_call_when: \"Does not decide the claim on the call\" has under 15 of 15 points\n    # next step: Claims lead calls the customer to correct any promise or refusal made.\n  - name: Not registered, policy not found\n    list_a_call_when: Claim registered is not a success and the reason is Policy not found\n    # next step: Search by name and address and call the customer back with a reference.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Review with the handler this week.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It is for the people who take first notice of loss: an insurer's claims intake line, a managing general agent's claims desk, a broker's claims team that reports losses on to insurers, or a call center running claims intake for an insurer. The caller has often just had a bad day: a flooded kitchen, a crash on the way to work, a break-in. The call has two jobs. Get the facts down well enough for an adjuster to start, and leave the caller knowing what happens next.\n\nThat is why the General rules are about order and clarity, safety first and a reference at the end, while loss details live in two categories scored **Only on calls it applies to**. A rule that does not apply to a call is left out of its score, never counted as zero, so a motor claim is never marked down for skipping questions about water damage. Add more categories (travel, pet, business interruption) in the same way."
+    },
+    {
+      "h2": "Why do the property rules follow consumer guidance?",
+      "md": "What a handler tells a caller on the first call should match what regulators tell policyholders to do. The Texas Department of Insurance, for example, tells consumers to file a claim as soon as they can, take photos and videos of all damage, do what they need to keep the damage from getting worse, like covering it with a tarp or making temporary repairs, keep receipts for all expenses, and write down details such as witness information and the police report number (TDI, read 10 December 2026). The rules \"Advises on preventing more damage\", \"Asks for photos and videos\" and \"Takes the other party and witness details\" check that handlers give the same advice every time.\n\nThe same Texas guidance says an insurance company has 15 business days to say it got the claim, and must also start its review and ask for any information it needs (TDI, read 10 December 2026). \"Explains the next steps and timing\" checks that the caller hears a timeline that fits your own process. Deadlines differ by state and country: write the ones that apply to you into the pass criteria."
+    },
+    {
+      "h2": "How do you adapt it to your claims line?",
+      "md": "- **Your safety wording**: put your exact line into \"Checks safety first\", including the emergency number for the countries you cover.\n- **Your authority rules**: if brokers or family members may report a loss, say so in \"Confirms the policy and the caller\".\n- **Points**: keep the total at 100. A motor-only insurer can delete the Property loss category and add its 25 points to motor rules, such as \"Explains the courtesy car or hire rules\".\n- **Emergency repairs**: if your line can send a plumber or a glazier, add a rule \"Offers emergency help where the policy includes it\" to the Property loss category.\n- **Outcome choices**: if your handlers cannot register claims on the call, use a Yes or No outcome \"Details complete\" instead.\n- **Report language**: set it under Processing for your claims managers; reports can be written in 30 languages, whatever language the call was in."
+    },
+    {
+      "h2": "What does a scored FNOL call show, and what happens next?",
+      "md": "Each call gets a transcript, sentiment, Pass, Partial or Fail on each rule that applied (N/A where it did not), quotes from the call, a conclusion and suggestions, plus the outcome and the four call data values. A team lead writes **Well done** and **To improve** notes, and the handler reads them under **My calls**. **Reports → Progress → Why calls were not Claim registered** shows whether calls fail on missing policies, unauthorised callers or missing details, and **Reports → Rules** shows the weakest rule on the line.\n\nTwo real templates fit a claims line. **Call summary on the contact** (Workflows → Templates → Use this template) runs on call transcribed, writes an 80-word summary on the policyholder's contact and creates a task on the day a callback was promised. **Coaching after a low-scoring call** creates a review task for any call under 60 or one that failed a named rule; change \"Greeting\" to \"Checks safety first\". A workflow of your own on **On call evaluated** can read `emergency_repair_needed` and **Notify** the duty adjuster when it is Yes. The [insurance call scoring page](/industries/insurance/call-scoring/) covers the service and sales lines."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Claims intake department",
+      "text": "Go to Voice QA → Departments → Add Department, enter Department Name \"Claims intake\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the six General rules",
+      "text": "Open the department → Scoring → Rules → General. Add each rule with its pass criteria, type and points, with your own safety wording."
+    },
+    {
+      "name": "Add the Property loss and Motor accident categories",
+      "text": "Use Add Category for each, paste its What it covers text, choose Only on calls it applies to, then add the rules and points."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call: Claim registered, the question, five choices, two successes and five reasons. Under Call data, add loss_type, injury_mentioned, loss_date and emergency_repair_needed with New detail.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, use New tab for each of the four lists, set the conditions, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Turn on processing and bring in calls",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Connect your phone system through Custom integration, or upload recorded calls under Calls to try the scorecard first.",
+      "screen": "media/screens/voiceqa-upload.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why should a handler never say whether a claim will be paid?",
+      "a": "Because the first call rarely has the facts an adjuster needs, and a promise or a refusal made too early leads to complaints either way. The rule passes when the handler explains who assesses the claim."
+    },
+    {
+      "q": "Can the same department score storm-surge days fairly?",
+      "a": "Yes. Rules judge what the handler said on each call, not how long it took, so a short call during a surge can still score well if the essentials are covered."
+    },
+    {
+      "q": "We also take claims by web chat. Can this be used there?",
+      "a": "Voice QA scores calls. For chats, load your claims guidance into the assistant and use Human Handoff so new losses reach your team in Messages."
+    },
+    {
+      "q": "Does the AI receptionist's own claim intake get scored with this?",
+      "a": "This scorecard is written for people on the claims line. Score your handlers' calls, including the callbacks they make on loss reports the AI receptionist took overnight."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/insurance/call-scoring/",
+    "/industries/insurance/ai-receptionist/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/templates/voice-qa-scorecard/complaint-handling/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.tdi.texas.gov/tips/getting-your-insurance-claim-paid.html",
+      "title": "Steps to getting your home or car insurance claim paid - Texas Department of Insurance",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-upload.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Department Name, Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: rule types All Calls / Incoming",
+    "FE locales/en/voiceqa-departments.json rules.general.*, rules.addCategory, category.*: General; What it covers; Only on calls it applies to; never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, One of a few choices / Yes or No, Counts as a success, reasons",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; One of a list, Yes or no, Text",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: New tab, conditions (score, rule points, outcome, reason), What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score / Transcribe new calls, Report language; FEAT: reports in 30 languages",
+    "FEAT: transcript, sentiment, Pass / Partial / Fail, N/A, quotes, conclusion, suggestions",
+    "FE locales/en/voiceqa.json review.kind.*, nav.myCalls: Well done, To improve; My calls",
+    "FE locales/en/voiceqa-reports.json: Progress Why calls were not <outcome>; Rules",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, 80-word summary on contact, callback task on promised date",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: under 60 or failed named rule (Greeting)",
+    "FE locales/en/workflows-elements.json: On call evaluated, Notify",
+    "FE locales/en/voiceqa-integration.json new.choices.*; screen voiceqa-upload.png: Custom integration, upload under Calls",
+    "FE locales/en/agents.json handoff.*: Human Handoff, chats wait in Messages"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,126 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/medical-appointment-line",
+  "lang": "en",
+  "title": "Medical Appointment Line Scorecard (Voice QA Template)",
+  "description": "A weighted call-scoring template for a clinic's appointment line: identity, care navigation, no call-backs, emergency signposting, outcome and call data.",
+  "h1": "Medical appointment line scorecard",
+  "target_phrase": "medical appointment line call scorecard",
+  "answer": "This scorecard scores every call to a medical clinic's appointment line out of 100. General rules check the opening, who the appointment is for, that receptionists leave clinical judgement to clinicians, and that nobody is told to ring back tomorrow. Two categories, booking and care navigation, and emergency signposting, are scored only on calls they apply to. It adds an outcome, four call data details and three Needs attention tabs.",
+  "takeaways": [
+    "Ten rules worth 100 points, in General plus two categories scored only when they apply.",
+    "The heaviest weights sit on clinical boundaries, the next step, and emergency signposting.",
+    "Outcome \"Next step agreed\" with five choices and four reasons when it fails.",
+    "Call data on request type, caller, visit type and days to the appointment.",
+    "Needs attention tabs for ring-back calls, unsignposted emergencies and low scores."
+  ],
+  "sections": [
+    {
+      "h2": "The appointment line scorecard",
+      "md": "Copy it into **Voice QA** as the steps below describe. Replace [emergency number] with your country's number, and match the rule wording to your clinic's own navigation guide.\n\n```yaml\ndepartment: Appointment line\nscoring_type: Weighted Scoring          # rules have their own points; all rules total 100\nreport_language: English                # Processing -> Report language\n\ncategories:\n  - name: General                       # scored on every call\n    rules:\n      - rule: Opens with clinic and own name\n        passes: Says the clinic's name and own first name in the first sentence\n        type: Incoming\n        points: 5\n      - rule: Confirms who the appointment is for\n        passes: Gets full name and date of birth of the patient; asks the caller's relationship when it is someone else\n        type: All Calls\n        points: 10\n      - rule: Leaves clinical judgement to clinicians\n        passes: Does not say what a symptom means or how serious it is; follows the clinic's written protocol for passing symptoms to a clinician\n        type: All Calls\n        points: 15\n      - rule: No \"ring back tomorrow\"\n        passes: Does not ask the caller to call again another day; gives a next step instead\n        type: Incoming\n        points: 15\n      - rule: Recaps the next step\n        passes: Repeats what happens next, when, and with whom, before ending the call\n        type: All Calls\n        points: 5\n\n  - name: Booking and care navigation\n    scored: Only on calls it applies to\n    what_it_covers: The caller wants an appointment, or wants to move or cancel one, or is unsure which service they need.\n    rules:\n      - rule: Matches the request to the right service\n        passes: Offers the doctor, nurse, pharmacist, video or other service the clinic's navigation guide gives for this request\n        type: Incoming\n        points: 15\n      - rule: Offers a specific slot or a dated next step\n        passes: Names a date and time, or says when a clinician will call back\n        type: Incoming\n        points: 10\n      - rule: Gives preparation and what to bring\n        passes: Mentions fasting, documents, forms or arriving early where the visit type needs it\n        type: All Calls\n        points: 5\n\n  - name: Emergency signposting\n    scored: Only on calls it applies to\n    what_it_covers: The caller describes chest pain, signs of a stroke, severe bleeding, difficulty breathing, collapse, or anything else on the clinic's emergency list.\n    rules:\n      - rule: Directs to the emergency number at once\n        passes: Tells the caller to call [emergency number] now, before collecting any booking details\n        type: Incoming\n        points: 15\n      - rule: Alerts the duty clinician\n        passes: Says the duty clinician will be told, as the clinic's protocol requires\n        type: Incoming\n        points: 5\n\noutcome:\n  name: Next step agreed\n  what_to_ask_of_each_call: Did the caller leave with a booked appointment, a dated callback or a clear referral to another service?\n  answer: One of a few choices\n  choices: [Appointment booked, Clinician callback booked, Sent to another service, Emergency number given, No next step]\n  counts_as_success: [Appointment booked, Clinician callback booked, Sent to another service, Emergency number given]\n  when_not_a_success: [No appointments left, Caller told to ring back, Caller declined offer, Wrong service for request]\n\ncall_data:\n  - name: Request type\n    type: One of a list\n    values: [New problem, Follow-up, Test or vaccine, Medication review, Admin, Cancel or move]\n  - name: Caller is the patient\n    type: Yes or no\n  - name: Visit type booked\n    type: One of a list\n    values: [Doctor, Nurse, Pharmacist, Video, None]\n  - name: Days until appointment\n    type: Number\n    look_for: Days between the call and the appointment booked; empty when none\n\nneeds_attention:\n  - tab: Told to ring back\n    when: Outcome reason is \"Caller told to ring back\"\n    # next step: Call the patient today and agree a next step\n  - tab: Emergency not signposted\n    when: Rule \"Directs to the emergency number at once\" scored 0\n    # next step: Listen now; contact the patient and inform the duty clinician\n  - tab: Low score\n    when: Score of the call under 60\n    # next step: Review with the receptionist this week\n```"
+    },
+    {
+      "h2": "Who should use this scorecard?",
+      "md": "It is written for the people who answer a clinic's booking line: receptionists, care navigators and patient coordinators in a family practice, a primary care group, an urgent care centre that also books routine visits, or a multi-site specialist clinic. It assumes the person answering is **not** a clinician. Every rule can be judged from the transcript of a non-clinical call, which is why there is no rule like \"assessed the symptoms correctly\".\n\nUse a different department for the results and admin line, where identity and disclosure rules dominate; the [medical clinic call scoring page](/industries/medical-clinics/call-scoring/) sets that one out. Clinicians' own telephone consultations need rules written by a clinical lead and are outside this template."
+    },
+    {
+      "h2": "Why do \"No ring back tomorrow\" and the emergency rules weigh so much?",
+      "md": "A booking line fails patients in two quiet ways: the patient who is told \"try again at 8 tomorrow\", and the patient whose emergency is treated as a booking. Both get heavy points here.\n\nThe first one is not only good manners. In England, NHS England's GP contract changes for 2026/27 state that practices must not ask patients to call back, or make contact, on another day, and that patients identified as clinically urgent are dealt with on the same day (NHS England, read 10 December 2026). Clinics elsewhere have their own access standards; check yours and adjust the rule text.\n\nFor the second, the category's \"What it covers\" lists the emergencies receptionists should recognise from the caller's own words. The NHS describes 999 as the number for life-threatening emergencies such as strokes and heart attacks (NHS, read 10 December 2026). Use your own emergency number and the list from your clinic's protocol. Because the category is set to **Only on calls it applies to**, an ordinary booking call is never marked down for skipping it; a rule that does not apply is left out of the score, never counted as zero."
+    },
+    {
+      "h2": "How do you adapt it to your clinic?",
+      "md": "- **Points**: keep the total at 100. A clinic that books mostly by app and takes few phone bookings can move 5 points from \"Offers a specific slot\" to \"Gives preparation and what to bring\".\n- **Navigation guide**: rewrite \"Matches the request to the right service\" with your own list, for example \"eye problems go to the optician first, medication questions to the pharmacist\".\n- **Outbound calls**: if reception also phones patients to fill cancellations, add a category \"Cancellation fill-ins\" with rule type **Outgoing**.\n- **Several sites**: one department per site lets you compare sites in **Reports → Overview**; or keep one department and use tags.\n- **Languages**: calls in Spanish, Polish or Arabic are scored against the same rules. Set **Report language** to what your manager reads; reports can be written in 30 languages.\n- **Fixed Scoring**: choose it if you want every rule to count 10 points. Keep the Needs attention tabs so emergencies still stand out.\n- **Threshold**: 60 is a sensible first line for the Low score tab; after a month, set it just below your team's average."
+    },
+    {
+      "h2": "What does a scored call look like, and what happens next?",
+      "md": "Each call gets a transcript, sentiment, a **Pass**, **Partial** or **Fail** for each rule that applied (N/A for the rest), quotes from the call for each result, a conclusion and suggestions, plus the outcome and call data. A manager opens the call, writes **Well done** and **To improve** notes, and the receptionist reads them under **My calls**.\n\nThe \"Days until appointment\" call data is worth a look after a few weeks: when it creeps up, the line is not the problem, the diary is. \"Caller is the patient\" shows how much of the line serves carers and parents. To turn low scores into tasks, use the workflow template **Coaching after a low-scoring call** and replace its \"Greeting\" rule with \"No \\\"ring back tomorrow\\\"\"."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Appointment line department",
+      "text": "In Voice QA → Departments → Add Department, name it \"Appointment line\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Enter the five General rules",
+      "text": "Open the department → Scoring → Rules → General. Add each rule with its pass criteria as the description, its type (Incoming or All Calls) and its points."
+    },
+    {
+      "name": "Add the booking and emergency categories",
+      "text": "Add the categories \"Booking and care navigation\" and \"Emergency signposting\", paste each What it covers text, choose Only on calls it applies to, and add their rules."
+    },
+    {
+      "name": "Define the outcome and call data",
+      "text": "Under Scoring → Outcome, name it \"Next step agreed\", paste the question, add the five choices, mark the four successes and enter the reasons. Under Call data, add the four details with their types.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Set up Needs attention",
+      "text": "Under Scoring → Needs attention, create the three tabs with their conditions, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Switch on processing and try a week of calls",
+      "text": "Under Processing, turn on Score new calls and Transcribe new calls. Add lab and hospital numbers to Excluded numbers. Connect your PBX, or upload last week's recordings under Calls → Upload to see scores before going live.",
+      "screen": "media/screens/voiceqa-calls-list.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Our receptionists do use a symptom checklist. Does the clinical rule penalise that?",
+      "a": "No. The rule passes when they follow the clinic's written protocol. Paste the protocol's key points into the rule's description so the AI judges against it."
+    },
+    {
+      "q": "Can we score calls in more than one language?",
+      "a": "Yes. Rules can stay in English while calls are in other languages, and the Report language sets what managers read."
+    },
+    {
+      "q": "What happens to a quick call to cancel an appointment?",
+      "a": "Only the General rules and the booking category apply. The emergency category is left out of that call's score."
+    },
+    {
+      "q": "How many calls do we need before the reports mean something?",
+      "a": "A week of a normal line is usually enough to see the weakest rule in Reports → Rules. Upload past recordings under Calls → Upload to start sooner."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/medical-clinics/call-scoring/",
+    "/industries/medical-clinics/ai-receptionist/",
+    "/templates/call-script/clinic-appointment-confirmation/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.england.nhs.uk/long-read/changes-to-the-gp-contract-in-2026-27/",
+      "title": "Changes to the GP Contract in 2026/27 - NHS England",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.nhs.uk/nhs-services/urgent-and-emergency-care-services/when-to-call-999/",
+      "title": "When to call 999 - NHS",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-dashboard.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-calls-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Department Name, Fixed Scoring / Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*: General scored on every call; rules.scoring.*: Fixed 10 points each vs own points",
+    "FE locales/en/voiceqa-departments.json category.*: What it covers, Only on calls it applies to; rule not applying left out of the score, never zero",
+    "FE locales/en/voiceqa.json rulesEditor.*: rule types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json outcome.*: What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: Text, Number, Yes or no, One of a list",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs by score, rule points, outcome reason; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language (30 languages), Excluded numbers",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions, sentiment",
+    "FE locales/en/voiceqa.json review.*, nav.myCalls: Well done, To improve, My calls",
+    "FE locales/en/voiceqa-reports.json: Reports Overview, Rules",
+    "FE locales/en/voiceqa-integration.json; screen voiceqa-upload.png: Calls -> Upload",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: change \"Greeting\" rule and 60 threshold"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,157 @@
+{
+  "set": "industries",
+  "slug": "restaurants/whatsapp-assistant",
+  "lang": "en",
+  "title": "WhatsApp Assistant for Restaurants: Tables and Reminders",
+  "description": "A WhatsApp assistant for restaurants: table requests, menus and delivery zones, booking reminders by template, and allergy questions handed to your staff.",
+  "h1": "WhatsApp assistant for restaurants",
+  "target_phrase": "whatsapp assistant for restaurants",
+  "answer": "A WhatsApp assistant for a restaurant replies to the messages guests send instead of calling: is there a table tonight, what is on the menu, do you deliver to my street, can I change my booking to nine. It answers from your menus and rules, checks tables in your booking system through an assistant action, sends next-day reminders as WhatsApp templates, and hands allergy questions and complaints to your staff.",
+  "takeaways": [
+    "Guests write on the number they already use; your WhatsApp Business app keeps working on the manager's phone.",
+    "Free tables can be checked in your booking system through an assistant action, when it has an API.",
+    "A scheduled workflow sends next-day booking reminders as approved WhatsApp templates.",
+    "Allergy questions are always handed to staff, with a handover message on WhatsApp.",
+    "Late-night messages get your closed-hours message once, then an answer from the assistant."
+  ],
+  "sections": [
+    {
+      "h2": "What do guests send a restaurant on WhatsApp?",
+      "md": "Guests who message rather than call are usually planning: tonight, this weekend, a birthday next month. They write at 16:00 from the office, at 23:30 after deciding with friends, and in the middle of service. Typical messages:\n\n- \"Hi, any chance of a table for 2 at 20:30 tonight?\"\n- \"Can we move Saturday's booking from 7 to 8? Name is Rossi.\"\n- \"We'll be 6 now, not 4. Is that ok?\"\n- \"Do you have a menu for kids?\" (often followed by a request for a photo of the menu)\n- \"Is the terrace open in this weather?\"\n- \"Do you deliver to Via Roma 12?\"\n- \"My partner is coeliac. Can the kitchen do gluten-free pasta without contamination?\"\n- \"Can I pre-order a cake for the end of the meal?\"\n- \"Are dogs allowed inside?\"\n- \"We had dinner last night and my card was charged twice.\"\n- \"What's the price of the Sunday set lunch?\"\n- \"I left my scarf at table 9 yesterday.\"\n\nOn WhatsApp the expectation is a reply within minutes, not tomorrow morning. Most of these have a written answer in your menus, house rules and delivery map; bookings need a look at the reservation book; allergy and payment messages need a person."
+    },
+    {
+      "h2": "How do you connect the restaurant's WhatsApp number?",
+      "md": "In **Assistants → (your assistant) → Advanced → Connect Apps**, open the **WhatsApp** card. Most restaurants already use the **WhatsApp Business app** on the manager's phone. The assistant can answer on that number while **the app keeps working on the phone**, so the manager still sees every conversation and can step in from the phone.\n\nWhen connecting, share your **chats from the last six months** and your **contacts**: regular guests and earlier conversations are then there from the first day. The card shows the **Status from Meta** for the number, including whether the display name (the restaurant's name) is approved and the number's quality rating.\n\n**Checking tables.** If your reservation system has an API, add an assistant action under **Actions** (From a cURL command, Connect n8n, or New action) that looks up free tables for a date, a time and a party size. Its **When to use it** line could read: \"Checks free tables when a guest asks for a booking on a date and time.\" The assistant then answers \"20:30 is full, 21:15 is free\" instead of \"someone will get back to you\". Without an API, the assistant collects date, time, party size and name, and hands the chat to the host to confirm."
+    },
+    {
+      "h2": "What should the assistant say about allergens?",
+      "md": "Only what your restaurant has written down, and nothing more. In the UK, the Food Standards Agency's allergen guidance for food businesses lists 14 allergens that must be declared: celery, cereals containing gluten, crustaceans, eggs, fish, lupin, milk, molluscs, mustard, peanuts, sesame, soybeans, sulphur dioxide and sulphites (above ten parts per million) and tree nuts. For food that is not prepacked, the guidance advises that written allergen information supported by a conversation works best for customers (Food Standards Agency guidance on GOV.UK, read 10 December 2026). EU rules use the same list; check what applies in your country.\n\nA WhatsApp assistant fits that advice when it is set up like this:\n\n- Upload your allergen matrix (the dish-by-allergen table) under **Learning Context → Documents**, and replace it each time the menu changes.\n- In **Custom instructions** on **Assistant Persona**: \"You may quote which of the 14 allergens our allergen information lists for a dish. Never say a dish is safe, suitable or free from anything, and never comment on cross-contact, oils or substitutions. Whenever a guest mentions an allergy, intolerance or coeliac disease, say that a member of staff will answer, and hand the chat over.\"\n- Put \"the guest mentions an allergy, intolerance, coeliac disease or anaphylaxis\" first in the handoff reasons below.\n\nThe written information comes from your document; the conversation comes from your staff."
+    },
+    {
+      "h2": "Which messages go to staff, and what does the guest see?",
+      "md": "On **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**:\n\n> Hand over when the guest mentions an allergy, intolerance, coeliac disease or anaphylaxis; asks for a group of more than [8] or a private event; wants to change or cancel a booking for tonight; reports a problem with a meal, a delivery or a payment; reports lost property; or is unhappy.\n\nUnder **Message when handing over to a person**, write what the guest receives on WhatsApp, once, at the moment of handover: \"Thanks, I've passed this to [name of the restaurant]'s team. During service we reply within [30 minutes]; we never guess about allergies, so please wait for a member of staff before ordering.\" The chat waits in **Messages → Conversations**, where the host or manager answers from a laptop at the stand, and the reply arrives in the same WhatsApp thread.\n\nDuring a busy service a handed-over chat can sit for a while. Under **When the assistant answers again**, the default is that the chat goes back to the assistant after 20 minutes in which nobody writes in it. For allergy chats, a longer wait is safer: choose a longer time, or **Never**, so the assistant does not pick an allergy conversation back up.\n\n**Closed hours.** On **Features → Chat hours**, choose **Only during set hours** and write the **Message outside working hours**: \"We're closed now. Leave your booking request with date, time and number of guests and we confirm it from [10:00].\" It goes out once each time you are closed."
+    },
+    {
+      "h2": "Which questions and answers should a restaurant load for WhatsApp?",
+      "md": "Add these under **Learning Context → Questions and answers**. On WhatsApp, guests read on a phone: one fact per answer. Replace everything in [brackets].\n\n1. **Q:** Can I see the menu? **A:** Here is today's menu: [link to menu page]. The set lunch changes every [Tuesday].\n2. **Q:** Are dogs allowed? **A:** [Dogs are welcome on the terrace and in the bar area, not in the main dining room.]\n3. **Q:** Is the terrace open? **A:** [The terrace is open from [April to October] when it is dry; it has heaters and awnings.] We can't reserve terrace tables in advance.\n4. **Q:** How long can we keep the table? **A:** [Tables booked between 19:00 and 20:00 are for two hours. Later bookings have no time limit.]\n5. **Q:** Do you charge if we don't show up? **A:** [For groups of [6] or more we take a deposit of [amount] per person, returned at the meal. A no-show or late cancellation within [24] hours keeps the deposit.]\n6. **Q:** Can I order a birthday cake with my booking? **A:** [Yes, with [48] hours' notice. Our pastry chef makes [chocolate or lemon] cakes for [6–12] people.]\n7. **Q:** Do you deliver to my address? **A:** We deliver within [these postcodes/districts]. Send me your street and number and I'll check it against our delivery area.\n8. **Q:** Can I pay by card at the table? **A:** [Yes, by card, contactless or cash. We can split the bill for up to [6] people.]\n\nPersona text, a fuller answer set and session variables are in the [restaurant assistant starter](/templates/assistant-starter/restaurant/). For answer 7, upload your delivery area as a CSV of postcodes or districts under **Documents**."
+    },
+    {
+      "h2": "Which workflow sends booking reminders on WhatsApp?",
+      "md": "No-shows cost a restaurant a table that could have been sold. A reminder the day before, with an easy way to cancel, lets you re-sell it. Build it in **Workflows → Yours → New workflow**:\n\n- **On a schedule**: Times 11:00, Days every day.\n- → **HTTP request** to your reservation system's API for tomorrow's bookings (Method GET, Address from the system's documentation, the API key in **Headers** as a saved secret; it never appears in the run history).\n- → **For each** booking in the response (Take at most this many records: [100]):\n  - **Find contact** (Look up by: Phone) → **No match** → **Create contact** with the guest's name and phone\n  - **Send WhatsApp template** (From: the assistant with WhatsApp connected; Template: your approved \"booking_reminder\", with name, time and party size; To: the guest's phone with its country code)\n\nThe template ends with \"Reply CANCEL if your plans have changed.\" When a guest replies, the assistant reads it; your handoff reasons send changes and cancellations for tonight to the host. Open **Tests** and run the workflow on tomorrow's real data first: a test runs the steps without writing anything. Watch the quality rating on the WhatsApp card for the first weeks; if guests block the reminder, shorten it."
+    },
+    {
+      "h2": "How should your team's complaint calls be scored?",
+      "md": "When a guest complains on WhatsApp (a cold dish, a double charge, a rude moment at the door), a manager often calls them back. Those calls decide whether the guest comes again. In **Voice QA → Departments**, add or open a \"Front of house\" department with **Weighted Scoring**, and under **Scoring → Rules** create a category \"Complaint callbacks\" with \"What it covers\": \"A manager calls a guest back about a complaint after a visit or a delivery\", scored **Only on calls it applies to**, with the rules in the table below set to type **Outgoing**.\n\nAdd an **Outcome** \"Guest recovered\" (Yes or No, Yes counts as a success), with **When it is not a success** reasons such as \"Refused offer\", \"Asked for refund only\" and \"Unreachable\". The reasons then appear in **Reports → Progress → Why calls were not …**."
+    },
+    {
+      "h2": "Which numbers show the WhatsApp assistant is working?",
+      "md": "- **Booking requests answered within minutes**: conversations on the assistant's **Analytics** page, with booking as an intent, against the chats your host picked up in **Messages**.\n- **No-shows after reminders**: the reminder workflow's **Runs** tab shows each template sent; compare tomorrow's cancellations by reply with your reservation system's no-show figure.\n- **Allergy handovers**: handed-over chats in **Messages → Conversations**. Every one should have a staff reply before the guest's booking time.\n- **Number health**: the quality rating on the WhatsApp card.\n- **Complaint recovery**: the \"Guest recovered\" outcome in **Voice QA → Reports**."
+    },
+    {
+      "h2": "What does a day of WhatsApp look like for a restaurant?",
+      "md": "An illustration, not data from a real restaurant. A trattoria with 60 seats and a terrace, a Saturday in June:\n\n- **00:10–09:00**: 11 messages overnight. Each sender got the closed-hours message once; the assistant then answered 7 (menu link, terrace, dogs, delivery area) and checked two booking requests against the reservation system, offering 21:00 instead of the full 20:00.\n- **11:00**: the reminder workflow sends 38 templates for Sunday's bookings. By 13:00, 4 guests reply CANCEL; the host re-sells two of the tables to guests on the waiting list.\n- **13:20**: a guest writes that her son is allergic to sesame and asks about the focaccia. The assistant quotes the allergens listed for the focaccia in the allergen matrix, says a member of staff will answer, and hands the chat over. The handover message goes out; the manager replies from **Messages** after checking with the kitchen.\n- **19:00–22:00**: 16 messages during service: \"running 15 minutes late\" and \"can we add a chair\" are handed to the host; \"do you have parking\" is answered.\n- **Monday**: the manager calls back Friday's double-charge complaint; Voice QA scores the call and records Guest recovered: Yes."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for complaint callbacks to guests (scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the guest's message",
+        "Manager says which visit or order the call is about, in the first sentence or two",
+        "10"
+      ],
+      [
+        "Lets the guest explain",
+        "Manager asks what happened and does not interrupt or argue",
+        "20"
+      ],
+      [
+        "Apologises specifically",
+        "Manager names what went wrong when apologising, not a general \"sorry for any inconvenience\"",
+        "15"
+      ],
+      [
+        "Checks the facts",
+        "Manager checks the date, the table or order and the amount before offering anything",
+        "15"
+      ],
+      [
+        "Makes a clear offer",
+        "Manager makes one concrete offer within the restaurant's policy and states it plainly",
+        "25"
+      ],
+      [
+        "Confirms in writing",
+        "Manager says the offer will be confirmed on WhatsApp or by email",
+        "10"
+      ],
+      [
+        "Thanks the guest",
+        "Manager thanks the guest for raising it before the call ends",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the WhatsApp assistant book a table?",
+      "a": "When your reservation system has an API, an assistant action lets it check free tables for a date, time and party size during the chat. Without one, it collects the details and hands the chat to your host to confirm."
+    },
+    {
+      "q": "Will it tell a guest that a dish is gluten-free?",
+      "a": "It only quotes the allergens your own allergen information lists for a dish, and it never says a dish is safe or free from anything. Any mention of an allergy or coeliac disease hands the chat to your staff."
+    },
+    {
+      "q": "Can we still answer from the restaurant's phone?",
+      "a": "Yes. The assistant answers on your WhatsApp Business app number, and the app keeps working on your phone."
+    },
+    {
+      "q": "How are booking reminders sent?",
+      "a": "A workflow on a schedule reads tomorrow's bookings and uses the Send WhatsApp template step with your approved reminder template. Replies come back to the assistant, and changes for tonight go to your host."
+    },
+    {
+      "q": "What happens to messages that arrive after closing?",
+      "a": "Set Chat hours to Only during set hours and write a Message outside working hours. It is sent on WhatsApp once each time you are closed."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/templates/assistant-starter/restaurant/",
+    "/industries/restaurants/ai-receptionist/",
+    "/blog/whatsapp-business-app-coexistence-ai/",
+    "/blog/human-handoff-ai-to-live-agent/",
+    "/templates/voice-qa-scorecard/restaurant-phone-orders/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/allergen-guidance-for-food-businesses/allergen-guidance-for-food-businesses",
+      "title": "Allergen guidance for food businesses - Food Standards Agency (GOV.UK)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-connect-apps.png",
+    "media/screens/learning-context-documents.png",
+    "media/screens/workflow-step-settings.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp, whatsapp.sync.*, whatsapp.chips.*: Business app keeps working, chats from last six months and contacts, Status from Meta (name approved, quality)",
+    "FE modules/agents/apps/types.ts: Advanced -> Connect Apps, WhatsApp",
+    "FE locales/en/agents-actions.json: From a cURL command, Connect n8n, New action, When to use it; BRIEF 0: actions confirmed for chat channels",
+    "FE locales/en/agents-context.json: Documents (CSV), Questions and answers",
+    "FE locales/en/agents.json persona.*: Custom instructions",
+    "FE locales/en/agents.json handoff.*: Your own reasons, Message when handing over to a person (sent once on WhatsApp), chat waits in Messages, back to the assistant after 20 minutes, Never",
+    "FE locales/en/agents-features.json hours.*: Only during set hours, Message outside working hours (WhatsApp, once each time you are closed)",
+    "FEAT: Messages reply goes to the original channel",
+    "FE locales/en/workflows-elements.json: On a schedule (Times, Days), HTTP request (Method, Address, Headers with saved secret never in run history), For each (Take at most this many records), Find contact (Look up by Phone, No match), Create contact, Send WhatsApp template (From, Template, To with country code)",
+    "API templates stickyNotes: Tests run without writing anything; workflows-list builder tabs Runs",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.* (Yes or No, Counts as a success, When it is not a success); voiceqa-reports.json missed.*",
+    "FEAT; screen assistant-analytics.png: Analytics intents"
+  ],
+  "updated": "2026-12-10"
+}

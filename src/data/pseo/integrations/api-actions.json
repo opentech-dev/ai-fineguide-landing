@@ -1,0 +1,127 @@
+{
+  "set": "integrations",
+  "slug": "api-actions",
+  "lang": "en",
+  "title": "AI assistant API actions: connect your own system",
+  "description": "Give a FineGuide assistant actions that call your API mid-chat: build them in a form or from a cURL command, keep keys as secrets, and test each one.",
+  "h1": "Connect your own API to a FineGuide assistant with Actions",
+  "target_phrase": "ai chatbot api integration",
+  "answer": "An assistant's Actions page lets it call your own systems while it chats: look up an order, book a slot, open a ticket. You describe the request in a form, or paste a cURL command and FineGuide reads it. The assistant decides from each action's description when to use it, fills the inputs from the conversation, and answers with what your API returned.",
+  "takeaways": [
+    "Three ways to add one: New action, From a cURL command, or From n8n.",
+    "Each action has a name, a When to use it description, a request, inputs and an optional body.",
+    "Secrets go in a header as {{secrets.name}} and are sent only to the hosts saved with them.",
+    "Test sends a real request with inputs you type and shows what your API answered.",
+    "Each action has its own on/off switch; the page counts how many are on."
+  ],
+  "sections": [
+    {
+      "h2": "What is an assistant action?",
+      "md": "In FineGuide an action is one HTTP request an assistant may send while it talks to a customer. The app describes the **Actions** page as \"what the assistant can do in your other systems while it chats: look up an order, book a slot, open a ticket. It decides when to use each one from its description.\"\n\nPicture a logistics company's assistant with four actions: `track_shipment` reads a parcel's status from the tracking system, `quote_pallet` asks the pricing service for a quote, `book_pickup` creates a pickup slot, and `open_damage_claim` files a claim. A customer types \"where is shipment 4471?\" The assistant recognises that `track_shipment` fits, takes 4471 as the tracking number, calls the API, and replies with the status it got back, in the customer's own words and language. No menu, no form, and no agent needed for the routine part.\n\nActions suit any business whose answers live in another system: online shops (order status, returns), clinics and salons (free slots, bookings), software companies (account lookups, ticket creation) and agencies wiring a client's back office to a chat."
+    },
+    {
+      "h2": "How do I build an action in the form?",
+      "md": "Open the assistant and choose **Actions**, then **New action** (\"A request the assistant can send while it chats\"). The form has four parts:\n\n1. **What it does**: a **Name** in letters and underscores, like `get_order_status`, and **When to use it**, for example \"Looks up an order by its number when the visitor asks where their order is.\" The assistant reads both to decide when the action applies, so this sentence matters more than anything else.\n2. **Request**: the method, the **Address**, the **Content type** and any **Headers**. Put an input inside the address with its name in double braces, so `/orders/{{order_number}}` gets the number the customer gave.\n3. **Inputs**: \"what the assistant fills in from the conversation before it sends the request.\" Each has a name, a type (**Text**, **Number** or **Yes or no**), where it goes (**Body**, **Address**, **Query** or **Header**), whether it is **Required**, and a description so the assistant knows to ask for it.\n4. **Body**: for POST requests, as **Fields** or **Raw**, again with inputs in double braces.\n\nPrefer a document? **Edit as** JSON shows the whole action as one document, checked as you type, and switching back to the form keeps your changes."
+    },
+    {
+      "h2": "Can I paste a cURL command instead?",
+      "md": "Yes. **From a cURL command** asks for a **Name**, **When to use it** and the **cURL command** itself, which you can \"copy from your API's documentation or your browser's network tab\". FineGuide reads the method, address, headers and body from it and builds the action, which you then open to rename inputs or tighten the description. This is the quickest route when a vendor's API reference already shows a working `curl` example for the call you need, such as creating a ticket.\n\nThe third button, **From n8n**, turns an n8n workflow that starts with a webhook into an action, for multi-step jobs that are easier to build as a workflow."
+    },
+    {
+      "h2": "How are API keys kept?",
+      "md": "Keys do not belong in the action itself. The **Secrets** panel saves a value once for your organization under a name, like `shop_key`, together with **Sent only to**: the hosts it may go to, written out in full and separated by commas. \"Nobody can read a value back, here or in Workflows.\" Values are encrypted at rest.\n\nIn a header you then write `Authorization: Bearer {{secrets.shop_key}}`. The value is filled in only on a request to one of the hosts saved with it, so copying `{{secrets.shop_key}}` into an action that points elsewhere sends nothing. The page helps you get this right:\n\n- a key typed straight into a header is flagged as plain text, with **Move it to a secret**;\n- a secret placed in the address, which would end up in logs, keeps the action out of use until it moves into a header;\n- a secret not yet saved, or saved for another host, is named on the action with **Save it** or **Save it again**.\n\nThe same secrets serve the **HTTP request** step in FineGuide workflows, so one saved key covers both."
+    },
+    {
+      "h2": "How do I test an action before customers use it?",
+      "md": "Every action row has **Test**. The panel, **Try it with these inputs**, lists each input with where it goes (in the address, the query, the body or a header). Fill them in and press **Send the request**: FineGuide sends a real request and shows **It answered** with the response, or **Failed** with the status code. Then try the conversation itself in the assistant's preview chat, asking the way a customer would, and adjust **When to use it** if the assistant picks the action too eagerly or too rarely.\n\nEach action has its own switch, and the page header counts how many are on (\"3 of 4 on\"), so you can keep a new action off until it is ready, or pause one while the system behind it is being changed."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Open the assistant's Actions",
+      "text": "In the assistant's menu choose Actions. The toolbar offers From n8n, From a cURL command and New action.",
+      "screen": "media/screens/assistant-actions.png"
+    },
+    {
+      "name": "Describe the action",
+      "text": "Give it a Name in letters and underscores and a clear When to use it sentence."
+    },
+    {
+      "name": "Set the request and inputs",
+      "text": "Enter the address with inputs in double braces, the headers, and each input's type, place and description.",
+      "screen": "media/screens/assistant-action-edit.png"
+    },
+    {
+      "name": "Save the key as a secret",
+      "text": "Open Secrets, save the key with the host it is for, and use {{secrets.name}} in a header."
+    },
+    {
+      "name": "Test and switch it on",
+      "text": "Press Test, fill the inputs, Send the request, check the answer, then turn the action on."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can my chatbot look up orders in my own system?",
+      "a": "Yes. Add an action that calls your order API with the order number as an input. The assistant asks for the number if the customer has not given it, calls the API and answers from the result."
+    },
+    {
+      "q": "Do I need to write code to connect my API?",
+      "a": "No code is needed in FineGuide: you fill in a form or paste a cURL command. Your system needs an HTTP endpoint the assistant can call."
+    },
+    {
+      "q": "Where do I put my API key so it isn't visible?",
+      "a": "Save it on the Secrets panel with the host it is for, then reference it in a header as {{secrets.name}}. Nobody can read the value back afterwards."
+    },
+    {
+      "q": "How does the assistant know when to call the action?",
+      "a": "From the action's name and its When to use it description. Write that sentence the way you would brief a new colleague."
+    },
+    {
+      "q": "Can one assistant have several actions?",
+      "a": "Yes. Each has its own switch, and the page shows how many of them are on."
+    }
+  ],
+  "related": [
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/ai-assistants/",
+    "/website-ai-chatbot/",
+    "/automations/",
+    "/integrations/n8n/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://curl.se/docs/manpage.html",
+      "title": "curl man page (command options read from a pasted cURL command)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Authorization",
+      "title": "MDN: Authorization header",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-action-edit.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/agents/AgentDetailLayout.tsx:78 (Actions in the assistant menu)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-actions.json:2-14 (page description, \"{on} of {total} on\", toolbar From n8n / Connect n8n / From a cURL command / New action)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-actions.json:17-21,72,129-136 (warnings: secret in address, missing secret, saved for another host; plain key → Move it to a secret)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-actions.json:36-114 (form: Edit as Form/JSON; What it does: Name, When to use it; Request: Address with {token}, Content type, Headers; Inputs: Text/Number/Yes or no, Body/Address/Query/Header, Required; Body: Fields/Raw)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-actions.json:160-184 (Test panel: Try it with these inputs, Send the request, It answered, Failed · status)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-actions.json:186-202 (From a cURL command: Name, When to use it, cURL command copied from API docs or network tab; method, address, headers and body read from it)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-actions.json:223-248 (Secrets: saved once per organization, sent only to saved addresses, nobody can read a value back here or in Workflows; Sent only to hosts)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/agents/actions/secretTokens.ts:6-15 ({{secrets.<name>}} in a header)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/secrets/secret-hosts.ts:1-24 (a secret is handed only to requests to its saved hosts; no wildcard)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/secrets/secrets.crypto.ts:2-5,24 (AES-256-GCM at rest)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/action/action.controller.ts:75,178-192 (test endpoint; create from cURL)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/action/action.service.ts:320-343 (action schema generated from the cURL command)",
+    "ai-gptcrawler/api/action_tools.py:1418-1490 (the assistant sends the request and the result returns to the model)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/workflows-elements.json (.http \"HTTP request: Call another system, with your own secrets\")",
+    "kit media/screens README: assistant-actions.png (track_shipment, quote_pallet, book_pickup, open_damage_claim; \"3 of 4 on\"), assistant-action-edit.png"
+  ],
+  "updated": "2026-12-10"
+}

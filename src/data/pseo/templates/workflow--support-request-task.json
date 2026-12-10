@@ -1,0 +1,117 @@
+{
+  "set": "templates",
+  "slug": "workflow/support-request-task",
+  "lang": "en",
+  "title": "A Task for Each Support Request: Workflow Template",
+  "description": "A ready FineGuide workflow: each support request from your chat assistant becomes a Ticket task with what the visitor wrote. Change board, priority, owner.",
+  "h1": "A task for each support request: chat tickets on your task board",
+  "target_phrase": "support request to task workflow",
+  "answer": "A task for each support request is a ready-to-run FineGuide workflow template. When a visitor presses the Support request button in your assistant's chat, it opens a task of the Ticket type on your default board, titled with the visitor's name and holding what they wrote. It replaces the task the assistant used to create by itself, so you decide the board, priority and owner.",
+  "takeaways": [
+    "Trigger \"On support request\": once per request raised from the assistant's chat widget.",
+    "One step, \"Raise the task\": Ticket type, default board, the visitor's message in the notes.",
+    "While it is on, the assistant's built-in task stands down, so each request gets one task, not two.",
+    "Turn it on as it is, then change the board, priority or assignee to fit your support team."
+  ],
+  "sections": [
+    {
+      "h2": "What does the support request template contain?",
+      "md": "The smallest template in the catalogue: one trigger, one task, and three notes that explain it. Here it is in full.\n\n```text\nA task for each support request                    Workflows → Templates\nNeeds: Workflows            Ready to run: \"Turn it on\"\n\nWHEN  On support request\n      A visitor presses the Support request button in your assistant's\n      chat. Starts once per request.\n\n1. Create task  \"Raise the task\"\n     Task:  Support request from {{contact.name ?? a visitor}}\n     Notes: {{thread.lastMessage}}\n            Raised from a chat with your assistant. Reply on the\n            conversation in your Inbox.\n     Type of task: Ticket\n     Board: your default board\n\nNotes on the canvas\n  What this workflow does: When somebody presses the support button in\n  your assistant's chat, a task is opened for it on your default board,\n  titled after them and holding what they wrote.\n\n  This replaces the automatic one: Your assistant used to make this task\n  by itself, with a switch buried in its settings. While this workflow is\n  on, it stands down, so you get one task and not two. Switch this off and\n  the old behaviour comes back.\n\n  Make this yours: Put it on the board your support team actually watches,\n  give it a priority, or assign it to somebody. You can also add steps\n  before it: tag the conversation, or send the visitor an acknowledgement.\n```"
+    },
+    {
+      "h2": "Where do support requests come from?",
+      "md": "From the assistant's **Features** page, under **Support requests**. With the **Support request button** switched on, visitors in the chat can leave their details and describe a problem. Each request opens a conversation in your **Inbox**, where your team replies, and can also be sent to Zendesk or Help Scout if you use either.\n\nThe Features page also says what happens to the task: *A task is made on your default board for each request. Choose the board, priority or owner with a workflow.* This template is that workflow. It starts once for each request, with the conversation the request opened, what the visitor wrote and the contact the request is filed under."
+    },
+    {
+      "h2": "How does it replace the built-in task?",
+      "md": "Before this template existed, the assistant created the task on its own, controlled by a setting few people ever found. Now the same behaviour is a workflow you can open and read.\n\nThe switch-over is automatic in both directions. While an active workflow listens to **On support request**, the built-in task stands down, so turning the template on does not double your tasks. Pause or delete the workflow and the built-in task comes back exactly as before. Nothing is lost if you experiment."
+    },
+    {
+      "h2": "What does the task look like?",
+      "md": "The title is *Support request from [name]*; a visitor who gave no name is still named, as *a visitor*, so every card on the board can be told apart. The notes start with the visitor's own words, the last message on the request's conversation, and end with *Raised from a chat with your assistant. Reply on the conversation in your Inbox.* That last line points the person who picks up the task to where the answer should be written.\n\nThe type is **Ticket**, a type every account has. With a type set, the task asks for the Ticket type's own custom fields and is found by filters for tickets in CRM → Tasks; a plain to-do would be invisible to those filters."
+    },
+    {
+      "h2": "An example: an appliance repair company",
+      "md": "As an illustration, consider a company that repairs washing machines and dishwashers. Its website assistant answers questions about call-out areas and opening hours, and the Support request button lets customers report a fault. Before, every request landed as a task on a general board, mixed with sales follow-ups.\n\nThe service manager turns the template on, then edits one step: the board becomes *Repairs*, the priority High, and the task is assigned to the dispatcher. A customer writes *Dishwasher shows error E24 and will not drain* on a Monday morning. The dispatcher sees *Support request from Lena Fischer* on the Repairs board with that sentence in the notes, books an engineer, and replies to Lena on the conversation in the Inbox."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **A software company.** Put a **Classify** step before the task, reading the visitor's message into *Urgent* (the product is down or data is missing) and *Normal*. Give each lane its own Create task: Critical priority and the on-call engineer for Urgent, Medium and the support board for Normal.\n- **A property management office.** Tenants report leaks and broken boilers through the chat. Set the board to *Maintenance*, add an **Update the thread** step before the task with the tag *Maintenance* so the Inbox can filter these conversations, and assign the task to the maintenance coordinator.\n- **An online shop.** Most requests are about orders. Add an **Extract** step reading *orderNumber* from the message, and put it in the task title: *Order [number]: support request from [name]*. Then add a **Send email** step that tells the customer their request has a number and a person will reply.\n\nKeep the type as Ticket in every variant, so reports and filters for tickets keep working."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Switch on the button",
+      "text": "In Assistants → your assistant → Features, under Support requests, turn on the Support request button."
+    },
+    {
+      "name": "Turn the template on",
+      "text": "In Workflows → Templates press Turn it on for \"A task for each support request\". From now on it makes the task instead of the assistant.",
+      "screen": "media/screens/workflow-templates.png"
+    },
+    {
+      "name": "Make it yours",
+      "text": "Open the workflow and the step \"Raise the task\". Choose the Board, a Priority and Assign to. Press Publish to make the change the version that runs.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Test on a conversation",
+      "text": "Open Tests and pick a conversation that came from a support request, then press Run test. Nothing is written."
+    },
+    {
+      "name": "Watch the board",
+      "text": "New requests appear as Ticket tasks on the board you chose, in CRM → Tasks.",
+      "screen": "media/screens/crm-tasks-board.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will I get two tasks per request after turning it on?",
+      "a": "No. While this workflow is active, the assistant's built-in task stands down. You get one task, made by the workflow."
+    },
+    {
+      "q": "What happens if I pause the workflow?",
+      "a": "The assistant goes back to making the task by itself, on the default board, as before. Turn the workflow on again whenever you like."
+    },
+    {
+      "q": "Does it work with Zendesk or Help Scout?",
+      "a": "Yes. Sending requests to Zendesk or Help Scout is set on the assistant's Features page and runs alongside this workflow; the task in FineGuide is made either way."
+    },
+    {
+      "q": "Where does the visitor get an answer?",
+      "a": "In the conversation the request opened in your Inbox. The task is for tracking the work; the reply is written on that conversation."
+    },
+    {
+      "q": "How do I check that every request got its task?",
+      "a": "Open the workflow's Runs. Each support request has one run, with the task it created and the text it put in the notes."
+    }
+  ],
+  "related": [
+    "/help-desk/",
+    "/website-ai-chatbot/",
+    "/ai-customer-service/",
+    "/templates/workflow/after-chat-resolved/",
+    "/templates/workflow/escalate-unanswered-email/",
+    "/blog/zendesk-freshdesk-alternative-ai-help-desk/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/crm-tasks-board.png",
+    "media/screens/workflow-templates.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/templates/support-request-task.template.ts (origin/main, v1): name, description, sticky notes, trigger TICKET_CREATED, readyToRun true, requiresModules workflows, create_task title/notes ({{thread.lastMessage}}), taskType ticket; replaces the former hidden assistant setting; the request opens an Inbox thread",
+    "API apps/backoffice-api/src/modules/ticket/ticket.consumer.ts:206: the built-in task stands down for an organization with an active TICKET_CREATED workflow",
+    "API apps/backoffice-api/src/modules/crm/record-type/record-type-keys.ts:38 system task type ticket named Ticket",
+    "FE locales/en/workflows-elements.json triggers.ticketCreated.*: On support request, once per request, gives the conversation, what they wrote and the contact",
+    "FE locales/en/agents-features.json requests.*: Support requests, Support request button, opens in your Inbox, taskNote (task on default board; choose board, priority or owner with a workflow), Send to Zendesk, Send to Help Scout",
+    "FE locales/en/workflows-help.json manual.steps.createTask.watch: the type decides custom fields and type filters; a to-do is invisible to them",
+    "FE locales/en/workflows-elements.json createTask.priority Critical / High / Medium / Low; classify, extract, updateThread Add tags, sendEmail",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json templates.intro, templates.card.use / turnOn / turnOnHint: Use this template makes a draft that is off until turned on; Turn it on for ready templates",
+    "FE locales/en/workflows-help.json sections.templates.body.list: draft is the only copy, notes on the canvas say what to change, account owner stands in where a person is needed, templates listed only where the product exists",
+    "FE locales/en/workflows-builder-tools.json status.*: Draft / Active / Paused; more.settings: Settings (Description, Time zone, Steps per run)",
+    "FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.header.publish, builder.header.saveEnable",
+    "FE locales/en/workflows-tests.json editor.run.button Run test, editor.values.change Change values, editor.save.saveTest; FE locales/en/workflows-help.json sections.testing.*: a test writes nothing"
+  ],
+  "updated": "2026-12-10"
+}

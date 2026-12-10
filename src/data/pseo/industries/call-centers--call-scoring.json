@@ -1,0 +1,160 @@
+{
+  "set": "industries",
+  "slug": "call-centers/call-scoring",
+  "lang": "en",
+  "title": "Call Scoring for Call Centers and BPOs: QA on Every Call",
+  "description": "How a call center or BPO scores every call per client: a Voice QA department per program, house rules plus client rules, outbound disclosures, coaching.",
+  "h1": "Call scoring for call centers and BPOs",
+  "target_phrase": "call scoring for call centers",
+  "answer": "Call scoring for a call center replaces the handful of calls a QA analyst can hear with a score on every call. In Voice QA, each client program becomes a department with its own rules, outcome, call data and report language, while house standards sit in General on every call. Analysts stop sampling and start reviewing the calls that matter: failures, lost sales and agents scoring under 60.",
+  "takeaways": [
+    "One Voice QA department per client program keeps each client's script, rules and outcome apart.",
+    "House standards go in General; client rules go in categories scored only on calls they apply to.",
+    "Outbound programs get disclosure rules at the top of the scorecard.",
+    "Needs attention gives each program's team lead a daily list instead of a random sample.",
+    "Each scored call can be posted as JSON to the client's own system."
+  ],
+  "sections": [
+    {
+      "h2": "Why does QA work differently in a call center?",
+      "md": "A small business scores a few people on one kind of call. A contact center, and even more a BPO that runs programs for several clients, has three problems a scorecard alone does not solve:\n\n- **Volume**: hundreds or thousands of calls a day, of which a QA analyst can listen to a small handful per agent per month.\n- **Many clients, many scripts**: a telecom client's retention line, an energy client's outbound sales campaign and a retailer's order line each have their own rules, outcomes and reporting needs.\n- **Client audits**: clients ask for evidence that agents said what the contract requires, on every call, not on a sample.\n\nThe questions supervisors and clients ask show the gap:\n\n- \"How many of yesterday's sales calls gave the full disclosure?\"\n- \"Which agents on the retention line never offer the second option?\"\n- \"Why did conversion drop on Tuesday's evening shift?\"\n- \"Did anyone promise a refund we don't offer?\"\n- \"Which new hires are still below standard after two weeks?\"\n- \"Is hold time explained before the agent puts someone on hold?\"\n- \"Can you show me every call where a customer asked to stop being called?\"\n- \"How does the night team score against the day team?\"\n- \"Which rule fails most often for this client?\"\n- \"Are we closing calls with the right recap?\"\n\nScoring every call answers each of these from data, with a quote from the call behind every result."
+    },
+    {
+      "h2": "How do you set up one department per client program?",
+      "md": "In **Voice QA → Departments → Add Department**, create one department for each client program, named so the floor recognises it: \"Client A: Inbound care\", \"Client B: Outbound sales\". For each, choose **Weighted Scoring** (rules carry their own points) or **Fixed Scoring** (every rule worth 10) to match the client's scorecard.\n\nEach department then has its own:\n\n- **Scoring → Rules**: the house rules and the client's rules.\n- **Scoring → Outcome** and **Call data**: what counts as success for that client and the details they want counted.\n- **Scoring → Needs attention**: the daily lists for that program's team lead.\n- **Scoring → Processing**: **Score new calls**, **Transcribe new calls** and the **Report language**, so a German client's program can be reported in German while the calls are in English, or the reverse. Reports can be written in 30 languages.\n- **Settings → Excluded numbers**: the client's internal test lines, never scored or transcribed.\n- **Settings → Integrations**: **Other webhooks** posts each processed call as JSON to the addresses you add, such as the client's own reporting system. Programs whose client works in Kommo or amoCRM can sync calls there too.\n\nAgents are listed under **Organization → Staff**. Calls arrive from your platform through **Custom integration** (any phone system with an HTTP API) or by upload under **Calls**, and are matched to staff."
+    },
+    {
+      "h2": "Which rules are house standards and which belong to the client?",
+      "md": "Put the standards you sell to every client in **General**, which is scored on every call in that department. Copy them into each new program:\n\n- Greets with the client's brand name and the agent's first name.\n- Confirms the reason for the call in the first minute.\n- Asks before putting the caller on hold and says how long.\n- Gives no promise outside the client's published policy.\n- Recaps what was agreed and what happens next.\n\nClient rules go in custom categories. Set a category to **Only on calls it applies to** when it covers one kind of call, for example \"Cancellation requests\" with \"What it covers\" set to \"the customer asks to cancel or end a contract\". The AI reads that text and decides; a rule that does not apply is left out of the score, never counted as zero. Set rule types to **Incoming**, **Outgoing** or **All Calls**, so a blended team taking inbound and making outbound calls is scored correctly in one department.\n\nFor complaints that arrive on any program, the [complaint handling scorecard](/templates/voice-qa-scorecard/complaint-handling/) gives a ready category to add to each department."
+    },
+    {
+      "h2": "What should an outbound program for a client be scored on?",
+      "md": "Outbound sales programs carry the most risk for a BPO, because the agent speaks for the client. In the United States, the FTC's Telemarketing Sales Rule guidance says a telemarketer must promptly disclose, before any sales pitch, the identity of the seller, that the purpose of the call is to sell goods or services, and the nature of the goods or services being offered; the same guidance makes clear the rule covers businesses that make calls on behalf of others (FTC, read 10 December 2026). Check the rules for each country you dial into and put them first in the scorecard.\n\nThe table below is an example for an outbound sales program, with the disclosure rules weighted most heavily. Add **Call data** such as `offer_presented` (One of a list with the client's offers) and `stop_calling_request` (Yes or no: the person asks not to be called again), and an **Outcome** \"Sale\" (One of a few choices: Sale, Callback agreed, Not interested, Asked not to be called, Wrong person) with reasons such as Price, Already has a provider, Bad time, Distrust of calls."
+    },
+    {
+      "h2": "What should Needs attention list for each program?",
+      "md": "Instead of random sampling, each program's team lead opens **Reports → Needs attention** and sees the day's calls that meet the conditions you set, one tab per list and quotes. Turn on **Only quotes found in the transcript** so clients see the agent's exact words. Useful tabs for a call center:\n\n- **Disclosure missed** (outbound programs): the disclosure rule scored 0. Next step: \"Listen today; report to the client's compliance contact if required by contract.\"\n- **Stop-calling request**: Sale is Asked not to be called, or \"Honours a stop-calling request\" has under 15 of 15 points. Next step: \"Add the number to the client's do-not-call list today.\"\n- **Off-policy promise**: \"Gives no promise outside the client's published policy\" failed. Next step: \"Team lead calls the customer to correct it.\"\n- **Low score**: score of the call under 60. Next step: \"One-to-one this week.\"\n\nA department can hold several tabs, and Reports shows them in the order you set."
+    },
+    {
+      "h2": "How does coaching work at call center scale?",
+      "md": "Scoring every call gives each agent enough results for fair coaching. For each agent, the coaching panel shows **Work on these first**: the rules where they are furthest below the team, with what the evaluations suggested on their calls, and **Doing well** for rules where they are above it. A team lead reviews a call and writes **Well done** and **To improve** notes, plus **Managers only** notes for the file; the agent reads the review under **My calls**.\n\nThe real template **Coaching after a low-scoring call** (**Workflows → Templates → Use this template**) runs **On call evaluated**: a call under 60, or one that failed a named rule, creates a task \"Review the call with\" the agent, due in 2 days, and notifies the person who has it. Set its trigger to one department per client, change \"Greeting\" to the client's most important rule, and assign the task to that program's team lead. Copy it for each program."
+    },
+    {
+      "h2": "Which numbers should a call center QA manager report?",
+      "md": "- **Average score per program**: each department's **Insights → Overview** (Average Score, Calls a Month), with Top Performers and Needs Improvement.\n- **Agents below standard**: the **Staff** list, \"Scoring under 60\".\n- **Rule results per agent**: **Reports → Overview → Staff by rule**, for the client's monthly review.\n- **Conversion and why calls were lost**: **Reports → Progress**, \"How calls ended\" and \"Why calls were not Sale\".\n- **Changes after training or a script change**: **Reports → Progress → What moved**.\n- **Weakest rules per client**: **Reports → Rules**, Strongest rules / Weakest rules.\n- **Calls by tag**: **Reports → By tag**, for example a shift or a campaign wave."
+    },
+    {
+      "h2": "What does a week of QA look like at a BPO?",
+      "md": "An illustration for a 120-seat BPO running four client programs, not real data:\n\n- **Monday**: 9,400 calls scored over the weekend and Monday. Program averages: inbound care 84, technical support 79, outbound sales 71, collections 77.\n- **Monday 09:00**: \"Disclosure missed\" on the outbound program lists 12 calls, 9 of them from the same new cohort. The team lead listens to three; the script on their screen skips the purpose line. It is fixed by 10:00.\n- **Tuesday**: \"Stop-calling request\" holds 31 calls; all numbers go to the client's list the same day, as the contract requires.\n- **Wednesday**: Staff by rule shows four agents on inbound care who put callers on hold without asking. They each get a **To improve** note with the quote.\n- **Thursday**: the client's monthly review uses Reports → Rules and What moved instead of a hand-picked sample.\n- **Friday**: the coaching workflow has created 46 review tasks across programs; 41 are closed."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for an outbound sales program run for a client (Outgoing, Weighted, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Names the seller at the start",
+        "Before any pitch, the agent says which company the call is for",
+        "15"
+      ],
+      [
+        "States the purpose is to sell",
+        "Before any pitch, the agent says the call is about selling a product or service",
+        "15"
+      ],
+      [
+        "Describes what is offered",
+        "Before any pitch, the agent says what kind of product or service it is",
+        "10"
+      ],
+      [
+        "Honours a stop-calling request",
+        "If the person asks not to be called again, the agent confirms it and ends the pitch",
+        "15"
+      ],
+      [
+        "Presents the offer as scripted",
+        "Price, term and conditions match the client's approved offer",
+        "15"
+      ],
+      [
+        "Handles objections without pressure",
+        "The agent answers objections honestly and accepts a no",
+        "10"
+      ],
+      [
+        "Confirms the agreement clearly",
+        "On a sale, the agent repeats what was agreed and the next step, and checks the person agrees",
+        "15"
+      ],
+      [
+        "Closes politely",
+        "Agent thanks the person and ends the call properly",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can each client have its own scorecard?",
+      "a": "Yes. Make a department for each client program. Rules, scoring type, outcome, call data, Needs attention tabs, report language, excluded numbers and webhooks are all set per department."
+    },
+    {
+      "q": "Do we still need QA analysts?",
+      "a": "Yes, but their time moves from listening to random calls to reviewing the calls the lists put in front of them, calibrating rules and coaching. Each result comes with quotes so a review takes minutes."
+    },
+    {
+      "q": "Can a client receive the results in their own system?",
+      "a": "Under the department's Settings → Integrations, Other webhooks posts each processed call as JSON to the addresses you add, whatever CRM the client uses."
+    },
+    {
+      "q": "Our agents take inbound calls and make outbound calls. Is that a problem?",
+      "a": "No. Give each rule a type: Incoming, Outgoing or All Calls. Outbound disclosure rules are then scored only on outgoing calls in the same department."
+    },
+    {
+      "q": "What happens with calls in other languages?",
+      "a": "Calls are transcribed and scored whatever their language, and the report is written in the Report language you set for the department."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/call-center/",
+    "/templates/voice-qa-scorecard/complaint-handling/",
+    "/industries/call-centers/ai-receptionist/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/best/call-center-qa-software/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule",
+      "title": "Complying with the Telemarketing Sales Rule - Federal Trade Commission",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-dashboard.png",
+    "media/screens/voiceqa-reports-coaching.png",
+    "media/screens/voiceqa-calls-list-full.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa-departments.json list.add, add.form.scoringType.*, rules.scoring.*: Add Department, Weighted / Fixed (10 points each)",
+    "FE locales/en/voiceqa-departments.json nav.*: Scoring (Rules, Call data, Outcome, Needs attention, Processing), Settings (General, Excluded numbers, Integrations); Insights Overview",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; FEAT: reports in 30 languages",
+    "FE locales/en/voiceqa-departments.json excluded.subtitle; integrations.other.*: Other webhooks, each call posted as JSON; integrations.sync.*: Sync with Kommo / amoCRM",
+    "FE locales/en/voiceqa.json nav.*: Organization -> Staff; Calls",
+    "FE locales/en/voiceqa-integration.json new.choices.*; FEAT: Custom integration (HTTP API), upload, matched to staff",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Only on calls it applies to, What it covers, never zero; voiceqa.json rulesEditor: All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json outcome.*, callData.*: One of a few choices, reasons; Yes or no, One of a list",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs, What to do, Only quotes found in the transcript, Reports shows them in this order",
+    "FE locales/en/voiceqa.json coaching.focus.title Work on these first, coaching.focus.suggested, coaching.strengths.title Doing well; review.kind.*: Well done, To improve, Managers only; nav.myCalls",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: On call evaluated, departmentIds, under 60 or failed rule, task due in 2 days, notify",
+    "FE locales/en/voiceqa-departments.json overview.stats.*: Average Score, Calls a Month; overview.agents.top/improve: Top Performers, Needs Improvement",
+    "FE locales/en/voiceqa-reports.json: Overview Staff by rule; Progress How calls ended, What moved, Why calls were not; Rules Strongest / Weakest; By tag; Staff Scoring under 60"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,155 @@
+{
+  "set": "industries",
+  "slug": "car-dealerships/crm",
+  "lang": "en",
+  "title": "CRM for Car Dealerships: Leads to Delivered Cars",
+  "description": "A CRM for car dealerships: one pipeline from enquiry to handover, deal types for new and used, lost reasons, test-drive tasks and leads from chats.",
+  "h1": "CRM for car dealerships",
+  "target_phrase": "crm for car dealerships",
+  "answer": "A CRM for a car dealership keeps every buyer from first enquiry to handover in one place: the car they want, their trade-in, every chat and call, the test drive on the salesperson's calendar and the reason when the deal was lost. In FineGuide, chats and calls create and update contacts by themselves, deals move through your own stages, and workflows chase deals that have gone quiet.",
+  "takeaways": [
+    "A sales pipeline with your own stages, from Enquiry to Delivered, and a probability per stage.",
+    "Deal types New vehicle, Used vehicle and Fleet, each asking for its own fields.",
+    "Lost reasons such as Bought elsewhere or Trade-in gap, picked every time a deal is closed as lost.",
+    "Assistant variables become contact fields: car of interest, trade-in, timeline.",
+    "Stale deals, deal won and call summaries run as workflows from ready templates."
+  ],
+  "sections": [
+    {
+      "h2": "What does a car buyer ask between first enquiry and handover?",
+      "md": "A car sale is rarely one conversation. Over two or three weeks the same buyer writes on the website chat, calls the showroom, comes in for a test drive and then messages about paperwork. The questions change as the deal moves:\n\n- \"Did you get the photos of my car for the part-exchange?\"\n- \"Who's my salesperson? I spoke to someone called Dan.\"\n- \"Can you email me the figures we talked about on Saturday?\"\n- \"Has the finance company come back yet?\"\n- \"Is my car through the workshop prep?\"\n- \"Can I move the collection to Friday afternoon?\"\n- \"Will it have a full tank and the second key?\"\n- \"My wife wants to test drive it too, can we come Wednesday?\"\n- \"What do I need to bring on handover day?\"\n- \"Can you move my personalised number plate onto the new car?\"\n- \"I've found one cheaper elsewhere, can you do anything?\"\n\nEach of these only gets a good answer if whoever picks it up sees the whole history. That is the job of the CRM: one contact, one deal, every chat and call on its timeline."
+    },
+    {
+      "h2": "How do you set up the pipeline, deal types and lost reasons?",
+      "md": "**Pipeline**: in **CRM → Deals**, create a pipeline called \"Vehicle sales\" and replace the default stages with the steps of your sale, for example Enquiry, Contacted, Appointment set, Test drive done, Negotiating, Deposit taken, Ready for handover, then Won and Lost. Give each stage a default **Probability %**, so the **Weighted forecast** on the dashboard reflects that a deposit-taken deal is far more likely to close than a fresh enquiry. A second pipeline \"Vehicle buying\" can track cars you buy from the public without a sale attached.\n\n**Deal types** (**CRM → Settings → Deal types**): a deal type is a kind of deal, the fields it asks for and how it counts in reports. Create:\n\n- **New vehicle**: order date, factory build week, colour and options code\n- **Used vehicle**: stock number, registration, mileage, prep status\n- **Fleet**: company, number of vehicles, contract length\n\nFields set on a deal type are only asked for on deals of that type, so a used car deal never asks for a build week.\n\n**Lost reasons** (**CRM → Settings → Lost reasons**) are offered every time a deal is closed as lost, in the order you set: Bought elsewhere, Price, Trade-in gap, Finance not approved, Car sold before visit, Stopped responding, Changed plans. **Lead sources**: Website chat, WhatsApp, Phone-up, Walk-in, Marketplace listing, Service customer, Referral."
+    },
+    {
+      "h2": "How do chats and calls fill the CRM without typing?",
+      "md": "When the website chat or WhatsApp assistant collects a lead, the contact is found or created by email, then by phone, the collected values are written onto it, and the conversation is linked. A shopper who chats on Tuesday and phones on Thursday ends up as one contact, and **CRM → Duplicates** catches the ones who used a different email.\n\nThe assistant's **Session Variables** decide what gets collected: `vehicle_of_interest`, `trade_in_details`, `purchase_timeline`, `budget_monthly`. In **CRM → Settings → Custom fields**, press **Sync assistant variables** to turn them into contact fields; each such field carries an \"assistant\" mark on the contact so the team knows where the value came from. Choose **Show on card** for the two or three fields a salesperson needs at a glance on the deals board.\n\nCalls work the same way. Each contact's calls appear on their timeline with the Voice QA score, and the **Call summary on the contact** workflow writes a short summary of each call as a comment on the contact."
+    },
+    {
+      "h2": "What does the assistant answer, and what stays with the salesperson?",
+      "md": "Questions about the dealership in general are answered by the assistant from what it has learned: opening hours, what to bring on handover day, how a number plate transfer works, delivery areas. Questions about one buyer's own deal belong to their salesperson, because the answer is in the deal, not on the website.\n\nOn the assistant's **Human Handoff** page, add to **Your own reasons**: \"the customer asks about the status of their own order, finance application, part-exchange figure, deposit or collection date\". The chat goes to **Messages**, where the salesperson who owns the contact answers from the original channel, and the conversation stays linked to the deal."
+    },
+    {
+      "h2": "Which answers should the assistant give about the buying process?",
+      "md": "Load these under **Learning Context → Questions and answers**. They answer the process questions that otherwise land on a salesperson's phone; the full set for shoppers is in the [car dealership assistant starter](/templates/assistant-starter/car-dealership/).\n\n1. **Q:** Will someone call me after I enquire? **A:** Yes, a member of our sales team calls within [1 working hour] during opening times. Tell me if another time suits you better.\n2. **Q:** How do I stop your sales calls? **A:** Tell me here or tell the person who calls you, and we note it on your record straight away.\n3. **Q:** Can I have my quote in writing? **A:** Yes. Your salesperson emails it after your visit or call. If you have not received it, tell me and I'll pass it on.\n4. **Q:** What happens after I pay a deposit? **A:** The car is taken off sale, our workshop prepares it, and your salesperson agrees a handover date with you, usually within [5 working days].\n5. **Q:** What should I bring to collect my car? **A:** Your driving licence, [proof of address], [your insurance details], and the keys and documents of your part-exchange.\n6. **Q:** How long does a handover take? **A:** About [45 minutes], including a walk-round of the controls and pairing your phone.\n7. **Q:** Can someone else collect the car for me? **A:** [Yes, with a signed note from you and their ID. / The buyer needs to collect in person.]"
+    },
+    {
+      "h2": "Which workflows keep deals moving?",
+      "md": "Three templates from **Workflows → Templates** fit a dealership with small changes:\n\n- **Stale deals, weekday mornings** runs **On a schedule** at 09:00 Monday to Friday: **Find records** looks for open deals that have sat in their stage for more than 7 days with no open task, then **For each** deal it creates a follow-up task for the owner, due tomorrow, and notifies the sales manager with the count. Car buyers go cold faster than that; change 7 days to 3 for the Contacted and Test drive done stages.\n- **Deal won** runs **On a record changing** when a deal's status becomes WON. Its HTTP request can send the sale to your dealer management system (save the key under **Secrets**), and its three tasks become handover steps: \"Prep and valet\" tomorrow, \"Handover appointment\" in 3 days, and a \"How is the car?\" check-in call in 14 days.\n- **Call summary on the contact** puts a summary of every transcribed call on the contact and creates a callback task when a salesperson promised to call back on a date.\n\nA fourth, built from scratch: **On a record changing** (Which record: A deal, Which field: stage, Only when it becomes: Test drive done) → **Create task** \"Follow-up call after the test drive\" (Due: tomorrow, Type of task: Call, Link to deal) → **Add or remove tags** (Test driven) on the contact."
+    },
+    {
+      "h2": "Which Voice QA rules fit the follow-up call after a test drive?",
+      "md": "The call the day after a test drive decides many deals, and it is easy to do badly: a salesperson who only asks \"So, what did you think?\" learns little. If those calls are recorded, score them in **Voice QA → Departments → the department → Scoring → Rules**, in a category scored **Only on calls it applies to** with \"What it covers\": \"outgoing calls to a customer who test drove a car in the last few days\". Choose **Weighted Scoring** so asking for the next step counts most. Phone-up rules for inbound sales calls are on the [dealership call scoring page](/industries/car-dealerships/call-scoring/).\n\nIn the US, how long you may phone a past enquirer depends on the relationship. The FCC's rule defines an established business relationship as one based on a purchase or transaction within the eighteen months before the call, or on an inquiry or application within the three months before it (47 CFR 64.1200(f)(5), read 10 December 2026). A buyer who only enquired falls out of that window after three months, so a CRM task to re-contact a lost lead should be dated inside it, or be checked against the do-not-call registry. Other countries draw this line differently; check yours."
+    },
+    {
+      "h2": "Which CRM numbers should a dealer principal read?",
+      "md": "The **CRM → Dashboard** shows them in one place:\n\n- **Won revenue** and **Open pipeline**, with the **Weighted forecast** built from your stage probabilities.\n- **Win rate** and **Avg. days to win**: a dealership where days to win creeps up usually has a follow-up problem, not a price problem.\n- **New deals by source**: how many deals start in a chat, on WhatsApp, on the phone or as walk-ins.\n- **Why deals were lost**: the count by lost reason. A growing \"Trade-in gap\" points at the used car buyer's valuations; \"Car sold before visit\" points at slow stock updates.\n- **Deals needing attention**: the list a sales manager works through each morning."
+    },
+    {
+      "h2": "What does a day in the CRM look like?",
+      "md": "An illustration for a dealership selling around 60 cars a month, not real data.\n\n- **08:45**: the stale deals workflow has created 11 follow-up tasks; the sales manager gets one message with the count.\n- **09:00**: overnight, the website assistant created 7 contacts with `vehicle_of_interest` filled in and a follow-up task each. Two were duplicates of existing buyers and are merged from **Duplicates**.\n- **11:30**: a used car deal moves to Test drive done; tomorrow's follow-up call task appears and the customer is tagged Test driven. The test drive itself was a task with a deadline, already on the salesperson's Google Calendar through two-way sync.\n- **15:00**: a buyer closes as lost with reason Bought elsewhere. The dashboard's \"Why deals were lost\" moves by one.\n- **17:30**: a deal is marked Won. The Deal won workflow sends it to the DMS and creates the prep, handover and 14-day check-in tasks."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for follow-up calls after a test drive (weighted)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the test drive",
+        "Names the car and the day of the test drive",
+        "10"
+      ],
+      [
+        "Asks what they liked and what worried them",
+        "Asks at least one open question and lets the customer finish",
+        "20"
+      ],
+      [
+        "Handles the main objection",
+        "Answers the concern raised (price, size, running costs, trade-in) with a fact, not pressure",
+        "20"
+      ],
+      [
+        "Gives figures only as agreed",
+        "Any price or monthly figure matches the written quote or a published offer",
+        "15"
+      ],
+      [
+        "Agrees a next step with a date",
+        "A second visit, a written quote by a date, or a callback day",
+        "25"
+      ],
+      [
+        "Respects a no",
+        "If the customer says they are not buying, offers to stop calls and notes it",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can we keep new, used and fleet sales apart?",
+      "a": "Use deal types. Each type asks for its own fields and counts separately in reports, and the same pipeline can hold all three. If your fleet team works a different process, give it its own pipeline."
+    },
+    {
+      "q": "Can test drives show up in our calendars?",
+      "a": "Create the test drive as a task with a deadline. Tasks with a deadline sync both ways with Google Calendar, so the salesperson sees it in their calendar."
+    },
+    {
+      "q": "Do we have to type in what the customer said in the chat?",
+      "a": "No. The conversation is linked to the contact, and the values the assistant collects are written onto the contact. Sync assistant variables in Custom fields to show them as contact fields."
+    },
+    {
+      "q": "Can we import our existing customer list?",
+      "a": "Yes. Contacts, companies and deals can be imported and exported, and duplicate detection flags customers who appear twice."
+    },
+    {
+      "q": "Is a lost reason required?",
+      "a": "Lost reasons are offered every time a deal is closed as lost. Set them up under CRM → Settings → Lost reasons, in the order you want them in the picker."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/car-dealerships/call-scoring/",
+    "/industries/car-dealerships/website-chatbot/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/templates/workflow/deal-won/",
+    "/templates/assistant-starter/car-dealership/",
+    "/best/ai-crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200",
+      "title": "47 CFR 64.1200 Delivery restrictions - eCFR",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-dashboard.png",
+    "media/screens/crm-deal-page.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm.json nav.*: Dashboard, Contacts, Companies, Duplicates, Tasks, Deals, Invoices, Reports, Settings",
+    "FE locales/en/crm-pipelines.json create.*, settings.*, form.fields.probability: several pipelines, own stages (defaults New, Contacted, Qualified, Won, Lost), Probability % with stage default; kanban.column.totalsTitle weighted",
+    "FE locales/en/crm-settings.json dealTypes.hint, typeFields.*, customFields.dealTypeBadge: deal type = a kind of deal, the fields one asks for, how it counts in reports; fields only asked on that type",
+    "FE locales/en/crm-settings.json lostReasons.description: offered when a deal is closed as lost, order = picker order; leadSources.*",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked",
+    "FE locales/en/crm-settings.json customFields.sync.*: Sync assistant variables; FE crm.json customFields.section.botChip: assistant mark; BRIEF 3.7 Custom fields (show on card)",
+    "FEAT 'CRM with AI': timelines with linked chats and calls, each contact's calls show Voice QA score, duplicate detection, import/export, two-way Google Calendar sync of tasks with a deadline",
+    "FE locales/en/agents.json handoff.*: Your own reasons; chat waits in Messages; reply sent to the original channel",
+    "API modules/workflow/templates/stale-deals-weekday-mornings.template.ts: 09:00 Mon-Fri, open deals >7 days in stage with no open task, For each, task due tomorrow, Notify sales manager with count",
+    "API modules/workflow/templates/deal-won.template.ts: On a record changing status WON, HTTP request with secret, tasks Kickoff tomorrow / Setup 3 days / Check-in 14 days, welcome email",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: summary comment on contact, callback task on promised date",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.*: Which record (A deal), Which field, Only when it becomes; steps Create task, Add or remove tags",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*: Weighted scoring, Only on calls it applies to, What it covers",
+    "screen crm-dashboard.png: Won revenue, Open pipeline, Weighted forecast, Win rate, Avg. days to win, New deals by source, Why deals were lost, Deals needing attention"
+  ],
+  "updated": "2026-12-10"
+}

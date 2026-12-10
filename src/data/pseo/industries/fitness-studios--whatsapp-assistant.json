@@ -1,0 +1,151 @@
+{
+  "set": "industries",
+  "slug": "fitness-studios/whatsapp-assistant",
+  "lang": "en",
+  "title": "WhatsApp Assistant for Gyms and Fitness Studios",
+  "description": "A WhatsApp assistant for gyms and studios: class bookings, waitlists, guest passes, and freezes and cancellations by your own membership terms.",
+  "h1": "WhatsApp assistant for gyms and fitness studios",
+  "target_phrase": "whatsapp assistant for gyms",
+  "answer": "A WhatsApp assistant for a gym or fitness studio answers members on your WhatsApp Business number while the app keeps working at the front desk. It books classes and waiting lists through your booking system, answers guest, trial, PT and opening-hour questions, explains freezes and cancellations word for word from your membership terms, and hands injuries, pregnancy questions, payment problems and confirmed cancel requests to your team.",
+  "takeaways": [
+    "Class bookings and waiting lists run through your booking system as an assistant action.",
+    "Freeze and cancellation answers come only from your membership terms; the team processes them.",
+    "Injuries, pregnancy and medical questions, and payment disputes go to a person.",
+    "A workflow turns freeze and cancel requests into tasks with the reason attached.",
+    "Staff calls with leaving members are scored, with a Kept as member outcome."
+  ],
+  "sections": [
+    {
+      "h2": "What do gym and studio members send on WhatsApp?",
+      "md": "Members message a fitness club the way they message a friend: quick, at 6 a.m. before a class or at 10 p.m. after the kids are in bed. A boutique studio or a mid-size gym gets messages like these every week:\n\n- \"Is there space in the 7:00 spin tomorrow? It says full online.\"\n- \"Can I bring a friend on Saturday? Do they need to pay?\"\n- \"I'm going travelling for six weeks. Can I freeze my membership?\"\n- \"How do I cancel? I'm moving to another city.\"\n- \"Are you open on the bank holiday?\"\n- \"How much is a block of 10 PT sessions?\"\n- \"I'm 20 weeks pregnant. Is it OK to keep doing HIIT?\"\n- \"I left my headphones in the women's changing room.\"\n- \"Do I need to book the gym floor or just the classes?\"\n- \"Can I try a class before I join?\"\n- \"My direct debit was taken twice this month.\"\n- \"I hurt my knee in yesterday's class. Who do I tell?\"\n\nMost of these are timetable, booking and policy. Three are not for an assistant: a pregnancy question, an injury and a double payment each need a qualified person or the membership team. A freeze or cancellation is in between: the answer is in the club's own terms, and the request still needs a person to process it."
+    },
+    {
+      "h2": "What does the assistant answer, and what goes to the team?",
+      "md": "**Answered from your club's terms and timetable.** Upload the membership terms, the class timetable, the price list and the house rules under **Learning Context → Documents**, and add your website under **Websites**. The assistant then answers opening hours, class times, guest and trial rules, locker and towel rules, PT prices and how freezes and cancellations work, word for word as your terms put them. Add to the Persona's **Custom instructions**: \"Quote notice periods, freeze rules, fees and cancellation terms only from the membership terms. Never promise an exception.\"\n\n**Bookings in the chat.** Connect your booking system as an assistant action (from a cURL command, through n8n, or as a new action) and the assistant checks spaces in a class, books a place or joins the waiting list during the WhatsApp chat, when the system has an API.\n\n**Handed to a person.** On **Human Handoff**, turn on **Hand chats to your team** and add **Your own reasons**:\n\n- an injury during or after a class or session;\n- pregnancy, a medical condition, medication or recovery from surgery and what exercise is suitable;\n- a payment taken twice, a refund or a dispute about a fee;\n- a request to freeze or cancel, once the member has heard the terms and still wants to go ahead;\n- a complaint about an instructor, another member or safety in the club;\n- anything about a child's membership or a junior class.\n\nWrite a **Message when handing over to a person**, sent once on WhatsApp: \"Thanks, I've passed this to the membership team at [Club name]. They'll reply here within [2 hours] during staffed hours.\" In Custom instructions, add: \"Never give exercise advice for an injury, pregnancy or medical condition. Say a qualified instructor will reply, and hand the chat over. If someone describes chest pain, fainting or trouble breathing, tell them to call [emergency number] now.\""
+    },
+    {
+      "h2": "How should freezes and cancellations be handled on WhatsApp?",
+      "md": "Freeze and cancellation messages are where a club's reputation is made. The member wants a clear answer; the club wants to keep the member if it can, but only by its own terms.\n\nA good pattern: the assistant answers the question from the terms (notice period, how long a freeze can last, whether there is a freeze fee, what happens to an annual contract), asks whether the member wants to go ahead, collects the dates and the reason, and hands the chat to the membership team, who confirm it in writing. Use session variables so the team does not have to read the whole chat: `request_type` (One of a list: Freeze, Cancel, Change plan, Other), `requested_dates` (Text), `leaving_reason` (One of a list: Moving away, Cost, Injury or health, Not using it, Unhappy with the club, Other).\n\nSome members joined online or by phone, and they may have a legal right to change their mind. In the UK, the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013 say a consumer may cancel a distance or off-premises contract at any time in the cancellation period without giving any reason (regulation 29), and that for a service contract the cancellation period ends at the end of 14 days after the day the contract is entered into (regulation 30) (legislation.gov.uk, read 10 December 2026). The regulations set out further rules, including on paying for any service used during that period. Make sure your terms explain the rules that apply to your members in your country, and that the assistant quotes them rather than guessing."
+    },
+    {
+      "h2": "How do you connect the club's WhatsApp number?",
+      "md": "Open **Assistants → (your assistant) → Advanced → Connect Apps** and the WhatsApp card. Most studios use the **WhatsApp Business app** on the front-desk phone. When you connect it, the assistant answers on that number and the app keeps working on the phone, so the team still sees every chat and can reply.\n\nWhile connecting, bring in the chats from the last six months and the app's contacts. Members who already message you keep their history, and your member list arrives in the CRM. The card then shows Meta's status for the number: display name approval, quality rating and the daily number of people you can start a conversation with.\n\nUnder **Features → Chat hours**, the **Message outside working hours** is sent once each time you are closed. For a staffed-hours studio: \"The front desk is closed until 6:00. I can still answer questions and book classes here; freezes and payments are handled when the team is back.\" All WhatsApp chats, together with your website chat and Instagram, appear in **Messages → Conversations**."
+    },
+    {
+      "h2": "Which questions and answers should a fitness club load?",
+      "md": "Add these under **Learning Context → Questions and answers** and replace the [brackets]. The full starter set, persona and handoff text are in the [fitness studio assistant starter](/templates/assistant-starter/fitness-studio/), with different questions.\n\n1. **Q:** How do I freeze my membership? **A:** You can freeze for [1 to 3 months], [once a year], with [7 days'] notice. [A freeze fee of [amount] a month applies.] Tell me the dates and I'll pass it to the membership team to confirm.\n2. **Q:** How much notice do I need to cancel? **A:** [One full calendar month's notice, after your minimum term of [12 months].] Tell me if you'd like to go ahead and the team will confirm in writing.\n3. **Q:** I'm on the waiting list. Will I know if a place comes up? **A:** [Yes: you get a message as soon as a place opens, up to [2 hours] before the class.]\n4. **Q:** What's the late-cancellation rule for classes? **A:** Cancel at least [12 hours] before. Later cancellations or no-shows [use up that class from your pack / count as a strike; [3] strikes pause bookings for [7] days].\n5. **Q:** Can I bring a guest? **A:** [Members can bring [one] guest [4] times a year, free. Guests sign a health form at the desk and must be [16] or over.]\n6. **Q:** Do you have a towel service? **A:** [Towels are [included / [amount] to hire] at reception.]\n7. **Q:** Can I pause classes but keep the gym? **A:** [Yes, you can switch to a gym-only plan from the next billing date.]\n8. **Q:** What if a class is cancelled? **A:** We tell everyone booked [by WhatsApp] as early as we can, and [the class goes back into your pack]."
+    },
+    {
+      "h2": "Which workflow gets freeze and cancel requests to the membership team?",
+      "md": "In **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: the club assistant; On these channels: WhatsApp). It starts once per conversation, on the first update.\n- → **If / else**: `request_type` is Freeze or Cancel\n- → yes: **Create task** (Task: \"{request_type} request from {name}\"; Notes: the requested dates, the leaving reason and the chat summary; Assign to: the membership manager; Due: tomorrow; Link to contact) → **Add or remove tags**: add \"Leaving risk\" → **Notify** the membership manager.\n- → no: nothing.\n\nThe `leaving_reason` is the part worth reading every month. Members who leave because of \"Not using it\" are a different problem from \"Unhappy with the club\". The [gym member win-back call script](/templates/call-script/gym-member-win-back/) uses the same reasons to choose who to call back later.\n\nTo send a member a message they did not start, such as a class cancellation or a waiting-list place, use **Send WhatsApp template** in a workflow with a template Meta has approved. Run the workflow from **Tests** on a recent chat before turning it on; a test writes nothing."
+    },
+    {
+      "h2": "How should calls about freezes and cancellations be scored?",
+      "md": "When a member is set on cancelling, many clubs have a manager call them. Done well, that call fixes a problem or ends the membership cleanly. Done badly, it becomes a pressure call the member tells friends about. If your phone system or the **Android recorder** app records these calls, score them in **Voice QA → Departments → the department → Scoring → Rules** with a category \"Freeze and cancellation calls\", \"What it covers\": \"a staff call with a member who asked to freeze or cancel their membership\", scored **Only on calls it applies to**, rule type **Outgoing**, and **Weighted Scoring**.\n\nAdd an **Outcome** \"Kept as member\" (One of a few choices: Kept on same plan, Frozen, Changed plan, Cancelled), with **Counts as a success** on the first three, and reasons for Cancelled. A **Needs attention** tab for calls where \"Processes the request if they insist\" scored 0 shows the manager any call where a member was not let go."
+    },
+    {
+      "h2": "Which numbers show WhatsApp is working for the club?",
+      "md": "- **Chats per day and share answered without a handover**: **Messages → Conversations** and the assistant's **Analytics** page.\n- **What members ask most**: Client Intents in **Analytics**. A rise in \"freeze\" intents in June is your summer plan.\n- **Freeze and cancel requests per month, by reason**: the tasks the workflow created in **CRM → Tasks**, and the \"Leaving risk\" tag.\n- **Kept, frozen or changed plan after a call**: the outcome in **Voice QA → Reports → Progress**, with \"Why calls were not Kept as member\".\n- **Quality rating** on the WhatsApp card, after any template campaign."
+    },
+    {
+      "h2": "What does a January Monday look like? An example",
+      "md": "An illustration for a studio with 600 members, not measured data:\n\n- **05:30-07:00**: 38 messages. The assistant books 21 class places through the booking action, adds 6 members to waiting lists and answers 9 questions on guest passes and parking.\n- **08:15**: a member writes that she is 14 weeks pregnant and asks which classes are safe. The chat is handed over; the head instructor replies from **Messages** with the classes the studio runs for pregnancy.\n- **12:30**: a member who joined online four days ago asks to cancel. The assistant quotes the studio's terms on the 14-day cancellation period and hands the chat to the membership team, who confirm the cancellation the same day.\n- **Evening**: 5 freeze requests come in, all for travel. The workflow creates 5 tasks for the membership manager, with the dates in the notes.\n- **End of month**: Voice QA shows 11 of 19 cancellation calls ended with the member kept, frozen or on a cheaper plan. Two calls failed \"Processes the request if they insist\"; the manager reviews them with the staff member."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for freeze and cancellation calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Asks why, and listens",
+        "Asks the reason for leaving and lets the member finish before offering anything",
+        "20"
+      ],
+      [
+        "States the terms as written",
+        "Notice period, minimum term and any fee match the membership terms",
+        "20"
+      ],
+      [
+        "Offers one fitting alternative",
+        "Offers a freeze, a cheaper plan or a class change that matches the reason, once",
+        "20"
+      ],
+      [
+        "Processes the request if they insist",
+        "If the member still wants to cancel, agrees to process it without a second pitch",
+        "25"
+      ],
+      [
+        "Confirms in writing",
+        "Says the change will be confirmed by email or WhatsApp, with the last payment date",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can members book classes on WhatsApp?",
+      "a": "Yes, when your booking system has an API. Connect it as an assistant action and the assistant checks spaces and books or waitlists a place during the chat."
+    },
+    {
+      "q": "Will the assistant cancel memberships by itself?",
+      "a": "It explains your terms, collects the dates and reason, and hands the request to your membership team, who process it in your own system and confirm in writing."
+    },
+    {
+      "q": "Can the front desk still use WhatsApp on the club phone?",
+      "a": "Yes. When you connect the WhatsApp Business app number, the assistant answers on it and the app keeps working on your phone."
+    },
+    {
+      "q": "What happens if a member reports an injury?",
+      "a": "Your own reasons on the Human Handoff page send the chat to a person. The member receives your handover message, and Custom instructions tell the assistant never to give exercise advice for an injury."
+    },
+    {
+      "q": "Can we message members when a class is cancelled?",
+      "a": "Yes. A workflow's Send WhatsApp template step sends a Meta-approved template to the contact the run is about."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/templates/assistant-starter/fitness-studio/",
+    "/templates/call-script/gym-member-win-back/",
+    "/industries/fitness-studios/crm/",
+    "/blog/whatsapp-business-app-coexistence-ai/",
+    "/blog/ai-assistant-actions-call-your-systems/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/29",
+      "title": "The Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, regulation 29 - legislation.gov.uk",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/30",
+      "title": "The Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, regulation 30 - legislation.gov.uk",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/assistant-connect-apps.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp, whatsapp.sync.*, whatsapp.chips.*: Business app keeps working; six months of chats and contacts; display name, quality rating, daily limit",
+    "FE modules/agents/apps/types.ts: Advanced -> Connect Apps",
+    "FE locales/en/agents-context.json: Documents, Websites, Questions and answers",
+    "FE modules/agents/actions/ActionsPage.tsx: actions From a cURL command / Connect n8n / New action; book during a chat (chat channels)",
+    "FE locales/en/agents.json persona.* Custom instructions; handoff.* Hand chats to your team, Your own reasons, Message when handing over sent once on WhatsApp",
+    "FE locales/en/agents-features.json hours.outsideLabel: Message outside working hours sent once each time you are closed",
+    "FE locales/en/agents-variables.json: One of a list, Text",
+    "FE locales/en/workflows-elements.json: On collected info updated (once per conversation, first update; Which assistant; On these channels), If / else, Create task, Add or remove tags, Notify, Send WhatsApp template",
+    "API templates stickyNotes: Tests write nothing",
+    "FE locales/en/voiceqa-departments.json category.*, outcome.* (One of a few choices, Counts as a success), attention.* (tabs by a rule's points); FEAT Android recorder",
+    "FEAT; FE locales/en/messages-settings.json: Messages -> Conversations with web, Instagram, WhatsApp",
+    "FE locales/en/agents-analytics.json bars.intents; voiceqa-reports.json Progress, Why calls were not"
+  ],
+  "updated": "2026-12-10"
+}

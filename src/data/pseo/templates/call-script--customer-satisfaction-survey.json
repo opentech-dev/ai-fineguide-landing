@@ -1,0 +1,125 @@
+{
+  "set": "templates",
+  "slug": "call-script/customer-satisfaction-survey",
+  "lang": "en",
+  "title": "Customer Satisfaction Survey Call Script (AI Calls)",
+  "description": "An AI phone survey script for any business: consent, a 1-5 satisfaction score, whether the issue was sorted, effort, what mattered, retries, schedule.",
+  "h1": "Customer satisfaction survey call script",
+  "target_phrase": "customer satisfaction survey call script",
+  "answer": "This script runs a five-question satisfaction survey by AI phone call days after a case or order closes. The assistant names the company and its number, says nothing is being sold, asks consent, then asks for a 1 to 5 satisfaction score, whether the issue was fully sorted, how easy it was, what mattered most and one thing to change. Answers land per question in the campaign report.",
+  "takeaways": [
+    "A survey campaign: consent first, then five questions with fixed answer types.",
+    "Low scores and unresolved issues trigger a follow-up question in the customer's own words.",
+    "The prompt keeps the call free of offers, so it stays a survey.",
+    "Two retries, never after a refusal or a request not to be called again.",
+    "Duplicate the campaign each month to compare the same questions over time."
+  ],
+  "sections": [
+    {
+      "h2": "The customer satisfaction survey script",
+      "md": "Copy each block into the matching step of the campaign wizard. Replace the [brackets].\n\n```text\nCAMPAIGN DETAILS\nName:           Customer satisfaction - [month]\nCampaign type:  Survey (answers extracted per call into a report)\nDescription:    Customers whose support case or order closed 2-7 days ago.\n                Satisfaction, whether it was sorted, effort, what mattered most.\n\nAI AGENT\nAssistant:      [an assistant with voice calls on]\nFirst message:  Hello {{firstName}}, this is the automated assistant from [Company],\n                phone number [company number]. I'm calling about your recent contact\n                with us. It's a short survey and nothing is being sold.\nPrompt:\n  You run a short customer satisfaction survey for [Company]. Speak calmly and briefly.\n  - Do not sell, offer, upgrade or mention any product, price or promotion, even if asked.\n    Say a colleague can help with that and carry on.\n  - If the customer says their problem is not fixed, say a colleague will call them back\n    about it, then ask if they are happy to continue.\n  - Accept every answer as given. Never argue, explain or defend.\n  - If they ask to stop or not to be called again, thank them and end the call.\n  - At the end, thank them and repeat [company number].\n\nSURVEY QUESTIONS\nConsent question (required first; a refusal ends the call):\n  \"We'd value your view on how we handled your [case / order] on {{contact_date}}.\n   There are five questions and it takes about two minutes. Is now a good time?\"\n\nQ1  Overall, how satisfied were you with how we handled it, from 1, very\n    dissatisfied, to 5, very satisfied?\n    Answer type: A number on a scale (1 to 5)\n    Follow-up on 1 to 2:\n                 \"What was the main thing that went wrong?\"\n    Required:    on\nQ2  Was the reason you contacted us fully sorted out?\n    Answer type: They say yes or no\n    Follow-up on No:\n                 \"What is still not sorted? I'll make sure a colleague sees it.\"\n    Required:    on\nQ3  How easy was it to get the help you needed, from 1, very difficult, to 5,\n    very easy?\n    Answer type: A number on a scale (1 to 5)\n    Required:    on\nQ4  Which mattered most to you this time?\n    Answer type: One of the options you write\n    Options:     Speed / Getting it fixed the first time / The person's knowledge /\n                 Being kept informed / Friendliness / Something else\n    Required:    off\nQ5  If you could change one thing about how we work, what would it be?\n    Answer type: Whatever they say\n    Required:    off\n\nContact-field placeholders: {{firstName}}, {{contact_date}} (a contact custom field)\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer  - after 180 min\n                     Busy       - after 20 min\n                     Failed     - after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nChannel:                 [your SIP or Twilio channel]\nMaximum parallel calls:  [3]\n\nSCHEDULE\nCalling hours:  Mon-Fri 10:00-12:30 and 14:00-19:00, Sat 10:00-13:00\nTime zone:      [one time zone; every contact is called on this clock]\n```"
+    },
+    {
+      "h2": "When does a phone survey beat an emailed one?",
+      "md": "Emailed surveys are cheap and mostly ignored, and the people who do answer are often the very happy and the very angry. A short phone call reaches the middle: the customer whose case was closed but who is not sure it is fixed, the one who waited four days and gave up complaining. A spoken answer to \"what went wrong?\" also tends to be longer and more specific than a typed one.\n\nRun it:\n\n- **Continuously**, a small weekly segment of customers whose case or order closed two to seven days ago, for a steady trend.\n- **After a change**: a new support process, a new delivery partner, new opening hours, a price change.\n- **For one team or channel**: only phone support customers, only one branch, only first-time buyers.\n\nLeave out customers with an open complaint, customers in a collections process and anyone your records say must not be called. Build the list in **Telephony → Segments**, or import a CSV or XLSX with a contact_date column."
+    },
+    {
+      "h2": "Why these five questions?",
+      "md": "Each one answers a different management question, and together they fit in two minutes.\n\n- **Q1, satisfaction on a 1-5 scale**, is the headline. The report shows its average. Scores of 1 or 2 ask \"what went wrong\", so every low score comes with a reason.\n- **Q2, fully sorted or not**, catches the gap between \"case closed\" in your system and \"problem solved\" for the customer. The follow-up on No records what is still open, and the prompt promises a colleague will see it; make sure someone reads those answers every morning.\n- **Q3, ease**, measures effort. A customer can be satisfied with a friendly agent and still have needed three calls to get there.\n- **Q4, what mattered most**, tells you what to protect. If \"Getting it fixed the first time\" dominates, first-contact resolution is your lever.\n- **Q5, one change**, is the open question. It is optional, and the shortest answers are often the most useful."
+    },
+    {
+      "h2": "Which calling rules should you check before launching?",
+      "md": "Automated survey calls are covered by telephone rules in most countries; check yours with an adviser. Two US examples from official sources:\n\n- The FCC's Declaratory Ruling of February 2024 recognises that calls using voices created by artificial intelligence are \"artificial\" under the Telephone Consumer Protection Act, so the same standards apply to them as to other robocalls; the FCC's release notes that telemarketers must obtain prior express written consent before robocalling consumers (FCC news release, 8 February 2024, read 10 December 2026).\n- The FTC's guide to the Telemarketing Sales Rule says the ban on prerecorded telemarketing messages does not apply to messages that are purely informational, and that a message mentioning upgrades, alternative terms or extended warranties is treated as telemarketing. It also says telemarketing calls may not be made outside 8 a.m. to 9 p.m. local time at the location called (FTC, read 10 December 2026).\n\nThat is why the first message names the company and its number and says nothing is being sold, and why the prompt forbids offers. A survey that slips in an upgrade is no longer just a survey. Call only numbers your records allow you to call."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Framing**: change \"your recent contact\" to what the customer did: a delivery, an installation, a repair, a store visit.\n- **Shorter call**: drop Q4 and Q5 for a 60-second version; keep Q1 and Q2.\n- **Follow-up threshold**: if almost nobody gives a 1 or 2, set Q1's follow-up to scores up to 3.\n- **Languages**: in the AI agent step, **Call languages** can be overridden for this campaign only; the questions are asked in that language and answers land in the same report.\n- **Time zones**: one campaign calls everyone on one clock. If your customers span time zones, make one campaign per zone.\n- **Fields**: {{contact_date}} must exist as a contact custom field and be filled for every contact in the import, or drop it from the consent question.\n- **Each month**: use **Duplicate** on the campaign page. The copy is a new draft with the same questions; set its schedule and segment, then launch."
+    },
+    {
+      "h2": "What does the report show?",
+      "md": "The survey report lists each question with its answers: the **Average** for Q1 and Q3, the share of Yes for Q2, the split of options for Q4, and the open answers to Q5 and the follow-ups in **Comments**. Reading the Q2 follow-ups first gives you a list of customers who still have a problem. Above the answers, the outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) shows whether your calling hours reach people. **Export** the survey report for your monthly review, and compare it with last month's copy of the campaign."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create a survey campaign",
+      "text": "In Telephony → Call Campaigns → New campaign, enter the name and description and choose the Survey campaign type."
+    },
+    {
+      "name": "Set up the AI agent",
+      "text": "Pick an assistant with voice calls on, paste the First message and the Prompt, and insert {{firstName}} and {{contact_date}} with the contact field buttons."
+    },
+    {
+      "name": "Write the consent and five questions",
+      "text": "In Survey questions, write the consent question first. Add Q1 and Q3 as A number on a scale from 1 to 5, with Q1's follow-up on 1 to 2; Q2 as They say yes or no with a follow-up on No; Q4 as One of the options you write; Q5 as Whatever they say. Set Required as in the script.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    },
+    {
+      "name": "Add customers",
+      "text": "In Segments, pick a segment from Telephony → Segments or import a CSV or XLSX of customers whose case or order closed two to seven days ago, with contact_date filled.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the channel",
+      "text": "In Retry logic, set Max retry attempts to 2, the three Retry on delays and all three Do not retry on reasons. In Outbound channel, choose the channel and Maximum parallel calls, then save on Review."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "On the campaign page, set the start, last day, calling hours per weekday and the time zone. Place a test call to your own phone, listen to the whole survey, then Launch.",
+      "screen": "media/screens/campaign-report.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will customers mind an automated survey call?",
+      "a": "Most will answer two minutes of questions if the call says who it is from, that nothing is being sold, and lets them say no. The consent question does all three, and a refusal ends the call."
+    },
+    {
+      "q": "What happens when a customer says the problem is still not fixed?",
+      "a": "Q2's follow-up records what is still open, and the prompt tells the customer a colleague will call back. Read those answers in Comments each day and pass them to the support team."
+    },
+    {
+      "q": "Can we survey customers in several languages?",
+      "a": "Yes. Override Call languages in the AI agent step for the campaign, or run one campaign per language, and the answers are reported per question either way."
+    },
+    {
+      "q": "How often should we run it?",
+      "a": "Weekly small batches give a steady trend without calling anyone twice. Duplicate the campaign each month so the questions stay the same and the reports line up."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/templates/call-script/patient-satisfaction-survey/",
+    "/industries/telecom/website-chatbot/",
+    "/voice-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/DOC-400393A1.txt",
+      "title": "FCC news release on AI voices in robocalls under the TCPA (8 February 2024)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule",
+      "title": "Complying with the Telemarketing Sales Rule - FTC",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-survey-answers.png",
+    "media/screens/campaign-report.png",
+    "media/screens/campaign-contacts.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.survey: Ask a set of questions; answers are extracted per call into a report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message, Call languages override for this campaign only, Prompt replaces the assistant's prompt, questions asked in order after it, insert contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; custom-field codes",
+    "FE locales/en/telephony-campaigns-wizard.json editor.*, questions.*: consent required first, a refusal ends the call; A number on a scale / They say yes or no / One of the options you write / Whatever they say; Required; follow-up question (Ask it when they pick / answer; highest score that asks the follow-up)",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: segments, Add all CRM contacts; BRIEF 4.7 CSV/XLSX import; Telephony -> Segments",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*, step6.*: Max retry attempts 0-10, Retry on with delays, Do not retry on three reasons; channel, Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json checklist.*, detail.*: schedule, calling hours, time zone (Every contact is called on this clock, wherever they are), test calls recommended, Launch; Duplicate copies as a new draft",
+    "FE locales/en/telephony-campaigns.json surveyReport.*: Average, Yes share, comments (Read all responses in Comments), survey report export; BRIEF 4.7 outcome breakdown"
+  ],
+  "updated": "2026-12-10"
+}

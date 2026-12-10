@@ -1,0 +1,112 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/telecom-technical-support",
+  "lang": "en",
+  "title": "Telecom Technical Support Call Scorecard (Voice QA)",
+  "description": "A weighted scorecard for telecom fault calls: outage check first; broadband and mobile troubleshooting, engineer visits, repeat faults and a Fault result.",
+  "h1": "Telecom technical support call scorecard",
+  "target_phrase": "telecom technical support call scorecard",
+  "answer": "This scorecard scores a telecom technical support desk's calls out of 100. General rules apply to every call, starting with checking for a known outage before troubleshooting. Separate categories cover home broadband or landline faults, mobile signal and device problems, and repeat faults, each scored only when it applies. It adds a Fault result outcome, four call data details and three Needs attention tabs.",
+  "takeaways": [
+    "Checking for a known outage before troubleshooting is the heaviest single rule.",
+    "Broadband, mobile and repeat-fault rules are scored only on calls they apply to.",
+    "A Fault result outcome separates fixed, engineer booked and waiting for an outage fix.",
+    "Repeat callers who were not escalated are listed for a same-day callback.",
+    "SIM replacements asked for on a support call go to full verification."
+  ],
+  "sections": [
+    {
+      "h2": "The telecom technical support scorecard",
+      "md": "Copy it into Voice QA as described in the steps. Points add up to 100.\n\n```yaml\ndepartment: Technical support\nscoring_type: Weighted Scoring        # all rules add up to 100\nreport_language: English              # Processing -> Report language\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Checks for a known outage first\n        passes: Before any troubleshooting, checks the outage or incident status for the customer's area and says the result\n        type: Incoming\n        points: 15\n      - rule: Confirms the account and the affected service\n        passes: Confirms who is calling, which line, number or address is affected, and since when\n        type: All Calls\n        points: 5\n      - rule: Explains each step in plain words\n        passes: Tells the customer what to do and why, one step at a time, and waits for the result before the next\n        type: All Calls\n        points: 10\n      - rule: Ends with a clear next step and reference\n        passes: Says what happens next, by when, and gives a fault or case reference\n        type: All Calls\n        points: 10\n\n  - name: Home broadband or landline\n    scored: Only on calls it applies to\n    what_it_covers: No connection, slow speed, dropping connection, Wi-Fi problems or no dial tone on a home broadband or landline service.\n    rules:\n      - rule: Separates Wi-Fi problems from line problems\n        passes: Asks whether a wired device or another room has the same problem before blaming the line or the router\n        type: Incoming\n        points: 10\n      - rule: Uses the router lights and a restart correctly\n        passes: Asks what the router lights show and guides one full restart, with the wait time\n        type: Incoming\n        points: 10\n      - rule: Books an engineer with the conditions said\n        passes: When a visit is needed, gives the date and time window, says someone must be home, and mentions any charge if the fault is inside the home\n        type: All Calls\n        points: 10\n\n  - name: Mobile signal or device\n    scored: Only on calls it applies to\n    what_it_covers: No signal, calls dropping, mobile data not working, a device or eSIM not activating, or a damaged or lost SIM.\n    rules:\n      - rule: Checks the location and coverage\n        passes: Asks where the problem happens (home, work, everywhere) and checks coverage for that place\n        type: Incoming\n        points: 10\n      - rule: Hands SIM replacements to full verification\n        passes: Any new SIM or eSIM on an existing number goes through the full verification process before it is ordered\n        type: All Calls\n        points: 10\n\n  - name: Repeat fault\n    scored: Only on calls it applies to\n    what_it_covers: The customer says they have called about the same fault before, or the fault history shows an earlier report in the last 30 days.\n    rules:\n      - rule: Escalates instead of repeating the same script\n        passes: Acknowledges the earlier contact and escalates or books a visit, rather than repeating steps already tried\n        type: Incoming\n        points: 10\n\noutcome:\n  name: Fault result\n  what_to_ask_of_each_call: How did the customer's fault stand at the end of this call?\n  answer: One of a few choices\n  choices: [Fixed on the call, Engineer booked, Escalated, Waiting for outage fix, Not fixed]\n  counts_as_success: [Fixed on the call, Engineer booked, Waiting for outage fix]\n  when_it_is_not_a_success: [Customer not with the device, Customer equipment faulty, Needs second-line support, Customer ended the call, No engineer slot]\n\ncall_data:\n  - name: fault_type\n    type: One of a list\n    values: [No connection, Slow or dropping broadband, Wi-Fi only, No dial tone, Mobile signal, Mobile data, Device or eSIM setup, Other]\n  - name: repeat_contact\n    type: Yes or no\n    what_to_look_for: The customer says they called about the same fault before.\n  - name: outage_known\n    type: Yes or no\n    what_to_look_for: The agent says there is a known outage or incident affecting the customer.\n  - name: steps_tried\n    type: Several from a list\n    values: [Router restart, Wired test, Line test, Network settings reset, SIM reseat, Device restart]\n\nneeds_attention_tabs:\n  - name: Repeat fault not escalated\n    list_a_call_when: \"Escalates instead of repeating the same script\" scored 0 of 10\n    # next step: Call the customer back today and book a visit or second-line check.\n  - name: Troubleshot during an outage\n    list_a_call_when: \"Checks for a known outage first\" scored 0 of 15\n    # next step: Remind the agent to check status first; check the outage message on your website and phone line.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Listen with the agent this week.\n```"
+    },
+    {
+      "h2": "When does this scorecard fit?",
+      "md": "Use it for first-line technical support at a mobile, broadband or landline provider: the agents who take \"my internet is down\" and \"I have no signal\" calls, whether they sit in-house or at an outsourcing partner. A provider that sells both home broadband and mobile can use one department, because the two fault categories are scored only on the calls they apply to. A broadband-only provider deletes the mobile category; a mobile-only operator deletes the broadband one.\n\nSecond-line and field engineer calls follow different rules: longer diagnosis, technical vocabulary, customer premises. Give them their own department, and keep this one for the first conversation, where most of the customer's opinion of your support is formed."
+    },
+    {
+      "h2": "Why does the outage check carry the most points?",
+      "md": "Because the most common waste in telecom support is a 20-minute router reset during a known outage. The customer restarts, unplugs, reconnects and tests, then learns at the end that the whole street is down. The call took a slot from someone with a real fault, and the customer feels misled. **Checks for a known outage first** is worth 15 points and is in General, so every support call is judged on it.\n\nThe **Troubleshot during an outage** tab adds a second layer: it lists every call where the agent scored zero on checking for a known outage, and each listed call shows the outage_known value the AI read from it. Several of those in one morning usually means the outage message is not reaching agents, or not reaching your website and phone line, where an AI assistant could have answered the caller before they ever reached the queue."
+    },
+    {
+      "h2": "How do you adapt it to your network and tools?",
+      "md": "- **Your own steps**: replace the router-light and restart rules with your own fault script. Keep each rule to one thing the AI can hear on the call.\n- **Remote line tests**: if your agents can run a line test from their screen, add \"Runs a line test before booking an engineer\" to the broadband category and \"Line test\" stays in steps_tried.\n- **Engineer charges**: if you never charge for visits, change the pass criteria of \"Books an engineer\" to the date, window and access only.\n- **Repeat window**: 30 days in What it covers is a starting point; match it to how your fault system defines a repeat.\n- **TV and bundles**: add a category \"TV service\" for set-top box and app problems, Only on calls it applies to.\n- **Outcome success**: some operators do not count \"Waiting for outage fix\" as a success. Untick it if you want outage calls to pull the rate down and show the cost of incidents.\n- **Language**: report language is set per department under Processing, in any of 30 languages."
+    },
+    {
+      "h2": "What does a scored support call show, and what can follow?",
+      "md": "Each call shows the transcript, sentiment, the result of every rule that applied with quotes, a conclusion and suggestions, plus the Fault result and call data. **Reports → Progress** shows how calls ended and **Why calls were not** a success by reason; **Reports → Rules** shows which steps are weakest across the desk; the **Staff** list shows who scores under 60.\n\nTwo workflow templates fit this desk. **Call summary on the contact** writes a short summary of each transcribed call on the customer's contact and creates a task on the day a callback was promised, so the next agent sees what was already tried. **Coaching after a low-scoring call** makes a review task when a call scores under 60 or fails a rule you name; change its \"Greeting\" rule to \"Checks for a known outage first\"."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "In Voice QA → Departments → Add Department, name it Technical support and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Enter the General rules",
+      "text": "In Scoring → Rules → General, add the four rules with New Rule, each with its pass criteria, type and points."
+    },
+    {
+      "name": "Add the three fault categories",
+      "text": "Use Add Category for Home broadband or landline, Mobile signal or device and Repeat fault. Paste each What it covers line, choose Only on calls it applies to, and add the rules."
+    },
+    {
+      "name": "Set the Fault result and call data",
+      "text": "In Scoring → Outcome, turn on Count an outcome on each call, add the five choices, tick the three successes and add the reasons. In Call data, add fault_type, repeat_contact, outage_known and steps_tried with New detail."
+    },
+    {
+      "name": "Add the Needs attention tabs",
+      "text": "In Scoring → Needs attention, create the three tabs with their conditions; turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Turn on scoring and test",
+      "text": "In Processing, switch on Score new calls and Transcribe new calls. Connect your phone system through a Custom integration, or upload five recent support calls under Calls to compare the scores with your own judgement.",
+      "screen": "media/screens/voiceqa-calls-list.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a short call about a known outage score badly because no troubleshooting happened?",
+      "a": "No. The broadband and mobile categories are scored only on calls they apply to. A call where the agent checked the outage, explained it and gave a reference can pass every rule that applied."
+    },
+    {
+      "q": "How does the AI know the fault is a repeat?",
+      "a": "From what is said on the call: the customer mentioning an earlier call, or the agent reading the fault history aloud. Describe this in the category's What it covers."
+    },
+    {
+      "q": "Can we score chat support with this?",
+      "a": "Voice QA scores calls. For web chat, the assistant's Analytics page shows satisfaction, sentiment and the answers that need improvement."
+    },
+    {
+      "q": "Why is the SIM rule in a support scorecard?",
+      "a": "Because \"my SIM is broken, send a new one\" often starts as a support call. The rule makes sure it goes through the same verification as any other SIM change."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/telecom/call-scoring/",
+    "/templates/voice-qa-scorecard/telecom-retention-calls/",
+    "/industries/telecom/ai-receptionist/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/blog/what-is-speech-analytics/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/voiceqa-calls-list.png",
+    "media/screens/voiceqa-call-evaluation.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Add Category; What it covers; Only on calls it applies to",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; One of a list, Yes or no, Several from a list",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs by a rule's points / call data; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; FEAT: reports in 30 languages",
+    "FE locales/en/voiceqa-integration.json new.choices.custom.*: Custom integration; screen voiceqa-upload.png",
+    "FE locales/en/voiceqa-reports.json missed.*, progress.*: Why calls were not <outcome>; Rules; Staff Scoring under 60",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts; coaching-after-low-scoring-call.template.ts (change rule Greeting)",
+    "FEAT: Analytics satisfaction, sentiment, needs-improvement"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,277 @@
+{
+  "set": "vs",
+  "slug": "n8n-vs-make",
+  "title": "n8n vs Make: two visual builders, two ways to run them",
+  "description": "n8n vs Make (formerly Integromat) on their own docs: hosting, data region, branching, code, AI agents, MCP and governance, and who should pick which.",
+  "h1": "n8n vs Make: the same canvas idea, very different ownership",
+  "target_phrase": "n8n vs make",
+  "answer": "n8n and Make both build automations on a visual canvas. Choose n8n if you want to host it yourself, add JavaScript or Python in a Code node and keep workflows in Git. Choose Make if you want a managed service with 3,000+ native apps, routers and iterators, AI agents with a visible Reasoning panel, and a US or EU data centre picked per organisation.",
+  "takeaways": [
+    "Both are canvas builders; the split is self-hosted and code-friendly (n8n) against managed and module-rich (Make), as both vendors describe themselves on 10 December 2026.",
+    "Make's Router and Iterator have n8n counterparts in the Switch node and its item handling; n8n adds a Code node and workflows stored as JSON.",
+    "For data location, n8n runs wherever you deploy it; Make lets each organisation choose a US or EU data centre, fixed once created.",
+    "If the canvas you need is mostly about customer chats, calls and leads, FineGuide adds a customer-side workflow builder and a managed n8n."
+  ],
+  "sections": [
+    {
+      "h2": "Are n8n and Make basically the same kind of tool?",
+      "md": "On the screen, they look like cousins: nodes or modules on a canvas, lines between them, a run you can inspect step by step. Under the surface they come from different traditions.\n\n**Make** grew out of Integromat. Its own page on the change (make.com, read 10 December 2026) says Integromat \"evolves to Make—a new brand identity and a new platform\". Today make.com describes a place to \"build and manage AI agents and automations in one visual landscape\", with 3,000+ native apps, used by 500,000+ teams. It is a service you sign up to.\n\n**n8n** speaks first to developers. As of 10 December 2026, n8n.io points you to \"the source code on GitHub, or the hosted version\", lists 213.5k GitHub stars, and offers an on-prem or Docker deployment so that data stays in your own environment. It is software you can run, with a managed cloud if you prefer.\n\nIf you mostly care about the canvas, you will be fine with either. If you care about who runs it, where the data goes, and how much code you want to write, the two diverge quickly."
+    },
+    {
+      "h2": "Where does each one run, and where is the data processed?",
+      "md": "**Make** (help.make.com, read 10 December 2026) is hosted by Make. When you create an organisation you select its data centre, the **United States** or the **European Union**, and that region stores and processes the organisation's data. The choice is permanent for that organisation. For AI, Make's help center explains that its built-in AI provider shows, model by model, which physical region processes a request, and that if you connect your own AI provider account, the region depends on your settings there.\n\n**n8n** (docs.n8n.io, read 10 December 2026) can run in three ways: n8n Cloud, where n8n handles hosting, updates and scaling; self-hosted with Docker Compose or other methods; or fully on-prem. When you self-host, the data region is simply wherever your server is, and so is the responsibility for keeping it running. The self-hosted community edition is covered by the Sustainable Use License, which permits running your business on it and building workflows for clients on your own instance.\n\nFor a company in the EU, both can keep data in Europe: Make by choosing the EU data centre, n8n by running on European infrastructure you control."
+    },
+    {
+      "h2": "How do branching, loops and stored data compare?",
+      "md": "Most real automations need three things: split the flow, repeat a step for each item, and remember something between runs.\n\n- **Splitting.** In Make, a **Router** \"allows you to branch the scenario flow into several chains of modules\", each with its own condition (Make Help Center, read 10 December 2026). In n8n, the **Switch** node routes a workflow conditionally and, unlike the simpler If node, \"supports multiple output routes\" (docs.n8n.io, read 10 December 2026).\n- **Repeating.** Make uses an **Iterator**, which turns an array into separate bundles so each item passes through the following modules, paired with the Array Aggregator. In n8n, per-item logic can be written in the Code node, in JavaScript or Python.\n- **Remembering.** Make has built-in **data stores**, a small database inside your account. An n8n workflow can write to a database or app of your choice through its integrations or the HTTP Request node, and on a self-hosted install that can be one you already run.\n\nOne practical difference: n8n saves each workflow as **JSON** that you can export, import, paste between instances or move through its API, which makes it easy to keep workflows in a repository."
+    },
+    {
+      "h2": "Which is friendlier to developers?",
+      "md": "n8n, by design. Its docs (read 10 December 2026) list the Code node for JavaScript or Python, JavaScript in expressions with built-in methods and variables, the HTTP Request node for any API, and custom nodes you can build, install on your instance and publish to npm. On Business and Enterprise editions, n8n links instances to a Git repository so environments map to branches. The home page lists SAML SSO, LDAP, encrypted secret stores, version control and role-based permissions.\n\nMake aims at people who would rather not write code but still want power. Its home page (read 10 December 2026) promises to \"build, test, debug and run in one visual environment\", with organisation-level role-based access, audit logs and real-time analytics across every automation, plus SSO and encryption in transit and at rest. It lists GDPR, SOC 2 Type II and SOC 3.\n\nIn a team where an engineer will own the automations, n8n's model feels natural. In a team where operations or marketing will own them, Make's modules and managed hosting usually fit better."
+    },
+    {
+      "h2": "How do their AI agents differ?",
+      "md": "**Make AI Agents** (make.com and help.make.com, read 10 December 2026) live on the scenario canvas. Their tools are modules, scenarios, MCP server tools and other agents; files stored in the agent's memory give it task context; and the **Reasoning panel** shows the agent's step-by-step thinking directly on the canvas. Make says agents can trigger real workflows with access to 3,500+ integrations. The new agent app is in open beta.\n\n**n8n agents** (n8n.io and docs.n8n.io, read 10 December 2026) are built from components: models from OpenAI, Anthropic or Google, tools, memory and vector databases, with several models combined in one workflow if you like. You can describe the agent to n8n's AI Assistant or build it by hand, decide which actions need a human, and add guardrails and evaluations. The Chat Trigger node gives the agent a chat window, either n8n's hosted chat or one you build.\n\nMake optimises for seeing what the agent did; n8n for controlling how it is built and tested."
+    },
+    {
+      "h2": "How do n8n and Make connect to Claude, ChatGPT and other AI clients?",
+      "md": "**Make's MCP server** (help.make.com, read 10 December 2026) lets clients such as Claude and ChatGPT access the tools and resources in your Make account and act for you, for example running scenarios, checking data stores or inviting members. The home page frames it as building and running automations from Claude, ChatGPT or Gemini.\n\n**n8n** (docs.n8n.io, read 10 December 2026) offers the server side through the **MCP Server Trigger** node, which lets n8n act as an MCP server so that clients can call the tools and workflows you expose. Its agents can also be MCP clients, connecting to an MCP registry server in one click.\n\nIf your goal is \"let our AI assistant press the buttons we already built\", both work; n8n adds the option of keeping that server inside your own network."
+    },
+    {
+      "h2": "A third option: a canvas built around customer conversations",
+      "md": "Plenty of n8n workflows and Make scenarios start with a webhook from a chat widget, a contact form or a phone system, then spend their nodes on enriching the contact, creating a CRM record, alerting sales and sending a follow-up. **FineGuide** puts that whole chain in one product.\n\nIts AI assistants hold the conversation itself, on the website chat, WhatsApp Business, Telegram, Instagram, Messenger, Slack, Discord, email and phone calls, and save the lead, with custom fields, to FineGuide's own CRM. Its visual workflow builder is then triggered by what happened: a chat opened or resolved, information collected, a contact created from a chat, an email received, a call received, transcribed or scored by Voice QA, a record changed, a schedule or an incoming webhook. Branching uses if/else and split, repetition uses for-each, and AI steps classify, summarise or extract from the conversation.\n\nAnd you keep the canvas you know for everything else: FineGuide runs a managed n8n or connects your own, and an imported n8n workflow can become an action the assistant calls mid-conversation. For teams who chose n8n for self-hosting, FineGuide itself is available on-premise under an Enterprise contract. See [Business automation](/business-automation/) and [pricing](https://fineguide.ai/pricing/)."
+    },
+    {
+      "h2": "Which should you pick?",
+      "md": "- **If your security policy says automation runs on your own servers**, pick **n8n**, self-hosted or on-prem.\n- **If you want a managed canvas and your team is not technical**, pick **Make**.\n- **If you need EU data residency without running anything yourself**, pick **Make** with the EU data centre.\n- **If an engineer will own the automations and wants Git, code review and custom nodes**, pick **n8n**.\n- **If you want to watch every decision an AI agent makes on the canvas**, pick **Make AI Agents**; if you want guardrails and evaluations you configure yourself, pick **n8n**.\n- **If most flows begin with a customer chat, call, email or lead**, pick **FineGuide**, and keep n8n inside it, managed or your own, for the rest."
+    }
+  ],
+  "table": {
+    "caption": "n8n vs Make, with FineGuide as a third option (vendor pages read 10 December 2026)",
+    "columns": [
+      "Capability",
+      "n8n",
+      "Make",
+      "FineGuide"
+    ],
+    "rows": [
+      [
+        "Hosting",
+        "Self-hosted (Docker, on-prem) or n8n Cloud",
+        "Hosted by Make",
+        "FineGuide cloud, or on-premise under an Enterprise contract"
+      ],
+      [
+        "Data location",
+        "Wherever you deploy it",
+        "US or EU data centre, chosen per organisation",
+        "FineGuide cloud or your own servers (Enterprise)"
+      ],
+      [
+        "App connections",
+        "500+ native integrations; HTTP Request node",
+        "3,000+ native apps",
+        "Own channels and CRM; other apps through managed or own n8n"
+      ],
+      [
+        "Branching",
+        "Switch and If nodes",
+        "Router",
+        "If/else and split"
+      ],
+      [
+        "Per-item processing",
+        "Code node (JavaScript or Python)",
+        "Iterator and Array Aggregator",
+        "For-each"
+      ],
+      [
+        "Code",
+        "JavaScript or Python Code node; custom nodes on npm",
+        "Not compared here",
+        "HTTP request step; actions from cURL or an n8n workflow"
+      ],
+      [
+        "Stored data",
+        "Your own database or apps",
+        "Data stores",
+        "CRM records with custom fields"
+      ],
+      [
+        "AI agents",
+        "Models, tools, memory, vector databases, guardrails, evaluations",
+        "AI Agents on the canvas with a Reasoning panel (open beta)",
+        "AI assistants on chat, email and phone; AI classify, summarise, extract"
+      ],
+      [
+        "MCP",
+        "MCP Server Trigger; agents as MCP clients",
+        "Make MCP server for Claude, ChatGPT",
+        "MCP server for ChatGPT, Claude, Cursor and others"
+      ],
+      [
+        "Version control",
+        "Workflows as JSON; Git-based environments",
+        "Not compared here",
+        "Publish, copy and test workflows"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Is n8n or Make easier for a non-technical team?",
+      "a": "Make is built for that case: a managed service where you work with modules on a canvas and never touch a server. n8n Cloud also removes hosting, but n8n's strongest features, such as the Code node and Git environments, assume someone technical."
+    },
+    {
+      "q": "Can I keep my automation data in Europe with n8n or Make?",
+      "a": "Yes, with either. A Make organisation can choose the European Union data centre when it is created, and the region cannot be changed later (Make Help Center, read 10 December 2026). With n8n, you self-host on European infrastructure you control."
+    },
+    {
+      "q": "Which has better AI agents, n8n or Make?",
+      "a": "They emphasise different things. Make AI Agents show every decision in a Reasoning panel on the canvas and use scenarios and MCP tools as tools. n8n agents are assembled from models, tools, memory and vector databases, with human approvals, guardrails and evaluations."
+    },
+    {
+      "q": "Can I move a Make scenario to n8n?",
+      "a": "You rebuild it. Routers become Switch nodes, iterator logic moves into a Code node, and data stores become a database or app. Once built, the n8n workflow is a JSON file you can keep in Git."
+    },
+    {
+      "q": "Does FineGuide work with n8n or with Make?",
+      "a": "FineGuide connects to n8n directly, as a managed instance it runs for you or your own. Any other tool, Make included, can send data into a FineGuide workflow through its incoming webhook, and FineGuide's outgoing webhooks can start a scenario or workflow."
+    }
+  ],
+  "related": [
+    "/business-automation/",
+    "/automations/",
+    "/blog/how-to-train-your-ai-assistants-to-trigger-n8n-workflows/",
+    "/blog/zapier-make-n8n-alternative-ai-workflows/",
+    "/compare/zapier-make/",
+    "/best/ai-business-automation-platforms/"
+  ],
+  "sources": [
+    {
+      "url": "https://n8n.io/",
+      "title": "n8n: home page",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/hosting/",
+      "title": "n8n Docs: Hosting n8n",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/choose-n8n/",
+      "title": "n8n Docs: Choose n8n Cloud or self-hosted",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/n8n-community-license/community-license/license-faq/",
+      "title": "n8n Docs: Community license (Sustainable Use License) FAQ",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.switch/",
+      "title": "n8n Docs: Switch node",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/code/",
+      "title": "n8n Docs: Code in n8n",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/workflows/export-import/",
+      "title": "n8n Docs: Export and import workflows",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/administer/use-source-control-and-environments/",
+      "title": "n8n Docs: Source control and environments",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/advanced-ai/",
+      "title": "n8n Docs: Advanced AI",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://n8n.io/ai-agents/",
+      "title": "n8n: AI agents",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.chattrigger/",
+      "title": "n8n Docs: Chat Trigger node",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcptrigger/",
+      "title": "n8n Docs: MCP Server Trigger node",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.make.com/integromat-shutdown",
+      "title": "Make: Integromat evolves to Make",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.make.com/en",
+      "title": "Make: platform overview",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://help.make.com/organizations",
+      "title": "Make Help Center: Organizations (data center location)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://help.make.com/ai-providers-and-data-zones-in-make",
+      "title": "Make Help Center: AI providers and data zones in Make",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://help.make.com/router",
+      "title": "Make Help Center: Router",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://help.make.com/iterator",
+      "title": "Make Help Center: Iterator",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://help.make.com/data-stores",
+      "title": "Make Help Center: Data stores",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.make.com/en/ai-agents",
+      "title": "Make: AI Agents",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://help.make.com/introduction-to-make-ai-agent-new",
+      "title": "Make Help Center: Introduction to Make AI Agent (New)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://help.make.com/make-mcp-server",
+      "title": "Make Help Center: Make MCP server",
+      "read": "2026-12-10"
+    }
+  ],
+  "facts_from_code": [
+    "fineguide-facts-2026-12-10.md: 'WhatsApp Business, Telegram (as a bot, or as a Telegram user account), Instagram (DMs and comments), Facebook (Messenger, page comments and lead forms), Slack, Discord.'",
+    "fineguide-facts-2026-12-10.md: 'Automatic lead capture: the assistant collects name, email and phone in the chat and saves the lead in the CRM; it fills custom fields (variables) too.'",
+    "fineguide-facts-2026-12-10.md: 'A visual workflow builder. Triggers: new chat, chat resolved, information collected, contact created from a chat, record changed, schedule, incoming webhook, call received / transcribed / evaluated, email received, support request.'",
+    "fineguide-facts-2026-12-10.md: 'Steps: AI classify / summarise / extract, create a task, add a comment, find a contact or records, add or remove tags, move a deal to a pipeline stage, send an email, notify, HTTP request; logic: if/else, for-each, wait, split. A gallery of ready templates.'",
+    "fineguide-facts-2026-12-10.md: 'Voice QA: AI scores every call against your own rules, per department — transcripts, sentiment, cases, staff coaching, statistics and reports.'",
+    "fineguide-facts-2026-12-10.md: 'n8n: a managed n8n, or connect your own — its hundreds of integrations become yours.'",
+    "fineguide-facts-2026-12-10.md: 'Assistant actions built from a pasted cURL command or an imported n8n workflow, with stored secrets and a test panel.'",
+    "fineguide-facts-2026-12-10.md: 'Outgoing webhooks on messages, tickets, ratings, chats opened/closed, leads, variables, lead forms, deliveries.'",
+    "BRIEF.md / src/data/compare.ts FINEGUIDE_FACTS: 'on-premise deployment under an Enterprise contract'",
+    "fineguide-facts-2026-12-10.md: 'MCP server ...: connect ChatGPT, Claude, Cursor, VS Code with GitHub Copilot, Windsurf or any remote-MCP client; sign in with your FineGuide account (OAuth); ... it acts with your own role and permissions; you can connect it read-only'",
+    "fineguide-facts-2026-12-10.md: 'Contacts, companies, deals and tasks, each with a timeline, files, and the chats and calls linked to it.'"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

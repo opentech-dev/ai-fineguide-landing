@@ -1,0 +1,162 @@
+{
+  "set": "industries",
+  "slug": "hotels/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Hotels: Phone Reservations and Guests",
+  "description": "How an AI receptionist answers a hotel's phone: rates and policies from your facts, booking requests as callback tasks, guests put through to the desk.",
+  "h1": "AI receptionist for hotels",
+  "target_phrase": "ai receptionist for hotels",
+  "answer": "An AI receptionist for a hotel picks up the main line and the reservations number in the caller's language. It answers check-in times, parking, pets, breakfast, cancellation terms and the rates you load, takes booking requests as callback tasks for reservations, and puts in-house guests, complaints and group enquiries through to your front desk number, or takes a callback request when the desk is busy.",
+  "takeaways": [
+    "Rates and availability on calls come only from the facts you load; each booking request becomes a callback task with dates, guests and room type.",
+    "Number Routing sends the reservations line and the main line to the assistant you choose, each with its own instructions.",
+    "In-house guests with a problem, complaints and group enquiries are transferred to the front desk number.",
+    "Reservations callbacks are scored in Voice QA so every returned call ends with a clear offer."
+  ],
+  "sections": [
+    {
+      "h2": "What do callers ask when they phone a hotel?",
+      "md": "A hotel phone rings for three kinds of people: guests who have not booked yet, guests who have booked and are on their way, and guests who are already in the building. Over a typical week the front desk hears questions like these:\n\n- \"Do you have a double room for the 14th and 15th, and what's the rate?\"\n- \"Is breakfast included, or is it extra?\"\n- \"We land at 7 in the morning. Can we check in early, or leave our bags?\"\n- \"Is there parking at the hotel, and do I need to book a space?\"\n- \"Can we bring our dog? He's small.\"\n- \"What's the latest I can cancel without paying?\"\n- \"Do you have a room with a roll-in shower?\"\n- \"I booked through a booking website. Can you add a cot to my reservation?\"\n- \"We're 25 people coming for a wedding in June. Can you hold rooms for us?\"\n- \"I'm in room 312 and the air conditioning isn't working.\"\n- \"I think I left my charger in the room this morning.\"\n- \"Can I get an invoice with my company's details on it?\"\n\nThe first seven are about facts the hotel already knows and repeats all day. The rest need someone with access to the property management system, the room, or the sales calendar. That split decides how you set up the assistant."
+    },
+    {
+      "h2": "Which calls does the assistant handle, and which reach the front desk?",
+      "md": "**It answers** from the facts you load under **Learning Context**: check-in and check-out times, early check-in and luggage storage, parking (on site or nearby, height limits for vans), pet rules and fees, breakfast hours, what the cancellation terms are for each rate type, airport transfers, accessibility features, and how to get there. Add your website under **Websites** and upload the fact sheet you give tour operators under **Documents**; both are kept in the assistant's learning context.\n\n**Booking requests become callback tasks.** On a phone call the assistant takes the dates, the number of adults and children, the room type and the caller's name and number, and the request lands as a callback task in your CRM. Reservations confirms the room in your booking system and calls back. On the website chat and WhatsApp, the same assistant can check availability itself through an assistant action when your booking engine has an API.\n\n**Some calls go straight to a person.** Write them into **Voice → Call settings → Instructions for calls**, which replace the Persona instructions while the assistant is on a call:\n\n> You answer the phone for [Hotel name]. Give rates only from the rate facts you have learned, say what is included and which fees are added, and never promise that a room is free. Take booking requests as a callback request. Transfer the caller to the team if they are a guest staying with us now and something is wrong in their room, if they want to complain, if they ask about a charge on their card, or if they want ten rooms or more. Never take card numbers on the call.\n\nOn the Voice page, choose **Transfer the call to your team**, enter the front desk as the **Team number** with its country code, and pick **When**: **Any time the assistant answers** for a desk staffed day and night, or **Only during team hours** for a small property where the desk closes at 23:00. Tick **Also take callback requests**, so a call outside team hours still ends with a task instead of a dead end."
+    },
+    {
+      "h2": "Can the assistant quote room rates and availability on the phone?",
+      "md": "It can quote the rates you load, the way you want them said. Load them as facts, not as a live price: \"Our standard double starts at [rate] per night in low season and [rate] in high season, breakfast [included / extra at [amount]], plus city tax of [amount] per person per night.\" Rates that change daily stay in your booking engine; the assistant takes the request and reservations calls back with the real number.\n\nWrite every mandatory fee into the same answer as the room rate. In the United States, the FTC's Rule on Unfair or Deceptive Fees covers short-term lodging, including hotels, motels and inns. It requires the total price to be disclosed whenever a price is offered, and its definition of a clear disclosure includes ones made by telephone, which must be delivered at a volume, speed and cadence ordinary consumers can easily hear and understand (16 CFR Part 464, read 10 December 2026). Government charges may be left out of the total, but the rest of a resort or service fee belongs in the number the caller hears. Check the equivalent rules in your own country and phrase your rate answers to match."
+    },
+    {
+      "h2": "How do you set up the Voice page and phone numbers for a hotel?",
+      "md": "Most hotels have at least two numbers: the main line printed on the website and a reservations number given to travel agents and repeat guests. In **Telephony → Number Routing**, each number goes to the assistant you choose, so you can run one assistant with a reservations script and another for general calls, or send both to the same one.\n\nThen, on **Assistants → (your assistant) → Voice**:\n\n1. **Answer voice calls**: on. **Phone numbers** lists the numbers routed to this assistant.\n2. **Voice and language**: add every language your guests speak. It answers in the language the caller speaks, and AI phone calls work in 14 languages, which helps a city hotel whose callers switch between English, Spanish, German and Chinese in one morning.\n3. **Greet returning callers by name**: on. It works when the caller's number is saved in Contacts, so a repeat guest hears their own name.\n4. **Greeting**: \"Good evening, [Hotel name]. I can help with bookings and anything about your stay. If you're a guest in the hotel now, tell me your room number.\"\n5. **Answering hours**: **Always** suits most hotels. A property that wants people on the phone in the day can choose **On a schedule**, and pick **Outside these hours**: **Play a message, then take a callback request**, or **Forward to another number** such as the night manager's mobile.\n6. **Longest call**: long enough to take a booking request, short enough that a forgotten line ends.\n\nThe line comes from your existing provider: calls arrive over Twilio or your own SIP trunk, so the hotel keeps its numbers."
+    },
+    {
+      "h2": "How should the assistant handle accessible-room requests?",
+      "md": "Callers who need an accessible room need detail, not reassurance. Load one fact per accessible room type: door widths, roll-in shower or tub with grab bars, bed height, visual alarms, step-free routes to the restaurant and the pool, distance from the parking space to the entrance.\n\nIn the United States, the Department of Justice rule on reservations made by places of lodging applies to reservations taken by any means, including by telephone. Among other things, it requires a hotel to let people with disabilities reserve accessible rooms during the same hours and in the same manner as other guests, and to identify and describe accessible features in enough detail for a person to judge independently whether a room meets their needs (28 CFR 36.302(e), read 10 December 2026). The rule also asks for a requested accessible room to be blocked and held for that guest, which is a job for reservations: so make \"accessible room\" a reason the assistant always passes to a person, with the guest's needs written into the callback task. Outside the United States, check your own country's equivalent."
+    },
+    {
+      "h2": "Which questions and answers should you load for the phone line?",
+      "md": "Spoken answers should be short enough to remember. Add them under **Learning Context → Questions and answers** with **Add a question**; the assistant gives these exact answers when a caller asks in their own words. Replace every [bracket].\n\n1. **Q:** Can I check in early? **A:** Check-in is from [15:00]. If your room is ready earlier we'll give it to you, and early check-in from [10:00] can be booked for [amount]. You can always leave your bags with us.\n2. **Q:** Do you have parking? **A:** [We have [number] spaces behind the hotel at [amount] a night, first come first served / There's a public car park [200 m] away on [street]]. The height limit is [2.1 m].\n3. **Q:** Can I bring my dog? **A:** [Dogs up to [weight] are welcome in [room types] for [amount] a night / We can only accept assistance dogs].\n4. **Q:** What time is breakfast? **A:** [7:00 to 10:30] on weekdays and [7:30 to 11:00] at weekends, in [restaurant name].\n5. **Q:** How do I get to you from the airport? **A:** [Train to [station], then [10] minutes on foot / We can book a transfer for [amount] each way].\n6. **Q:** Can you add a cot or an extra bed? **A:** Cots are free on request. An extra bed is possible in [room types] for [amount] a night. I'll pass the request to reservations to add it to your booking.\n7. **Q:** I booked through a booking website. Can I change the dates with you? **A:** Changes to bookings made on another website usually have to go through that website. Reservations can check yours; I'll take your booking reference.\n8. **Q:** Do you have meeting rooms? **A:** Yes, [number] rooms for up to [number] people. Our events team will call you back with a proposal.\n\nThe [hotel assistant starter](/templates/assistant-starter/hotel/) has a fuller set for chat and phone, with persona text, session variables and handover reasons."
+    },
+    {
+      "h2": "How should your reservations team's callbacks be scored?",
+      "md": "Every booking request the assistant takes becomes a call your reservations agent returns. Those calls decide whether the request turns into a stay. In **Voice QA → Departments**, add a department named Reservations with **Weighted Scoring**, then open **Scoring → Rules** and create a category \"Callbacks on booking requests\". Set it to **Only on calls it applies to** and write in \"What it covers\" that this is an outgoing call returning a booking request. A rule that does not apply is left out of the score, never counted as zero. The table below gives example rules.\n\nAdd an **Outcome** named \"Reservation made\", answered **Yes or No**, with reasons for a No such as Rate too high, Dates not available, Booked elsewhere and Will decide later. Two **Call data** details make the reports useful: \"Room nights\" (Number) and \"Booking channel offered\" (One of a list: Direct link, Phone booking, Travel agent). The complete scorecard for incoming reservation calls is the [hotel reservations scorecard](/templates/voice-qa-scorecard/hotel-reservations/)."
+    },
+    {
+      "h2": "What does a workflow for group enquiries look like?",
+      "md": "Group and event requests are worth more than any single booking and go stale fastest. Build this in **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A task; **Fire when the record is created**)\n- → **If / else**: the task's notes mention \"group\", \"wedding\", \"conference\" or ten rooms or more\n- → yes: **Create deal** for the group, linked to the caller → **Notify** the sales manager with the dates and room count\n- → no: leave the task on the reservations board\n\nFor recorded calls, the ready-made template **Call summary on the contact** (Workflows → Templates → Use this template) runs on call transcribed: it writes an 80-word summary on the guest's contact and creates a task on the day a callback was promised. Open **Tests** before turning either on; a test runs the steps on a real record without writing anything."
+    },
+    {
+      "h2": "Which numbers show the receptionist is working?",
+      "md": "- **Booking requests taken per day, and how many reservations closed the same day**: **CRM → Tasks**, filtered to callback tasks.\n- **Reservation made on callbacks**: the Outcome in **Voice QA → Reports → Progress**, with \"Why calls were not Reservation made\" for the reasons.\n- **The weakest rule for the reservations team**: **Voice QA → Reports → Rules**.\n- **What callers wanted**: intents and sentiment on the assistant's **Analytics** page. A rise in parking or early check-in questions is a sign your confirmation email leaves them out.\n- **Transfers that reached the desk**: compare transferred calls with the in-house problems logged by the front desk."
+    },
+    {
+      "h2": "What does one night look like with an AI receptionist? An example",
+      "md": "An illustration for a 90-room city hotel with one night receptionist, not measured data:\n\n- **22:00–23:30**: 11 calls. Six are about parking and breakfast and are answered outright. Three are booking requests for next weekend; each becomes a callback task with dates, guests and room type. Two are guests in the hotel, one about noise from the next room; both are put through to the desk.\n- **01:40**: a caller asks whether the hotel has a room with a roll-in shower for Friday. The assistant describes the accessible room from the loaded facts and creates a callback task with the guest's needs for reservations.\n- **06:30–08:00**: 9 calls, mostly early check-in and luggage questions from guests whose flights land early. One caller wants 18 rooms for a company offsite; the workflow creates a group deal and notifies the sales manager.\n- **09:00**: reservations opens **CRM → Tasks**, works through the overnight requests and returns each call. The next morning Voice QA has scored those callbacks; one agent did not state the cancellation terms, and the coaching note reaches them under **My calls**."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for reservations callbacks (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the request",
+        "Says why they are calling back: the dates and room type the guest asked about",
+        "10"
+      ],
+      [
+        "Confirms the stay details",
+        "Checks arrival date, nights, adults, children and room type before quoting",
+        "15"
+      ],
+      [
+        "Quotes the total price",
+        "States the nightly rate with every mandatory fee and tax, and whether breakfast is included",
+        "25"
+      ],
+      [
+        "States the cancellation terms",
+        "Says until when the guest can cancel free of charge on the rate offered",
+        "20"
+      ],
+      [
+        "Offers an alternative",
+        "When the first choice is not available, offers another room type or date",
+        "15"
+      ],
+      [
+        "Closes with a next step",
+        "Makes the booking, sends a booking link, or agrees a time to call back",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the AI receptionist book a room straight into our system?",
+      "a": "On calls it takes the booking request as a callback task and reservations confirms the room. In the website chat and on WhatsApp, an assistant action can check availability in your booking engine when it has an API, set up from a cURL command, through n8n or as a new action."
+    },
+    {
+      "q": "What happens when a guest in the hotel calls about a problem in their room?",
+      "a": "Your instructions for calls name in-house problems as a reason to transfer, so the call goes to the front desk number. Outside team hours the assistant takes a callback request with the room number."
+    },
+    {
+      "q": "Will repeat guests be recognised?",
+      "a": "Yes, when their number is saved in Contacts and Greet returning callers by name is on. The assistant greets them by name."
+    },
+    {
+      "q": "Can it answer guests in other languages?",
+      "a": "Yes. Add the languages on the Voice page. It answers in the language the caller speaks; AI phone calls work in 14 languages."
+    },
+    {
+      "q": "Can we keep our hotel phone numbers?",
+      "a": "Yes. Calls come in over your Twilio account or your SIP trunk, and Telephony → Number Routing decides which assistant answers each number."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/industries/hotels-travel/",
+    "/templates/assistant-starter/hotel/",
+    "/templates/voice-qa-scorecard/hotel-reservations/",
+    "/industries/hotels/whatsapp-assistant/",
+    "/blog/ai-customer-service-for-hotels-and-travel/",
+    "/blog/connect-ai-voice-agent-sip-pbx/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-464",
+      "title": "16 CFR Part 464 - Rule on Unfair or Deceptive Fees (eCFR)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-28/chapter-I/part-36/subpart-C/section-36.302",
+      "title": "28 CFR 36.302 - Modifications in policies, practices, or procedures (eCFR)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json page.*, numbers.*: Answer voice calls; Phone numbers assigned in Telephony",
+    "FE locales/en/agents-voice.json sound.*: Voice and language, Languages (answers in the language the caller speaks), Greeting, Greet returning callers by name when number saved in Contacts",
+    "FE locales/en/agents-voice.json answering.*: Always / On a schedule; Outside these hours: Play a message, then take a callback request / Let it ring / Forward to another number",
+    "FE locales/en/agents-voice.json handoff.*: Transfer the call to your team, Team number with country code, When: Any time the assistant answers / Only during team hours, Also take callback requests (task in your CRM)",
+    "FE locales/en/agents-voice.json callSettings.*: Instructions for calls used instead of Persona instructions; Longest call",
+    "FE locales/en/telephony.json routing.*: Number Routing; FEAT: calls over Twilio or SIP; AI phone calls in 14 languages",
+    "FE locales/en/agents-context.json: Learning Context Documents, Websites, Questions and answers (Add a question)",
+    "FE modules/agents/actions/ActionsPage.tsx: actions From a cURL command / Connect n8n / New action (chat channels, BRIEF section 0)",
+    "CLIN: API modules/voice/voice.service.ts createCallbackTask: callback task in the CRM",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*, callData.*: Weighted, Only on calls it applies to, Outcome Yes or No with reasons, Call data types",
+    "FE locales/en/workflows-elements.json: On a record changing (A task, Fire when the record is created), If / else, Create deal, Notify",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, Summarize 80 words, task on the promised day",
+    "API templates stickyNotes: Tests run steps on a real record without writing anything",
+    "FE locales/en/voiceqa-reports.json: Progress, Why calls were not <outcome>, Rules; FE voiceqa.json nav.myCalls; FEAT assistant Analytics intents and sentiment"
+  ],
+  "updated": "2026-12-10"
+}

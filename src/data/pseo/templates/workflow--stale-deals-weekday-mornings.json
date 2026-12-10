@@ -1,0 +1,120 @@
+{
+  "set": "templates",
+  "slug": "workflow/stale-deals-weekday-mornings",
+  "lang": "en",
+  "title": "Stale Deals Workflow Template: Weekday Morning Follow-Ups",
+  "description": "A FineGuide CRM workflow: at 9:00 on weekdays, every open deal stuck in its stage over 7 days with no open task gets a follow-up task for its owner.",
+  "h1": "Stale deals, weekday mornings: a follow-up workflow for your pipeline",
+  "target_phrase": "stale deals workflow",
+  "answer": "Stale deals, weekday mornings is a FineGuide CRM workflow template. At 9:00 Monday to Friday it finds every open deal that has sat in the same stage for more than 7 days with no open task. Each deal's owner gets a follow-up task due tomorrow, and the sales manager is told how many deals were found. On a morning with none, nobody is disturbed.",
+  "takeaways": [
+    "Runs on a schedule, 09:00 on weekdays, on the workflow's own time zone.",
+    "One Find records query decides which deals are stale: open, more than 7 days in the stage, no open task.",
+    "A For each loop makes one task per deal for the deal's own owner; at most 100 per morning.",
+    "The task it creates keeps the deal off the next morning's list until somebody finishes it."
+  ],
+  "sections": [
+    {
+      "h2": "What does the stale deals template contain?",
+      "md": "A schedule, one search, one loop, one notification. Here it is with the exact filter, task text and message.\n\n```text\nStale deals, weekday mornings                      Workflows → Templates\nNeeds: Workflows\n\nWHEN  On a schedule\n      Times: 09:00\n      Days:  Monday, Tuesday, Wednesday, Thursday, Friday\n      (read on the workflow's own time zone, set in Settings)\n\n1. Find records  \"Open deals stuck for more than 7 days, with no open task\"\n     Find: deals\n     Where: status        is      Open\n            entered stage before  7 days before now\n            open tasks    is empty\n   ├─ Found some\n   │    For each  \"For each stale deal\"\n   │      List: the deals found     Call each item: deal\n   │      Take at most this many records: 100\n   │      ├─ For each item\n   │      │    Create task  \"A follow-up task for the owner\"\n   │      │      Task:  Follow up on {{item.name}}\n   │      │      Notes: In {{item.stage.name}} since {{item.stageEnteredAt}},\n   │      │             worth {{item.value}}, with no open task on it.\n   │      │      Or a person from the run: the deal's owner\n   │      │      Due:   1 day after (tomorrow)\n   │      └─ After the loop\n   │           Notify  \"Tell the sales manager how many\"\n   │             Person from the run: the account owner\n   │             What it says: Stale deals this morning: {{nodes.find_stale.count}}.\n   │               Each has sat in its stage for more than 7 days with no open\n   │               task, and its owner now has a follow-up task due tomorrow.\n   └─ None → nothing (nobody is told on a morning with none)\n\nNotes on the canvas (\"Before you turn it on\")\n  • 7 days is what stale means here. Change it to yours.\n  • 9:00 on weekdays, in this workflow's time zone (About, Settings).\n    Change the time or the days.\n  • The sales manager is the account owner. Change it here.\n```"
+    },
+    {
+      "h2": "What counts as a stale deal?",
+      "md": "Three rules in **Find records**, all of which must hold:\n\n1. **Status is Open.** Won and lost deals are never chased.\n2. **It entered its current stage more than 7 days ago.** The clock restarts every time the deal moves, so a deal that went from Proposal to Negotiation yesterday is fresh again.\n3. **It has no open task.** If the owner already has a call booked or a reminder set, the deal is being looked after, even if it has not moved.\n\nThese filters are answered by the database in one query, so the workflow never has to step through your deals one by one. Archived deals are never returned.\n\nThe third rule has a neat side effect. The follow-up task the workflow makes is itself an open task, so the same deal does not appear again on Tuesday, Wednesday and Thursday. It comes back only after the owner closes the task and the deal still has not moved."
+    },
+    {
+      "h2": "Who gets what?",
+      "md": "Each stale deal produces one task, *Follow up on [deal name]*, assigned to the **deal's owner** and due the next day. Its notes give the facts a salesperson needs before picking up the phone: the stage, the date it entered that stage, and the deal value.\n\nAfter the loop, in the lane that runs once the list is finished, **Notify** tells the sales manager the count, for example *Stale deals this morning: 6*. The manager does not get six messages, and the owners do not get a report about other people's deals. When the search finds nothing, the run goes down **None** and stops: a message saying zero every weekday is one a person soon learns to ignore."
+    },
+    {
+      "h2": "What happens on a very busy morning?",
+      "md": "The loop takes at most 100 deals. If a morning finds more, for instance the first run after you import an old pipeline, the run stops for review before it creates the first task and says why. Nothing is half done. Clean up the pipeline, or raise the number under **Take at most this many records** (up to 500), and the next morning runs normally.\n\nThe schedule also skips cleanly. If the platform is restarting at 9:00 and the slot is missed by more than five minutes, it is skipped rather than fired late, so a burst of tasks never arrives at lunchtime."
+    },
+    {
+      "h2": "An example: an office furniture supplier",
+      "md": "As an illustration, take a company that fits out offices with desks, chairs and storage, with five salespeople and a pipeline of New, Survey booked, Proposal sent, Negotiation and Won. Proposals often sit for weeks while a client's facilities manager waits for budget sign-off.\n\nOn Monday at 9:00 the workflow finds four deals: three in Proposal sent since the previous month and one in Survey booked for nine days with no survey date set. Each salesperson finds *Follow up on [deal]* on their task list, due Tuesday, with the value in the notes so they know which call matters most. The sales director gets one line: *Stale deals this morning: 4.* By Wednesday two of the proposals have moved to Negotiation; the other two owners logged a call and set the next step."
+    },
+    {
+      "h2": "How do you adapt it to your sales cycle?",
+      "md": "- **A recruitment agency.** Candidates and clients cool off within days. Change 7 to 3 in the stage rule, and the task text to *Chase feedback on {{item.name}}*. Keep the daily run.\n- **A solar installer.** Deals sit legitimately in Installation scheduled for weeks. Add a fourth rule so only the early stages are swept, such as stage is Site survey or Quote sent, and use 14 days, since homeowners often wait for a second quote.\n- **A wedding venue.** Couples take time over a proposal, and the events team meets on Mondays and Wednesdays. Set Days to Monday and Wednesday only, stale to 10 days, and add *Ask whether they have chosen a date* to the notes.\n\nIn a larger team, add a second Notify after the loop so each team lead gets the count as well as the sales director."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Use the template",
+      "text": "In Workflows → Templates press Use this template on \"Stale deals, weekday mornings\".",
+      "screen": "media/screens/workflow-templates.png"
+    },
+    {
+      "name": "Set the clock",
+      "text": "Open Settings from the builder's More menu and set the time zone. On the trigger, change Times and Days if 9:00 on weekdays does not suit your team."
+    },
+    {
+      "name": "Define stale",
+      "text": "Open the Find records step and change 7 days to your number. Add rules such as a stage or a pipeline if only part of the pipeline should be swept."
+    },
+    {
+      "name": "Choose the manager",
+      "text": "In \"Tell the sales manager how many\", replace the account owner with your sales manager."
+    },
+    {
+      "name": "Test on your real deals",
+      "text": "Open Tests and press Run test. It runs now on your real deals and lists the tasks it would make, without making them.",
+      "screen": "media/screens/crm-deal-board.png"
+    },
+    {
+      "name": "Publish and turn it on",
+      "text": "Press Publish and set the status to Active. The first run happens at the next 9:00 weekday.",
+      "screen": "media/screens/crm-tasks-board.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What if a deal has no owner?",
+      "a": "The task is still created, unassigned, so it shows on the board for someone to take. Give every deal an owner to get the most from this template."
+    },
+    {
+      "q": "Does it move deals or change their stage?",
+      "a": "No. It only creates tasks and one notification. Moving the deal stays a salesperson's decision."
+    },
+    {
+      "q": "Can it run once a week instead?",
+      "a": "Yes. On the trigger, keep 09:00 under Times and pick only Monday under Days. Raise the stale threshold too, so a weekly sweep does not overlap with deals that are simply between meetings."
+    },
+    {
+      "q": "Will it create tasks on deals in every pipeline?",
+      "a": "The template searches all open deals. To sweep part of your sales process only, add a rule on the stage in Find records, or start the template twice with different stages and thresholds."
+    },
+    {
+      "q": "Where do I check what it did?",
+      "a": "Open the workflow's Runs. Each morning's run shows how many deals were found and each task it created, with the deal it was for."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/best/ai-crm/",
+    "/blog/what-is-an-ai-crm/",
+    "/templates/workflow/deal-won/",
+    "/templates/workflow/new-contact-follow-up/",
+    "/automations/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/templates/stale-deals-weekday-mornings.template.ts (origin/main, v5): name, description, sticky notes, trigger SCHEDULE 09:00 days 1-5, requiresModules workflows, find_many lead status OPEN / stageEnteredAt before 7 days / openTasks empty, for_each limit 100 (more stops for review before the first task), create_task title/notes/owner/due 1 day, notify count after the loop, None lane tells nobody",
+    "FE locales/en/workflows-elements.json triggers.schedule.* (Times, Days), forEach.* (List to loop over, Take at most this many records, Call each item), findMany.* (Find, Where)",
+    "FE locales/en/workflows-help.json manual.triggers.schedule.watch: workflow time zone, a slot missed by more than five minutes is skipped",
+    "FE locales/en/workflows-help.json manual.steps.forEach.watch: 100 unless changed, 500 at most; sections.building.body.afterLoop: After the loop runs once; sections.lanes.body.findRecords: filters answered by the database incl. open task",
+    "FE locales/en/workflows-help.json manual.steps.findMany.watch: never more than 500, never an archived record",
+    "FE locales/en/workflows-help.json manual.steps.createTask.watch: assignee read from the run (the deal's owner)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json templates.intro, templates.card.use / turnOn / turnOnHint: Use this template makes a draft that is off until turned on; Turn it on for ready templates",
+    "FE locales/en/workflows-help.json sections.templates.body.list: draft is the only copy, notes on the canvas say what to change, account owner stands in where a person is needed, templates listed only where the product exists",
+    "FE locales/en/workflows-builder-tools.json status.*: Draft / Active / Paused; more.settings: Settings (Description, Time zone, Steps per run)",
+    "FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.header.publish, builder.header.saveEnable",
+    "FE locales/en/workflows-tests.json editor.run.button Run test, editor.values.change Change values, editor.save.saveTest; FE locales/en/workflows-help.json sections.testing.*: a test writes nothing"
+  ],
+  "updated": "2026-12-10"
+}

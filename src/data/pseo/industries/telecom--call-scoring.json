@@ -1,0 +1,159 @@
+{
+  "set": "industries",
+  "slug": "telecom/call-scoring",
+  "lang": "en",
+  "title": "Telecom Call Scoring: QA for Billing, Support, Retention",
+  "description": "How telecom operators score every call with Voice QA: separate departments for billing, tech support and retention, identity checks, outcomes and coaching.",
+  "h1": "Call scoring for telecom operators",
+  "target_phrase": "telecom call scoring",
+  "answer": "Telecom call scoring means every contact-centre call is transcribed and scored against rules you write for each desk. In FineGuide's Voice QA each desk is a department with its own weighted rules, an outcome such as Resolved or Kept, call data such as the disputed amount, and Needs attention tabs that surface risky calls, for example a SIM change made without full verification.",
+  "takeaways": [
+    "Give each desk its own Voice QA department: billing, technical support, retention and account changes are judged differently.",
+    "Identity checks before SIM changes and number moves carry the most points and get their own Needs attention tab.",
+    "Outcomes such as Resolved on the call or Kept, with reasons, show why calls did not end well.",
+    "Call data picks out roaming disputes, outage calls and competitor names for reports and workflows.",
+    "Low scores turn into coaching tasks with the Coaching after a low-scoring call template."
+  ],
+  "sections": [
+    {
+      "h2": "Which telecom calls are worth scoring?",
+      "md": "All of them, because the risk is spread across every queue. A typical mobile or broadband operator hears these calls every day:\n\n- \"My bill is double this month. I was in Spain for a week, I thought roaming was included.\"\n- \"There's no signal at home since Sunday. Is there an outage in my area?\"\n- \"My broadband drops every evening around eight.\"\n- \"I lost my phone. Can you put my number on a new SIM today?\"\n- \"My contract ends next month. What can you do on price, or I'm leaving.\"\n- \"I want to move my number to another network.\"\n- \"You charged me an early termination fee I never agreed to.\"\n- \"I'm moving house. Can the broadband come with me, and when is the engineer?\"\n- \"Someone ordered a phone on my account. That wasn't me.\"\n- \"Why is there a charge for a premium-rate number I never called?\"\n\nA supervisor who listens to a handful of these per agent per month sees perhaps one or two percent of the traffic. Voice QA scores every recorded call against your own rules, so the call where an agent moved a number to a new SIM after one security question is found the same day, not at the end of the quarter."
+    },
+    {
+      "h2": "How should a telecom contact centre split its Voice QA departments?",
+      "md": "A department in Voice QA is a set of rules, an outcome, call data and Needs attention tabs. Billing calls, fault calls and retention calls succeed in different ways, so give each desk its own department under **Voice QA → Departments → Add Department**, with **Weighted Scoring** so that the rules that matter most carry the most points.\n\n| Department | What a good call looks like | Outcome to count |\n|---|---|---|\n| Billing and account | The charge is explained or corrected, the account holder is verified before changes | Resolved on the call (Yes or No) |\n| Technical support | Known outages are checked first, the fault is fixed or an engineer is booked | One of: Fixed, Engineer booked, Escalated, Not fixed |\n| Retention | The reason for leaving is understood, a fitting offer is made, a firm cancel request is respected | One of: Kept, Downgraded, Cancelled |\n| Sales and upgrades | Needs are asked, the total cost over the contract is said clearly | Order placed (Yes or No) |\n\nThe retention and technical support desks have ready scorecards: the [telecom retention call scorecard](/templates/voice-qa-scorecard/telecom-retention-calls/) and the [telecom technical support scorecard](/templates/voice-qa-scorecard/telecom-technical-support/). The example table on this page is for the billing and account desk, where disputes and account changes meet.\n\nInside a department, rules in **General** are scored on every call. Put situational rules in their own category set to **Only on calls it applies to**, with a \"What it covers\" line such as \"The caller asks for a new SIM, an eSIM or to move their number to a new device or provider\". A rule that does not apply is left out of the score, never counted as zero, so a plain balance enquiry is not marked down for skipping SIM rules."
+    },
+    {
+      "h2": "Why do identity checks before SIM changes carry the most points?",
+      "md": "Because a SIM swap done for the wrong person hands over the customer's calls, texts and the one-time codes their bank sends. In the United States, the FCC adopted rules in November 2023 that require wireless providers to authenticate a customer before moving their phone number to a new device or provider, and to notify customers immediately whenever a SIM change or port-out request is made on their account (FCC news release, 15 November 2023, read 10 December 2026). Other countries have their own rules; check what applies to you and write your own verification steps into the rule's pass criteria.\n\nIn the example table, \"Completes full verification before any SIM or number change\" is worth 25 of 100 points. Weight alone is not enough, so add a **Needs attention** tab, for example \"SIM change without full verification\": it lists any call where the SIM rule scored zero; the next step is \"Check the account today and contact the customer through a verified channel\". Turn on **Only quotes found in the transcript** so the tab shows what the agent actually said."
+    },
+    {
+      "h2": "Which call data should telecom departments pick out?",
+      "md": "Call data is what the AI reads from each call besides the score, and workflows can act on it. Useful details for operators:\n\n- **outage_related** (Yes or no): the caller's problem matches a known outage. A spike tells the network team before the ticket queue does.\n- **charge_disputed** (One of a list: Roaming, Premium-rate, Early termination fee, Out-of-bundle data, Device instalment, Other).\n- **adjustment_given** (Number): the goodwill bill adjustment the agent applied, 0 when none.\n- **competitor_named** (Text): the network the caller says they are moving to, empty when none.\n- **port_out_requested** (Yes or no): the caller asked to move their number away.\n\nOn the billing desk, add reasons under **When it is not a success** for the Resolved outcome: \"Needs investigation\", \"Customer disputes the policy\", \"Waiting for another team\", \"Caller not verified\". Reports then show **Why calls were not Resolved**, and clicking a reason lists its calls, lowest score first."
+    },
+    {
+      "h2": "How do calls reach Voice QA, and what should be left out?",
+      "md": "Calls come in through a **Custom integration** (any phone system with an HTTP API, started from a template and tried before saving), from the **Android recorder** app for field staff and shop managers, or by upload. Under the department's **Processing**, switch on **Score new calls** and **Transcribe new calls**. Under **Settings → Excluded numbers**, add internal lines, the network operations centre and engineer mobiles so internal calls are never scored.\n\nMany operators run multilingual queues. Rules can stay in one language while calls are in another; set **Processing → Report language** to the language your supervisors read. Reports can be written in 30 languages. Each scored call shows a transcript, sentiment, Pass, Partial or Fail on every rule that applied, quotes, a conclusion and suggestions, and the score also shows on the customer's CRM contact."
+    },
+    {
+      "h2": "Which workflows turn telecom scores into action?",
+      "md": "Start from **Workflows → Templates → Coaching after a low-scoring call**. It runs **On call evaluated**: when a call scores under 60 or fails the rule named \"Greeting\", it creates a task to review the call with the agent, due in 2 days, and notifies the QA lead. Before you turn it on, change \"Greeting\" to \"Completes full verification before any SIM or number change\", set 60 to your own threshold, and assign the task to your team leader instead of the account owner.\n\nA second workflow built from scratch watches money: **On call evaluated** → **If / else** on the call data adjustment_given above your desk's limit → **Notify** the billing manager with the call link. A third, the template **Call summary on the contact**, writes an 80-word summary on the customer's contact after each transcribed call and creates a task on the day a callback was promised, which suits fault calls where an engineer will ring back. Try each from **Tests** on a real call before switching it on; a test writes nothing."
+    },
+    {
+      "h2": "Which numbers should a telecom QA lead read each week?",
+      "md": "- **Average score and calls scored under 60** per department: **Voice QA → Reports → Progress**, with **Over time** and **What moved** against the period before.\n- **Resolved on the call rate** for billing and **Kept rate** for retention: **How calls ended**, then **Why calls were not …** for the reasons.\n- **Weakest rules** across the floor: **Reports → Rules** (Strongest rules / Weakest rules). If the verification rule is in the weakest three, retrain before anything else.\n- **Agents below the line**: the **Staff** list shows who is **Scoring under 60**; **Overview** shows staff by rule.\n- **Outage share**: the outage_related call data per day, compared with your network incident log.\n- **Negative tone**: the Progress chart's negative tone metric, which tends to rise in billing queues right after price changes."
+    },
+    {
+      "h2": "What does a week of scored calls look like for an operator?",
+      "md": "An illustration, not data from a real operator. A regional mobile and broadband provider, 40 agents, about 6,000 recorded calls a week:\n\n- **Monday**: a fibre cut in one town. outage_related jumps to a third of technical support calls by 11:00. The Technical support department's \"Checks for known outages first\" rule drops, because agents are troubleshooting routers before checking the outage map. The team leader posts a reminder at noon.\n- **Tuesday**: the \"SIM change without full verification\" tab lists two calls. One is a misread (the agent verified before the transcript started, after a transfer); the other is a real gap. The account is checked the same day.\n- **Wednesday**: Reports show \"Customer disputes the policy\" as the top reason billing calls were not resolved, almost all about roaming. The billing lead adds a clearer roaming explanation to the agents' script.\n- **Thursday**: the Coaching template has created nine review tasks. Each agent reads the manager's **Well done** and **To improve** notes under **My calls**.\n- **Friday**: the QA lead compares the week in **Progress**: the average score rose two points; the verification rule moved out of the weakest three."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for a telecom billing and account desk (Weighted, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Verifies the account holder before account details",
+        "Agent completes the operator's verification steps before discussing charges or account details",
+        "15"
+      ],
+      [
+        "Completes full verification before any SIM or number change",
+        "No SIM, eSIM or number move is processed until every required verification step is passed; failures are refused politely",
+        "25"
+      ],
+      [
+        "Explains the disputed charge in plain words",
+        "Agent says what the charge is, when it happened and which tariff rule applied",
+        "15"
+      ],
+      [
+        "Checks for a known outage or system error before refusing",
+        "Agent checks whether the charge could come from a known billing or network issue",
+        "10"
+      ],
+      [
+        "States any bill adjustment and when it appears",
+        "Agent says the adjustment amount and on which bill it shows, or says clearly that none applies",
+        "10"
+      ],
+      [
+        "Offers a way to prevent a repeat",
+        "Agent mentions a spend cap, roaming add-on or bar where it fits the problem",
+        "10"
+      ],
+      [
+        "Recaps and gives a reference",
+        "Agent repeats what was agreed and gives a case or reference number",
+        "10"
+      ],
+      [
+        "Respectful tone throughout",
+        "No blaming, sarcasm or talking over the caller",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can we score calls from several call centres or outsourcers in one place?",
+      "a": "Yes. Keep one department per desk and add the staff from every site to it. The Staff list and the Overview's staff by rule then show an outsourced team and an in-house team judged on the same rules."
+    },
+    {
+      "q": "Our agents speak three languages on the floor. Does scoring still work?",
+      "a": "Yes. Calls are transcribed in the language spoken and scored against your rules, and the report language is set per department under Processing, in any of 30 languages."
+    },
+    {
+      "q": "Does a short balance enquiry get a low score because it skipped the SIM rules?",
+      "a": "No. Put SIM and number-change rules in a category scored Only on calls it applies to. Rules that do not apply are left out of the score."
+    },
+    {
+      "q": "How fast does a risky call show up?",
+      "a": "As soon as the call is scored. Needs attention tabs list the day's calls that match their conditions, with the quote from the transcript you wrote."
+    },
+    {
+      "q": "Can the score show on the customer's record?",
+      "a": "Yes. Each CRM contact's calls show their Voice QA score, so the next agent sees how the last call went."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/telecom-retention-calls/",
+    "/templates/voice-qa-scorecard/telecom-technical-support/",
+    "/industries/telecom/ai-receptionist/",
+    "/blog/ai-customer-service-for-telecom-operators/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/best/call-center-qa-software/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/DOC-398483A1.txt",
+      "title": "FCC Adopts Rules to Protect Consumers' Cell Phone Accounts (news release, 15 November 2023)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-calls-list.png",
+    "media/screens/voiceqa-progress.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*; voiceqa-departments.json nav.*: Departments; Scoring: Rules, Call data, Outcome, Needs attention, Processing; Settings: Excluded numbers, Integrations",
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Only on calls it applies to; What it covers; a rule that does not apply is left out, never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Yes or No / One of a few choices, Counts as a success, When it is not a success reasons; voiceqa-reports.json missed.*: Why calls were not <outcome>, click a reason to list its calls, lowest score first",
+    "FE locales/en/voiceqa-departments.json callData.*: Text, Number, Yes or no, One of a list; each value shows on the call, workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: Needs attention tabs, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-integration.json new.choices.*: Custom integration (any phone system with an API, start from a template, try before saving), Android recorder; upload",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language; Excluded numbers never scored",
+    "FEAT: transcript, sentiment, Pass / Partial / Fail, quotes, conclusion, suggestions; reports in 30 languages; each CRM contact's calls show their Voice QA score",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: On call evaluated, under 60 or failed Greeting, task due in 2 days, notify; change Greeting and 60; task goes to account owner",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, summary on the contact, callback task on the promised day",
+    "FE locales/en/workflows-elements.json: On call evaluated, If / else, Notify; API templates stickyNotes: Tests write nothing",
+    "FE locales/en/voiceqa-reports.json progress.*: Average score, Scored under, Over time, negative tone; Rules strongest/weakest; Staff Scoring under 60; voiceqa.json review.*: Well done, To improve, My calls"
+  ],
+  "updated": "2026-12-10"
+}

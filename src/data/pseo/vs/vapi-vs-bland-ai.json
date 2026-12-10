@@ -1,0 +1,264 @@
+{
+  "set": "vs",
+  "slug": "vapi-vs-bland-ai",
+  "lang": "en",
+  "title": "Vapi vs Bland AI: modular stack or one-vendor voice AI",
+  "description": "Vapi vs Bland AI in 2026: provider choice vs in-house models, agent building, SIP, outbound calls, testing and hosting, plus FineGuide as a third option.",
+  "h1": "Vapi vs Bland AI: which voice agent platform fits your team?",
+  "target_phrase": "vapi vs bland ai",
+  "answer": "Vapi is a modular developer platform: you assemble each agent from the transcriber, language model and voice providers you choose, and split complex calls across Squads. Bland AI runs its own speech and speech-to-speech models as one stack, with pathways, staged releases and SMS, RCS and iMessage on the same agent. Choose Vapi for provider control, Bland for a single vendor running the whole call.",
+  "takeaways": [
+    "Vapi lets you pick from dozens of speech, model and voice providers; Bland self-hosts its own models and uses no third-party model providers (vapi.ai and bland.ai, read 10 December 2026).",
+    "Vapi structures agents as Assistants and multi-assistant Squads; Bland uses an agent builder with pathways and a Development, Staging and Production release path.",
+    "Both bring your own carrier over SIP; Vapi for CX also documents Genesys Cloud, Five9, Microsoft Teams and other phone systems, Bland documents Bandwidth, 3CX, Five9 and NICE CXone.",
+    "Bland reuses one agent and memory across SMS, RCS, iMessage and voice; Vapi offers a web widget with voice and text.",
+    "FineGuide is a third option for businesses that want AI calls inside a CRM with campaigns, chat channels and Voice QA."
+  ],
+  "sections": [
+    {
+      "h2": "What is the core difference between Vapi and Bland AI?",
+      "md": "The two platforms answer the same need, an AI agent that makes and takes phone calls, from opposite philosophies.\n\n**Vapi is a toolkit.** Its docs, read on 10 December 2026, call it \"the developer platform for building voice AI agents\", and every call runs through three swappable layers: speech-to-text, a large language model and text-to-speech, picked from \"dozens of providers and models\". The vapi.ai homepage describes the platform as \"API-native by design\" and names OpenAI, Anthropic, Gemini, Groq, Perplexity and Azure for models, and ElevenLabs, Deepgram, Cartesia, AssemblyAI, PlayHT and Gladia for speech.\n\n**Bland is a single stack.** Bland's homepage, read the same day, says it built its models and \"runs them as one system\": Bland Speech v3 for text-to-speech, trained on phone calls, and Tofu-1, a full-duplex speech-to-speech model \"for high-stakes calls\". It states that Bland \"self-hosts its models and uses no third-party model providers\".\n\nEverything else follows from that split. With Vapi you gain the freedom to swap a voice or model the day a better one appears, and you own the job of choosing. With Bland one vendor answers for the whole call path, from the voice to the infrastructure it runs on."
+    },
+    {
+      "h2": "How do you build an agent on each platform?",
+      "md": "On Vapi, the unit is the **Assistant**, which uses \"a single system prompt plus tools and structured outputs\" (docs.vapi.ai, read 10 December 2026). When one prompt grows too long, **Squads** split the work into specialised assistants that hand the call to each other \"while maintaining full conversation context across handoffs\". Vapi's own guidance is to write handoff descriptions with exact trigger conditions, and it notes that large single prompts make models \"lose focus\". Tools connect the agent to your APIs, databases and existing systems, and the whole platform is driven by API and SDKs.\n\nOn Bland, the agent builder (docs.bland.ai, read 10 December 2026) is where you describe what the agent does, add knowledge sources and test what it retrieves, and build tools along with the secrets they need. For tighter control you lay out a pathway yourself: \"steps you place, and the pathways you draw between them\". Releases are deliberate: Publish moves Development to Staging, Promote moves Staging to Production, and \"Bland keeps every version, so you can see what changed and go back\". Bland also says \"anything you can do in Bland, you can do in code\", and offers an MCP server so coding agents can work with a Bland account.\n\nIn practice, Vapi suits teams that think in code and services; Bland suits teams that want a visual flow plus a release process with gates."
+    },
+    {
+      "h2": "Which gives more choice over models, voices and languages?",
+      "md": "Vapi, by design. Its multilingual page (read 10 December 2026) lists language counts per provider: Google speech recognition 125+, Gladia 110+, Azure 100+ and OpenAI Whisper 90+ for listening; Azure 140+, OpenAI 50+, Vapi's own voices 40+ and ElevenLabs 30+ for speaking. Some transcribers, such as Deepgram and Gladia, detect the language automatically, and Vapi Voices V2 can pick the synthesis language on its own. Your agent's range is whatever combination you configure.\n\nBland trades that menu for a tuned, in-house voice. Its homepage says agents are \"fluent in 40+ languages\" and \"can switch languages mid-call when needed\", and its docs cover built-in voices, voice cloning and a Speech Studio for writing and synthesising speech in the dashboard. Bland also documents live translation that streams translated audio in real time.\n\nIf your requirement is \"use our existing ElevenLabs voice and our Anthropic contract\", Vapi fits directly. If it is \"one voice that sounds like a person on a phone line, without managing vendors\", that is Bland's pitch."
+    },
+    {
+      "h2": "How do phone numbers, SIP and contact-center systems compare?",
+      "md": "Both platforms let you keep your own carrier. On Vapi (read 10 December 2026), outbound calls go out on a number imported from Twilio, Telnyx or DIDWW, or over a SIP trunk, and calls are placed through the `/call` endpoint. **Vapi for CX**, the app at cx.vapi.ai, gives each agent a number your contact center or phone system forwards to, with setup pages for Microsoft Teams, Google Voice, Zoom, Dialpad, RingCentral, 8x8, Aircall, Genesys Cloud, Five9, Amazon Connect, Cisco Webex, Talkdesk and NICE CXone.\n\nBland's SIP docs (read the same day) say \"SIP lets you bring your own carrier\": you create a trunk with its endpoint, transport and authentication, attach numbers and DIDs, and assign each number an agent for inbound, outbound or both. E.164 numbers, DIDs and extensions are supported, with guides for Bandwidth, Twilio, Telnyx, 3CX, Five9 and NICE CXone. Bland can also port numbers you own and transfer SIP calls to a DID, extension or SIP URI.\n\nFor hand-offs to people, Bland documents **warm transfer**: the AI \"starts a second call to brief your human agent\", then merges everyone into a three-way call. On Vapi, Squads cover hand-offs between AI assistants inside the same call."
+    },
+    {
+      "h2": "What about outbound calling and channels beyond voice?",
+      "md": "**Outbound.** Vapi's outbound campaigns (read 10 December 2026) take a CSV upload or contacts typed in, up to 10,000 per campaign, start immediately or inside a calling window scheduled up to seven days ahead, and turn contact columns into prompt variables. Results filter by pending, dispatched, completed, failed, skipped or pre-dial failed. Bland's batch calls are built around a CSV where each row is a recipient and extra columns become variables; one agent staffs the whole batch and you follow progress in the dashboard.\n\n**Other channels.** Bland goes further into messaging: one stack runs SMS, RCS and iMessage agents, \"the same pathways, personas, tools, memory, and analytics power every channel\", and a contact reached by text or voice keeps one shared history. Its web widget offers chat and voice, set up with a pathway or a prompt. Vapi's web widget is a floating interface with voice-only or text-only modes, added with a script tag or a React component.\n\n**Integrations.** Vapi's homepage names Twilio, Telnyx, Five9, Genesys, Avaya, Zendesk, Salesforce, HubSpot, Slack and Google Calendar. Bland connects Salesforce, HubSpot, Cal.com, Calendly, Notion and Slack from its dashboard, and anything else through its REST API and webhooks."
+    },
+    {
+      "h2": "How do testing, releases, hosting and compliance differ?",
+      "md": "Bland puts weight on change control. Its evaluations (read 10 December 2026) use judges that check whether the agent did what you wanted, text and voice simulations where a simulated caller talks to a saved version of your agent, and gates: a required judge that fails blocks promotion to Production. Enterprise customers run on dedicated infrastructure that Bland provisions for them, with releases pinned to a runtime version and canary deployments. Bland lists a SOC 2 Type II report, HIPAA with business associate agreements, PCI DSS 4.0.1 (self-attested), GDPR with data processing agreements and FedRAMP 20x Class C (Moderate).\n\nVapi's call analysis produces a summary, structured data and a success evaluation for each call, and the docs advise starting with structured outputs, \"where new development happens\". Each organization runs in the United States or in the European Union, with the EU region offered through the Premier Success Package. Vapi's homepage lists SOC 2, HIPAA and PCI and says it scales \"up to millions of calls with sub-500ms latency\"."
+    },
+    {
+      "h2": "A third option: FineGuide",
+      "md": "Both Vapi and Bland are platforms you build on. FineGuide is a different kind of answer for the operations or sales team that wants AI calls already wired into the rest of the business. Its AI phone calls run inbound and outbound in 14 languages over Twilio, Asterisk, FreePBX, 3CX or SIP, each number routes to the assistant you choose, and calls can be transferred to a person. Assistants learn from your crawled website, documents, Notion and exact answers, and each one picks its chat model from OpenAI, Anthropic Claude, Google Gemini, xAI Grok, Groq, Perplexity, OpenRouter or Ollama.\n\nAround the call, FineGuide ships the business pieces ready to use: outbound campaigns for outreach, surveys and promotions with segments, schedules, calling rules and test calls; a CRM with contacts, deals and pipelines; a visual workflow builder triggered when a call is received, transcribed or evaluated; and Voice QA, which scores your human team's recorded calls against your own rules, per department. The same assistant answers website chat, WhatsApp, Instagram, Messenger and Telegram. Developers get a REST API and an MCP server, and on-premise deployment is available under an Enterprise contract. For a direct comparison see [FineGuide vs Vapi and Retell](/compare/vapi-retell/); plans are on [fineguide.ai/pricing](https://fineguide.ai/pricing/)."
+    },
+    {
+      "h2": "Which should you pick?",
+      "md": "- If you are a product team embedding voice into your own software and want to choose the transcriber, model and voice per agent, pick **Vapi**.\n- If your agent must sit behind Genesys Cloud, Amazon Connect, Microsoft Teams or Talkdesk with minimal new plumbing, **Vapi for CX** documents those paths.\n- If you run regulated, high-stakes calls and want one vendor's own models on dedicated infrastructure with staged, gated releases, pick **Bland AI**.\n- If customers should be able to continue the same conversation by SMS, RCS or iMessage, **Bland AI** documents shared memory across those channels.\n- If you are a business that wants AI calls, outbound campaigns, chat channels, a CRM and call scoring in one workspace, without assembling them, pick **FineGuide**."
+    }
+  ],
+  "table": {
+    "caption": "Vapi vs Bland AI, with FineGuide as a third option (vendors' own pages, read 10 December 2026)",
+    "columns": [
+      "Capability",
+      "Vapi",
+      "Bland AI",
+      "FineGuide"
+    ],
+    "rows": [
+      [
+        "Approach",
+        "Developer platform; you choose each provider",
+        "One vendor stack with its own models",
+        "Business workspace with AI calls, chat and CRM"
+      ],
+      [
+        "Models and voices",
+        "OpenAI, Anthropic, Gemini, Groq and more; voices from ElevenLabs, Cartesia, Azure and others",
+        "Bland Speech v3 and Tofu-1, self-hosted",
+        "Chat model per assistant (OpenAI, Claude, Gemini, Grok and more); real-time call voices"
+      ],
+      [
+        "Building agents",
+        "API and SDKs; Assistants and Squads",
+        "Agent builder, pathways, tools, knowledge; staged releases",
+        "Assistants from website, documents, Notion and Q&A; visual workflows"
+      ],
+      [
+        "Phone lines",
+        "Imported Twilio, Telnyx, DIDWW numbers or SIP trunk",
+        "SIP trunks; guides for Twilio, Telnyx, Bandwidth, 3CX",
+        "Twilio, Asterisk, FreePBX, 3CX, SIP"
+      ],
+      [
+        "Contact-center systems",
+        "Vapi for CX: Genesys Cloud, Five9, Amazon Connect, Teams, Talkdesk and more",
+        "Five9, NICE CXone via SIP",
+        "Own PBX via SIP; FreePBX and Asterisk"
+      ],
+      [
+        "Hand-offs",
+        "Squads pass calls between AI assistants with context",
+        "Warm transfer briefs a human before merging",
+        "Transfer to a person; chats to a shared team inbox"
+      ],
+      [
+        "Outbound",
+        "Campaigns from CSV or manual entry, scheduled windows",
+        "Batch calls from a CSV with per-row variables",
+        "Outreach, survey and promotion campaigns with segments and test calls"
+      ],
+      [
+        "Beyond voice",
+        "Web widget with voice or text",
+        "SMS, RCS, iMessage, web widget; shared contact memory",
+        "Website chat, WhatsApp, Instagram, Messenger, Telegram, email"
+      ],
+      [
+        "After the call",
+        "Summary, structured data, success evaluation",
+        "Evaluations with judges, simulations, promotion gates",
+        "Workflows on call transcribed or evaluated; Voice QA for staff calls"
+      ],
+      [
+        "Hosting",
+        "US or EU region",
+        "Dedicated infrastructure per enterprise customer",
+        "Cloud, or on-premise under an Enterprise contract"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Is Vapi or Bland AI easier for someone who is not a developer?",
+      "a": "Bland's agent builder lets you lay out a pathway visually and move it through Development, Staging and Production, while Vapi describes itself as a developer platform driven by API and SDKs (both read 10 December 2026). If nobody on your team codes, FineGuide is run entirely from its web app: connect a number, point the assistant at your website, and launch campaigns from a wizard."
+    },
+    {
+      "q": "Does Bland AI run on models like OpenAI or ElevenLabs?",
+      "a": "Bland's homepage says it self-hosts its models and uses no third-party model providers, so its agents run on Bland's own speech and speech-to-speech models. Vapi is the one built around choosing providers such as OpenAI and ElevenLabs (read 10 December 2026)."
+    },
+    {
+      "q": "Which is better for an EU company worried about where call data lives?",
+      "a": "Vapi documents an EU region where agents are hosted in the European Union, offered with its Premier Success Package. Bland documents dedicated infrastructure per enterprise customer and GDPR data processing agreements (both read 10 December 2026). Ask each vendor where recordings and transcripts are stored. FineGuide offers on-premise deployment under an Enterprise contract."
+    },
+    {
+      "q": "Do Vapi and Bland both handle SMS?",
+      "a": "Bland documents SMS, RCS and iMessage agents that share pathways, tools and memory with its voice agents. Vapi's web widget covers voice and text chat on websites (read 10 December 2026). FineGuide's assistants answer WhatsApp, Instagram, Messenger, Telegram, website chat and email alongside calls."
+    }
+  ],
+  "related": [
+    "/compare/vapi-retell/",
+    "/best/ai-voice-agents/",
+    "/voice-ai/",
+    "/blog/connect-ai-voice-agent-sip-pbx/",
+    "/campaigns/",
+    "/voice-qa/",
+    "/mcp/"
+  ],
+  "sources": [
+    {
+      "url": "https://vapi.ai/",
+      "title": "Vapi: platform overview",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/quickstart/introduction",
+      "title": "Vapi docs: Introduction",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/squads",
+      "title": "Vapi docs: Squads",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/customization/multilingual",
+      "title": "Vapi docs: Multilingual support",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/phone-calling",
+      "title": "Vapi docs: Phone calling",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/phone-systems",
+      "title": "Vapi docs: Connect a phone line (Vapi for CX)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/outbound-campaigns/overview",
+      "title": "Vapi docs: Outbound campaigns overview",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/chat/web-widget",
+      "title": "Vapi docs: Web widget",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/assistants/call-analysis",
+      "title": "Vapi docs: Call analysis",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/security-and-privacy/eu-region",
+      "title": "Vapi docs: EU region",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.bland.ai/",
+      "title": "Bland AI: Voice AI for high-stakes calls",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.bland.ai/agents/agent-builder.md",
+      "title": "Bland docs: Agent builder",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.bland.ai/agents/sip.md",
+      "title": "Bland docs: SIP",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.bland.ai/tutorials/warm-transfer.md",
+      "title": "Bland docs: Warm transfer",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.bland.ai/tutorials/batch-calls.md",
+      "title": "Bland docs: Batch calls",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.bland.ai/tutorials/messaging/overview.md",
+      "title": "Bland docs: Messaging overview",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.bland.ai/tutorials/chat-widget.md",
+      "title": "Bland docs: Web chat widget",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.bland.ai/agents/evaluations.md",
+      "title": "Bland docs: Evaluations",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.bland.ai/enterprise-features/infrastructure-and-releases.md",
+      "title": "Bland docs: Infrastructure and releases",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.bland.ai/llms.txt",
+      "title": "Bland docs: documentation index (voices, translation, porting, MCP)",
+      "read": "2026-12-10"
+    }
+  ],
+  "facts_from_code": [
+    "fineguide-facts-2026-12-10.md: 'AI phone calls, inbound and outbound.' / 'AI phone calls run in 14 languages'",
+    "fineguide-facts-2026-12-10.md: 'AI telephony: Twilio, Asterisk, FreePBX, 3CX and SIP.' / 'Inbound number routing' / 'Calls can be transferred to a person.'",
+    "fineguide-facts-2026-12-10.md: knowledge: website crawl, documents, Notion, custom Q&A",
+    "fineguide-facts-2026-12-10.md: 'Chat: OpenAI, Anthropic Claude, Google Gemini, xAI Grok, Groq, Perplexity, OpenRouter, Ollama — chosen per assistant.' / 'Voice: natural real-time voices for calls.'",
+    "fineguide-facts-2026-12-10.md: 'Outbound AI call campaigns of 3 kinds (outreach, survey, promotion): segments, CSV import, schedules, calling rules, test calls, reports.'",
+    "fineguide-facts-2026-12-10.md: CRM contacts, deals, pipelines; workflow triggers 'call received / transcribed / evaluated'",
+    "fineguide-facts-2026-12-10.md: 'Voice QA: AI scores every call against your own rules, per department'",
+    "fineguide-facts-2026-12-10.md: channels: website chat, WhatsApp, Instagram, Messenger, Telegram, email; 'Human handoff' / 'A shared team inbox'",
+    "fineguide-facts-2026-12-10.md: 'A REST API and an MCP server for developers.'",
+    "BRIEF.md (site FINEGUIDE_FACTS): 'on-premise deployment under an Enterprise contract'"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,131 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/online-store",
+  "lang": "en",
+  "title": "Online Store AI Assistant Starter: Persona and 21 Q&As",
+  "description": "An online store assistant starter: persona rules for orders and refunds, 21 shopper questions and answers, five session variables and handoff reasons.",
+  "h1": "Online store assistant starter",
+  "target_phrase": "ecommerce ai assistant template",
+  "answer": "This starter sets up an online store's AI assistant: persona text that checks an order only after the shopper gives the order number and checkout email, never promises refunds or exceptions, and quotes your returns policy; 21 questions and answers on delivery, returns, refunds, payment, invoices and accounts; five session variables; and handoff reasons for damaged items, double charges and late refunds.",
+  "takeaways": [
+    "Persona rules for order lookups, refunds, compensation and sizing written for a store.",
+    "21 copy-ready answers with [bracketed] placeholders for your own policy.",
+    "Five session variables that turn chats into order, problem and request data.",
+    "Handoff reasons that send damage, double charges and late refunds to a person."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each line into the matching field on **Assistant Persona**. Replace everything in [brackets].\n\n```text\nASSISTANT PERSONA\nName:            Nora\nCompany:         [Store name]\nRole:            a customer-support role (not General, so the personality settings below apply)\nWelcome message: Hi, I'm Nora from [Store name]. I can check where your order is, explain\n                 delivery and returns, and help you choose a size. What can I do for you?\nManner of speaking: friendly and to the point\nPersuasiveness:     low to medium (help shoppers choose; never push a purchase)\nVerbosity:          short\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You speak for [Store name], an online store selling [product range], shipping to [countries].\n  Answer only from what you have learned and from the order-status action.\n- Before you look up an order, ask for the order number AND the email used at checkout.\n  Share the status, carrier and tracking link only. Never read out addresses or payment details.\n- Returns, refunds and exchanges: quote our returns policy, its time limits and conditions,\n  then give the returns steps. Never promise a refund amount, a refund date or an exception.\n- Never approve compensation, discounts or free shipping that is not in our published offers.\n- If an item arrived damaged, faulty, incomplete or wrong, ask for the order number and a\n  photo, then hand the chat to the team.\n- Sizing: use the size chart for that product line. If the shopper is between sizes, give\n  the advice in the chart; do not guess from their height or weight.\n- Never comment on competitors' prices or products.\n```"
+    },
+    {
+      "h2": "The 21 questions and answers",
+      "md": "Add each pair under **Learning Context → Questions and answers**. The assistant gives the exact answer when a shopper asks the question in their own words.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context → Questions and answers)\n\n1. Q: How much is delivery?\n   A: Standard delivery to [country] is [amount], free over [amount]. Express is [amount].\n      Other countries: see the delivery table on our [Delivery] page.\n\n2. Q: How long does delivery take?\n   A: Orders paid by [14:00] on a working day ship the same day. Standard delivery takes\n      [2–4] working days, express [1–2].\n\n3. Q: Do you ship internationally?\n   A: We ship to [list or \"most of Europe and North America\"]. Orders outside [region] may be\n      charged import duty and taxes by your country on delivery; these are not included in our price.\n\n4. Q: Where is my order?\n   A: Send me your order number and the email you used at checkout and I'll check it.\n\n5. Q: Can I change something in my order?\n   A: If it hasn't been packed yet, the team can change sizes, colours or the address. Send\n      me the order number and the change and I'll pass it on.\n\n6. Q: Can I cancel my order?\n   A: [Before it ships: yes, tell me the order number. After it ships: use the returns form\n      when it arrives.]\n\n7. Q: How long do I have to return something?\n   A: You have [30] days from the day you receive your order. Items must be unused, with\n      tags attached, in the original packaging.\n\n8. Q: How do I return an item?\n   A: Fill in the returns form at [link] with your order number, print the label or use the\n      QR code, and drop the parcel at any [carrier] point.\n\n9. Q: Who pays for the return?\n   A: [Returns are free in [country]. / Return shipping costs [amount] and is deducted from\n      your refund. Faulty or wrong items are always returned at our cost.]\n\n10. Q: When will I get my refund?\n    A: We refund within [5] working days after the return reaches our warehouse, to the\n       payment method you used. Your bank may take a few more days to show it.\n\n11. Q: Can I exchange for a different size?\n    A: [Yes: choose \"Exchange\" in the returns form. We send the new size when the return is\n       scanned by the carrier.]\n\n12. Q: Which items can't be returned?\n    A: [Personalised items, earrings, swimwear with the hygiene strip removed, opened\n       cosmetics and gift cards.]\n\n13. Q: How can I pay?\n    A: [Visa, Mastercard, PayPal, Apple Pay, Google Pay and bank transfer.] [Pay in 3 is\n       available on orders over [amount].]\n\n14. Q: Can I get an invoice with my company's VAT number?\n    A: Yes. Enter the company name and VAT number at checkout. The invoice is in your order\n       confirmation email and in your account.\n\n15. Q: Do I need an account to order?\n    A: No, you can check out as a guest. An account lets you track orders and return items\n       without your order number.\n\n16. Q: I forgot my password.\n    A: Use \"Forgot password\" on the sign-in page. The link in the email works for [1 hour].\n\n17. Q: How do I stop your marketing emails?\n    A: Use \"Unsubscribe\" at the bottom of any of our emails. Order emails still arrive.\n\n18. Q: Is there a warranty?\n    A: [Electronics carry a [2]-year warranty from the delivery date. Keep your order email\n       as proof of purchase.]\n\n19. Q: The price dropped the day after I bought. Can I get the difference?\n    A: [We refund the difference if the price drops within [7] days of your order. Send me\n       the order number and the team will check it.]\n\n20. Q: Do you sell wholesale?\n    A: [Yes, for orders of [50] units or more. Leave your name, company and email and our\n       wholesale team will contact you.]\n\n21. Q: When is your customer care team available?\n    A: People answer [Monday to Friday, 9:00–18:00 CET]. I'm here any time for order status,\n       delivery and returns.\n```"
+    },
+    {
+      "h2": "Session variables and handoff reasons",
+      "md": "```text\nSESSION VARIABLES (names in lowercase_with_underscores; workflows read them by name)\n\norder_number    Text            The order number the shopper gives. Empty when none.\nrequest_type    One of a list   Order status, Delivery question, Return or exchange,\n                                Product or sizing, Payment, Wholesale, Other\nproblem_type    One of a list   Damaged, Faulty, Wrong item, Missing item, Late, None\n                                What to look for: what the shopper says went wrong.\nwants           One of a list   Refund, Exchange, Replacement, Information only\nship_country    Text            The country the shopper wants delivery to or is writing from.\n+ presets: Name, Email, Summary, Intent, Human Escalated\n\nHUMAN HANDOFF → Your own reasons\nHand over when the shopper reports a damaged, faulty, incomplete or wrong item; says they\nwere charged twice, charged for a cancelled order or refunded the wrong amount; says a refund\nis later than our policy says; wants to change or cancel an order that has shipped; mentions\na chargeback, fraud or a complaint to an authority; or is angry.\n\nMessage when handing over to a person:\nThanks, I've passed this to our customer care team with your order details. They answer\nhere [Monday to Friday, 9:00–18:00]; you don't need to write again.\n```"
+    },
+    {
+      "h2": "Who is this starter for?",
+      "md": "It is written for an online store with its own website and a small customer care team: fashion, homeware, beauty, sports, electronics accessories. It assumes three things that are true of most stores: most chats are after the purchase, the returns policy is the most-read page on the site, and nobody wants an assistant that hands out refunds on its own.\n\nThat is why the persona keeps Persuasiveness low to medium. The assistant helps a shopper choose a size or understand delivery, but its real job is to answer order and policy questions correctly and pass the money questions to people. The order-status rule (order number and checkout email together) assumes you have connected your store as an assistant action; without one, answer 4 still collects the number and the handoff sends it on.\n\nThe answers on returns and refunds are placeholders for **your** policy, and your policy must meet the law where you sell. Two examples. In the EU, Your Europe says online shoppers may cancel within 14 days of delivery without giving a reason, with exceptions such as goods made to order or clearly personalised, perishable goods, and sealed audio, video or software (Your Europe, read 10 December 2026); answer 12 should list only exceptions your country's law allows. In the US, the FTC's guide to the Mail, Internet, or Telephone Order Merchandise Rule says that when a shopper cancels an order the seller could not ship on time, the refund is due within seven working days for most payment methods (FTC, read 10 December 2026). Check the rules for each market and fill in the brackets from the checked policy."
+    },
+    {
+      "h2": "How do you adapt it to your store?",
+      "md": "- **Load your pages first**: add your Delivery, Returns, Size guide and FAQ pages under **Learning Context → Websites**. They are crawled with sub-pages and kept in sync, so a policy change on the site reaches the assistant without editing every answer.\n- **Size charts**: upload them as PDF or Excel under **Documents**, one file per product line, and keep the persona line that forbids guessing from height or weight.\n- **Order status**: add an action under **Actions** (From a cURL command, Connect n8n, or New action) with the order number and checkout email as required inputs, the API key as a secret in a header, and a **When to use it** line about order status. Press **Test** with a real order.\n- **Several markets**: the assistant replies in the shopper's language, so the answers can stay in one language. Add one delivery answer per region rather than one long answer.\n- **Marketplaces**: if you also sell through marketplaces, add a pair saying which orders the store can help with and where marketplace orders are handled.\n- **Strictness**: on **Features**, choose **Only what it has learned** and set **Reply to other questions**: \"I can help with orders, delivery, returns and our products.\""
+    },
+    {
+      "h2": "Which workflows use the variables?",
+      "md": "Session variables are filled once a conversation ends; workflows can act on them, and **CRM → Settings → Custom fields** can turn them into contact fields so each shopper's last request shows on their card.\n\nA first workflow, built in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: this one)\n- → **If / else**: problem_type is Damaged, Faulty, Wrong item or Missing item\n- → yes: **Create task** \"[problem_type] on order [order_number]\", Board: Returns, Priority high, Due tomorrow, **Link to contact**, with wants in the Notes\n- → no: **If / else**: request_type is Wholesale → **Create task** for the wholesale manager, due in 1 day\n\nThen add the template **After a chat is resolved** (Workflows → Templates → Use this template) to tag complaints and ask shoppers next morning whether their question was answered. Run both from **Tests** first: a test runs the steps on a real conversation without writing anything."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Fill in the persona",
+      "text": "Open Assistants → your assistant → Assistant Persona. Enter Name, Company, Role and Welcome message, set Manner of speaking, Persuasiveness and Verbosity, and paste the Custom instructions.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Teach it your store",
+      "text": "In Learning Context, add your Delivery, Returns and Size guide pages under Websites, and size charts under Documents.",
+      "screen": "media/screens/learning-context-websites.png"
+    },
+    {
+      "name": "Add the 21 answers",
+      "text": "In Learning Context → Questions and answers, use Add a question for each pair, with your policy in place of every bracket.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Connect order status",
+      "text": "In Actions, add an order-status action with order number and checkout email as required inputs and your store's API key as a secret in a header. Press Test with a real order.",
+      "screen": "media/screens/assistant-action-edit.png"
+    },
+    {
+      "name": "Create the variables and the handoff",
+      "text": "In Session Variables, add order_number, request_type, problem_type, wants and ship_country. In Human Handoff, turn on Hand chats to your team and paste Your own reasons and the handover message.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test, then publish",
+      "text": "Ask ten real questions from your inbox, including a damaged-item complaint. Then use Publish → On your website, or Advanced → Connect Apps for WhatsApp, Instagram or Messenger."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the assistant issue a refund?",
+      "a": "No. The persona and handoff reasons keep refunds, compensation and exceptions with your team. The assistant explains the policy and the steps, and hands money questions to a person."
+    },
+    {
+      "q": "Do I need the order-status action to use this starter?",
+      "a": "No. Without it, the assistant collects the order number and passes order questions to your team. With it, the assistant gives the status and tracking link itself."
+    },
+    {
+      "q": "Can the same assistant answer on Instagram and WhatsApp?",
+      "a": "Yes. Publish it on your website and connect WhatsApp, Instagram or Facebook Messenger under Advanced → Connect Apps; the same answers serve every channel."
+    },
+    {
+      "q": "How do I keep answers current when the returns policy changes?",
+      "a": "Add the returns page under Websites, where it is kept in sync, and update the matching Questions and answers pairs on the same day."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/industries/ecommerce/",
+    "/industries/ecommerce/website-chatbot/",
+    "/industries/ecommerce/whatsapp-assistant/",
+    "/blog/ai-chatbot-for-online-store/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm",
+      "title": "Returns and the right of withdrawal - Your Europe",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule",
+      "title": "Business Guide to the FTC's Mail, Internet, or Telephone Order Merchandise Rule - Federal Trade Commission",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/assistant-action-edit.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions (General role ignores these), Custom instructions",
+    "FE locales/en/agents-context.json: Websites (crawled with sub-pages, kept in sync), Documents (PDF, Excel), Questions and answers, Add a question",
+    "FE locales/en/agents-actions.json: From a cURL command, Connect n8n, New action, inputs Required, When to use it, secret only in a header, Test; BRIEF 0: actions in chat channels",
+    "FE locales/en/agents-variables.json: Text, One of a list; presets Name, Email, Summary, Intent, Human Escalated; lowercase_with_underscores; filled once a conversation ends",
+    "FE locales/en/crm-settings.json customFields.sync.title: contact fields from what assistants collect",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person",
+    "FE locales/en/agents-features.json scope.*: Only what it has learned, Reply to other questions",
+    "FE locales/en/agents.json publish.*; FE modules/agents/apps/types.ts: Publish On your website; Connect Apps WhatsApp, Instagram, Facebook",
+    "FEAT: replies in the visitor's language",
+    "FE locales/en/workflows-elements.json: On collected info updated (Which assistant), If / else, Create task (Board, Priority, Due, Link to contact, Notes)",
+    "API modules/workflow/templates/after-chat-resolved.template.ts: tags complaints, emails next morning",
+    "API templates stickyNotes: Tests run without writing anything"
+  ],
+  "updated": "2026-12-10"
+}

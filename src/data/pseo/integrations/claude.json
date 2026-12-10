@@ -1,0 +1,127 @@
+{
+  "set": "integrations",
+  "slug": "claude",
+  "lang": "en",
+  "title": "Claude connector for FineGuide: CRM, inbox and calls",
+  "description": "Add FineGuide to Claude as a custom connector: draft replies from real threads, analyse scored calls, and teach your AI assistant, all as you.",
+  "h1": "Use Claude with FineGuide: draft, analyse and teach from your real data",
+  "target_phrase": "claude custom connector crm",
+  "answer": "In Claude, open Customize → Connectors, press + Add, choose Add custom connector, paste https://fineguide.ai/api/core/mcp, pick OAuth and sign in with FineGuide. Claude can then draft email replies into your own reply box, analyse call transcripts and assistant conversations, comment on deals and teach your AI assistant new answers, always as you and only in the organization you approved.",
+  "takeaways": [
+    "Claude adds FineGuide from Customize → Connectors → + Add → Add custom connector, with OAuth sign-in.",
+    "On Team and Enterprise, an owner adds it once under Organization settings → Connectors and members press Connect.",
+    "Claude Code connects with one command and signs in through /mcp.",
+    "Reply drafts land in your own reply box in the shared inbox; nothing is sent until you send it.",
+    "Claude can teach an assistant a question and its answer after reading what customers asked."
+  ],
+  "sections": [
+    {
+      "h2": "What is Claude good for once it can reach FineGuide?",
+      "md": "Claude shines at reading a lot and writing something careful from it, and FineGuide holds exactly the material that work needs: deal timelines with comments, assistant conversations, email threads and call transcripts that were scored rule by rule. Connected over MCP, Claude reads those directly instead of you copying text into the chat.\n\nTypical requests:\n\n- **Drafting**: \"Read the thread from Lyon Freight about the damaged pallets and draft a reply in their language.\" FineGuide's action for this writes the draft into *your* reply box on that thread, for you to read over, change and send. Nothing leaves your mailbox until you press send.\n- **Analysis**: \"Read this week's calls that scored under 60 in Customer Care and tell me which rule keeps failing and what the callers wanted.\" Each call comes back whole: transcript, how every rule scored, the conclusion and the recommendations.\n- **Account briefs**: \"Before my call with Rotterdam Logistics, summarise the deal, its open tasks, the last chats and anything said on the timeline.\"\n- **Notes for the team**: \"Add a comment on that deal with the three risks you found and mention Ana.\" Comments are written as you, and mentioned teammates get notified."
+    },
+    {
+      "h2": "How do I add FineGuide as a custom connector in Claude?",
+      "md": "Claude's help center (read 10 December 2026) gives this path for individual plans:\n\n1. Go to **Customize → Connectors**.\n2. Click **+ Add**, then **Add custom connector**.\n3. Enter the server URL, https://fineguide.ai/api/core/mcp, and click **Continue**.\n4. Confirm the name Claude filled in.\n5. Choose **OAuth** as the sign-in method. FineGuide supports automatic client registration, so Claude can register itself without a client ID.\n6. Click **Add**, then sign in when FineGuide's window opens.\n\nThe FineGuide screen under **Settings → AI connectors** shows the same short version: \"Customize → Connectors → + Add → Add custom connector, paste the address, then sign in.\" Claude's help page says custom connectors work in Claude on the web, Cowork and Claude Desktop."
+    },
+    {
+      "h2": "How does a Team or Enterprise workspace add it for everyone?",
+      "md": "On Team and Enterprise plans an owner does the setup once. In Claude, go to **Organization settings → Connectors**, click **Add**, hover over **Custom** and select **Web**, enter the FineGuide address, continue, confirm the name, choose OAuth and click **Add**. Members then open **Customize → Connectors** and press **Connect** next to FineGuide.\n\nEach member still signs in to FineGuide with their own account and approves the card themselves. That matters: the connection carries that member's role and permissions, so a support agent's Claude reaches the inbox and conversations they handle, while a sales manager's Claude reaches the pipelines they manage. Nobody borrows the owner's access by using the shared connector."
+    },
+    {
+      "h2": "Can I use FineGuide from Claude Code too?",
+      "md": "Yes. Claude Code adds remote servers from the terminal. Run\n\n```\nclaude mcp add --transport http FineGuide https://fineguide.ai/api/core/mcp\n```\n\nthen type `/mcp` inside Claude Code, pick FineGuide and finish the sign-in in your browser. Claude Code's own documentation describes this flow and refreshes the token for you. This suits people who keep notes, scripts or reports in a repository: Claude Code can pull this week's assistant analytics or Voice QA figures into a file you commit, or check a workflow you are designing against real records."
+    },
+    {
+      "h2": "Teaching your FineGuide assistant from what Claude finds",
+      "md": "A useful loop for support teams: ask Claude to search last month's assistant conversations for questions customers asked repeatedly, compare them with the exact answers the assistant already has, and propose missing ones. With changes allowed, Claude can then add each approved question and answer to the assistant's knowledge, the same as typing it under **Learning context → Questions and answers** in the app. It can also list the websites and documents an assistant learned from and add a website to read.\n\nKeep a person in the loop for wording. Claude drafts; you decide what the assistant says to customers."
+    },
+    {
+      "h2": "What does the sign-in card decide, and how is it undone?",
+      "md": "FineGuide's window reads **Claude wants to connect to FineGuide**. Pick the **Organization**, then decide on **Allow changes**. For drafting and analysis many people leave it off at first: Claude can still read everything you can and suggest changes for you to make. Writing reply drafts, comments, tasks or new answers needs it on, because those change records. Press **Allow**.\n\nTo end it, open **Settings → AI connectors → Connected apps** in FineGuide and press **Disconnect** next to Claude; its access stops at once. To use it again, connect it again from Claude and approve a new card."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Copy the FineGuide address",
+      "text": "Settings → AI connectors → Server address: https://fineguide.ai/api/core/mcp.",
+      "screen": "media/screens/mcp-connect.png"
+    },
+    {
+      "name": "Open Claude's connectors",
+      "text": "In Claude go to Customize → Connectors, click + Add, then Add custom connector."
+    },
+    {
+      "name": "Paste and choose OAuth",
+      "text": "Enter the address, click Continue, confirm the name, choose OAuth, then click Add."
+    },
+    {
+      "name": "Approve in FineGuide",
+      "text": "Sign in, choose the organization, set Allow changes, press Allow.",
+      "screen": "media/screens/mcp-consent.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the FineGuide connector work in Claude Desktop?",
+      "a": "Claude's help page lists custom connectors for Claude, Cowork and Claude Desktop. You add FineGuide once and sign in; it then shows under Customize → Connectors."
+    },
+    {
+      "q": "Which sign-in method do I pick when Claude asks?",
+      "a": "OAuth. FineGuide supports automatic client registration, so you do not need a client ID or secret. Claude opens FineGuide's sign-in card, where you pick the organization."
+    },
+    {
+      "q": "Can Claude send emails to my customers on its own?",
+      "a": "Claude writes a reply into your own reply box on the thread, for you to read, change and send. Nothing is sent by that action."
+    },
+    {
+      "q": "Can Claude add answers to my chatbot's knowledge?",
+      "a": "Yes, with Allow changes on. It can teach an assistant a question and its answer, and add a website for the assistant to read."
+    },
+    {
+      "q": "Our team uses Claude Team. Does everyone share one login to FineGuide?",
+      "a": "No. The owner adds the connector once, but each member connects and signs in with their own FineGuide account, so each works with their own permissions."
+    }
+  ],
+  "related": [
+    "/mcp/",
+    "/blog/fineguide-mcp-server/",
+    "/blog/mcp-what-you-can-do/",
+    "/messages/",
+    "/voice-qa/",
+    "/integrations/chatgpt/",
+    "/integrations/cursor-vs-code/"
+  ],
+  "sources": [
+    {
+      "url": "https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp",
+      "title": "Claude Help Center: Get started with custom connectors using remote MCP",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://code.claude.com/docs/en/mcp",
+      "title": "Claude Code docs: Connect Claude Code to tools via MCP",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/mcp-connect.png",
+    "media/screens/mcp-consent.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/settings/api/mcp.ts:12-17 (address = API base + /mcp; production https://fineguide.ai/api/core/mcp); answers-2026-12-10.md Question 3 (live curl check: 401 + OAuth metadata at that address)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/settings.json:19-63 (Settings → AI connectors: Connect an AI app (MCP), Server address, steps, Connected apps, Read & change / Read only, Disconnect: \"It loses access at once\")",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/settings/SettingsLayout.tsx:87 (AI connectors item in Settings)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/app-pages.json:70-96 (consent card: \"{app} wants to connect to FineGuide\", Signed in as, Organization, Allow changes on/off texts, acts as you, Deny / Allow, requests valid 15 minutes, own window)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/mcp-server/mcp-oauth.service.ts:325-336,396-417 (organization picker = organizations the person owns or belongs to; approval binds one organization)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/mcp-server/mcp-principal.service.ts:1-7,47-56,83,93 (acts as the person; Bearer or x-api-key; read-only when write not granted or key is READ)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/mcp-server/mcp-tools.ts:34-43 (only actions the person's module access allows; read-only lists read actions only)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/mcp-server/mcp-catalog.generated.ts (545 entries, 210 platformAdmin; 335 for organization members: crm 211, agents 41, workflows 26, voiceqa 26, inbox 16, billing 12, other 3; 183 read / 121 change / 31 destructive) — counted 2026-12-10",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/mcp-server/mcp-core-tools.ts:1-51 (default list: 38 most-used actions + fineguide_search_actions + fineguide_run_action)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/mcp-server/mcp-server.controller.ts:42-66 (POST /mcp, ?tools=all lists every action)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/settings.json:35 (Claude step text: \"Customize → Connectors → + Add → Add custom connector, paste the address, then sign in.\")",
+    "answers-2026-12-10.md Question 3 (dynamic client registration and PKCE S256 advertised at /.well-known metadata)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/mcp-server/mcp-catalog.generated.ts: inbox_write_reply (\"Writes a reply into the person's own reply box ... Nothing is sent.\"), voiceqa_get_call, crm_comment_on_deal (\"written as the person. Members it mentions are notified.\"), agents_add_answer, agents_list_answers, agents_list_websites, agents_add_website, agents_search_conversations",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-context.json (Learning context tab \"Questions and answers\")"
+  ],
+  "updated": "2026-12-10"
+}

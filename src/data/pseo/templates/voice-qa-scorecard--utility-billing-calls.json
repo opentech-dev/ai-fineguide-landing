@@ -1,0 +1,117 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/utility-billing-calls",
+  "lang": "en",
+  "title": "Utility Billing Call Scorecard (Voice QA Template)",
+  "description": "A weighted scorecard for energy and water billing calls: estimated and catch-up bills, high bills, direct debits, readings, payment difficulty.",
+  "h1": "Utility billing call scorecard",
+  "target_phrase": "utility billing call scorecard",
+  "answer": "This scorecard scores an energy or water supplier's billing calls out of 100. General rules cover verification, a plain explanation of the bill, spotting payment difficulty and a dated recap. One category is scored only on estimated or catch-up bill calls, another only on high-bill and direct debit calls. It adds a Query resolved outcome with reasons, four call data details and three Needs attention tabs.",
+  "takeaways": [
+    "Explaining the bill in plain words is the heaviest General rule.",
+    "Taking a meter reading with the date and serial carries 15 points on estimated-bill calls.",
+    "Every billing call is checked for payment difficulty that should go to payment support.",
+    "Reasons such as Needs a meter reading show why bill questions were not resolved.",
+    "A Needs attention tab lists calls where a customer mentioned an extra support need."
+  ],
+  "sections": [
+    {
+      "h2": "The utility billing scorecard",
+      "md": "Copy it into Voice QA as described in the steps. Points add up to 100.\n\n```yaml\ndepartment: Billing\nscoring_type: Weighted Scoring        # all rules add up to 100\nreport_language: English              # Processing -> Report language\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Verifies the account holder or their nominee\n        passes: Confirms identity, or the agreed password for customers who use one, before discussing the account\n        type: All Calls\n        points: 10\n      - rule: Explains the bill in plain words\n        passes: Names the period, the usage, the unit rate or standing charge involved, and avoids unexplained jargon\n        type: All Calls\n        points: 15\n      - rule: Spots payment difficulty and passes it on\n        passes: If the customer says they cannot pay or are behind, the agent offers help or transfers to payment support instead of only restating the balance\n        type: All Calls\n        points: 10\n      - rule: Recaps with a date and a reference\n        passes: Repeats what will happen, by when, and gives a reference number\n        type: All Calls\n        points: 5\n\n  - name: Estimated or catch-up bill\n    scored: Only on calls it applies to\n    what_it_covers: The bill is estimated, a reading has not been taken for a long time, or a new reading produced a large catch-up bill.\n    rules:\n      - rule: Takes or asks for a meter reading\n        passes: Takes the reading with the date and the meter serial, or explains exactly how to send one\n        type: All Calls\n        points: 15\n      - rule: Explains estimate versus actual\n        passes: Explains that the previous bills were estimated and how the new reading changes the total\n        type: All Calls\n        points: 10\n      - rule: Says when the corrected bill arrives\n        passes: Gives the date or number of days until a re-issued bill or statement\n        type: All Calls\n        points: 5\n\n  - name: High bill or direct debit change\n    scored: Only on calls it applies to\n    what_it_covers: The customer says the bill or the direct debit is higher than expected, or asks to change the direct debit amount or date.\n    rules:\n      - rule: Compares with an earlier period\n        passes: Compares usage or cost with the same period last year or the previous bill\n        type: All Calls\n        points: 10\n      - rule: Checks for a tariff or price change\n        passes: Says whether a tariff end, a price change or a fixed deal ending explains the increase\n        type: All Calls\n        points: 10\n      - rule: Explains how the direct debit is set\n        passes: Says how the amount is worked out and offers a review where the customer's balance allows it\n        type: All Calls\n        points: 10\n\noutcome:\n  name: Query resolved\n  what_to_ask_of_each_call: Was the customer's bill question answered or fixed by the end of this call?\n  answer: Yes or No\n  counts_as_success: [Yes]\n  when_it_is_not_a_success: [Needs a meter reading, Needs a meter check visit, Formal dispute raised, Customer disagrees with the tariff, Passed to payment support]\n\ncall_data:\n  - name: query_type\n    type: One of a list\n    values: [Estimated bill, Catch-up bill, High bill, Direct debit change, Payment date, Final bill, Tariff question, Other]\n  - name: reading_taken\n    type: Yes or no\n    what_to_look_for: The agent took a meter reading on the call.\n  - name: amount_questioned\n    type: Number\n    what_to_look_for: The bill amount the customer is asking about, when said.\n  - name: support_need_mentioned\n    type: Yes or no\n    what_to_look_for: The customer mentions health, age, disability, a young child, bereavement or difficulty reading bills.\n\nneeds_attention_tabs:\n  - name: Difficulty not passed on\n    list_a_call_when: \"Spots payment difficulty and passes it on\" scored 0 of 10\n    # next step: Pass the customer to payment support today.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Listen with the agent this week.\n```"
+    },
+    {
+      "h2": "Which teams is it for?",
+      "md": "It fits the billing or account team at an electricity, gas or water supplier, a supplier that sells all three, or a housing provider that rebills energy or water to tenants. The calls it scores are the ones that arrive after every billing run: \"why is this estimated\", \"why is this so high\", \"why did my direct debit go up\", \"I've moved, where is my final bill\".\n\nPayment-difficulty calls, home moves and supply problems need different rules; score them in departments of their own. The [utility call scoring](/industries/utilities/call-scoring/) page covers payment support in depth. What this scorecard keeps from payment support is one General rule: every billing agent must notice when a customer says they cannot pay, and pass them on."
+    },
+    {
+      "h2": "Why do these rules carry the points they do?",
+      "md": "**Explains the bill in plain words** is worth 15 because almost every billing call is, underneath, a request to understand. Standing charges, unit rates, estimated readings and catch-up periods are clear to the agent and opaque to the customer. The pass criteria ask for the period, the usage and the charge involved, which is what a customer needs to check the bill themselves.\n\n**Takes or asks for a meter reading** is worth 15 because it fixes the cause of most estimated and catch-up bills. Without a reading taken on the call, the customer phones again next quarter. Asking for the meter serial avoids a reading being put against the wrong meter.\n\n**Verifies the account holder or their nominee** mentions a password on purpose. In Great Britain, Ofgem lists among the help on a supplier's Priority Services Register an identification and password scheme if someone needs to visit or contact you, and the ability to nominate someone to receive communications and bills (Ofgem, read 10 December 2026). An agent who refuses to speak to a registered nominee, or skips an agreed password, fails the same rule."
+    },
+    {
+      "h2": "How do you adapt it to your supplier?",
+      "md": "- **Water companies**: rename \"Estimated or catch-up bill\" to cover assessed charges and metered bills, and add a category \"Unmetered or assessed charges\" for rateable-value or assessed-household questions, Only on calls it applies to.\n- **Smart meters**: if most customers have smart meters, change \"Takes or asks for a meter reading\" to \"Checks the smart meter is sending readings\" and add \"Book a meter check visit\" to the reasons.\n- **Prepayment**: prepayment customers rarely call about bills; send their calls to a separate department with rules about top-ups and emergency support.\n- **Business accounts**: business billing involves contracts and multiple sites. Use a separate department.\n- **Fixed Scoring**: if you prefer every rule worth 10 points, switch the department to Fixed Scoring and keep the two support tabs so those calls still surface.\n- **Threshold**: 60 is a starting line for the Low score tab. Move it once you know your team's average."
+    },
+    {
+      "h2": "What does the scored call give a billing manager?",
+      "md": "Each call shows the transcript, sentiment, the result of each rule that applied with quotes, a conclusion and suggestions, plus whether the query was resolved and why not. In **Reports → Progress**, **Why calls were not Query resolved** shows the reasons by count; a billing run where \"Needs a meter reading\" leads is a signal to ask for readings before the next run, not to coach agents. The query_type call data shows which kinds of bills drive calls; amount_questioned shows how large the disputed amounts are.\n\nTo turn low scores into coaching, use the workflow template **Coaching after a low-scoring call** and change its \"Greeting\" rule to \"Spots payment difficulty and passes it on\". Managers leave **Well done** and **To improve** notes on calls, and agents read them under **My calls**."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Billing department",
+      "text": "Go to Voice QA → Departments → Add Department. Name it Billing and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the General rules",
+      "text": "Open the department → Scoring → Rules → General. Add the four rules with New Rule, pasting the pass criteria and setting the points."
+    },
+    {
+      "name": "Add the two bill categories",
+      "text": "With Add Category, create Estimated or catch-up bill and High bill or direct debit change. Paste each What it covers line, choose Only on calls it applies to, and add their rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "In Scoring → Outcome, turn on Count an outcome on each call, name it Query resolved, choose Yes or No, tick Yes as the success and add the five reasons. In Call data, add the four details with New detail.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "In Scoring → Needs attention, add the three tabs with their conditions, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Score calls",
+      "text": "In Processing, turn on Score new calls and Transcribe new calls and pick the Report language. Exclude internal lines under Settings → Excluded numbers, then upload calls from the last billing run to check the scores.",
+      "screen": "media/screens/voiceqa-calls-list-full.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a call failed if the customer still disagrees with the bill?",
+      "a": "No. The outcome records that the query was not resolved and why; the rules judge how the agent explained and what they did. A clear, correct call with an unhappy customer can still score well."
+    },
+    {
+      "q": "Can one department cover electricity, gas and water bills?",
+      "a": "Yes, as long as the same agents take them. Add fuel or service as a One of a list call data detail to compare them in reports."
+    },
+    {
+      "q": "How does Voice QA know a customer is on a password scheme?",
+      "a": "From the call: the agent asking for the password or the customer offering it. Describe what passes in the rule, and the AI judges it from the transcript."
+    },
+    {
+      "q": "Can the Needs attention tab start a workflow?",
+      "a": "Workflows can act on call data. A workflow On call evaluated can check support_need_mentioned and create a task for the support team, linked to the customer's contact."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/utilities/call-scoring/",
+    "/industries/utilities/ai-receptionist/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ofgem.gov.uk/your-energy-supply/how-manage-your-energy-supply/join-your-suppliers-priority-services-register",
+      "title": "Join your supplier's Priority Services Register - Ofgem",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-calls-list-full.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Weighted Scoring / Fixed Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls",
+    "FE locales/en/voiceqa-departments.json rules.general.*, rules.create.*, category.*: General; Add Category; What it covers; Only on calls it applies to",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, Yes or No, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; One of a list, Yes or no, Number; What to look for; workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs by a rule's points / call data / score; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language; Excluded numbers",
+    "FEAT: transcript, sentiment, rule outcomes, quotes, conclusion, suggestions; FE voiceqa-reports.json missed.*: Why calls were not <outcome>",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: change rule Greeting; FE voiceqa.json review.*, nav.myCalls",
+    "FE locales/en/workflows-elements.json: On call evaluated, Create task (Link to contact)"
+  ],
+  "updated": "2026-12-10"
+}

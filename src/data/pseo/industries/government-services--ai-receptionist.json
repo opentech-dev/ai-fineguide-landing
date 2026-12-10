@@ -1,0 +1,146 @@
+{
+  "set": "industries",
+  "slug": "government-services/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Government Offices: Public Phone Lines",
+  "description": "How an AI receptionist answers a public office's phone: hours, documents, appointment and status requests, relay calls handled, emergencies to 911.",
+  "h1": "AI receptionist for government services",
+  "target_phrase": "ai receptionist for government offices",
+  "answer": "An AI receptionist for a city, county or agency phone line answers every call in the caller's language: opening hours, documents to bring, how to apply, where to go. Appointment and status requests become callback tasks for the right department, or callers are sent to the online system that holds their case. Callers who ask for a person are transferred during staff hours; emergencies are sent to the emergency number.",
+  "takeaways": [
+    "Hours, closures, document lists and application steps are answered from the office's own pages.",
+    "Appointment and status requests become callback tasks routed to the department that owns them.",
+    "Each public number can go to its own assistant through Number Routing.",
+    "Relay calls are treated like any other call; emergencies are sent to the emergency number."
+  ],
+  "sections": [
+    {
+      "h2": "What do residents call a public office about?",
+      "md": "The phone is still the first channel for many residents, especially older people and those who find forms hard. A clerk's office, a service centre or an agency helpline hears the same calls every day:\n\n- \"Are you open today with the snow?\"\n- \"What do I bring to renew my residential parking permit?\"\n- \"I need an appointment for a marriage licence. What's the earliest?\"\n- \"I sent my business licence application last month and haven't heard anything.\"\n- \"My water bill is double what it usually is.\"\n- \"Is there a fee for a copy of a birth certificate, and can I pay by card?\"\n- \"Which office do I go to for a building inspection?\"\n- \"Do you have someone who speaks Polish?\"\n- \"Can I bring my guide dog into the building?\"\n- \"There's a tree down across [road].\"\n- \"I'd like to speak to someone about my property tax assessment.\"\n- \"My neighbour's house is on fire.\"\n\nThe first half is information that is already published, but long hold queues keep residents from it. The status and appointment calls need the department's own systems. Complaints and disputes need staff. The last call needs the emergency number, immediately."
+    },
+    {
+      "h2": "What does the assistant handle, and what goes to staff?",
+      "md": "**It answers what the office publishes.** Opening hours and closures, addresses and which counter handles what, document lists, fees as published and payment methods, how to apply online, accessibility of the building, and interpreter arrangements. Add your website under **Learning Context → Websites** (kept in sync, so a closure notice on the home page is picked up) and your service guides under **Documents**.\n\n**It turns requests into callback tasks.** On a call, appointment requests and status questions are taken as callback requests: the caller's name, number, the service and any reference number go into a task in your CRM, and the department calls back. For residents who prefer to do it themselves, the assistant gives the address of your online booking or case portal.\n\n**It never decides.** In **Voice → Call settings → Instructions for calls** (used instead of the Persona instructions while on a call):\n\n> You answer the phone for [Office name]. Give information only from what you have learned. Never say whether someone qualifies for a benefit, exemption, permit or refund, and never comment on a decision. Do not ask for social security or national ID numbers; a reference number is enough. If the caller describes a fire, a crime happening now, a medical emergency, a gas smell or a downed power line, tell them to hang up and call [911] now. For a tree or debris blocking a road, give [the public works emergency number].\n\n**Callers can reach a person.** On the **Voice** page, set **Transfer to a person** to **Transfer the call to your team**, enter the **Team number**, choose **Only during team hours**, and tick **Also take callback requests** so callers outside staff hours leave a request instead. A caller who asks for a person is put through.\n\n**Relay calls are ordinary calls.** Under the ADA, the Department of Justice says covered entities, which include state and local governments, must accept telephone calls placed through TRS and VRS, and that staff who answer the telephone must treat relay calls just like other calls; the relay service is reached by calling 7-1-1 (ADA.gov, read 10 December 2026). Add a line to the instructions: \"If a relay operator introduces the call, answer the caller normally and allow time for the relay.\" Train staff who take transferred calls the same way, and check the rules for your own country."
+    },
+    {
+      "h2": "How do you set up phone lines for several departments?",
+      "md": "Most public bodies publish more than one number. In **Telephony → Number Routing**, each number goes to the assistant you choose:\n\n- the **main switchboard** to a general assistant that knows every department's hours and routes requests;\n- the **permits and licensing line** to an assistant whose learning context is the permit guides, with its own team number for transfers;\n- the **tax and payments line** to an assistant loaded with billing pages, instalment rules and payment methods.\n\nThen, on each assistant's **Voice** page:\n\n1. **Answer voice calls**: on. **Voice and Languages**: add the languages spoken in your area; it answers in the language the caller speaks, across 14 languages for phone calls.\n2. **Greeting**: \"You've reached [Office name]. If this is an emergency, hang up and call [911]. How can I help?\" Keep it under ten seconds.\n3. **Answering hours**: **Always** turns the line into a 24-hour information service. An office that wants staff to answer during the day can choose **On a schedule** and let the assistant take evenings and weekends; for a line that needs a duty officer at night, set **Outside these hours** to **Forward to another number**.\n4. **Greet returning callers by name**: useful for a helpline that residents call repeatedly, when their number is saved in Contacts.\n5. **Longest call**: long enough for a document list read slowly.\n\nCalls arrive over Twilio or your own SIP trunk, so the published numbers do not change."
+    },
+    {
+      "h2": "Which questions and answers should a public office load for the phone?",
+      "md": "Spoken answers should be short and in the order a caller acts on them. Under **Learning Context → Questions and answers**, add pairs such as these and fill the [brackets]:\n\n1. **Q:** Are you open today? **A:** [Our offices are open Monday to Friday, 8:00 to 17:00.] Closures for weather or holidays are posted at [web address] by 7:00.\n2. **Q:** What do I bring to renew a parking permit? **A:** Your current permit number, proof of address dated in the last [90] days, and the vehicle registration.\n3. **Q:** How do I get a copy of a birth certificate? **A:** Order online at [address] or come to [office] with photo ID. Copies are [fee as published]; we take card and cash.\n4. **Q:** How can I check my application? **A:** Go to [portal address] with your reference number, or I can take your details and the department will call you back.\n5. **Q:** Is the building accessible? **A:** Yes: step-free entrance on [street], lifts to all floors, and a hearing loop at the main counter. Service animals are welcome.\n6. **Q:** Can I get an interpreter? **A:** Yes, free of charge. Tell us your language when you book and we'll arrange one, in person or by phone.\n7. **Q:** Who do I call about a tree down or a blocked drain? **A:** Call public works on [number], day or night. If it's blocking traffic and dangerous, call [911].\n8. **Q:** How do I pay my water bill? **A:** Online at [address], by phone on [number], by direct debit, or at [office]. Your account number is on the top right of the bill."
+    },
+    {
+      "h2": "How do you score the calls staff take after a transfer?",
+      "md": "When the assistant transfers a caller, a staff member picks up a resident who has already explained their need once. Those calls set how the office is judged. In **Voice QA → Departments**, add a department for the service desk with **Weighted Scoring**, then **Scoring → Rules**: create a category \"Transferred and returned calls\", rule type **Incoming**, scored **Only on calls it applies to**, with the rules in the table below.\n\nUnder **Outcome**, ask \"Was the request resolved on this call?\" (Yes or No) with reasons Needs a site visit, Passed to another agency, Waiting for documents, Caller disputes a decision. Under **Needs attention**, add a tab for calls where \"Treats relay and interpreted calls like any other\" failed: next step, \"Supervisor listens and gives feedback within the week.\" Recordings come from the Android recorder app, from your phone system through a Custom integration, or from uploaded files."
+    },
+    {
+      "h2": "Which workflow sends each callback to the right department?",
+      "md": "The Voice page creates a callback task on the default board. A workflow moves it to the department that owns it. In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A task; Fire when the record is created)\n- → **Split path**, top to bottom: notes mention a permit or licence → Permits path; notes mention a bill, tax or payment → Payments path; notes mention a certificate, marriage or registration → Registry path\n- → each path: **Create task** on that department's board, Type of task: Callback, Due in 1 working day, Link to contact → **Notify** the department lead\n- → for requests that match none, follow the Split path with an **If / else** that sends a **Notify** to the switchboard supervisor\n\nOpen **Tests** and run it on a real callback task; nothing is written by a test."
+    },
+    {
+      "h2": "Which numbers show the phone line works?",
+      "md": "- **Calls answered without staff**, and what they were about: intents and sentiment on the assistant's **Analytics** page.\n- **Callback tasks per department and time to close**: **CRM → Tasks**, filtered by board.\n- **Resolved on first contact** for transferred and returned calls: **Voice QA → Reports → Progress**, with the reasons for the rest.\n- **The weakest rule** on staff calls: **Voice QA → Reports → Rules**, and the **Staff** list for anyone scoring under 60.\n- **Calls outside office hours**: callback tasks created at night and at weekends show how much the 24-hour line carries."
+    },
+    {
+      "h2": "What does a snow day look like at a town hall? An example",
+      "md": "An illustration for a mid-sized town, not measured data.\n\n- **06:30**: the communications team posts \"Offices open at 10:00 today\" on the home page. The same wording goes into the \"Are you open today?\" pair under Questions and answers, so the phone line says it from the first call.\n- **07:00–10:00**: 160 calls, three times the usual number. 120 are about opening times, waste collection and parking bans, answered by the assistant. 22 callers report trees and blocked roads and are given the public works number; two describe a fallen power line and are told to call 911.\n- **10:00–17:00**: staff are in. 40 callers ask for a person and are transferred. 31 status and appointment requests become callback tasks, routed by the workflow to Permits, Payments and Registry.\n- **One afternoon call** comes through a relay service. The assistant answers normally and, when the caller asks for the permit desk, transfers the call.\n- **Next day**: Voice QA shows the transferred calls scored 78 on average; the coaching list asks two staff members to give a reference number at the end of every call."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for transferred and returned calls at a public service desk (Incoming, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Greets with office and name",
+        "States the office and the staff member's name",
+        "10"
+      ],
+      [
+        "Does not make the caller start over",
+        "Confirms the need the caller describes and continues from it",
+        "15"
+      ],
+      [
+        "Treats relay and interpreted calls like any other",
+        "Speaks to the caller, allows time for the relay or interpreter, does not hurry or hang up",
+        "20"
+      ],
+      [
+        "Gives accurate published information",
+        "Hours, fees and documents match the office's published pages",
+        "20"
+      ],
+      [
+        "Explains the next step and timescale",
+        "Says what happens next and when the resident will hear",
+        "20"
+      ],
+      [
+        "Gives a reference",
+        "Provides a reference number or where the request is recorded",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the AI receptionist book appointments on the phone?",
+      "a": "On calls it takes the appointment request as a callback task for the department, or gives the address of your online booking page. In web chat, an assistant action can check free slots in your booking system when it has an API."
+    },
+    {
+      "q": "Can callers check the status of an application by phone?",
+      "a": "The assistant gives the address of your online portal and takes a callback request with the reference number, so the department can answer from its own system."
+    },
+    {
+      "q": "What does it do with an emergency call?",
+      "a": "Your Instructions for calls tell it to say at once that the caller should hang up and dial the emergency number."
+    },
+    {
+      "q": "Can we keep our published phone numbers?",
+      "a": "Yes. Calls come in over your Twilio account or SIP trunk, and Number Routing sends each number to the assistant you choose."
+    },
+    {
+      "q": "Does it speak the languages of our residents?",
+      "a": "Phone calls work in 14 languages, and it answers in the language the caller speaks. Add the languages on the Voice page."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/industries/government-services/website-chatbot/",
+    "/call-center/",
+    "/blog/connect-ai-voice-agent-sip-pbx/",
+    "/blog/call-center-automation-with-ai/",
+    "/voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ada.gov/resources/effective-communication/",
+      "title": "ADA Requirements: Effective Communication - ADA.gov",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/crm-tasks-board.png",
+    "media/screens/voiceqa-staff-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json tabs.*: Websites kept in sync, Documents, Questions and answers",
+    "FE locales/en/agents-voice.json handoff.*: Transfer the call to your team, Team number, Only during team hours, Also take callback requests (task in CRM); BRIEF section 0: on calls outcome is a callback task",
+    "CLIN: API modules/voice/voice.service.ts createCallbackTask: callback task on the default CRM board",
+    "FE locales/en/agents-voice.json callSettings.*: Instructions for calls used instead of Persona instructions; Longest call",
+    "FE locales/en/telephony.json routing.*: Number Routing, each number to the assistant you choose; FEAT Twilio or your own SIP trunk",
+    "FE locales/en/agents-voice.json sound.*, answering.*: Languages, Greeting, Greet returning callers by name, Always / On a schedule / Forward to another number",
+    "FEAT; CLIN: phone calls in 14 languages",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*, attention.* (tabs, What to do); FEAT call sources",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.*, split.* (paths top to bottom, fallback via If / else), createTask.* (Board, Type of task, Due), notify.*; Tests",
+    "FE locales/en/voiceqa-reports.json; voiceqa.json staff 'Scoring under 60'; FEAT Analytics intents, sentiment",
+    "FE modules/agents/actions/ActionsPage.tsx: actions on chat channels"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,137 @@
+{
+  "set": "integrations",
+  "slug": "n8n",
+  "lang": "en",
+  "title": "n8n integration: hosted or your own n8n, plus AI actions",
+  "description": "Run n8n hosted by FineGuide or connect your own instance, then turn any n8n workflow that starts with a webhook into an action your AI assistant uses.",
+  "h1": "FineGuide and n8n: a hosted instance or your own, wired to your AI assistants",
+  "target_phrase": "n8n ai chatbot integration",
+  "answer": "FineGuide connects to n8n in two ways from the n8n page in the left menu: start an n8n instance hosted and maintained by FineGuide, or connect an instance you already run with its URL and an n8n API key. Once connected, any n8n workflow that starts with a Webhook node can become an assistant action, run in the middle of a conversation.",
+  "takeaways": [
+    "Two setups on the Setup n8n page: Host n8n on FineGuide, or Connect Existing Instance with Instance URL and API Token.",
+    "A hosted instance is provisioned for you, with updates and backups handled, and Open n8n signs you straight in.",
+    "Assistant → Actions → From n8n lists your workflows that start with a webhook; pick one and it becomes an action.",
+    "n8n can also receive FineGuide's webhooks and call FineGuide's REST API with an API key."
+  ],
+  "sections": [
+    {
+      "h2": "Why connect n8n to FineGuide?",
+      "md": "n8n is a workflow automation tool with a large catalogue of nodes for other services. FineGuide has its own visual workflow builder for CRM, chat, email and call events, and n8n covers the long tail: the regional booking system, the spreadsheet a branch still keeps, the internal tool that only has an HTTP endpoint. Connecting the two lets an AI assistant in FineGuide reach anything an n8n workflow can reach, without FineGuide having to build a connector for each system.\n\nThe people who use it are usually an operations lead or an agency building for a client: someone comfortable dragging nodes in n8n who wants the website chat, WhatsApp or Instagram assistant to *do* something, such as check stock, reserve a table, or file a warranty claim, rather than only answer from its knowledge."
+    },
+    {
+      "h2": "Option 1: Host n8n on FineGuide",
+      "md": "Open **n8n** in the left menu of the app. The page is titled **Setup n8n** with two cards. The first carries the badge **Hosted by FineGuide**: FineGuide provisions an n8n community edition instance connected to your account and takes care of provisioning, updates and backups, so there is no server for you to manage.\n\nPress **Get Started** to reach **Provision New n8n Instance**. Under **Admin Credentials** enter an **Admin Email** and an **Admin Password** (at least 8 characters with an uppercase letter, a lowercase letter and a number), accept n8n's Privacy Policy and Terms and Conditions, and press **Setup n8n Instance**. The status shows **Provisioning** and then **Active**, and the **Managed Instance** card lists the **Instance URL** and **Admin Email**.\n\nFrom then on, **Open n8n** opens the editor already signed in. FineGuide also creates the API connection to this instance for you, so the assistant's **From n8n** list works straight away."
+    },
+    {
+      "h2": "Option 2: Connect Existing Instance",
+      "md": "If you already run n8n, on n8n Cloud or on your own server, choose **Connect Existing Instance** and then **Connect to n8n**. The form asks for two things:\n\n- **Instance URL**: the full address where n8n is hosted, starting with http:// or https://. The app reminds you that the instance must be reachable from the internet, since FineGuide calls it.\n- **API Token**: created in n8n. n8n's documentation (read 10 December 2026) puts it under **Instance settings → n8n API → Create an API key**, with a label and an expiry; copy the key it shows.\n\nPress **Connect to n8n**. FineGuide sends the token in n8n's own `X-N8N-API-KEY` header when it reads your workflows. The connected view shows **API Connection** with the URL, the masked token and the date. When the n8n key expires or is rotated, **Update Token** replaces it without reconnecting, and **Refresh** re-reads the connection status."
+    },
+    {
+      "h2": "How does an n8n workflow become something the assistant does?",
+      "md": "In n8n, start a workflow with a **Webhook** node, build the steps, and end with n8n's **Respond to Webhook** node (or the webhook's own response setting) so the workflow answers with the result.\n\nIn FineGuide open the assistant, go to **Actions** and press **From n8n**. FineGuide lists \"your n8n workflows that start with a webhook\", each marked **Active** or **Inactive** with its number of webhooks; a workflow with several webhook nodes shows each path and full address. Pick one and press **Add action**. FineGuide reads the workflow and writes the action for you: its name, a description of when to use it, and the inputs the webhook expects.\n\nDuring a conversation the assistant decides from that description when to call the workflow, fills the inputs from what the customer said (an order number, a date, a postcode), sends the request and uses the workflow's answer in its reply. Before relying on it, open the action and press **Test** to send a request with sample inputs and see what n8n answered. If no n8n is connected yet, the same toolbar shows **Connect n8n**, which takes you to the n8n page."
+    },
+    {
+      "h2": "Sending FineGuide events to n8n, and n8n data back",
+      "md": "The connection above lets the assistant call n8n. The other direction uses FineGuide features that need no special setup:\n\n- **FineGuide to n8n**: an assistant's **Webhooks** page posts to any address when something happens in its chats: a message, a session opening or closing, a ticket, a rating, a session variable changing, a Facebook lead form. Paste an n8n Webhook URL there. FineGuide workflows can also call n8n with the **HTTP request** step, using saved secrets.\n- **n8n to FineGuide**: n8n's HTTP Request node can call FineGuide's REST API with a key from **Settings → API Keys**, sent as `x-api-key`, for example to create a contact or a deal. Or it can post to a FineGuide workflow started by **On a post to this workflow**, which hands the data to your own workflow steps."
+    },
+    {
+      "h2": "Disconnecting or removing n8n",
+      "md": "**Disconnect** on the n8n page asks before it acts. For a connected instance of your own it removes only the API connection, and you can reconnect at any time. For a hosted instance it deletes the instance itself and every workflow in it, which cannot be undone, so export the workflows you want to keep from n8n first. Actions already added to assistants stay listed under **Actions**, where you can switch them off or delete them."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Open the n8n page",
+      "text": "In the app's left menu choose n8n. The page Setup n8n shows two options."
+    },
+    {
+      "name": "Choose hosted or your own",
+      "text": "Press Get Started to host n8n on FineGuide, or Connect to n8n to enter your Instance URL and API Token."
+    },
+    {
+      "name": "Build a webhook workflow in n8n",
+      "text": "Start a workflow with a Webhook node and return the result with Respond to Webhook."
+    },
+    {
+      "name": "Add it to an assistant",
+      "text": "Open the assistant → Actions → From n8n, pick the workflow's webhook and press Add action.",
+      "screen": "media/screens/assistant-actions.png"
+    },
+    {
+      "name": "Test the action",
+      "text": "Press Test on the action, fill in sample inputs and send the request to see n8n's answer."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the hosted n8n the real n8n?",
+      "a": "Yes. FineGuide runs the n8n community edition for you, connected to your FineGuide account, and handles provisioning, updates and backups. You sign in with the admin email and password you chose."
+    },
+    {
+      "q": "Can I keep my self-hosted n8n and still use it with FineGuide?",
+      "a": "Yes. Choose Connect Existing Instance, enter its URL and an n8n API key. The instance has to be reachable from the internet."
+    },
+    {
+      "q": "Why doesn't my workflow show under From n8n?",
+      "a": "The list shows only workflows that start with a Webhook node. Add a Webhook trigger in n8n and it appears."
+    },
+    {
+      "q": "Can n8n create contacts or deals in FineGuide?",
+      "a": "Yes. Call FineGuide's REST API from n8n with an API key from Settings → API Keys, or post to a FineGuide workflow that starts with On a post to this workflow."
+    },
+    {
+      "q": "Does the chatbot wait for the n8n workflow to finish?",
+      "a": "Yes. The assistant sends the request, reads what the workflow answers, and uses it in its reply, so return the result from the workflow."
+    }
+  ],
+  "related": [
+    "/automations/",
+    "/blog/how-to-train-your-ai-assistants-to-trigger-n8n-workflows/",
+    "/blog/connect-fineguide-ai-with-n8n-the-ultimate-automation-powerhose/",
+    "/blog/zapier-make-n8n-alternative-ai-workflows/",
+    "/compare/zapier-make/",
+    "/integrations/api-actions/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.n8n.io/api/authentication/",
+      "title": "n8n Docs: API authentication (create an API key)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/",
+      "title": "n8n Docs: Webhook node",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.respondtowebhook/",
+      "title": "n8n Docs: Respond to Webhook node",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-actions.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend/apps/ai-workspace/src/routes/routes.tsx:209 (/n8n/:organizationId route); components/layout/nav-items.tsx:156,213 (n8n item in the left rail)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/n8n.json:3-31 (Setup n8n, HOSTED BY FINEGUIDE, community edition, connected to your account, provisioning/updates/backups, Connect Existing Instance)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/n8n.json:33-75 (n8n is connected, Open n8n, Refresh, Update Token, Disconnect; Managed Instance: Instance URL, Admin Email, Active/Provisioning/Error; API Connection)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/n8n.json:51 (remove texts: access removal reconnectable; managed instance deletion permanent with all workflows)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/n8n.json:76-102 (Connect Existing n8n Instance: Instance URL, API Token, must be accessible from the internet, http(s) scheme)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/n8n.json:104-137 (Provision New n8n Instance: Admin Email, Admin Password rules, n8n Privacy Policy and Terms, Setup n8n Instance)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/n8n/n8n-instance.service.ts:287-293 (on completed provisioning an n8nConnection with the instance API token is created)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/n8n/n8n-instance.service.ts:314-345 + n8n.controller.ts:207-251 (Open n8n: auth cookie sign-in to the hosted instance)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/n8n/n8n-api.service.ts:47-49 (calls {instance}/api/v1 with X-N8N-API-KEY)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/n8n/n8n-api.service.ts:243-298 (workflows with webhook trigger nodes; each webhook path with method and full URL)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/agents/actions/N8nPicker.tsx:17-119 (From n8n list: Active/Inactive, webhook count, path + URL, Add action)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-actions.json:7-13,203-222 (toolbar From n8n / Connect n8n / From a cURL command / New action; From n8n texts)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/agents/actions/ActionsPage.tsx:121-128 (Connect n8n navigates to /n8n/{orgId})",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/action/action.controller.ts:211-226 (POST n8n/import: n8n webhook workflow converted into an action schema)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-actions.json:160-184 (Test: Try it with these inputs, Send the request, It answered / Failed)",
+    "ai-gptcrawler/api/action_tools.py:1418-1490 (assistant sends the action request and its result goes back to the model)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-webhooks.json (Webhooks: POST on your own server; events Message, Session Open, Session Closed, Ticket, Rate Message, Variable Update, Lead Form, Message Delivery)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/workflows-elements.json (.triggers.webhook \"On a post to this workflow\"; .http \"HTTP request: Call another system, with your own secrets\")",
+    "answers-2026-12-10.md Question 1 item 9 (REST API key from Settings → API Keys sent as x-api-key)"
+  ],
+  "updated": "2026-12-10"
+}

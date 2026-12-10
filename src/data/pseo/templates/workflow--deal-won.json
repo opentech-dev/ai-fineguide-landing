@@ -1,0 +1,122 @@
+{
+  "set": "templates",
+  "slug": "workflow/deal-won",
+  "lang": "en",
+  "title": "Deal Won Workflow Template: Billing, Onboarding, Welcome",
+  "description": "A FineGuide CRM workflow for won deals: send the deal to billing, create kickoff, setup and check-in tasks, tag the company Customer, email a welcome.",
+  "h1": "Deal won: the onboarding workflow that starts when a deal closes",
+  "target_phrase": "deal won workflow automation",
+  "answer": "Deal won is a FineGuide CRM workflow template for the moment a deal is marked Won. It sends the deal to your billing system, then gives the deal owner three tasks: a kickoff tomorrow, setup in 3 days and a check-in in 14 days. It tags the company \"Customer\" and emails the contact a welcome. If billing fails three times, an admin is asked to send it by hand.",
+  "takeaways": [
+    "Starts on \"On a record changing\": a deal whose status becomes WON.",
+    "The billing call has its own failure lane, so a billing outage never stops the onboarding.",
+    "Your billing key is saved once under Secrets as billing_key and never appears in run history.",
+    "Deals without a company skip the tag; contacts without an email skip the welcome. Neither stops the run."
+  ],
+  "sections": [
+    {
+      "h2": "What happens when a deal is marked won?",
+      "md": "Everything that a closed deal sets in motion, in a fixed order. The outline shows the template with its address placeholder, the JSON body it sends and every task and email text.\n\n```text\nDeal won                                           Workflows → Templates\nNeeds: Workflows\n\nWHEN  On a record changing\n      Which record: A deal    Which field: status    Only when it becomes: WON\n\n1. HTTP request  \"Send the deal to billing\"\n     Method:  POST\n     Address: https://billing.example.com/deals          ← your billing system\n     Headers: Authorization = Bearer {{secrets.billing_key}}\n     Body:    {\"dealId\":\"{{lead.id}}\", \"name\":\"{{lead.name}}\",\n               \"amount\":\"{{lead.value}}\", \"currency\":\"{{lead.currency}}\",\n               \"contactEmail\":\"{{lead.contact.email}}\",\n               \"wonAt\":\"{{change.changedAt}}\"}\n     If this step fails: try up to 3 times, 10 seconds before the second try\n   ├─ Then ──────────────────────────────────────────────┐\n   └─ If it still fails                                  │\n        Create task  \"Have an admin send it by hand\"     │\n          Task:  Send {{lead.name}} to billing by hand   │\n          Notes: The billing system did not take the deal│\n                 after 3 tries: {{nodes.send_to_billing.error}}\n          Or a person from the run: the account owner    │\n          Due:   1 day after                             │\n                                                         ▼\n   Then set the customer up (both lanes continue here)\n2. Create task  \"Kickoff tomorrow\"\n     Task:  Kickoff: {{lead.name}}\n     Notes: Won on {{change.changedAt}}, worth {{lead.value}}.\n            Plan the kickoff with {{lead.contact.name ?? the customer}}.\n     Or a person from the run: the deal's owner     Due: 1 day after\n3. Create task  \"Setup in 3 days\"\n     Task:  Setup: {{lead.name}}\n     Notes: Set the customer up for what they bought.\n     Or a person from the run: the deal's owner     Due: 3 days after\n4. Create task  \"Check-in in 14 days\"\n     Task:  Check-in: {{lead.name}}\n     Notes: Two weeks in: ask how it is going.\n     Or a person from the run: the deal's owner     Due: 14 days after\n5. If / else  \"Does the deal have a company?\"\n   ├─ Yes, tag it\n   │    Add or remove tags  \"The company is a customer now\"\n   │      On: company    Add tags: Customer\n   └─ No\n   Then welcome them (both lanes continue here)\n6. If / else  \"Do we have the contact's email?\"\n   ├─ Yes, welcome them\n   │    Send email  \"Send the welcome\"\n   │      Which:   Write a new email\n   │      To:      {{lead.contact.email}}\n   │      Subject: Welcome aboard\n   │      What it says:\n   │        Hi {{lead.contact.firstName ?? there}}, thank you for choosing us.\n   │        {{lead.owner.name ?? Your account manager}} will be in touch\n   │        shortly to plan the kickoff.\n   │      ├─ Then\n   │      └─ If it cannot be sent → ends this lane only\n   └─ No → nothing\n\nNotes on the canvas (\"Before you turn it on\")\n  • Put your billing system's address here, and save your key under Workflow\n    secrets as \"billing_key\". The key never shows in run history.\n  • The account owner gets the by-hand task. Change it to your admin.\n  • Read the welcome email text and make it yours.\n```"
+    },
+    {
+      "h2": "How does the billing step work, and what if it fails?",
+      "md": "**HTTP request** posts the deal to an address you choose, with a JSON body built from the deal: its id, name, value, currency, the contact's email and the moment it was won. The address in the template, `billing.example.com`, is a placeholder; replace it with your billing or accounting system's endpoint, or with an n8n workflow that passes the deal on to the tool you use.\n\nThe Authorization header reads `{{secrets.billing_key}}`. You save the key once under **Secrets**, the button beside Help on the Workflows page, and the value is put in only as the request leaves. It never shows in the run history, so people who read Runs never see it.\n\nThe step is set to **try up to 3 times**. A temporary problem, such as a timeout or a server error, is tried again, each wait twice the one before. A request the billing system rejects as wrong is not retried, because it would be rejected the same way. If the step still fails, the lane **If it still fails** creates *Send [deal] to billing by hand* for an admin, with the error in the notes. Then both lanes join, and the customer is set up exactly as if billing had worked."
+    },
+    {
+      "h2": "What does the deal owner get?",
+      "md": "Three tasks, all assigned to the owner of the deal and dated from the moment it was won:\n\n| Task | Due | Notes |\n|---|---|---|\n| Kickoff: [deal] | tomorrow | Won on [date], worth [value]. Plan the kickoff with [contact]. |\n| Setup: [deal] | in 3 days | Set the customer up for what they bought. |\n| Check-in: [deal] | in 14 days | Two weeks in: ask how it is going. |\n\nTogether they form a light onboarding plan that nobody has to remember. The check-in in particular is the one most teams forget when the next deal is already on the table."
+    },
+    {
+      "h2": "How are the company and contact handled?",
+      "md": "Two If / else steps make sure the workflow fits both business and consumer sales. **Does the deal have a company?** tags the company *Customer* when there is one; a deal with a consumer has none, and the run simply continues. **Do we have the contact's email?** sends *Welcome aboard* only when there is an address. The welcome names the deal owner, or says *Your account manager* when the deal has none.\n\nThe welcome step has its own small failure lane, **If it cannot be sent**. A suppressed address or a sending domain that is not verified ends that lane only. The tasks and the tag are already in place, and the run finishes normally."
+    },
+    {
+      "h2": "An example: a web design agency",
+      "md": "As an illustration, think of an agency that builds websites for local businesses and invoices from an online billing tool with an API. A salesperson drags *Bakery website redesign* to Won on the deals board on Tuesday afternoon.\n\nWithin seconds the billing tool has the deal and drafts the first invoice. The salesperson has *Kickoff: Bakery website redesign* due Wednesday, *Setup* due Friday for access to the client's domain and hosting, and *Check-in* due in two weeks. The bakery's company record now carries the tag Customer, which moves it into the agency's customer filters. The owner of the bakery receives *Welcome aboard* signed with the salesperson's name. On the day the billing tool was down for maintenance, the office manager found *Send Bakery website redesign to billing by hand* on her list instead, and nothing else was delayed."
+    },
+    {
+      "h2": "How do you adapt it for other businesses?",
+      "md": "- **A training company.** Rename the tasks to *Send joining instructions* (tomorrow), *Confirm room and trainer* (3 days) and *Ask for course feedback* (set the due to the day after the course, or 14 days). Change the welcome to explain what happens before the first session.\n- **A solar installer selling to homeowners.** Most deals have no company, so the tag step is skipped by design. Replace *Setup in 3 days* with *Book the installation* and add a fourth task *Check the first month of generation* due in 30 days. Billing may be your finance partner's system; point the HTTP request there with its own secret.\n- **A software reseller.** Licences must be ordered from the vendor. Add a second HTTP request after billing to your licensing portal, with its own secret and its own by-hand fallback task for the person who orders licences.\n\nIf different deal types need different onboarding, put a **Split path** on the deal type right after the billing join, and give each path its own tasks."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Use the template",
+      "text": "In Workflows → Templates press Use this template on \"Deal won\".",
+      "screen": "media/screens/workflow-templates.png"
+    },
+    {
+      "name": "Save the billing key",
+      "text": "On the Workflows page press Secrets and save your billing system's key as billing_key, with the address it may be sent to."
+    },
+    {
+      "name": "Point the HTTP request at your system",
+      "text": "Open \"Send the deal to billing\", replace the Address, and check the Body fields against what your billing system expects."
+    },
+    {
+      "name": "Set people and texts",
+      "text": "In \"Have an admin send it by hand\" pick your admin. Rewrite \"Send the welcome\". Adjust task names and due days to your onboarding.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Test on a deal",
+      "text": "Open Tests and pick a deal; the test runs as if it had just become Won. Nothing is sent or written by a test.",
+      "screen": "media/screens/crm-deal-board.png"
+    },
+    {
+      "name": "Publish and turn it on",
+      "text": "Press Publish and set the status to Active. The next deal marked Won starts it."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need a billing system to use it?",
+      "a": "The onboarding tasks, the tag and the welcome are useful on their own. If you have no system to call yet, remove the HTTP request step and keep the rest."
+    },
+    {
+      "q": "Does it fire again if a deal is reopened and won a second time?",
+      "a": "A record-changing trigger treats each change as its own occasion, so a deal set back to Won starts a new run. Keep that in mind before toggling a deal's status for tidying."
+    },
+    {
+      "q": "Can the body include custom fields?",
+      "a": "Yes. Any value the run reads about the deal can go into the body. Build it as a tree of fields, or switch to Text and type the JSON yourself."
+    },
+    {
+      "q": "Is the key visible to people who edit workflows?",
+      "a": "The step only names the secret, billing_key. The value is put in as the request leaves and never appears in run history."
+    },
+    {
+      "q": "Can the welcome be sent on WhatsApp instead?",
+      "a": "Replace Send the welcome with a Send WhatsApp template step that uses an approved template, from your connected number to the contact's phone."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/business-automation/",
+    "/blog/workflow-automation-templates-sales-support/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/templates/workflow/quote-request-from-chat/",
+    "/best/ai-business-automation-platforms/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/workflow-step-settings.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/templates/deal-won.template.ts (origin/main, v5): name, description, sticky notes, trigger RECORD_CHANGED lead status becomes WON, requiresModules workflows, webhook POST with secrets.billing_key header and JSON body, retry 3 attempts 10 s, error lane task, join, three tasks due 1/3/14 days for lead owner, has_company condition + add_tags Customer on company, has_email condition + send_email welcome with error lane ending its own lane",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.* (Which record, Which field, Only when it becomes, Say WON), http.* (Method, Address, Headers, Body), sendWhatsapp.*",
+    "FE locales/en/workflows.json dialog.failure.*: Try it up to N times, waiting before the second try; each wait twice the one before; Run other steps if it still fails",
+    "FE locales/en/workflows-help.json manual.steps.webhook.watch: secrets never in run history, a 500 or timeout retried, a 400 not; sections.outside.body.secrets: Secrets button beside Help; http.body.help: tree or Text",
+    "FE locales/en/workflows-list.json list.header.secrets Secrets; FE workflows-help.json sections.values.body.secrets: saved under Secrets with the addresses it may be sent to",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/send-email.handler.ts: suppressed address or unverified domain fails the step",
+    "FE locales/en/workflows-help.json sections.triggers.body.oncePerThing: record changes are each their own occasion; sections.testing.body.pick: record-changed test says what changed",
+    "BRIEF 4.4: n8n managed or your own; Split path step",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json templates.intro, templates.card.use / turnOn / turnOnHint: Use this template makes a draft that is off until turned on; Turn it on for ready templates",
+    "FE locales/en/workflows-help.json sections.templates.body.list: draft is the only copy, notes on the canvas say what to change, account owner stands in where a person is needed, templates listed only where the product exists",
+    "FE locales/en/workflows-builder-tools.json status.*: Draft / Active / Paused; more.settings: Settings (Description, Time zone, Steps per run)",
+    "FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.header.publish, builder.header.saveEnable",
+    "FE locales/en/workflows-tests.json editor.run.button Run test, editor.values.change Change values, editor.save.saveTest; FE locales/en/workflows-help.json sections.testing.*: a test writes nothing"
+  ],
+  "updated": "2026-12-10"
+}

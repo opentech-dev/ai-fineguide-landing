@@ -1,0 +1,295 @@
+{
+  "set": "vs",
+  "slug": "vapi-vs-retell-ai",
+  "lang": "en",
+  "title": "Vapi vs Retell AI: builder API or contact-center suite",
+  "description": "Vapi vs Retell AI, compared on how you build agents, SIP telephony, outbound campaigns, testing and QA, languages and compliance, with a third option.",
+  "h1": "Vapi vs Retell AI: which voice agent platform fits your team?",
+  "target_phrase": "vapi vs retell ai",
+  "answer": "Vapi is an API-first developer platform: you pick the speech, model and voice providers, write tools as webhooks, and split complex calls into Squads of assistants. Retell AI runs the telephony, speech and model layers for you and adds contact-center features: a Dialer, warm transfer, IVR navigation, post-call analysis and AI QA. Engineers who want control lean to Vapi; operations teams lean to Retell.",
+  "takeaways": [
+    "Vapi (read 10 December 2026) is built for developers: Assistants, Squads with context-preserving handoffs, function and MCP tools, evals and simulations.",
+    "Retell AI (read 10 December 2026) is built for contact centers: single-prompt or conversation-flow agents, a Dialer, contacts, post-call analysis and AI QA on sampled calls.",
+    "Both run on your own SIP trunk, both have an embeddable web widget with chat and voice, and both list SOC 2 and HIPAA on their official pages.",
+    "FineGuide is a third option for businesses that want AI calls on their own PBX tied to a CRM, outbound campaigns and Voice QA."
+  ],
+  "sections": [
+    {
+      "h2": "What is the main difference between Vapi and Retell AI?",
+      "md": "The difference is who the product expects to sit at the keyboard.\n\nVapi calls itself \"the developer platform for building voice AI agents\" and says it is \"API-native by design\" (docs.vapi.ai and vapi.ai, read 10 December 2026). A call is a pipeline you assemble: speech-to-text that \"converts user speech into text,\" a language model that \"processes the conversation,\" and text-to-speech that turns the reply back into a voice. Each layer is a provider you choose.\n\nRetell AI describes itself as \"a platform to build, test, deploy, and monitor AI voice and chat agents,\" and its docs say \"Retell runs the telephony, speech, and language model layers\" (docs.retellai.com, read 10 December 2026). The homepage speaks to contact-center teams, and the feature list reads like a call-floor checklist: warm transfer, IVR navigation, voicemail detection, a Dialer, AI QA.\n\nBoth are capable of the same core job, answering and placing calls with an AI agent, and both report fast turn-taking (Vapi cites \"sub-600ms response times,\" Retell \"about 600 milliseconds\"). The choice is mostly about workflow: code and composition on Vapi, configuration and operations on Retell. If you are also weighing FineGuide against either, see [FineGuide vs Vapi and Retell](/compare/vapi-retell/)."
+    },
+    {
+      "h2": "How do you build an agent on Vapi versus Retell AI?",
+      "md": "**On Vapi**, the starting unit is an Assistant, which uses \"a single system prompt plus tools and structured outputs.\" When one prompt grows unwieldy, you build a Squad: \"Squads solve this by splitting complex prompts into focused assistants,\" the first member starts the call, and Handoff Tools define which assistant takes over and when. Tools carry the business logic. A function tool sends a `tool-calls` webhook \"to a server you control, so your code decides what happens\"; built-in tools transfer a call, end it, send an SMS, dial keypad digits or make an API request; MCP tools connect to an MCP server at runtime. Prebuilt guides cover Make, n8n, Google Calendar, Google Sheets, Slack and GoHighLevel (docs.vapi.ai, read 10 December 2026).\n\n**On Retell AI**, you choose between a single-prompt agent (\"Describe the whole task in one prompt and let the model run the conversation\") and a conversation flow that divides the task \"into nodes for tighter execution control or less context per node.\" A knowledge base can crawl a website or take uploaded documents. Integrations are connected once and become available to every agent; the list includes HubSpot, Salesforce, Microsoft Dynamics 365, GoHighLevel, Zoho CRM, Monday.com, Calendly, Cal.com, Google Calendar, Zendesk and Slack (docs.retellai.com, read 10 December 2026).\n\nIn short, Vapi assumes you will write the handler; Retell assumes you would rather pick the integration from a list."
+    },
+    {
+      "h2": "Which one connects to my phone system more easily?",
+      "md": "Both support bring-your-own telephony; they describe it differently.\n\nVapi's phone-systems guide covers numbers from Twilio (connected with an Account SID and auth token), Telnyx and Vonage, and a SIP trunk, which it defines as \"a standing SIP connection between a carrier or phone system and Vapi.\" Its SIP page mentions passing call details \"to your PBX or contact center platform,\" and its transfer tool routes a live call \"to a phone number or SIP URI\" (docs.vapi.ai, read 10 December 2026).\n\nRetell's custom telephony guide \"shows how to integrate Retell agents with your telephony provider and use your own numbers,\" with detailed guides for Twilio, Telnyx and Vonage and the note that \"other telephony providers that support SIP trunks work too.\" It explains elastic SIP trunking for connecting to the public phone network, and a second method where your own system dials the call to Retell's SIP URI (docs.retellai.com, read 10 December 2026).\n\nIf you already run a PBX, both can be reached over SIP. Retell's two documented methods give phone-system administrators a clear choice; Vapi's guide is written for developers wiring numbers and trunks through its dashboard and API."
+    },
+    {
+      "h2": "How do outbound campaigns compare?",
+      "md": "**Vapi's outbound campaigns** \"let you call a list of contacts with an assistant or squad.\" You upload a CSV or enter contacts by hand, up to 10,000 per campaign; start at once or within a scheduled calling window; and set a maximum concurrency. Each contact is processed independently, so a finished campaign shows a result per contact, filterable by pending, dispatched, completed, failed, skipped or pre-dial failed (docs.vapi.ai, read 10 December 2026).\n\n**Retell's Dialer** treats a campaign as an operational object. The campaign type is chosen at creation; contacts, compliance checks and the calling sequence lock when you launch; a scheduled start can be set in your chosen time zone; calls go out inside each contact's calling window; pausing stops new dials within about a minute. A Standard campaign completes itself when every contact reaches a final stage. Retell's Contacts feature keeps a record of the people your agents talk to, matched by phone number, and passes their fields to the agent as dynamic variables on the next call (docs.retellai.com, read 10 December 2026).\n\nVapi's approach is lean and API-friendly; Retell's adds the controls a dialer supervisor expects."
+    },
+    {
+      "h2": "How do Vapi and Retell AI test agents and measure call quality?",
+      "md": "**Before launch**, Vapi offers two test types. An Eval provides \"the conversation up to a decision\" and checks what the agent does next; a Simulation gives \"the caller's goal and relevant facts\" to an AI tester that \"acts as the caller and adapts during a complete conversation.\" Voice simulations exercise speech recognition, voice output and timing, and Vapi advises several iterations for critical scenarios (docs.vapi.ai, read 10 December 2026).\n\n**After each call**, Vapi's call analysis writes a summary, extracted structured data and a success evaluation against a rubric you define. Retell's post-call analysis fills a summary, the caller's sentiment, whether the call met your success criteria, and whether it reached voicemail, plus custom fields described in plain language.\n\n**At scale**, Retell adds AI QA: it \"automatically evaluates a sampled set of your calls against rules and metrics you configure,\" surfaces diagnostics such as hallucinations, knowledge-base accuracy, overlapping speech, sentiment and tool usage, each backed by transcript evidence, and charts average score, resolution rate and latency over time (docs.retellai.com, read 10 December 2026). Teams that need a QA dashboard out of the box will value this; teams that pipe analysis into their own warehouse may prefer Vapi's structured outputs."
+    },
+    {
+      "h2": "How do languages, compliance and data regions compare?",
+      "md": "**Languages.** Vapi's multilingual guide notes that several transcription providers detect language automatically; Deepgram \"offers the best balance of speed and multilingual accuracy,\" Google STT covers 125+ languages and Gladia 110+, while Azure offers \"400+ voices across 140+ languages.\" Retell requires every language to be covered by both a voice and a speech-recognition provider, and Deepgram and Soniox support \"any-to-any code-switching\" for multilingual agents (both read 10 December 2026).\n\n**Compliance.** Vapi's homepage states \"SOC 2, HIPAA, and PCI compliant,\" with enterprise sign-on and granular access controls. Retell's compliance page says it is \"HIPAA and GDPR compliant and SOC 2 Type 1 and 2 certified,\" requires a signed BAA before PHI is sent, and holds zero-data-retention agreements with its model, speech-recognition and text-to-speech subprocessors.\n\n**Data region.** Vapi documents an EU region in which the dashboard, API and SIP all run in the European Union, offered with its Premier Success Package; each organization belongs to one region."
+    },
+    {
+      "h2": "Can either one also chat with website visitors?",
+      "md": "Yes, both have an embeddable widget. Vapi's web widget is \"a customizable, floating chat interface that supports both text chat and voice conversations,\" added \"with a single line of code,\" with voice-only and chat-only modes (docs.vapi.ai, read 10 December 2026).\n\nRetell's chat widget lets visitors \"text-chat with a chat agent, talk to a voice agent in the browser, or request a phone callback,\" keeps chats in the browser so a returning visitor resumes the last one, and offers a chat WebSocket for streaming replies into your own interface (docs.retellai.com, read 10 December 2026). Retell's callback request is a neat bridge from website to phone for sales teams."
+    },
+    {
+      "h2": "A third option: FineGuide",
+      "md": "Some teams comparing Vapi and Retell discover that the voice agent is only half of what they need; the other half is somewhere to put the caller, the deal and the score. FineGuide is built around that whole loop.\n\n- **AI calls on your phone system.** Inbound and outbound AI calls over SIP, with Twilio, Asterisk, FreePBX and 3CX. Each number is routed to the assistant you choose, and a call can be transferred to a person. Calls run in 14 languages.\n- **Campaigns ready to run.** Outreach, survey and promotion campaigns, built from CRM segments or a CSV import, with schedules, calling rules, test calls and reports.\n- **CRM records for every caller.** Contacts, companies, deals and tasks, each with a timeline that includes the calls and chats linked to it.\n- **Voice QA on every call.** Calls are scored against your own rules per department, with transcripts, sentiment, coaching and reports in 30 languages; each contact shows the score of their calls.\n- **Workflows on call events.** A call being received, transcribed or evaluated can trigger AI classification, a new task, tags or a pipeline move.\n- **Beyond the phone.** The same assistant works in the web chat (with a voice-call button), WhatsApp, Instagram, Messenger, Telegram and email.\n\nThe full side-by-side lives on [FineGuide vs Vapi and Retell](/compare/vapi-retell/), and plans on the [pricing page](https://fineguide.ai/pricing/)."
+    },
+    {
+      "h2": "Which should you pick?",
+      "md": "- **If you are a developer building voice into your own product**, and you want to swap transcribers, models and voices freely, pick **Vapi**.\n- **If one prompt is not enough and you want specialised assistants handing calls to each other**, pick **Vapi** and its Squads.\n- **If you run a support or outbound floor** and want a Dialer, contact records, IVR navigation and sampled QA without writing code, pick **Retell AI**.\n- **If your website should offer chat, in-browser voice and a callback in one widget**, **Retell AI** covers all three.\n- **If you need data hosted in the EU** on a developer platform, look at **Vapi**'s EU region.\n- **If your calls should land in a CRM**, feed outbound campaigns and be scored against department rules on your existing PBX, pick **FineGuide**.\n\nTrial both finalists with the same script, the same phone line and the same ten test callers."
+    }
+  ],
+  "table": {
+    "caption": "Vapi vs Retell AI, with FineGuide as a third option (official sites, read 10 December 2026)",
+    "columns": [
+      "Capability",
+      "Vapi",
+      "Retell AI",
+      "FineGuide"
+    ],
+    "rows": [
+      [
+        "Built for",
+        "Developers (API-native)",
+        "Contact-center teams",
+        "Businesses running sales and support"
+      ],
+      [
+        "How you build",
+        "Assistants; Squads with handoff tools",
+        "Single prompt or conversation flow",
+        "Assistant from instructions, knowledge and actions"
+      ],
+      [
+        "Your own telephony",
+        "Twilio, Telnyx, Vonage; BYO SIP trunk",
+        "Elastic SIP trunk or dial-to-SIP-URI",
+        "SIP: Twilio, Asterisk, FreePBX, 3CX"
+      ],
+      [
+        "Outbound",
+        "Campaigns: CSV, schedule window, concurrency",
+        "Dialer: calling windows, compliance checks, sequences",
+        "Outreach, survey, promotion campaigns"
+      ],
+      [
+        "Transfer to a person",
+        "Transfer Call tool to number or SIP URI",
+        "Warm transfer",
+        "Transfer to a person on any call"
+      ],
+      [
+        "After the call",
+        "Summary, structured data, success evaluation",
+        "Summary, sentiment, success, voicemail, custom fields",
+        "Voice QA score, transcript, sentiment"
+      ],
+      [
+        "Quality at scale",
+        "Evals and simulations",
+        "AI QA on sampled calls",
+        "Voice QA on every call, per department"
+      ],
+      [
+        "CRM",
+        "Integrations (e.g. GoHighLevel)",
+        "Contacts; HubSpot, Salesforce, Zoho and more",
+        "Built-in CRM: contacts, deals, tasks"
+      ],
+      [
+        "Web widget",
+        "Text and voice",
+        "Text, browser voice, callback",
+        "Web chat with voice-call button"
+      ],
+      [
+        "Compliance and deployment",
+        "SOC 2, HIPAA, PCI; EU region option",
+        "HIPAA, GDPR, SOC 2 Type 1 and 2",
+        "Cloud, or on-premise under an Enterprise contract"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Is Vapi or Retell AI better for a small team with no developers?",
+      "a": "Retell AI is usually easier without developers: its single-prompt and conversation-flow agents, Dialer and integrations are configured in the dashboard (read 10 December 2026). Vapi rewards teams that can write webhooks and work with its API."
+    },
+    {
+      "q": "Can I use my own Twilio number on both?",
+      "a": "Yes. Vapi connects Twilio numbers with your Account SID and auth token, and Retell publishes a Twilio guide for its custom telephony (both read 10 December 2026). FineGuide also runs AI calls through Twilio, as well as Asterisk, FreePBX and 3CX."
+    },
+    {
+      "q": "Which one has better call analytics, Vapi or Retell?",
+      "a": "Retell offers more out of the box: post-call analysis plus AI QA, which scores a sample of production calls with transcript evidence and trends. Vapi gives you structured call analysis and test suites to build your own reporting (read 10 December 2026)."
+    },
+    {
+      "q": "Does either Vapi or Retell AI handle multiple languages in one call?",
+      "a": "Both can, through their speech providers: Vapi notes automatic language detection with Deepgram, Google and Gladia, and Retell supports code-switching with Deepgram and Soniox (read 10 December 2026). FineGuide runs AI phone calls in 14 languages."
+    },
+    {
+      "q": "What if I want the calls to create deals in a CRM?",
+      "a": "With Vapi or Retell you connect an outside CRM through integrations or tools. FineGuide keeps contacts, deals and tasks in its own CRM, links each call to the contact timeline, and lets a workflow move a deal after a call is evaluated."
+    }
+  ],
+  "related": [
+    "/compare/vapi-retell/",
+    "/best/ai-voice-agents/",
+    "/voice-ai/",
+    "/voice-qa/",
+    "/blog/connect-ai-voice-agent-sip-pbx/",
+    "/blog/chatbot-vs-ai-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.vapi.ai/quickstart/introduction",
+      "title": "Vapi docs: Introduction",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://vapi.ai/",
+      "title": "Vapi: voice agents for builders",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/squads",
+      "title": "Vapi docs: Squads",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/tools",
+      "title": "Vapi docs: Tools",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/tools/integrations",
+      "title": "Vapi docs: Integrations",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/phone-systems",
+      "title": "Vapi docs: Phone systems",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/advanced/sip",
+      "title": "Vapi docs: SIP",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/outbound-campaigns/overview",
+      "title": "Vapi docs: Outbound campaigns",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/test/test-suites",
+      "title": "Vapi docs: Test suites, evals and simulations",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/assistants/call-analysis",
+      "title": "Vapi docs: Call analysis",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/customization/multilingual",
+      "title": "Vapi docs: Multilingual",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/security-and-privacy/eu-region",
+      "title": "Vapi docs: EU region",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/chat/web-widget",
+      "title": "Vapi docs: Web widget",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.retellai.com/",
+      "title": "Retell AI: AI voice agents for contact centers",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.retellai.com/general/introduction",
+      "title": "Retell AI docs: Introduction",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.retellai.com/integrations/overview",
+      "title": "Retell AI docs: Integrations",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.retellai.com/deploy/custom-telephony",
+      "title": "Retell AI docs: Custom telephony",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.retellai.com/dialer/overview",
+      "title": "Retell AI docs: Dialer",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.retellai.com/features/contacts",
+      "title": "Retell AI docs: Contacts",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.retellai.com/features/post-call-analysis-overview",
+      "title": "Retell AI docs: Post-call analysis",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.retellai.com/ai-qa/overview",
+      "title": "Retell AI docs: AI QA",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.retellai.com/build/language-support",
+      "title": "Retell AI docs: Language support",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.retellai.com/general/compliance",
+      "title": "Retell AI docs: Compliance",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.retellai.com/deploy/chat-widget",
+      "title": "Retell AI docs: Chat widget",
+      "read": "2026-12-10"
+    }
+  ],
+  "facts_from_code": [
+    "fineguide-facts-2026-12-10.md: 'AI telephony: Twilio, Asterisk, FreePBX, 3CX and SIP.'",
+    "fineguide-facts-2026-12-10.md: 'AI phone calls, inbound and outbound.'",
+    "fineguide-facts-2026-12-10.md: 'Inbound number routing: each phone number goes to the assistant you choose.'",
+    "fineguide-facts-2026-12-10.md: 'Calls can be transferred to a person.'",
+    "fineguide-facts-2026-12-10.md: 'The chat widget speaks 24 interface languages; AI phone calls run in 14 languages.'",
+    "fineguide-facts-2026-12-10.md: 'Outbound AI call campaigns of 3 kinds (outreach, survey, promotion): segments, CSV import, schedules, calling rules, test calls, reports.'",
+    "fineguide-facts-2026-12-10.md: 'Contacts, companies, deals and tasks, each with a timeline, files, and the chats and calls linked to it.'",
+    "fineguide-facts-2026-12-10.md: 'Voice QA: AI scores every call against your own rules, per department — transcripts, sentiment, cases, staff coaching, statistics and reports. Reports in 30 languages.'",
+    "fineguide-facts-2026-12-10.md: 'Each contact's calls show their Voice QA score.'",
+    "fineguide-facts-2026-12-10.md: 'A visual workflow builder. Triggers: ... call received / transcribed / evaluated ...'",
+    "fineguide-facts-2026-12-10.md: 'Steps: AI classify / summarise / extract, create a task, add a comment, ... move a deal to a pipeline stage, send an email, notify, HTTP request'",
+    "fineguide-facts-2026-12-10.md: 'A voice-call button inside the web chat: visitors talk to the assistant instead of typing.'",
+    "fineguide-facts-2026-12-10.md: 'WhatsApp Business, Telegram (as a bot, or as a Telegram user account), Instagram (DMs and comments), Facebook (Messenger, page comments and lead forms), Slack, Discord.'",
+    "fineguide-facts-2026-12-10.md: 'Email: connect a Google, Microsoft or any IMAP/SMTP mailbox; the assistant drafts the reply, or sends it on its own after a delay you set.'",
+    "compare.ts FINEGUIDE_FACTS (cited in BRIEF.md): on-premise deployment under an Enterprise contract"
+  ],
+  "updated": "2026-12-10"
+}

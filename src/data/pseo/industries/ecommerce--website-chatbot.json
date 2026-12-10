@@ -1,0 +1,165 @@
+{
+  "set": "industries",
+  "slug": "ecommerce/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Online Stores: Orders, Returns, Sizing",
+  "description": "How a website chatbot for an online store answers order status, returns, sizing and delivery questions, and hands damaged parcels and refunds to staff.",
+  "h1": "Website chatbot for online stores",
+  "target_phrase": "website chatbot for ecommerce",
+  "answer": "A website chatbot for an online store answers the questions that fill a support inbox: where is my order, can I return this, which size should I take, how much is delivery. It reads order status from your store through an assistant action, explains returns from your own policy, and hands damaged parcels, refund disputes and double charges to a person in Messages.",
+  "takeaways": [
+    "Order status comes from your store's own system through an assistant action, after the shopper gives an order number and email.",
+    "Returns, delivery and sizing answers come only from your policy pages, size charts and loaded Q&A.",
+    "Damaged items, refund disputes and payment problems are handed to your team in Messages.",
+    "Images lets shoppers send a photo of a faulty item before a person picks the chat up.",
+    "Your team's callbacks on damage reports are scored in Voice QA with their own rules."
+  ],
+  "sections": [
+    {
+      "h2": "What do shoppers ask in an online store's chat?",
+      "md": "Read a month of chats from any store selling clothes, homeware, cosmetics or electronics and the same questions come back. Most arrive after the order is placed, not before:\n\n- \"Where is my order? It said 2 to 3 days and it's day 5.\"\n- \"The tracking hasn't moved since Tuesday. Is it lost?\"\n- \"I'm between an M and an L. Which one runs bigger?\"\n- \"Can I change the delivery address? I'm at work on Thursday.\"\n- \"How do I send this back, and who pays for the return label?\"\n- \"I sent my return ten days ago. When will I see the money?\"\n- \"Can I swap these for a different colour instead of a refund?\"\n- \"The box arrived crushed and the glass is broken.\"\n- \"My discount code says it's invalid.\"\n- \"Do you ship to Norway, and will I pay import charges?\"\n- \"I was charged twice for one order.\"\n- \"Is this coming back in stock in size 38?\"\n- \"Can I add a gift message and leave the price off the packing slip?\"\n\nThree groups sit in that list. Order tracking needs live data from your store. Delivery, returns and sizing need your written policy, said the same way every time. Broken goods, double charges and disputed refunds need a person who can look at the order and decide. A chatbot earns its place by handling the first two groups at 23:00 on a Sunday and by sending the third group to your team with the order number already in the chat."
+    },
+    {
+      "h2": "How does the chatbot check order status?",
+      "md": "Order status is an **assistant action**: a request the assistant sends to your store platform while it chats. Open **Assistants → (your assistant) → Actions** and add one in the way that suits your setup:\n\n- **From a cURL command**: paste the order-lookup request from your platform's API documentation as a cURL command.\n- **Connect n8n**: when the lookup needs several steps (find the order, then the carrier's tracking), build it once as an n8n flow.\n- **New action**: fill in the form yourself.\n\nGive the action a **Name** such as `get_order_status` and a **When to use it** line like \"Looks up an order by its number when the visitor asks where their order is.\" The assistant reads that line to decide when to call it. Add two **Inputs**, the order number and the email used at checkout, both **Required**, so the assistant asks for both before it looks anything up, and your store's API can check that they belong to the same order. Your API key goes in a header as `{{secrets.store_api_key}}`; the action refuses to run with a secret in the address. Press **Test** with a real order number before you turn it on.\n\nWrite in **Custom instructions** what the assistant may say with the result: the order's status, the carrier and the tracking link. Changes to an order that has already shipped, such as a new address, go to a person."
+    },
+    {
+      "h2": "Which chats does the assistant answer, and which go to your team?",
+      "md": "**The assistant answers** from what you load in **Learning Context**: your delivery page and returns policy under **Websites** (crawled with sub-pages and kept in sync, so a new returns window shows up in answers without a re-upload), size charts and care guides under **Documents** (PDF, Excel or CSV), and short exact answers under **Questions and answers**. On the **Features** page, set **What it answers** to **Only what it has learned**, with a **Reply to other questions** such as \"I can help with orders, delivery, returns and our products.\"\n\n**A person takes over** when money or a judgement call is involved. On **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**, for example:\n\n> Hand over when the shopper reports a damaged, faulty or wrong item; says they were charged twice or charged after cancelling; disputes a refund amount or says a refund has not arrived after the time in our policy; wants to change the address or cancel an order that has shipped; mentions a chargeback or a complaint to a payment provider; or is upset.\n\nThe shopper sees \"Connecting you to an operator…\", the assistant stops replying, and the chat waits for your team in **Messages → Conversations** with the whole history above it. Turn on **Images** under **Visitors can send** so a shopper with a crushed box can attach the photo to a message while the chat waits for your team. If the shopper would rather leave the details, the **Support request button** opens each request in your **Inbox** and puts a task on your default board."
+    },
+    {
+      "h2": "How should the chat explain returns and refunds?",
+      "md": "The chatbot repeats your returns policy. It never invents an exception, approves a refund or decides who pays for a return label: those are your rules and your team's decisions. Put the policy on your website, add that page under **Websites**, and add the three or four sentences shoppers ask about most as exact answers under **Questions and answers**.\n\nYour policy has to start from the law where you sell. In the EU, the Your Europe consumer pages say a shopper who buys online can cancel within 14 days without giving any reason, counted from the day the goods are delivered. The same page says the shopper normally pays the cost of sending goods back, unless the seller offers to pay or did not tell the shopper about that cost before the purchase, and it lists exceptions such as goods made to order or clearly personalised, perishable goods, and sealed audio, video or software that has been unsealed (Your Europe, read 10 December 2026). Rules differ by country, so have the policy text checked for each market you ship to, then load that text, not a summary of the law.\n\nA useful **Custom instructions** line: \"When a shopper asks whether they can return something, quote the returns window and the conditions from our policy, then offer the returns steps. Never promise a refund amount or date beyond what the policy says.\""
+    },
+    {
+      "h2": "Which questions and answers should an online store load?",
+      "md": "These are product and pre-sale answers, which change less often than order data. Add them under **Learning Context → Questions and answers** (Add a question → Question, Answer); the assistant gives the exact answer when a shopper asks in their own words. Replace everything in [brackets].\n\n1. **Q:** I'm between two sizes. Which should I order? **A:** Our [jeans] fit [true to size / slightly small]. If you are between sizes, [take the larger one]. The size chart on each product page lists [waist, hip and inside leg] in cm and inches.\n2. **Q:** Can I use two discount codes on one order? **A:** One code per order. Codes do not apply to [gift cards or items already reduced].\n3. **Q:** My discount code isn't working. **A:** Check the end date and the minimum basket of [amount] in the email that sent it. If it still fails, tell me the code and I'll pass it to the team.\n4. **Q:** Will this come back in stock? **A:** Press \"Notify me\" on the product page and we email you when your size is back. We restock [best sellers every [4] weeks].\n5. **Q:** Can I pre-order? **A:** [Yes, items marked Pre-order ship on the date shown. You pay [when you order / when it ships].]\n6. **Q:** Can I add a gift message? **A:** Yes. Add it at checkout. Gift orders ship [without a price on the packing slip].\n7. **Q:** Do you sell gift cards? **A:** Yes, from [amount] to [amount], sent by email and valid for [12] months.\n8. **Q:** How should I wash this? **A:** The care label and the product page show the instructions. [Most of our cotton items: 30 °C, inside out, no tumble dryer.]\n9. **Q:** Is the colour the same as in the photos? **A:** We photograph in daylight, but screens differ. The product description names the exact shade, for example [\"sage green\"].\n\nThe order, delivery and returns answers, with persona text and the variables to collect, are in the [online store assistant starter](/templates/assistant-starter/online-store/)."
+    },
+    {
+      "h2": "How do you set up the Features page for a shop?",
+      "md": "On **Assistants → (your assistant) → Features**:\n\n- **Suggested questions**: shown under the welcome message as buttons. Four that work in most shops: \"Where is my order?\", \"How do I return something?\", \"Delivery times and costs\", \"Help with sizing\".\n- **Lead collection**: most shoppers do not need to give details before they get an answer. Turn on **Collect leads** with **When it asks** set to **When the visitor shows interest**, so wholesale, bulk-order or corporate-gift enquiries leave a name and email. Each lead is found or created as a contact in your CRM, with the conversation linked, and a follow-up task due in 24 hours when the chat showed interest.\n- **Visitors can send**: **Images** on, for damage and wrong-item photos.\n- **Calls and contact requests**: a shopper can ask for a call from the chat; each request opens in your **Inbox** and is emailed to your team.\n- **Chat hours**: **Always** for most stores, since order questions arrive at night.\n- **NPS Survey**: on, with feedback categories such as Delivery, Product, Returns, Website.\n\nThen go to **Publish** and choose **On your website**: paste the code once in your store theme's template and the chat button shows on every page. **Inside a page** places the chat on your help centre or order-tracking page instead of a corner button. The chat interface is available in 24 languages and the assistant replies in the shopper's language, which matters for a store shipping across borders."
+    },
+    {
+      "h2": "How should your team's callbacks on damaged orders be scored?",
+      "md": "Some damage and wrong-item chats end with a shopper asking for a call. Those calls decide whether you keep the customer, so score them. In **Voice QA → Departments**, add a department such as \"Customer care\" with **Weighted Scoring**, then open **Scoring → Rules**. Put the rules in the table below in a custom category named \"Damaged or wrong item\", with \"What it covers\" set to \"A call about an order that arrived damaged, faulty, incomplete or with the wrong item\", scored **Only on calls it applies to**. A rule that does not apply is left out of the call's score, never counted as zero.\n\nAdd **Call data** next to the score: \"Resolution\" (One of a list: Replacement, Refund, Partial refund, Repair, Return requested first, No resolution) and \"Carrier\" (Text). **Reports → Progress** then shows which carrier's parcels produce the most damage calls."
+    },
+    {
+      "h2": "Which workflow follows up after the chat?",
+      "md": "Start from the template **After a chat is resolved** (Workflows → Templates → Use this template). It runs **On chat resolved**, and a **Classify** step sorts each chat into Answered, Needs follow-up or Complaint. A complaint tags the contact \"Complaint\" and makes a task due today; a chat that needs following up waits until the next 9:00 and, if it is still resolved, emails the shopper to ask whether their question was answered.\n\nChanges that suit a shop:\n\n- Point the complaint task at your customer-care lead instead of the account owner.\n- Add a fourth category, \"Damage claim\", with its own **Create task** on a Returns board, Priority high, and **Link to contact**.\n- Rewrite the follow-up email in your store's voice.\n\nOpen **Tests** and run it on a real resolved chat first: a test runs the steps without writing anything and does not wait for the morning. If you use the **Support request button**, also turn on **A task for each support request** to choose the board and owner for those tasks."
+    },
+    {
+      "h2": "Which numbers show the chatbot is working?",
+      "md": "- **What shoppers ask**: intents and sentiment on the assistant's **Analytics** page. A rise in \"where is my order\" after a carrier change is visible within days.\n- **Share of chats handed over**: the chats waiting in **Messages → Conversations** against the sessions analysed on **Analytics**. When it climbs, read the handed-over chats for an answer you could load.\n- **Damage and complaint load**: tasks on the Returns board in **CRM → Tasks**, and contacts tagged \"Complaint\".\n- **Callback quality**: the average score and the weakest rule for the Damaged or wrong item category in **Voice QA → Reports → Rules**.\n- **Shopper satisfaction**: the NPS Survey results and the satisfaction figure on **Analytics**."
+    },
+    {
+      "h2": "What does one day look like for a store's chatbot?",
+      "md": "An illustration, not data from a real store. An online clothing shop shipping to five countries, a Monday after a weekend sale:\n\n- **00:00–08:00**: 41 chats. 19 ask where an order is; the assistant asks each shopper for the order number and email, runs the order-status action and gives the carrier and tracking link. 9 ask about sizing and get the size-chart answers. 6 ask how to return an item and get the returns steps from the policy page.\n- **08:30**: customer care opens **Messages** and finds 5 handed-over chats: two damaged items with photos attached, one double charge, one address change for a shipped parcel, one shopper unhappy with a late refund.\n- **10:00**: one damage chat ended with \"please call me\"; the agent calls, agrees a replacement and records it. Voice QA scores the call that afternoon.\n- **14:00**: a café owner asks about 40 branded tote bags. Lead collection takes her name and email; the contact is created with a follow-up task due in 24 hours.\n- **Tuesday 9:00**: the After a chat is resolved workflow emails two shoppers whose chats needed following up."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for callbacks on damaged or wrong-item orders (scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the order",
+        "Agent confirms the order number and the item before discussing a fix",
+        "10"
+      ],
+      [
+        "Apologises once, without blame",
+        "Agent apologises and does not blame the shopper or the carrier on the call",
+        "10"
+      ],
+      [
+        "Asks what the shopper wants",
+        "Agent asks whether the shopper prefers a replacement, a refund or another item",
+        "20"
+      ],
+      [
+        "Explains the next step and its timing",
+        "Agent says what happens next and when, from the store's policy",
+        "25"
+      ],
+      [
+        "Does not ask for unnecessary returns",
+        "Agent follows the policy on whether the damaged item must be sent back",
+        "15"
+      ],
+      [
+        "Checks the address for a replacement",
+        "Agent confirms the delivery address before a replacement ships",
+        "10"
+      ],
+      [
+        "Confirms in writing",
+        "Agent says a confirmation will follow by email or chat",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot tell a shopper where their parcel is?",
+      "a": "Yes, when your store platform has an API. Add an order-status action under Actions with the order number and checkout email as required inputs; the assistant asks for both, calls your system and gives the status and tracking link in the chat."
+    },
+    {
+      "q": "Will it approve refunds on its own?",
+      "a": "No. It explains your returns policy and the steps, and the handoff reasons send refund disputes, damaged items and double charges to your team in Messages."
+    },
+    {
+      "q": "Can shoppers send a photo of a broken item?",
+      "a": "Yes. Turn on Images under Visitors can send on the Features page, and shoppers can add photos and screenshots to a message, for example while a damaged-parcel chat waits for your team."
+    },
+    {
+      "q": "Does it work for a store that sells in several languages?",
+      "a": "Yes. The chat interface comes in 24 languages and the assistant replies in the language the shopper writes in, so one set of loaded answers can serve several markets."
+    },
+    {
+      "q": "Where do wholesale enquiries end up?",
+      "a": "With Collect leads on, the shopper's details are saved as a contact in your CRM with the chat linked, and a follow-up task due in 24 hours is created when the conversation showed interest."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/ecommerce/",
+    "/blog/ai-chatbot-for-online-store/",
+    "/templates/assistant-starter/online-store/",
+    "/industries/ecommerce/whatsapp-assistant/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/blog/human-handoff-ai-to-live-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm",
+      "title": "Returns and the right of withdrawal - Your Europe",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-action-edit.png",
+    "media/screens/messages-handover-website.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-actions.json page.*, form.*: Actions page (look up an order), From a cURL command, Connect n8n, New action, Name (get_order_status), When to use it ('Looks up an order by its number when the visitor asks where their order is'), Inputs Required, Test; secret only in a header",
+    "BRIEF 0: Assistant Actions confirmed for chat channels",
+    "FE modules/agents/actions/ActionsPage.tsx: secrets as {{secrets.name}}",
+    "FE locales/en/agents-context.json: Learning Context Documents (PDF, Excel, CSV), Websites (crawled with sub-pages, kept in sync), Questions and answers, Add a question",
+    "FE locales/en/agents-features.json scope.*: What it answers, Only what it has learned, Reply to other questions",
+    "FE locales/en/agents-features.json questions.*, leads.* (Collect leads, When the visitor shows interest), attachments.* (Images), requests.* (Support request button -> Inbox + task on default board; Calls and contact requests -> Inbox + emailed), hours.*, nps.*",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, 'Connecting you to an operator…', chat waits in Messages",
+    "FE locales/en/agents.json publish.*: Publish, On your website, Inside a page",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created, conversation linked, follow-up task due in 24 hours on interest",
+    "FEAT; CLIN: chat widget interface in 24 languages, replies in the visitor's language",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*: Weighted Scoring, Only on calls it applies to, call data One of a list / Text",
+    "API modules/workflow/templates/after-chat-resolved.template.ts: On chat resolved, Classify Answered / Needs follow-up / Complaint, tag Complaint + task due today, wait until next 9:00, email",
+    "API modules/workflow/templates/support-request-task.template.ts: A task for each support request",
+    "API templates stickyNotes: Tests run steps without writing anything",
+    "FEAT; screen assistant-analytics.png: Analytics intents, sentiment, satisfaction, sessions analysed"
+  ],
+  "updated": "2026-12-10"
+}

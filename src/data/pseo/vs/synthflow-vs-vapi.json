@@ -1,0 +1,276 @@
+{
+  "set": "vs",
+  "slug": "synthflow-vs-vapi",
+  "lang": "en",
+  "title": "Synthflow vs Vapi: no-code flows or developer API?",
+  "description": "Synthflow vs Vapi for 2026: visual flows versus API-first assistants, CRM and tool connections, carriers and SIP, testing, campaigns, regions.",
+  "h1": "Synthflow vs Vapi: choosing between a no-code platform and a developer API",
+  "target_phrase": "synthflow vs vapi",
+  "answer": "Choose Synthflow if business teams will design the calls: it has a no-code Flow Designer, native links to carriers and contact-center platforms such as Five9 and RingCentral, in-call Salesforce, HubSpot and Zendesk updates, and a US or EU data cluster. Choose Vapi if engineers will build: it is API-native, with Assistants, Squads, webhook and MCP tools, evals and simulations, and your own choice of speech, model and voice providers.",
+  "takeaways": [
+    "As of 10 December 2026, Synthflow presents itself as an enterprise platform whose agents work inside your existing phone system, designed without code.",
+    "Vapi, read the same day, is a developer platform: you compose providers, write tools as webhooks or MCP, and coordinate several assistants in a Squad.",
+    "Synthflow connects natively to a long list of carriers and contact-center platforms; Vapi imports Twilio, Telnyx and Vonage numbers and accepts your own SIP trunk.",
+    "For AI calls on your own PBX that land in a CRM with campaigns and Voice QA, FineGuide is a third option."
+  ],
+  "sections": [
+    {
+      "h2": "Who is each platform really for?",
+      "md": "Picture who opens the product on a Monday morning.\n\nAt a Synthflow customer, it is often an operations or CX lead. Synthflow's site (synthflow.ai, read 10 December 2026) describes \"an enterprise conversational AI platform\" where teams \"design, test and change call flows in Synthflow's visual flow builder without writing code.\" The promise is that the agent slots into what already exists: \"AI voice agents that answer calls inside your phone system,\" with CRM and help-desk records updated as the conversation happens.\n\nAt a Vapi customer, it is usually an engineer. Vapi's homepage reads \"Voice agents for builders\" and \"Your agents, your rules,\" and the docs call it \"the developer platform for building voice AI agents\" (vapi.ai and docs.vapi.ai, read 10 December 2026). The platform hands you the parts — transcriber, model, voice, tools — and expects you to wire them.\n\nNeither approach is better in the abstract. A company with a busy IT backlog may get value from Synthflow sooner; a software company embedding voice in its own app will appreciate Vapi's control."
+    },
+    {
+      "h2": "What does building an agent look like in each?",
+      "md": "**Synthflow.** You create an agent from the Agents tab, mark it inbound or outbound, and pick a mode. Flow Designer suits conversations with explicit branching and reusable logic; Prompt Builder suits agents whose behaviour fits in one prompt. A given agent uses one mode, not both. Knowledge bases add documents and web pages that the agent searches during the call, retrieving the relevant sections rather than reading a file end to end (docs.synthflow.ai, read 10 December 2026).\n\n**Vapi.** You start with an Assistant: one system prompt, tools and structured outputs. When a call has distinct stages — say, qualification, then booking, then payment questions — you build a Squad in which each assistant owns one stage and Handoff Tools state exactly when the call passes on. Vapi recommends writing \"specific handoff descriptions that state exact trigger conditions\" (docs.vapi.ai, read 10 December 2026).\n\nThe practical difference: in Synthflow, branching lives on a canvas a non-developer can read; in Vapi, it lives in assistant definitions and handoff rules, usually versioned alongside your code."
+    },
+    {
+      "h2": "How do they connect to CRMs and business tools during a call?",
+      "md": "**Synthflow** leans on ready integrations. Its homepage mentions Salesforce, HubSpot, Zendesk and Freshworks among 200+ integrations. The integrations docs describe GoHighLevel (\"run agents inside GoHighLevel workflows\"), Salesforce call-activity sync, HubSpot contact sync and outreach triggers, Cal.com booking in real time, and Zapier and Make for everything else (docs.synthflow.ai, read 10 December 2026).\n\n**Vapi** leans on tools. A function tool posts the call's request to your server so your code decides the outcome; an API Request tool calls an endpoint directly; an MCP tool lets the assistant use tools published by an MCP server at runtime. On top of that, Vapi publishes guides for six prebuilt integrations: Make, n8n, Google Calendar, Google Sheets, Slack and GoHighLevel — the last one to manage contacts, check availability and book appointments (docs.vapi.ai, read 10 December 2026).\n\nIf your systems are mainstream SaaS, Synthflow's catalogue may cover them without code. If they are in-house APIs, Vapi's tool model is built for that."
+    },
+    {
+      "h2": "Which handles telephony and existing phone systems better?",
+      "md": "**Synthflow** offers the widest menu of ready connections. You can buy a number from Synthflow, bring your Twilio account, or connect a carrier or PBX over SIP so you \"keep your current provider or PBX and route calls through Synthflow agents.\" Tier 1 native integrations include Twilio, Telnyx, RingCentral RingCX, Vonage, 8x8, Zoom and Five9; Tier 2 includes Dialpad, 3CX, Aircall, Genesys Cloud and Talkdesk (docs.synthflow.ai, read 10 December 2026).\n\n**Vapi** connects numbers from Twilio (Account SID and auth token), Telnyx (API key) and Vonage (API key and secret), and supports SIP trunks — \"a standing SIP connection between a carrier or phone system and Vapi\" — including your own trunk for international destinations. Its Transfer Call tool hands a live call to a phone number or SIP URI, and call details can be passed to a PBX or contact-center platform (docs.vapi.ai, read 10 December 2026).\n\nBoth handle bring-your-own carriers. Synthflow's named contact-center integrations are the deciding factor for companies already running one of those platforms."
+    },
+    {
+      "h2": "How do you test an agent before it talks to customers?",
+      "md": "**Synthflow** has a Test Center. Test suites give \"a repeatable way to validate your agent's behavior,\" simulations automate the testing loop, and core scenarios should be re-run after every agent update so regressions show up early. Once live, custom evaluations score each finished call against criteria you set, such as whether an appointment was booked or a required script was read (docs.synthflow.ai, read 10 December 2026).\n\n**Vapi** offers two tools. An Eval replays a conversation up to a decision point and checks the next move; a Simulation gives an AI tester a goal and facts, and it plays the caller through a whole conversation, adapting as it goes. Voice simulations also exercise speech recognition, voice output and timing. Vapi's advice is blunt: \"one successful test call is not enough,\" so run critical scenarios several times (docs.vapi.ai, read 10 December 2026). After live calls, call analysis stores a summary, structured data and a success evaluation."
+    },
+    {
+      "h2": "How do outbound campaigns work on Synthflow and Vapi?",
+      "md": "**Synthflow** documents campaigns through its batch-calling API: one agent calls a whole list, recipients are sent as tasks, `trigger_timestamp` schedules a later start, and dialing pauses whenever the calling window is shut and resumes when it reopens. `reserved_concurrency` holds back capacity so inbound calls or one-off outbound calls are never crowded out (docs.synthflow.ai, read 10 December 2026).\n\n**Vapi** campaigns are available in the dashboard. You call a list with an assistant or a Squad, upload a CSV or type contacts in (up to 10,000), start now or inside a scheduled window up to seven days ahead, and cap how many calls run at once. Results are tracked per contact with statuses such as completed, failed or skipped (docs.vapi.ai, read 10 December 2026).\n\nSynthflow's approach suits teams that trigger outreach from a CRM or data pipeline; Vapi's suits someone who wants to upload a list and press start, while still having the API."
+    },
+    {
+      "h2": "How do data regions, languages and compliance compare?",
+      "md": "**Data regions.** Synthflow asks you to choose a cluster when creating a workspace: everything in the United States or everything in the European Union, a permanent choice. Vapi offers an EU region where the dashboard, API and SIP all run in the EU, offered with its Premier Success Package, and every organization belongs to one region (both read 10 December 2026).\n\n**Languages.** Synthflow's speech recognition supports up to 60 languages, and an agent can be set to one language or several, answering only in those selected. Vapi's coverage depends on the providers you choose: Google STT covers 125+ languages, Gladia 110+, and Azure offers 400+ voices across 140+ languages, with automatic language detection on several providers.\n\n**Compliance.** Synthflow states ISO/IEC 27001 certification, a SOC 2 Type II audit and PCI DSS v4.0.1 compliance. Vapi states SOC 2, HIPAA and PCI compliance, with enterprise sign-on and granular access controls."
+    },
+    {
+      "h2": "A third option: FineGuide",
+      "md": "If your shortlist started with \"we need a voice agent\" but the real goal is more calls turning into customers, FineGuide may fit better than either platform alone, because the agent, the CRM and the quality scoring share one database.\n\n- **No pipeline to assemble, no carrier lock-in.** AI calls, inbound and outbound, run over SIP on the phone system you already have — Twilio, Asterisk, FreePBX or 3CX — with each number routed to the assistant you choose and transfer to a person when needed.\n- **Set up like a colleague, not a program.** The assistant learns from your website (re-crawled daily or weekly), documents, written Q&A and Notion, and speaks with natural real-time voices in 14 call languages.\n- **Outbound built in.** Outreach, survey and promotion campaigns from CRM segments or a CSV, with schedules, calling rules, test calls and reports.\n- **Everything lands in the CRM.** Contacts, companies, deals and tasks, with calls on each timeline and each contact's Voice QA scores visible.\n- **Every call scored.** Voice QA rates calls against each department's own rules, with transcripts, sentiment, coaching and reports in 30 languages.\n- **Room for developers too.** A REST API, an MCP server, actions created from a cURL command or an n8n workflow, and on-premise deployment under an Enterprise contract.\n\nSee [FineGuide vs Synthflow](/compare/synthflow/), [FineGuide vs Vapi and Retell](/compare/vapi-retell/) and the [pricing page](https://fineguide.ai/pricing/)."
+    },
+    {
+      "h2": "Which should you pick?",
+      "md": "- **If a CX or operations team will own the agent** and wants to edit flows on a canvas, pick **Synthflow**.\n- **If you run Five9, RingCentral RingCX, Genesys Cloud, Talkdesk or 8x8**, **Synthflow**'s native connections are the shortest path.\n- **If engineers will own the agent** and need custom tools, MCP and specialised assistants in a Squad, pick **Vapi**.\n- **If you want to choose your own transcriber, model and voice per call**, pick **Vapi**.\n- **If EU data residency must be in place from day one**, both offer it: Synthflow through its EU cluster, Vapi through its EU region.\n- **If calls should create CRM records, run outbound campaigns and be scored by department rules** on your own PBX, pick **FineGuide**."
+    }
+  ],
+  "table": {
+    "caption": "Synthflow vs Vapi, with FineGuide as a third option (official sites, read 10 December 2026)",
+    "columns": [
+      "Capability",
+      "Synthflow",
+      "Vapi",
+      "FineGuide"
+    ],
+    "rows": [
+      [
+        "Primary user",
+        "CX and operations teams (no code)",
+        "Developers (API-native)",
+        "Sales, support and call-center managers"
+      ],
+      [
+        "Agent design",
+        "Flow Designer or Prompt Builder",
+        "Assistants; Squads with handoff tools",
+        "Assistant instructions, knowledge, actions"
+      ],
+      [
+        "Business tools",
+        "Salesforce, HubSpot, Zendesk, Freshworks, GoHighLevel, Cal.com, Zapier, Make",
+        "Function, API Request and MCP tools; Make, n8n, Google Calendar and Sheets, Slack, GoHighLevel",
+        "Built-in CRM; n8n; REST API and MCP server"
+      ],
+      [
+        "Telephony",
+        "Own numbers, own Twilio, or carrier/PBX over SIP",
+        "Twilio, Telnyx, Vonage numbers; SIP trunks",
+        "SIP: Twilio, Asterisk, FreePBX, 3CX"
+      ],
+      [
+        "Contact-center platforms",
+        "Five9, RingCentral RingCX, 8x8, Genesys Cloud, Talkdesk and more",
+        "Pass call details to a PBX or contact center",
+        "Number routing to chosen assistant; transfer to a person"
+      ],
+      [
+        "Testing",
+        "Test Center: test suites, simulations",
+        "Evals and simulations",
+        "Test calls for campaigns"
+      ],
+      [
+        "Scoring live calls",
+        "Custom evaluations",
+        "Call analysis: summary, structured data, success",
+        "Voice QA per department, reports in 30 languages"
+      ],
+      [
+        "Outbound",
+        "Batch calling API with reserved concurrency",
+        "Dashboard campaigns, CSV, scheduled window",
+        "Outreach, survey, promotion campaigns"
+      ],
+      [
+        "Compliance and hosting",
+        "ISO/IEC 27001, SOC 2 Type II, PCI DSS v4.0.1; US or EU cluster",
+        "SOC 2, HIPAA, PCI; EU region option",
+        "Cloud, or on-premise under an Enterprise contract"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Is Synthflow or Vapi better if I can't code?",
+      "a": "Synthflow. Its Flow Designer and Prompt Builder are built for teams that design calls without writing code, while Vapi expects developers to configure assistants, tools and webhooks through its API and dashboard (both read 10 December 2026)."
+    },
+    {
+      "q": "Can Synthflow and Vapi both use my Twilio account?",
+      "a": "Yes. Synthflow lets you bring your own Twilio account, and Vapi connects Twilio numbers with your Account SID and auth token (read 10 December 2026). FineGuide also places and answers AI calls through Twilio, Asterisk, FreePBX or 3CX."
+    },
+    {
+      "q": "Which one is better for a company already on Five9 or Genesys?",
+      "a": "Synthflow lists Five9 among its Tier 1 native integrations and Genesys Cloud in Tier 2 (read 10 December 2026), which usually makes the connection quicker. Vapi can still reach those systems through SIP and by passing call details to the contact-center platform."
+    },
+    {
+      "q": "Do Synthflow or Vapi include a CRM?",
+      "a": "They connect to CRMs rather than include one: Synthflow to Salesforce, HubSpot and GoHighLevel, Vapi to GoHighLevel and anything reachable through tools (read 10 December 2026). FineGuide includes contacts, companies, deals, tasks and pipelines, with every call on the contact's timeline."
+    }
+  ],
+  "related": [
+    "/compare/synthflow/",
+    "/compare/vapi-retell/",
+    "/best/ai-voice-agents/",
+    "/voice-ai/",
+    "/crm/",
+    "/blog/twilio-ai-voice-agent/",
+    "/blog/what-is-an-ai-crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://synthflow.ai/",
+      "title": "Synthflow: AI voice agents for your phone system",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.synthflow.ai/create-an-agent",
+      "title": "Synthflow docs: Create an agent",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.synthflow.ai/knowledge-base",
+      "title": "Synthflow docs: Knowledge base",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.synthflow.ai/about-integrations",
+      "title": "Synthflow docs: Integrations",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.synthflow.ai/telephony",
+      "title": "Synthflow docs: Telephony",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.synthflow.ai/simulations",
+      "title": "Synthflow docs: Simulations",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.synthflow.ai/configure-custom-evaluations",
+      "title": "Synthflow docs: Custom evaluations",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.synthflow.ai/batch-calling",
+      "title": "Synthflow docs: Batch calling",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.synthflow.ai/customer-region",
+      "title": "Synthflow docs: Customer region",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.synthflow.ai/about-supported-languages",
+      "title": "Synthflow docs: Supported languages",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://vapi.ai/",
+      "title": "Vapi: voice agents for builders",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/quickstart/introduction",
+      "title": "Vapi docs: Introduction",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/squads",
+      "title": "Vapi docs: Squads",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/tools",
+      "title": "Vapi docs: Tools",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/tools/integrations",
+      "title": "Vapi docs: Integrations",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/phone-systems",
+      "title": "Vapi docs: Phone systems",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/advanced/sip",
+      "title": "Vapi docs: SIP",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/test/test-suites",
+      "title": "Vapi docs: Test suites, evals and simulations",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/assistants/call-analysis",
+      "title": "Vapi docs: Call analysis",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/outbound-campaigns/overview",
+      "title": "Vapi docs: Outbound campaigns",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/security-and-privacy/eu-region",
+      "title": "Vapi docs: EU region",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.vapi.ai/customization/multilingual",
+      "title": "Vapi docs: Multilingual",
+      "read": "2026-12-10"
+    }
+  ],
+  "facts_from_code": [
+    "fineguide-facts-2026-12-10.md: 'AI telephony: Twilio, Asterisk, FreePBX, 3CX and SIP.'",
+    "fineguide-facts-2026-12-10.md: 'AI phone calls, inbound and outbound.'",
+    "fineguide-facts-2026-12-10.md: 'Inbound number routing: each phone number goes to the assistant you choose.'",
+    "fineguide-facts-2026-12-10.md: 'Calls can be transferred to a person.'",
+    "fineguide-facts-2026-12-10.md: 'Crawl your website, sub-pages included, and keep it in sync daily or weekly.' / 'Documents: PDF, Word, Excel, CSV, TXT, HTML, Markdown, JSON.' / 'Exact answers you write (custom Q&A).' / 'Notion as a knowledge source.'",
+    "fineguide-facts-2026-12-10.md: 'Voice: natural real-time voices for calls.'",
+    "fineguide-facts-2026-12-10.md: 'The chat widget speaks 24 interface languages; AI phone calls run in 14 languages.'",
+    "fineguide-facts-2026-12-10.md: 'Outbound AI call campaigns of 3 kinds (outreach, survey, promotion): segments, CSV import, schedules, calling rules, test calls, reports.'",
+    "fineguide-facts-2026-12-10.md: 'Contacts, companies, deals and tasks, each with a timeline, files, and the chats and calls linked to it.'",
+    "fineguide-facts-2026-12-10.md: 'Each contact's calls show their Voice QA score.'",
+    "fineguide-facts-2026-12-10.md: 'Voice QA: AI scores every call against your own rules, per department — transcripts, sentiment, cases, staff coaching, statistics and reports. Reports in 30 languages.'",
+    "fineguide-facts-2026-12-10.md: 'A REST API and an MCP server for developers.'",
+    "fineguide-facts-2026-12-10.md: 'Assistant actions built from a pasted cURL command or an imported n8n workflow, with stored secrets and a test panel.'",
+    "fineguide-facts-2026-12-10.md: 'n8n: a managed n8n, or connect your own — its hundreds of integrations become yours.'",
+    "compare.ts FINEGUIDE_FACTS (cited in BRIEF.md): on-premise deployment under an Enterprise contract"
+  ],
+  "updated": "2026-12-10"
+}

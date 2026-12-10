@@ -1,0 +1,150 @@
+{
+  "set": "integrations",
+  "slug": "twilio",
+  "lang": "en",
+  "title": "Twilio AI Voice Agent Integration | FineGuide",
+  "description": "Connect a Twilio number to a FineGuide AI assistant through an Elastic SIP Trunk: inbound calls answered by AI, outbound campaigns, live transfers.",
+  "h1": "Twilio integration: let an AI assistant answer your Twilio numbers",
+  "target_phrase": "twilio ai voice agent integration",
+  "answer": "FineGuide connects to Twilio through an Elastic SIP Trunk. You save your Account SID and Auth Token under Telephony → Integrations, point the trunk's Origination URI at the address FineGuide shows, attach your Twilio number, and map that number to an assistant in Number Routing. Calls to the number are then answered by the assistant, and the same trunk can place outbound campaign calls.",
+  "takeaways": [
+    "Twilio sends calls to FineGuide over an Elastic SIP Trunk; FineGuide shows the exact Origination URI to paste, port included.",
+    "Test connection reads your Twilio account and checks the credentials, the trunk, the Origination URI and the attached numbers, without changing anything.",
+    "A number only rings an assistant once it is mapped in Telephony → Number Routing, and only assistants with voice switched on can be chosen.",
+    "The assistant greets callers, recognises numbers saved in your CRM, can transfer to your team and takes callback requests as CRM tasks.",
+    "Add a Termination SIP URI and the same Twilio account can carry outbound call campaigns."
+  ],
+  "sections": [
+    {
+      "h2": "What does the Twilio integration do?",
+      "md": "It lets a FineGuide AI assistant pick up the phone numbers you already rent from Twilio. Twilio stays your carrier: it owns the numbers, connects callers from the public phone network and bills the minutes on its side. FineGuide is where the call lands. Twilio hands each call to FineGuide's voice server over an **Elastic SIP Trunk**, FineGuide looks up which assistant that number belongs to, and the assistant talks with the caller in real time.\n\nIn the app this lives under **Telephony**. A Twilio account is saved once as an *integration* (Telephony → Advanced → Integrations), each number becomes a *channel* tied to it (Telephony → Infrastructure → Channels, kind **Twilio number**), and each number is pointed at an assistant on the **Number Routing** page (Telephony → Inbound). One Twilio integration can back as many channels as you have numbers."
+    },
+    {
+      "h2": "Who connects Twilio to FineGuide, and why?",
+      "md": "Mostly teams that already run their phone lines on Twilio and do not want to port numbers or change carrier just to add an AI receptionist. A clinic that publishes one booking number, an online store with a support line, an agency that rents local numbers in several countries: each keeps its numbers exactly where they are and decides, number by number, which FineGuide assistant answers.\n\nIt also suits teams that want one assistant on every channel. The assistant that answers the Twilio line is the same one that chats on the website and on messaging apps, with the same persona and the same learned knowledge (website pages, documents, written answers). Its phone behaviour is set separately on the assistant's **Voice** page, so a call can be shorter and more direct than a chat."
+    },
+    {
+      "h2": "What do you fill in on the FineGuide side?",
+      "md": "Open **Telephony → Integrations → Connect integration** and choose **Twilio** as the provider. The form asks for:\n\n- **Name**: your own label, for example \"Twilio - sales account\".\n- **Account SID** and **Auth Token**: the two credentials from your Twilio Console. Both are required.\n- **Default From number**: optional, the number outbound calls show by default.\n- **Termination SIP URI (optional)**: the trunk's `…pstn.twilio.com` address. It is only needed to place outbound calls; receiving calls does not use it.\n\nCredentials are encrypted at rest, and saving does not place a call. After **Connect**, the integration page shows a short checklist titled *Next: finish the setup in Twilio*, with the address you need already filled in and a **Copy** button beside it."
+    },
+    {
+      "h2": "What do you set up in the Twilio Console?",
+      "md": "The checklist FineGuide shows matches what Twilio's own Elastic SIP Trunking guide describes, in this order:\n\n1. **Create an Elastic SIP Trunk.** In Twilio: Voice → Elastic SIP Trunking → Trunks → Create. The trunk is separate from the phone number itself.\n2. **Attach your Twilio number to that trunk**, under the trunk's Numbers tab. If you already created the channel in FineGuide, the step names your numbers for you. Twilio only sends calls for numbers that sit on a trunk.\n3. **Set the Origination URI** under the trunk's Origination tab to the address FineGuide shows. Copy it whole: it already carries the port, so nothing has to be assembled by hand. Twilio's documentation describes the Origination URI as the place in your network where it delivers incoming calls, and it fills in the dialled number as the user part, which is how FineGuide knows which number was called.\n4. **Ask FineGuide support to let Twilio in.** FineGuide's voice server accepts SIP traffic from addresses it has been told about. Name your integration to support and they add Twilio's published signalling ranges for you, once.\n5. **Route the number to an assistant** on FineGuide's Number Routing page.\n\nTwilio's documentation also says your equipment should not register for an Elastic SIP Trunk. FineGuide follows that: a Twilio channel is never registered, it simply receives calls on the Origination URI."
+    },
+    {
+      "h2": "How do you know the connection works?",
+      "md": "Use **Test connection** on the integration page. It reads your Twilio account through Twilio's API and changes nothing in it. It runs four checks and shows each as passed or failed: **Twilio credentials** (the SID and token are accepted), **Elastic SIP Trunk** (a trunk exists), **Origination URI points at us**, and **Number attached to the trunk** (every number your FineGuide channels expect is on it). When all of them pass, the integration's status turns green. Because a Twilio trunk never registers, this test is what sets the badge: run it again after any change in the Twilio Console.\n\nThe last proof is a real call. Dial your Twilio number from a mobile phone; the assistant you mapped in Number Routing should greet you."
+    },
+    {
+      "h2": "What does the assistant do when a Twilio call comes in?",
+      "md": "FineGuide looks up the dialled number in Number Routing. A number that is not mapped is ignored, so nothing answers until you decide which assistant owns it. Once it is mapped, the assistant's Voice settings take over:\n\n- **Answering hours**: answer always, or on a schedule. Outside the hours it can play a message and then take a callback request, let the call ring, or forward it to another number.\n- **Greeting and voice**: your own first sentence or one the assistant writes, a chosen voice, and a list of languages; it answers in the language the caller speaks.\n- **Knows who is calling**: when the caller's number is saved in your CRM contacts, the assistant is told who they are and which company they belong to, and it can greet returning callers by name.\n- **Transfer to a person**: with a team number set, the caller is put through to your team while the call is live, at any time or only during team hours.\n- **Callback requests**: the assistant notes what the caller needs and their number, and adds a callback task to your CRM.\n\nYou can also give it separate **Instructions for calls** and a **Longest call** limit, so a forgotten line does not stay open."
+    },
+    {
+      "h2": "Can the same Twilio account place outbound calls?",
+      "md": "Yes. Fill in the Termination SIP URI on the integration and the Twilio channel becomes available to **Call Campaigns** (Telephony → Operations). A campaign is outreach, a survey or a promotion: you choose the assistant that calls, the contacts or a segment, the calling hours and retry rules, then pick the Twilio channel as the *outbound channel*. Each call uses that channel's caller ID, and the channel's **Concurrency limit** sets how many calls it carries at once across all campaigns. Twilio's documentation asks for numbers in E.164 format with a leading plus and a caller ID that is a Twilio number or a verified one, so set the Default From number to a number on your account."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Save the Twilio account in FineGuide",
+      "text": "Telephony → Integrations → Connect integration → Twilio. Enter a name, the Account SID and the Auth Token, optionally a Default From number and the Termination SIP URI, then Connect."
+    },
+    {
+      "name": "Create the Elastic SIP Trunk in Twilio",
+      "text": "In the Twilio Console open Voice → Elastic SIP Trunking → Trunks → Create."
+    },
+    {
+      "name": "Attach your number and set the Origination URI",
+      "text": "On the trunk's Numbers tab attach the number; on its Origination tab paste the Origination URI FineGuide shows, port included."
+    },
+    {
+      "name": "Ask support to allow Twilio",
+      "text": "Contact FineGuide support and name the integration; they add Twilio's signalling ranges to the voice server once."
+    },
+    {
+      "name": "Add the channel and route the number",
+      "text": "Create a channel of kind Twilio number in Telephony → Channels, then map the number to a voice-enabled assistant in Telephony → Number Routing.",
+      "screen": "media/screens/number-routing.png"
+    },
+    {
+      "name": "Run Test connection and call the number",
+      "text": "Test connection checks the credentials, trunk, Origination URI and numbers and turns the status green; then dial the number to hear the assistant."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I have to move my Twilio numbers to FineGuide?",
+      "a": "No. The numbers stay in your Twilio account and Twilio stays your carrier. You attach them to an Elastic SIP Trunk whose Origination URI points at FineGuide, and choose an assistant for each one in Number Routing."
+    },
+    {
+      "q": "Why does my Twilio integration show as not active?",
+      "a": "A Twilio trunk never registers, so nothing changes the status on its own. Press Test connection on the integration page: it checks the credentials, the trunk, the Origination URI and the attached numbers, and turns the status green when they all pass."
+    },
+    {
+      "q": "I called my Twilio number and nothing answered. What should I check?",
+      "a": "Check that the number is mapped to an assistant in Number Routing, that the assistant has Answer voice calls switched on, that Test connection passes, and that support has allowed Twilio's addresses for your integration."
+    },
+    {
+      "q": "Can the AI pass the call to a real person?",
+      "a": "Yes. On the assistant's Voice page, turn on Transfer the call to your team and enter your team number with its country code. You can allow transfers at any time or only during team hours, and take callback requests as CRM tasks otherwise."
+    },
+    {
+      "q": "Can I use Twilio for outbound AI calls too?",
+      "a": "Yes. Add the Termination SIP URI to the integration, then choose the Twilio channel as the outbound channel of a call campaign. Each call uses the channel's caller ID and its concurrency limit."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/call-center/",
+    "/campaigns/",
+    "/blog/twilio-ai-voice-agent/",
+    "/blog/connect-ai-voice-agent-sip-pbx/",
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/integrations/sip-trunk/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.twilio.com/docs/sip-trunking/getting-started",
+      "title": "Twilio Docs: Getting started with Elastic SIP Trunking",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.twilio.com/docs/sip-trunking",
+      "title": "Twilio Docs: Elastic SIP Trunking",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.twilio.com/docs/sip-trunking/ip-addresses",
+      "title": "Twilio Docs: Elastic SIP Trunking IP addresses",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/campaign-report-full.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/telephony/TelephonyLayout.tsx:21-42 (Operations: Call Campaigns, Segments; Infrastructure: Channels; Inbound: Number Routing; Advanced: Integrations)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:325-338 (Integrations, Connect integration, one integration can back many channels)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/telephony/integrations/pages/IntegrationNewPage.tsx:39-43 (Twilio fields: accountSid, authToken required; fromNumber)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:370-373 (Account SID, Auth Token, Default From number)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:413-415 (Termination SIP URI optional, only for outbound)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:419 (Credentials are encrypted at rest. Saving does not place a call)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:429-452 (Twilio setup steps 1-5 and statusNote: trunk never registers, Test connection sets status)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/telephony/integrations/components/CarrierSetupGuide.tsx:112,158 (origination URI shown with Copy; step 2 names the channel numbers)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/telephony/integrations/telephony-integration.service.ts:145-158 (originationUri pre-built with port)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/telephony/integrations/telephony-integration.service.ts:69-131 (Test connection is Twilio-only, sets ACTIVE/INACTIVE/ERROR)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/telephony/integrations/twilio-verify.service.ts:70-223 (checks: Twilio credentials, Elastic SIP Trunk, Origination URI points at us, Number attached to the trunk)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:360-365 (Test connection; checks read Twilio account and change nothing)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice/voice.service.ts:2034 (register: provider !== 'TWILIO')",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:45-48,208 (channel kind Twilio number tied to a Twilio integration)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:247-248 (Concurrency limit across all campaigns)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:253-260 (Number Routing: unmapped numbers ignored; only voice-enabled assistants)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice/voice.service.ts:1719-1760 (inbound resolver: DID mapping to assistant, working hours)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-voice.json:5,33,37,54-56,73-95,105-109 (answer voice calls, languages, greet by name, outside hours options, transfer to team, team hours, callback task, call instructions, longest call)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice/voice.service.ts:620-656 (caller context: whether the number is in the CRM and which company)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony-campaigns-wizard.json:249-255 (outbound channel, caller ID per channel)",
+    "features.md: Outbound AI call campaigns of 3 kinds (outreach, survey, promotion); calls can be transferred to a person"
+  ],
+  "updated": "2026-12-10"
+}

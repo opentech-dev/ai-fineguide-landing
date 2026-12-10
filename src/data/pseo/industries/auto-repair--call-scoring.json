@@ -1,0 +1,164 @@
+{
+  "set": "industries",
+  "slug": "auto-repair/call-scoring",
+  "lang": "en",
+  "title": "Call Scoring for Auto Repair Shops: Service Advisor Calls",
+  "description": "Score service advisor calls with Voice QA: estimate and approval rules, a Work approved outcome with reasons, deferred-work follow-up and coaching.",
+  "h1": "Call scoring for auto repair shops",
+  "target_phrase": "call scoring for auto repair shops",
+  "answer": "Call scoring for an auto repair shop means Voice QA scores your service advisors' calls against your own rules, above all the call where the advisor explains what the technician found and asks the customer to approve the extra work. Each call gets a score out of 100, an outcome such as Work approved with the reason when it was not, the approved amount and any deferred work.",
+  "takeaways": [
+    "The estimate and approval call is scored hardest: a clear explanation, a total price and a recorded yes.",
+    "Outcome Work approved, with reasons such as Price or Wants a second opinion, shows where repair revenue is lost.",
+    "Call data picks out the approved amount, who approved and any work the customer deferred.",
+    "A Needs attention tab lists calls where work went ahead without a clear approval on the call.",
+    "Deferred work turns into a dated follow-up task, so declined brake pads are not forgotten."
+  ],
+  "sections": [
+    {
+      "h2": "Which service advisor calls make or lose a repair job?",
+      "md": "A workshop's phone carries several kinds of calls, but one decides more money than the rest: the **approval call**. The car is on the ramp, the technician has found worn discs, a leaking water pump or a split CV boot, and the advisor phones the owner to explain it, price it and ask whether to go ahead. Do it well and the job grows with the customer's trust. Do it badly and you get a refused job, or worse, a dispute at collection about work the customer says they never agreed.\n\nThe calls around it matter too:\n\n- **status calls**, outgoing or incoming: the part is late, the car will not be ready today;\n- **collection calls**: the car is ready, here is the bill and what was done;\n- **comeback calls**: \"the noise is back\", \"the light came on again on the motorway\".\n\nWhat customers say on approval calls is predictable:\n\n- \"How much on top of what you already quoted?\"\n- \"Does it have to be done now, or can it wait till next month?\"\n- \"Is it safe to drive if I leave it?\"\n- \"Can you send me a photo of it?\"\n- \"The main dealer quoted less for that.\"\n- \"My husband deals with the car, can you call him?\"\n- \"Just do the brakes, leave the rest.\"\n- \"Can I have the old parts back?\"\n- \"Why wasn't this picked up at the last service?\"\n\nVoice QA lets you see how every one of these calls went, not only the one a customer complained about."
+    },
+    {
+      "h2": "Why must the approval call be scored strictly?",
+      "md": "Because in many places the law spells out what a repair approval needs. In California, the Bureau of Automotive Repair tells consumers that the shop must give an estimate showing the expected cost of the work, that repairs must be authorised before work begins, in written, oral or electronic form, and that a shop which finds more problems after starting must contact the customer; customers can also ask for the replaced parts back (Bureau of Automotive Repair, read 10 December 2026). Its \"Write It Right\" guide for repair dealers adds that an oral authorisation is recorded with the date, the time, the name of the person authorising and the telephone number called, and that additional work needs a revised work order with the new total, the customer's authorisation, and that authorisation documented on the work order and the invoice (Bureau of Automotive Repair, read 10 December 2026).\n\nOther states and countries word this differently, so check your own rules. Whatever they say, the call itself should contain the same building blocks: what was found, the total price including labour, whether it is urgent, the customer's clear yes or no, and who said it. Those blocks are exactly what a transcript can be scored against, so they become the heaviest rules in the table below."
+    },
+    {
+      "h2": "How do you set up Voice QA for a service desk?",
+      "md": "Go to **Voice QA → Departments → Add Department**, name it \"Service desk\" and choose **Weighted Scoring**: one rule worth 20 counts twice as much as one worth 10, and the call score is out of 100.\n\nUnder **Scoring → Rules**:\n\n- **General**, scored on every call: names the garage and themselves, uses the customer's name and registration, ends with a clear next step.\n- A category \"Estimate and approval\", scored **Only on calls it applies to**, with \"What it covers\": \"the advisor explains work found during a job and asks the customer to approve or refuse it\". Set its rules to **Outgoing**.\n- A category \"Status and collection\", also **Only on calls it applies to**: the job is delayed, or the car is ready and the bill is explained.\n\nA call that is only about a booking is not marked down for skipping approval rules: a rule that does not apply is left out of the score, never counted as zero.\n\nUnder **Settings → Excluded numbers**, add your parts suppliers, the recovery company and the manufacturer's technical line, so trade calls are never scored. Under **Processing**, turn on **Score new calls** and **Transcribe new calls** and pick a **Report language** your workshop manager reads. Booking calls from the public are covered in detail by the [service advisor scorecard](/templates/voice-qa-scorecard/auto-service-advisor-calls/)."
+    },
+    {
+      "h2": "Which outcome and call data fit approval calls?",
+      "md": "Under **Scoring → Outcome**, turn on **Count an outcome on each call**:\n\n- **Name**: Work approved\n- **What to ask of each call**: \"Did the customer approve the additional work the advisor described on this call?\"\n- **The answer**: One of a few choices: Approved in full, Approved in part, Declined, Will call back\n- **Counts as a success**: Approved in full, Approved in part\n- **When it is not a success**: Price, Wants a second opinion, Will do it later, Car not worth repairing, Did not believe it was needed, Could not reach the person who decides\n\n**Reports → Progress → Why calls were not Work approved** counts the lost approvals by reason. A month where \"Did not believe it was needed\" leads is a sign advisors are not explaining the fault well, or that photos from the workshop would help.\n\nUnder **Call data**, add the details the AI should pick out of each call:\n\n- `approved_amount` (Number): the total the customer agreed to, empty when none\n- `approved_by` (Text): the name of the person who said yes\n- `deferred_work` (Text): work the customer chose to leave for later, such as \"rear pads, about 3 mm\"\n- `safety_item_declined` (Yes or no): the customer refused work the advisor called a safety issue\n\nEach value shows on the call, and workflows can act on it."
+    },
+    {
+      "h2": "What should the Needs attention page list each morning?",
+      "md": "**Needs attention** lists the day's calls that meet each tab's conditions. Turn on **Only quotes found in the transcript**, so a manager reads what the customer actually said before calling them. Three tabs suit a service desk:\n\n- **Approval not clear**: the rule \"Gets a clear yes or no\" scored 0 of its points. Next step: \"Hold the extra work and call the customer before the technician starts.\"\n- **Lost on price**: Work approved is not a success and the reason is Price. Next step: \"Service manager calls back with a phased plan: urgent items now, the rest priced for later.\"\n- **Low score**: the score of the call is under 60 of 100. Next step: \"Listen to the call with the advisor this week.\""
+    },
+    {
+      "h2": "Which answers should the whole service desk give the same way?",
+      "md": "Scoring often shows advisors explaining the same policy three different ways. Write it once under **Learning Context → Questions and answers** for your phone and chat assistant, and use the same words on the desk:\n\n1. **Q:** Will you do work I haven't agreed to? **A:** No. If we find anything else, your advisor calls you with what it is, why it matters and the full price before any work starts.\n2. **Q:** Can I see what you found? **A:** Yes. [We can send a photo or short video from the workshop / You're welcome to come and see it on the ramp.]\n3. **Q:** Can I have my old parts back? **A:** Yes, ask when you approve the work and we'll keep them for you [in a bag in the boot].\n4. **Q:** What does \"advisory\" mean on my report? **A:** Something that is wearing but not yet due. We note it so you can plan for it, and we remind you [at your next service].\n5. **Q:** Is labour included in the price you quoted? **A:** The price we give on the phone is the total for [parts, labour and tax], unless your advisor says otherwise.\n6. **Q:** Do you charge for diagnosis? **A:** [Diagnosis is [amount] for the first hour, deducted if you go ahead with the repair. / Diagnosis is included with the repair.]\n\nThe AI receptionist page covers the booking side of the phone: [auto repair AI receptionist](/industries/auto-repair/ai-receptionist/)."
+    },
+    {
+      "h2": "Which workflows act on a scored approval call?",
+      "md": "Two workflows do most of the follow-up.\n\n**Coaching after a low-scoring call** (Workflows → Templates → **Use this template**) runs **On call evaluated**. Change its rule from \"Greeting\" to \"Gets a clear yes or no\". A call under 60, or one where that rule failed, creates \"Review the call with\" the advisor, due in 2 days, with the evaluation's conclusion, and tells the person who has the task. Change the assignee from the account owner to your workshop manager.\n\n**Deferred work reminder**, built from scratch in **Workflows → Yours → New workflow**:\n\n- **On call evaluated** (In these departments: Service desk)\n- → **If / else**: the call data `deferred_work` is not empty\n- → yes: **Create task** \"Remind about deferred work\" with `deferred_work` in **Notes**, **Due** in 30 days, **Type of task** Call, **Link to contact**\n- → **If / else**: `safety_item_declined` is Yes → **Notify** the service manager the same day\n\nThe declined rear pads come back as a call in a month, with the exact words of the original call on the contact. Run it from **Tests** on a scored call before you turn it on."
+    },
+    {
+      "h2": "Which numbers should a service manager read?",
+      "md": "- **Approval rate**: **Reports → Progress**, \"How calls ended\", for Work approved.\n- **Why approvals were lost**: the \"Why calls were not Work approved\" chart.\n- **Which advisor skips which rule**: **Reports → Overview**, \"Staff by rule\". An advisor who never states the total shows up at once.\n- **Weakest rules for the desk**: **Reports → Rules** and \"Work on these first\" in coaching.\n- **Advisors scoring under 60**: the **Staff** list.\n- **Deferred work brought back**: count the \"Remind about deferred work\" tasks closed as done in **CRM → Tasks**.\n- **Sentiment on comeback calls**: each call's sentiment is shown on the call in **Voice QA → Calls**; open the comeback calls first."
+    },
+    {
+      "h2": "What does a week of scored service calls look like?",
+      "md": "An illustration for a six-bay workshop with two service advisors, not real data.\n\n- **Monday**: 38 calls scored overnight, 14 of them approval calls. Work approved: 8 in full, 3 in part, 2 declined, 1 will call back.\n- **Monday 08:30**: \"Approval not clear\" holds one call: the advisor said \"we'll crack on then\" and the customer only said \"right\". The manager rings the customer before the timing belt job starts; the customer approves and asks for the old belt back.\n- **Tuesday**: \"Lost on price\" shows two calls where the advisor gave the parts price but not the labour. Both customers are called back with a phased quote; one approves.\n- **Wednesday**: Staff by rule shows one advisor passing \"Says whether it is urgent\" on only half his calls. The Thursday huddle practises saying \"safe for now, due within a month\" versus \"do not drive\".\n- **Friday**: the deferred work workflow has created 5 reminder tasks dated next month."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for estimate and approval calls (scored only on calls it applies to, weighted)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Explains what was found",
+        "Names the part and the fault in plain words, and says how it was found (inspection, test, measurement)",
+        "15"
+      ],
+      [
+        "Says whether it is urgent",
+        "States whether the item is a safety issue now, due soon, or an advisory, and what happens if it waits",
+        "15"
+      ],
+      [
+        "Gives the total price",
+        "States the full price for parts, labour and tax for each item, and the new total for the job",
+        "20"
+      ],
+      [
+        "Gets a clear yes or no",
+        "The customer says in words which items to do and which to leave; the advisor repeats it back",
+        "25"
+      ],
+      [
+        "Confirms who approved",
+        "Uses the name of the person approving and checks they are the owner or the person the owner named",
+        "10"
+      ],
+      [
+        "Gives the new ready time",
+        "Says when the car will now be ready, or when the next update will come",
+        "10"
+      ],
+      [
+        "Offers the old parts or a photo",
+        "Offers to keep the replaced parts or send a photo of the fault",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the AI tell if the customer really approved the work?",
+      "a": "It scores the rule against the transcript and quotes the line it relied on. With Only quotes found in the transcript on, the quote shown is word for word from the call, so a manager can check it in seconds."
+    },
+    {
+      "q": "Our advisors use the shop's landline and their mobiles. Can both be scored?",
+      "a": "Yes. Landline calls come in through Custom integration from any phone system with an HTTP API, mobiles through the Android recorder app, and any recording can be added under Calls → Upload."
+    },
+    {
+      "q": "Will a short booking call bring an advisor's average down?",
+      "a": "No. The approval rules sit in a category scored Only on calls it applies to, so on a booking call they are left out of the score."
+    },
+    {
+      "q": "Can the approved amount go into our CRM?",
+      "a": "Each customer's calls show their Voice QA score on their CRM contact, and a workflow can read the approved_amount call data. Scored calls can also be posted as JSON to another system with Other webhooks under Settings → Integrations."
+    },
+    {
+      "q": "Which report language can we use?",
+      "a": "Any of 30. Choose it under Processing; the calls themselves can be in another language."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/auto-repair/ai-receptionist/",
+    "/templates/voice-qa-scorecard/auto-service-advisor-calls/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.bar.ca.gov/auto-repairs",
+      "title": "Maintenance and repairs - Bureau of Automotive Repair",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.bar.ca.gov/wir",
+      "title": "Write It Right: Documentation and authorization requirements for automotive repair dealers - Bureau of Automotive Repair",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-staff-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Weighted Scoring; voiceqa-departments.json rules.scoring.*: one worth 20 counts twice one worth 10",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; What it covers; Only on calls it applies to; not applying left out, never zero",
+    "FE locales/en/voiceqa.json rulesEditor.*: rule types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success; voiceqa-reports.json missed.*: Why calls were not <outcome>",
+    "FE locales/en/voiceqa-departments.json callData.*: types Number, Text, Yes or no; each value shows on the call, workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs by score of 100, a rule's points, outcome or reason; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language, Excluded numbers",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: On call evaluated, score < 60 or failed \"Greeting\", task review with the agent due in 2 days with conclusion, notify; assignee account owner to change",
+    "FE locales/en/workflows-elements.json: On call evaluated (In these departments), If / else, Create task (Notes, Due, Type of task, Link to contact), Notify; Tests",
+    "FE locales/en/voiceqa-reports.json: Progress (How calls ended, Why calls were not ...), Overview Staff by rule, Rules, Work on these first; Staff list Scoring under 60",
+    "FE locales/en/voiceqa-integration.json; BRIEF 0: Custom integration, Android recorder, Calls -> Upload",
+    "FE locales/en/voiceqa-departments.json integrations.*: Other webhooks (each call posted as JSON); FEAT: each CRM contact's calls show their Voice QA score",
+    "FEAT: reports in 30 languages; transcript, sentiment, quotes",
+    "FE locales/en/agents-context.json faq.*: Learning Context -> Questions and answers"
+  ],
+  "updated": "2026-12-10"
+}

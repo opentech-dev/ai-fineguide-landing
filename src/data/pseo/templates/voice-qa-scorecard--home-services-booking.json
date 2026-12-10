@@ -1,0 +1,119 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/home-services-booking",
+  "lang": "en",
+  "title": "Home Services Booking Call Scorecard (Voice QA Template)",
+  "description": "A weighted scorecard for plumbing, heating, HVAC and electrical booking calls: address, arrival window, call-out cost and emergency safety rules.",
+  "h1": "Home services booking call scorecard",
+  "target_phrase": "home services booking call scorecard",
+  "answer": "This scorecard scores the calls a home services office takes, out of 100: General rules on every call (company name, address, callback number, no diagnosis, recap), booking rules only when a visit is booked, and emergency rules only on gas, water, heating and electrical emergencies. It adds a Booked outcome with reasons, four call data details and three Needs attention tabs, ready to copy into Voice QA.",
+  "takeaways": [
+    "Weighted, 100 points; the safety instruction on emergency calls is the heaviest rule.",
+    "Booking and emergency rules count only on calls they apply to, so a quick price question is not marked down.",
+    "The Booked outcome counts an escalated emergency as a success and records why other calls did not book.",
+    "A Needs attention tab lists any gas call where no safety advice was given."
+  ],
+  "sections": [
+    {
+      "h2": "The home services booking scorecard",
+      "md": "Copy this into Voice QA as described in the steps below. The pass criteria are written so the AI can judge them from the transcript; replace the examples with your own service area and charges.\n\n```yaml\ndepartment: Booking line\nscoring_type: Weighted Scoring        # every rule has its own points; all rules add up to 100\nreport_language: English              # Processing -> Report language\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Opens with the company name\n        passes: Says the company name and their own first name in the first sentence\n        type: Incoming\n        points: 5\n      - rule: Takes the job address early\n        passes: Gets the full address with postcode or ZIP, and checks it is inside the service area, before discussing times\n        type: All Calls\n        points: 10\n      - rule: Gets a callback number\n        passes: Confirms a mobile number the engineer can ring on the day\n        type: All Calls\n        points: 5\n      - rule: No diagnosis over the phone\n        passes: Does not tell the customer what the fault is or that it is a quick fix; leaves that to the engineer\n        type: All Calls\n        points: 10\n      - rule: Recaps the booking or next step\n        passes: Repeats the day, the arrival window and the problem as written on the job, or what happens next if nothing was booked\n        type: All Calls\n        points: 5\n\n  - name: Booking a visit\n    scored: Only on calls it applies to\n    what_it_covers: The caller wants a repair, a service, a safety check or a survey for a quote booked at their home.\n    rules:\n      - rule: Writes down the fault in the customer's words\n        passes: Asks what is happening, since when, and any error code or brand, and repeats it back\n        type: Incoming\n        points: 10\n      - rule: Offers a real arrival window\n        passes: Offers a named day and window (for example Tuesday 8:00 to 12:00), not \"sometime this week\"\n        type: Incoming\n        points: 10\n      - rule: States the call-out charge or that the estimate is free\n        passes: Says what the visit costs or that it is free, before the booking is confirmed\n        type: All Calls\n        points: 10\n      - rule: Asks about access\n        passes: Asks about parking, keys, gate codes or pets\n        type: Incoming\n        points: 5\n\n  - name: Emergency\n    scored: Only on calls it applies to\n    what_it_covers: The caller smells gas, has water they cannot stop, has no heating or hot water with a vulnerable person in the home, or reports burning, sparking or a hot socket.\n    rules:\n      - rule: Gives the safety instruction first\n        passes: Before booking anything, tells the caller what to do now (for gas, call the gas emergency number, ventilate, turn off at the meter if they know how; for water, the stopcock; for electrics, isolate at the board if safe)\n        type: Incoming\n        points: 15\n      - rule: Asks who is in the home\n        passes: Asks whether anyone elderly, very young, unwell or disabled is in the property\n        type: Incoming\n        points: 10\n      - rule: Escalates the same hour\n        passes: Puts the call through to the on-call engineer or promises a callback within the hour, and says so\n        type: Incoming\n        points: 5\n\noutcome:\n  name: Booked\n  what_to_ask_of_each_call: Did the caller book a visit on this call?\n  answer: One of a few choices\n  choices: [Booked, Emergency escalated, Information only, Not booked]\n  counts_as_success: [Booked, Emergency escalated]\n  when_it_is_not_a_success: [No window soon enough, Outside service area, Price of call-out, Wants a quote by phone, Will call back]\n\ncall_data:\n  - name: job_type\n    type: One of a list\n    values: [Repair, Annual service, Safety check, Survey for a quote, Warranty return, Other]\n  - name: system\n    type: One of a list\n    values: [Boiler or furnace, Air conditioning or heat pump, Plumbing, Electrics, Other]\n  - name: gas_smell_reported\n    type: Yes or no\n    what_to_look_for: The caller says they can smell gas or suspect a gas leak.\n  - name: error_code\n    type: Text\n    what_to_look_for: Any error or fault code the caller reads out, empty when none.\n\nneeds_attention_tabs:\n  - name: Gas call without safety advice\n    list_a_call_when: \"Gives the safety instruction first\" has 0 of 15 points\n    # next step: Call the customer back now, check they are safe, and review the call with the agent today.\n  - name: Lost on the window\n    list_a_call_when: Booked is not a success and the reason is No window soon enough\n    # next step: Offer the next cancellation slot or a Saturday visit.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Listen with the agent this week and pick one rule to work on.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It is written for the people who answer the phone at a plumbing, heating, air conditioning or electrical company: an office of two, a dispatch team covering several towns, or the owner's partner taking calls between jobs. It scores **incoming** booking calls and emergencies. It also fits the callbacks your team returns from tasks left by an AI receptionist overnight, because those calls are bookings too.\n\nThe call types split three ways, so the rules do. Every call needs a name, an address, a number and no amateur diagnosis, so those sit in **General**. Booking rules make no sense when someone only asks whether you cover their town, and safety questions make no sense on an annual service booking, so those two categories are scored **Only on calls it applies to**. The AI reads \"What it covers\" and decides. A rule that does not apply is left out of the score, never counted as zero."
+    },
+    {
+      "h2": "Why does the emergency category weigh so much?",
+      "md": "A slow booking loses a job. A gas call handled like a booking can put a family at risk. In Great Britain, the Health and Safety Executive's guidance for householders who smell gas or suspect a leak is to call the gas emergency freephone number 0800 111 999, open all doors and windows, and shut off the supply at the meter control valve if they know where it is. HSE also says anyone employed to work on gas appliances in homes must be a Gas Safe registered engineer (HSE, read 10 December 2026). The rule \"Gives the safety instruction first\" follows that order: safety before the diary. Replace the wording with the guidance in your own country, and your company's written emergency procedure.\n\nThe **Gas call without safety advice** tab in Needs attention lists any call where the safety rule scored nothing (it is scored only on calls about gas, flooding or another danger), with the quote from the call, so the manager can ring the customer the same day."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Points**: keep the total at 100. If your company does no emergency work, delete the Emergency category and move its 30 points into Booking a visit and General; keep the safety advice as a General rule anyway, because customers will still call about gas smells.\n- **Fixed Scoring**: if you want every rule worth the same (10 points each), choose Fixed Scoring. The Needs attention tab still catches the dangerous calls.\n- **Electricians only**: rewrite the emergency \"What it covers\" around burning smells, sparking, shocks and tripping boards, and drop the gas wording.\n- **Quote and installation sales**: add a category \"Replacement enquiries\" with rules for booking a survey and explaining that the price follows the survey.\n- **Outgoing calls**: the office's callbacks from tasks can be scored too; set those rules' type to All Calls.\n- **Language**: rules can stay in English while calls are in another language. Set the Report language under Processing to the one your manager reads; reports can be written in 30 languages.\n- **Threshold**: start the Low score tab at 60, then move it to just below the team's average after a month."
+    },
+    {
+      "h2": "What does a scored call show, and what can you do with it?",
+      "md": "Each call gets a transcript, sentiment, a Pass, Partial or Fail on each rule that applied (N/A where it did not), quotes from the call for every result, a conclusion and suggestions. The outcome, its reason and the four call data values sit on the call too, and each customer's calls show their score on their CRM contact.\n\nOver a month, **Reports → Rules** shows the weakest rule across the office (for example, an office that keeps skipping the call-out charge), **Reports → Progress → Why calls were not Booked** shows the reasons in your own words, and the **Staff** list shows who scores under 60. A manager writes a coaching review with **Well done** and **To improve** notes, and the agent reads it under **My calls**. To turn low scores into tasks automatically, use the workflow template **Coaching after a low-scoring call** and change its rule from \"Greeting\" to \"Takes the job address early\"."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Booking line department",
+      "text": "Go to Voice QA → Departments → Add Department. Name it \"Booking line\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the five General rules",
+      "text": "Open the department → Scoring → Rules → General and add each rule with New Rule: the name, the pass criteria as its description, the type and the points."
+    },
+    {
+      "name": "Add Booking a visit and Emergency",
+      "text": "Use Add Category twice. Paste each What it covers text, choose Only on calls it applies to, then add the rules with their points."
+    },
+    {
+      "name": "Set the Booked outcome and the call data",
+      "text": "Under Scoring → Outcome, enter Booked, the question, the four choices, the two successes and the five reasons. Under Call data, add job_type, system, gas_smell_reported and error_code.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the three tabs with their conditions, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Turn on processing and bring in calls",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Add supplier and merchant numbers under Settings → Excluded numbers. Connect your phone system with a Custom integration, record mobiles with the Android recorder, or upload a few calls under Calls to try it.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a call about a price score 100?",
+      "a": "Yes. If nothing was booked and no emergency was mentioned, only the General rules apply, and a call that passes them scores 100."
+    },
+    {
+      "q": "Our engineers take calls on their mobiles. Can those be scored?",
+      "a": "Yes. The Android recorder sends calls from a phone into Voice QA, where they are matched to the engineer and scored with the same rules."
+    },
+    {
+      "q": "Why does an escalated emergency count as a success?",
+      "a": "Because the right result of an emergency call is a fast handover to the on-call engineer, not a booking in the diary. Counting it as a failure would push agents to book emergencies like routine jobs."
+    },
+    {
+      "q": "Can we score the AI receptionist's calls with this?",
+      "a": "This scorecard is written for the people in your office. Use it on their calls, including the callbacks your AI receptionist creates overnight."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/home-services/ai-receptionist/",
+    "/industries/home-services/crm/",
+    "/templates/assistant-starter/home-services/",
+    "/blog/call-center-qa-checklist/",
+    "/blog/coach-call-center-agents-with-voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.hse.gov.uk/gas/domestic/faqs.htm",
+      "title": "Domestic gas: frequently asked questions - HSE",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Scoring Type Fixed Scoring / Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, rules.scoring.*: General on every call; Fixed 10 points each vs weighted",
+    "FE locales/en/voiceqa-departments.json category.settings.covers.*, category.scoring.*: Add Category, What it covers, Only on calls it applies to, not applying left out never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: types Text / Yes or no / One of a list",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs with conditions, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, nav.settings.excludedNumbers: Score / Transcribe new calls, Report language, Excluded numbers",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions; reports in 30 languages; each CRM contact's calls show their Voice QA score",
+    "FE locales/en/voiceqa-reports.json: Reports -> Rules, Progress, Why calls were not; Staff list Scoring under 60; voiceqa.json review.*, nav.myCalls",
+    "BRIEF section 0: call sources Android recorder, Custom integration, manual upload",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: rule \"Greeting\" and threshold 60 to change"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,116 @@
+{
+  "set": "templates",
+  "slug": "workflow/call-summary-on-contact",
+  "lang": "en",
+  "title": "Call Summary on the Contact: Workflow Template",
+  "description": "A FineGuide workflow: each transcribed call gets an 80-word summary on the caller's CRM timeline, and a promised callback becomes a task due that day.",
+  "h1": "Call summary on the contact: call notes written for you",
+  "target_phrase": "call summary to crm workflow",
+  "answer": "Call summary on the contact is a FineGuide workflow template that writes call notes into the CRM. When Voice QA transcribes a call linked to a contact, AI writes a summary of at most 80 words about what the caller wanted and what was agreed, and adds it as a comment on the contact. A callback promised for a date becomes a task due that day.",
+  "takeaways": [
+    "Starts on \"On call transcribed\", once per call, for departments with automatic transcription on.",
+    "Two AI steps: Summarize for the note, Extract for a promised callback date.",
+    "The summary lands on the contact's timeline as a comment, where the whole team reads it.",
+    "Calls with no contact are skipped at the first step, before any AI runs."
+  ],
+  "sections": [
+    {
+      "h2": "What does the call summary workflow do, step by step?",
+      "md": "It checks that there is someone to write on, reads the call twice with AI, writes once on the contact, and makes a task only when a date was promised. The full template:\n\n```text\nCall summary on the contact                        Workflows → Templates\nNeeds: Workflows and Voice QA\n\nWHEN  On call transcribed\n      In these departments: none picked = every department\n      Also when somebody processes a call by hand: off\n      (fires only in departments that transcribe new calls automatically)\n\n1. If / else  \"Is the call linked to a contact?\"\n   Rule: contact id  is not empty\n   ├─ Yes\n   │    Summarize  \"Summarize the call\"\n   │      At most how many words: 80\n   │      Anything else it should know:\n   │        \"Write it for a colleague reading the contact's timeline later:\n   │         what the caller wanted, and what was agreed.\"\n   │\n   │    Extract  \"Was a call back promised?\"\n   │      callbackDate  Date  The date the caller was promised a call back on,\n   │                          if one was promised\n   │\n   │    Add a comment  \"Write the summary on the contact\"\n   │      On: contact\n   │      Comment: Call on {{call.recordedAt}} with {{call.agent.name}}:\n   │               {{nodes.summary.summary}}\n   │\n   │    If / else  \"Was a date promised?\"\n   │      Rule: callbackDate  is not empty\n   │      ├─ Yes, call them back\n   │      │    Create task  \"Call them back on the day\"\n   │      │      Task:  Call {{contact.name ?? the caller}} back\n   │      │      Notes: Promised on the call on {{call.recordedAt}}.\n   │      │             {{nodes.summary.summary}}\n   │      │      Due:   the callbackDate\n   │      └─ No → nothing\n   └─ No → nothing (a call with no contact is left alone)\n\nNotes on the canvas (\"Before you turn it on\")\n  • Calls are transcribed only in departments with automatic transcription\n    on; the trigger warns when none has it.\n  • Read what the summary asks the model for and adjust the wording to\n    your calls.\n```"
+    },
+    {
+      "h2": "Why check for a contact before anything else?",
+      "md": "A summary needs a place to live. Calls from your phone system or the Android recorder are usually matched to the caller's contact. An uploaded recording where nobody chose a client has no contact, and there would be nowhere to put the note. So the first **If / else** asks whether the call is linked to a contact, and the **No** lane does nothing. The two AI steps after it only run when their result can be used."
+    },
+    {
+      "h2": "What do the two AI steps read and produce?",
+      "md": "Both read the call's transcript without being told to, because that is the natural text for a call run.\n\n- **Summarize**, \"Summarize the call\", writes at most 80 words. Its instruction sets the audience: *a colleague reading the contact's timeline later*. That steers it away from a blow-by-blow account and towards two things: what the caller wanted and what was agreed.\n- **Extract**, \"Was a call back promised?\", looks for one value, **callbackDate**, typed as a Date. If the agent said *I will call you back on Monday*, the model turns that into a date. If nothing was promised, the value stays empty.\n\nThe summary is then written by **Add a comment** in the form *Call on [date] with [agent]: [summary]*. A workflow is not a person, so the comment is written under whoever built the workflow, and mentions in it notify nobody."
+    },
+    {
+      "h2": "When is a callback task created?",
+      "md": "Only when the Extract step found a date. The second If / else checks that callbackDate is not empty, and **Create task**, \"Call them back on the day\", makes *Call [name] back*, with **Due** set to the promised date itself and the summary in the notes. Whoever picks it up knows why they are calling without opening the recording.\n\nA promise like *I will get back to you* with no day is not a date, so no task is made from it. If your team often says that, add a second Extract value of type Yes or no, \"a callback was promised without a date\", and a task due the next working day for those calls."
+    },
+    {
+      "h2": "An example: an estate agency's phone line",
+      "md": "For illustration, picture an estate agency whose negotiators take buyer calls on their mobiles, recorded with the Android recorder and scored in Voice QA. Each buyer is a contact in the CRM.\n\nA buyer calls about a two-bedroom flat, asks whether the seller would accept an offer below the asking price, and the negotiator promises to ask the seller and call back on Thursday. Minutes after the call is transcribed, the buyer's timeline shows: *Call on 9 December 2026 with Tom: The buyer wants the two-bed on Elm Road and asked whether an offer 5% below asking would be considered. Tom will speak to the seller and call back on Thursday.* A task *Call Jane Hill back* is due Thursday. When a colleague picks up Jane's next call while Tom is at a viewing, the context is already on the screen."
+    },
+    {
+      "h2": "How do you adapt the summary to your calls?",
+      "md": "The instruction sentence is the part most worth changing; the canvas note says so.\n\n- **An IT support company.** Change the instruction to: *Write it for the next engineer: the system affected, the error the caller saw, what was tried, and whether it is fixed.* Raise the limit to 120 words; technical calls carry more detail.\n- **An insurance broker.** Add a second value to Extract, **renewalDate** (Date, \"the date the client's current policy renews, if mentioned\"), and a second If / else that creates a task *Prepare renewal options for [name]* due two weeks before it.\n- **A wholesale account manager.** Clients phone in to discuss products and volumes. Instruction: *list the products and quantities discussed and any price agreed*. Add a Yes or no value to Extract, **orderPromised** (\"the client said they will place an order\"), and a task *Expect an order from [name]* when it is yes, so the account manager checks it arrived.\n\nIf only some teams should get summaries, set **In these departments** on the trigger and start the template once for each team that needs a different instruction."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Turn on transcription",
+      "text": "In Voice QA → Departments → your department → Scoring → Processing, make sure Transcribe new calls is on."
+    },
+    {
+      "name": "Use the template",
+      "text": "In Workflows → Templates press Use this template on \"Call summary on the contact\".",
+      "screen": "media/screens/workflow-templates.png"
+    },
+    {
+      "name": "Tune the summary",
+      "text": "Open \"Summarize the call\" and rewrite the instruction under Anything else it should know for your calls; adjust At most how many words.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Test on a transcribed call",
+      "text": "In Tests pick a transcribed call that is linked to a contact and press Run test. Read the summary the model would write and the date it would find. Nothing is written.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    },
+    {
+      "name": "Publish and turn it on",
+      "text": "Press Publish and set the status to Active."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does it need calls to be scored?",
+      "a": "No. It starts when the transcript is ready, whether or not the call is scored. A department only needs Transcribe new calls on."
+    },
+    {
+      "q": "Can the summary go into a contact field instead?",
+      "a": "Yes. Add an Update contact step and, under Set these fields, put the summary into a custom field such as Last call. The comment keeps the history; the field always shows the latest call."
+    },
+    {
+      "q": "Who appears as the author of the comment?",
+      "a": "The person who built the workflow, because a comment needs an author and a workflow is not a person. Many teams build it from a shared admin user so the timeline reads clearly."
+    },
+    {
+      "q": "Will the agent get the callback task?",
+      "a": "The template sets no assignee, so the task lands on your default board for the team. If one person handles all callbacks, pick them under Assign to in \"Call them back on the day\"."
+    },
+    {
+      "q": "Can I see the full transcript as well?",
+      "a": "Yes. The call stays in Voice QA with its transcript and recording, and the contact's calls show their Voice QA score. The comment is the short version for the timeline."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/crm/",
+    "/blog/what-is-speech-analytics/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/templates/workflow/new-contact-follow-up/",
+    "/call-center/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/workflow-step-settings.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/templates/call-summary-on-contact.template.ts (origin/main, v5): name, description, sticky notes, trigger VOICE_CALL_TRANSCRIBED, requiresModules workflows+voiceqa, condition contact id, summarize 80 words with instruction, extract callbackDate, add_comment text, condition callbackDate, create_task title/notes/due = callbackDate; both AI steps read the transcript; a call with no contact is left alone",
+    "FE locales/en/workflows-elements.json triggers.callTranscribed.*: fires for a call that was scored too, once per call; FE workflows-help.json manual.triggers.voiceCallTranscribed.watch: only where automatic transcription is on",
+    "FE locales/en/workflows-help.json manual.steps.addComment.watch: written under whoever built the workflow, mentions notify nobody; addComment.target.label On",
+    "FE locales/en/workflows-elements.json summarize.words.label At most how many words; extract.variables.*; ai.instructions.label Anything else it should know; createTask.assignee Assign to; crm.contact.update Update contact, crm.update.fields Set these fields; create-task.handler.ts:43 unset board is the default board",
+    "FE locales/en/voiceqa-departments.json processing.* Transcribe new calls",
+    "BRIEF 4.6 / FEAT: call sources Android recorder, custom integration, manual upload; each CRM contact's calls show their Voice QA score",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json templates.intro, templates.card.use / turnOn / turnOnHint: Use this template makes a draft that is off until turned on; Turn it on for ready templates",
+    "FE locales/en/workflows-help.json sections.templates.body.list: draft is the only copy, notes on the canvas say what to change, account owner stands in where a person is needed, templates listed only where the product exists",
+    "FE locales/en/workflows-builder-tools.json status.*: Draft / Active / Paused; more.settings: Settings (Description, Time zone, Steps per run)",
+    "FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.header.publish, builder.header.saveEnable",
+    "FE locales/en/workflows-tests.json editor.run.button Run test, editor.values.change Change values, editor.save.saveTest; FE locales/en/workflows-help.json sections.testing.*: a test writes nothing"
+  ],
+  "updated": "2026-12-10"
+}

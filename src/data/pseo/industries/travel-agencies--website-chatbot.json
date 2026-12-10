@@ -1,0 +1,167 @@
+{
+  "set": "industries",
+  "slug": "travel-agencies/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Travel Agencies: Quotes and Itineraries",
+  "description": "A website chatbot for travel agencies: collects quote details and multi-leg routes, answers deposit and document questions, and hands changes to agents.",
+  "h1": "Website chatbot for travel agencies",
+  "target_phrase": "website chatbot for travel agencies",
+  "answer": "A website chatbot for a travel agency turns \"how much for two weeks in Thailand?\" into a quote request your consultant can work on: destinations, dates, departure airport, travellers, budget and each leg of a multi-stop trip. It answers deposit, payment and travel-document questions from your terms, saves the lead in the CRM, and hands flight changes, refunds and complaints to a person.",
+  "takeaways": [
+    "Lead collection and session variables capture the trip details a quote needs before a consultant calls.",
+    "The Quote request from a chat template creates a task due in 2 hours and tells the visitor the quote is on its way.",
+    "Deposit, balance and document questions are answered from your booking terms; changed flights and refunds go to a person.",
+    "A Call button in the chat lets visitors talk to the assistant by voice without leaving the page."
+  ],
+  "sections": [
+    {
+      "h2": "What do visitors ask a travel agency's website chat?",
+      "md": "Visitors to a travel agency's site are usually halfway through planning. Their questions are specific and often come in the evening, when the shop is closed:\n\n- \"How much would two weeks in Thailand cost for two adults and a 6-year-old in July?\"\n- \"Can you do London to Tokyo, then Tokyo to Bali, then home from Bali?\"\n- \"Is it cheaper if we fly from Manchester instead of London?\"\n- \"How much deposit do I pay to hold the price?\"\n- \"When is the balance due?\"\n- \"When will I get my tickets and hotel vouchers?\"\n- \"My passport runs out in five months. Is that a problem?\"\n- \"Can you add travel insurance to the booking?\"\n- \"Do you book cruises, or only flights and hotels?\"\n- \"The airline moved my flight by six hours. Can I get my money back?\"\n- \"I found this hotel online. Can you price it with flights?\" (with a screenshot)\n- \"Can I pay in instalments?\"\n\nThe first half are quote requests. They need details collected, not answers invented. The rest are about your terms and documents, and two of them, the changed flight and the passport, need care."
+    },
+    {
+      "h2": "What should the chat answer, and what goes to a consultant?",
+      "md": "**It answers** from your terms and website, loaded under **Learning Context**: deposit amounts and when the balance is due, payment methods, when documents are issued, what your service fee covers, which suppliers and trip types you book, office hours and how to reach a named consultant. Upload your booking conditions under **Documents** and add your website under **Websites**, which is kept in sync.\n\n**It never prices a trip by itself.** Fares and hotel rates move by the hour, and a number in the chat becomes a promise in the visitor's mind. Tell it so in the persona's **Custom instructions**: \"Never quote a price for a trip. Collect the details for a quote and say a consultant will send it.\" On **Features**, under **What it answers**, choose **Only what it has learned**, with a **Reply to other questions** such as \"I can help with your trip and our services. A consultant will answer anything else.\"\n\n**It hands over** through **Human Handoff** when the visitor asks for a person, and for **Your own reasons**:\n\n> Hand over when the visitor has an existing booking and asks about a change, a cancellation, a refund, a schedule change by the airline or a missing document; when their trip starts within 7 days; when they ask whether their passport, visa or health documents are valid for a destination; or when they want to complain.\n\nThe chat then waits for a consultant in **Messages → Conversations**, and the visitor sees \"Connecting you to an operator…\" in their language."
+    },
+    {
+      "h2": "How does the chat collect what a quote needs?",
+      "md": "On **Features**, turn on **Collect leads** and set **When it asks** to **When the visitor shows interest**, so people can ask a few questions before giving their details. Then add **Session Variables** for everything a consultant needs, and tick the essential ones under **Fields a lead needs**:\n\n| Variable | Type | What to look for |\n|---|---|---|\n| `trip_type` | One of a list | Flights only, Package, Multi-stop trip, Cruise, Group |\n| `destinations` | Text | Countries or cities, in order |\n| `departure_airport` | Text | The airport or city they leave from |\n| `travel_dates` | Text | Dates or month, and whether they are flexible |\n| `adults` | Number | Travellers aged 18 and over |\n| `children_ages` | Text | Age of each child at the time of travel |\n| `budget_per_person` | Number | Only when the visitor gives one |\n\nKeep the presets **Name**, **Email**, **Phone** and **Summary**. When the lead is saved, the contact is found by email, then by phone, or created; the collected values are written onto it; the conversation is linked; and when the chat showed interest, a follow-up task due in 24 hours lands on the board. In **CRM → Settings → Custom fields**, **Sync assistant variables** turns these into contact fields, so the consultant sees dates and ages on the record."
+    },
+    {
+      "h2": "How should the chat take a multi-stop itinerary?",
+      "md": "Multi-stop trips go wrong when one leg is misunderstood: an overnight flight that lands a day later, or an open-jaw route that returns from a different city. Add one more variable, `itinerary_legs` (Text), with \"What to look for\": \"Each leg as From → To with the date, in order.\" In the Custom instructions add: \"For a multi-stop trip, list the legs back to the visitor in order and ask them to confirm before you finish.\"\n\nUnder **Visitors can send**, turn on **Images** and **Files**, so a visitor can attach a screenshot of a hotel or a route they found elsewhere. The attachment arrives with the message, and the consultant opens the chat from the linked contact. Ask people not to send passport scans in the chat; your documents process collects those."
+    },
+    {
+      "h2": "Which workflow turns a quote request into a consultant's task?",
+      "md": "Start from the template **Quote request from a chat** in **Workflows → Templates → Use this template**. It runs **On collected info updated**, once per chat. When the collected intent contains \"quote\", it creates a task \"Prepare a quote\" with the transcript, due in 2 hours, notifies the person who prepares quotes, and, when the visitor left an email, sends them an email saying the quote is on its way.\n\nBefore turning it on, follow its notes: check that your assistant collects `intent` and `email` under those names (add **Intent** from the presets), and change the task's owner from the account owner to your consultant. For an agency, a useful addition after the task: **Create deal** named after the destination, linked to the contact, so every quote request also appears on the deals board. Test it from **Tests** with a recent chat; nothing is written by a test."
+    },
+    {
+      "h2": "What should the chat do when a customer's flight has changed?",
+      "md": "Hand it to a person, with the facts written down. Refund rights after a schedule change depend on the airline, the route and the country. In the United States, the Department of Transportation's refund rule treats a flight as significantly changed when, among other things, departure is three or more hours earlier or arrival three or more hours later on a domestic itinerary (six or more hours on an international one), the airport changes, the itinerary gets more connections, or the passenger is downgraded. A prompt refund must be made within 7 business days or 20 calendar days, depending on how the ticket was paid, and the rule also covers cases where a ticket agent is the merchant of record (14 CFR Part 260, read 10 December 2026).\n\nYour assistant should not decide whether a refund is due. It should take the booking reference, the old and new times and what the customer wants (keep the new flight, rebook, refund), and hand over. Add a variable `schedule_change` (Yes or no) so a workflow can raise these chats to the top of the consultants' list."
+    },
+    {
+      "h2": "Which questions and answers should you load?",
+      "md": "Add these under **Learning Context → Questions and answers** and replace the [brackets]. They cover what agencies explain every day:\n\n1. **Q:** How much deposit do I need to pay? **A:** [Flights are paid in full when booked. For packages and tours, the deposit is [amount or %] per person], and it holds the price we quote.\n2. **Q:** When is the balance due? **A:** [8 weeks] before departure. We send a reminder [2 weeks] before it's due.\n3. **Q:** Can I pay in instalments? **A:** [Yes: after the deposit, you can pay the balance in [monthly] instalments, as long as it's all paid [8 weeks] before departure.]\n4. **Q:** When do I get my tickets and vouchers? **A:** E-tickets are sent within [24 hours] of booking. Hotel and transfer vouchers follow [2 weeks] before departure, once the balance is paid.\n5. **Q:** Does the name on the booking have to match my passport? **A:** Yes, exactly as printed on the passport, including middle names. Name corrections after ticketing can cost [an airline fee].\n6. **Q:** Do you charge a booking fee? **A:** [Our service fee is [amount] per booking / We don't charge a fee for packages; flights-only bookings carry a fee of [amount]].\n7. **Q:** Can you add travel insurance? **A:** [Yes, we can quote insurance with your trip / We don't sell insurance, but we recommend buying it when you book].\n8. **Q:** Do you book cruises and rail? **A:** We book [flights, hotels, packages, cruises with [lines], rail passes and multi-stop trips].\n9. **Q:** Can I talk to a consultant in person? **A:** Our office at [address] is open [hours]. You can also ask for a call here and we'll phone you."
+    },
+    {
+      "h2": "How do you set up and publish the chat?",
+      "md": "- **Suggested questions** on **Features**: \"Get a quote for a holiday\", \"Plan a multi-stop trip\", \"When is my balance due?\", \"Talk to a consultant\". Visitors tap instead of typing.\n- **Calls and contact requests**: visitors can ask for a call from a link in the chat or by asking the assistant; each request opens in your **Inbox** and is emailed to your team.\n- **Show the Call button in the chat** on the **Voice** page: visitors who would rather talk can speak to the assistant by voice from the chat.\n- **Chat hours**: **Always** keeps the chat on in the evenings, when most holidays are planned.\n- **Publish**: **On your website** adds the chat button to every page; **A link** works as a QR code on the shop window and in brochures; **Inside a page** embeds the chat on a destination landing page.\n- **NPS Survey**: ask how likely visitors are to recommend you at the end of a chat."
+    },
+    {
+      "h2": "How should consultants' quote follow-up calls be scored?",
+      "md": "The chat collects the request; the consultant's call wins or loses the booking. Score those calls in **Voice QA → Departments**: add Consultants with **Weighted Scoring**, then a category \"Quote follow-up\" in **Scoring → Rules**, scored **Only on calls it applies to**, with \"What it covers\": an outgoing call about a quote requested in a chat or by email. Example rules are in the table. Set the **Outcome** to \"Deposit taken\" (**Yes or No**) with reasons such as Price, Still comparing, Dates changed, Booked elsewhere."
+    },
+    {
+      "h2": "Which numbers show the chat is working?",
+      "md": "- **Quote requests per week** and how many got a quote within 2 hours: the template's tasks in **CRM → Tasks**.\n- **New deals by source** on the **CRM Dashboard**: how much of the pipeline starts in the website chat.\n- **Win rate** and **Why deals were lost** on the same Dashboard, once quotes become deals.\n- **Intents and sentiment** on the assistant's **Analytics** page, plus sessions analysed and satisfaction.\n- **Deposit taken** in **Voice QA → Reports → Progress**, with \"Why calls were not Deposit taken\"."
+    },
+    {
+      "h2": "What does a week look like with a website chatbot? An example",
+      "md": "An illustration for a three-consultant independent agency, not measured data:\n\n- **Monday to Friday, 19:00–23:00**: 64 chats. 31 end with a quote request carrying destination, dates, airport and ages. 22 are answered from the terms (deposits, documents, fees). 11 are handed over, 4 of them schedule changes by airlines.\n- **Each morning**: the consultants find quote tasks on the board, each with the transcript and, for multi-stop trips, the legs confirmed by the visitor.\n- **Wednesday**: a family attaches a screenshot of a resort in Crete and asks for flights from Bristol. The consultant prices it and calls back; Voice QA scores the call and the outcome is Deposit taken.\n- **Friday**: the CRM Dashboard shows the chat as the second-largest source of new deals, after repeat customers."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for quote follow-up calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the chat request",
+        "Mentions the destination and dates the customer gave in the chat",
+        "10"
+      ],
+      [
+        "Confirms travellers and ages",
+        "Checks the number of travellers and children's ages at the time of travel",
+        "15"
+      ],
+      [
+        "Walks through the itinerary",
+        "Goes through each leg or each part of the package in order",
+        "15"
+      ],
+      [
+        "States the total and what it includes",
+        "Gives the total price and says what is and is not included",
+        "20"
+      ],
+      [
+        "Explains deposit and balance",
+        "Says how much the deposit is and when the balance is due",
+        "15"
+      ],
+      [
+        "Checks passport names",
+        "Asks for names exactly as on the passports before booking",
+        "10"
+      ],
+      [
+        "Agrees the next step",
+        "Takes the deposit or agrees a time and way to confirm",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot give visitors a price?",
+      "a": "You decide. Most agencies tell it never to quote a trip price, because fares change by the hour, and let it collect the details for a consultant's quote."
+    },
+    {
+      "q": "Where do the trip details end up?",
+      "a": "On the contact in the CRM. The lead is saved with the collected values, the chat is linked, and a follow-up task is created when the visitor showed interest."
+    },
+    {
+      "q": "Can visitors send us screenshots or documents?",
+      "a": "Yes. Turn on Images and Files under Visitors can send on the Features page."
+    },
+    {
+      "q": "Can we put the chat on a printed brochure?",
+      "a": "Yes. Publish → A link gives a link that works as a QR code, which opens the chat on the visitor's phone."
+    },
+    {
+      "q": "Does it answer in other languages?",
+      "a": "Yes. The chat interface is available in 24 languages and the assistant replies in the visitor's language."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/hotels-travel/",
+    "/industries/travel-agencies/crm/",
+    "/templates/voice-qa-scorecard/tour-booking-calls/",
+    "/blog/add-ai-chatbot-to-your-website/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/blog/ai-customer-service-for-hotels-and-travel/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-260",
+      "title": "14 CFR Part 260 - Refunds for Airline Fare and Ancillary Service Fees (eCFR)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/messages-handover-website.png",
+    "media/screens/learning-context-documents.png",
+    "media/screens/crm-contacts-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-features.json: Suggested questions; What it answers Only what it has learned + Reply to other questions; Collect leads, When the visitor shows interest, Fields a lead needs; Visitors can send Images / Files; Calls and contact requests (Inbox + emailed); Chat hours Always; NPS Survey",
+    "FE locales/en/agents-variables.json: types Text, Number, One of a list, Yes or no; presets Name, Email, Phone, Summary, Intent; What to look for",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked, follow-up task due in 24 hours on interest",
+    "FE locales/en/crm-settings.json customFields.sync.*: Sync assistant variables",
+    "FE locales/en/agents.json handoff.*: Your own reasons; Connecting you to an operator… in their language; chat waits in Messages",
+    "FE locales/en/agents.json persona.*: Custom instructions",
+    "FE locales/en/agents-context.json: Documents, Websites kept in sync, Questions and answers",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: On collected info updated once per chat, intent contains quote, task due in 2 hours with transcript, Notify, email visitor when email collected; notes on intent/email names and account owner",
+    "FE locales/en/workflows-elements.json: Create deal; API templates stickyNotes: Tests write nothing",
+    "FE locales/en/agents-voice.json chatCall.*: Show the Call button in the chat",
+    "FE locales/en/agents.json publish.*: On your website, A link (QR code), Inside a page",
+    "FE screen crm-dashboard.png: New deals by source, Win rate, Why deals were lost; FEAT Analytics: sessions analysed, satisfaction, sentiment, intents",
+    "FEAT: chat widget in 24 languages, replies in the visitor's language",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,131 @@
+{
+  "set": "integrations",
+  "slug": "amocrm",
+  "lang": "en",
+  "title": "amoCRM AI chatbot integration: FineGuide setup",
+  "description": "Link an amoCRM account on amocrm.ru to a FineGuide assistant: website chats become amoCRM leads, managers reply from amoCRM, the AI steps back.",
+  "h1": "amoCRM integration: website chats as amoCRM leads, answered by AI until a manager steps in",
+  "target_phrase": "amocrm ai chatbot integration",
+  "answer": "In FineGuide open the assistant's Connect Apps page, choose AmoCRM and press Connect amoCRM to authorize your amocrm.ru account. FineGuide adds its own chat source to amoCRM, creates a contact and a lead for each conversation, and posts the chat there. Managers reply from amoCRM, and the assistant pauses while a lead is marked #HumanEscalated or handed to an operator.",
+  "takeaways": [
+    "Authorization goes through amoCRM's own OAuth window on amocrm.ru, started from Connect Apps → AmoCRM → Connect amoCRM.",
+    "Website and widget conversations appear in amoCRM through FineGuide's chat source, each with its own contact and lead.",
+    "A manager's reply written in amoCRM reaches the visitor in the web chat, and the assistant stops answering that chat.",
+    "Setup adds a red #HumanEscalated tag, a «Передано оператору» lead field and a Session ID contact field to your account.",
+    "Channel Permissions lists every chat source of the account; you pick the ones the assistant may answer."
+  ],
+  "sections": [
+    {
+      "h2": "Why connect amoCRM to an AI assistant?",
+      "md": "amoCRM is the chat-first sales CRM that a large part of the Russian-speaking market runs on, and managers answer customers from the lead card. A CRM alone does not answer a website visitor at two in the morning with the real price of your course or the address of your nearest branch.\n\nThe FineGuide AmoCRM card fills that gap without moving your team. The assistant answers on your website from what it learned about your business, and every conversation is written into amoCRM as it happens. Your managers keep working in the lead card they know; when they write, the visitor gets their answer and the AI steps aside. Language schools, clinics, tour operators and online shops that sell through amoCRM use it to stop losing night and weekend leads."
+    },
+    {
+      "h2": "Which amoCRM accounts does it work with?",
+      "md": "The card is for accounts on **amocrm.ru**. When you press **Connect amoCRM**, FineGuide opens the authorization page at `www.amocrm.ru/oauth` in a pop-up. If your company works on kommo.com instead, use the separate [Kommo card](/integrations/kommo/), which signs in to Kommo's own service.\n\namoCRM's developer documentation describes this as the standard OAuth 2.0 flow: you grant access in a modal window from an account where you are an administrator, and the integration then keeps itself signed in with tokens it renews on its own. You do not copy keys or paste a subdomain."
+    },
+    {
+      "h2": "What does FineGuide set up inside my amoCRM account?",
+      "md": "Right after authorization FineGuide prepares the account so the assistant and your managers can share conversations:\n\n- **Its own chat source.** A FineGuide source is added to the account's chat sources if it is not there yet. Website conversations arrive through it, so you can see at a glance which leads came from the AI assistant.\n- **A webhook.** FineGuide registers a webhook for lead, contact, talk and message events, so it hears when a manager writes, takes a talk into work, closes it, or changes a lead.\n- **A red tag `#HumanEscalated`.** It marks every lead a person has taken over, so the team can filter them in the pipeline.\n- **A lead field «Передано оператору».** Literally *handed to operator*: a checkbox your managers can tick to take a lead from the assistant by hand.\n- **A contact field *Session ID*.** It keeps the FineGuide conversation ids of that contact, so anyone can open the full transcript in FineGuide's Messages.\n\nNothing in your existing pipelines, stages or users is changed by this."
+    },
+    {
+      "h2": "How does a website chat turn into an amoCRM lead?",
+      "md": "When a visitor starts talking to the assistant, FineGuide looks for a matching amoCRM contact: by the conversation, by the returning visitor, then by phone and by email. If there is one, it reuses it; if not, it creates a contact and a new lead linked to it, with FineGuide's source as the lead's source. The chat itself is posted into that lead, message by message: the visitor's words and the assistant's answers.\n\nAs the conversation goes on, the assistant collects the visitor's name, phone and email. Each new detail is written to the amoCRM contact as soon as it is known, so the card a manager opens already says who to call. The conversation id is added to the contact's *Session ID* field, and a returning visitor's new conversations are added next to the old ones."
+    },
+    {
+      "h2": "How do managers take over from the assistant?",
+      "md": "The handover runs on amoCRM's own signals:\n\n1. **A manager writes in the lead's chat.** The message is delivered to the visitor in the web chat, and the conversation is marked as escalated. From that moment the assistant does not answer it.\n2. **A manager ticks «Передано оператору»** on the lead. FineGuide reads the change from the webhook and pauses the assistant for that conversation; the `#HumanEscalated` tag is added to the lead.\n3. **A talk from another chat source is taken into work.** For chat sources other than FineGuide's own, a talk that a manager takes into work counts as a takeover.\n\nWhen the talk is closed, the escalation is cleared and the assistant may answer again. Unticking the field does the same."
+    },
+    {
+      "h2": "What is Channel Permissions on the AmoCRM card?",
+      "md": "amoCRM accounts often have several chat sources connected: messengers, social networks, an online chat. **Channel Permissions** (*Select which CRM channels the assistant is allowed to respond on.*) lists each source of your account with a switch and a counter such as *1 of 4 enabled*. At the start only FineGuide's own source is on. A message from a source that is off is left to your managers.\n\nIf you connect a new source in amoCRM later, press **Reload**, switch it on if you want, and press **Save Changes**. When you reconnect the integration, the switches you set before are kept."
+    },
+    {
+      "h2": "Why does the assistant need an amoCRM user?",
+      "md": "The **AI User** section (*The AI user account sends messages on behalf of the assistant in AmoCRM.*) asks for the **Email** and **Password** of an amoCRM user that will speak for the assistant. Create a user for it in amoCRM, give it a clear name, and save its credentials on the card. The card then shows *Configured* and the current AI user. Messages written by this user are recognised as the assistant's own, which is how FineGuide tells them apart from a manager's reply."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Open the AmoCRM card",
+      "text": "Assistants → your assistant → Connect Apps. The AmoCRM card reads Sync conversations with AmoCRM. Press Connect.",
+      "screen": "media/screens/assistant-connect-apps.png"
+    },
+    {
+      "name": "Authorize on amocrm.ru",
+      "text": "Press Connect amoCRM. In the amoCRM window, choose the account you administer and allow access. The app shows Successfully connected to amoCRM!"
+    },
+    {
+      "name": "Pick the chat sources",
+      "text": "Under Channel Permissions switch on the sources the assistant may answer, then press Save Changes. Use Reload after adding a source in amoCRM."
+    },
+    {
+      "name": "Save the AI User",
+      "text": "Enter the Email and Password of the amoCRM user created for the assistant and press Save."
+    },
+    {
+      "name": "Check a test lead",
+      "text": "Open your website chat, write as a visitor and leave a phone number. In amoCRM, find the new lead from FineGuide's source, check the contact's phone, and reply as a manager to see the takeover."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the visitor see my manager's reply in the website chat?",
+      "a": "Yes. A message a manager writes in the lead's chat in amoCRM is delivered to the visitor in the web chat, and the assistant stops answering that conversation."
+    },
+    {
+      "q": "What is the #HumanEscalated tag in my amoCRM?",
+      "a": "FineGuide adds it to a lead when a person takes over the conversation. It is red, so you can filter the leads your team is handling by hand."
+    },
+    {
+      "q": "How do I give the chat back to the bot?",
+      "a": "Close the talk in amoCRM or untick the «Передано оператору» field on the lead. The escalation is cleared and the assistant can answer that visitor again."
+    },
+    {
+      "q": "Will it create duplicate contacts for returning customers?",
+      "a": "FineGuide looks for the existing amoCRM contact first, by returning visitor, phone or email, and reuses it. New conversations are added to the contact's Session ID field rather than opening a second contact."
+    },
+    {
+      "q": "My company uses Kommo, not amoCRM. Which card do I use?",
+      "a": "Use the Kommo card. It signs in to kommo.com; the AmoCRM card signs in to amocrm.ru."
+    }
+  ],
+  "related": [
+    "/integrations/kommo/",
+    "/compare/kommo-amocrm/",
+    "/blog/is-kommo-the-same-as-amocrm/",
+    "/blog/introducing-integration-with-amocrm-and-kommo-expanding-your-crm-capabilities/",
+    "/blog/human-handoff-ai-to-live-agent/",
+    "/website-ai-chatbot/",
+    "/best/kommo-amocrm-alternatives/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.amocrm.ru/developers/content/oauth/oauth",
+      "title": "amoCRM developers: oAuth 2.0 (authorization in a modal window, administrator access, token lifetimes)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.amocrm.ru/developers/content/crm_platform/webhooks-format",
+      "title": "amoCRM developers: Webhooks",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.amocrm.ru/developers/content/chats/chat-api-reference",
+      "title": "amoCRM developers: Chats API reference",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-connect-apps.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend apps/ai-workspace/src/locales/en/agents-apps.json:30-32 (card text), :232-264 (Connect amoCRM, Channel Permissions, AI User, Disconnect AmoCRM)",
+    "ai-backoffice-frontend apps/ai-workspace/src/modules/agents/apps/ConnectAppsPage.tsx:1580 (AMOCRM_DOMAIN amocrm.ru), :1665 (www.amocrm.ru/oauth pop-up), :1750-1863 (permissions list, Reload, AI user form)",
+    "ai-backoffice-api apps/chat-api/src/integrations/amo-crm/amo.setup.ts:62-80 (existing channel switches kept on reconnect), :104-130 (FineGuide source created if missing), :134-144 (only FineGuide source on by default), :313-339 (webhook incl. add_message, update_talk, update_lead), :379 (#HumanEscalated tag, colour FF8F92), :409 (contact field Session ID), :455 (lead field Передано оператору)",
+    "ai-backoffice-api apps/chat-api/src/_v2/channels/amocrm/controller.ts:396-415 (talk closed clears escalation; external source in work = takeover), :518-570 (manager message forwarded to the visitor, escalation set), :640-650 + :1079 (channel permission check), :202-262 (lead field change syncs escalation)",
+    "ai-backoffice-api apps/chat-api/src/_v2/channels/amocrm/entity-service.ts:455-505 (name, phone, email written to contact; session id appended), :1043-1060 (lead created with FineGuide source and main contact), :1179 (escalation tag set)",
+    "ai-backoffice-api apps/chat-api/src/_v2/channels/amocrm/messenger.ts:95-135 (web chat messages posted into amoCRM; replies to other sources go to that chat)",
+    "ai-backoffice-api apps/chat-api/src/integrations/amo-crm/amo.auth.ts:122-125 (AI user credentials used for sending)"
+  ],
+  "updated": "2026-12-10"
+}

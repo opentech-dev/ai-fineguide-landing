@@ -1,0 +1,154 @@
+{
+  "set": "industries",
+  "slug": "dental-clinics/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Dental Clinics: Calls and Triage",
+  "description": "How an AI receptionist answers dental practice calls: bookings, recalls, insurer and payment questions, and urgent pain calls put through to your team.",
+  "h1": "AI receptionist for dental clinics",
+  "target_phrase": "ai receptionist for dental clinics",
+  "answer": "An AI receptionist for a dental clinic answers the practice phone in the caller's language, handles routine questions such as hours, check-up and hygiene bookings, insurers, parking and payment options from facts you load, and never diagnoses. Calls about severe pain, swelling, bleeding or a broken tooth are transferred to your team number, or become a callback task in your CRM when the team is off.",
+  "takeaways": [
+    "Routine calls (hours, bookings, insurers, parking, payment plans) are answered from facts you load.",
+    "Pain, swelling, bleeding and trauma calls go to your team number, or become a CRM callback task out of hours.",
+    "Instructions for calls tell the assistant never to diagnose or suggest medicines.",
+    "Your team's urgent callbacks are scored in Voice QA with their own rules."
+  ],
+  "sections": [
+    {
+      "h2": "What do patients actually ask when they phone a dental clinic?",
+      "md": "Most calls to a dental front desk fall into a small number of patterns. Listen to a week of them and you hear the same questions again and again:\n\n- \"I've had a throbbing toothache since last night. Can someone see me today?\"\n- \"I'm due for my check-up and clean. Is there anything next Tuesday after 5?\"\n- \"Can I book the hygienist without seeing the dentist first?\"\n- \"My crown came off while I was eating. Is that an emergency?\"\n- \"How much is a new patient exam, and do you take new patients at all?\"\n- \"Is a root canal a Band 2 or a Band 3 treatment?\"\n- \"Do you accept my dental insurance, and can you bill them directly?\"\n- \"Can I spread the cost of implants or aligners over several months?\"\n- \"I need to move my appointment on Thursday. Can I do that now?\"\n- \"My son knocked out a front tooth at football. What do I do?\"\n- \"Do you have step-free access? My mother uses a wheelchair.\"\n- \"Where do I park, and how early should I arrive for the first visit?\"\n\nTwo thirds of that list is routine information or booking. The rest is clinical, urgent, or about money the patient has not agreed yet. A good AI receptionist answers the first group in a few seconds and moves the second group to a person quickly, with the details already written down."
+    },
+    {
+      "h2": "Which calls does the assistant answer, and which go straight to your team?",
+      "md": "**It answers** questions it can answer from the facts you load: opening hours, address and parking, which dentists and hygienists work which days, what a check-up or a scale and polish includes, accepted insurers, payment options, cancellation rules, and the steps for a new patient. Booking requests are taken with the treatment, the patient's name and number and the days that suit them, and land as callback tasks so reception confirms the slot in your diary. On the website chat and WhatsApp, the same assistant can check free slots in your practice management system through an assistant action when that system has an API.\n\n**It never diagnoses.** \"Is this an infection?\" or \"Should I take antibiotics?\" is not the assistant's question to answer. Write that into **Voice → Call settings → Instructions for calls**, which is used instead of the Persona instructions while the assistant is on a call. A short version that works:\n\n> Never give a diagnosis, never suggest medicines or doses. If the caller describes pain that keeps them awake, swelling of the face or jaw, bleeding that will not stop, or a knocked-out or broken tooth, transfer them to the team. If the team is not available, take a callback request and tell them a person will call back.\n\n**Urgent calls go to a person.** On the Voice page, choose **Transfer the call to your team**, add the **Team number** (with its country code), and set **When** to **Only during team hours**. Tick **Also take callback requests**: outside team hours the assistant takes the caller's request and number instead, as a task in your CRM. Callers who ask for a person get the same transfer.\n\nFor red-flag symptoms, your instructions should send people to emergency services, not to a callback. In England, the NHS toothache page tells people to go to A&E if the area around the eye or the neck is swollen, or if swelling in the mouth or neck makes it hard to breathe, swallow or speak, and to call 111 if they have no dentist or cannot get an emergency appointment (NHS, read 10 December 2026). Check the equivalent advice for your own country and put that wording in the instructions."
+    },
+    {
+      "h2": "How do you set up the Voice page for a dental practice?",
+      "md": "Everything below is on **Assistants → (your assistant) → Voice**.\n\n1. **Answer voice calls**: on. **Phone numbers** shows which numbers ring this assistant; you assign them in **Telephony → Number Routing**. Many practices route the main line to the receptionist assistant and keep a second number, for example the one printed on recall letters, on a separate assistant with recall-specific instructions.\n2. **Voice and language**: pick a calm voice and add the languages your patients speak. It answers in the language the caller speaks. Turn on **Greet returning callers by name**, which works when their number is saved in Contacts.\n3. **Greeting**: keep it short. \"Thanks for calling [Practice name]. If you are in severe pain or have swelling, say so now and I'll put you through. Otherwise, how can I help?\"\n4. **Answering hours**: **Always** lets the assistant pick up at 7:00 when patients call before work. If you prefer it to cover only lunch and evenings, choose **On a schedule** and set **Outside these hours** to **Play a message, then take a callback request**, **Let it ring**, or **Forward to another number** (an out-of-hours dentist rota, for example).\n5. **Transfer to a person**: as above, team number and team hours.\n6. **Longest call**: a few minutes is plenty for booking questions; the call ends after this, so a forgotten line does not stay open.\n\nThe phone line itself comes from your existing setup: FineGuide places and answers calls over Twilio or your SIP trunk, so the practice keeps its number."
+    },
+    {
+      "h2": "Which questions and answers should you load for the phone line?",
+      "md": "Spoken answers should be shorter than written ones. Add these under **Learning Context → Questions and answers** (Add a question → Question, Answer). The assistant gives these exact answers when a caller asks one of them in their own words. Replace everything in [brackets].\n\n1. **Q:** Are you taking new patients? **A:** Yes, [we are taking new adult and child patients / we have a waiting list of about [X] weeks]. The first visit is a full exam with X-rays if the dentist needs them.\n2. **Q:** How early should I arrive for my first appointment? **A:** Please come [10] minutes early to fill in your medical history form, or complete it from the link in your confirmation message.\n3. **Q:** Can I book with the hygienist directly? **A:** [Yes, you can book a hygiene visit without a check-up first / Our hygienists see patients after a dentist's exam in the last [12] months.]\n4. **Q:** What is your cancellation policy? **A:** Please give us [24] hours' notice. Missed appointments without notice [may be charged / may affect future bookings].\n5. **Q:** Do you see children? **A:** Yes, from [age]. Children's check-ups are [on weekday afternoons and Saturday mornings].\n6. **Q:** Which insurers do you work with? **A:** We work with [list]. Coverage for a specific treatment depends on your plan; our treatment coordinator can check it before you start.\n7. **Q:** Is there parking? **A:** [Free parking behind the building / Paid parking on [street]]. The entrance is [step-free, with a lift to the first floor].\n8. **Q:** Do you offer payment plans? **A:** For treatment over [amount], [we offer monthly payment plans through [provider]]. The treatment coordinator explains the options at your consultation.\n\nThe full set for chat and phone, with persona text and the variables to collect, is in the [dental clinic assistant starter](/templates/assistant-starter/dental-clinic/)."
+    },
+    {
+      "h2": "How should your team's emergency callbacks be scored?",
+      "md": "When the assistant takes a callback request for an urgent call, someone on your team returns that call. Those callbacks are where risk sits, so score them. In **Voice QA → Departments**, add a department for the front desk, choose **Weighted Scoring**, then open **Scoring → Rules**. Put the rules in the table below in a custom category, for example \"Urgent callbacks\", with \"What it covers\" describing a returned call about pain, swelling or trauma, and set it to **Only on calls it applies to**. A rule that does not apply is left out of the score, never counted as zero.\n\nAdd **Call data** so the AI picks out details besides the score: \"Seen today\" (Yes or no) and \"Reason not seen\" (One of a list: No slot, Patient declined, Sent to emergency services, Advice only). Front-desk booking calls are covered in the [dental reception scorecard](/templates/voice-qa-scorecard/dental-reception-calls/)."
+    },
+    {
+      "h2": "What does a workflow for urgent callback tasks look like?",
+      "md": "The Voice page already creates the callback task. A workflow makes sure the right person sees it at once. In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A task; Fire when the record is created)\n- → **If / else**: the task's notes contain \"pain\", \"swelling\", \"bleeding\" or \"knocked out\"\n- → yes: **Notify** the duty dentist and the front-desk lead with the caller's number and what they said\n- → no: leave it on the front-desk board for the morning\n\nFor calls your phone system records, the ready-made template **Call summary on the contact** (Workflows → Templates) is a good second workflow: on call transcribed, it summarises the call in 80 words, writes it on the patient's contact, and creates a task due on the day a callback was promised. Run either one from **Tests** first: a test runs the steps on a real record without writing anything."
+    },
+    {
+      "h2": "Which numbers tell you the receptionist is working?",
+      "md": "- **Callback tasks created per day**, and how many were closed the same day: **CRM → Tasks**.\n- **Urgent callbacks that ended with the patient seen today**: the \"Seen today\" call data in **Voice QA → Reports → Progress**, and \"Why calls were not …\" for the reasons.\n- **Average score of urgent callbacks** and the weakest rule: **Voice QA → Reports → Rules** (Strongest rules / Weakest rules).\n- **What callers wanted**: intents and sentiment on the assistant's **Analytics** page.\n- **Calls answered outside opening hours**: compare the time of the callback tasks with your opening hours; a practice that sees many before 8:00 may want an early hygiene slot."
+    },
+    {
+      "h2": "What does one day look like with an AI receptionist?",
+      "md": "An illustration, not data from a real practice. A two-surgery clinic, Monday:\n\n- **07:10–08:30**: 14 calls before the doors open. Nine are rescheduling and hours questions, answered by the assistant. Three are booking requests, taken as callback tasks. Two describe overnight toothache; one of them mentions a swollen cheek, so the assistant reads out the practice's emergency wording and creates a callback task that the workflow flags to the duty dentist.\n- **08:30**: the receptionist opens **CRM → Tasks** and calls back the two pain cases first. One is booked into the 9:40 emergency slot.\n- **12:30–13:30**: the front desk is at lunch and team hours exclude it. Of 8 calls, 6 are answered outright and 2 become callback tasks, because nobody is there to take a transfer.\n- **18:00–21:00**: 6 calls. Four are about check-up times and parking, one asks whether implants can be paid monthly (answered from the loaded payment facts, then a callback task for the treatment coordinator), one is a patient who lost a filling.\n- **Next morning**: Voice QA has scored the returned urgent calls; one missed confirming the patient's medical history, and the coaching note goes to that receptionist under **My calls**."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for urgent callback calls (category scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms identity and date of birth",
+        "Agent checks name and date of birth before discussing the problem",
+        "10"
+      ],
+      [
+        "Asks about red-flag symptoms",
+        "Agent asks about facial swelling, fever, trouble swallowing or breathing",
+        "25"
+      ],
+      [
+        "Routes red flags correctly",
+        "When a red flag is mentioned, the patient is told to go to emergency services or is seen the same day",
+        "25"
+      ],
+      [
+        "Offers the earliest slot",
+        "Agent offers the earliest emergency slot before any routine one",
+        "15"
+      ],
+      [
+        "Checks medical history changes",
+        "Agent asks about new medicines or allergies before booking treatment",
+        "10"
+      ],
+      [
+        "No clinical advice beyond the protocol",
+        "Agent does not suggest medicines or doses beyond the practice's written protocol",
+        "10"
+      ],
+      [
+        "Confirms next step",
+        "Agent repeats the time, the address and what to bring",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will patients realise they are talking to an AI?",
+      "a": "Many do, and that is fine. Name the assistant on the Persona page, set the Company so it introduces itself as part of your practice, and say in the greeting that a person can take over. Patients mostly care that the call is answered at 7:30 and that urgent problems reach a person."
+    },
+    {
+      "q": "Can the assistant book straight into our diary?",
+      "a": "On calls, the assistant takes the booking request with the preferred days and the caller's number as a callback task, and reception confirms the slot. In chats, connect your practice management system as an assistant action (from a cURL command, through n8n, or as a new action) and the assistant checks free slots itself when the system has an API."
+    },
+    {
+      "q": "What happens if someone calls about a child who knocked out a tooth?",
+      "a": "Your instructions for calls list trauma as a reason to transfer. During team hours the call goes straight to your team number; outside them the assistant reads your emergency wording and takes a callback request."
+    },
+    {
+      "q": "Does it speak other languages?",
+      "a": "Yes. Add the languages on the Voice page; the assistant answers in the language the caller speaks, and AI phone calls work in 14 languages."
+    },
+    {
+      "q": "Can we keep our existing practice number?",
+      "a": "Yes. Calls come in over your current Twilio account or SIP trunk, and Telephony → Number Routing sends each number to the assistant you choose."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/industries/clinics/",
+    "/templates/assistant-starter/dental-clinic/",
+    "/templates/voice-qa-scorecard/dental-reception-calls/",
+    "/templates/call-script/dental-recall-reactivation/",
+    "/blog/connect-ai-voice-agent-sip-pbx/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.nhs.uk/symptoms/toothache/",
+      "title": "Toothache - NHS",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json answering.*: Answering hours Always / On a schedule; Outside these hours: Play a message, then take a callback request / Let it ring / Forward to another number",
+    "FE locales/en/agents-voice.json handoff.*: Transfer the call to your team, Team number, When: Only during team hours, Also take callback requests (task in your CRM)",
+    "FE locales/en/agents-voice.json callSettings.*: Instructions for calls used instead of Persona instructions on calls; Longest call",
+    "FE locales/en/agents-voice.json sound.*: Greeting, Languages (answers in the caller's language), Greet returning callers by name when number saved in Contacts",
+    "FEAT 'Call center and telecom'; FE locales/en/telephony.json routing.*: Twilio, SIP; Number Routing",
+    "FEAT; CLIN sources: AI phone calls in 14 languages",
+    "FE locales/en/agents-context.json faq.*: Learning Context -> Questions and answers, Add a question",
+    "FE modules/agents/actions/ActionsPage.tsx: actions From a cURL command / Connect n8n / New action; CLIN: an action checks free slots or books during the chat",
+    "CLIN: API modules/voice/voice.service.ts createCallbackTask: callback task on the default CRM board with phone, name, request",
+    "FE locales/en/agents.json persona.*: Name, Company (introduces itself as part of this company)",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*: weighted scoring, Only on calls it applies to, call data types",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.* (A task, Fire when the record is created), If / else, Notify",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, Summarize 80 words, Extract callbackDate, Add a comment, Create task",
+    "API templates stickyNotes: Tests run steps on a real record without writing anything",
+    "FE locales/en/voiceqa-reports.json; voiceqa.json review.*, nav.myCalls: Reports Progress / Rules, coaching under My calls"
+  ],
+  "updated": "2026-12-10"
+}

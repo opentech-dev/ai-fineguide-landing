@@ -1,0 +1,155 @@
+{
+  "set": "industries",
+  "slug": "real-estate/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Real Estate Agencies: Calls, Viewings",
+  "description": "How an AI receptionist answers estate agency calls: listing questions, viewing requests, valuations, and mortgage questions passed to the right person.",
+  "h1": "AI receptionist for real estate agencies",
+  "target_phrase": "ai receptionist for real estate",
+  "answer": "An AI receptionist for an estate agency picks up the office and board numbers day and night, answers listing questions from your property pages, and takes viewing and valuation requests as callback tasks in your CRM. It gives every caller the same facts about availability and terms, explains the mortgage process without advising, and puts offers and price talks straight through to a negotiator.",
+  "takeaways": [
+    "Board calls, portal calls and office calls can each ring their own assistant through Number Routing.",
+    "Viewing and valuation requests become callback tasks with the property, the days and the caller's number.",
+    "Offers and price negotiation are transferred live to the team number; out of hours they become callbacks.",
+    "Mortgage questions get the process, never a figure or a product; a specialist calls back.",
+    "Negotiators' returned viewing calls are scored in Voice QA against your own rules."
+  ],
+  "sections": [
+    {
+      "h2": "What do people ask when they phone an estate agency?",
+      "md": "Phone calls to an agency come in waves: when a new listing hits the portals, on Saturday mornings, and in the evening when someone drives past a For Sale board. The questions are short and practical:\n\n- \"I'm standing outside the house on Mill Lane with your board up. Can I see inside today?\"\n- \"Is the two-bed flat on the high street still on the market, or has it gone?\"\n- \"What are the monthly fees for the building, and is there a lift?\"\n- \"Which council tax band is it in?\" (or, in the US, \"What are the HOA dues and the property taxes?\")\n- \"Have you got anything under 400,000 with a garden near the station?\"\n- \"How much deposit do I need, and can you tell me what I could borrow?\"\n- \"We put in an offer on Tuesday. Has the seller come back to us?\"\n- \"Can somebody come and value my house this week?\"\n- \"I've got a flat to let. Do you manage properties or only find tenants?\"\n- \"Are you open on Sundays, and where can I park near your office?\"\n- \"Is it a nice area? What are the neighbours like?\"\n- \"Do you charge buyers anything?\"\n\nRoughly half of these are facts that sit in a listing or on your fees page. The rest need a person: an offer in progress, a valuation, a lending question, a question about the people in an area. The receptionist's job is to answer the first kind on the first ring and pass the second kind on with the details already written down."
+    },
+    {
+      "h2": "Which calls does the assistant answer, and which reach a negotiator?",
+      "md": "**Listing facts.** Add your property pages under **Learning Context → Websites**: the crawl follows sub-pages and stays in sync, so a listing marked sold on your site stops being offered on the phone too. Upload the brochure PDFs and the weekly listings export (CSV or Excel) under **Documents**. The assistant then answers rooms, tenure, building fees, parking, outside space and the nearest station from the listing itself.\n\n**Viewing requests.** On a call, the assistant takes the address or reference, the days and times that suit, and the caller's name and number, and saves them as a callback task in your CRM. A negotiator confirms the slot against the diary. (On the website chat and WhatsApp, the same assistant can check free slots in your diary system through an assistant action when that system has an API.)\n\n**Offers and price talks go to a person at once.** On the Voice page choose **Transfer the call to your team**. Callers who ask for a negotiator are put through the same way.\n\n**Mortgage questions get the process, not advice.** The assistant can explain the steps: speak to a lender or broker, get an agreement in principle or preapproval, then the lender's own figures. In the US, the Consumer Financial Protection Bureau says a lender must provide a Loan Estimate within three business days of receiving a mortgage application, on a standard form that all lenders use so offers can be compared (CFPB, read 10 December 2026). That is a useful line for a caller who asks \"what will my payments be?\": the lender's Loan Estimate answers it, not the agency's phone line.\n\n**The same answer for every caller.** US fair housing rules make it unlawful to tell a person, because of race, color, religion, sex, handicap, familial status or national origin, that a dwelling is not available when it is, or to set different terms or services for them (24 CFR 100.50, eCFR, read 10 December 2026). An assistant that reads availability and terms from the listing gives every caller the same answer. Put the rest into **Voice → Call settings → Instructions for calls**, which replace the Persona instructions while the assistant is on a call:\n\n> Describe the property, its rooms, fees and transport links. Never describe who lives in an area or who a home would suit; for schools and crime, name the official public source. Never state a value for the caller's own home or say what they can borrow. Put through any caller who makes, changes or chases an offer. Other countries have their own equality rules: check yours."
+    },
+    {
+      "h2": "How should an agency set up the Voice page and its numbers?",
+      "md": "All of this is under **Assistants → (your assistant) → Voice**, with the numbers in **Telephony**.\n\n1. **Numbers.** Under **Telephony → Number Routing**, each number goes to the assistant you choose. A common split: the number printed on boards and portal listings rings a sales assistant that knows every live listing; the lettings line rings a second assistant built with **Clone this assistant** and given rental facts instead. Calls come in over Twilio or your own SIP trunk, so the agency keeps the numbers people already have.\n2. **Greeting.** Keep it to one sentence and name the branch: \"[Agency], [Town] branch. Are you calling about a property, a valuation or something else?\"\n3. **Languages and returning callers.** Add the languages your buyers speak; it answers in the language the caller speaks. **Greet returning callers by name** helps with vendors and landlords who ring every week, once their number is saved in Contacts.\n4. **Answering hours.** **Always** suits agencies, because board calls peak in the evening and at weekends. If you prefer the office to answer in the day, choose **On a schedule** and, outside those hours, **Play a message, then take a callback request**.\n5. **Transfer to a person.** Enter the **Team number** with its country code. Set **When** to **Only during team hours** and tick **Also take callback requests**, so an offer at 21:00 becomes a task for the morning instead of an unanswered transfer.\n6. **Longest call.** Board callers ask three or four things; a few minutes is enough."
+    },
+    {
+      "h2": "Which questions and answers suit an agency's phone line?",
+      "md": "Spoken answers need to be short. Add these under **Learning Context → Questions and answers** and replace the [brackets]. They are the questions callers ask *on the phone*; the full agency set is in the [real estate agency assistant starter](/templates/assistant-starter/real-estate-agency/).\n\n1. **Q:** I'm outside one of your properties. Can I see it now? **A:** Viewings are always with one of our team, so I can't open it today. Tell me the address and two times that suit you, and a negotiator will call back to confirm, usually within [two working hours].\n2. **Q:** Is it still available? **A:** Our website shows the current status of every listing at [web address]. If it says available, it is open for viewings and offers.\n3. **Q:** Do you charge buyers a fee? **A:** [We don't charge buyers. Our fee is paid by the seller.]\n4. **Q:** Can you tell me what my house is worth over the phone? **A:** A valuer needs to see the home first. The visit takes about [45 minutes] and costs nothing. I can take your address and the days that suit you.\n5. **Q:** Can you recommend a mortgage adviser? **A:** [We work with [adviser firm], who are independent of us. You are free to use any lender or broker.] I can ask them to call you.\n6. **Q:** Do you manage rentals or just find tenants? **A:** We offer [let only, rent collection and full management]. A lettings negotiator can explain the difference for your property.\n7. **Q:** When are you open? **A:** The office is open [Monday to Friday 9:00–18:00, Saturday 9:00–16:00]. I answer this line at any time and pass messages on.\n8. **Q:** Where do I park for the office? **A:** [Two customer spaces behind the office on [street], or the public car park on [street].]"
+    },
+    {
+      "h2": "How should negotiators' viewing callbacks be scored?",
+      "md": "Every viewing request the assistant takes ends with a negotiator phoning back. Those returned calls decide whether the viewing happens, so they are worth scoring. In **Voice QA → Departments**, open (or add) the sales department with **Weighted Scoring**, then go to **Scoring → Rules**. Add a category \"Viewing callbacks\" with \"What it covers\" set to a returned call about a viewing request, choose **Only on calls it applies to**, and set the rules to type **Outgoing**. A rule that does not apply is left out of the score, never counted as zero.\n\nUnder **Call data**, add `viewing_booked` (Yes or no) and `reason_not_booked` (One of a list: Already sold or let, No suitable time, Wants to see more first, Finance not ready). Incoming buyer enquiry calls have their own rules in the [buyer inquiry scorecard](/templates/voice-qa-scorecard/real-estate-buyer-inquiry/)."
+    },
+    {
+      "h2": "Which workflow sorts the callback tasks?",
+      "md": "The Voice page creates each callback task. A workflow decides who sees it first. In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A task; Fire when the record is created)\n- → **Classify** (Which text: the task's notes; Categories: Viewing request, Valuation request, Offer or price, Mortgage question). Each category becomes a lane; anything else takes the Other lane.\n- → Viewing request: **Extract** the property address (Text) and the preferred days (Text) → **Notify** the negotiator who covers that area\n- → Valuation request: **Create deal** in your instructions pipeline → **Create task** \"Book valuation visit\", Priority High, Link to deal → **Notify** the valuer\n- → Offer or price: **Notify** the sales manager straight away; an offer should not wait for the morning list\n- → Mortgage question: **Create task** \"Introduce mortgage adviser\", due tomorrow\n\nRun it under **Tests** on a few real tasks first: a test runs the steps on a real record without writing anything."
+    },
+    {
+      "h2": "Which numbers show the receptionist is working?",
+      "md": "- **Callback tasks per day and how many were closed the same day**: **CRM → Tasks**. Evening and weekend tasks show how many board calls used to go unanswered.\n- **Viewing callbacks that ended in a booked viewing**: the `viewing_booked` call data in **Voice QA → Reports → Progress**, with the reasons beside it.\n- **Weakest rule on returned calls**: **Voice QA → Reports → Rules**.\n- **Valuation requests by source**: new deals in the instructions pipeline under New deals by source on the **CRM Dashboard**.\n- **What callers asked about**: intents and sentiment on the assistant's **Analytics** page. A rise in questions about one listing usually means its page is missing a fact."
+    },
+    {
+      "h2": "What could a Saturday look like? An illustration",
+      "md": "An example for a single-branch sales and lettings agency, not measured data:\n\n- **08:15–09:00**: 7 calls before the office opens. Five ask whether listings are still available and about building fees; the assistant answers from the listing pages. Two ask for viewings and become callback tasks.\n- **10:30**: a buyer calls to raise an offer on a flat. The assistant transfers the call to the team number, and the negotiator takes it at the desk.\n- **13:00**: a caller asks what the neighbours are like on a new estate. The assistant describes the park, the station and the new school building listed on the property page, and names the official sources for school and crime data.\n- **16:30–21:00**: the office is closed. 9 board calls: four answered outright, four viewing requests and one valuation request as callback tasks. The workflow puts the valuation into the instructions pipeline and notifies the valuer.\n- **Monday 09:00**: negotiators start from a sorted task list, call back the viewing requests, and Voice QA scores those returned calls by lunchtime."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for returned viewing-request calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Names the property in the first sentence",
+        "Says which address the caller asked about before anything else",
+        "10"
+      ],
+      [
+        "Offers two concrete times",
+        "Proposes at least two specific viewing slots, not \"sometime next week\"",
+        "20"
+      ],
+      [
+        "Checks the buyer's position",
+        "Asks whether they are a cash buyer, have a mortgage in principle, or must sell first",
+        "20"
+      ],
+      [
+        "Gives the same facts as the listing",
+        "Availability, price and terms match the listing; nothing is said about who lives nearby",
+        "25"
+      ],
+      [
+        "Explains what to bring",
+        "Mentions ID or proof of funds if the agency asks for them at viewings",
+        "10"
+      ],
+      [
+        "Confirms in writing",
+        "Says a confirmation with the address and time will follow by email or message",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the assistant book viewings straight into our diary?",
+      "a": "On calls it takes the request, the preferred days and the caller's number as a callback task, and a negotiator confirms the slot. In the website chat and WhatsApp, an assistant action can check free slots in your diary system when it has an API."
+    },
+    {
+      "q": "What happens when someone calls to make an offer at 22:00?",
+      "a": "With Only during team hours and Also take callback requests set, the assistant takes the amount, the buyer's position and their number as a callback task, and a workflow can notify the sales manager at once."
+    },
+    {
+      "q": "Will it tell callers what they can borrow?",
+      "a": "No. Your instructions for calls tell it to explain the steps only and to offer a call from a mortgage adviser. The lender's own figures answer that question."
+    },
+    {
+      "q": "Can sales and lettings have different assistants?",
+      "a": "Yes. Clone the sales assistant, change its facts and instructions, and send the lettings number to the clone in Telephony → Number Routing."
+    },
+    {
+      "q": "Can we keep the number printed on our boards?",
+      "a": "Yes. Calls arrive over your Twilio account or SIP trunk, and Number Routing decides which assistant answers each number."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/industries/real-estate/",
+    "/blog/ai-crm-for-real-estate-agencies/",
+    "/templates/assistant-starter/real-estate-agency/",
+    "/templates/voice-qa-scorecard/real-estate-buyer-inquiry/",
+    "/templates/call-script/property-viewing-confirmation/",
+    "/industries/real-estate/whatsapp-assistant/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-loan-estimate-en-1995/",
+      "title": "What is a Loan Estimate? - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-24/section-100.50",
+      "title": "24 CFR 100.50 Real estate practices prohibited - eCFR",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json tabs.*; FEAT Knowledge: Websites crawled with sub-pages and kept in sync; Documents PDF, CSV, Excel",
+    "CLIN: API modules/voice/voice.service.ts createCallbackTask: callback task on the default CRM board with phone, name, request",
+    "BRIEF section 0: on calls describe outcome as callback request/task; Actions confirmed for chat channels; FE modules/agents/actions/ActionsPage.tsx",
+    "FE locales/en/agents-voice.json handoff.*: Transfer the call to your team, Team number (country code), When: Only during team hours, Also take callback requests (task in your CRM)",
+    "FE locales/en/agents-voice.json callSettings.*: Instructions for calls used instead of the Persona instructions on calls; Longest call",
+    "FE locales/en/agents-voice.json sound.*: Greeting, Languages (answers in the language the caller speaks), Greet returning callers by name when number saved in Contacts",
+    "FE locales/en/agents-voice.json answering.*: Always / On a schedule; Play a message, then take a callback request",
+    "FE locales/en/telephony.json routing.*: Number Routing maps each number to an assistant; FEAT: Twilio or SIP",
+    "FE locales/en/agents.json persona.copyDelete.clone.*: Clone this assistant",
+    "FE locales/en/agents-context.json faq.*: Learning Context -> Questions and answers",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*: Weighted, Only on calls it applies to, Outgoing, left out never zero; call data Yes or no / One of a list",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.* (A task, Fire when the record is created), classify.* (Categories, each a lane, Other lane, Which text), extract.*, notify, crm deal create, createTask.* (Priority High, Link to deal); API templates stickyNotes: Tests write nothing",
+    "FE screen crm-dashboard.png: New deals by source; FEAT Analytics: intents, sentiment",
+    "FE locales/en/voiceqa-reports.json: Reports Progress, Rules"
+  ],
+  "updated": "2026-12-10"
+}

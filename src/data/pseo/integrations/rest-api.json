@@ -1,0 +1,123 @@
+{
+  "set": "integrations",
+  "slug": "rest-api",
+  "lang": "en",
+  "title": "REST API: connect your systems to FineGuide with API keys",
+  "description": "FineGuide's REST API covers assistants, knowledge, chats, CRM, inbox, documents and Voice QA. Make a key in Settings, send it as x-api-key.",
+  "h1": "FineGuide REST API: assistants, CRM, inbox and Voice QA from your own code",
+  "target_phrase": "ai chatbot crm rest api",
+  "answer": "Create a key in Settings → Security → API Keys, copy it while it is shown, and send it in the x-api-key header to https://fineguide.ai/api/core/rest/…. The reference at fineguide.ai/api/core/docs lists 356 operations in 12 groups: assistants and their knowledge, chat sessions, CRM contacts, companies, deals, tasks, inbox threads, workspace documents and Voice QA. Keys have full or read-only access.",
+  "takeaways": [
+    "One header, x-api-key, authenticates every call; keys are made in Settings → Security → API Keys.",
+    "A key is either Full access or Read only, and can be disabled or deleted at any time.",
+    "The reference at fineguide.ai/api/core/docs (also as openapi.json) documents 356 operations across 234 paths.",
+    "Groups cover Chatbots, CRM (tasks, contacts, deals and pipelines, companies, data quality, conversations, tags and files), Inbox, Workspace and Voice QA.",
+    "A key acts within the plan and permissions of the person who made it."
+  ],
+  "sections": [
+    {
+      "h2": "What can you do with the FineGuide REST API?",
+      "md": "The REST API lets your own software read and change the same things your team works with in the app. A typical use is keeping FineGuide in step with a system you already run: an online shop, a booking engine, a billing tool, a customer portal or an internal dashboard. Instead of copying data by hand or exporting spreadsheets, your system calls FineGuide when something happens on its side, and reads FineGuide back when it needs to know what customers said.\n\nThe live reference groups the endpoints like this:\n\n- **Chatbots**: list, search, create, update and delete assistants and their configuration; manage an assistant's actions; manage its learning contexts and the documents in them; create chat sessions, read their messages, add messages to a conversation's history, and read or change a session's metadata; mint short-lived widget tokens.\n- **CRM — Contacts, Companies, Deals & Pipelines**: create, find, update, bulk-import, export, archive and restore records; read a contact's or deal's timeline and overview; attach contacts to companies; manage pipelines, stages, deal types, lead sources and won or lost reasons; move a deal to another stage.\n- **CRM — Tasks**: tasks, boards, statuses, types, tags and comments, including bulk moves and links between tasks and conversations.\n- **CRM — Data quality, Conversations, Tags & Files**: duplicates and merges, custom fields, conversation tags and notes, saved replies, email templates, tags, the CRM drive and uploads.\n- **Inbox**: list threads and their counts, read a thread and its participants, assign or route it, mark it read, add notes, set tags, and leave a draft reply that a person sends.\n- **Workspace**: the document tree, search, recent items, content, attachments and trash.\n- **Voice QA**: departments, staff, evaluations, call records, user settings, dashboards and exports of calls and rule results."
+    },
+    {
+      "h2": "How do you create and manage API keys?",
+      "md": "Keys live in **Settings → Security → API Keys**. Press **New key**, then **Create key**. The new key is shown once: the app says to copy it now, because it is hidden again after 30 seconds, so store it somewhere your servers can read it. Each key in the list can be shown again briefly with **Show key**, switched off with **Disable API key** and back on with **Enable API key**, or deleted with **Delete key**, which permanently revokes it and stops every integration that uses it.\n\nA new key has **Full access**. Set it to **Read only** when it should never change anything, for example for a reporting tool or a data warehouse loader. A read-only key that tries to create, edit or delete is refused with a clear message rather than half-working."
+    },
+    {
+      "h2": "How does authentication work?",
+      "md": "Every request carries the key in one header, `x-api-key`. There is no separate token exchange: the key identifies your organization, and FineGuide also checks, on each call, that the area of the API being used is included in your plan and in the permissions of the person who created the key. If that person leaves the organization, their keys stop working, so ownership of an integration follows real people on your team.\n\nAll addresses start with https://fineguide.ai/api/core/rest/, for example …/rest/crm/contacts for contacts or …/rest/bots/{botId}/contexts for an assistant's learning contexts."
+    },
+    {
+      "h2": "Where is the API reference?",
+      "md": "The reference is public at **fineguide.ai/api/core/docs**, titled *FineGuide REST API*, with the machine-readable OpenAPI document at **fineguide.ai/api/core/docs/openapi.json**. On 10 December 2026 it listed 234 paths and 356 operations in 12 groups. Because it is a standard OpenAPI document, you can load it into an API client, generate a typed client library for your language, or hand it to a code assistant so it writes the calls for you."
+    },
+    {
+      "h2": "Which integrations do people build with it?",
+      "md": "- **Shop or booking sync.** When an order or booking is placed, find the contact by email or phone, create it if it is new, open a deal in the right pipeline and add a task for the team.\n- **Per-user knowledge for a platform.** A SaaS product creates one learning context per customer through …/contexts, uploads their documents, re-reads them after changes with resync, and opens the website chat with that customer's context_id. Use long random ids such as UUIDs and open the chat only from your own signed-in app.\n- **Embedding operator chat in another app.** The widget-token endpoint mints a short-lived token for an embedded chat client, so the long-lived organization key stays on your server and never reaches the browser.\n- **Reporting.** A read-only key pulls deals, tasks and Voice QA exports of calls and rule results into a spreadsheet or BI tool.\n- **Helpdesk hand-offs.** A system lists open inbox threads, adds an internal note and leaves a draft reply; a person on your team reviews it and presses Send."
+    },
+    {
+      "h2": "How is the REST API different from webhooks and MCP?",
+      "md": "The REST API is for calls **you** make to FineGuide. Webhooks are the other direction: FineGuide posts to your server when a chat message arrives, a session opens or closes, or a ticket is created. The MCP server is for AI apps such as ChatGPT, Claude or Cursor, which sign in with your FineGuide account; apps without sign-in can also send one of your API keys as a header. Most integrations combine them: a webhook tells your system something happened, and the REST API reads or writes the details."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Open API Keys",
+      "text": "Go to Settings → Security → API Keys."
+    },
+    {
+      "name": "Create a key",
+      "text": "Press New key, then Create key, and copy the key straight away: it is hidden after 30 seconds."
+    },
+    {
+      "name": "Choose the access level",
+      "text": "Leave Full access for integrations that write, or set the key to Read only for reporting."
+    },
+    {
+      "name": "Call the API",
+      "text": "Send requests to https://fineguide.ai/api/core/rest/… with the header x-api-key set to your key."
+    },
+    {
+      "name": "Use the reference",
+      "text": "Look up each endpoint, its fields and answers at fineguide.ai/api/core/docs, or load openapi.json into your tools."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does FineGuide have an API?",
+      "a": "Yes. A REST API with 356 documented operations covers assistants, their knowledge and chats, the CRM, the shared inbox, workspace documents and Voice QA. The reference is at fineguide.ai/api/core/docs."
+    },
+    {
+      "q": "How do I authenticate API requests?",
+      "a": "Create a key in Settings → Security → API Keys and send it in the x-api-key header with every request. No other login step is needed."
+    },
+    {
+      "q": "Can I give a tool read-only access to our CRM data?",
+      "a": "Yes. Set the key to Read only. It can read everything its creator may read, and any attempt to change data is refused."
+    },
+    {
+      "q": "Can I create contacts and deals from my website or shop?",
+      "a": "Yes. The CRM endpoints create, find, update and bulk-import contacts, companies and deals, and can move a deal to another pipeline stage."
+    },
+    {
+      "q": "I lost my API key. Can I see it again?",
+      "a": "The list lets you show a key briefly with Show key. If it was deleted, create a new key and update your integration; a deleted key is revoked for good."
+    }
+  ],
+  "related": [
+    "/mcp/",
+    "/crm/",
+    "/automations/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/integrations/webhooks/",
+    "/integrations/website-chat-widget/"
+  ],
+  "sources": [
+    {
+      "url": "https://fineguide.ai/api/core/docs",
+      "title": "FineGuide REST API reference",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://spec.openapis.org/oas/latest.html",
+      "title": "OpenAPI Specification",
+      "read": "2026-12-10"
+    }
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend apps/ai-workspace/src/modules/settings/SettingsLayout.tsx:80-88 (Settings → Security → API Keys)",
+    "locales/en/settings.json:228-307 (API Keys: shown once, hidden in 30 s, Full access / Read only, enable/disable, delete revokes)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/rest-api/rest-api.guard.ts:63-80 (read-only key refused for changes; key limited to plan and creator's permissions)",
+    "rest-api.guard.ts:86-90 (x-api-key header); :118-123 (key stops when its holder left the organization)",
+    "ai-backoffice-api apps/backoffice-api/src/setup-docs.ts:5-24 ('FineGuide REST API', apiKey x-api-key), :26-133 (12 tag groups), :136-145 (docs + openapi.json path)",
+    "Live check 2026-12-10: curl https://fineguide.ai/api/core/docs → 200; docs/openapi.json → 234 paths, 356 operations, 12 groups",
+    "modules/rest-api/bot/bot.controller.ts:38-173, bot/action.controller.ts:35-131, bot/context/context.controller.ts:45-203, bot/session/session.controller.ts:59-153, bot/message/message.controller.ts:68-99, bot/metadata/metadata.controller.ts:19-73",
+    "modules/rest-api/crm/contact.controller.ts:33-357, company.controller.ts:28-171, lead.controller.ts:30-266, pipeline.controller.ts:30-218, task.controller.ts:19-224, comment.controller.ts:39-215",
+    "modules/rest-api/inbox/inbox.controller.ts:51-200 (threads, counts, participants, assign/route, read, notes, tags, drafts)",
+    "modules/rest-api/workspace/workspace.controller.ts:36-237; modules/rest-api/voice-qa/*.controller.ts (department, agent, evaluation, conversation, export calls & rule-results, dashboard)",
+    "modules/rest-api/widget-token.controller.ts:7-33 (short-lived widget token; org key stays on server)",
+    "answers-2026-12-10.md Q1 'Safe to claim' (contexts by REST: create, upload, update, resync, delete, list; random ids) and Q3 (apps without sign-in use an API key header)"
+  ],
+  "updated": "2026-12-10"
+}

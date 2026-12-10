@@ -1,0 +1,155 @@
+{
+  "set": "industries",
+  "slug": "saas-support/crm",
+  "lang": "en",
+  "title": "CRM for SaaS Companies: Trials, Renewals, Churn Signals",
+  "description": "A CRM for SaaS teams: trials and renewals on deal boards, churn signals from support chats on the account, and the Deal won workflow for onboarding.",
+  "h1": "CRM for SaaS support and customer success teams",
+  "target_phrase": "crm for saas companies",
+  "answer": "A CRM for a SaaS company links what support hears to what sales and customer success do. Trials, renewals and upsells sit on deal boards with your own stages; support chats that mention cancelling or a competitor tag the contact and create a task for the account owner; and when a deal is won, a workflow sends it to billing and schedules kickoff, setup and a 14-day check-in.",
+  "takeaways": [
+    "Renewal and Upsell deal types keep expansion and retention work apart from new business.",
+    "Session variables from support chats, such as churn_risk, become contact fields and trigger tasks.",
+    "The Deal won template sends the deal to billing and schedules kickoff, setup and check-in tasks.",
+    "Lost reasons such as Missing feature and No adoption show why customers leave.",
+    "Renewal calls are scored in Voice QA with rules for value review and risk."
+  ],
+  "sections": [
+    {
+      "h2": "What should a SaaS company's CRM tell you that the billing system cannot?",
+      "md": "Billing knows who pays and how much. It does not know who is unhappy, who is about to switch, or who just asked support about a feature from the next plan tier up. Customer success and support teams in SaaS need answers to questions like these:\n\n- Which accounts renew in the next 60 days, and who owns each renewal?\n- Which customers mentioned cancelling, a competitor or a budget cut in a support chat this month?\n- Which trials asked a pricing question but never talked to sales?\n- Which accounts opened more than three support requests in two weeks?\n- Who is the champion at each account, and did they leave the company?\n- Which accounts asked for features that the higher tier includes?\n- Why did we lose the last ten customers who left?\n- Which onboarding tasks are overdue for customers who signed last month?\n\nA CRM that receives your support chats, their summaries and the values your assistant collects can answer most of these without a separate customer-success tool."
+    },
+    {
+      "h2": "How do you set up accounts, deal types and stages for SaaS?",
+      "md": "**Companies** are customer accounts. Under **CRM → Settings → Custom fields**, add the company fields your team checks daily: plan tier, seats, renewal date, the account ID in your product, and the health status you use. **Contacts** are the people: the admin, the champion, the economic buyer and the billing contact, each linked to the company, so every chat and call shows on the account's timeline.\n\nOn deals, the built-in **Deal type** values match SaaS revenue motions: **New business** for trials and new logos, **Renewal** for each contract renewal, **Upsell** for more seats or a higher tier, and **Existing business** for other work with a current customer. Under **CRM → Settings → Deal types**, add types with their own fields, for example \"Security review\" with the questionnaire due date.\n\nUse separate stages for new business and renewals in **CRM → Deals**. A new-business board might run Trial started → Demo done → Proposal sent → Security review → Contract sent. A renewal board might run 90 days out → Value review done → Terms sent → Signed. Under **CRM → Settings → Lost reasons**, add the reasons SaaS customers really leave or never start: Missing feature, Price, Chose a competitor, No adoption, Champion left, Company closed. Add **Won reasons** and **Lead sources** (Website chat, Trial sign-up, Referral, Partner) too, so the CRM Dashboard's charts explain themselves."
+    },
+    {
+      "h2": "How do support chats become churn signals in the CRM?",
+      "md": "Your support assistant already reads every chat. Give it **Session Variables** to fill once a conversation ends, each with a short note on what to look for:\n\n- `churn_risk` (Yes or no): the user mentions cancelling, downgrading, switching to another tool, or a budget cut.\n- `competitor_named` (Text): the competitor the user names, empty when none.\n- `feature_requested` (Text): a feature the user asks for that the product does not have today.\n- `account_role` (One of a list: Admin, Regular user, Billing contact, Not sure).\n- plus the presets Summary and Human Escalated.\n\nUnder **CRM → Settings → Custom fields**, use \"Create or refresh contact fields from what your assistants collect\" so these values land on the contact. Then build a workflow in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: your support assistant)\n- → **If / else**: churn_risk is Yes\n- → yes: **Add or remove tags**: add \"At risk\" to the contact\n- → **Create task** \"Churn signal: call this account\" for the account owner, due tomorrow, Priority high, with the chat summary in Notes, Link to contact\n- → **Notify** the head of customer success\n\nFor chats that ended badly but without a cancellation threat, the template **After a chat is resolved** sorts each resolved chat into Answered, Needs follow-up or Complaint. A complaint tags the contact \"Complaint\" and makes a task due today; one that needs following up waits until the next 9:00 and emails the visitor to ask whether their question was answered. Change the task's owner from the account owner to your support lead before turning it on."
+    },
+    {
+      "h2": "What happens automatically when a deal is won?",
+      "md": "Open **Workflows → Templates** and use **Deal won**. It runs **On a record changing** when a deal's status becomes won, and then:\n\n- sends the deal to your billing system with an **HTTP request**, carrying the deal id, name, amount, currency, the contact's email and the won date; if billing still refuses it after 3 tries, the account owner gets a task to send it by hand, and the rest still happens;\n- makes three tasks for the deal's owner: kickoff tomorrow, setup in 3 days, check-in in 14 days;\n- tags the deal's company \"Customer\";\n- emails the contact a welcome that names the deal owner as the person who will be in touch.\n\nFor a SaaS team, point the HTTP request at your billing or provisioning endpoint and save its key under Workflow secrets as \"billing_key\" (secrets never show in run history). Rename the setup task to \"Workspace configured and data imported\" and the check-in to \"Adoption check: active users and first workflow live\". Read the welcome email and make it yours. In **Tests**, pick a deal and run the workflow as if it had just been won; nothing is sent or written by a test."
+    },
+    {
+      "h2": "How should renewal calls be scored?",
+      "md": "Renewal calls are the moment a customer decides whether the product was worth it. Score them in **Voice QA**: add a department \"Customer success\" under **Voice QA → Departments → Add Department** with **Weighted Scoring**, and add the rules in the table under **Scoring → Rules** in a category whose **What it covers** is \"a call with an existing customer about an upcoming renewal or contract change\", set to **Only on calls it applies to**.\n\nUnder **Scoring → Outcome**, ask \"Did the customer agree to renew?\" with **One of a few choices**: Renewing, Renewing with changes, Undecided, Not renewing. Mark the first two as success and add reasons for the rest, such as Price, Low usage, Missing feature and Moving to a competitor. **Reports → Progress** then shows why renewals were not won, next to the lost reasons on your deals."
+    },
+    {
+      "h2": "How should a SaaS team handle requests to switch or export everything?",
+      "md": "Some customers who leave will ask for a full export to move to another provider. In the EU, the Data Act has been applicable since 12 September 2025, and the European Commission describes it as setting the framework for customers to switch effectively between different providers of data-processing services (European Commission, read 10 December 2026). Check with your adviser which of its obligations apply to your product and contracts.\n\nIn the CRM, treat a switching or export request as work with an owner and a date. Create a task type \"Export or switching request\" under **CRM → Settings → Task types**, with fields for the request date, the data asked for and the agreed delivery date. Add \"asks for a full export of their account to move elsewhere\" to your support assistant's handoff reasons, so the request reaches a person on the day it is made. Then close the renewal deal as lost with a reason, so the dashboard shows it."
+    },
+    {
+      "h2": "Which numbers should a SaaS customer success lead watch?",
+      "md": "- **Won revenue and open pipeline** on the **CRM Dashboard**, filtered by deal type to separate new business, renewals and upsells.\n- **Win rate and Avg. days to win** for trials; a long Security review stage is often the bottleneck.\n- **Why deals were lost**: the dashboard chart from your lost reasons, with renewals and new business side by side.\n- **At-risk accounts**: contacts tagged \"At risk\", and how many of their tasks were done within a day, in **CRM → Tasks**.\n- **Deals needing attention**: the dashboard list, plus the **Stale deals, weekday mornings** template, which finds deals stuck more than 7 days in a stage with no open task.\n- **Renewal call quality**: the Customer success department's average score and outcome reasons in **Voice QA → Reports**."
+    },
+    {
+      "h2": "What does one week look like for a customer success team?",
+      "md": "An illustration, not data from a real company. A B2B SaaS with 400 customer accounts and four customer success managers:\n\n- **Monday**: the support assistant handles 230 chats. Six set churn_risk to Yes; the workflow tags those contacts \"At risk\" and creates six next-day tasks. Two name the same competitor.\n- **Tuesday**: CSMs call the six accounts. One problem is a bug, sent to engineering; one customer wanted a feature that exists in the next tier, which becomes an Upsell deal.\n- **Wednesday**: a mid-size customer signs. The Deal won workflow sends it to billing, creates kickoff, setup and 14-day check-in tasks, and tags the company \"Customer\".\n- **Thursday**: Voice QA scores five renewal calls. The weakest rule across them is \"Reviews value delivered\"; the team lead adds usage figures to the call preparation checklist.\n- **Friday**: a customer leaving for a competitor asks for a full export. It reaches a person through the handoff, becomes an export task with an agreed date, and the renewal is closed as lost with the reason \"Chose a competitor\"."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for renewal calls (category scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "States the renewal facts",
+        "Agent states the renewal date, the current tier and seats early in the call",
+        "10"
+      ],
+      [
+        "Reviews value delivered",
+        "Agent refers to the customer's own usage or goals agreed at the start",
+        "25"
+      ],
+      [
+        "Asks about open problems",
+        "Agent asks about unresolved support issues and missing features",
+        "15"
+      ],
+      [
+        "Checks stakeholders",
+        "Agent confirms who signs and whether the champion is still in role",
+        "15"
+      ],
+      [
+        "Explains any change in terms",
+        "Agent explains changes in price or terms clearly before asking for a decision",
+        "15"
+      ],
+      [
+        "Agrees the next step with a date",
+        "Agent agrees signature, a follow-up call or a decision date",
+        "15"
+      ],
+      [
+        "No unapproved commitments",
+        "Agent does not promise roadmap dates or discounts outside policy",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the CRM pull usage data from our product?",
+      "a": "Through n8n or a workflow's HTTP request step, usage figures from your product can reach the CRM, for example written on the contact with the Update contact step. Session variables from your assistant's chats arrive on contacts automatically once you sync them as custom fields."
+    },
+    {
+      "q": "How is this different from a help desk?",
+      "a": "The help desk side, Inbox and support requests, answers tickets. The CRM keeps the account, the people, the deals and the tasks, so the support history informs renewals and upsells."
+    },
+    {
+      "q": "Can support requests still go to Zendesk or Help Scout?",
+      "a": "Yes. Support requests from the assistant can also become Zendesk tickets or Help Scout conversations, while the chat and the contact stay in the CRM."
+    },
+    {
+      "q": "Do renewals need their own pipeline?",
+      "a": "It helps. Use the Renewal deal type and a board with stages that start 90 days before the date, so renewals never compete for attention with new trials."
+    },
+    {
+      "q": "What happens if billing rejects a won deal?",
+      "a": "The Deal won workflow retries the billing request; if it still fails after 3 tries, the account owner gets a task to send it by hand, and the tasks, tag and welcome email still happen."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/saas-support/website-chatbot/",
+    "/templates/workflow/deal-won/",
+    "/templates/workflow/after-chat-resolved/",
+    "/templates/assistant-starter/saas-company/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/blog/what-is-an-ai-crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/data-act",
+      "title": "Data Act | Shaping Europe's digital future (European Commission)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-deal-page.png",
+    "media/screens/workflow-templates.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm-settings.json customFields.*, customFields.sync.title: Create or refresh contact fields from what your assistants collect",
+    "FE locales/en/crm-deals.json rail.details.dealTypes.*: New business, Existing business, Renewal, Upsell; crm-settings.json types.*: Deal types with own fields; Task types",
+    "FE locales/en/crm-settings.json lostReasons.*, wonReasons.*, leadSources.*",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; Yes or no, Text, One of a list; presets Summary, Human Escalated",
+    "FE locales/en/workflows-elements.json: On collected info updated, If / else, Add or remove tags, Create task (Assign to, Due, Priority, Notes, Link to contact), Notify, HTTP request; On a record changing",
+    "API modules/workflow/templates/after-chat-resolved.template.ts: Answered / Needs follow-up / Complaint; Complaint tag + task due today; wait until next 9:00 then email; change account owner to support lead",
+    "API modules/workflow/templates/deal-won.template.ts: webhook body dealId, name, amount, currency, contactEmail, wonAt; 3 tries then by-hand task; kickoff tomorrow, setup 3 days, check-in 14 days; tag company Customer; welcome email; secret billing_key; Tests run as if WON, nothing sent",
+    "API templates stickyNotes: secrets never show in run history",
+    "API modules/workflow/templates/stale-deals-weekday-mornings.template.ts: 7 days, no open task",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*; voiceqa-reports.json missed.*",
+    "FE locales/en/agents-features.json requests.*: Send to Zendesk, Send to Help Scout",
+    "screen crm-dashboard.png: Won revenue, Open pipeline, Win rate, Avg. days to win, Why deals were lost, Deals needing attention"
+  ],
+  "updated": "2026-12-10"
+}

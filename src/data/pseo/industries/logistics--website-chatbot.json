@@ -1,0 +1,164 @@
+{
+  "set": "industries",
+  "slug": "logistics/website-chatbot",
+  "lang": "en",
+  "title": "Logistics Website Chatbot: Freight Quotes and Customs",
+  "description": "A website chatbot for freight forwarders and carriers: pallet and parcel quotes, collection requests, customs paperwork answers and leads in your CRM.",
+  "h1": "Website chatbot for logistics and freight companies",
+  "target_phrase": "logistics website chatbot",
+  "answer": "A logistics website chatbot turns quote-page visitors into qualified freight requests. It asks for origin and destination postcodes, pallet count, weight and collection date, can price standard freight through an action that calls your rate engine, answers service and customs-paperwork questions from your own pages, and saves each lead with a follow-up task in your CRM. Unusual freight and customs decisions go to your team.",
+  "takeaways": [
+    "Lead collection asks for the freight details your sales team needs before quoting.",
+    "An assistant action can price standard pallets from your own rate engine during the chat.",
+    "Customs and documentation questions are answered from your own pages; duty decisions go to a person.",
+    "The Quote request from a chat workflow puts a 2-hour quote task in front of sales.",
+    "A QR code on delivery notes opens the same chat for receivers."
+  ],
+  "sections": [
+    {
+      "h2": "What do visitors ask on a freight or courier company's website?",
+      "md": "A logistics website gets two kinds of visitors: shippers who want a price and a date, and receivers or existing customers who want an answer about something already moving. Their questions are concrete:\n\n- \"How much to send 2 pallets from Leeds to Lyon, collected next Wednesday?\"\n- \"Do you do groupage, or only full loads?\"\n- \"What's your transit time to Poland by road?\"\n- \"Can you collect from a residential address with no forklift?\"\n- \"Do you need a commercial invoice for samples with no value?\"\n- \"Who does the export declaration, you or us?\"\n- \"Can you store goods for a month between collection and delivery?\"\n- \"Do you insure the goods, and up to what value?\"\n- \"Can I open a business account and pay monthly?\"\n- \"Do you ship temperature-controlled food?\"\n- \"Which postcodes are in your next-day zone?\"\n- \"I'm a receiver: when will my delivery from [supplier] arrive?\"\n\nThe first ten are sales questions. Each one, answered well and quickly, is a step toward a quote. On a form-only website the visitor writes once and waits; a chatbot answers the question, asks for the missing freight details, and hands sales a complete request."
+    },
+    {
+      "h2": "How does the chat collect a quote request your sales team can price?",
+      "md": "Open **Assistants → (your assistant) → Features**. Under **Lead collection**, turn on **Collect leads** and set **When it asks** to **When the visitor shows interest**: a visitor asking about transit times is not asked for an email, one asking for a price is. Under **Fields a lead needs**, tick the fields sales cannot quote without. Those fields are **Session Variables** you create first, for example:\n\n- `origin_postcode` and `destination_postcode` (Text)\n- `pallet_count` (Number) and `total_weight_kg` (Number)\n- `collection_date` (Text)\n- `freight_type` (One of a list: Pallets, Parcels, Full load, Part load, Temperature-controlled, Dangerous goods)\n- plus the presets Name, Email and Phone\n\nWhen a lead is saved, the contact is found by email, then by phone, or created; the collected values are written on it; the conversation is linked; and a follow-up task due in 24 hours is created when the conversation showed interest.\n\nFor standard freight, you can go one step further. An **assistant action** that calls your rate engine (the demo screens on this site show one named quote_pallet for a fictional Acme Logistics) lets the assistant give an indicative price in the chat when your system has an API. Write the action's **When to use it** text so it only runs for freight your engine prices automatically, and let anything else become a quote request."
+    },
+    {
+      "h2": "What should the chatbot answer about customs paperwork, and what should it hand over?",
+      "md": "Customs questions are where a chatbot helps most and where it must stay inside clear lines. It can explain what your company does and what the shipper must provide; it should not decide a classification, a duty rate or whether goods need a licence.\n\nTwo GOV.UK pages show why. HMRC's guidance on commodity codes says you will use the code on any import declaration, that it determines the rate of Customs Duty and import VAT, and that you need to find the right code for any goods you import or export. HMRC's page on getting someone to deal with customs for you says an agent cannot act without your written instructions, that the instructions must show whether they act for you directly or indirectly, and that you remain responsible for due diligence on your declarations (both read 10 December 2026). Other countries' customs authorities publish similar rules; load the ones for your lanes.\n\nIn practice:\n\n- **Answer from your pages**: which documents you need (commercial invoice, packing list), when you need them, whether you act as customs agent and on what terms, and where to send documents. Add your customs service pages under **Learning Context → Websites**, which are crawled with their sub-pages and kept in sync.\n- **Hand over**: \"Which commodity code is this?\", \"How much duty will I pay?\", goods held at a border, and anything about licences or dangerous goods. Put those situations in **Human Handoff → Your own reasons**. The visitor sees \"Connecting you to an operator…\" and the chat waits for your customs desk in **Messages**.\n\nOn **Features**, setting **What it answers** to **Only what it has learned**, with a **Reply to other questions** such as \"I'll pass that to our customs team\", keeps the assistant from guessing."
+    },
+    {
+      "h2": "Which questions and answers should you load for the website chat?",
+      "md": "Add these under **Learning Context → Questions and answers**, with your own facts in [brackets]. Each is an exact answer the assistant gives when a visitor asks the question in their own words.\n\n1. **Q:** Do you offer groupage? **A:** Yes. We combine part loads on [lanes] with departures every [Tuesday and Friday]. Pallets must be booked by [noon] the working day before.\n2. **Q:** What's the transit time to [country]? **A:** [2–3] working days by road from collection, [4–5] for [remote areas]. Exact days are in your quote.\n3. **Q:** Can you collect without a forklift on site? **A:** Yes, book a tail-lift vehicle. Goods must be on a pallet and under [1,000 kg].\n4. **Q:** Do you insure the goods? **A:** Our liability is limited under our terms of carriage at [limit]. Extra cover for higher-value goods is available on request; ask for it with your quote.\n5. **Q:** Can I open a business account? **A:** Yes. Send us your company name, registration number and expected monthly volume and an account manager will contact you within [one working day].\n6. **Q:** Do you store goods? **A:** We offer short-term storage at our [city] warehouse, charged per pallet per week. Tell us the dates and pallet count.\n7. **Q:** Do you need a commercial invoice for samples? **A:** Yes, also for goods with no commercial value. Mark it \"no commercial value\" and state a value for customs.\n8. **Q:** Can you collect today? **A:** Same-day collection is possible in [areas] when booked before [11:00]. Leave your details and our planners will confirm within [30] minutes.\n\nThe [logistics company assistant starter](/templates/assistant-starter/logistics-company/) has a longer set, written for tracking, claims and phone use as well."
+    },
+    {
+      "h2": "How do you put the chat where shippers and receivers will use it?",
+      "md": "Everything is under **Publish**, which offers three ways:\n\n- **On your website**: a chat button on every page, or only on the quote and services pages.\n- **A link**: one address that also works as a QR code. Print it on delivery notes, collection labels and the side of the van so receivers can ask about a delivery without hunting for a phone number.\n- **Inside a page**: the chat embedded at a set width and height, for example as the main element of a \"Get a quote\" page.\n\nOn **Features**, add **Suggested questions** visitors can tap, such as \"Get a pallet quote\", \"Transit times\" and \"Which documents do I need?\". Set **Chat hours** to **Always** so night-shift warehouse staff can ask too, or **Only during set hours** if you want the button hidden outside them. With **Show the Call button in the chat** on the **Voice** page, a visitor who prefers to talk can speak to the assistant from the chat window."
+    },
+    {
+      "h2": "How should sales follow-up calls on chat quotes be scored?",
+      "md": "A chat lead is only as good as the call that follows it. When your sales team phones a shipper about a quote request, score those calls in **Voice QA**: add a department such as \"Freight sales\" under **Voice QA → Departments → Add Department** with **Weighted Scoring**, then add the rules in the table under **Scoring → Rules**, type **Outgoing**. Under **Scoring → Outcome**, ask \"Was the quote accepted or a collection booked?\" with **One of a few choices**, and list reasons for calls that are not a success, such as Price, Transit time, No capacity on that date and Went with current carrier. **Reports → Progress** then shows why calls did not convert, in a chart titled after your outcome."
+    },
+    {
+      "h2": "Which workflow turns a chat into a quote on time?",
+      "md": "Start from the template **Quote request from a chat** in **Workflows → Templates** and choose **Use this template**, which makes a draft copy. As shipped it runs **On collected info updated**, checks whether the collected `intent` value says the visitor asked for a quote, then:\n\n- **Create task** \"Prepare a quote for …\", due in 2 hours, with the chat transcript in the notes\n- **Notify** whoever prepares quotes\n- **If / else**: did they leave an email? → **Send email** \"Your quote is on its way\"\n\nBefore turning it on: check that your assistant collects variables named `intent` and `email` (rename them in the steps if yours differ), and change the task's assignee from the account owner to your pricing desk. Add `origin_postcode`, `destination_postcode` and `pallet_count` to the task notes so the pricer does not have to open the chat. Try it from **Tests** on a recent chat: a test writes nothing."
+    },
+    {
+      "h2": "Which numbers show the website chat is paying off?",
+      "md": "- **Quote requests from the chat**: **CRM → Dashboard**, \"New deals by source\", when chat leads become deals.\n- **Win rate and reasons**: \"Win rate\" and \"Why deals were lost\" on the same dashboard; a lot of \"Transit time\" means your lanes, not your chat, need work.\n- **Quote turnaround**: open quote tasks past their 2-hour due time in **CRM → Tasks**.\n- **What visitors ask**: intents on the assistant's **Analytics** page; a rising share of customs questions may justify a customs FAQ page.\n- **Unanswered questions**: conversations marked as needing improvement on **Analytics**, which show where to add questions and answers.\n- **Follow-up call quality**: average score of the Freight sales department in **Voice QA → Reports**."
+    },
+    {
+      "h2": "What does a week of chats look like for a freight forwarder?",
+      "md": "An illustration, not data from a real company. A forwarder with road and sea services, one week:\n\n- **Monday**: 31 chats. Nineteen ask about transit times and services and are answered. Nine become quote requests with full freight details; the workflow creates nine 2-hour quote tasks. Three receivers use the QR code from a delivery note to ask about their goods.\n- **Tuesday**: a visitor asks which commodity code applies to bicycle parts. The assistant explains that the shipper's customs agent confirms the code and hands the chat to the customs desk, which replies in Messages.\n- **Wednesday**: the rate-engine action prices four standard pallet requests during the chat; two visitors book straight away.\n- **Thursday**: sales calls back the week's quote leads. Voice QA shows the team rarely confirms the collection date before quoting, so the manager adds it to the coaching list.\n- **Friday**: the CRM Dashboard shows that most lost quotes cite transit time on one lane."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for sales follow-up calls on chat quote requests (type Outgoing)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "References the chat request",
+        "Agent mentions the route and freight the shipper gave in the chat, without asking for them again",
+        "15"
+      ],
+      [
+        "Confirms the freight details",
+        "Agent checks dimensions, weight, stackability and any loading constraints",
+        "20"
+      ],
+      [
+        "Confirms collection and delivery windows",
+        "Agent agrees a collection date and the latest acceptable delivery date",
+        "15"
+      ],
+      [
+        "Asks about customs and documents",
+        "On cross-border freight, agent asks who handles the declaration and which documents exist",
+        "15"
+      ],
+      [
+        "States what the price includes",
+        "Agent explains fuel, tail-lift or waiting-time charges and the liability limit",
+        "15"
+      ],
+      [
+        "Asks for the booking",
+        "Agent asks whether to book the collection or when the shipper will decide",
+        "15"
+      ],
+      [
+        "Recaps by email",
+        "Agent says the quote and terms will follow in writing",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot give exact freight prices?",
+      "a": "It can give the prices your own system calculates, through an assistant action that calls your rate engine during the chat. Anything your engine does not price automatically becomes a quote request for your team."
+    },
+    {
+      "q": "Will it tell customers which commodity code to use?",
+      "a": "Set it up not to. Add classification and duty questions to the handoff reasons so your customs team answers them, and let the assistant explain only the documents and steps from your own pages."
+    },
+    {
+      "q": "Can receivers use it to track deliveries?",
+      "a": "Yes. Add a tracking action, and print the chat's link as a QR code on delivery notes so receivers reach the same assistant."
+    },
+    {
+      "q": "Where do the leads go?",
+      "a": "Into your CRM: the contact is found by email or phone or created, the freight details are written on it, the chat is linked, and a follow-up task is created. The Quote request from a chat workflow adds a 2-hour task for your pricing desk."
+    },
+    {
+      "q": "Does it work in other languages?",
+      "a": "Yes. The chat interface is available in 24 languages and the assistant replies in the visitor's language, which suits forwarders with customers on several lanes."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/logistics/whatsapp-assistant/",
+    "/templates/assistant-starter/logistics-company/",
+    "/templates/workflow/quote-request-from-chat/",
+    "/blog/add-ai-chatbot-to-your-website/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/guidance/finding-commodity-codes-for-imports-or-exports",
+      "title": "Finding commodity codes for imports into or exports out of the UK - GOV.UK",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.gov.uk/guidance/appoint-someone-to-deal-with-customs-on-your-behalf",
+      "title": "Get someone to deal with customs for you - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-action-edit.png",
+    "media/screens/learning-context-websites.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-features.json leads.*: Lead collection, Collect leads, When it asks (When the visitor shows interest / In every reply / Before it answers anything), Fields a lead needs",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked, follow-up task due in 24 hours when interest shown",
+    "FE locales/en/agents-variables.json: Session Variables types Text, Number, One of a list; presets Name, Email, Phone",
+    "FE modules/agents/actions/ActionsPage.tsx; FE locales/en/agents-actions.json form.what.*: When to use it; screens show demo Acme Logistics actions",
+    "FE locales/en/agents-context.json: Websites crawled with sub-pages, kept in sync",
+    "FE locales/en/agents.json handoff.*: Your own reasons; Connecting you to an operator; waits in Messages",
+    "FE locales/en/agents-features.json scope.*, questions.*, hours.*: What it answers Only what it has learned + Reply to other questions; Suggested questions; Chat hours Always / Only during set hours",
+    "FE locales/en/agents.json publish.*: On your website, A link (QR code), Inside a page (width/height)",
+    "FE locales/en/agents-voice.json chatCall.*: Show the Call button in the chat",
+    "FE locales/en/voiceqa-departments.json rules.*, outcome.*: Weighted Scoring, Outgoing type, Outcome One of a few choices, reasons; voiceqa-reports.json missed.*",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: On collected info updated, intent/email, task due in 2 hours, Notify, Send email 'Your quote is on its way', assignee account owner to change",
+    "FE locales/en/workflows-list.json: Templates, Use this template makes a draft copy; Tests write nothing",
+    "screen crm-dashboard.png: New deals by source, Win rate, Why deals were lost",
+    "FEAT; FE locales: chat widget in 24 languages, replies in the visitor's language; Analytics intents and needs-improvement"
+  ],
+  "updated": "2026-12-10"
+}

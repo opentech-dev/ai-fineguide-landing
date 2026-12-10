@@ -1,0 +1,119 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/tour-booking-calls",
+  "lang": "en",
+  "title": "Tour Booking Call Scorecard (Voice QA Template)",
+  "description": "A weighted scorecard for tour sales calls: qualifying the traveller, inclusions and exclusions, deposit, cancellation charges, entry rules and an outcome.",
+  "h1": "Tour booking call scorecard",
+  "target_phrase": "tour booking call scorecard",
+  "answer": "This scorecard scores a tour operator's or travel agency's sales calls out of 100. General rules apply to every call: finding out what the traveller wants and recapping. Package rules (itinerary, meals, exclusions, group size, suitability) and booking rules (names, deposit, departure confirmation, cancellation charges, entry rules) are scored only on calls they fit. It adds a Booking made outcome, call data and four Needs attention tabs.",
+  "takeaways": [
+    "Points total 100; qualifying the traveller, the itinerary, the exclusions, suitability, deposit and cancellation charges carry 10 each.",
+    "Explaining the package and Taking the booking are scored only on calls they apply to.",
+    "Booking made has four choices, two of which count as a success, and reasons such as Doubts about fitness or suitability.",
+    "A Needs attention tab lists bookings made without the cancellation charges being explained."
+  ],
+  "sections": [
+    {
+      "h2": "The tour booking call scorecard",
+      "md": "Copy this into Voice QA as described in the steps. Rule names and pass criteria are written so the AI can judge them from a transcript; points total 100.\n\n```yaml\ndepartment: Sales\nscoring_type: Weighted Scoring        # each rule has its own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Opens with the company and own name\n        passes: Says the company name and their first name at the start of the call\n        type: All Calls\n        points: 5\n      - rule: Finds out what the traveller wants\n        passes: Asks who is travelling, when, for how long and what kind of trip they enjoy before recommending a tour\n        type: All Calls\n        points: 10\n      - rule: Recommends from the answers\n        passes: Links the tour suggested to what the traveller said (pace, interests, budget, dates)\n        type: All Calls\n        points: 5\n      - rule: Recaps and confirms in writing\n        passes: Repeats the tour, departure date, travellers and next step, and says what will be sent by email\n        type: All Calls\n        points: 5\n\n  - name: Explaining the package\n    scored: Only on calls it applies to\n    what_it_covers: The traveller asks about a specific tour or departure, what it includes or whether it suits them.\n    rules:\n      - rule: Describes the itinerary and transport\n        passes: Explains the route, nights in each place and how travellers move between them (flights, coach, train, boat)\n        type: All Calls\n        points: 10\n      - rule: Describes accommodation and meals\n        passes: Says the type or category of accommodation and which meals are included\n        type: All Calls\n        points: 5\n      - rule: States what is not included\n        passes: Names the main exclusions, such as international flights, some meals, tips, optional excursions, visas or insurance\n        type: All Calls\n        points: 10\n      - rule: Gives group size and guiding language\n        passes: Says the usual or maximum group size and the language the guide uses\n        type: All Calls\n        points: 5\n      - rule: Checks suitability honestly\n        passes: Explains the activity level and, when asked, whether the trip suits someone with reduced mobility, without overstating it\n        type: All Calls\n        points: 10\n\n  - name: Taking the booking\n    scored: Only on calls it applies to\n    what_it_covers: The traveller books, holds a place or asks how to book, pay or cancel.\n    rules:\n      - rule: Takes names as on passports\n        passes: Asks for each traveller's name exactly as on the passport and checks the spelling\n        type: All Calls\n        points: 5\n      - rule: Explains deposit and balance\n        passes: States the deposit amount and when the balance is due\n        type: All Calls\n        points: 10\n      - rule: Explains when the departure is confirmed\n        passes: Says whether the departure is confirmed and, if not, the minimum group size and by when the traveller will hear\n        type: All Calls\n        points: 5\n      - rule: Explains cancellation charges\n        passes: Says that the traveller can cancel before departure and what the cancellation charges are, or where to find them in the booking conditions\n        type: All Calls\n        points: 10\n      - rule: Points to official entry rules\n        passes: Gives general passport and visa information for the destination and refers the traveller to official government sources, without deciding their case\n        type: All Calls\n        points: 5\n\noutcome:\n  name: Booking made\n  what_to_ask_of_each_call: Did the traveller book or hold a place on a tour on this call?\n  answer: One of a few choices\n  choices: [Booked with deposit, Place held, Quote sent, Not booked]\n  counts_as_success: [Booked with deposit, Place held]\n  when_it_is_not_a_success: [Price, Dates do not suit, Still comparing, Doubts about fitness or suitability, Wants a tailor-made trip]\n\ncall_data:\n  - name: tour_code\n    type: Text\n    what_to_look_for: The tour name or departure code discussed.\n  - name: travellers\n    type: Number\n    what_to_look_for: How many people would travel.\n  - name: solo_traveller\n    type: Yes or no\n    what_to_look_for: The caller is travelling alone and asks about single rooms or sharing.\n  - name: how_they_found_us\n    type: One of a list\n    values: [Website, Brochure, Travelled before, Recommendation, Social media, Other]\n\nneeds_attention_tabs:\n  - name: Booked without cancellation terms\n    list_a_call_when: Booking made is Booked with deposit and \"Explains cancellation charges\" has 0 of 10 points\n    # next step: Send the booking conditions today and call to point out the cancellation charges.\n  - name: Entry rules not referred\n    list_a_call_when: \"Points to official entry rules\" has 0 of 5 points\n    # next step: Email the traveller the official entry-rule links for their destination.\n  - name: Lost on suitability\n    list_a_call_when: Booking made is not a success and the reason is Doubts about fitness or suitability\n    # next step: Offer an easier tour or a call with someone who has led the trip.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Review the call with the consultant this week.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It is for teams that sell tours by phone: a small-group adventure operator, a coach-tour company, a specialist in cultural or walking holidays, or a travel agency selling other operators' tours. It scores the sales conversation, from the first \"what kind of trip are you looking for?\" to a deposit or a held place.\n\nCalls after the booking, such as changes, cancellations and price revisions, need different rules; the [call scoring page for tour operators](/industries/tour-operators/call-scoring/) covers those. Every sales call should start by finding out what the traveller wants and end with a recap, so those rules sit in **General**. Not every enquiry gets as far as a booking, so the booking rules are scored **Only on calls it applies to**: a call that stays at \"send me the brochure\" is not marked down for skipping the deposit."
+    },
+    {
+      "h2": "Why do the booking rules follow the package travel rules?",
+      "md": "Because the information a traveller should hear before booking is largely written down. In the EU, the Package Travel Directive requires the organiser, and the retailer where one sells the package, to give travellers certain information before they are bound by a contract. It includes the itinerary and periods of stay, transport, accommodation and meal plan, the excursions included in the price, the approximate group size, the language of services that depend on oral communication, whether the trip is generally suitable for people with reduced mobility, the down payment and the timetable for the balance, the minimum number of people and the deadline for cancelling if it is not reached, general passport and visa information including approximate periods for obtaining visas, and the right to terminate before the start against a termination fee (Directive (EU) 2015/2302, Article 5(1), read 10 December 2026).\n\nMost of this must reach the traveller in writing anyway. The scorecard checks that the agent says the parts that change a decision, so nobody books a trek thinking flights are included. Outside the EU, compare the rules with the information duties in your own market."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Points**: keep 100 in total. If you sell mostly to repeat travellers, move 5 points from \"Finds out what the traveller wants\" to \"Recommends from the answers\".\n- **Tailor-made operators**: replace \"Gives group size and guiding language\" with \"Agrees the trip brief\" (destinations, pace, budget per person, must-sees), and add an outcome choice \"Proposal requested\".\n- **Travel agencies** selling several operators' tours: add a General rule \"Names the operator\", so the traveller knows who runs the trip.\n- **Flight-inclusive packages in the UK**: add a booking rule that the agent explains the protection the booking has and that the certificate follows payment, in your own wording.\n- **Fixed Scoring**: choose it if every rule should count the same, 10 points each. Keep the Booked without cancellation terms tab so the most important miss still surfaces.\n- **Several languages**: rules stay in English; set **Report language** under Processing to the language your sales manager reads.\n- **Outbound campaigns**: if your team also calls brochure requesters, set those rules to **Outgoing** in a separate category."
+    },
+    {
+      "h2": "What does a scored sales call show?",
+      "md": "Each call gets a transcript, sentiment, and Pass, Partial or Fail on every rule that applied (N/A otherwise), each with a quote from the call, plus a conclusion and suggestions. The outcome and its reason appear on the call, with the tour code and the number of travellers. **Reports → Progress → Why calls were not Booking made** shows whether you lose sales on price, dates or doubts about the trip; **Reports → Rules** shows the weakest rule for the team; the **Staff** list shows who is scoring under 60.\n\nFor follow-up, the template **Call summary on the contact** writes an 80-word summary of each transcribed call on the traveller's contact and creates a task on the day a callback was promised."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Sales department",
+      "text": "Go to Voice QA → Departments → Add Department. Enter Department Name \"Sales\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the General rules",
+      "text": "Open the department → Scoring → Rules → General and add the four rules with New Rule: name, pass criteria, type All Calls, points."
+    },
+    {
+      "name": "Add Explaining the package and Taking the booking",
+      "text": "Use Add Category for each. Paste the What it covers text, choose Only on calls it applies to, and add the rules with their points."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call. Enter Booking made, the question, One of a few choices with four choices, the two successes and the five reasons. Add the four call data details with New detail.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the four tabs with New tab, set each tab's conditions, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Start scoring",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Exclude supplier and partner numbers under Settings → Excluded numbers, then upload a few recorded sales calls to check the results before connecting your phone system.",
+      "screen": "media/screens/voiceqa-upload.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a call where the traveller only asked for a brochure score badly?",
+      "a": "No. Taking the booking applies only to calls about booking, paying or cancelling, so a brochure call is scored on General and, if a tour was discussed, Explaining the package."
+    },
+    {
+      "q": "Why is giving visa advice not rewarded?",
+      "a": "Entry rules depend on each traveller's nationality and change. The rule rewards giving general information and pointing to official sources, not deciding someone's case on the phone."
+    },
+    {
+      "q": "Can we use it for a travel agency, not an operator?",
+      "a": "Yes. Add a General rule that names the operator running the tour, and keep the rest."
+    },
+    {
+      "q": "How do recordings get into Voice QA?",
+      "a": "From your phone system through Custom integration, from staff mobiles with the Android recorder app, or by uploading files."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/tour-operators/call-scoring/",
+    "/industries/hotels-travel/",
+    "/templates/assistant-starter/tour-operator/",
+    "/blog/call-center-qa-checklist/",
+    "/blog/what-is-speech-analytics/"
+  ],
+  "sources": [
+    {
+      "url": "https://eur-lex.europa.eu/eli/dir/2015/2302/oj",
+      "title": "Directive (EU) 2015/2302 on package travel and linked travel arrangements (EUR-Lex)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-upload.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Fixed / Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Add Category; What it covers; Only on calls it applies to; not applying left out, never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail, Text / Number / Yes or no / One of a list",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: New tab, conditions (score, a rule's points, outcome or reason), What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score/Transcribe new calls, Report language, Excluded numbers",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions, sentiment",
+    "FE locales/en/voiceqa-reports.json: Progress, Why calls were not <outcome>, Rules; voiceqa-staff: Scoring under 60",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, 80-word summary on contact, callback task",
+    "FE locales/en/voiceqa-integration.json: Custom integration, Android recorder, upload"
+  ],
+  "updated": "2026-12-10"
+}

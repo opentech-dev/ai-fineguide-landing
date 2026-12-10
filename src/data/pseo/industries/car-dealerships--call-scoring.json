@@ -1,0 +1,161 @@
+{
+  "set": "industries",
+  "slug": "car-dealerships/call-scoring",
+  "lang": "en",
+  "title": "Call Scoring for Car Dealerships: Sales and BDC Calls",
+  "description": "Score dealership phone-ups and BDC calls with Voice QA: weighted rules, an Appointment set outcome with reasons, and coaching for each salesperson.",
+  "h1": "Call scoring for car dealerships",
+  "target_phrase": "call scoring for car dealerships",
+  "answer": "Call scoring for a car dealership means Voice QA scores every sales phone-up and BDC follow-up call against your own rules: did the salesperson confirm the car, ask for the appointment, capture the trade-in and keep finance talk to published offers. Each call gets a score out of 100, an outcome such as Appointment set with the reason when it was not, and coaching notes.",
+  "takeaways": [
+    "Two departments: Sales for inbound phone-ups, BDC for outgoing follow-up and appointment calls.",
+    "Weighted rules put asking for the appointment and correct finance talk above small talk.",
+    "The outcome Appointment set, with reasons like Price or Car sold, shows where showroom visits are lost.",
+    "A Needs attention tab catches every call where a customer asked not to be called again.",
+    "Call summaries and callback tasks land on the customer's CRM contact automatically."
+  ],
+  "sections": [
+    {
+      "h2": "Which dealership calls decide whether a car gets sold?",
+      "md": "In a dealership, two kinds of sales calls carry most of the weight:\n\n- **Phone-ups**: a shopper calls about a car they saw online. The only realistic goal of that call is a dated appointment, because nobody buys a car over the phone.\n- **BDC calls**: the business development centre, or a salesperson in quiet hours, phones internet leads, unsold test drives and owners coming to the end of a finance agreement to set appointments.\n\nWhat callers say on these calls is predictable, which is what makes them scoreable:\n\n- \"Is the white X3 on your website still there?\"\n- \"What's your best price on it?\"\n- \"I can do 300 a month. Can you make that work?\"\n- \"What will you give me for my Qashqai?\"\n- \"Is it the M Sport or the SE?\"\n- \"Has it been in any accidents?\"\n- \"Can you hold it till Saturday if I send a deposit?\"\n- \"Do you have it in black?\"\n- \"I'm only looking, I'm not ready to buy yet.\"\n- \"Can I do the paperwork remotely and have it delivered?\"\n- \"Another dealer has the same car for less.\"\n\nA good salesperson turns most of these into an invitation. A weak one answers the question and hangs up. Voice QA tells you which happened on every call, not the three a manager had time to listen to."
+    },
+    {
+      "h2": "How do you set up Voice QA for a sales team and a BDC?",
+      "md": "Go to **Voice QA → Departments → Add Department** and create two departments with **Weighted Scoring**:\n\n1. **Sales**: inbound phone-ups to the showroom.\n2. **BDC**: outgoing calls on leads, test drives that did not buy, and service customers in equity.\n\nIn each department, open **Scoring → Rules**. Rules sit in categories: **General** is scored on every call (greeting, getting the caller's name and number, a recap). Add a category \"Vehicle enquiry\" scored **Only on calls it applies to**, with \"What it covers\" set to \"the caller asks about a specific car in stock\", and a category \"Trade-in\" for calls where a part-exchange comes up. A rule that does not apply is left out of the score, never counted as zero, so a quick call about opening hours is not marked down for skipping the trade-in questions.\n\nSet each rule's type: **Incoming** for phone-up rules, **Outgoing** for BDC rules, **All Calls** for the General ones. The table below covers phone-ups; the full scorecard for both teams is in the [car dealership sales call template](/templates/voice-qa-scorecard/car-dealership-sales-calls/).\n\nUnder **Processing**, turn on **Score new calls** and **Transcribe new calls**, and pick the **Report language** your sales manager reads. Under **Settings → Excluded numbers**, switch off the numbers of your transporters, the auction house and the finance company's dealer line, so internal calls never drag down a salesperson's average."
+    },
+    {
+      "h2": "Which outcome and call data fit dealership sales calls?",
+      "md": "Under **Scoring → Outcome**:\n\n- **Name**: Appointment set\n- **What to ask of each call**: \"Did the customer agree a day and time to visit, test drive or collect, or pay a holding deposit, on this call?\"\n- **The answer**: One of a few choices: Appointment set, Deposit taken, Callback agreed, No appointment\n- **Counts as a success**: Appointment set, Deposit taken\n- **When it is not a success**: Price, Car sold or unavailable, Trade-in value, Finance concern, Bought elsewhere, Only researching\n\n**Reports → Progress → Why calls were not Appointment set** then counts lost calls by reason. A week where \"Car sold or unavailable\" leads usually means the website is advertising cars that have already gone.\n\nUnder **Call data**, add 3 or 4 details the AI picks out of each call:\n\n- `vehicle_discussed` (Text): make, model, stock number\n- `trade_in_mentioned` (Yes or no)\n- `where_they_saw_it` (One of a list): Our website, Marketplace, Social media, Drove past, Referral, Returning customer\n- `appointment_time` (Text): the day and time agreed, empty when none\n\nWorkflows can act on each value, for example to set the lead source on the deal."
+    },
+    {
+      "h2": "What should the Needs attention page catch?",
+      "md": "**Needs attention** lists the day's calls that match your conditions. Turn on \"Only quotes found in the transcript\" so the manager reads the customer's real words. Three tabs work for most dealerships:\n\n- **Asked about price, no appointment**: outcome No appointment with reason Price. Next step: \"Sales manager calls back today with a reason to visit.\"\n- **Do-not-call request**: the BDC rule \"Honours a request to stop calling\" failed or partially passed. Next step: \"Mark the contact as do not call and check nobody else has a task to phone them.\" In the US, the FCC's rule requires a seller to honour a residential subscriber's do-not-call request within a reasonable time that may not exceed ten business days, and telephone solicitations may not be made before 8 a.m. or after 9 p.m. at the called party's local time (47 CFR 64.1200, read 10 December 2026). Check the equivalent rules where you sell.\n- **Low score**: score of the call under 60. Next step: \"Listen with the salesperson at the next one-to-one.\""
+    },
+    {
+      "h2": "Which answers should every salesperson give the same way?",
+      "md": "Scoring often shows that two salespeople answer the same question differently. Write the dealership's answer once, load it under **Learning Context → Questions and answers** for your web chat and WhatsApp assistant, and use the same wording on the phone:\n\n1. **Q:** Is the advertised price the final price? **A:** The price includes [preparation, a service and a new MOT or safety inspection]. [A documentation fee of [amount] is added / There are no extra fees.]\n2. **Q:** Why is your trade-in figure lower than the online valuation? **A:** Online figures are estimates before anyone has seen the car. Our buyer checks condition, service history and mileage, and explains the figure line by line.\n3. **Q:** Will your other branch sell me the same car for less? **A:** Prices are the same at every branch. The car can be moved for you to see it.\n4. **Q:** Do I need an appointment to see a car? **A:** You are welcome without one, but with an appointment the car is ready, cleaned and insured for a test drive when you arrive.\n5. **Q:** Can my partner drive it too? **A:** Yes. Each driver needs [their licence]. Tell us when you book.\n6. **Q:** Do you let people take a car home overnight? **A:** [Yes, for [24 hours] on approved new cars. / Not at the moment, but we can arrange a longer test drive.]\n7. **Q:** Can I buy without coming in? **A:** Yes. We send the documents [by email], take payment by [bank transfer], and deliver within [distance].\n\nThe full set for shoppers is in the [car dealership assistant starter](/templates/assistant-starter/car-dealership/)."
+    },
+    {
+      "h2": "How do calls get in, and what happens after a call is scored?",
+      "md": "Calls arrive in Voice QA from your showroom phone system through **Custom integration** (any phone system with an HTTP API), from salespeople's work mobiles through the **Android recorder** app, or by **Calls → Upload**, where recordings are matched to staff and the customer. Each customer's calls then show their Voice QA score on their CRM contact, beside the deal.\n\nTwo workflow templates do the follow-up:\n\n- **Call summary on the contact** runs **On call transcribed**: if the call is linked to a contact, **Summarize** writes an 80-word summary, **Extract** looks for a promised callback date, **Add a comment** puts the summary on the contact, and **Create task** sets a callback due that day. When a salesperson says \"I'll ring you Thursday with the figures\", Thursday's task exists before they put the phone down.\n- **Coaching after a low-scoring call** runs **On call evaluated**. Change its rule from \"Greeting\" to \"Asks for the appointment\", so a call under 60 or one that never asked creates \"Review the call with the agent\", due in 2 days, and notifies the sales manager.\n\nCoaching happens on the call itself: **Well done** and **To improve** notes go to the salesperson, who reads them under **My calls**; **Managers only** notes stay with managers."
+    },
+    {
+      "h2": "Which numbers should a sales manager read each week?",
+      "md": "- **Appointment rate on phone-ups**: **Reports → Progress**, \"How calls ended\".\n- **Why calls did not set an appointment**: the \"Why calls were not Appointment set\" chart.\n- **Who misses which rule**: **Reports → Overview**, \"Staff by rule\". One salesperson who never asks about a trade-in shows up at once.\n- **Weakest rules for the whole floor**: **Reports → Rules**, and the coaching panel \"Work on these first\".\n- **Salespeople scoring under 60**: the **Staff** list.\n- **Show rate**: compare appointments set here with test drives in **CRM → Deals**."
+    },
+    {
+      "h2": "What does a week of scored sales calls look like?",
+      "md": "An illustration for a dealership with five salespeople and two BDC agents, not real data.\n\n- **Monday**: 64 phone-ups and 120 BDC calls scored overnight. Phone-ups: 27 Appointment set, 3 Deposit taken, 14 Callback agreed, 20 No appointment.\n- **Monday 09:00**: \"Asked about price, no appointment\" holds 8 calls. In 6 of them the salesperson gave a figure and never invited the caller in. The manager calls back 4 of them by lunch.\n- **Tuesday**: \"Do-not-call request\" shows one BDC call where the customer asked twice not to be called and the agent carried on. The contact is marked, the agent gets a To improve note with the quote.\n- **Wednesday**: Staff by rule shows that two salespeople skip \"Captures the trade-in\" on most calls. The Thursday sales meeting practises it.\n- **Friday**: the call summary workflow has created 19 callback tasks from promises made on calls; 17 are done."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for inbound sales phone-ups (weighted, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Answers with dealership and own name",
+        "Opens with the dealership's name and the salesperson's first name",
+        "5"
+      ],
+      [
+        "Gets name and number early",
+        "Asks for the caller's name and a number in the first two minutes, in case the call drops",
+        "10"
+      ],
+      [
+        "Confirms the exact car",
+        "Identifies the car by stock number, registration or full spec and confirms it is available",
+        "15"
+      ],
+      [
+        "Asks what matters to the buyer",
+        "Asks at least one question about use, budget or must-have features",
+        "10"
+      ],
+      [
+        "Asks about a trade-in",
+        "Asks whether there is a car to part-exchange and notes year, model and mileage",
+        "10"
+      ],
+      [
+        "Keeps finance to published offers",
+        "Quotes only published finance offers with their terms; makes no promise about approval or a personal rate",
+        "15"
+      ],
+      [
+        "Asks for the appointment",
+        "Invites the caller in and offers two specific times",
+        "25"
+      ],
+      [
+        "Recaps and confirms",
+        "Repeats the car, the day, the time and who they will meet",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Our salespeople call from their mobiles. Can those calls be scored?",
+      "a": "Yes. Install the Android recorder app on the work phones, or upload recordings under Calls → Upload, where they are matched to the salesperson and the customer."
+    },
+    {
+      "q": "Can we score BDC calls differently from phone-ups?",
+      "a": "Use two departments, Sales and BDC, each with its own rules, outcome and Needs attention tabs. Within one department, rules can also be limited to Incoming or Outgoing calls."
+    },
+    {
+      "q": "Is a call about opening hours scored as a bad sales call?",
+      "a": "No. Put the sales rules in a category scored Only on calls it applies to. When the AI decides the category does not apply, its rules are left out of the score."
+    },
+    {
+      "q": "Can the scores go into the CRM?",
+      "a": "Each customer's calls show their Voice QA score on their contact in the CRM. Under Settings → Integrations, scored calls can also be posted as JSON to another system with Other webhooks."
+    },
+    {
+      "q": "Do the reports have to be in English?",
+      "a": "No. Choose the Report language under Processing; reports can be written in 30 languages, whatever language the calls were in."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/car-dealership-sales-calls/",
+    "/templates/assistant-starter/car-dealership/",
+    "/industries/car-dealerships/crm/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/best/call-center-qa-software/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200",
+      "title": "47 CFR 64.1200 Delivery restrictions - eCFR",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-staff-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*; voiceqa-departments.json nav.*: Departments; Scoring: Rules, Call data, Outcome, Needs attention, Processing; Settings: Excluded numbers, Integrations",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*: General on every call; Only on calls it applies to; What it covers; rule not applying left out of the score; rule type All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa.json rulesEditor.*: Weighted scoring; score out of 100",
+    "FE locales/en/voiceqa-departments.json outcome.*: name, What to ask of each call, One of a few choices, Counts as a success, When it is not a success; voiceqa-reports.json missed.*: Why calls were not <outcome>",
+    "FE locales/en/voiceqa-departments.json callData.*: Text, Yes or no, One of a list; workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: Needs attention tabs, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*, integrations.*: Score new calls, Transcribe new calls, Report language; Excluded numbers; Other webhooks",
+    "FEAT: reports in 30 languages",
+    "FEAT; FE locales/en/voiceqa-integration.json new.choices.*: Custom integration, Android recorder, Calls -> Upload matched to staff and client",
+    "FEAT 'CRM with AI': each CRM contact's calls show their Voice QA score",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, linked to contact, Summarize 80 words, Extract callbackDate, Add a comment, Create task due that day",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: On call evaluated, under 60 or failed Greeting, task Review the call with the agent due in 2 days, Notify",
+    "FE locales/en/voiceqa.json review.*, nav.myCalls: Well done, To improve, Managers only; My calls",
+    "FE locales/en/voiceqa-reports.json; voiceqa.json coaching.*: Progress How calls ended, Overview Staff by rule, Rules, Work on these first; Staff list Scoring under 60"
+  ],
+  "updated": "2026-12-10"
+}

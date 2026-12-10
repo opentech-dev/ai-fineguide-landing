@@ -1,0 +1,116 @@
+{
+  "set": "integrations",
+  "slug": "cursor-vs-code",
+  "lang": "en",
+  "title": "FineGuide MCP server in Cursor, VS Code and Windsurf",
+  "description": "Add FineGuide's MCP server to Cursor, VS Code with GitHub Copilot or Windsurf: build workflows, assistant actions and integrations against real data.",
+  "h1": "FineGuide in your code editor: Cursor, VS Code and other MCP clients",
+  "target_phrase": "fineguide mcp server cursor vs code",
+  "answer": "Add https://fineguide.ai/api/core/mcp as a remote MCP server in Cursor's mcp.json, in VS Code with MCP: Add Server, or in any editor that speaks MCP. The editor opens FineGuide in your browser to sign in. Tools that cannot sign in send an API key header. Your coding agent can then read real records, draft and test workflows, and add assistant actions.",
+  "takeaways": [
+    "Remote MCP over HTTP at https://fineguide.ai/api/core/mcp; browser sign-in, or an API key header for headless use.",
+    "By default 40 tools are listed; add ?tools=all to the address to list all 335 actions as separate tools.",
+    "A read-only API key gives a read-only connection.",
+    "Workflows can be drafted, tested on a real chat or record without acting, then published.",
+    "Coding agents can create an assistant's custom actions with secrets kept on the Secrets panel."
+  ],
+  "sections": [
+    {
+      "h2": "Why connect FineGuide to a code editor?",
+      "md": "Developers who build on FineGuide spend a lot of time checking what the data really looks like: which custom fields a deal type carries, what an assistant collected in a conversation, what a call record holds after Voice QA scored it. With the MCP server added to the editor, the coding agent asks FineGuide directly while it writes your integration, so field names and shapes come from your organization rather than from guesses.\n\nThree jobs come up most:\n\n- **Writing an integration against the REST API or webhooks**: the agent reads a few real contacts, deals or conversations through MCP, then writes the mapping code with the right fields.\n- **Building workflows**: FineGuide exposes a step guide that describes every workflow step type with its settings and an example. The agent reads it, creates the workflow as a draft, tests it and fixes what the test reports, before anyone publishes it.\n- **Giving an assistant new abilities**: the agent can add a custom action that calls your system during a conversation, with the request, inputs and description written for you."
+    },
+    {
+      "h2": "How do I add FineGuide in Cursor?",
+      "md": "Cursor reads MCP servers from `~/.cursor/mcp.json` for every project, or `.cursor/mcp.json` inside one project. A remote server needs only its URL:\n\n```json\n{\n  \"mcpServers\": {\n    \"FineGuide\": { \"url\": \"https://fineguide.ai/api/core/mcp\" }\n  }\n}\n```\n\nCursor's MCP documentation (read 10 December 2026) says remote Streamable HTTP servers support OAuth with the authorization code flow and PKCE, which is what FineGuide uses. When Cursor first connects, your browser opens the FineGuide card: pick the organization and whether changes are allowed. A project-level file is handy when a repository is the integration for one client organization."
+    },
+    {
+      "h2": "How do I add FineGuide in VS Code with GitHub Copilot?",
+      "md": "Run **MCP: Add Server** from the Command Palette, choose **HTTP (HTTP or Server-Sent Events)**, paste the address and give the server an ID such as FineGuide. VS Code's guide (read 10 December 2026) also describes the same from **Chat: Open Customizations → MCP Servers → Add Server**. In a workspace file the entry looks like this:\n\n```json\n{\n  \"servers\": {\n    \"FineGuide\": { \"type\": \"http\", \"url\": \"https://fineguide.ai/api/core/mcp\" }\n  }\n}\n```\n\nCopilot then picks FineGuide's tools when a request needs them, so you can ask in chat \"read the last three conversations of the Support assistant and show me what session variables were collected\" without naming the server. Windsurf and other editors that add a remote MCP server by URL connect the same way."
+    },
+    {
+      "h2": "What about scripts, CI jobs and agents that cannot sign in?",
+      "md": "Create a key under **Settings → API Keys** and send it with each request, either as `Authorization: Bearer <your API key>` (the form the AI connectors screen shows) or as `x-api-key`. In Cursor that is a `headers` object next to `url`; Cursor lets the value come from an environment variable, such as `\"Authorization\": \"Bearer ${env:FG_API_KEY}\"`, which keeps the key out of the repository.\n\nKeys act as the person who created them, in that organization. A key set to **Read only** on the API Keys page makes a read-only MCP connection: the agent sees only reading actions. That is a good default for a CI job that generates reports or checks data, with a full-access key reserved for the person building."
+    },
+    {
+      "h2": "How many tools will my editor list?",
+      "md": "Some editors handle long tool lists poorly, so FineGuide lists 40 tools by default: the 38 actions used most (records, deals, tasks, contacts, assistants, conversations, inbox threads, workflow runs, scored calls) plus a search tool, which finds any action by what it does, and a run tool, which runs it by name with its arguments. Behind them sit 335 actions for an organization member: 211 CRM, 41 assistants, 26 workflows, 26 Voice QA, 16 inbox, 12 usage and billing.\n\nIf your editor copes with more, append `?tools=all` to the address (`https://fineguide.ai/api/core/mcp?tools=all`) and every action becomes its own tool with its own schema."
+    },
+    {
+      "h2": "Drafting and testing a workflow from the editor",
+      "md": "A worked example: \"when a chat is resolved and the customer asked for a quote, create a task for sales\". The agent reads the step guide, creates the workflow (it is saved as a draft and runs nothing), and runs a test against a real conversation. FineGuide's test does not act: no record changes, no email, no notification and no request to another system; each step lists what it would have done. The agent adjusts the classify categories or the task fields until the test reads right, and saves the case as a test so it can be run again after later edits. A person then turns the workflow on in the app or asks the agent to publish it."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the FineGuide MCP server work with Cursor?",
+      "a": "Yes. Add the address as a remote server in ~/.cursor/mcp.json or .cursor/mcp.json and sign in in the browser when Cursor asks."
+    },
+    {
+      "q": "VS Code doesn't open a sign-in window. What now?",
+      "a": "Send an API key instead: add a headers entry with Authorization: Bearer and a key from Settings → API Keys, or use x-api-key."
+    },
+    {
+      "q": "Why does my editor show only about 40 FineGuide tools?",
+      "a": "That is the default short list. Two of the tools search for and run any of the 335 actions; add ?tools=all to the address to list each one separately."
+    },
+    {
+      "q": "Can a coding agent delete my CRM data?",
+      "a": "Only if your own role may delete it and the connection allows changes. Use a read-only API key, or leave Allow changes off at sign-in, for a connection that only reads."
+    },
+    {
+      "q": "Does the MCP server need a separate FineGuide account for developers?",
+      "a": "No. Each connection acts as the person who signed in or created the key, in one organization, with their permissions."
+    }
+  ],
+  "related": [
+    "/mcp/",
+    "/automations/",
+    "/blog/fineguide-mcp-server/",
+    "/blog/mcp-what-you-can-do/",
+    "/integrations/chatgpt/",
+    "/integrations/claude/",
+    "/integrations/api-actions/"
+  ],
+  "sources": [
+    {
+      "url": "https://cursor.com/docs/context/mcp",
+      "title": "Cursor docs: Model Context Protocol (MCP)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://code.visualstudio.com/docs/copilot/customization/mcp-servers",
+      "title": "VS Code docs: Add and use MCP servers in VS Code",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://code.visualstudio.com/docs/agents/reference/mcp-configuration",
+      "title": "VS Code docs: MCP configuration reference",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "title": "Model Context Protocol: Introduction",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/mcp-connect.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/settings/api/mcp.ts:12-17 (address = API base + /mcp; production https://fineguide.ai/api/core/mcp); answers-2026-12-10.md Question 3 (live curl check: 401 + OAuth metadata at that address)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/settings.json:19-63 (Settings → AI connectors: Connect an AI app (MCP), Server address, steps, Connected apps, Read & change / Read only, Disconnect: \"It loses access at once\")",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/settings/SettingsLayout.tsx:87 (AI connectors item in Settings)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/app-pages.json:70-96 (consent card: \"{app} wants to connect to FineGuide\", Signed in as, Organization, Allow changes on/off texts, acts as you, Deny / Allow, requests valid 15 minutes, own window)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/mcp-server/mcp-oauth.service.ts:325-336,396-417 (organization picker = organizations the person owns or belongs to; approval binds one organization)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/mcp-server/mcp-principal.service.ts:1-7,47-56,83,93 (acts as the person; Bearer or x-api-key; read-only when write not granted or key is READ)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/mcp-server/mcp-tools.ts:34-43 (only actions the person's module access allows; read-only lists read actions only)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/mcp-server/mcp-catalog.generated.ts (545 entries, 210 platformAdmin; 335 for organization members: crm 211, agents 41, workflows 26, voiceqa 26, inbox 16, billing 12, other 3; 183 read / 121 change / 31 destructive) — counted 2026-12-10",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/mcp-server/mcp-core-tools.ts:1-51 (default list: 38 most-used actions + fineguide_search_actions + fineguide_run_action)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/mcp-server/mcp-server.controller.ts:42-66 (POST /mcp, ?tools=all lists every action)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/settings.json:37-41 (editors step: \"add a remote MCP server with this address; they open FineGuide in your browser to sign in.\"; apps without sign-in send the header)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/settings/ai-connectors/AiConnectorsPage.tsx:58-59 (header shown: Authorization: Bearer <your API key>)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/settings.json:228-246 (API Keys page; Full access / Read only)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/mcp-server/mcp-catalog.generated.ts: workflows_get_step_guide, workflows_create_workflow (\"Creates a workflow as a draft: nothing runs until it is turned on\"), workflows_test_workflow (\"Tests a workflow on a real chat, call, email thread or record without acting on it ...\"), workflows_save_test, workflows_run_test, workflows_publish_changes, agents_create_custom_action, agents_list_collected_values"
+  ],
+  "updated": "2026-12-10"
+}

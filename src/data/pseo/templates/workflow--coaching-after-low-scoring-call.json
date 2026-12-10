@@ -1,0 +1,119 @@
+{
+  "set": "templates",
+  "slug": "workflow/coaching-after-low-scoring-call",
+  "lang": "en",
+  "title": "Coaching After a Low-Scoring Call: Workflow Template",
+  "description": "A FineGuide workflow for Voice QA: a call under 60 or one that fails a key rule creates a review task for the QA lead, due in 2 days, with the conclusion.",
+  "h1": "Coaching after a low-scoring call: a Voice QA workflow template",
+  "target_phrase": "call coaching workflow template",
+  "answer": "Coaching after a low-scoring call is a FineGuide workflow template for Voice QA. When a call is scored under 60 out of 100, or fails the rule named \"Greeting\", it creates a task to review the call with the agent, due in two days. The task holds the score, the date, the evaluation's conclusion and the rules not passed. The QA lead is notified with a link to the task.",
+  "takeaways": [
+    "Starts on \"On call evaluated\", once per call, in departments that score new calls automatically.",
+    "One If / else with two rules joined by \"any\": a score threshold and one named rule.",
+    "The task notes carry the evaluation's conclusion, so the coach starts the conversation prepared.",
+    "Change three things: the rule name, the threshold of 60, and the account owner as QA lead."
+  ],
+  "sections": [
+    {
+      "h2": "What is in the coaching workflow?",
+      "md": "A single decision and two actions. This is the full template, including the rule it checks and the wording of the task and the notification.\n\n```text\nCoaching after a low-scoring call                  Workflows → Templates\nNeeds: Workflows and Voice QA\n\nWHEN  On call evaluated\n      In these departments: none picked = every department\n      Also when somebody processes a call by hand: off\n      (fires only in departments that score new calls automatically)\n\n1. If / else  \"Scored under 60, or failed the rule?\"\n   Match: any of\n     evaluation score  is less than  60\n     failed rule names  contain  \"Greeting\"\n   ├─ Yes, review it\n   │    Create task  \"Review the call with the agent\"\n   │      Task:  Review the call with {{call.agent.name}}\n   │      Notes: Scored {{evaluation.score}} out of 100 on {{call.recordedAt}}.\n   │             {{evaluation.conclusion}}\n   │             Rules not passed: {{evaluation.failedRuleNames}}\n   │      Or a person from the run: the account owner\n   │      Due:   2 days after\n   │\n   │    Notify  \"Tell the QA lead\"\n   │      Person from the run: the account owner\n   │      What it says: A call with {{call.agent.name}} scored\n   │        {{evaluation.score}}. Review it with them in the next 2 days.\n   │      Links to: the task just made\n   └─ No → nothing\n\nNotes on the canvas (\"Before you turn it on\")\n  • Change \"Greeting\" to the scoring rule you care about, and 60 to your threshold.\n  • The task goes to the account owner. Change it to your QA lead.\n  • Calls are scored only in departments with automatic evaluation on;\n    the trigger warns when none has it.\n```"
+    },
+    {
+      "h2": "Why check a rule as well as the score?",
+      "md": "A score out of 100 averages everything. An agent can greet poorly, skip the identity check and still land on 72 because the rest of the call went well. If one rule matters more than the total, you want to hear about every miss, not only the low totals.\n\nThat is why the condition uses **any**: the run goes down **Yes, review it** when the score is under 60 **or** when the list of rules the call did not pass contains \"Greeting\". The rule is named the way people know it, by its name in the department's Scoring → Rules. If your department has no rule called Greeting, that half never matches and the score alone still works, so the template is safe to try before you rename it.\n\nPick the rule that costs you most when it is missed. For a sales line it may be *Asks for the booking*; for a support line, *Confirms the problem is solved before ending the call*."
+    },
+    {
+      "h2": "What does the QA lead get?",
+      "md": "A task on their board titled *Review the call with [agent name]*, due two days after the call was scored. The notes say *Scored 48 out of 100 on [date]*, then the evaluation's conclusion, the short paragraph Voice QA writes about how the call went, and the names of every rule that was not passed. With that, a coaching session starts from facts rather than from memory.\n\nAt the same time, **Notify** puts *A call with [agent] scored 48. Review it with them in the next 2 days.* in their bell, with a link to the task, and emails it unless they switched workflow emails off.\n\nFrom the task, the QA lead opens the call in Voice QA: transcript, recording, Pass, Partial or Fail on each rule with quotes, and suggestions. There they can write a coaching review with **Well done** and **To improve** notes, which the agent reads under **My calls**."
+    },
+    {
+      "h2": "What must be set up in Voice QA first?",
+      "md": "The trigger only hears about calls that were scored. In Voice QA → Departments → your department → Scoring → **Processing**, turn on **Score new calls**; the trigger shows a warning when no department has it on. The department also needs rules under Scoring → Rules, since a call is scored against them.\n\nUse **In these departments** on the trigger when different teams need different coaches: start the template twice, one copy per department, each with its own QA lead and threshold. The option **Also when somebody processes a call by hand** stays off by default, so pressing Evaluate on an old call to look at it does not create a coaching task weeks later."
+    },
+    {
+      "h2": "An example: a holiday sales desk",
+      "md": "As an illustration, imagine a tour operator with eight agents taking calls about package holidays. The sales manager scores every call in a \"Holiday sales\" department with a weighted scorecard and cares most about one rule: *Asks for the booking*.\n\nShe changes \"Greeting\" to \"Asks for the booking\" and keeps the threshold at 60. On Tuesday an agent has a long, friendly call about a Crete holiday that scores 74 but never asks the caller to book. The rule failed, so the manager gets a review task due Thursday with the conclusion: *the agent answered every question about hotels and flights but did not offer to hold the price or book*. A second agent rushes a call and scores 51; another task. Calls that scored 80 and asked for the booking create nothing. Over a month, the Staff list's *Scoring under 60* tab shrinks as the reviews take effect."
+    },
+    {
+      "h2": "How do you adapt it for other teams?",
+      "md": "- **A car service centre.** Service advisors take booking calls. Set the rule to *Confirms registration and mileage* and the threshold to 65. Assign the task to the workshop manager, and add Link to contact so the review task sits on the customer's record too.\n- **An insurance claims line.** Use the rule *Takes the policy number* and keep 60. Claims calls can be emotional; add a third condition to the If / else, *satisfaction* below a level you choose, so calls where the caller left upset are reviewed even with a decent score.\n- **A letting agency.** Negotiators answer enquiries about flats. Use *Offers a viewing time*, set Due to 1 day because tenants decide fast, and send the notification to both the branch manager and the negotiator: pick the manager under Tell and add the agent as the person from the run.\n\nTo coach on several rules at once, keep one workflow and add a rule per behaviour to the If / else; the task notes already list every rule the call did not pass."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Turn on automatic scoring",
+      "text": "In Voice QA → Departments → your department → Scoring → Processing, make sure Score new calls is on and the department has rules."
+    },
+    {
+      "name": "Start from the template",
+      "text": "In Workflows → Templates press Use this template on \"Coaching after a low-scoring call\".",
+      "screen": "media/screens/workflow-templates.png"
+    },
+    {
+      "name": "Set the rule and threshold",
+      "text": "Open \"Scored under 60, or failed the rule?\" and replace Greeting with your rule's exact name and 60 with your threshold."
+    },
+    {
+      "name": "Pick the QA lead",
+      "text": "In \"Review the call with the agent\" and \"Tell the QA lead\", replace the account owner with your QA lead or team leader."
+    },
+    {
+      "name": "Test on a scored call",
+      "text": "Open Tests and pick an evaluated call. Change the score value to try a pass and a fail. Nothing is written.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    },
+    {
+      "name": "Publish and turn it on",
+      "text": "Press Publish and set the status to Active. New scored calls start it from then on."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can it check more than one rule?",
+      "a": "Yes. Add more rules to the If / else, each \"failed rule names contain [rule]\". With match set to any, failing one of them is enough."
+    },
+    {
+      "q": "Will a call that is scored again create a second task?",
+      "a": "No. The trigger starts once per call, however often the call is processed. A call somebody re-evaluates by hand starts it only when Also when somebody processes a call by hand is switched on."
+    },
+    {
+      "q": "Will the agent see the task?",
+      "a": "Only if you assign it to them. The template gives it to the QA lead. The agent sees the coaching review you write on the call, under My calls."
+    },
+    {
+      "q": "What threshold should we use?",
+      "a": "60 is the starting point because it matches the Staff list's Scoring under 60 tab. After a few weeks, set it just below your team's average so the reviews focus on the weakest calls."
+    },
+    {
+      "q": "Where do I see all open coaching reviews?",
+      "a": "In CRM → Tasks, on the board the tasks land on. Each is titled Review the call with [agent], so searching for \"Review the call\" lists them, with their due dates."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/blog/call-center-qa-checklist/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/templates/voice-qa-scorecard/dental-reception-calls/",
+    "/call-center/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/workflow-templates.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/templates/coaching-after-low-scoring-call.template.ts (origin/main, v4): name, description, sticky notes, trigger VOICE_CALL_EVALUATED, requiresModules workflows+voiceqa, condition match any (score lt 60, failedRuleNames contains Greeting; a rule the department lacks never matches), create_task title/notes/owner/due 2 days, notify text with task link",
+    "FE apps/ai-workspace/src/modules/workflows/elements/defs/triggers.ts: VOICE_CALL_EVALUATED fields DEPARTMENT_FILTER and ALSO_MANUAL (off by default)",
+    "FE locales/en/workflows-elements.json triggers.callEvaluated.*, shared.departmentFilter, shared.alsoManual; FE workflows-help.json manual.triggers.voiceCallEvaluated.*: once per call, only departments scored automatically, gives score, satisfaction, conclusion, every rule",
+    "FE locales/en/voiceqa-departments.json processing.* Score new calls; nav Scoring → Rules / Processing",
+    "FEAT / voiceqa.json coaching.*, review.*: Pass / Partial / Fail with quotes, suggestions, coaching review Well done / To improve, agent reads it under My calls; Staff list Scoring under 60",
+    "FE locales/en/workflows-elements.json createTask.relatedTo Link to contact, notify.person / personRef; triggers.callEvaluated.description starts once per call however often processed",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json templates.intro, templates.card.use / turnOn / turnOnHint: Use this template makes a draft that is off until turned on; Turn it on for ready templates",
+    "FE locales/en/workflows-help.json sections.templates.body.list: draft is the only copy, notes on the canvas say what to change, account owner stands in where a person is needed, templates listed only where the product exists",
+    "FE locales/en/workflows-builder-tools.json status.*: Draft / Active / Paused; more.settings: Settings (Description, Time zone, Steps per run)",
+    "FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.header.publish, builder.header.saveEnable",
+    "FE locales/en/workflows-tests.json editor.run.button Run test, editor.values.change Change values, editor.save.saveTest; FE locales/en/workflows-help.json sections.testing.*: a test writes nothing"
+  ],
+  "updated": "2026-12-10"
+}

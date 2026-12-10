@@ -1,0 +1,155 @@
+{
+  "set": "industries",
+  "slug": "fitness-studios/crm",
+  "lang": "en",
+  "title": "CRM for Gyms and Fitness Studios: Trials to Members",
+  "description": "A CRM for gyms and studios: a trial-to-member pipeline, deal types for memberships and PT, lost reasons, chat leads from Instagram and WhatsApp.",
+  "h1": "CRM for gyms and fitness studios",
+  "target_phrase": "crm for gyms",
+  "answer": "A CRM for a gym or fitness studio follows each prospect from first message through trial class to membership, and records why people say no or leave. In FineGuide, Instagram, WhatsApp and website chats create contacts with goal and experience filled in, deals move from Enquiry to Joined with deal types for memberships, PT and corporate plans, and workflows follow up trials and new members.",
+  "takeaways": [
+    "A New members pipeline from Enquiry through Trial attended to Joined.",
+    "Deal types for memberships, personal training, class packs and corporate wellness.",
+    "Goal, experience and interests from chats become contact fields.",
+    "Workflows send a trial thank-you on WhatsApp, chase stale deals and schedule induction tasks.",
+    "Trial follow-up calls are scored with a Joined outcome and its reasons."
+  ],
+  "sections": [
+    {
+      "h2": "What does a club manager need to know that the booking system does not show?",
+      "md": "A booking system knows who came to which class. It rarely knows how a person became a member, who talked them into a trial, or why they left. Those are the questions a club manager or studio owner asks every week:\n\n- \"How many people booked a free trial last month, and how many joined?\"\n- \"Who followed up the couple who toured the gym on Saturday?\"\n- \"Which trial visitors haven't heard from us in five days?\"\n- \"Are Instagram enquiries worth more than walk-ins?\"\n- \"How many PT packages did we sell, and who sold them?\"\n- \"Why did the people who tried us and didn't join say no? Price? Location?\"\n- \"Which members left in the last three months, and for what reason?\"\n- \"Did the company that asked about staff memberships get a proposal?\"\n- \"Did new members get their induction and a two-week check-in?\"\n- \"Is anyone calling former members back, and are those calls any good?\"\n\nA CRM answers these when every enquiry, trial, sale and leaving reason sits on a contact, with the chats and calls beside it. Your booking and billing systems keep doing what they do; the CRM keeps the sales and retention story."
+    },
+    {
+      "h2": "How should a club set up pipelines, deal types and reasons?",
+      "md": "**Pipeline.** In **CRM → Deals**, create \"New members\" with stages Enquiry, Trial booked, Trial attended, Offer made, Joined (Won), Lost. Give each a **Probability %**: an enquiry is unlikely to join, a visitor who attended and got an offer is likely to. A second pipeline \"Corporate\" for company memberships can use Needs call, Proposal sent, Pilot, Signed.\n\n**Deal types** (**CRM → Settings → Deal types**) set the fields each sale asks for:\n\n- **Membership**: plan, minimum term, start date, home club\n- **Personal training**: number of sessions, trainer, goal\n- **Corporate wellness**: company, number of staff, contract length\n- **Class pack**: number of classes, expiry date\n\nA field on a deal type is asked for only on that type, so a class pack never asks for a minimum term.\n\n**Lost reasons** (**CRM → Settings → Lost reasons**), offered every time a deal is closed as lost: Price, Location or travel, Joined another club, Did not attend trial, Timetable does not suit, Not ready yet, Stopped replying. **Won reasons**: Trial class, Friend referral, Price offer, Instructor, Location. **Lead sources**: Instagram, WhatsApp, Website chat, Walk-in, Referral, Corporate, Event.\n\n**Former members.** When a member leaves, tag the contact \"Former member\" and keep the leaving reason in a custom field, so retention work can start from the CRM."
+    },
+    {
+      "h2": "How do chats on Instagram, WhatsApp and the website fill the CRM?",
+      "md": "When the club's assistant collects a lead on the website chat, WhatsApp or Instagram, the contact is found or created by email and then by phone, the collected values are written on it and the conversation is linked. A conversation that showed interest also gets a follow-up task due in 24 hours.\n\nCreate these session variables on the assistant, then press **Sync assistant variables** in **CRM → Settings → Custom fields** so they become contact fields, and pick **Show on card** for the first two:\n\n| Name | Type | What to look for |\n|---|---|---|\n| fitness_goal | One of a list | Lose weight, Get stronger, Train for an event, Recover from injury, Social, Other |\n| experience | One of a list | New to exercise, Returning after a break, Trains regularly |\n| interested_in | Several from a list | Gym floor, Group classes, Personal training, Swimming, Kids' classes |\n| trial_requested | Yes or no | The person asks for a trial, a free class or a tour |\n| current_club | Text | Another gym or studio they say they belong to now |\n\nA sales consultant opening the contact sees \"Get stronger, returning after a break, interested in PT\" before the first call, and opens with the right offer. **CRM → Duplicates** catches the visitor who wrote on Instagram and then on WhatsApp."
+    },
+    {
+      "h2": "Which workflows turn trials into members and keep new members coming?",
+      "md": "Start from real templates in **Workflows → Templates**:\n\n- **Follow up a new contact** (ready to turn on): a contact with a phone number gets a follow-up task for its owner, due tomorrow.\n- **Stale deals, weekday mornings**: at 9:00 on weekdays, deals that have sat in their stage more than 7 days with no open task get a follow-up task; the manager is told how many. For Trial attended, change 7 to 2: the decision is made within days of the trial.\n- **Deal won**: when a deal becomes WON, three tasks for the owner, due tomorrow, in 3 days and in 14 days, and a welcome email to the contact. For a club, rename them \"Book the induction\", \"First-week check: did they come back?\" and \"Two-week programme review\". Point its billing step at your membership system through an HTTP request with a saved secret, or remove it.\n- **After a chat is resolved**: each resolved chat is sorted into Answered, Needs follow-up or Complaint; a complaint tags the contact and creates a task due today.\n\nBuilt from scratch, after a trial:\n\n- **On a record changing** (Which record: A deal; Which field: stage; Only when it becomes: Trial attended)\n- → **Wait** 1 day → **Send WhatsApp template** (From: the club assistant; Template: your approved \"trial_thank_you\" with the offer; To: empty for the deal's contact)\n- → **Create task** \"Call about the trial\" (Due: in 2 days; Type of task: Call; Link to deal)\n\nTest each from **Tests** on a real deal; a test writes and sends nothing."
+    },
+    {
+      "h2": "May a club send offers to former members?",
+      "md": "It depends on how you got their details and where you are. In the UK, regulation 22(3) of the Privacy and Electronic Communications (EC Directive) Regulations 2003 allows a business to send direct marketing by electronic mail where it obtained the recipient's contact details in the course of the sale or negotiations for the sale of a product or service to that recipient, the marketing is about its own similar products and services only, and the recipient was given a simple means of refusing, free of charge except for the cost of sending the refusal, when the details were collected and in every later message (legislation.gov.uk, read 10 December 2026). Calls made by an automated system follow separate rules, covered in the [gym member win-back call script](/templates/call-script/gym-member-win-back/).\n\nIn the CRM, that means: keep a tag such as \"No marketing\" on anyone who refused, filter it out when a workflow uses **Find records** for a win-back email, and include a one-line way to opt out in every **Send email** step. Check the rules for your own country before sending."
+    },
+    {
+      "h2": "What should the assistant tell prospects about joining?",
+      "md": "The joining process is the same for everyone, so the assistant can answer it. Load these under **Learning Context → Questions and answers**:\n\n1. **Q:** How do I join? **A:** Online at [link] in about [5] minutes, or at reception with a bank card. Your access [app / card] works [straight away].\n2. **Q:** Is there a joining fee? **A:** [No joining fee this month. / A one-off joining fee of [amount] covers your induction and programme.]\n3. **Q:** What's included in the induction? **A:** A [45-minute] session with a coach: a tour, how to use the equipment safely, and a first programme for your goal.\n4. **Q:** Can I join just for the summer? **A:** [Yes, on our [3-month] plan, or pay monthly with [one month's] notice after the minimum term.]\n5. **Q:** Do you match other gyms' prices? **A:** Our prices are on [link]. A membership advisor can talk you through the plans that fit what you want to do.\n6. **Q:** Is there a student or off-peak plan? **A:** [Yes: off-peak gives access [before 16:00 on weekdays and all weekend]; student plans need a valid student card.]\n\nPrice questions beyond the published plans, and any request for a deal, go to a membership advisor through **Your own reasons** on the **Human Handoff** page."
+    },
+    {
+      "h2": "How should trial follow-up calls be scored?",
+      "md": "The call two days after a trial turns a visitor into a member, or not. If your consultants' calls are recorded, score them in **Voice QA → Departments → the department → Scoring → Rules**: a category \"Trial follow-up calls\", \"What it covers\": \"an outgoing call to someone who attended a trial class or tour in the last few days\", scored **Only on calls it applies to**, with **Weighted Scoring**.\n\nAdd an **Outcome** \"Joined\" (Yes or No) with reasons when not: Price, Location, Timetable, Joined elsewhere, Wants to think. **Call data**: \"Plan discussed\" (One of a list: Monthly, Annual, Off-peak, Class pack, PT) and \"Objection\" (Text). Then **Reports → Progress** shows \"Why calls were not Joined\", which you can compare with the lost reasons on the deals."
+    },
+    {
+      "h2": "Which CRM numbers should a club owner watch?",
+      "md": "On **CRM → Dashboard**:\n\n- **Won revenue** and **Open pipeline**, with the **Weighted forecast** from stage probabilities.\n- **Win rate**: trials and enquiries that joined. Read it per lead source.\n- **Avg. days to win**: enquiry to joining. A club that takes 12 days loses people to the one that takes 3.\n- **New deals by source**: Instagram, WhatsApp, walk-ins and referrals side by side.\n- **Why deals were lost**: a rising \"Did not attend trial\" points at trial reminders; \"Price\" at the offer.\n- **Deals needing attention**: the consultant's list each morning.\n\nFor retention, count contacts tagged \"Former member\" by leaving reason in **CRM → Contacts**, and watch the \"First-week check\" tasks: a new member who did not come back in week one is the one to call."
+    },
+    {
+      "h2": "What does a week of trials look like in the CRM? An example",
+      "md": "An illustration for a single-site gym with a studio, not real data:\n\n- **Monday**: 31 new contacts from the weekend: 14 from Instagram messages, 11 from WhatsApp, 6 from the website chat, each with a goal and experience level. 19 asked for a trial; the consultants book them as tasks with deadlines, which appear in their Google Calendars.\n- **Wednesday**: 12 trials attended. Each deal moves to Trial attended; the next day the workflow sends the thank-you template, and a call task is due on Friday.\n- **Thursday 09:00**: the stale deals workflow finds 5 Enquiry deals with nothing open for 2 days and gives each owner a follow-up task.\n- **Friday**: 7 deals marked Won. The Deal won workflow creates induction, first-week and two-week tasks for each new member. 3 deals close as lost: two for Price, one Joined another club.\n- **Month end**: the dashboard shows Instagram brings the most enquiries, but referrals have the highest win rate; the owner starts a bring-a-friend week."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for trial follow-up calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Asks about the trial",
+        "Asks how the class or session went and what they enjoyed",
+        "15"
+      ],
+      [
+        "Links the plan to their goal",
+        "Connects a specific plan, class or trainer to the goal the person gave",
+        "25"
+      ],
+      [
+        "States prices as published",
+        "Any price, joining fee or offer matches the published plans",
+        "20"
+      ],
+      [
+        "Handles the main objection",
+        "Answers the stated concern with a fact, such as off-peak times or a freeze option",
+        "20"
+      ],
+      [
+        "Asks for the decision",
+        "Offers to set up the membership now or agrees a date to decide",
+        "15"
+      ],
+      [
+        "Accepts a no politely",
+        "If they decline, thanks them and asks if they want to hear about future offers",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "How does the CRM work with our booking and billing systems?",
+      "a": "It works beside them. Your booking and billing systems keep running classes and payments, and the CRM keeps enquiries, trials, sales, tasks, chats and calls, and a workflow's HTTP request can send a won deal to your membership system."
+    },
+    {
+      "q": "Can we see which channel brings members who join?",
+      "a": "Yes. Set the lead source on each deal; the dashboard shows new deals by source, and the win rate per source shows which channel converts."
+    },
+    {
+      "q": "Can personal trainers see their own tasks in their calendar?",
+      "a": "Tasks with a deadline sync both ways with Google Calendar, so inductions and trial calls appear in each trainer's calendar."
+    },
+    {
+      "q": "Can we import our current members?",
+      "a": "Yes. Contacts, companies and deals can be imported and exported, and duplicates are flagged."
+    },
+    {
+      "q": "How do we know why people left?",
+      "a": "Keep the leaving reason in a contact custom field when a member leaves, or collect it in the chat as a session variable and sync it. Then filter former members by reason."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/fitness-studios/whatsapp-assistant/",
+    "/templates/assistant-starter/fitness-studio/",
+    "/templates/call-script/gym-member-win-back/",
+    "/templates/workflow/deal-won/",
+    "/templates/workflow/new-contact-follow-up/",
+    "/instagram-ai-chatbot/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/22",
+      "title": "The Privacy and Electronic Communications (EC Directive) Regulations 2003, regulation 22 - legislation.gov.uk",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-dashboard.png",
+    "media/screens/crm-contacts-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm-pipelines.json: several pipelines, own stages, Probability %",
+    "FE locales/en/crm-settings.json dealTypes.hint, typeFields.*: fields only on that deal type; lostReasons.*, wonReasons.*, leadSources.*",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked, follow-up task due in 24 hours on interest",
+    "FE locales/en/agents-variables.json: One of a list, Several from a list, Yes or no, Text; lowercase_with_underscores",
+    "FE locales/en/crm-settings.json customFields.sync.*: Sync assistant variables; Show on card (BRIEF 4.7)",
+    "FEAT 'CRM with AI': duplicates, tags, import/export, Google Calendar two-way sync of tasks with a deadline, timelines with chats and calls",
+    "API modules/workflow/templates/new-contact-follow-up.template.ts: ready; phone number rule; task due tomorrow",
+    "API modules/workflow/templates/stale-deals-weekday-mornings.template.ts: 09:00 weekdays, >7 days, no open task, task due tomorrow, tell manager count",
+    "API modules/workflow/templates/deal-won.template.ts: WON, HTTP request with secret, tasks tomorrow / 3 days / 14 days, welcome email",
+    "API modules/workflow/templates/after-chat-resolved.template.ts: Answered / Needs follow-up / Complaint; complaint tags contact and task due today",
+    "FE locales/en/workflows-elements.json: On a record changing (A deal, Which field, Only when it becomes), Wait, Send WhatsApp template (From, Template, To), Create task, Find records, Send email; API templates stickyNotes tests write/send nothing",
+    "FE locales/en/agents.json handoff.*: Your own reasons",
+    "FE locales/en/voiceqa-departments.json category.*, outcome.*, callData.*; voiceqa-reports.json Progress, Why calls were not",
+    "screen crm-dashboard.png: Won revenue, Open pipeline, Weighted forecast, Win rate, Avg. days to win, New deals by source, Why deals were lost, Deals needing attention",
+    "FE modules/agents/apps/types.ts: Instagram, WhatsApp channels"
+  ],
+  "updated": "2026-12-10"
+}
