@@ -206,6 +206,13 @@ const jsonLd = {
   publisher: { '@id': `${SITE}/#org` },
 };
 const h2 = 'text-3xl md:text-4xl font-semibold tracking-tight leading-tight text-[var(--color-foreground)]';
+// Usage, from the production database (read only; our own and test accounts left out), as the owner approved it on
+// 2026-12-10. Linked from outside as https://fineguide.ai/facts/#in-numbers: keep the id.
+const USAGE = {
+  en: { label: 'In use', text: 'As of December 9, 2026: in the previous 30 days, FineGuide AI assistants handled 1,461 chats and 86 phone calls with about 1,400 people, for 20 businesses.' },
+  ro: { label: 'În folosire', text: 'La 9 decembrie 2026: în ultimele 30 de zile, asistenții AI FineGuide au purtat 1.461 de conversații prin chat și 86 de apeluri telefonice cu aproximativ 1.400 de persoane, pentru 20 de companii.' },
+  ru: { label: 'В работе', text: 'На 9 декабря 2026 г.: за предыдущие 30 дней ИИ-ассистенты FineGuide провели 1 461 чат и 86 телефонных звонков примерно с 1 400 людьми для 20 компаний.' },
+}[lang];
 ---
 
 <Layout title={C.title} description={C.description} lang={lang} jsonLd={jsonLd}>
@@ -218,6 +225,10 @@ const h2 = 'text-3xl md:text-4xl font-semibold tracking-tight leading-tight text
           {C.h1}<span class="text-[var(--color-primary)]">{C.h1Accent}</span>
         </h1>
         <p class="mt-8 max-w-4xl text-lg md:text-xl text-[var(--color-foreground)] leading-relaxed text-pretty">{C.lead}</p>
+        <div id="in-numbers" class="scroll-mt-24 mt-10 max-w-4xl rounded-xl border border-[var(--color-border)] band-tint px-6 py-6 md:px-8 md:py-7">
+          <p class="eyebrow mb-3">{USAGE.label}</p>
+          <p class="text-lg md:text-xl text-[var(--color-foreground)] leading-relaxed text-pretty">{USAGE.text}</p>
+        </div>
       </div>
     </section>
 
