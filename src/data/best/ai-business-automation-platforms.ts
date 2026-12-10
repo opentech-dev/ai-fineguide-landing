@@ -45,9 +45,9 @@ const guide: BestGuide = {
       id: 'zapier',
       compare: 'zapier-make',
       bestFor: {
-        en: 'Teams whose work spans many apps and who want AI agents and automations that connect 9,000+ of them, beside the CRM and chat tools they already use.',
-        ro: 'Echipele care lucrează în multe aplicații și vor agenți AI și automatizări care leagă peste 9.000 de aplicații, alături de CRM-ul și chatul pe care le folosesc deja.',
-        ru: 'Командам, чья работа идёт во множестве приложений: ИИ-агенты и автоматизации, которые связывают 9000+ сервисов, рядом с уже используемыми CRM и чатом.',
+        en: 'Teams whose work spans many apps and who want AI agents and automations that connect 10,000+ of them, beside the CRM and chat tools they already use.',
+        ro: 'Echipele care lucrează în multe aplicații și vor agenți AI și automatizări care leagă peste 10.000 de aplicații, alături de CRM-ul și chatul pe care le folosesc deja.',
+        ru: 'Командам, чья работа идёт во множестве приложений: ИИ-агенты и автоматизации, которые связывают 10 000+ сервисов, рядом с уже используемыми CRM и чатом.',
       },
     },
     {
