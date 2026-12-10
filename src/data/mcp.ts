@@ -1,11 +1,11 @@
 // The MCP page (/mcp/, /ro/mcp/, /ru/mcp/): connect ChatGPT, Claude, Cursor, VS Code or any MCP client to a
 // Fineguide workspace. Every fact here is the server's (ai-backoffice-api apps/backoffice-api/src/modules/mcp-server):
 // the address, the sign-in, the tools listed by default (mcp-core-tools.ts) and the action counts by area
-// (mcp-catalog.generated.ts, 312 actions). Kept out of the shared i18n files so the page can change on its own.
+// (mcp-catalog.generated.ts, 335 actions). Kept out of the shared i18n files so the page can change on its own.
 import type { Lang } from '../i18n/utils';
 
 export const MCP_ENDPOINT = 'https://fineguide.ai/api/core/mcp';
-export const MCP_TOTAL_ACTIONS = 312;
+export const MCP_TOTAL_ACTIONS = 335;
 
 /** The label the navigation and the footer use for this page. */
 export const MCP_NAV_LABEL: Record<Lang, string> = {
@@ -81,10 +81,10 @@ export const MCP_TOOL_GROUPS: Array<{ key: string; tools: Array<[name: string, k
   { key: 'voiceqa', tools: [['voiceqa_list_calls', 'read'], ['voiceqa_get_call', 'read'], ['voiceqa_get_dashboard', 'read']] },
 ];
 
-/** Every action the server reaches, by area (312 in all). */
+/** Every action the server reaches, by area (335 in all). */
 export const MCP_AREA_COUNTS: Array<[key: string, count: number]> = [
-  ['crm', 165],
-  ['assistants', 41],
+  ['crm', 183],
+  ['assistants', 46],
   ['workflows', 26],
   ['voiceqa', 26],
   ['campaigns', 17],
@@ -148,7 +148,7 @@ const en: McpCopy = {
   },
   can: {
     eyebrow: 'What it can do',
-    heading: '312 actions across the whole workspace.',
+    heading: '335 actions across the whole workspace.',
     body: 'The same actions the Fineguide app runs, described for an AI model. Your assistant reads, creates and updates records in one conversation, and every answer comes from your live data.',
     items: [
       { title: 'CRM', body: 'Find, create and update contacts, companies, deals and tasks; move deals through stages; mark them won or lost; comment, tag, merge duplicates and read the sales dashboard.' },
@@ -223,7 +223,7 @@ const en: McpCopy = {
   tools: {
     eyebrow: 'Tools',
     heading: 'The tools your AI sees first.',
-    body: 'Forty tools: the actions people use most, plus two that reach everything else. Search finds any of the 312 actions by what it does, and Run action runs it, so your AI app keeps a short tool list.',
+    body: 'Forty tools: the actions people use most, plus two that reach everything else. Search finds any of the 335 actions by what it does, and Run action runs it, so your AI app keeps a short tool list.',
     kinds: { read: 'reads', change: 'changes', meta: 'every action' },
     groups: {
       start: 'Start here',
@@ -296,7 +296,7 @@ const en: McpCopy = {
   faq: [
     {
       q: 'What can my AI do in Fineguide through MCP?',
-      a: 'It can work across the workspace: find, create and update contacts, companies, deals and tasks, move deals through the pipeline, comment, manage your AI assistants and their knowledge, search conversations and read their analytics, build and test workflows, and read your inbox threads and Voice QA calls. 312 actions in all.',
+      a: 'It can work across the workspace: find, create and update contacts, companies, deals and tasks, move deals through the pipeline, comment, manage your AI assistants and their knowledge, search conversations and read their analytics, build and test workflows, and read your inbox threads and Voice QA calls. 335 actions in all.',
     },
     {
       q: 'Can the AI see or change more than I can?',
@@ -311,7 +311,7 @@ const en: McpCopy = {
       a: 'The MCP server is part of every Fineguide plan, Free included. An action uses credits only where the same action in the app does; reading and changing CRM records uses none.',
     },
     {
-      q: 'Why does my app show about 40 tools when there are 312 actions?',
+      q: 'Why does my app show about 40 tools when there are 335 actions?',
       a: 'Many AI apps work best with a short tool list, so the server lists the most used actions plus Search actions and Run action, which reach all the others. Add ?tools=all to the address to list every action as its own tool.',
     },
   ],
@@ -360,7 +360,7 @@ const ro: McpCopy = {
   },
   can: {
     eyebrow: 'Ce poate face',
-    heading: '312 acțiuni în tot spațiul de lucru.',
+    heading: '335 acțiuni în tot spațiul de lucru.',
     body: 'Aceleași acțiuni pe care le rulează aplicația Fineguide, descrise pentru un model AI. Asistentul tău citește, creează și actualizează înregistrări într-o singură conversație, iar fiecare răspuns vine din datele tale reale.',
     items: [
       { title: 'CRM', body: 'Găsește, creează și actualizează contacte, companii, tranzacții și sarcini; mută tranzacțiile între etape; le marchează câștigate sau pierdute; comentează, etichetează, unește duplicatele și citește panoul de vânzări.' },
@@ -435,7 +435,7 @@ const ro: McpCopy = {
   tools: {
     eyebrow: 'Instrumente',
     heading: 'Instrumentele pe care AI-ul tău le vede primele.',
-    body: 'Patruzeci de instrumente: acțiunile folosite cel mai des, plus două care ajung la tot restul. Căutarea găsește oricare dintre cele 312 acțiuni după ce face, iar Run action o rulează, așa că aplicația ta AI păstrează o listă scurtă.',
+    body: 'Patruzeci de instrumente: acțiunile folosite cel mai des, plus două care ajung la tot restul. Căutarea găsește oricare dintre cele 335 acțiuni după ce face, iar Run action o rulează, așa că aplicația ta AI păstrează o listă scurtă.',
     kinds: { read: 'citește', change: 'modifică', meta: 'orice acțiune' },
     groups: {
       start: 'Începe aici',
@@ -508,7 +508,7 @@ const ro: McpCopy = {
   faq: [
     {
       q: 'Ce poate face AI-ul meu în Fineguide prin MCP?',
-      a: 'Poate lucra în tot spațiul: găsește, creează și actualizează contacte, companii, tranzacții și sarcini, mută tranzacțiile prin pipeline, comentează, gestionează asistenții AI și cunoștințele lor, caută conversații și le citește analitica, construiește și testează fluxuri și citește firele din inbox și apelurile din Voice QA. 312 acțiuni în total.',
+      a: 'Poate lucra în tot spațiul: găsește, creează și actualizează contacte, companii, tranzacții și sarcini, mută tranzacțiile prin pipeline, comentează, gestionează asistenții AI și cunoștințele lor, caută conversații și le citește analitica, construiește și testează fluxuri și citește firele din inbox și apelurile din Voice QA. 335 acțiuni în total.',
     },
     {
       q: 'Poate AI-ul să vadă sau să modifice mai mult decât mine?',
@@ -523,7 +523,7 @@ const ro: McpCopy = {
       a: 'Serverul MCP face parte din fiecare plan Fineguide, inclusiv Free. O acțiune folosește credite doar acolo unde aceeași acțiune din aplicație folosește; citirea și modificarea înregistrărilor din CRM nu folosesc credite.',
     },
     {
-      q: 'De ce aplicația mea arată în jur de 40 de instrumente, deși sunt 312 acțiuni?',
+      q: 'De ce aplicația mea arată în jur de 40 de instrumente, deși sunt 335 acțiuni?',
       a: 'Multe aplicații AI lucrează mai bine cu o listă scurtă, așa că serverul listează acțiunile cele mai folosite plus Search actions și Run action, care ajung la toate celelalte. Adaugă ?tools=all la adresă ca să listezi fiecare acțiune ca instrument separat.',
     },
   ],
@@ -572,7 +572,7 @@ const ru: McpCopy = {
   },
   can: {
     eyebrow: 'Что он умеет',
-    heading: '312 действий во всём пространстве.',
+    heading: '335 действий во всём пространстве.',
     body: 'Те же действия, что выполняет приложение Fineguide, описанные для ИИ-модели. Ассистент читает, создаёт и обновляет записи в одном диалоге, и каждый ответ основан на ваших живых данных.',
     items: [
       { title: 'CRM', body: 'Находит, создаёт и обновляет контакты, компании, сделки и задачи; переводит сделки по этапам; отмечает их выигранными или проигранными; комментирует, ставит теги, объединяет дубли и читает дашборд продаж.' },
@@ -647,7 +647,7 @@ const ru: McpCopy = {
   tools: {
     eyebrow: 'Инструменты',
     heading: 'Инструменты, которые ваш ИИ видит первыми.',
-    body: 'Сорок инструментов: самые частые действия и ещё два, которые открывают всё остальное. Поиск находит любое из 312 действий по описанию, а Run action его выполняет, поэтому список инструментов в приложении остаётся коротким.',
+    body: 'Сорок инструментов: самые частые действия и ещё два, которые открывают всё остальное. Поиск находит любое из 335 действий по описанию, а Run action его выполняет, поэтому список инструментов в приложении остаётся коротким.',
     kinds: { read: 'читает', change: 'изменяет', meta: 'любое действие' },
     groups: {
       start: 'С чего начать',
@@ -720,7 +720,7 @@ const ru: McpCopy = {
   faq: [
     {
       q: 'Что мой ИИ может делать в Fineguide через MCP?',
-      a: 'Работать во всём пространстве: находить, создавать и обновлять контакты, компании, сделки и задачи, вести сделки по воронке, комментировать, управлять ИИ-ассистентами и их знаниями, искать диалоги и читать их аналитику, создавать и тестировать сценарии, читать переписки из почты и звонки из Voice QA. Всего 312 действий.',
+      a: 'Работать во всём пространстве: находить, создавать и обновлять контакты, компании, сделки и задачи, вести сделки по воронке, комментировать, управлять ИИ-ассистентами и их знаниями, искать диалоги и читать их аналитику, создавать и тестировать сценарии, читать переписки из почты и звонки из Voice QA. Всего 335 действий.',
     },
     {
       q: 'Может ли ИИ видеть или менять больше, чем я?',
@@ -735,7 +735,7 @@ const ru: McpCopy = {
       a: 'MCP-сервер входит во все тарифы Fineguide, включая Free. Действие тратит кредиты только там, где их тратит то же действие в приложении; чтение и изменение записей CRM кредитов не тратит.',
     },
     {
-      q: 'Почему приложение показывает около 40 инструментов, если действий 312?',
+      q: 'Почему приложение показывает около 40 инструментов, если действий 335?',
       a: 'Многие ИИ-приложения лучше работают с коротким списком, поэтому сервер показывает самые частые действия плюс Search actions и Run action, которые открывают все остальные. Добавьте ?tools=all к адресу, чтобы показать каждое действие отдельным инструментом.',
     },
   ],
