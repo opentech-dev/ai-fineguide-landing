@@ -1,0 +1,126 @@
+{
+  "set": "guides",
+  "slug": "turn-whatsapp-chats-into-crm-leads",
+  "lang": "en",
+  "title": "How to turn WhatsApp chats into CRM leads",
+  "description": "Turn every WhatsApp enquiry into a FineGuide CRM contact and deal: session variables pick out the details, a workflow creates the deal and assigns it.",
+  "h1": "How to turn WhatsApp chats into CRM leads and deals with FineGuide",
+  "target_phrase": "whatsapp chats to crm",
+  "answer": "Connect WhatsApp to your FineGuide assistant, then add Session Variables for what a lead needs (name, email, what they want). When a conversation ends, the assistant fills them in; a phone or email found or creates the contact and fires \"On contact created from chat\". Build a workflow on that trigger with \"Create deal\", \"Add or remove tags\" and \"Create task\", so each enquiry lands in your pipeline.",
+  "takeaways": [
+    "On WhatsApp the assistant is told the number WhatsApp confirmed, so it does not ask customers for their phone.",
+    "Session variables pick out the details once a conversation ends; an email or phone links or creates the contact.",
+    "\"On contact created from chat\" starts a workflow for each new contact: create a deal, tag it, assign a task.",
+    "Variables can become contact fields, so what the customer said shows on the CRM card."
+  ],
+  "sections": [
+    {
+      "h2": "Why WhatsApp enquiries get lost",
+      "md": "WhatsApp enquiries are easy to receive and easy to lose. They live on one phone, scroll away under newer chats, and the details (what the customer wanted, the budget, the date) stay inside the conversation. When someone asks \"did anyone call back the man who wanted three wardrobes?\", nobody can find the chat.\n\nThe fix is to make each WhatsApp enquiry a record: a contact with the details filled in, a deal in your pipeline, a task for the person who follows up. In FineGuide the assistant that answers on WhatsApp also picks out those details, and a workflow turns them into CRM records, so no one has to copy anything by hand."
+    },
+    {
+      "h2": "What do you need before you start?",
+      "md": "- **WhatsApp connected to the assistant** (Advanced → Connect Apps → WhatsApp), either a new number or your WhatsApp Business app number.\n- **A pipeline in CRM → Deals** with the stages you use, such as New, Qualified, Proposal, Won.\n- **Your definition of a lead.** What must be known before someone calls back? A product, a quantity, a delivery town, a date?\n- **Who follows up.** One person or a rota; the workflow assigns tasks to them."
+    },
+    {
+      "h2": "How does the assistant pick details out of a WhatsApp chat?",
+      "md": "Two things work together.\n\n**The confirmed number.** When a customer writes on WhatsApp, FineGuide tells the assistant the phone number WhatsApp confirmed and the customer's profile name, with the rule \"Do not ask for their phone number; use this one when an action or a form needs it.\" Customers are not asked for something WhatsApp already knows.\n\n**Session Variables.** In the assistant's menu, Session Variables are \"What the assistant picks out of each conversation once it ends: a name, a phone number, why the visitor came. Each value shows on the conversation, and workflows can act on it.\" Add the presets you need with \"Add a common one\" (Name, Phone, Email, Summary, Intent) and your own with \"New variable\": a name such as `product_interest`, a type (Text, Number, \"Yes or no\", \"One of a list\", \"Several from a list\") and \"What to look for\".\n\nWhen the values include an email or a phone, FineGuide finds the matching contact or creates one, links it to the conversation, and fires the workflow trigger **\"On contact created from chat\"**, described as \"A new contact is created from the info a customer shares in a conversation with one of your assistants\". An existing contact gets the new values written on it instead of a duplicate."
+    },
+    {
+      "h2": "How do you build the workflow that creates the deal?",
+      "md": "In **Workflows** choose **New workflow** and the trigger **\"On contact created from chat\"**. Then add steps from the CRM group:\n\n1. **Create deal**: \"Add a new deal\". Fill the fields you want: a title built from the contact's name and the product interest, the pipeline and first stage, a value if the chat gave one. \"Avoid duplicates (optional)\" updates an existing deal that matches a field instead of adding a second.\n2. **Add or remove tags**: \"Tag the contact, the deal, or their company\". A tag such as `whatsapp` lets you filter later.\n3. **Create task**: \"Assign follow-up work to a teammate\", with **Assign to**, **Due**, **Priority**, **Link to contact** and **Link to deal**.\n\nIf you want only some chats to become deals, put an **If / else** step after the trigger, for example only when the `Intent` variable says the customer wants to buy. Use the builder's **Tests** tab to run it on a real conversation without writing anything, then turn it on.\n\nFor the details to show on the contact card too, open **CRM → Settings → Custom fields** and use \"Create or refresh contact fields from what your assistants collect\"."
+    },
+    {
+      "h2": "A worked example: a wardrobe maker",
+      "md": "*An illustration, not a customer.* A fitted-wardrobe maker in Bristol gets most enquiries on WhatsApp: photos of alcoves, measurements, questions about doors and lead times. The owner adds four session variables: Name, Email, `room` (One of a list: bedroom, hallway, loft, other) and `width_cm` (Number, \"The width of the space in centimetres, if the customer gives it\").\n\nHis workflow on \"On contact created from chat\" creates a deal \"Wardrobe – [name] – [room]\" in the Sales pipeline at stage New, tags the contact `whatsapp`, and creates a task \"Call back and book a measuring visit\" due the next working day, assigned to his designer, linked to the contact and the deal.\n\nA customer writes on Saturday night with a photo of a loft and \"about 240 cm wide\". The assistant answers questions about sliding doors and lead times; the next morning the deal, the tag and the task are in the CRM, and the designer sees the chat on the contact's page before calling."
+    },
+    {
+      "h2": "Mistakes to avoid when turning chats into leads",
+      "md": "- **Asking customers for the number they are writing from.** The assistant already has it on WhatsApp; make sure your custom instructions do not tell it to ask.\n- **Variables without a clear \"What to look for\".** \"Size\" could mean anything. Say what it is and in which unit.\n- **A deal for every hello.** Filter with If / else on intent, or customers asking for opening hours fill your pipeline.\n- **Tasks with no owner or due date.** \"Leave these blank and the task sits unassigned with no due date.\" Always set both.\n- **Turning the workflow on untested.** Run it in Tests on a real conversation first."
+    },
+    {
+      "h2": "How do you check it works?",
+      "md": "Send a WhatsApp message yourself from a phone that is not yet a contact, describe a real enquiry and end the conversation. Check that the contact appears in **CRM → Contacts** with the values filled in, the deal on the **Deals** board and the task on the task board. The workflow's **Runs** tab shows each run and what each step did. Over time, the CRM **Dashboard**'s \"New deals by source\" shows how much of your pipeline starts on WhatsApp."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Connect WhatsApp to the assistant",
+      "text": "Advanced → Connect Apps → WhatsApp: a new number or your WhatsApp Business app number."
+    },
+    {
+      "name": "Add session variables",
+      "text": "In Session Variables add Name, Email and your own variables with a type and \"What to look for\"."
+    },
+    {
+      "name": "Start a workflow on new chat contacts",
+      "text": "In Workflows choose New workflow and the trigger \"On contact created from chat\".",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Create the deal and tag it",
+      "text": "Add \"Create deal\" (pipeline, stage, title) and \"Add or remove tags\"; use If / else to keep only buying intents.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Create the follow-up task",
+      "text": "Add \"Create task\" with Assign to, Due, Priority, Link to contact and Link to deal.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Test, then turn it on",
+      "text": "Run it in the Tests tab on a real conversation, then turn the workflow on."
+    },
+    {
+      "name": "Show the values on contact cards",
+      "text": "In CRM → Settings → Custom fields use \"Create or refresh contact fields from what your assistants collect\".",
+      "screen": "media/screens/crm-deal-board.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the WhatsApp chatbot ask customers for their phone number?",
+      "a": "No need: FineGuide tells the assistant the number WhatsApp confirmed, with the rule not to ask for it."
+    },
+    {
+      "q": "When is the contact created?",
+      "a": "When the conversation ends the assistant fills in the session variables; if they include an email or phone, the matching contact is linked or a new one is created."
+    },
+    {
+      "q": "Can each WhatsApp enquiry become a deal automatically?",
+      "a": "Yes, with a workflow on \"On contact created from chat\" that uses the \"Create deal\" step, optionally after an If / else on the intent."
+    },
+    {
+      "q": "Will a returning customer become a duplicate?",
+      "a": "An existing contact matching the email or phone is linked and updated instead. \"Create deal\" can also avoid duplicates by matching a field."
+    },
+    {
+      "q": "Can I see the WhatsApp chat from the CRM?",
+      "a": "Yes. The conversation is linked to the contact, so it shows with the contact's chats."
+    }
+  ],
+  "related": [
+    "/blog/session-variables-chat-to-crm-data/",
+    "/whatsapp-ai-chatbot/",
+    "/integrations/whatsapp/",
+    "/crm/",
+    "/industries/real-estate/whatsapp-assistant/",
+    "/templates/workflow/new-contact-follow-up/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/workflow-step-settings.png",
+    "media/screens/crm-deal-board.png"
+  ],
+  "facts_from_code": [
+    "API apps/chat-api/src/_v2/messaging/verified-sender.ts:95-113 (WhatsApp confirmed phone + profile name; \"Do not ask for their phone number\")",
+    "API apps/backoffice-api/src/modules/bot/session-variables/bot-session-variables.service.ts:265-275, 354-399 (contact from collected email/phone, dedup by existing contact, applyCollectedValues, fires \"contact created from chat\")",
+    "FE locales/en/agents-variables.json page.description, presets, types, form.lookFor",
+    "FE locales/en/workflows-elements.json triggers.contactCreated.*, crm.deal.create.* (Avoid duplicates), addTags.*, createTask.* (Assign to, Due, Priority, Link to contact, Link to deal, sections.who.help)",
+    "FE locales/en/crm-settings.json customFields.sync.title",
+    "BRIEF 4.4 Tests run steps on a real record without writing; Runs tab; BRIEF 4.7 Dashboard \"New deals by source\""
+  ],
+  "updated": "2026-12-10"
+}

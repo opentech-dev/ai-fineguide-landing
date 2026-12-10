@@ -19,7 +19,7 @@ export const SOURCE_CACHE = 'src/data/pseo/_source-check.json';
 
 /**
  * @typedef {{
- *   id: 'integrations' | 'alternatives' | 'vs' | 'industries' | 'templates',
+ *   id: 'integrations' | 'alternatives' | 'vs' | 'industries' | 'templates' | 'guides',
  *   base: string,
  *   levels: 1 | 2,
  *   minWords: number,
@@ -30,7 +30,9 @@ export const SOURCE_CACHE = 'src/data/pseo/_source-check.json';
  *   noPrices?: boolean,
  *   sources?: boolean,
  *   og: string,
- *   hub: { title: string, description: string, h1: string, h1Accent: string, intro: string, groupBy: string },
+ *   steps?: number,
+ *   screens?: number,
+ *   hub: { title: string, description: string, h1: string, h1Accent: string, intro: string, groupBy: string, groups?: string[] },
  * }} SetConfig
  */
 
@@ -139,12 +141,35 @@ export const SETS = {
       groupBy: 'Kind',
     },
   },
+  guides: {
+    id: 'guides',
+    base: '/guides/',
+    levels: 1,
+    minWords: 900,
+    label: 'How-to guides',
+    singular: 'How-to guide',
+    // A guide is a job done in the app: its steps (with the app's own screens) are what the page is for.
+    steps: 3,
+    screens: 3,
+    og: '/images/og/pseo-guides.png',
+    hub: {
+      title: 'Fineguide how-to guides: one job, step by step',
+      description:
+        'How to do one job at a time with Fineguide, step by step with the app’s own screens: website chat, knowledge, WhatsApp and the team, phone, call scoring, CRM.',
+      h1: 'How-to guides:',
+      h1Accent: ' one job at a time, step by step in the app',
+      intro:
+        'Each guide takes one job, such as answering WhatsApp messages automatically or scoring every sales call, and walks through it in the Fineguide app with the menu names the app shows and real screenshots, then a worked example, the mistakes to avoid while doing it and how to check that it works.',
+      groupBy: 'Area',
+      groups: ['Website chat', 'Knowledge and answers', 'Messaging and the team', 'Phone', 'Call scoring', 'CRM', 'Automation and developers'],
+    },
+  },
 };
 
 export const SET_IDS = /** @type {Array<keyof typeof SETS>} */ (Object.keys(SETS));
 
 /** The sitemaps of their own (/sitemaps/<name>.xml), listed in /sitemap-index.xml. */
-export const SITEMAP_SETS = ['integrations', 'alternatives', 'vs', 'industries', 'templates', 'changelog', 'changes'];
+export const SITEMAP_SETS = ['integrations', 'alternatives', 'vs', 'industries', 'templates', 'guides', 'changelog', 'changes'];
 
 /** Solutions an industry page can be about (the second part of /industries/<industry>/<solution>/). */
 export const INDUSTRY_SOLUTIONS = ['ai-receptionist', 'website-chatbot', 'call-scoring', 'whatsapp-assistant', 'crm'];
@@ -188,11 +213,11 @@ export function recordPath(r) {
 export const recordId = (r) => recordPath(r) ?? `${r?.set ?? '?'}:${r?.slug ?? '?'}`;
 
 /** The hubs and pages of their own that exist in English only. */
-export const ENGLISH_ONLY_HUBS = ['/integrations/', '/alternatives/', '/vs/', '/templates/', '/industries/', '/changelog/', '/changes/', '/docs/'];
+export const ENGLISH_ONLY_HUBS = ['/integrations/', '/alternatives/', '/vs/', '/templates/', '/industries/', '/guides/', '/changelog/', '/changes/', '/docs/'];
 
 /**
  * Whether an address is one of the English-only pages: the set hubs, everything under /integrations/, /alternatives/,
- * /vs/, /templates/, /changelog/ and /changes/ ("What changed"), and the industry pages two levels deep (/industries/<industry>/<solution>/). The
+ * /vs/, /templates/, /guides/, /changelog/ and /changes/ ("What changed"), and the industry pages two levels deep (/industries/<industry>/<solution>/). The
  * older industry pages one level deep (/industries/clinics/) are in every language and stay as they are.
  * @param {string} path
  */
@@ -200,7 +225,7 @@ export function isEnglishOnly(path) {
   const p = path.endsWith('/') ? path : `${path}/`;
   if (ENGLISH_ONLY_HUBS.includes(p)) return true;
   if (p.startsWith('/voice-ai-index/')) return true; // the Voice AI index (src/pseo/voice-index/)
-  if (/^\/(integrations|alternatives|vs|templates|changelog|changes)\//.test(p)) return true;
+  if (/^\/(integrations|alternatives|vs|templates|guides|changelog|changes)\//.test(p)) return true;
   return /^\/industries\/[^/]+\/[^/]+\//.test(p);
 }
 
@@ -222,10 +247,21 @@ const TOOL_KINDS = /** @type {Array<[RegExp, string]>} */ ([
   [/^(zapier|make|n8n|pipedream|workato)/, 'Automation'],
   [/^(bland-ai|vapi|retell-ai|synthflow|goodcall|rosie|smith-ai|air-ai|aircall|talkdesk|five9|ringcentral|dialpad|callminer|observe-ai|gong|convin|my-ai-front-desk)/, 'Voice AI and call centers'],
 ]);
+/** The how-to guides by area (the /guides/ hub's groups, in SETS.guides.hub.groups order); a guide not named here is listed under "More". */
+const GUIDE_AREAS = /** @type {Record<string, string[]>} */ ({
+  'Website chat': ['add-ai-chatbot-to-wordpress', 'add-ai-chatbot-to-shopify', 'add-ai-chatbot-to-wix', 'add-ai-chatbot-to-squarespace', 'put-ai-chat-on-a-qr-code', 'embed-ai-chat-in-a-help-page', 'add-voice-call-button-to-website-chat', 'collect-leads-from-website-chat'],
+  'Knowledge and answers': ['keep-chatbot-answers-up-to-date', 'stop-chatbot-making-things-up', 'write-custom-instructions-for-ai-assistant', 'answer-customers-in-their-language', 'find-questions-your-chatbot-cannot-answer', 'give-one-chatbot-different-knowledge-per-location', 'let-chatbot-look-up-orders', 'let-customers-book-appointments-in-chat'],
+  'Messaging and the team': ['answer-whatsapp-messages-automatically', 'turn-whatsapp-chats-into-crm-leads', 'send-whatsapp-messages-from-a-workflow', 'take-over-a-chat-from-the-ai', 'set-business-hours-for-ai-assistant', 'route-chats-to-departments', 'reply-faster-with-canned-responses', 'invite-your-team-and-set-roles', 'get-notified-about-new-leads-and-requests'],
+  Phone: ['answer-business-phone-after-hours', 'transfer-ai-calls-to-a-person', 'give-each-phone-number-its-own-assistant', 'confirm-appointments-by-phone', 'run-a-customer-satisfaction-survey-by-phone', 'reactivate-old-customers-with-ai-calls', 'set-calling-hours-for-ai-call-campaigns', 'make-sure-every-callback-request-is-called-back'],
+  'Call scoring': ['score-every-sales-call', 'find-calls-where-a-sale-was-missed', 'find-calls-that-need-a-manager-today', 'score-call-recordings-you-already-have', 'measure-call-quality-before-and-after-a-change', 'measure-first-call-resolution', 'check-agents-say-required-disclosures', 'send-call-scores-to-your-own-system'],
+  CRM: ['build-a-sales-pipeline', 'import-contacts-from-a-spreadsheet', 'tag-and-segment-contacts', 'merge-duplicate-contacts', 'track-why-deals-are-lost', 'forecast-sales-from-your-pipeline', 'track-follow-ups-on-a-task-board', 'add-custom-fields-to-deals'],
+  'Automation and developers': ['manage-your-crm-from-chatgpt-or-claude', 'create-contacts-from-your-app-with-the-api', 'send-new-leads-to-your-own-system', 'extract-data-from-emails-automatically', 'test-a-workflow-before-turning-it-on', 'run-a-workflow-on-a-schedule', 'turn-chat-requests-into-support-tickets'],
+});
 /** @param {any} r */
 export function categoryOf(r) {
   if (typeof r?.category === 'string' && r.category.trim()) return r.category.trim().charAt(0).toUpperCase() + r.category.trim().slice(1);
   const slug = String(r?.slug ?? '');
+  if (r?.set === 'guides') return Object.entries(GUIDE_AREAS).find(([, slugs]) => slugs.includes(slug))?.[0] ?? 'More';
   const table = r?.set === 'integrations' ? CATEGORY_WORDS : TOOL_KINDS;
   return table.find(([re]) => re.test(slug))?.[1] ?? 'More';
 }

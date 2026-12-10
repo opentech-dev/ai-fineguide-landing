@@ -1,0 +1,124 @@
+{
+  "set": "guides",
+  "slug": "create-contacts-from-your-app-with-the-api",
+  "lang": "en",
+  "title": "How to create CRM contacts from your own app via API",
+  "description": "Send sign-ups, orders or form leads from your own app into FineGuide CRM: create an API key, POST to the contacts endpoint, upsert by your own id.",
+  "h1": "How to create CRM contacts from your own app with the FineGuide REST API",
+  "target_phrase": "create crm contact via api",
+  "answer": "In FineGuide open Settings → API Keys, press \"New key\" and copy it at once (it is hidden after 30 seconds). From your app send POST https://fineguide.ai/api/core/rest/crm/contacts with the header x-api-key and a JSON body such as firstName, lastName, email, phone and customFields. Add externalSource and externalId to make repeat calls update the same contact instead of creating another.",
+  "takeaways": [
+    "API keys live in Settings → API Keys; a new key has full access and can be set to read only.",
+    "Every REST call sends the key in the x-api-key header.",
+    "POST /rest/crm/contacts creates a contact; with externalSource + externalId it upserts idempotently.",
+    "The full reference is public as OpenAPI at fineguide.ai/api/core/docs."
+  ],
+  "sections": [
+    {
+      "h2": "Why push contacts from your own app?",
+      "md": "Many businesses have a system of their own where customers first appear: a booking tool, an online shop, a sign-up form, an ERP. If those people only reach the CRM when someone copies them by hand, the CRM is always behind, campaigns miss new customers, and the AI assistant does not recognise a customer who signed up yesterday.\n\nFineGuide's REST API lets your app create or update the contact the moment it is created on your side. With an id from your system attached, the same call can run again and again without creating duplicates: the integration stays simple and safe to retry."
+    },
+    {
+      "h2": "How do you get an API key?",
+      "md": "Open **Settings → API Keys** (\"Manage API keys for accessing the Fineguide API programmatically. Keys are shown once on creation - store them securely.\"). Press **\"New key\"**, then **\"Create key\"**. The app warns: \"API key created. Copy it now - it will be hidden in 30 seconds.\"\n\nThe intro also says: \"A new key has full access; set it to read only if it should never change anything\". For an integration that creates contacts, keep full access. For a reporting script that only reads, switch the key to **Read only**. Keep each integration on its own key, so you can revoke one without breaking the others, and store the key in your app's secret store, never in front-end code."
+    },
+    {
+      "h2": "How do you create a contact?",
+      "md": "Send a POST to `https://fineguide.ai/api/core/rest/crm/contacts` with the key in the `x-api-key` header:\n\n```bash\ncurl -X POST https://fineguide.ai/api/core/rest/crm/contacts \\\n  -H \"x-api-key: $FINEGUIDE_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"firstName\": \"Maria\",\n    \"lastName\": \"Lopez\",\n    \"email\": \"maria@example.com\",\n    \"phone\": \"+34 600 000 000\",\n    \"notes\": \"Signed up on the website, plan: Family\",\n    \"customFields\": { \"customer_number\": \"C-10482\" },\n    \"externalSource\": \"shop\",\n    \"externalId\": \"10482\"\n  }'\n```\n\nFields the API documents include `firstName`, `lastName` (or a single `name`), `email`, `phone`, `description`, `notes`, `customFields` (\"Custom field values keyed by field code\"), and company links (`companyId`, or `companyExternalId` with `companyExternalSource`, \"resolved server-side, so integrations never need to know our UUIDs\").\n\n**Idempotent upserts.** `externalId` is the \"Stable id of this contact in an external system\", and `externalSource` is the \"Namespace for externalId so multiple integrations never collide\". When both are sent, a second call for the same customer updates the existing contact. Even without them, creating a contact resolves an existing one by email, then phone, before inserting a new one."
+    },
+    {
+      "h2": "What else can your app do with contacts?",
+      "md": "- **Find a contact**: `GET /rest/crm/contacts?email=…` (or `?phone=…`) returns 0 or 1 items; `GET /rest/crm/contacts/find` resolves by id, email, name, phone or external id.\n- **Update**: `PATCH /rest/crm/contacts/{contactId}` changes only the fields you send.\n- **Bulk upsert**: `POST /rest/crm/contacts/bulk` takes up to 1,000 contacts per request; \"a failing item … is reported in the results array without aborting the batch\". Import companies before contacts.\n- **Tags**: `PATCH /rest/crm/contacts/bulk/tags` adds and removes tags across several contacts.\n- **Deals, companies, tasks, comments** have their own endpoints under `/rest/crm/`.\n\nThe complete, current list of endpoints is in the OpenAPI reference at `https://fineguide.ai/api/core/docs`, and our developer page summarises the ways in."
+    },
+    {
+      "h2": "A worked example: a language school's sign-up form",
+      "md": "*An illustration, not a customer.* A language school runs enrolment on its own website. When a student registers, its backend now calls FineGuide with the student's name, email, phone, the course as a custom field (`course`), `externalSource: \"enrolment\"` and the registration number as `externalId`.\n\nThe school creates a dedicated API key named after the integration. A workflow in FineGuide on **\"On a record changing\"** (a contact, when created) tags new students and creates a welcome-call task for the course coordinator. When a student changes course, the website calls the same endpoint again; the external id matches, so the contact is updated rather than duplicated. A parent who had chatted with the website assistant before registering already existed by email; the API call fills in the missing fields on that contact."
+    },
+    {
+      "h2": "How do you test the integration before going live?",
+      "md": "Start with one call from your own machine using a test contact with your own email. A successful call answers with the contact as JSON, including its id; open CRM → Contacts and check every field landed where you expected, custom fields included. Then send the same call again with the same external id and confirm the contact count did not change: that proves the upsert works. A missing or wrong key is refused with a 403 answer, so a 403 in your logs almost always means the header is missing or the key was revoked. Finally, delete the test contact, switch your app to the production key, and watch the first day of real sign-ups arrive."
+    },
+    {
+      "h2": "Mistakes to avoid when pushing contacts by API",
+      "md": "- **Keys in browser code.** Anyone can read them there. Call the API from your server.\n- **No external id.** Without it, retries and re-syncs rely on email or phone matching only. Send your own id.\n- **One key for everything.** Give each integration its own key, so you can revoke one.\n- **Unknown custom field codes.** Create the custom fields in FineGuide first and use their codes.\n- **Ignoring errors.** Log non-2xx answers; the bulk endpoint reports failed items individually."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create an API key",
+      "text": "In Settings → API Keys press \"New key\" and \"Create key\"; copy it within 30 seconds."
+    },
+    {
+      "name": "Store the key on your server",
+      "text": "Keep it in your app's secret store; never in front-end code."
+    },
+    {
+      "name": "Create the custom fields you need",
+      "text": "In CRM → Settings → Custom fields add fields such as customer_number for your data.",
+      "screen": "media/screens/crm-contacts-list.png"
+    },
+    {
+      "name": "Send the create call",
+      "text": "POST to https://fineguide.ai/api/core/rest/crm/contacts with x-api-key and a JSON body."
+    },
+    {
+      "name": "Add your own id for upserts",
+      "text": "Include externalSource and externalId so repeat calls update the same contact."
+    },
+    {
+      "name": "Check the contact in the CRM",
+      "text": "Open CRM → Contacts and the new contact's page to see the fields filled in.",
+      "screen": "media/screens/crm-deal-page.png"
+    },
+    {
+      "name": "Act on new contacts with a workflow",
+      "text": "Use \"On a record changing\" (a contact, when created) to tag or assign them.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does FineGuide have an API for creating contacts?",
+      "a": "Yes. POST /api/core/rest/crm/contacts with your API key in the x-api-key header creates a contact."
+    },
+    {
+      "q": "How do I avoid duplicates when my app sends the same customer twice?",
+      "a": "Send externalSource and externalId; repeat calls with the same pair update the existing contact. Without them, an existing contact is found by email, then phone."
+    },
+    {
+      "q": "Can I send many contacts at once?",
+      "a": "Yes. POST /rest/crm/contacts/bulk upserts up to 1,000 contacts in one request and reports failed items individually."
+    },
+    {
+      "q": "Can I make a key that cannot change anything?",
+      "a": "Yes. Set the key to read only in Settings → API Keys."
+    },
+    {
+      "q": "Where is the full API reference?",
+      "a": "The OpenAPI reference is public at fineguide.ai/api/core/docs."
+    }
+  ],
+  "related": [
+    "/integrations/rest-api/",
+    "/docs/",
+    "/crm/",
+    "/integrations/n8n/",
+    "/blog/fineguide-mcp-server/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/crm-contacts-list.png",
+    "media/screens/crm-deal-page.png",
+    "media/screens/workflow-builder-canvas.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/settings.json apiKeys.intro (shown once; full access; read only), apiKeys.create.newKey/submit/done (hidden in 30 seconds), apiKeys.access.readOnly",
+    "API apps/backoffice-api/src/modules/rest-api/rest-api.guard.ts:86 (x-api-key header); API docs/LEARNING-CONTEXTS.md §4 (RestApiGuard: missing/invalid key → 403)",
+    "API apps/backoffice-api/src/modules/rest-api/crm/contact.controller.ts:33 (rest/crm/contacts), :48 list with ?email= / ?phone=, :57 find, :114 POST create, :123 POST bulk, :141 PATCH bulk/tags, :155 PATCH :contactId",
+    "API apps/backoffice-api/src/modules/crm/contact/contact.dto.ts:10-148 (externalId, externalSource, companyId, companyExternalId resolved server-side, firstName, lastName, name, email, phone, description, notes, metadata, customFields keyed by field code), :152 BULK_CONTACTS_MAX = 1000, :157 bulk description",
+    "API contact.service.ts:2409-2412 (create resolves existing by external id → email → phone)",
+    "ai-fineguide-landing src/pages/docs/index.astro (OpenAPI reference at fineguide.ai/api/core/docs)",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.* (A contact, Fire when the record is created)"
+  ],
+  "updated": "2026-12-10"
+}

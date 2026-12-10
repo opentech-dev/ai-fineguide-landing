@@ -1,0 +1,126 @@
+{
+  "set": "guides",
+  "slug": "give-each-phone-number-its-own-assistant",
+  "lang": "en",
+  "title": "How to give each phone number its own AI assistant",
+  "description": "Route each inbound number to the right FineGuide voice assistant (sales line, support line, second language or brand) in Number Routing.",
+  "h1": "How to give each phone number its own AI assistant with FineGuide",
+  "target_phrase": "route phone numbers to ai assistants",
+  "answer": "Switch on voice for each assistant (Voice → \"Answer voice calls\"). Then open Telephony → Number Routing: your numbers from Twilio or your SIP trunk appear in the list; pick the assistant each number \"Routes to\". A number that is not mapped is ignored, so check the Unrouted count. You can also map any E.164 number with \"Map a number not backed by a channel\".",
+  "takeaways": [
+    "Inbound calls only ring an assistant when the number is mapped; unmapped numbers are ignored.",
+    "Only assistants with voice switched on can be chosen.",
+    "Each assistant has its own knowledge, greeting, languages and transfer rules, so each line can behave differently.",
+    "Moving a number to another assistant asks you to confirm, because the old one stops receiving it."
+  ],
+  "sections": [
+    {
+      "h2": "Why give different numbers different assistants?",
+      "md": "Most businesses already split their phone lines: a sales number on the website, a support number on invoices, a number per shop, a number for customers who speak another language. Each line gets different callers with different questions. A single receptionist script for all of them either asks every caller \"sales or support?\" or answers the wrong questions on the wrong line.\n\nIn FineGuide each assistant has its own knowledge, greeting, voice, languages and rules for transferring calls. Giving each number its own assistant means a caller on the sales line hears about products and prices, a caller on the support line is asked for their order number, and a caller on the Spanish line is greeted in Spanish, without a menu."
+    },
+    {
+      "h2": "What do you need before you start?",
+      "md": "- **Phone numbers connected to FineGuide**, through **Twilio or your own SIP trunk**. Numbers come in through Telephony; the channels you add there show up in Number Routing automatically.\n- **One assistant per line**, each with voice switched on. On the assistant's **Voice** page, \"Answer voice calls\" must be on; otherwise Number Routing says \"None of your assistants has voice switched on, so there is nothing for a number to ring.\"\n- **A clear purpose for each line**, written down: who calls it, what they usually want, and when a person should take over."
+    },
+    {
+      "h2": "How does Number Routing work?",
+      "md": "Open **Telephony → Number Routing**. The page subtitle is the rule to remember: \"inbound calls only ring an assistant when the number is mapped - otherwise the call is ignored.\"\n\nAt the top, three counts: **Numbers**, **Routed** and **Unrouted**. Below, a table with **Number**, **Source** (the channel it comes from, or \"Manual mapping\") and **Routes to assistant**. For each number pick the assistant; assistants without voice are marked \"no voice\".\n\n- **Numbers from your channels** \"appear here automatically\". Map each one.\n- **\"Map a number not backed by a channel\"** lets you type any number in E.164 format (country code first, like +44…) and choose its assistant.\n- **Reassigning**: if a number already rings another assistant, FineGuide asks \"Reassign it?\" and warns that the other assistant \"will stop receiving this number\".\n- **\"Clear routing\"** stops a number: \"Calls to this number will be ignored until you map it again.\"\n\nOn each assistant's **Voice** page, **Phone numbers** then lists \"Where callers reach this assistant\", with a link to manage them in Telephony."
+    },
+    {
+      "h2": "How do you make each line's assistant fit its callers?",
+      "md": "With routing done, tune each assistant on its **Voice** page:\n\n- **Greeting**: \"The first thing callers hear\". The sales line can name the offer; the support line can ask for an order number straight away.\n- **Languages** and **Voice**: a line for Spanish speakers gets Spanish and a voice that suits it; \"It answers in the language the caller speaks.\"\n- **\"Instructions for calls\"**: \"Used instead of the Persona instructions while the assistant is on a call.\" Write each line's rules here.\n- **Answering hours**: the sales line might ring the assistant \"Always\", while the support line forwards to the team during the day.\n- **Transfer to a person**: each line can transfer to its own **Team number**: sales calls to the sales desk, support calls to support.\n\nBecause each assistant has its own **Learning Context**, the knowledge can differ too: the sales assistant reads the price list and product pages, the support assistant the manuals and returns policy."
+    },
+    {
+      "h2": "A worked example: a kitchen appliance brand with three lines",
+      "md": "*An illustration, not a customer.* An appliance brand has three numbers on its Twilio account: a sales line printed in catalogues, a service line on warranty cards, and a Spanish line for its customers in Spain.\n\nIt runs three assistants. \"Sales\" knows the catalogue and dealer list, greets with \"Thanks for calling, which appliance are you looking at?\", and transfers to the sales desk only during team hours. \"Service\" knows the manuals and warranty terms, asks for the model number first, and takes callback requests outside hours, which arrive as tasks in the CRM. \"Ventas\" is a clone of Sales with Spanish knowledge and Spanish as its only language.\n\nIn Number Routing the three Twilio numbers appear automatically; each is mapped to its assistant, and the Unrouted count goes to zero. A fourth number, a toll-free number on another carrier forwarded into the SIP trunk, is added with \"Map a number not backed by a channel\" and routed to Service."
+    },
+    {
+      "h2": "Mistakes to avoid when routing numbers",
+      "md": "- **Leaving numbers unrouted.** An unmapped number's calls are ignored. Check the Unrouted count after adding any number.\n- **One number moved by accident.** Reassigning takes it from the other assistant. Read the confirmation.\n- **Copying the same greeting to every line.** The point of separate assistants is that each greets for its own callers.\n- **A transfer number nobody answers.** Each line's Team number should ring a team that is there, during the hours you set.\n- **Forgetting to switch voice on.** A new assistant cannot be chosen until \"Answer voice calls\" is on."
+    },
+    {
+      "h2": "How do you check every line works?",
+      "md": "Call each number from your mobile: check that the right greeting plays, ask a question only that line's assistant should know, and ask for a person to test the transfer. Then check Number Routing shows zero Unrouted. Over the following weeks, if you score calls in Voice QA, per-line departments make it easy to compare how each line's callers are served."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Switch on voice for each line's assistant",
+      "text": "On each assistant's Voice page turn on \"Answer voice calls\" and set its Greeting, Voice and Languages."
+    },
+    {
+      "name": "Connect your numbers",
+      "text": "Add your Twilio numbers or SIP trunk in Telephony; their numbers appear in Number Routing."
+    },
+    {
+      "name": "Open Number Routing",
+      "text": "Go to Telephony → Number Routing and check the Numbers, Routed and Unrouted counts.",
+      "screen": "media/screens/number-routing.png"
+    },
+    {
+      "name": "Choose the assistant for each number",
+      "text": "In \"Routes to assistant\" pick the assistant each number should ring; confirm if a number moves from another assistant."
+    },
+    {
+      "name": "Map numbers not backed by a channel",
+      "text": "Use \"Map a number not backed by a channel\" with an E.164 number and an assistant."
+    },
+    {
+      "name": "Give each line its own knowledge",
+      "text": "In each assistant's Learning Context load what that line's callers ask about; clone an assistant (Assistant Persona → Clone this assistant) for a language or brand variant.",
+      "screen": "media/screens/learning-context-documents.png"
+    },
+    {
+      "name": "Set each line's transfer and hours",
+      "text": "On each Voice page set Answering hours and Transfer to a person with that line's Team number."
+    },
+    {
+      "name": "Call every number",
+      "text": "Call each line from your phone and check greeting, answers and transfer; Unrouted should be zero."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I have different AI assistants on different phone numbers?",
+      "a": "Yes. In Telephony → Number Routing each number routes to the assistant you choose."
+    },
+    {
+      "q": "What happens to calls on a number that is not routed?",
+      "a": "They are ignored: inbound calls only ring an assistant when the number is mapped."
+    },
+    {
+      "q": "Why can't I pick an assistant in Number Routing?",
+      "a": "Only assistants with voice switched on can receive calls. Turn on \"Answer voice calls\" on its Voice page."
+    },
+    {
+      "q": "Which phone providers can I use?",
+      "a": "Numbers on Twilio or your own SIP trunk, connected in Telephony."
+    },
+    {
+      "q": "Can two numbers ring the same assistant?",
+      "a": "Yes. Map both numbers to that assistant; its Voice page lists every number that reaches it."
+    }
+  ],
+  "related": [
+    "/integrations/twilio/",
+    "/integrations/sip-trunk/",
+    "/voice-ai/",
+    "/blog/twilio-ai-voice-agent/",
+    "/blog/connect-ai-voice-agent-sip-pbx/",
+    "/industries/call-centers/ai-receptionist/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-documents.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony.json routing.* (subtitle: only rings when mapped, otherwise ignored; kpi Numbers/Routed/Unrouted; noVoiceAssistants; add \"Map a number not backed by a channel\", E.164; reassign.*; clear.*; table.*; row.manual/notRouted/noVoice; empty.body numbers from channels appear automatically)",
+    "FE locales/en/telephony.json layout.items.* (Call Campaigns, Segments, Channels, Number Routing, Integrations), channels.empty.body (Twilio number, SIP trunk)",
+    "FE locales/en/agents-voice.json page.enableLabel, numbers.title/description, sound.*, callSettings.instructionsHint, answering.*, handoff.transfer.*, handoff.teamNumber.*, handoff.callback.hintTeamHours",
+    "BRIEF 0 telephony: \"Twilio or your own SIP trunk\"; BRIEF 4.1 Number Routing",
+    "FE locales/en/agents.json persona.copyDelete.clone (clone of an assistant)"
+  ],
+  "updated": "2026-12-10"
+}

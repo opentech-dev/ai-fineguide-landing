@@ -15,11 +15,13 @@ import ClosingCta from '../../components/ClosingCta.astro';
 import { useTranslations } from '../../i18n/utils';
 import { LABELS as CL } from '../../components/compare/labels';
 import { MCP_ENDPOINT, MCP_TOTAL_ACTIONS } from '../../data/mcp';
-import { pseoRecords } from '../../pseo/site';
+import { groupOf, listName, pseoRecords } from '../../pseo/site';
 
 const SITE = 'https://fineguide.ai';
 const t = useTranslations('en');
 const integrations = (await pseoRecords('integrations')).length;
+// The how-to guides for this page's reader: the automation and developer ones, and any other that links here.
+const devGuides = (await pseoRecords('guides')).filter((r) => groupOf(r) === 'Automation and developers' || r.related.some((l) => l.split('#')[0] === '/docs/'));
 const REF = `${SITE}/api/core/docs`;
 const title = 'Fineguide developer docs: REST API, webhooks, MCP';
 const description = 'Build on Fineguide: the REST API with API keys and its OpenAPI reference, assistant webhooks, assistant actions, workflow webhooks and the MCP server.';
@@ -56,6 +58,7 @@ const toc = [
   ['workflows', 'Workflows and n8n'],
   ['mcp', 'MCP server'],
   ['widget', 'The chat widget'],
+  ...(devGuides.length ? [['guides', 'How-to guides']] : []),
   ['more', 'Integrations and changes'],
 ];
 ---
@@ -154,6 +157,19 @@ const toc = [
         </div>
       </div>
     </section>
+
+    {devGuides.length > 0 && (
+      <section id="guides" class="scroll-mt-24 py-14 md:py-16 px-6 border-t border-[var(--color-border)]/60">
+        <div class="max-w-7xl mx-auto">
+          <h2 class={h2}>How-to guides</h2>
+          <p class="mt-6 max-w-4xl text-lg text-[var(--color-muted)] leading-relaxed">One job at a time, step by step in the app with its own screens.</p>
+          <ul class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-12">
+            {devGuides.map((r) => <li class="border-t border-[var(--color-border)] py-4"><a href={r.path} class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)]">{listName(r)}</a></li>)}
+            <li class="border-t border-[var(--color-border)] py-4"><a href="/guides/" class="text-lg font-semibold text-[var(--color-primary)] hover:underline">All how-to guides</a></li>
+          </ul>
+        </div>
+      </section>
+    )}
 
     <section id="more" class="scroll-mt-24 py-14 md:py-16 px-6 band-tint">
       <div class="max-w-7xl mx-auto">

@@ -67,7 +67,7 @@ export function staticPaths() {
   };
   walk(pages, '');
   // The blog's own index and feed; the hubs of the sets are pages even before they have records.
-  for (const p of ['/blog/', '/blog/rss.xml/', '/changelog/', '/integrations/', '/alternatives/', '/vs/', '/templates/', '/industries/']) out.add(p);
+  for (const p of ['/blog/', '/blog/rss.xml/', '/changelog/', '/integrations/', '/alternatives/', '/vs/', '/templates/', '/industries/', '/guides/']) out.add(p);
   return out;
 }
 

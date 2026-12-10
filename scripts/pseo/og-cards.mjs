@@ -12,6 +12,7 @@ const cards = [
   ['vs', 'X vs Y', 'Two tools side by side, from their own pages, then a third option.'],
   ['industries', 'Industries', 'AI receptionist, website chat, call scoring, WhatsApp and CRM for your kind of business.'],
   ['templates', 'Templates', 'Call scorecards, assistant FAQs and personas, workflows and call scripts to copy.'],
+  ['guides', 'How-to guides', 'One job at a time, step by step in the Fineguide app, with its own screens.'],
   ['changelog', 'What’s new', 'The changes Fineguide customers can see in the app, one sentence each.'],
   ['changes', 'What changed', 'Changes on the official pages our comparisons cite, read again every week.'],
 ];

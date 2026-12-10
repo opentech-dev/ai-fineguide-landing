@@ -1,0 +1,113 @@
+{
+  "set": "guides",
+  "slug": "turn-chat-requests-into-support-tickets",
+  "lang": "en",
+  "title": "How to turn chat requests into support tickets",
+  "description": "Let website visitors raise a support request from the chat and track it: Inbox thread, a task per request, Zendesk or Help Scout tickets, workflows.",
+  "h1": "How to turn chat requests into support tickets with FineGuide",
+  "target_phrase": "chatbot support ticket creation",
+  "answer": "In the assistant's Features page switch on the \"Support request button\": visitors leave their details and describe the problem, the request opens in your Inbox, and a task is made on your default board. Turn on \"Send to Zendesk\" or \"Send to Help Scout\" if your tickets live there. Use a workflow on \"On support request\" to choose the board, priority or owner, or to post it elsewhere.",
+  "takeaways": [
+    "The support request button lets a visitor leave details and describe a problem without waiting for a reply in the chat.",
+    "Each request opens in the Inbox, where your team replies, and creates a task on the default board.",
+    "Requests can also become Zendesk tickets or Help Scout conversations.",
+    "\"On support request\" starts a workflow once per request, with the conversation, what the visitor wrote and the contact."
+  ],
+  "sections": [
+    {
+      "h2": "Why turn chat problems into tickets?",
+      "md": "An AI assistant can answer most questions, but some problems need work: a broken product, a billing error, an account that needs changing. A visitor reporting one of those wants to know it has been recorded and someone will come back. If the problem stays only in the chat, it depends on someone reading that chat in time.\n\nA support request turns the problem into a tracked item: a thread in your Inbox where the team replies, a task on a board with an owner and a due date, and, if your support team works in Zendesk or Help Scout, a ticket there too. Nothing depends on someone remembering a conversation."
+    },
+    {
+      "h2": "How do you switch support requests on?",
+      "md": "Open the assistant's **Features** page and find **Support requests**: \"A button in the chat for leaving details and describing a problem. Requests open in your Inbox.\"\n\n- **\"Support request button\"**: \"Visitors leave their details and describe the problem; you reply from the Inbox.\"\n- The note under it: \"A task is made on your default board for each request. Choose the board, priority or owner with a workflow.\"\n- **\"Send to Zendesk\"**: \"Each request also becomes a Zendesk ticket.\" **\"Send to Help Scout\"**: \"Each request also becomes a Help Scout conversation.\" Each has its **Settings** for the connection.\n\nNext to it, **\"Calls and contact requests\"** is for visitors who want to be called or contacted rather than report a problem: \"Visitors can ask for a call or to get in touch, from a link in the chat or by asking the assistant. Each request opens in your Inbox and is emailed to your team.\" **\"Also send to\"** adds one more email address that receives them."
+    },
+    {
+      "h2": "What happens to a request?",
+      "md": "1. **In the Inbox**: the request opens a thread your team answers from, with departments, assignment, internal notes and Resolve like any other email.\n2. **On the task board**: a task on your default board, so the work has an owner and a status.\n3. **In notifications**: people who switched on the notification type **\"Support requests\"** are told, in the app or by email.\n4. **In other tools**: with Zendesk or Help Scout on, the request also becomes a ticket or conversation there. Developers can also receive the assistant webhook event **Ticket** (\"A support ticket is created\").\n\nTo control where the task goes, use a workflow. The trigger **\"On support request\"**: \"A visitor raises a support request from your assistant's chat: the conversation it opened, what they wrote, and the contact it is filed under. Starts once per request.\" The ready template **\"A task for each support request\"** in Workflows → Templates is ready to turn on; adapt it to choose the board, priority and owner."
+    },
+    {
+      "h2": "How do you route requests by type?",
+      "md": "A workflow can sort requests before anyone reads them:\n\n1. Trigger **\"On support request\"**.\n2. **Classify** the text into categories such as Billing, Technical, Delivery: \"Each category becomes a lane. Anything the model cannot place takes the Other lane.\"\n3. In each lane, **Create task** on the right board with the right priority and **Assign to** the right person; for urgent categories, **Notify** the team lead.\n4. Optionally **Extract** an order number or a device model from what the visitor wrote, and put it in the task title.\n\nTest it in the **Tests** tab on a real chat before turning it on."
+    },
+    {
+      "h2": "A worked example: a smart-thermostat maker",
+      "md": "*An illustration, not a customer.* A smart-thermostat maker's website assistant answers set-up questions from the manuals. When a device is faulty, visitors press the support request button and describe the problem.\n\nEach request lands in the Inbox, where the support team replies by email, and the company's workflow on \"On support request\" classifies it into Hardware fault, App problem or Billing. Hardware faults become High priority tasks on the \"Returns\" board assigned to the RMA desk, with the serial number extracted into the task title; app problems go to the \"Software\" board; billing to finance. \"Send to Zendesk\" stays off, because the team works in FineGuide. The support lead's \"Support requests\" notification is set to email, so nothing waits over a weekend."
+    },
+    {
+      "h2": "Mistakes to avoid with chat support requests",
+      "md": "- **No owner for the default board.** Requests become tasks there; make sure someone works it, or route with a workflow.\n- **Asking for a request when the assistant could answer.** Keep the knowledge good so the button is used for real problems.\n- **Two ticket systems at once.** If your team lives in Zendesk, send requests there and do not also work them in the Inbox.\n- **Silence after the request.** Reply in the Inbox thread soon, even if only to confirm it is being handled.\n- **Untested routing.** Run the workflow in Tests on a real chat first."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Turn on the support request button",
+      "text": "In the assistant's Features → Support requests switch on \"Support request button\"."
+    },
+    {
+      "name": "Send to your ticket system if you use one",
+      "text": "Switch on \"Send to Zendesk\" or \"Send to Help Scout\" and fill in their Settings."
+    },
+    {
+      "name": "Add calls and contact requests",
+      "text": "Switch on \"Calls and contact requests\" and, if needed, an \"Also send to\" email address."
+    },
+    {
+      "name": "Reply from the Inbox",
+      "text": "Requests open as threads in the Inbox; assign, note and Resolve them there.",
+      "screen": "media/screens/shared-inbox.png"
+    },
+    {
+      "name": "Work the tasks on the board",
+      "text": "Each request also makes a task on the default board.",
+      "screen": "media/screens/crm-tasks-board.png"
+    },
+    {
+      "name": "Route requests with a workflow",
+      "text": "Use the template \"A task for each support request\", or build a workflow on \"On support request\" with Classify and Create task.",
+      "screen": "media/screens/workflow-templates.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can website visitors open a support ticket from the chat?",
+      "a": "Yes. With the \"Support request button\" on, visitors leave their details and describe the problem; the request opens in your Inbox and a task is made on your default board."
+    },
+    {
+      "q": "Can chat requests go to Zendesk or Help Scout?",
+      "a": "Yes. \"Send to Zendesk\" makes each request a Zendesk ticket; \"Send to Help Scout\" makes it a Help Scout conversation."
+    },
+    {
+      "q": "Can I choose which board and person get the task?",
+      "a": "Yes, with a workflow on \"On support request\", or the ready template \"A task for each support request\"."
+    },
+    {
+      "q": "How is my team told about new requests?",
+      "a": "Through the \"Support requests\" notification type, in the app or by email."
+    },
+    {
+      "q": "What is the difference with a call request?",
+      "a": "\"Calls and contact requests\" are for visitors who want a call or to get in touch; each opens in the Inbox and is emailed to your team."
+    }
+  ],
+  "related": [
+    "/integrations/zendesk/",
+    "/integrations/helpscout/",
+    "/templates/workflow/support-request-task/",
+    "/help-desk/",
+    "/blog/zendesk-freshdesk-alternative-ai-help-desk/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/shared-inbox.png",
+    "media/screens/crm-tasks-board.png",
+    "media/screens/workflow-templates.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-features.json requests.* (title, description, buttonLabel/buttonHint, taskNote, templatesLink, contactLabel/contactHint, contactEmailLabel/Hint, zendeskLabel/Hint, helpscoutLabel/Hint, Settings)",
+    "FE locales/en/workflows-elements.json triggers.ticketCreated.description, classify.*, extract.*, createTask.*, notify.*",
+    "BRIEF 4.5 template 12 \"A task for each support request\" (ready to turn on); FE notifications.json types.botTicketCreated (\"Support requests\"); FE agents-webhooks.json events.ticket",
+    "BRIEF 4.1 Inbox (departments, assignment, internal notes, Resolve)"
+  ],
+  "updated": "2026-12-10"
+}

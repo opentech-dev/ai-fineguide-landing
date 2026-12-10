@@ -43,9 +43,9 @@ export async function addPseoToLlms(dir, log) {
   if (accepted.length) {
     out.push(
       '',
-      '## Integrations, alternatives, comparisons, industries and templates',
+      '## Integrations, alternatives, comparisons, industries, templates and how-to guides',
       '',
-      'Pages in English, one per integration, product alternative, head-to-head comparison, industry use and template. Every page is also plain Markdown at its address followed by `index.md` (and for a request with `Accept: text/markdown`). Every fact about another product links to its official page with the date it was read.',
+      'Pages in English, one per integration, product alternative, head-to-head comparison, industry use, template and how-to guide (one job done in the Fineguide app, step by step). Every page is also plain Markdown at its address followed by `index.md` (and for a request with `Accept: text/markdown`). Every fact about another product links to its official page with the date it was read.',
     );
     for (const id of SET_IDS) {
       const rs = accepted.filter((r) => r.set === id);

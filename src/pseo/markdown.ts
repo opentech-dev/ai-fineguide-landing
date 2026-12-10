@@ -24,6 +24,16 @@ export function templateMarkdown(t: PseoRecord['template']): string {
   return [t.intro ?? '', t.md ?? ''].filter(Boolean).join('\n\n');
 }
 
+/**
+ * The section the steps follow: the last one, except on a how-to guide, where they follow "what you need before you
+ * start" (or the first section) so the sections after them explain the choices, the example and the mistakes.
+ */
+export function stepsAfterSection(r: PseoRecord): number {
+  if (r.set !== 'guides') return r.sections.length - 1;
+  const i = r.sections.findIndex((s) => /before you start|you need|what to prepare/i.test(s.h2));
+  return i >= 0 ? i : 0;
+}
+
 export async function recordMarkdown(r: PseoRecord): Promise<string> {
   const set = SETS[r.set];
   const related = await Promise.all(r.related.map(async (p) => `- [${await pageLabel(p)}](${SITE}${p})`));
@@ -43,12 +53,15 @@ export async function recordMarkdown(r: PseoRecord): Promise<string> {
     '',
   ];
   if (r.table) out.push(tableMarkdown(r.table), '');
-  for (const s of r.sections) out.push(`## ${s.h2}`, '', s.md.trim(), '');
-  if (r.steps?.length) {
-    out.push('## Step by step', '');
-    r.steps.forEach((s, i) => out.push(`${i + 1}. **${s.name}.** ${s.text}`));
-    out.push('');
-  }
+  const after = stepsAfterSection(r);
+  r.sections.forEach((s, i) => {
+    out.push(`## ${s.h2}`, '', s.md.trim(), '');
+    if (i === after && r.steps?.length) {
+      out.push('## Step by step', '');
+      r.steps.forEach((x, n) => out.push(`${n + 1}. **${x.name.replace(/[.:]\s*$/, '')}.** ${x.text}`));
+      out.push('');
+    }
+  });
   const tpl = templateMarkdown(r.template);
   if (tpl) out.push(`## ${typeof r.template === 'object' && r.template?.title ? r.template.title : 'The template'}`, '', tpl.trim(), '');
   out.push('## Questions people ask', '');

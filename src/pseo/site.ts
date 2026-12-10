@@ -10,7 +10,7 @@ import { BEST_GUIDES } from '../data/best';
 import { blogPosts } from '../blog';
 import { renderMarkdown } from '../blog';
 
-export type SetId = 'integrations' | 'alternatives' | 'vs' | 'industries' | 'templates';
+export type SetId = 'integrations' | 'alternatives' | 'vs' | 'industries' | 'templates' | 'guides';
 export interface PseoRecord {
   set: SetId;
   slug: string;
@@ -112,6 +112,8 @@ const PAGE_LABELS: Record<string, string> = {
   '/vs/': 'X vs Y comparisons',
   '/templates/': 'Templates',
   '/industries/': 'Fineguide by industry',
+  '/guides/': 'How-to guides',
+  '/docs/': 'Developer docs',
 };
 
 /** A site path's name for a link. */
@@ -134,11 +136,12 @@ export async function pageLabel(path: string): Promise<string> {
   return humanize(last);
 }
 
-/** The programmatic pages that link to a page of the site (its "related" names it), for the links back. */
-export async function pagesLinkingTo(path: string, limit = 8): Promise<PseoRecord[]> {
-  const order: SetId[] = ['integrations', 'industries', 'alternatives', 'vs', 'templates'];
+/** The programmatic pages that link to a page of the site (its "related" names it), for the links back; only those of `sets` when given. */
+export async function pagesLinkingTo(path: string, limit = 8, sets?: SetId[]): Promise<PseoRecord[]> {
+  const order: SetId[] = ['integrations', 'industries', 'alternatives', 'vs', 'templates', 'guides'];
   const p = path.endsWith('/') ? path : `${path}/`;
   return (await pseoRecords())
+    .filter((r) => !sets || sets.includes(r.set))
     .filter((r) => r.path !== p && r.related.some((l) => (l.split('#')[0].endsWith('/') ? l.split('#')[0] : `${l.split('#')[0]}/`) === p))
     .sort((a, b) => order.indexOf(a.set) - order.indexOf(b.set) || a.path.localeCompare(b.path))
     .slice(0, limit);

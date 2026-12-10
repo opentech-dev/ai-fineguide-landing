@@ -11,7 +11,8 @@
  * - banned words: the owner's other products, AI attribution ("made with AI"), the company placed in the wrong country;
  *   prices on alternatives and vs pages; headings that list Fineguide's limits ("when not to use", "is stronger");
  *   raw HTML in the Markdown;
- * - alternatives and vs: a table and a "Which should you pick?" section, and sources;
+ * - alternatives and vs: a table and a "Which should you pick?" section, and sources; guides: their steps and at least
+ *   three screens of the app;
  * - every related link is a page of this site that exists (another programmatic page counts only if it passes too);
  * - every screenshot it uses is in the site (public/images/pseo/screens/);
  * - every source answers (from the cache the check command keeps; src/pseo/sources.mjs).
@@ -172,6 +173,7 @@ export function checkRecord(r, ctx) {
   if (r.steps !== undefined) {
     if (!Array.isArray(r.steps) || !r.steps.length || !r.steps.every((s) => str(s?.name) && str(s?.text))) errors.push('every step needs name and text');
   }
+  if (set.steps && (!Array.isArray(r.steps) || r.steps.length < set.steps)) errors.push(`steps are required on ${set.id} pages (${set.steps} at least, has ${Array.isArray(r.steps) ? r.steps.length : 0})`);
   if (!Array.isArray(r.facts_from_code) || !r.facts_from_code.length) warnings.push('facts_from_code is empty (the audit trail for Fineguide claims)');
 
   // Words of its own.
@@ -198,6 +200,7 @@ export function checkRecord(r, ctx) {
 
   // Screenshots.
   const screens = [...new Set([...(Array.isArray(r.screens) ? r.screens : []), ...(Array.isArray(r.steps) ? r.steps.map((s) => s?.screen).filter(Boolean) : [])])];
+  if (set.screens && screens.length < set.screens) errors.push(`${screens.length} screen(s) of the app (${set.screens} at least on ${set.id} pages)`);
   for (const s of screens) {
     const file = String(s).replace(/^\/?(?:media\/screens\/|images\/pseo\/screens\/)/, '');
     if (!/^[a-z0-9][a-z0-9._-]*\.(png|jpg|jpeg|webp)$/i.test(file) || !ctx.screenExists(file)) errors.push(`screen "${s}" is not in the site (npm run pseo:import copies the library's screens)`);
@@ -229,7 +232,7 @@ export function checkRecord(r, ctx) {
 }
 
 /** @param {string} p */
-const isPseoPath = (p) => /^\/(integrations|alternatives|vs|templates)\/./.test(p) || /^\/industries\/[^/]+\/[^/]+\/$/.test(p);
+const isPseoPath = (p) => /^\/(integrations|alternatives|vs|templates|guides)\/./.test(p) || /^\/industries\/[^/]+\/[^/]+\/$/.test(p);
 
 /**
  * The whole gate over every record: each record's own checks, then uniqueness within its set, then links between

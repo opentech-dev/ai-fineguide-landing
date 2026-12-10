@@ -1,0 +1,120 @@
+{
+  "set": "guides",
+  "slug": "run-a-customer-satisfaction-survey-by-phone",
+  "lang": "en",
+  "title": "How to run a customer satisfaction survey by phone",
+  "description": "Run a phone CSAT or NPS survey with an AI voice assistant: consent first, rating and yes/no questions, follow-ups, a call list, then a per-question report.",
+  "h1": "How to run a customer satisfaction survey by phone with FineGuide",
+  "target_phrase": "customer satisfaction survey by phone",
+  "answer": "In Telephony → Call Campaigns create a survey campaign. Write the consent question (required, read exactly as written; a refusal ends the call), then the questions in order: \"A number on a scale\", \"They say yes or no\", \"One of the options you write\" or \"Whatever they say\", with follow-ups for low scores. Add a segment, set retries and calling hours, test, launch, and read the per-question report.",
+  "takeaways": [
+    "A survey campaign asks your questions in order, one at a time, and records each answer during the call.",
+    "Consent comes first and is required; nothing is recorded until the person agrees.",
+    "Rating questions on a 0–10 scale show promoters, passives and detractors in the report.",
+    "Open answers are collected under Comments; the report exports as a data table or a printable report."
+  ],
+  "sections": [
+    {
+      "h2": "Why survey customers by phone?",
+      "md": "Email surveys are cheap and mostly ignored. The customers who answer them are often the happiest or the angriest, and the many in between stay silent. A short phone survey reaches people who never click a survey link, and it gets the \"why\" behind a score: a person explains in a sentence what a form would reduce to a number.\n\nThe catch has always been the cost of the calls. A FineGuide voice assistant makes them for you: it asks for consent, asks your questions in order, asks a follow-up when someone gives a low score, records every answer, and puts the results in a report while the campaign is still running."
+    },
+    {
+      "h2": "What do you need before you start?",
+      "md": "- **A voice assistant** with voice on, a natural voice and the languages your customers speak.\n- **An outbound channel** (a Twilio number or your own SIP trunk) in Telephony.\n- **Who to call**: a segment of customers with phone numbers, for example everyone served in the last month, built from CRM tags or a CSV import.\n- **Three to five questions you will act on.** Each question adds time to every call. Ask only what someone will read and do something about."
+    },
+    {
+      "h2": "How do you set up the survey questions?",
+      "md": "Create the campaign in **Telephony → Call Campaigns → New campaign** and choose **survey**: \"Ask a set of questions; answers are extracted per call into a report.\" The **Survey questions** step explains: \"The assistant asks these in order, one at a time, and records each answer during the call.\"\n\n1. **Consent** comes first, marked \"Required first\": \"User must agree to take the survey. A refusal ends the call.\" It is \"Read out exactly as written, in your campaign's language.\" Until you write it, the rest is locked: \"The assistant records nothing until the respondent has agreed.\" Example: \"We'd like to ask you three quick questions about your recent visit. It takes about a minute. Is that alright?\"\n2. **Questions**, each answered with one of four types:\n   - **\"A number on a scale\"** with a from and to, e.g. 0 to 10 for \"How likely are you to recommend us?\" or 1 to 5 for satisfaction;\n   - **\"They say yes or no\"**;\n   - **\"One of the options you write\"**, at least two options, written as words;\n   - **\"Whatever they say\"**, an open answer.\n3. **Required**: \"On: the assistant asks again before moving on. Off: it moves on if they will not answer.\"\n4. **Follow-up question**: \"Ask it when they pick\" certain options or give certain answers, for example \"What could we do better?\" after a score of 0 to 6.\n\n\"Last, the assistant thanks them and ends the call.\" In the **AI agent** step, the optional **Prompt** is \"Spoken before the questions\"; use it to greet and explain who is calling."
+    },
+    {
+      "h2": "What does the report show?",
+      "md": "Once calls complete, the **Report** fills in per question. For a scale question it shows how many answered, the **Average** and the bars per score; on a 0–10 question it also counts **promoters**, **passives** and **detractors**. Yes-or-no questions show the share of Yes. Open answers are collected under the **Comments** tab, flagged \"low confidence\" where the extraction was unsure. While calls are still being processed, the report says it is \"Analyzing responses\" and updates itself.\n\nThe campaign page also has the **Outcome breakdown** (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) and the **Contacts** tab with each person's status and result. The report exports as a **CSV** (\"Data table\") or a **PDF** (\"Printable report\")."
+    },
+    {
+      "h2": "A worked example: a heating company's service survey",
+      "md": "*An illustration, not a customer.* A heating company services about 130 boilers a month. It wants to know whether customers would recommend it and whether the engineer explained the work.\n\nThe survey campaign uses its assistant \"Iris\", calling in English and Spanish. Consent: \"We'd like to ask you three short questions about your boiler service. It takes a minute. Is that OK?\" Questions: 0–10 recommend (Required, follow-up \"What's the main reason for your score?\" when 0 to 6); \"Did the engineer explain what was done?\" (yes or no); and \"Is there anything we should know?\" (whatever they say). The segment is every contact tagged `serviced-november`. Calls run weekday afternoons with two retries.\n\nAfter a week, 89 calls are completed. The report shows the average score and the share who said the engineer explained the work. The service manager reads the detractors' follow-up answers in Comments, finds that most mention a missed time window, and calls each of them personally."
+    },
+    {
+      "h2": "Mistakes to avoid in phone surveys",
+      "md": "- **Too many questions.** Five questions on the phone feels long. Three is usually enough.\n- **A consent question that sounds like a sales call.** Say who you are, why you are calling and how long it takes.\n- **Numeric options in a choice question.** The app refuses them: \"write the options as words. For a number, use a rating scale.\"\n- **No follow-up on low scores.** The number tells you there is a problem; the follow-up tells you what it is.\n- **Calling too soon or too late.** A day or two after the service is fresh in mind; a month later it is not."
+    },
+    {
+      "h2": "How do you act on the results?",
+      "md": "Read the detractors' comments first and call those customers back: the survey found them for you. Export the report as CSV to share with the team, and compare averages between campaigns month by month. If you score your own calls in Voice QA, the comments often point at the rules worth adding."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create a survey campaign",
+      "text": "In Telephony → Call Campaigns → New campaign choose survey and name it."
+    },
+    {
+      "name": "Pick the assistant and greeting",
+      "text": "In AI agent choose the voice assistant; use the Prompt to say who is calling and why."
+    },
+    {
+      "name": "Write the consent question",
+      "text": "In Survey questions write what the assistant says to ask for agreement; it is read exactly as written, and a refusal ends the call."
+    },
+    {
+      "name": "Add the questions and follow-ups",
+      "text": "Add each question with its answer type, set Required, and add a follow-up for low scores.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    },
+    {
+      "name": "Choose who to call",
+      "text": "In Segments add a segment of customers with phone numbers.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries, channel and schedule",
+      "text": "Set Retry logic and the outbound channel; on the campaign page set calling hours and the time zone."
+    },
+    {
+      "name": "Test, launch and read the report",
+      "text": "Make a Test call, launch, and read the per-question report, Comments and Outcome breakdown; export as CSV or PDF.",
+      "screen": "media/screens/campaign-report-full.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can an AI run a customer satisfaction survey over the phone?",
+      "a": "Yes. A survey campaign asks your questions in order after the person consents, records each answer, and builds a per-question report."
+    },
+    {
+      "q": "Can I ask an NPS question by phone?",
+      "a": "Yes. Use \"A number on a scale\" from 0 to 10; the report counts promoters, passives and detractors."
+    },
+    {
+      "q": "What happens if the customer does not want to take part?",
+      "a": "The consent question comes first, and a refusal ends the call. Nothing is recorded until the person agrees."
+    },
+    {
+      "q": "Can the assistant ask why someone gave a low score?",
+      "a": "Yes. Add a follow-up question that is asked only for the answers you choose, such as 0 to 6."
+    },
+    {
+      "q": "Can I export the answers?",
+      "a": "Yes. The report exports as a CSV data table or a printable PDF."
+    }
+  ],
+  "related": [
+    "/templates/call-script/customer-satisfaction-survey/",
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/templates/call-script/b2b-nps-survey/",
+    "/voice-ai/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/campaign-survey-answers.png",
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-report-full.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.survey, step2.intro.* (Prompt spoken before the questions), questions.header.description, questions.errors.* (consent required; numericOption), editor.consent.* (Required first; refusal ends the call; read exactly as written), editor.lockedNotice, editor.types.* (scale, yes/no, choice, open), editor.question.requiredTitle, editor.followUp.*, editor.end",
+    "FE locales/en/telephony-campaigns.json surveyReport.* (Average, promoters, passives, detractors, Yes, low confidence, Comments), report.tabs.*, surveyReport.extraction.awaiting, reportExport.csvHint/pdfHint",
+    "BRIEF 4.7 Outcome breakdown, Contacts tab; screens campaign-survey-answers.png, campaign-report-full.png (assistant Iris, en/es, 89 completed of 128)"
+  ],
+  "updated": "2026-12-10"
+}

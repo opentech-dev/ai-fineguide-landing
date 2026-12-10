@@ -1,0 +1,129 @@
+{
+  "set": "guides",
+  "slug": "confirm-appointments-by-phone",
+  "lang": "en",
+  "title": "How to confirm appointments by phone automatically",
+  "description": "Call tomorrow's appointments with an AI voice assistant: import the list with times, build a tag segment, write the script with placeholders, schedule it.",
+  "h1": "How to confirm appointments by phone automatically with FineGuide",
+  "target_phrase": "automated appointment confirmation calls",
+  "answer": "Each day, import tomorrow's appointments into CRM → Contacts (phone, name, and the time in a custom field) with a tag such as confirm-tomorrow. Make a Telephony → Segments segment that filters by that tag. Create an outreach campaign in Call Campaigns with a Custom script that uses the time placeholder, choose calling hours and retries, make a test call, and launch. Read each call's result in the campaign.",
+  "takeaways": [
+    "An outreach campaign lets you write the call script yourself, with contact fields filled in per person.",
+    "A tag segment is dynamic: every contact carrying the tag is in it, so a daily import with a tag refreshes the list.",
+    "Appointment times can be imported into a custom field created during the import.",
+    "Use a survey campaign instead when you want each answer (\"attending: yes or no\") counted in a report."
+  ],
+  "sections": [
+    {
+      "h2": "Why confirm appointments by phone?",
+      "md": "No-shows are expensive for anyone who sells time: clinics, salons, garages, tutors, consultants. A slot booked and not used cannot be sold again at short notice, and a reminder sent by email is easy to ignore. A short call the day before (\"Hi, just confirming your appointment tomorrow at 10:30, can you still make it?\") is the most direct way to hear \"yes\", \"no\" or \"can we move it?\" in time to fill the slot.\n\nCalling every appointment by hand takes a receptionist hours each week. A FineGuide voice assistant makes those calls from a list, says the right time to each person, retries when nobody answers, and leaves your team the few calls that need a human: the ones who want to rebook."
+    },
+    {
+      "h2": "What do you need before you start?",
+      "md": "- **A voice assistant** with \"Answer voice calls\" on, a suitable voice and the languages your customers speak.\n- **An outbound channel** in Telephony (a Twilio number or your own SIP trunk) the campaign dials through.\n- **Tomorrow's appointments as a spreadsheet** exported from your booking system: name, phone with country code, appointment time, and anything else the call should mention (service, location, practitioner).\n- **Agreement on what the assistant may promise.** On calls it cannot move bookings in your system; it can confirm, take a cancellation, and tell the person how rebooking works or that your team will call."
+    },
+    {
+      "h2": "How do you get tomorrow's list into FineGuide?",
+      "md": "Use **CRM → Contacts → Import / Export**. The import takes \"an Excel (.xlsx) or CSV file\", and \"After upload, map each file column to a contact field\". Map name and phone, and for the appointment time choose **\"+ Create custom field…\"** to make a field such as `appointment_time` the first time. Existing contacts are updated rather than duplicated, and imports \"run in the background\".\n\nThen build the call list in **Telephony → Segments → New segment** with **\"Filter by tags\"**: a \"Dynamic segment: every CRM contact carrying one of the selected tags\". Tag tomorrow's appointments `confirm-tomorrow` (select them in CRM → Contacts and use the bulk \"Add tag\"; \"Remove tag\" clears yesterday's batch). Because the segment is dynamic, tomorrow's batch simply carries the tag; remove it from yesterday's."
+    },
+    {
+      "h2": "How do you write the confirmation call?",
+      "md": "In **Telephony → Call Campaigns → New campaign** choose the type **outreach**: \"Write the call script yourself. Full control over what the assistant says.\" Then, in the **AI agent** step:\n\n- **AI assistant**: the voice assistant that places the calls.\n- **First message** (optional): \"replaces the assistant's configured first message for this campaign's calls\". For example: \"Hi {first name}, this is Clara from Northside Dental, calling about your appointment tomorrow.\"\n- **Custom script** (optional): \"When set, this script replaces the assistant's prompt … for every call in this campaign.\" Use **\"Insert a contact field\"** to put `appointment_time` and the name in the text; each placeholder \"is filled in per contact at dial time\". A **Preview** shows the script for a sample contact.\n\nA good confirmation script is short: say who is calling and why, state the date and time, ask whether they can make it, and handle three answers: yes (thank them), no (take the cancellation and say the slot will be freed), or \"can I move it?\" (say the team will call to rebook, or give the booking link or number). Fill the time field for every contact on the list, so no call has a gap where the time should be."
+    },
+    {
+      "h2": "Which campaign settings fit confirmations?",
+      "md": "- **Segments**: add the `confirm-tomorrow` segment.\n- **Retry logic**: 2 retries; busy after 15 minutes, no answer after 2 hours; do not retry on declined, finished, or \"Person asked not to be contacted again\".\n- **Outbound channel**: the number customers know, and a few parallel calls.\n- **Schedule** (on the campaign page): today's afternoon window, last day today, your time zone.\n\nMake a **Test call** to your own phone, check the checklist (\"I have checked the schedule, the time zone and the test calls\") and launch. For a daily routine, **duplicate** the campaign (\"Copied as a new draft. Set its schedule before launching it\") instead of building it again.\n\nIf you want answers counted rather than read, use a **survey** campaign: after the required consent question (\"Is now a good moment to confirm tomorrow's appointment?\"), a \"They say yes or no\" question \"Will you be able to attend?\" gives a per-question report."
+    },
+    {
+      "h2": "A worked example: a physiotherapy practice",
+      "md": "*An illustration, not a customer.* A physiotherapy practice in Lyon has about 40 appointments a day and loses three or four to no-shows. At 13:00 the receptionist exports tomorrow's diary, imports it with the time into `appointment_time`, selects yesterday's batch in Contacts and uses the bulk \"Remove tag\", then selects today's and uses \"Add tag\" `confirm-tomorrow`.\n\nThe duplicated campaign calls between 14:00 and 18:30. Of 40 contacts, most confirm; three cancel and two ask to move. The receptionist reads each call's result in the campaign's Contacts tab, offers the freed slots to the waiting list and calls the two who want to rebook. Missed calls are retried twice before 18:30."
+    },
+    {
+      "h2": "Mistakes to avoid with confirmation calls",
+      "md": "- **Times in different formats.** \"14:30\", \"2.30pm\" and \"14h30\" read aloud differently. Export one format.\n- **A script that tries to rebook on the call.** On calls the assistant takes the request; your team or your online booking changes the appointment.\n- **Calling too late.** A cancellation at 19:00 is hard to refill. Call early in the afternoon.\n- **Forgetting yesterday's tag.** The dynamic segment would call yesterday's patients again.\n- **No test call after changing the script.** Hear it once before launching."
+    },
+    {
+      "h2": "How do you measure it?",
+      "md": "The campaign's **Outcome breakdown** counts Completed, No answer, Busy, Rejected, Not interested, Failed and Skipped; the **Contacts** tab shows each person's status, retries, duration and result. Compare your no-show rate for a month before and after; that is the number the calls exist to move."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Import tomorrow's appointments",
+      "text": "In CRM → Contacts → Import / Export upload the file, map name and phone, and map the time with \"+ Create custom field…\".",
+      "screen": "media/screens/crm-contacts-list.png"
+    },
+    {
+      "name": "Tag them and build a tag segment",
+      "text": "Tag the batch confirm-tomorrow; in Telephony → Segments create a \"Filter by tags\" segment for it."
+    },
+    {
+      "name": "Create an outreach campaign",
+      "text": "In Telephony → Call Campaigns → New campaign choose outreach, then pick the voice assistant in AI agent."
+    },
+    {
+      "name": "Write the first message and script",
+      "text": "Use \"Insert a contact field\" to put the name and appointment_time in the First message and Custom script; check the Preview."
+    },
+    {
+      "name": "Set segment, retries and channel",
+      "text": "Add the segment, set Retry logic and Do not retry on, and choose the outbound channel and parallel calls."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "Set today's calling window on the campaign page, make a Test call, confirm the checklist and launch.",
+      "screen": "media/screens/campaign-report-full.png"
+    },
+    {
+      "name": "Act on each result",
+      "text": "Read statuses and results in the Contacts tab; free cancelled slots and call those who want to rebook.",
+      "screen": "media/screens/campaign-contacts.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can an AI call my customers to confirm appointments?",
+      "a": "Yes. An outreach call campaign calls a list of contacts with a script you write, saying each person's appointment time from a contact field."
+    },
+    {
+      "q": "Can the AI move the appointment during the call?",
+      "a": "On calls the assistant takes the request; your team, or your own booking page, changes the appointment."
+    },
+    {
+      "q": "How does the assistant know each appointment time?",
+      "a": "Import the time into a contact custom field and insert that field in the script; it is filled in per contact when the call is placed."
+    },
+    {
+      "q": "Can I get a yes/no report of who will attend?",
+      "a": "Use a survey campaign: after the consent question, a yes-or-no question gives a per-question report."
+    },
+    {
+      "q": "Do I have to rebuild the campaign every day?",
+      "a": "No. Duplicate it as a new draft and set its schedule; the tag segment picks up the day's contacts."
+    }
+  ],
+  "related": [
+    "/templates/call-script/clinic-appointment-confirmation/",
+    "/templates/call-script/service-appointment-confirmation/",
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/dental-clinics/ai-receptionist/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/crm-contacts-list.png",
+    "media/screens/campaign-report-full.png",
+    "media/screens/campaign-contacts.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm-contacts.json importExport.import.description, importExport.mapping.createField (\"+ Create custom field…\"), mapping.required, recent.updated",
+    "FE locales/en/crm-contacts.json list.bulk.addTag/removeTag",
+    "FE locales/en/telephony-segments.json create.mode.tags.* (\"Dynamic segment: every CRM contact carrying one of the selected tags\"), create.csv.tags.*",
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.outreach/survey, step2.firstMessage.*, step2.script.* (Custom script replaces prompt; Insert a contact field; filled per contact at dial time; Preview), step5.*, step6.*",
+    "FE locales/en/telephony-campaigns-wizard.json questions.errors.consentRequired, editor.types.yesno",
+    "FE locales/en/telephony-campaigns.json detail.duplicate.done, checklist.*, detail.tabs.testCall",
+    "SPEC Wave 2: on calls, bookings become a request (no live booking); campaign contacts missing a field are still called",
+    "BRIEF 4.7 Outcome breakdown; screens campaign-contacts.png"
+  ],
+  "updated": "2026-12-10"
+}

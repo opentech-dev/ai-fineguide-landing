@@ -10,6 +10,9 @@
  * on rhlab (`docker exec fg-marketing-assistant cat /data/assistant/media/screens/<file>`), into
  * public/images/pseo/screens/. --no-screens skips that (a record whose screen is missing is then refused).
  *
+ * --set <id> imports only that set's records (e.g. `npm run pseo:import -- --set guides`); the others in the folder are
+ * left where they are, unchecked.
+ *
  * After it: `npm run build`, commit src/data/pseo + public/images/pseo, push (Jenkins deploys), then
  * `node scripts/pseo/postdeploy.mjs` to ping search engines.
  */
@@ -17,7 +20,7 @@ import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSyn
 import { homedir } from 'node:os';
 import { dirname, join, relative } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { DATA_DIR, SCREENS_DIR } from './config.mjs';
+import { DATA_DIR, SCREENS_DIR, SETS } from './config.mjs';
 import { readRecords, runGate } from './load.mjs';
 
 const args = process.argv.slice(2);
@@ -34,6 +37,18 @@ if (!existsSync(SOURCE)) {
 
 // 1. The helpers' records and the repo's, the helpers' newer copy of a file in place of the repo's.
 const src = readRecords(SOURCE);
+const setAt = args.indexOf('--set');
+const onlySet = setAt >= 0 ? args[setAt + 1] : undefined;
+if (onlySet) {
+  if (!SETS[onlySet]) {
+    console.error(`[pseo:import] unknown set "${onlySet}" (one of ${Object.keys(SETS).join(', ')})`);
+    process.exit(1);
+  }
+  const inSet = (/** @type {string} */ file) => relative(SOURCE, file.startsWith('/') ? file : join(ROOT, file)).split('/')[0] === onlySet;
+  src.items = src.items.filter((i) => inSet(i.file));
+  src.broken = src.broken.filter((b) => inSet(b.file));
+  console.log(`[pseo:import] only the ${onlySet} set`);
+}
 const repo = readRecords(REPO);
 for (const b of src.broken) console.log(`[pseo:import] NOT IMPORTED ${b.file}\n[pseo:import]     - ${b.reason}`);
 console.log(`[pseo:import] ${src.items.length} record(s) in ${SOURCE}, ${repo.items.length} in the repo`);

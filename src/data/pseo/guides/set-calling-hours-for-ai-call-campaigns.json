@@ -1,0 +1,126 @@
+{
+  "set": "guides",
+  "slug": "set-calling-hours-for-ai-call-campaigns",
+  "lang": "en",
+  "title": "How to set calling hours for AI call campaigns",
+  "description": "Schedule outbound AI calls only when people should be called: calling hours per weekday, one time zone, a last day, retries and a test call.",
+  "h1": "How to set calling hours and retry rules for AI call campaigns in FineGuide",
+  "target_phrase": "ai outbound call schedule",
+  "answer": "Open the campaign in Telephony → Call Campaigns and set its Schedule: when it starts (a date and time, or when you press Launch), its last day, the calling hours for each weekday and the time zone; every contact is called on that clock. In Retry logic set the attempts, delays and \"Do not retry on\" for people who declined or asked not to be called again.",
+  "takeaways": [
+    "Calling hours are set per weekday; outside them the campaign waits and resumes at the next window.",
+    "One time zone per campaign: every contact is called on that clock, wherever they are.",
+    "Retries have their own delays for no answer and busy lines; declined calls and \"do not call again\" requests are never redialled.",
+    "A pre-launch checklist asks you to confirm the schedule, the time zone and a test call."
+  ],
+  "sections": [
+    {
+      "h2": "Why do calling hours matter for AI campaigns?",
+      "md": "An AI campaign can place hundreds of calls an hour. That speed is the point, and also the risk: a list called at the wrong time of day annoys people, burns goodwill and, in many countries, breaks rules about when businesses may call. A call at 20:55 that should have waited until tomorrow costs more than it brings.\n\nRules differ by country and by kind of call. In the United States, for example, the Federal Trade Commission's guide to the Telemarketing Sales Rule describes calls \"outside the hours of 8 a.m. and 9 p.m. local time at the location called\" as a violation, unless the person agreed otherwise, and says it is a violation to call a consumer who has \"asked not to be called again\". Check the rules that apply to your calls in your country before you set the hours. FineGuide gives you the controls; which hours are right is your call."
+    },
+    {
+      "h2": "Where are the schedule settings?",
+      "md": "Campaigns are created in **Telephony → Call Campaigns → New campaign**. The wizard covers what the calls say and who gets them; **when** it calls is set on the campaign page. The review step says: \"When it calls is set on the campaign page, where it is launched.\" Until the schedule is saved, \"Launch stays locked\".\n\nThe **Schedule** has four parts:\n\n- **Start**: a day and time for the first call, or \"When you press Launch\". If the moment has passed, the app asks you to choose a later one.\n- **Last day**: a date (\"that day included\"), or \"Until everyone is called\".\n- **Calling hours**: for each weekday, the hours calls may go out. At least one day needs hours.\n- **Time zone**: the checklist puts it plainly: \"Every contact is called on this clock, wherever they are.\"\n\nOutside the calling hours the campaign shows \"Outside calling hours. Calls resume\" at the next window. If you change the schedule while it is calling, \"Calls already ringing finish as they are; the next call follows the new schedule once you save.\""
+    },
+    {
+      "h2": "How should you set retries?",
+      "md": "In the wizard, **Retry logic** decides \"when the dispatcher should redial a contact. Each reason has its own delay so busy lines are retried quickly while unanswered calls wait longer.\"\n\n- **Max retry attempts**: 0 to 10. \"0 = dial each contact only once (no retries).\"\n- **Retry on**: \"Call rang out - try again later\" and \"Line was busy - retry after a short delay\", each with **\"Retry after\"** in minutes.\n- **Do not retry on**: \"Person declined the call\", \"Conversation finished - no need to redial\" and \"Person asked not to be contacted again\".\n\nRetries also only go out within the calling hours. A sensible start for customer calls: 2 retries, 30 minutes after busy, 3 hours after no answer, and all three \"do not retry\" reasons ticked. With a late afternoon window, a long no-answer delay naturally moves the retry to the next day."
+    },
+    {
+      "h2": "Why test before launching?",
+      "md": "The **Test call** tab places a call to your own phone with the campaign's script and voice. Before launch, a **\"Last checklist before launch\"** shows the schedule (\"First call …; calling hours; last day …\"), the **Time zone** and the **Test calls** made, and asks you to tick either \"I have checked the schedule, the time zone and the test calls\" or \"…and want to launch without a test call\". The app recommends a test call \"so you hear exactly what your contacts will hear\".\n\nAlso in the wizard, **Outbound channel** sets **\"Maximum parallel calls\"**: \"the dispatcher never has more than\" that many calls in flight. Keep it modest at first, so a mistake in the script reaches a few people, not hundreds."
+    },
+    {
+      "h2": "A worked example: a gym's membership calls",
+      "md": "*An illustration, not a customer.* A gym in Austin calls lapsed members about returning. The manager checks the rules that apply to her calls and decides on weekday calling hours of 10:00 to 19:00 and Saturday 10:00 to 14:00, no Sundays, in the America/Chicago time zone, which is where all her members live.\n\nThe campaign starts on Monday at 10:00 with a last day two weeks later, \"that day included\". Retry logic: 2 attempts, busy after 20 minutes, no answer after 4 hours; do not retry on declined, finished, and asked not to be contacted again. Maximum parallel calls: 3.\n\nShe makes two test calls to her own phone, adjusts the first message, ticks the checklist and schedules it. At 19:00 the campaign shows \"Outside calling hours\" and resumes at 10:00 the next morning; members who asked not to be called again are never redialled."
+    },
+    {
+      "h2": "Mistakes to avoid with campaign schedules",
+      "md": "- **The wrong time zone.** One clock covers every contact. If your list spans time zones, split it into campaigns per region.\n- **Calling hours that run to the legal limit.** Leave a margin; a retry should not land at the last allowed minute.\n- **Retrying people who said no.** Keep \"Person declined the call\" and \"Person asked not to be contacted again\" ticked.\n- **No last day.** A campaign with \"Until everyone is called\" and a small window can drift into next month. Set an end date that fits the offer.\n- **Launching untested.** One test call catches a wrong name placeholder or a script that is too long."
+    },
+    {
+      "h2": "How do you watch a running campaign?",
+      "md": "The campaign page shows its stage (Draft, Schedule, Calling, Completed) and the schedule's status. The **Contacts** tab lists each person with status, retries (\"Retry 1 of 3\"), last call, duration and result; the **Outcome breakdown** counts Completed, No answer, Busy, Rejected, Not interested, Failed and Skipped. A rising \"No answer\" share usually means the hours do not suit your contacts: try a different window."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the campaign",
+      "text": "In Telephony → Call Campaigns choose New campaign and complete Campaign details, AI agent and Segments."
+    },
+    {
+      "name": "Set retry logic",
+      "text": "In Retry logic choose Max retry attempts (0–10), the delays for no answer and busy, and tick every \"Do not retry on\" reason."
+    },
+    {
+      "name": "Limit parallel calls",
+      "text": "In Outbound channel pick the channel and a modest \"Maximum parallel calls\"."
+    },
+    {
+      "name": "Set the schedule",
+      "text": "On the campaign page set Start, Last day, Calling hours per weekday and the Time zone, then save.",
+      "screen": "media/screens/campaign-report-full.png"
+    },
+    {
+      "name": "Make a test call",
+      "text": "Use the Test call tab to call your own phone with the campaign's script."
+    },
+    {
+      "name": "Confirm the checklist and launch",
+      "text": "In \"Last checklist before launch\" check schedule, time zone and test calls, then schedule or launch."
+    },
+    {
+      "name": "Watch contacts and outcomes",
+      "text": "Follow statuses and retries in Contacts and the Outcome breakdown; adjust hours if \"No answer\" grows.",
+      "screen": "media/screens/campaign-contacts.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I stop AI campaign calls from going out in the evening?",
+      "a": "Yes. Set calling hours per weekday in the campaign's Schedule; outside them no calls go out and the campaign resumes at the next window."
+    },
+    {
+      "q": "Whose time zone does the campaign use?",
+      "a": "The one you set on the campaign. Every contact is called on that clock, wherever they are, so split lists that span time zones."
+    },
+    {
+      "q": "Will the AI call someone again after they said no?",
+      "a": "Not if \"Person declined the call\" and \"Person asked not to be contacted again\" are ticked under \"Do not retry on\"."
+    },
+    {
+      "q": "Can I change the hours while a campaign is running?",
+      "a": "Yes. Calls already ringing finish; the next call follows the new schedule once you save."
+    },
+    {
+      "q": "Do I have to make a test call?",
+      "a": "It is recommended, not required; the launch checklist asks you to confirm either way."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/templates/call-script/gym-member-win-back/",
+    "/call-center/",
+    "/voice-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule",
+      "title": "FTC: Complying with the Telemarketing Sales Rule (calls outside 8 a.m.–9 p.m. local time at the location called; consumers who asked not to be called again)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-report-full.png",
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-outcome-chart.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns.json schedule.* (lead.notSet \"Launch stays locked until the schedule is saved\", errors.noHours/startPassed, lead.outsideHours, lead.changingWhileCalling, summary.* incl. timeZoneNote \"Every contact is called on this clock\", lastDay, untilEveryone), stage.start.onLaunch",
+    "FE locales/en/telephony-campaigns.json checklist.* (Last checklist before launch, time zone body, testCalls.recommend, confirm.tested/untested), detail.tabs.testCall",
+    "FE locales/en/telephony-campaigns-wizard.json step5.* (Retry logic header, Max retry attempts 0–10, Retry on no answer / busy, Retry after minutes, Do not retry on declined / completed / asked not to be contacted again), step6.concurrency.*, step7.header.description",
+    "BRIEF 4.7 campaign report Outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped); screens campaign-contacts.png (\"Retry 1 of 3\")"
+  ],
+  "updated": "2026-12-10"
+}

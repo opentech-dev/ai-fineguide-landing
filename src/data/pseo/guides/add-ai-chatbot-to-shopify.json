@@ -1,0 +1,144 @@
+{
+  "set": "guides",
+  "slug": "add-ai-chatbot-to-shopify",
+  "lang": "en",
+  "title": "How to add an AI chatbot to a Shopify store",
+  "description": "Add a FineGuide AI shopping assistant to a Shopify store: paste the website code into theme.liquid, teach it your policies and product pages, and test it.",
+  "h1": "How to add an AI chatbot to a Shopify store with FineGuide",
+  "target_phrase": "add ai chatbot to shopify",
+  "answer": "In FineGuide, let the assistant read your store under Learning Context → Websites and add your shipping and returns policies. Copy the code from Publish → \"On your website\". In Shopify, duplicate your theme, open Edit code, and paste the code just before the closing body tag of layout/theme.liquid, the layout every page uses. Save, then test on a product page and the cart.",
+  "takeaways": [
+    "Shopify renders every page through layout/theme.liquid, so one paste there puts the chat on the home page, collections, products and cart.",
+    "Duplicate the live theme first; Shopify's own help recommends a backup copy before you edit code.",
+    "Shoppers mostly ask about delivery, returns, sizes and stock: load your policy pages and exact answers before the button goes live.",
+    "Order-status questions can be answered in the chat through an assistant action that calls your own order system."
+  ],
+  "sections": [
+    {
+      "h2": "Why does a Shopify store need an AI chatbot?",
+      "md": "In an online shop, questions arrive at the worst moment: on the product page, just before someone adds to cart, or in the cart itself. \"Does this run large?\", \"Will it arrive before Friday?\", \"Can I return it if it does not fit?\" A shopper who has to open a contact form for that answer often leaves the tab and buys elsewhere.\n\nA FineGuide assistant answers on the spot, around the clock, in the shopper's own language, from your product pages, your policies and the exact answers you give it. When a question needs a person (a damaged parcel, a custom order, a wholesale enquiry) it hands the chat to your team, and when a visitor shows buying interest it can collect their contact details as a lead in the FineGuide CRM. Your Shopify store keeps doing what it does; the assistant is added on top with one paste in the theme."
+    },
+    {
+      "h2": "What do you need before you start?",
+      "md": "- **Store admin access** with permission to edit themes.\n- **Your policy pages published** in the store (shipping, returns, refunds, size guide). The assistant can only quote what exists somewhere it reads.\n- **A FineGuide assistant.** Create it on Get started from your store's address, or under Assistants.\n- **A theme backup.** Shopify's help page for editing theme code tells you to duplicate your theme first, so you can discard your changes and start again."
+    },
+    {
+      "h2": "Where does the code go in a Shopify theme?",
+      "md": "FineGuide's website code is two script lines: the first names your assistant (`FINEGUIDE_CHATBOT_ID`), the second loads the chat from `cdn.fineguide.ai`. The app asks for it on every page, just before the closing body tag or in the head.\n\nShopify makes \"every page\" easy. Its developer documentation says the default layout file, `theme.liquid`, \"must be included in all themes\", and that layouts are \"the base of the theme, through which all templates are rendered\". So you paste the code once, in `layout/theme.liquid`, directly above the closing body tag, and it loads on the home page, collections, product pages, the cart and your policy pages.\n\nTwo details from the same documentation matter while you are in that file. `theme.liquid` must keep the `content_for_header` object inside the head and `content_for_layout` inside the body; if either is missing Shopify will not let you save the file. Do not touch those lines: add the FineGuide code as two new lines and leave everything else as it is.\n\nTo get there, Shopify's help says: from your Shopify admin go to **Online Store**, open the menu next to the theme and choose **Edit code** (on a phone, \"Manage all themes\" first). Do it on the duplicate, preview it, then publish the duplicate, or repeat the paste on the live theme once you are happy."
+    },
+    {
+      "h2": "How do you teach the assistant your store?",
+      "md": "A shop assistant is judged on three kinds of answer, and each has its own place in FineGuide:\n\n- **Products and collections.** Under **Learning Context → Websites** add your store address with \"Include pages under these addresses\" on, so every product page is read. With \"Keep in sync\" on, pages are read again in the background when they change; after a big catalogue update you can also read the site again yourself.\n- **Policies.** Your shipping, returns and refund pages are read with the site, but put the answers that must never vary under **Learning Context → Questions and answers**: \"How long do I have to return an item?\", \"Do you ship to Norway?\", \"Who pays return postage?\". These are exact answers the assistant gives when a shopper asks one of them in their own words.\n- **Things only your systems know.** \"Where is my order?\" depends on data in your order system. Under **Actions** you can add an action from a cURL command that looks the order up by number during a chat; it works in chat channels and keeps your API key as a secret (`{{secrets.name}}`) rather than in the request text.\n\nThen shape the shop experience under **Appearance**. **Page questions** lets you set a greeting and quick replies per page address, with a star for \"this page and everything under it\". On product pages a quick reply such as \"Which size should I pick?\" invites the most common question; on the cart page, \"When will it arrive?\". Under **Features**, \"Collect leads\" with \"When the visitor shows interest\" asks for an email only when someone wants to be told about a restock or a bulk price."
+    },
+    {
+      "h2": "A worked example: a small sneaker store",
+      "md": "*An illustration, not a customer.* A sneaker store in Rotterdam sells about 200 models on Shopify. Before the chatbot, two people answered email from 9 to 6, and most messages were about sizing, delivery to Belgium and Germany, and returns.\n\nThe owner creates an assistant from the store address, adds the size-conversion table as a PDF under Documents and writes nine exact answers (return window, return label, delivery days per country, what happens with customs outside the EU). She duplicates the live theme, pastes the FineGuide code above the closing body tag in `theme.liquid`, previews the duplicate on her phone, and publishes it.\n\nUnder Page questions she adds the product-page addresses with the quick replies \"Does this model run small?\" and \"Can I return it?\", and the cart page with \"When will it arrive?\". Under Human Handoff she adds her own reason: \"a parcel arrived damaged, or the customer asks about an order older than 30 days\". On the first Saturday the assistant answers 60 chats, hands three to the team on Monday morning, and two shoppers leave their email for a restock of a sold-out size."
+    },
+    {
+      "h2": "Mistakes to avoid on a Shopify store",
+      "md": "- **Editing the live theme without a copy.** One wrong delete in `theme.liquid` breaks the storefront. Work on a duplicate.\n- **Pasting the code into a section or a single template.** It then shows on one page type only. The layout file is the one that covers every page.\n- **Removing or moving `content_for_header`.** Shopify refuses to save the file without it, and apps you rely on stop loading.\n- **Going live before the policies are in.** The first questions are about returns and delivery; an assistant that has not read them gives general answers.\n- **A chat button on top of \"Add to cart\".** On phones, sticky add-to-cart bars sit at the bottom. Check the button's \"Position on the page\" on a real phone and move it if it covers the buy button.\n- **Two chat widgets at once.** If another chat app is still installed, shoppers see two buttons. Turn the old one off when the assistant goes live."
+    },
+    {
+      "h2": "How do you know it is working?",
+      "md": "Check four pages in a private browser window: the home page, a collection, a product and the cart. Ask a sizing question, a delivery question for a country you ship to, and one that should go to a person.\n\nThen follow the numbers. The assistant's **Analytics** shows sessions analysed, average score, satisfaction and sentiment, and lists the conversations that need improvement: those point to answers you should add. **Conversations** keeps every chat, handed-over chats wait in **Messages**, and the leads the assistant collects appear in **CRM → Contacts** with the chat linked."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the assistant from your store address",
+      "text": "On Get started paste the store address and choose \"Create my assistant\", or create one under Assistants.",
+      "screen": "media/screens/get-started.png"
+    },
+    {
+      "name": "Add policies and exact answers",
+      "text": "In Learning Context check the store under Websites, then add returns, delivery and sizing answers under Questions and answers.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Copy the website code",
+      "text": "Open Publish → \"On your website\" and choose \"Copy code\"."
+    },
+    {
+      "name": "Duplicate your Shopify theme",
+      "text": "In Shopify admin go to Online Store, open the theme's menu and duplicate it, so you have a copy to fall back to."
+    },
+    {
+      "name": "Paste the code in theme.liquid",
+      "text": "On the copy choose Edit code, open layout/theme.liquid and paste the two lines just above the closing body tag. Leave content_for_header and content_for_layout untouched, then save."
+    },
+    {
+      "name": "Set page questions for products and the cart",
+      "text": "In Appearance → Page questions turn on \"Questions for each page\" and add a greeting and quick replies for your product and cart page addresses."
+    },
+    {
+      "name": "Publish the theme and test as a shopper",
+      "text": "Preview, publish the duplicate, then test on a phone and follow the chats in Conversations and Analytics.",
+      "screen": "media/screens/assistant-analytics.png"
+    },
+    {
+      "name": "Hand over the chats a person should take",
+      "text": "In Human Handoff add \"Your own reasons\" such as damaged parcels or old orders; those chats wait for your team in Messages.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need a Shopify app to add the FineGuide chatbot?",
+      "a": "No. The chat is two lines of code from Publish → \"On your website\", pasted once in your theme's layout file. Nothing is installed from the app store."
+    },
+    {
+      "q": "Can the chatbot tell customers where their order is?",
+      "a": "In chat, yes, when you add an action under Actions that looks the order up in your own order system. The assistant calls it during the conversation and answers with the result."
+    },
+    {
+      "q": "Will the chat show on the checkout page?",
+      "a": "The code is added to your theme's layout, so it shows on the pages your theme renders: home, collections, products, cart and content pages."
+    },
+    {
+      "q": "What happens to the code when I update my theme?",
+      "a": "A new or updated theme comes with its own theme.liquid. Paste the two lines again in the new layout file before you publish it."
+    },
+    {
+      "q": "Can shoppers chat in their own language?",
+      "a": "Yes. The chat window is available in 24 interface languages and the assistant replies in the language the visitor writes in."
+    }
+  ],
+  "related": [
+    "/industries/ecommerce/website-chatbot/",
+    "/blog/ai-chatbot-for-online-store/",
+    "/templates/assistant-starter/online-store/",
+    "/integrations/website-chat-widget/",
+    "/integrations/api-actions/",
+    "/industries/ecommerce/"
+  ],
+  "sources": [
+    {
+      "url": "https://help.shopify.com/en/manual/online-store/themes/theme-structure/extend/edit-theme-code",
+      "title": "Shopify Help Center: Editing theme code (Online Store → Edit code; duplicate your theme first)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://shopify.dev/docs/storefronts/themes/architecture/layouts",
+      "title": "Shopify Dev: Layouts (theme.liquid is the default layout all templates render through; content_for_header, content_for_layout)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/get-started.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/assistant-analytics.png",
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/assistant-actions.png"
+  ],
+  "facts_from_code": [
+    "FE apps/ai-workspace/src/modules/agents/install/InstallPage.tsx:18-22 widgetSnippet (FINEGUIDE_CHATBOT_ID + cdn.fineguide.ai/fineguide.min.js)",
+    "FE locales/en/agents.json publish.website.* (On your website, Copy code, codeHint every page or template)",
+    "FE locales/en/agents-context.json websites.form.subpaths.*, websites.form.sync.* (Keep in sync), websites.row.readAgain; Questions and answers \"Exact answers the assistant gives when a visitor asks one of these, in their own words\"",
+    "BRIEF 4.2 / BRIEF 0 Actions: From a cURL command, secrets as {{secrets.name}}, confirmed for chat channels (FE modules/agents/actions/ActionsPage.tsx)",
+    "FE locales/en/agents-appearance.json pageQuestions.* (Greeting, Quick replies, /blog/* pattern), button.position.*",
+    "FE locales/en/agents-features.json leads.* (Collect leads, When the visitor shows interest)",
+    "FE locales/en/agents.json handoff.when.reasons.* (Your own reasons), handoff.when.footer (chat waits in Messages)",
+    "BRIEF 4.1 widget in 24 languages, replies in the visitor's language; BRIEF 4.2 Analytics; lead capture links the conversation (API modules/crm/lead/lead.service.ts)"
+  ],
+  "updated": "2026-12-10"
+}

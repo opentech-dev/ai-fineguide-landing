@@ -1,0 +1,123 @@
+{
+  "set": "guides",
+  "slug": "give-one-chatbot-different-knowledge-per-location",
+  "lang": "en",
+  "title": "How to give one chatbot different answers per location",
+  "description": "Run one FineGuide assistant for several branches or brands: a learning context per location, opened with its context_id, plus shared exact answers.",
+  "h1": "How to give one chatbot different knowledge per location or brand with FineGuide",
+  "target_phrase": "one chatbot multiple locations",
+  "answer": "Create one learning context per branch or brand through the REST API (POST …/rest/bots/{botId}/contexts with your own id, such as \"branch-lyon\", and that branch's pages). On each branch's page, open the chat with that id: add ?context_id=branch-lyon to the chat link, or set it with the embed script. A chat with an id searches that context plus your Questions and answers.",
+  "takeaways": [
+    "A context_id scopes a conversation: the assistant searches that context plus the assistant's shared Questions and answers.",
+    "Company-wide facts belong in Questions and answers, which every scoped conversation searches.",
+    "Without a context_id the assistant searches all of its contexts, so give every branch page its id.",
+    "The id is a scope for relevance, not a password: it is chosen by the page that opens the chat."
+  ],
+  "sections": [
+    {
+      "h2": "Why one assistant with several knowledge contexts?",
+      "md": "A business with branches faces the same question many times over: \"What time do you open?\" has a different answer in Lyon than in Bordeaux. A group with two brands has two price lists. A franchise has one way of working and twenty local phone numbers. Building one assistant per branch means twenty copies of the same persona, rules and handoff settings to keep in line.\n\nFineGuide's learning contexts let one assistant hold separate knowledge for each branch or brand. The conversation is opened with a **context_id**; the assistant then answers from that branch's knowledge plus the answers you share across all branches. The persona, the instructions, the lead collection and the handoff stay in one place."
+    },
+    {
+      "h2": "How does a context_id change what the assistant searches?",
+      "md": "Each assistant's knowledge is made of contexts: your websites and documents, and the exact answers under Questions and answers. Contexts created through the API carry an id you choose. The rules, from FineGuide's learning-context design:\n\n- **A conversation with a context_id** searches that context **plus the assistant's shared contexts**, which are its **Questions and answers**. Nothing else.\n- **A conversation without a context_id** searches **all** of the assistant's contexts, as usual.\n- **Web search**, if it is on, works the same either way: it is a separate source.\n- **Ids are per assistant.** `branch-lyon` can exist on two different assistants without clashing. An id is up to 128 letters, digits and `. _ : @ -`, starting with a letter or digit.\n\nTwo consequences for a branch setup. First, put what every branch shares (your returns policy, payment methods, brand story) into **Questions and answers**, because a scoped conversation always searches them. Second, a page that opens the chat without an id gets answers drawn from every branch at once; make sure each branch page passes its id."
+    },
+    {
+      "h2": "How do you create a context for each location?",
+      "md": "Contexts with your own ids are created with FineGuide's REST API. You need an API key from **Settings → API Keys** (\"New key\"; the app shows it once, then hides it after 30 seconds, so copy it straight away). Calls send it in the `x-api-key` header.\n\nTo create the Lyon branch's context, send a POST to `https://fineguide.ai/api/core/rest/bots/{botId}/contexts` with a body such as:\n\n```json\n{\n  \"id\": \"branch-lyon\",\n  \"name\": \"Lyon branch\",\n  \"urls\": [\"https://example.com/branches/lyon\"],\n  \"includeSubpaths\": true\n}\n```\n\n`urls` can mix web pages and uploaded documents; `includeSubpaths` reads the pages under each address. The same API lists contexts, reads one, updates it, uploads files to it, reads it again and deletes it. The new contexts appear in the assistant's **Learning Context** in the app next to the knowledge you added by hand, so your team can see what each branch holds."
+    },
+    {
+      "h2": "How does each page open the chat with its context?",
+      "md": "Three ways, depending on how the chat is published:\n\n- **The chat link** (Publish → \"A link\"): add the id as a query parameter, `?context_id=branch-lyon`. Extra parameters on the chat address are passed to the conversation. A QR code in the Lyon shop window can point to that address.\n- **The website code** (Publish → \"On your website\"): the standard embed script lets the page set it with `window.$$fineguide.session.setSessionData({ contextId: \"branch-lyon\" })`. Put that line on the Lyon pages after the FineGuide code.\n- **A page that embeds the chat**: the host page can send the id to the chat frame with a postMessage, which also switches the context of a chat that is already open.\n\nThe latest id wins: if a visitor moves from the Lyon page to the Bordeaux page and the page sets the new id, the next answers come from Bordeaux. Earlier messages stay in the conversation."
+    },
+    {
+      "h2": "A worked example: a bakery chain with three shops",
+      "md": "*An illustration, not a customer.* A bakery chain has three shops in Lyon, Villeurbanne and Bron, each with its own opening hours, special-order deadlines and parking. The website has one page per shop.\n\nThe owner's developer creates three contexts through the API, `shop-lyon`, `shop-villeurbanne` and `shop-bron`, each with that shop's page and its special-order sheet. The things all shops share (allergen policy, payment methods, how to order a celebration cake) are written as exact answers under Questions and answers. Each shop page sets its context with the embed script, and each shop's window sticker carries a QR code for the chat link with its own `?context_id=`.\n\nA customer on the Bron page asks \"Until when can I order for Saturday?\" and gets Bron's Thursday-noon deadline, not Lyon's Friday one. On the home page, which has no id, the assistant asks which shop they mean, because the owner added that rule to Custom instructions."
+    },
+    {
+      "h2": "Mistakes to avoid with per-location knowledge",
+      "md": "- **Shared facts inside each branch context.** Copying the returns policy three times means three updates later. Put it in Questions and answers once.\n- **Pages without an id.** A page that opens the chat without a context_id searches everything. Give every branch page its id, and decide what the general pages should do.\n- **Treating the id as access control.** The page sets the id and a visitor could change it. Use contexts to keep answers relevant, not to hide information; keep anything confidential out of a public assistant.\n- **Other channels.** WhatsApp, Telegram and phone conversations carry no context_id, so they search all contexts. If a branch needs its own WhatsApp number, give it its own assistant.\n- **Ids that drift.** Keep a simple table of ids and pages, so a renamed page still sends the right id."
+    },
+    {
+      "h2": "How do you check each branch gets its own answers?",
+      "md": "Open each branch page and ask the same three questions (hours, a branch-only rule, a shared rule). The first two should differ by branch, the third should not. Then read the assistant's **Conversations** for the first days' chats from each branch page and check the answers match that branch. In the API, a GET on the contexts list shows each context's status, so you know when a branch's pages have been read."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Put shared facts in Questions and answers",
+      "text": "In Learning Context → Questions and answers write the answers every branch shares; scoped chats always search them.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Create an API key",
+      "text": "In Settings → API Keys choose \"New key\", copy it at once (it is hidden after 30 seconds)."
+    },
+    {
+      "name": "Create one context per location",
+      "text": "POST to /api/core/rest/bots/{botId}/contexts with your own id (for example branch-lyon), a name and the branch's urls, with the key in the x-api-key header."
+    },
+    {
+      "name": "Check the contexts in the app",
+      "text": "Open the assistant's Learning Context and confirm each branch's pages and documents are read.",
+      "screen": "media/screens/learning-context-websites.png"
+    },
+    {
+      "name": "Open each branch page's chat with its id",
+      "text": "Add ?context_id=branch-lyon to the chat link, or call window.$$fineguide.session.setSessionData({ contextId: \"branch-lyon\" }) on pages using the website code."
+    },
+    {
+      "name": "Tell the assistant what to do without an id",
+      "text": "In Assistant Persona → Custom instructions, say to ask which branch the visitor means.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Test each branch",
+      "text": "Ask the same questions on every branch page and compare the answers."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can one chatbot answer differently for each of my shops?",
+      "a": "Yes. Give each shop a learning context with its own id and open the chat on that shop's page with that context_id. The assistant then answers from that shop's knowledge plus your shared Questions and answers."
+    },
+    {
+      "q": "What does the assistant search when a page sends no context_id?",
+      "a": "All of the assistant's contexts, as usual. Give every branch page its id, and tell the assistant in its instructions to ask which branch is meant."
+    },
+    {
+      "q": "Do I need a developer for this?",
+      "a": "For creating contexts with your own ids, yes: it is done through the REST API with an API key. Opening the chat with an id is one query parameter or one line of script."
+    },
+    {
+      "q": "Does WhatsApp use the branch contexts?",
+      "a": "Contexts are chosen by the page that opens the chat. WhatsApp and phone conversations search all of the assistant's contexts; a branch with its own number is easiest with its own assistant."
+    },
+    {
+      "q": "Is the per-location knowledge hidden from other visitors?",
+      "a": "A context_id is a scope that keeps answers relevant, set by the page that opens the chat. Keep confidential information out of a public assistant."
+    }
+  ],
+  "related": [
+    "/blog/per-user-knowledge-context-id/",
+    "/integrations/rest-api/",
+    "/docs/",
+    "/knowledge-base/",
+    "/integrations/website-chat-widget/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/learning-context-faq.png",
+    "media/screens/learning-context-websites.png",
+    "media/screens/assistant-persona.png"
+  ],
+  "facts_from_code": [
+    "API docs/LEARNING-CONTEXTS.md §2 (context id per bot, composite PK; SHARED = FAQ always searched; PRIVATE only when selected), §3 (scoped = [context_id] + SHARED; unscoped = all; web search independent; id format 1–128 chars; not a secret), §4 (POST/GET/list/upload/resync/delete at /api/core/rest/bots/{botId}/contexts, x-api-key, body id/urls/name/includeSubpaths)",
+    ".claude/rules/learning-contexts.md (A: URL query context_id passes to join params; C: postMessage FG_PARENT_SET_SESSION_DATA; refresh semantics: latest join wins)",
+    "FE apps/ai-bot-client/src/components/providers.tsx:53-96 unknown query params passed on (route /[botId])",
+    "answers-2026-12-10.md Q1: window.$$fineguide.session.setSessionData({ contextId }) accepted (useParentEvents.ts:196-217); earlier messages stay in history; per-user contexts show in the app; other channels carry no context_id; do not claim private",
+    "FE locales/en/settings.json apiKeys.create.newKey, apiKeys.create.done (\"hidden in 30 seconds\")",
+    "FE locales/en/agents.json persona.instructions"
+  ],
+  "updated": "2026-12-10"
+}

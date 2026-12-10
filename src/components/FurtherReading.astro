@@ -42,11 +42,13 @@ const LABEL = label ?? { en: 'Further reading', ro: 'De citit mai departe', ru: 
 // alternatives and template pages, on the English page (they are in English only; data-english-only keeps them off the
 // made-language copies). The home page lists the hubs that have pages instead.
 const here = Astro.url.pathname;
-const back = lang === 'en' && here !== '/' ? await pagesLinkingTo(here) : [];
+const back = lang === 'en' && here !== '/' ? await pagesLinkingTo(here, 8, ['integrations', 'industries', 'alternatives', 'vs', 'templates']) : [];
+// The how-to guides that name this page (a job done with it, step by step), then their hub.
+const howTo = lang === 'en' && here !== '/' ? await pagesLinkingTo(here, 6, ['guides']) : [];
 const isHome = /^\/((ro|ru)\/)?$/.test(here);
 const hubSets = isHome ? [...new Set((await pseoRecords()).map((r) => r.set))] : [];
 const hubLabel = (s: string) => ({ en: `${SETS[s].label}: all pages`, ro: `${SETS[s].label} (EN)`, ru: `${SETS[s].label} (EN)` })[lang];
-const show = guides.length > 0 || vs.length > 0 || reading.length > 0 || back.length > 0 || isHome;
+const show = guides.length > 0 || vs.length > 0 || reading.length > 0 || back.length > 0 || howTo.length > 0 || isHome;
 ---
 
 {show && (
@@ -74,6 +76,16 @@ const show = guides.length > 0 || vs.length > 0 || reading.length > 0 || back.le
             <a href={r.path} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{listName(r)}</a>
           </li>
         ))}
+        {howTo.map((r) => (
+          <li class="border-t border-[var(--color-border)] py-4" data-english-only>
+            <a href={r.path} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{listName(r)}</a>
+          </li>
+        ))}
+        {howTo.length > 0 && (
+          <li class="border-t border-[var(--color-border)] py-4" data-english-only>
+            <a href={SETS.guides.base} class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">All how-to guides</a>
+          </li>
+        )}
         {isHome && (
           <li class="border-t border-[var(--color-border)] py-4" data-english-only>
             <a href="/changelog/" hreflang="en" class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{{ en: 'What’s new in Fineguide', ro: 'Ce e nou în Fineguide (EN)', ru: 'Что нового в Fineguide (EN)' }[lang]}</a>

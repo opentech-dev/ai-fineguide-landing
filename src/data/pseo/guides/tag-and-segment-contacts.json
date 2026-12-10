@@ -1,0 +1,114 @@
+{
+  "set": "guides",
+  "slug": "tag-and-segment-contacts",
+  "lang": "en",
+  "title": "How to tag and segment contacts in a CRM",
+  "description": "Organise contacts in FineGuide CRM with tags (one by one, in bulk or by workflow), filter by them, and turn tags into dynamic segments for call campaigns.",
+  "h1": "How to tag and segment your contacts in FineGuide CRM",
+  "target_phrase": "tag and segment contacts crm",
+  "answer": "Add tags to contacts on their record (\"Add tag\", or create a new one by typing it), or select many in CRM → Contacts and use the bulk \"Add tag\". Filter the list with the Tags filter. For calling, build a Telephony → Segments segment with \"Filter by tags\": every contact carrying the tags you include and none you exclude. Workflows can add or remove tags automatically.",
+  "takeaways": [
+    "Tags are short labels on contacts, deals, companies and tasks; you can create one by typing its name.",
+    "Bulk \"Add tag\" and \"Remove tag\" work on any selection in the contacts list.",
+    "A tag segment is dynamic: it always holds every contact carrying the included tags, minus excluded ones.",
+    "Workflows tag records for you with \"Add or remove tags\" and find them with \"Find records\"."
+  ],
+  "sections": [
+    {
+      "h2": "Why tag contacts at all?",
+      "md": "A contact list becomes useful when you can ask it questions: who are our VIP customers, which leads came from the trade show, who said \"call me in spring\", who must never be called? Fields hold facts that every contact has (email, phone, city). Tags hold the things that only some contacts are, and that change: \"VIP\", \"Website lead\", \"Churn risk\", \"do-not-call\", \"trade-show-2026\".\n\nIn FineGuide, tags are shared across the CRM and connect to everything else: list filters, call campaign segments, workflow conditions. A tag added in one place works in all of them."
+    },
+    {
+      "h2": "How do you add tags?",
+      "md": "**On one record.** On a contact's page use **\"Add tag\"**, type to search, and pick a tag, or type a new name and choose **Create \"[name]\"**. Tags appear on the record and as chips in lists.\n\n**On many records.** In **CRM → Contacts**, select contacts (filter first to narrow the list), then use the bulk actions **\"Add tag\"** or **\"Remove tag\"**. The app confirms \"Tagged [n] contacts\".\n\n**During a segment import.** When you build a segment from a CSV, you can add \"Tags to apply to every imported contact\", which the app suggests for \"marking the source - e.g. 'csv-2026-05' - so you can re-find this batch later\".\n\n**Automatically.** In a workflow, the step **\"Add or remove tags\"** can \"Tag the contact, the deal, or their company\", for example tagging every contact created from a WhatsApp chat `whatsapp`, or tagging a deal `big-ticket` when its value passes a threshold. For chats and email threads, **\"Update the thread\"** adds conversation tags."
+    },
+    {
+      "h2": "How do you filter and segment?",
+      "md": "**Filter the list.** The **Tags** filter in Contacts (and in deals and tasks) lets you pick one or more tags; the contacts list shows tags as a column next to Name, Email, Phones and Company.\n\n**Segments for calling.** In **Telephony → Segments → New segment**, three modes exist: **CSV import**, **From contacts** (\"Pick contacts already in your CRM. Great for short, hand-curated lists.\") and **Filter by tags** (\"Dynamic segment: every CRM contact carrying one of the selected tags.\"). With tags you set:\n\n- **\"Contacts matching any of these tags will be in the segment\"**, and\n- **\"Exclude contacts that carry any of these tags (optional)\"**: the app's example: \"include 'lead' but exclude 'do-not-call'. A contact with any excluded tag is left out even if it matches above.\"\n\nA preview shows the matching contacts before you save. Because the segment is dynamic, tagging a new contact adds it; removing the tag takes it out. Campaigns then target the segment.\n\n**Segments in workflows.** **\"Find records\"** can find contacts \"With any of these tags\" and loop over them with **\"For each\"**, for example to create a task for every `churn-risk` contact each Monday."
+    },
+    {
+      "h2": "Which tags should you create?",
+      "md": "Keep a short, agreed list, written down where the team can see it:\n\n| Kind | Examples |\n|---|---|\n| Source | website-lead, whatsapp, referral, trade-show-2026 |\n| Value | vip, key-account |\n| Status | churn-risk, lapsed-2025, onboarding |\n| Permission | do-not-call, no-marketing |\n| Interest | interest-solar, interest-battery |\n\nUse lower case and hyphens, and a year in temporary tags, so they are easy to find and retire. Review the list once a quarter: merge near-identical tags, remove the ones nobody filters by, and check that permission tags such as do-not-call are still applied to everyone who asked."
+    },
+    {
+      "h2": "A worked example: a fitness studio",
+      "md": "*An illustration, not a customer.* A fitness studio's CRM has 1,400 contacts from three sources: the website assistant, a CSV of former members and walk-ins added at the desk.\n\nThe owner agrees eight tags with the team. The former members' CSV is imported into a segment with the tag `former-member`. A workflow on \"On contact created from chat\" tags every chat contact `website-lead`. The desk tags people who ask about personal training `interest-pt`. For the January campaign, a segment includes `former-member` and excludes `do-not-call` and `active-member`; for a personal-training offer, a second segment uses `interest-pt`. When a former member rejoins, the desk removes `former-member` and adds `active-member`, and they drop out of the win-back segment automatically."
+    },
+    {
+      "h2": "Mistakes to avoid with tags",
+      "md": "- **Tags as fields.** \"City: Lyon\" belongs in a field; tags are for groups that change.\n- **Many spellings of one idea.** \"VIP\", \"vip\", \"V.I.P.\" split your lists. Agree the list.\n- **No exclusion tags.** Without `do-not-call`, campaigns can reach people who asked not to be called.\n- **Temporary tags that never leave.** Remove `trade-show-2024` when the follow-up is done, or rename it with a year so it is clearly old.\n- **Tagging by hand what a workflow can do.** If a rule decides the tag, let a workflow apply it."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Agree a short tag list",
+      "text": "Write down source, value, status, permission and interest tags with one spelling each."
+    },
+    {
+      "name": "Tag contacts one by one or in bulk",
+      "text": "On a record use \"Add tag\"; in CRM → Contacts select many and use the bulk \"Add tag\" or \"Remove tag\".",
+      "screen": "media/screens/crm-contacts-list.png"
+    },
+    {
+      "name": "Filter by tags",
+      "text": "Use the Tags filter in Contacts, deals or tasks."
+    },
+    {
+      "name": "Tag automatically with a workflow",
+      "text": "Add \"Add or remove tags\" to a workflow, for example on \"On contact created from chat\".",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Build a tag segment",
+      "text": "In Telephony → Segments choose \"Filter by tags\", include tags, exclude do-not-call, and check the preview."
+    },
+    {
+      "name": "Use the segment in a campaign",
+      "text": "In a call campaign's Segments step add the segment; it updates as tags change.",
+      "screen": "media/screens/campaign-contacts.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I tag many contacts at once?",
+      "a": "Select them in CRM → Contacts and use the bulk \"Add tag\" (or \"Remove tag\")."
+    },
+    {
+      "q": "What is a dynamic segment?",
+      "a": "A \"Filter by tags\" segment: it always holds every CRM contact carrying one of the selected tags, minus contacts with an excluded tag."
+    },
+    {
+      "q": "Can I exclude people who asked not to be called?",
+      "a": "Yes. Tag them do-not-call and exclude that tag in the segment; a contact with an excluded tag is left out even if it matches."
+    },
+    {
+      "q": "Can tags be added automatically?",
+      "a": "Yes. The workflow step \"Add or remove tags\" tags the contact, the deal or their company."
+    },
+    {
+      "q": "Do tags work on deals and tasks too?",
+      "a": "Yes. Tags label contacts, deals, companies and tasks, and the Tags filter works in those lists."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/fitness-studios/crm/",
+    "/automations/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/crm-contacts-list.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/campaign-contacts.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm.json tags.manager.* (Add tag, Create \"{name}\"), tags.filter.*",
+    "FE locales/en/crm-contacts.json list.bulk.addTag/removeTag/tagged",
+    "FE locales/en/telephony-segments.json list.empty.body, create.mode.* (CSV import, From contacts, Filter by tags dynamic), create.tags.include/exclude (+ helper example), create.csv.tags.*, create.preview.*",
+    "FE locales/en/workflows-elements.json addTags.* (contact, deal, company), updateThread.addTags.help, findMany.tags.label, forEach.*, triggers.contactCreated",
+    ".claude/rules/crm-module.md Tags: org-scoped labels (name + color) on contacts, leads, tasks; filtering tagIds; screens crm-contacts-list.png (Tags column)"
+  ],
+  "updated": "2026-12-10"
+}

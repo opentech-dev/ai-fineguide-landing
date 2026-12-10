@@ -1,0 +1,122 @@
+{
+  "set": "guides",
+  "slug": "route-chats-to-departments",
+  "lang": "en",
+  "title": "How to route customer chats to the right department",
+  "description": "Send handed-over chats to the right team in FineGuide: departments, operators, auto-assign, round-robin or balanced routing, capacity and SLA.",
+  "h1": "How to route customer chats to the right department with FineGuide",
+  "target_phrase": "route chats to departments",
+  "answer": "In Messages settings → Departments, create a department per team (Sales, Support, Billing), add the assistants whose chats it handles and the operators who answer them. Under Routing choose Auto-assign \"On (push)\" or \"Off (queue)\", a strategy (\"Balanced\" or \"Round-robin\") and a capacity per operator. Set a Queue SLA so long waits turn red, and use \"Escalate\" to move a chat to another department.",
+  "takeaways": [
+    "A department groups assistants and operators: chats from its assistants go to its operators.",
+    "Auto-assign pushes each handed-over chat to an available operator; off, chats wait in the shared queue.",
+    "\"Balanced\" gives the next chat to the least busy operator; \"Round-robin\" rotates in turn.",
+    "Only operators who are online and inside their Working Hours are picked."
+  ],
+  "sections": [
+    {
+      "h2": "Why route chats by department?",
+      "md": "Once a business has more than a handful of people answering chats, \"everyone sees everything\" stops working. The sales team sees refund complaints; the support team sees price questions; two people answer the same customer; urgent chats wait because each person assumes someone else has it.\n\nRouting puts each conversation that needs a person in front of the right people. In FineGuide the assistant answers first; when it hands a chat over (because the customer asked for a person or one of your handoff reasons applies), routing decides who gets it."
+    },
+    {
+      "h2": "How do departments work in FineGuide?",
+      "md": "Open **Messages → settings → Departments**. Each department has a name, a list of **Assistants** and a list of **Operators**:\n\n- **Assistants**: the assistants whose conversations belong to this department. One department is the **default**: it \"receives new assistants and can't be deleted\". The app adds: \"No assistants yet. Conversations for an unassigned assistant fall back to General.\" When you delete a department, \"Its assistants move back to the General department.\"\n- **Operators**: the people who answer. With none, \"This department's conversations are open to everyone.\" Leads and inviting people straight into a department are managed on the Organization page.\n\nThe simplest setup is one assistant per department: a sales assistant on your pricing pages and WhatsApp sales number in Sales, a support assistant on the help centre in Support. Chats then go to the right team from the start."
+    },
+    {
+      "h2": "Which routing settings should you choose?",
+      "md": "Each department has a **Routing** block that \"inherits org default when unset\". The organization-wide defaults are on the **Routing** tab:\n\n- **Auto-assign escalations**: \"On: each escalated conversation is assigned automatically to an available agent (push). Off: escalations wait in the shared queue for an agent to pick up (pull).\" In a department: \"On (push)\" or \"Off (queue)\".\n- **Assignment strategy**: **\"Balanced\"**, \"Assign each escalation to the available agent with the fewest active conversations. Best for evening out load.\" Or **\"Round-robin\"**, \"Rotate through available agents in turn, regardless of current load. Best for distributing evenly by count.\"\n- **Capacity**: \"Max conversations per operator\". \"Auto-assign stops giving an operator new conversations once they hit this many active ones. They can still pick up from the queue. Set 0 for no limit.\"\n- **Queue SLA**: \"Maximum acceptable wait (minutes)\". \"Queued conversations waiting longer are flagged red and the Queue badge turns red.\"\n\nTwo rules decide who is \"available\": \"Agents are only eligible when they're online and inside their Working Hours\", and \"If no agent is available, the conversation stays in the queue until one picks it up.\""
+    },
+    {
+      "h2": "How do chats move between departments?",
+      "md": "Sometimes the assistant picks the wrong team, or the conversation changes subject. In a conversation, **\"Escalate\"** (\"Escalate to another department\") moves it, for example from Sales to Billing. **\"Assign\"** gives it to one person; \"Only the current assignee or a manager can reassign\", and the person must be in the conversation's department.\n\nFor email, the same departments apply in the shared Inbox, and a workflow step, **\"Update the thread\"**, can set a thread's department, assignee and tags automatically."
+    },
+    {
+      "h2": "A worked example: a solar installer with three teams",
+      "md": "*An illustration, not a customer.* A solar installer has three teams: Sales (4 people), Installations (2 coordinators) and Service (3 technicians on rotation). It runs two assistants: one on the website and WhatsApp sales number, one on the customer portal for existing customers.\n\nIn Departments, Sales gets the website assistant and its four salespeople, with Auto-assign \"On (push)\", strategy \"Round-robin\" so new enquiries are shared fairly, and capacity 6. Service gets the portal assistant and the technicians, with \"Balanced\" so a technician already handling three faults is not given a fourth, and a Queue SLA of 15 minutes. Installations has no assistant of its own; chats about installation dates are escalated to it from Service with \"Escalate\".\n\nOn a Monday morning, a customer on the portal reports an inverter error; the assistant hands over, and the chat goes to the Service technician with the fewest active chats who is online and within working hours."
+    },
+    {
+      "h2": "Mistakes to avoid when routing chats",
+      "md": "- **A department with no operators by accident.** Its conversations are open to everyone, which is fine on purpose and confusing by accident.\n- **Auto-assign with nobody's Working Hours set.** Eligibility depends on them; set them for everyone first.\n- **Capacity too low on busy days.** Operators at capacity get nothing new automatically; chats then wait in the queue. Watch the SLA flag after changing it.\n- **No SLA.** Without it, nothing tells you a chat has waited 40 minutes.\n- **Too many departments.** Each one needs people on shift. Start with two or three."
+    },
+    {
+      "h2": "How do you check routing works?",
+      "md": "Hand over a test chat from each assistant (ask the assistant for a person) and check where it lands: assigned to the expected operator with auto-assign on, or waiting in the Queue with it off. During the first week, watch the **Queue** badge and its SLA flag, and the live overview in Messages settings → Team, which shows who is online and how many active conversations each person has."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the departments",
+      "text": "In Messages settings → Departments choose \"New department\" for each team."
+    },
+    {
+      "name": "Add assistants and operators",
+      "text": "In each department add the Assistants whose chats it handles and the Operators who answer them."
+    },
+    {
+      "name": "Choose auto-assign and strategy",
+      "text": "Under the department's Routing pick Auto-assign \"On (push)\" or \"Off (queue)\" and the strategy \"Balanced\" or \"Round-robin\"."
+    },
+    {
+      "name": "Set capacity and the queue SLA",
+      "text": "On the Routing tab set \"Max conversations per operator\" and the Queue SLA in minutes."
+    },
+    {
+      "name": "Make sure operators have working hours",
+      "text": "Each operator sets Working Hours; only those online and inside them are assigned."
+    },
+    {
+      "name": "Hand over a test chat per assistant",
+      "text": "Ask each assistant for a person and check where the chat lands in Messages.",
+      "screen": "media/screens/messages-handover-website.png"
+    },
+    {
+      "name": "Move chats that landed wrong",
+      "text": "In the conversation use \"Escalate\" to another department, or \"Assign\" to a person.",
+      "screen": "media/screens/messages-handover-instagram.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How do I send sales chats to my sales team only?",
+      "a": "Put the sales assistant in a Sales department with your salespeople as its operators; its handed-over chats go to them."
+    },
+    {
+      "q": "What is the difference between Balanced and Round-robin?",
+      "a": "Balanced gives each chat to the available agent with the fewest active conversations; Round-robin rotates through available agents in turn, regardless of load."
+    },
+    {
+      "q": "What happens if nobody is available?",
+      "a": "The conversation stays in the queue until someone picks it up. With a Queue SLA set, it is flagged red once it waits too long."
+    },
+    {
+      "q": "Can a chat be moved to another department?",
+      "a": "Yes, with \"Escalate\" in the conversation."
+    },
+    {
+      "q": "Do assistants answer before routing starts?",
+      "a": "Yes. Routing applies when the assistant hands a chat to your team."
+    }
+  ],
+  "related": [
+    "/blog/omnichannel-team-inbox/",
+    "/messages/",
+    "/help-desk/",
+    "/blog/human-handoff-ai-to-live-agent/",
+    "/industries/solar-installers/crm/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/messages-handover-website.png",
+    "media/screens/messages-handover-instagram.png",
+    "media/screens/shared-inbox.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/messages-settings.json tabs.* (Team, Departments, Routing, Working Hours…), departments.detail.defaultHint, departments.delete.description, departments.assistants.empty, departments.operators.empty/organizationPage",
+    "FE locales/en/messages-settings.json departments.routing.* (inherits org default; Auto-assign Inherit / On (push) / Off (queue); Balanced / Round-robin; Capacity), routing.escalation.*, routing.strategy.*, routing.capacity.*, routing.sla.*, routing.info.*",
+    "FE locales/en/messages-conversations.json escalate.title, assign.forbidden/notInDepartment",
+    "FE locales/en/workflows-elements.json updateThread.* (Assign to, Department, Add tags); BRIEF 4.1 Inbox departments",
+    "FE locales/en/messages-settings.json team.overview.* (Live overview, online, active conversations)"
+  ],
+  "updated": "2026-12-10"
+}

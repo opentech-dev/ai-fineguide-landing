@@ -1,0 +1,126 @@
+{
+  "set": "guides",
+  "slug": "answer-business-phone-after-hours",
+  "lang": "en",
+  "title": "How to answer your business phone after hours",
+  "description": "Stop losing evening and weekend calls: let a FineGuide AI assistant answer when the office is closed, then turn each caller's request into a callback task.",
+  "h1": "How to answer your business phone after hours with an AI assistant in FineGuide",
+  "target_phrase": "answer business calls after hours",
+  "answer": "Route your number to a FineGuide assistant (Telephony → Number Routing) with voice on. On its Voice page choose how nights are handled: leave Answering hours on \"Always\" so the assistant answers every call, or set \"On a schedule\" and, outside those hours, \"Play a message, then take a callback request\". Either way, callback requests land as tasks on your CRM task board for the morning.",
+  "takeaways": [
+    "The assistant can answer every call, or only outside the hours your team picks up.",
+    "\"Play a message, then take a callback request\" plays your closed message and then takes the caller's request.",
+    "A callback request becomes a CRM task titled with the caller's name and number, with what they need.",
+    "The assistant answers questions from its learning context at 23:00 just as it would at noon."
+  ],
+  "sections": [
+    {
+      "h2": "What happens to your calls after hours today?",
+      "md": "For most small businesses the honest answer is: voicemail, or nothing. Callers rarely leave messages, and the ones who do leave \"please call me back\" with no detail. Meanwhile many calls outside office hours are simple: \"Are you open Saturday?\", \"Do you do emergency call-outs?\", \"Can I move my appointment?\". A caller who gets no answer calls the next business on the list.\n\nAn AI assistant on your phone line changes that. It picks up, answers what it knows from your business's information, and for anything that needs a person it takes the request properly: name, number and what they need, written down as a task your team sees first thing."
+    },
+    {
+      "h2": "What do you need before you start?",
+      "md": "- **Your number connected to FineGuide** through Twilio or your own SIP trunk, and mapped to the assistant in **Telephony → Number Routing**. Unmapped numbers are ignored.\n- **An assistant with voice on**: on its **Voice** page, \"Answer voice calls\".\n- **Its knowledge loaded**: opening hours, services, prices you quote on the phone, emergency rules, under Learning Context.\n- **Your closing hours**, and what you want callers to hear when you are closed."
+    },
+    {
+      "h2": "Which after-hours option should you choose?",
+      "md": "The Voice page's **\"Answering hours\"** block decides \"When the assistant picks up, and what callers get outside those hours\":\n\n- **\"Always\"**: \"Day and night, every day.\" The assistant answers every call. Combine it with **Transfer to a person → \"Only during team hours\"**, so during the day callers who need someone are put through, and at night the assistant takes their request instead.\n- **\"On a schedule\"**: \"Only during the hours you set.\" Outside them you choose one of three:\n  - **\"Play a message, then take a callback request\"**: the **Message** \"Played instead of the greeting. Then the assistant takes the caller's request for a callback.\" The app's example: \"We're closed right now. We're open Monday to Friday, 9:00 to 18:00.\"\n  - **\"Let it ring\"**: \"Nobody answers: the caller hears it ring and can roll to their voicemail.\"\n  - **\"Forward to another number\"**: \"The call is answered and put straight through to this number\", for example an on-call phone.\n\nFor a business whose daytime calls go to people at the desk, \"On a schedule\" with the message-and-callback option is the simplest after-hours setup. For a business that wants the assistant to answer questions at night too, \"Always\" plus transfer during team hours gives callers answers, not only a message."
+    },
+    {
+      "h2": "What does a callback request look like?",
+      "md": "When the assistant takes a request, it notes \"what the caller needs and their number, and adds a callback task to your CRM\". In FineGuide's code the task is titled \"Callback request: [name] ([phone])\", its description holds the phone, the name and the request in the caller's words, and it lands on the organization's default task board in the first column, at medium priority.\n\nIn the morning, open **CRM → Tasks**: every night call that needs a person is there as a card. Assign them, set due times, and call back. If you use two-way Google Calendar sync, tasks with a deadline also appear in your calendar."
+    },
+    {
+      "h2": "What should the assistant say on night calls?",
+      "md": "On the Voice page, **\"Instructions for calls\"** replace the Persona instructions on calls. For night calls, useful lines are:\n\n- \"If we are closed, say so in the first sentence and say when we open.\"\n- \"For emergencies, give the emergency number and offer a callback request.\"\n- \"Before ending, repeat the caller's number back to them.\"\n- \"Keep answers to two sentences.\"\n\nThe **Greeting** is played to every caller the assistant answers (\"Leave it empty and the assistant greets them in its own words\"), and **\"Greet returning callers by name\"** works when the caller's \"number is saved in Contacts\"."
+    },
+    {
+      "h2": "A worked example: a plumbing company's night line",
+      "md": "*An illustration, not a customer.* A plumbing company in Austin has two people in the office from 8:00 to 17:00 and one plumber on call at night. Before, night calls went to voicemail, and most callers hung up.\n\nThe owner keeps Answering hours on \"Always\". Transfer to a person is \"Transfer the call to your team\" with the office number, \"Only during team hours\" (8:00–17:00 weekdays), and \"Also take callback requests\". The call instructions say: for a burst pipe or no water, tell the caller to shut the main valve and take their address and number as an urgent callback request; for everything else, answer from the price list and take a callback request for a quote.\n\nAt 21:40 a caller asks whether the company fixes tankless water heaters; the assistant confirms from the services page and takes a callback request for a quote. At 6:50 the office manager finds three callback tasks on the board, each with the caller's number and request, and the urgent one is already done by the on-call plumber, who checks the board on his phone."
+    },
+    {
+      "h2": "Mistakes to avoid with after-hours calls",
+      "md": "- **A closed message with no next step.** Say when you open and what happens next (\"we'll call you back by 10:00\").\n- **Callback tasks nobody owns.** They land unassigned on the default board. Decide who works them each morning.\n- **Promising times the assistant cannot check.** On calls, the assistant takes the request; your team confirms the appointment.\n- **Forwarding to a phone that is off.** If you use \"Forward to another number\", make sure someone answers it.\n- **Forgetting holidays.** If you use \"On a schedule\", update the hours for public holidays."
+    },
+    {
+      "h2": "How do you check it works?",
+      "md": "Call your number after closing time from a mobile: listen to the greeting or closed message, ask one question the assistant should answer, and leave a callback request. Check the task in **CRM → Tasks** with your number and request. Over a few weeks, count the callback tasks each morning and how many became customers; with Voice QA you can also score those calls."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Route the number to the assistant",
+      "text": "In Telephony → Number Routing map your number to the assistant; unmapped numbers are ignored.",
+      "screen": "media/screens/number-routing.png"
+    },
+    {
+      "name": "Switch on voice",
+      "text": "On the assistant's Voice page turn on \"Answer voice calls\" and set the Greeting and Languages."
+    },
+    {
+      "name": "Choose the answering hours",
+      "text": "Under Answering hours pick \"Always\", or \"On a schedule\" with \"Play a message, then take a callback request\" outside hours."
+    },
+    {
+      "name": "Write the closed message",
+      "text": "Fill in Message with your opening hours and what happens next."
+    },
+    {
+      "name": "Add night-call instructions",
+      "text": "In \"Instructions for calls\" add rules for emergencies, closing times and repeating numbers back."
+    },
+    {
+      "name": "Make sure the knowledge answers night questions",
+      "text": "In Learning Context add hours, services and emergency rules.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Work the callback tasks each morning",
+      "text": "Open CRM → Tasks: each request is a \"Callback request\" card with the caller's phone and need; assign and call back.",
+      "screen": "media/screens/crm-tasks-board.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can an AI answer my business phone when the office is closed?",
+      "a": "Yes. Route the number to a FineGuide assistant with voice on; it answers from your business's information and takes callback requests for your team."
+    },
+    {
+      "q": "Where do after-hours callback requests go?",
+      "a": "They become tasks on your CRM's default task board, titled with the caller's name and number and holding their request."
+    },
+    {
+      "q": "Can calls still go to voicemail at night?",
+      "a": "Yes. Choose \"On a schedule\" and, outside those hours, \"Let it ring\": the caller can roll to their voicemail."
+    },
+    {
+      "q": "Can I forward night calls to an on-call phone?",
+      "a": "Yes. \"Forward to another number\" puts the call straight through to the number you set."
+    },
+    {
+      "q": "Does the assistant know a returning caller?",
+      "a": "With \"Greet returning callers by name\" on, it greets callers whose number is saved in Contacts by name."
+    }
+  ],
+  "related": [
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/voice-ai/",
+    "/industries/home-services/ai-receptionist/",
+    "/best/ai-voice-agents/",
+    "/integrations/twilio/",
+    "/integrations/google-calendar/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json answering.* (Always, On a schedule, Outside these hours: Play a message then take a callback request / Let it ring / Forward to another number, hints, message placeholder), handoff.* (Transfer the call to your team, Only during team hours, Also take callback requests, callbackOnly hint), callSettings.instructions*, sound.greetingHint, sound.personalized*",
+    "API apps/backoffice-api/src/modules/voice/voice.service.ts:1826-1878 createCallbackTask: title \"Callback request: name (phone)\", description phone/name/request, default board first status, priority P2",
+    "FE locales/en/telephony.json routing.subtitle (unmapped numbers ignored)",
+    "BRIEF 4.7 two-way Google Calendar sync of tasks with a deadline; BRIEF 0 Twilio or SIP trunk"
+  ],
+  "updated": "2026-12-10"
+}

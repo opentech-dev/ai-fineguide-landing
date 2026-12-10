@@ -1,0 +1,118 @@
+{
+  "set": "guides",
+  "slug": "manage-your-crm-from-chatgpt-or-claude",
+  "lang": "en",
+  "title": "How to manage your CRM from ChatGPT or Claude",
+  "description": "Do daily CRM work by talking to ChatGPT or Claude: connect FineGuide over MCP, choose read-only or changes, then ask about deals, tasks, calls and chats.",
+  "h1": "How to manage your FineGuide CRM from ChatGPT or Claude",
+  "target_phrase": "manage crm with chatgpt",
+  "answer": "Add FineGuide as a connector in your AI app with the server address https://fineguide.ai/api/core/mcp (in Claude: Customize → Connectors → + Add → Add custom connector). Sign in, pick the organization and decide whether to \"Allow changes\". Then ask in plain language: \"Which deals in Negotiation have no next step?\", \"Create a task to call Maria tomorrow at 10\". The app acts as you, with your own permissions.",
+  "takeaways": [
+    "The AI app works with your contacts, deals, tasks, assistants, conversations, workflows and Voice QA, through more than 300 actions.",
+    "It acts as you, with your own permissions in the organization: it sees and does only what you can.",
+    "With \"Allow changes\" off, the connection is read only: it can look, not change anything.",
+    "Settings → AI connectors lists connected apps with their access and lets you disconnect at once."
+  ],
+  "sections": [
+    {
+      "h2": "Why work in the CRM from an AI app?",
+      "md": "Many people already spend part of their day in ChatGPT or Claude: drafting, planning, thinking aloud. Switching to the CRM for every small question (\"who did I promise to call?\", \"how many demos did we book this week?\") breaks that flow, and some questions take ten clicks to answer in any CRM.\n\nWhen FineGuide is connected to your AI app over MCP (the Model Context Protocol, the standard AI apps use to reach other tools), you can ask those questions in plain language, and the app fetches the answer from your FineGuide. If you allow it, it can also make the change: create the task, move the deal, add the note. Setup is covered on our MCP and integration pages; this guide is about the daily jobs."
+    },
+    {
+      "h2": "How do you connect and choose the right access?",
+      "md": "In FineGuide, **Settings → AI connectors** shows **\"Connect an AI app (MCP)\"**: \"Let ChatGPT, Claude, Cursor or any app that speaks MCP work with your FineGuide: your contacts, deals and tasks, your assistants and their conversations, workflows and Voice QA. The app acts as you, with your own permissions.\" The **Server address** is `https://fineguide.ai/api/core/mcp`.\n\n- **Claude**: \"Customize → Connectors → + Add → Add custom connector, paste the address, then sign in.\"\n- **ChatGPT**: the app's steps go through its developer mode for connectors, paste the address, choose OAuth, then sign in.\n- **Apps without sign-in** send one of your API keys as a header.\n\nSigning in opens a consent page: \"[App] wants to connect to FineGuide\", the **Organization** to connect, and **\"Allow changes\"**. On: \"It can read and change your records.\" Off: \"Read only: it can look, not change anything.\" The page adds: the app \"will act as you, with your own permissions in this organization: it sees and does only what you can.\"\n\nStart read-only for a week. When you trust how you use it, reconnect with changes allowed."
+    },
+    {
+      "h2": "Which daily jobs work well?",
+      "md": "**Morning pipeline check (read only)**\n- \"List my open deals in Proposal or Negotiation with no next step, oldest first.\"\n- \"Which deals have an expected close date that has passed?\"\n- \"Summarise new leads from the website assistant since Friday: name, what they asked, source.\"\n\n**Follow-ups (changes allowed)**\n- \"Create a task for me to call Maria Lopez tomorrow at 10:00 about the kitchen quote, linked to her deal.\"\n- \"Move the Acme renewal to Negotiation and add a comment: price agreed in principle, waiting for legal.\"\n- \"Tag the three contacts from today's trade-show list with trade-show-2026.\"\n\n**Team and quality (read)**\n- \"Which of this week's calls in the Sales department scored under 60, and which rules did they fail?\"\n- \"How many chats did the support assistant hand over to people this week?\"\n\nEach request runs FineGuide actions behind the scenes, such as searching deals or creating a task. The FineGuide MCP server offers more than 300 of them, across the CRM, assistants, workflows, inbox, Voice QA and campaigns."
+    },
+    {
+      "h2": "What stays out of the AI app?",
+      "md": "Passwords, API keys and other secrets do not pass through the AI app; they are entered on their own FineGuide pages. And because the app acts with your permissions, a colleague with view-only access who connects it can only look. If you change roles, the app's access changes with you.\n\nTo see what is connected, open **Settings → AI connectors → Connected apps**: each app shows **\"Read & change\"** or **\"Read only\"**, when it was connected and last used. **Disconnect** cuts it off: \"It loses access at once.\""
+    },
+    {
+      "h2": "A worked example: a sales manager's Monday",
+      "md": "*An illustration, not a customer.* A sales manager at a solar installer connects Claude with changes allowed. On Monday at 8:30 she asks for \"every open deal over 15,000 with no activity in the last 10 days\". Claude lists seven. She asks for the last comment and the next step on each, then says: \"For the four without a next step, create a task for the owner due Wednesday: 'agree next step with the customer'.\" Claude creates the four tasks, linked to the deals.\n\nLater she asks: \"Which sales calls last week failed the rule about booking a site survey?\" Claude lists them with scores; she picks two to discuss in the team meeting. Total time: ten minutes, without opening the CRM."
+    },
+    {
+      "h2": "Mistakes to avoid when managing the CRM from AI",
+      "md": "- **Starting with changes allowed.** Begin read-only; learn how your requests are understood.\n- **Vague requests that change data.** \"Clean up my deals\" can mean anything. Say exactly what to change.\n- **Bulk changes without a check.** Ask the app to list what it will change first, then confirm.\n- **Shared accounts.** The app acts as the person who connected it. Each person connects with their own sign-in.\n- **Forgetting old connections.** Review Connected apps now and then and disconnect what you no longer use."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Open AI connectors",
+      "text": "In FineGuide go to Settings → AI connectors and copy the Server address.",
+      "screen": "media/screens/mcp-connect.png"
+    },
+    {
+      "name": "Add FineGuide in your AI app",
+      "text": "In Claude: Customize → Connectors → + Add → Add custom connector; in ChatGPT, follow the app's steps for a connector with OAuth."
+    },
+    {
+      "name": "Sign in and choose access",
+      "text": "On the consent page pick the Organization and set \"Allow changes\" off for read only, or on to allow changes.",
+      "screen": "media/screens/mcp-consent.png"
+    },
+    {
+      "name": "Ask read-only questions first",
+      "text": "Ask about open deals, overdue tasks, new leads and scored calls."
+    },
+    {
+      "name": "Allow changes when ready",
+      "text": "Reconnect with \"Allow changes\" on, and ask for tasks, comments, tags and stage moves."
+    },
+    {
+      "name": "Check what you changed in FineGuide",
+      "text": "Open the deals and tasks the app touched to confirm.",
+      "screen": "media/screens/crm-deal-board.png"
+    },
+    {
+      "name": "Review connected apps",
+      "text": "In Settings → AI connectors check Connected apps and disconnect what you no longer use."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can ChatGPT or Claude update my CRM?",
+      "a": "Yes, when you connect FineGuide over MCP with \"Allow changes\" on. With it off, the app can only read."
+    },
+    {
+      "q": "Can the AI app see more than I can?",
+      "a": "No. It acts as you, with your own permissions in the organization: it sees and does only what you can."
+    },
+    {
+      "q": "What can I ask about?",
+      "a": "Contacts, deals and tasks, your assistants and their conversations, workflows and Voice QA; the server offers more than 300 actions."
+    },
+    {
+      "q": "Do my passwords or API keys go to the AI app?",
+      "a": "No. Secrets are entered on their own FineGuide pages and do not pass through the AI app."
+    },
+    {
+      "q": "How do I stop an app's access?",
+      "a": "In Settings → AI connectors → Connected apps choose Disconnect; it loses access at once."
+    }
+  ],
+  "related": [
+    "/mcp/",
+    "/integrations/claude/",
+    "/integrations/chatgpt/",
+    "/blog/mcp-what-you-can-do/",
+    "/blog/fineguide-mcp-server/",
+    "/crm/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/mcp-connect.png",
+    "media/screens/mcp-consent.png",
+    "media/screens/crm-deal-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/settings.json aiConnectors.connect.title/intro (\"acts as you, with your own permissions\"), aiConnectors.steps.claude (Customize → Connectors → + Add → Add custom connector), aiConnectors.steps.chatgpt (developer mode, OAuth), aiConnectors.steps.noSignIn (API key header), aiConnectors.connected.* (Read & change / Read only, connected, last used), aiConnectors.disconnect.description (\"loses access at once\")",
+    "FE locales/en/app-pages.json oauthConsent.* (title, Organization, Allow changes on/off texts, actsAsYou)",
+    "answers-2026-12-10.md Q3: server address https://fineguide.ai/api/core/mcp; FEAT corrections: \"more than 300 actions\"; FEAT MCP: secrets never pass through the AI, entered on their FineGuide page",
+    "screens mcp-connect.png (retaken 2026-12-10 with the right address and Claude path), mcp-consent.png"
+  ],
+  "updated": "2026-12-10"
+}

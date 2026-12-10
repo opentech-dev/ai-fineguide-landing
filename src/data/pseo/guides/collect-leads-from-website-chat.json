@@ -1,0 +1,128 @@
+{
+  "set": "guides",
+  "slug": "collect-leads-from-website-chat",
+  "lang": "en",
+  "title": "How to collect leads from your website chat",
+  "description": "Make your FineGuide website chat ask for contact details at the right moment and save them as CRM leads, with the chat attached and a follow-up task.",
+  "h1": "How to collect leads from your website chat with FineGuide",
+  "target_phrase": "collect leads from website chat",
+  "answer": "In the assistant's Session Variables add Name, Email and Phone (plus anything you qualify on). Then open Features → Lead collection, switch on \"Collect leads\", choose \"When it asks\" (when the visitor shows interest, in every reply, or before it answers anything) and tick the \"Fields a lead needs\". Each lead is saved as a contact in the FineGuide CRM with the conversation linked.",
+  "takeaways": [
+    "Lead collection lives on the assistant's Features page; the fields it can ask for come from Session Variables.",
+    "\"When it asks\" sets how pushy the chat is: \"When the visitor shows interest\" suits most businesses.",
+    "A lead is saved once the ticked fields are collected; with none ticked, as soon as there is an email or phone number.",
+    "The contact is found or created by email, then phone, so returning visitors do not become duplicates."
+  ],
+  "sections": [
+    {
+      "h2": "Why collect leads in the chat instead of a form?",
+      "md": "A contact form asks for details before it gives anything back. A chat works the other way round: the visitor gets answers first, and the moment they show real interest (\"Can you install this next month?\", \"Do you have a table for eight on Saturday?\") the assistant asks for a name and a way to reach them. People give their details more readily when they have just been helped and the next step is obvious.\n\nIn FineGuide the assistant does both jobs: it answers from what it has learned about your business, and it saves the visitor as a lead in the built-in CRM, with the conversation attached so whoever calls back knows exactly what was asked."
+    },
+    {
+      "h2": "What do you need before you start?",
+      "md": "- **An assistant on your website** (Publish → \"On your website\"), or on a chat link or embedded chat.\n- **A clear idea of what makes a lead useful to you.** A name and a phone number? An email for a quote? A budget, a date, a postcode? Write the list down before you open the app; every extra question costs you some visitors.\n- **Someone who follows up.** Leads are only worth collecting if a person calls or writes back quickly."
+    },
+    {
+      "h2": "Which fields can the chat collect?",
+      "md": "The fields come from the assistant's **Session Variables**, described in the app as \"What the assistant picks out of each conversation once it ends: a name, a phone number, why the visitor came.\" Use **\"Add a common one\"** to add the presets **Name**, **Phone** and **Email** in one click. For qualifying details add a **New variable** with:\n\n- a **Name** in lowercase words joined by underscores (`wedding_date`, `budget_range`), which \"Workflows read it by\";\n- a **Type**: Text, Number, \"Yes or no\", \"One of a list\" or \"Several from a list\";\n- **What to look for**: a sentence telling the assistant what this value means, for example \"The date of the event the visitor is planning\".\n\nThen open **Features → Lead collection**. Switch on **\"Collect leads\"** (\"Asks visitors for their contact details and saves them as leads in your CRM\") and press **\"Edit fields\"** under **\"Fields a lead needs\"** to tick the variables that must be present. The app says: \"A lead is saved once these are collected. Leave all unticked to save it as soon as there is an email or phone number.\""
+    },
+    {
+      "h2": "When should the assistant ask for contact details?",
+      "md": "**\"When it asks\"** has three settings, described as \"How early it asks for contact details\":\n\n- **\"When the visitor shows interest\"**: the assistant answers freely and asks once the conversation turns into a real enquiry. Best for most businesses: browsers are not pushed away, buyers are not missed.\n- **\"In every reply\"**: the assistant keeps the request in front of the visitor. Suits high-value, low-volume enquiries where every conversation should end with a callback, such as B2B quotes or property viewings.\n- **\"Before it answers anything\"**: details first, answers after. Use it only where you must know who you are talking to before answering, for example a members-only service.\n\nIf you want details captured even more strictly, Features also has an **Initial Contact Form** (Name, Email, Phone) and **\"Require Form Completion\"**: \"Users must fill in the required fields before they can send messages.\" Most businesses get more conversations, and so more leads, from the conversational ask."
+    },
+    {
+      "h2": "What happens to a lead in the CRM?",
+      "md": "When a lead is saved, FineGuide looks for an existing contact by email, then by phone, and creates one if there is none; the values the assistant collected are written on the contact, and the conversation is linked to it. When the conversation showed interest, a follow-up task due in 24 hours is created, so a lead does not sit unseen.\n\nFrom there workflows take over if you want them to. The **\"On contact created from chat\"** trigger starts a workflow for every new contact from a conversation: tag it, assign a task to the right person, send a notification, or post it to your own system with an **HTTP request** step. Session variables can also become contact fields under **CRM → Settings → Custom fields** (\"Create or refresh contact fields from what your assistants collect\"), so a `budget_range` collected in the chat shows on the contact card."
+    },
+    {
+      "h2": "A worked example: a kitchen-fitting company",
+      "md": "*An illustration, not a customer.* A kitchen fitter in Bristol gets many website visitors who are \"just looking\". The owner wants leads with a postcode and a rough timeline, so he only visits homes in his area and calls the urgent ones first.\n\nHe adds Name and Phone with \"Add a common one\", then two new variables: `postcode` (Text, \"The postcode of the home where the kitchen will be fitted\") and `timeline` (One of a list: \"Within 3 months\", \"3 to 6 months\", \"Later\", \"Not sure\"). Under Lead collection he ticks Name, Phone and postcode as \"Fields a lead needs\" and leaves \"When it asks\" on \"When the visitor shows interest\".\n\nA visitor asks about worktop materials, then whether the company fits kitchens in a village near Bath before Easter. The assistant answers, then asks for a name, phone number and postcode. The lead appears in CRM → Contacts with the chat linked and a follow-up task due the next day; the timeline \"Within 3 months\" is on the conversation for the owner to see before he calls."
+    },
+    {
+      "h2": "Mistakes to avoid when collecting leads in chat",
+      "md": "- **Asking for everything.** Each required field is one more reason to stop. Make only the fields you really act on required.\n- **\"Before it answers anything\" on a public website.** Visitors who only wanted opening hours leave. Keep it for cases where you must know who is asking.\n- **Vague variable descriptions.** \"Date\" could be the order date, the delivery date or today. Write what the value is about, in one plain sentence.\n- **Nobody following up.** A lead that waits three days is mostly lost. Use the follow-up task, assign it, and check the task board daily.\n- **Never reading the conversations.** The chat attached to each lead tells you what the person wanted; read it before you call."
+    },
+    {
+      "h2": "How do you see whether it works?",
+      "md": "Check **CRM → Contacts** each morning for new leads and their linked chats, and the task board for follow-ups due. In the assistant's **Analytics** compare sessions analysed with the number of leads you received to see how many conversations end with contact details. If too few do, try \"In every reply\" for a week; if visitors complain about being asked, go back to \"When the visitor shows interest\"."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Add the contact fields as session variables",
+      "text": "In Session Variables use \"Add a common one\" for Name, Phone and Email, and \"New variable\" for anything you qualify on."
+    },
+    {
+      "name": "Describe each variable",
+      "text": "Give each one a lowercase_with_underscores Name, a Type and a \"What to look for\" sentence."
+    },
+    {
+      "name": "Switch on lead collection",
+      "text": "In Features → Lead collection turn on \"Collect leads\"."
+    },
+    {
+      "name": "Choose when it asks",
+      "text": "Under \"When it asks\" pick \"When the visitor shows interest\", \"In every reply\" or \"Before it answers anything\"."
+    },
+    {
+      "name": "Tick the fields a lead needs",
+      "text": "Press \"Edit fields\" under \"Fields a lead needs\" and tick the required ones; none ticked saves a lead as soon as there is an email or phone."
+    },
+    {
+      "name": "Act on new leads with a workflow",
+      "text": "In Workflows start a workflow \"On contact created from chat\" to tag, assign or notify; or turn on the ready template \"Follow up a new contact\".",
+      "screen": "media/screens/workflow-templates.png"
+    },
+    {
+      "name": "Work the leads in the CRM",
+      "text": "Open CRM → Contacts for the new leads and their linked chats, and CRM → Tasks for the follow-ups due.",
+      "screen": "media/screens/crm-contacts-list.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Where do leads from the website chat go?",
+      "a": "Into the FineGuide CRM as contacts, found or created by email and then phone, with the collected values written on them and the conversation linked."
+    },
+    {
+      "q": "Can the chatbot ask for a budget or a date, not only contact details?",
+      "a": "Yes. Add a session variable for it, describe what to look for, and tick it under \"Fields a lead needs\" if a lead must have it."
+    },
+    {
+      "q": "Will a returning visitor create a duplicate contact?",
+      "a": "The lead is matched to an existing contact by email first, then phone, and only created when none is found."
+    },
+    {
+      "q": "Can I make visitors fill in their details before chatting?",
+      "a": "Yes: \"Before it answers anything\" under \"When it asks\", or the Initial Contact Form with \"Require Form Completion\". Both cost some conversations, so use them only where you must know who is asking."
+    },
+    {
+      "q": "Who follows up a new lead?",
+      "a": "When the conversation showed interest a follow-up task due in 24 hours is created; a workflow on \"On contact created from chat\" can assign it or notify the right person."
+    }
+  ],
+  "related": [
+    "/blog/fineguide-crm-with-built-in-ai-assistants-for-automated-lead-capture/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/crm/",
+    "/website-ai-chatbot/",
+    "/templates/workflow/new-contact-follow-up/",
+    "/best/ai-crm/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflow-templates.png",
+    "media/screens/crm-contacts-list.png",
+    "media/screens/crm-tasks-board.png",
+    "media/screens/messages-handover-website.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-variables.json page.description, toolbar.addCommon, presets.* (Name, Phone, Email), types.*, form.nameHint, form.lookFor",
+    "FE locales/en/agents-features.json leads.title/description/collectLabel/whenLabel/whenHint/strictness.* (interest / every reply / before anything), leads.fieldsTitle/editFields/fieldsHint",
+    "FE locales/en/agents-features.json contactForm.* (Initial Contact Form, Name/Email/Phone, Require Form Completion description)",
+    "BRIEF 4.2 Lead capture: contact found or created by email then phone, values written, conversation linked, follow-up task due in 24 h when interest (API modules/crm/lead/lead.service.ts createInternal)",
+    "BRIEF 4.4 trigger \"On contact created from chat\"; HTTP request step; BRIEF 4.5 template 11 \"Follow up a new contact\" (ready to turn on)",
+    "FE locales/en/crm-settings.json customFields.sync.title (\"Create or refresh contact fields from what your assistants collect\")"
+  ],
+  "updated": "2026-12-10"
+}

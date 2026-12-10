@@ -1,0 +1,125 @@
+{
+  "set": "guides",
+  "slug": "import-contacts-from-a-spreadsheet",
+  "lang": "en",
+  "title": "How to import contacts from a spreadsheet into a CRM",
+  "description": "Move contacts from Excel or CSV into FineGuide CRM: prepare the file, map each column, create custom fields, read imported and skipped rows.",
+  "h1": "How to import contacts from a spreadsheet into FineGuide CRM",
+  "target_phrase": "import contacts from excel to crm",
+  "answer": "Open CRM → Contacts → Import / Export and drop an Excel (.xlsx, .xls), CSV or TSV file with a header row. Map each file column to a contact field (first or full name, email, phones, description, notes), or \"+ Create custom field…\" for anything else; at least one column must be Email or Phones. Start the import; it runs in the background and reports rows imported, updated, skipped and errors.",
+  "takeaways": [
+    "Excel (.xlsx, .xls), CSV and TSV files are accepted; the first row must hold the column names.",
+    "Every contact needs an email or a phone; rows with neither are skipped.",
+    "Contacts that already exist are matched and updated instead of duplicated.",
+    "Columns that are not standard fields can become custom fields during the mapping."
+  ],
+  "sections": [
+    {
+      "h2": "Why import instead of starting empty?",
+      "md": "A CRM is only useful when the people you work with are in it. Most businesses start with contacts scattered across a spreadsheet, an old CRM export, a mailing tool and someone's phone. Typing them in by hand takes days and introduces mistakes; leaving them out means your AI assistant, call campaigns and workflows cannot recognise returning customers.\n\nFineGuide's contact import turns a spreadsheet into contacts in a few minutes. It matches people who are already in the CRM, so you can import again later without making duplicates, and it lets you keep your own columns as custom fields."
+    },
+    {
+      "h2": "How should you prepare the file?",
+      "md": "- **One row per person, one header row.** The import says \"File has no header row\" if the first row is data.\n- **An email or a phone for everyone.** \"Map at least one column to Email or Phones - contacts need at least one of these to be created.\" Rows with neither are skipped.\n- **Phones with country codes** (+44…, +1…), so campaigns and WhatsApp can use them and matching works across sources.\n- **Names in one or two columns.** FineGuide maps First name, Last name or Full name.\n- **Your own columns kept simple**: one value per cell (a city, a customer number, a date), so each can become a custom field.\n- **A tag column is not needed**: you can tag the imported batch afterwards with the bulk \"Add tag\"."
+    },
+    {
+      "h2": "How does the import work?",
+      "md": "Open **CRM → Contacts** and choose **Import / Export**. Under **Import**: \"Upload an Excel (.xlsx) or CSV file. After upload, map each file column to a contact field. Imports run in the background - you can close this panel and come back later to see the result.\" The drop zone accepts \"Excel (.xlsx, .xls), CSV, or TSV files\".\n\nAfter reading the file, FineGuide shows its size (\"[rows] rows · [columns] columns\") and a mapping table: **File column** → **Map to**. The targets are **First name**, **Last name**, **Full name**, **Email**, **Phones**, **Description**, **Notes**, any custom field you already have, **\"+ Create custom field…\"** for a new one, or **\"Don't import\"** to leave a column out.\n\nPress **Start Import ([n] rows)**. The job's card shows its status (Pending, Running, Done, Failed, Cancelled), a progress bar, and the counts: **Imported**, **Updated**, **Skipped** and **Errors**, with \"Show error details\" when something went wrong. **Recent imports** keeps the history."
+    },
+    {
+      "h2": "What happens to people already in the CRM?",
+      "md": "FineGuide looks for an existing contact before creating one: by an external id when the record comes from a synced system, then by **email**, then by **phone**. A match is **updated** with the values from the file instead of becoming a second record. This is what lets you re-import a corrected file, or import a monthly export from another system, without cleaning up duplicates afterwards.\n\nFor records that are similar but not identical (a name typed two ways, two emails for one person), use **CRM → Duplicates** after the import: it suggests likely duplicates and merges them into one record."
+    },
+    {
+      "h2": "What should you do right after importing?",
+      "md": "1. **Check the counts.** Imported plus updated plus skipped should equal the rows in your file; open the error details for the rest.\n2. **Tag the batch.** Filter the contacts list, select the new ones and use the bulk **\"Add tag\"** (\"imported-2026-12\"), so you can find, segment or undo the batch later.\n3. **Run Duplicates.** Merge the near-duplicates the import could not match.\n4. **Put them to work.** A tag segment in **Telephony → Segments** turns the batch into a call list; workflows can act on new contacts.\n\nCompanies and deals have their own imports too: the Deals board imports \"a Pipedrive export, or any spreadsheet with a column per field\", and shows \"what the file will do before anything is written\"."
+    },
+    {
+      "h2": "A worked example: a wholesaler's customer list",
+      "md": "*An illustration, not a customer.* A food wholesaler keeps 1,900 customers in a spreadsheet: shop name, contact person, email, two phone columns, city, customer number and account manager.\n\nThe office manager maps contact person to Full name, email to Email, both phone columns to Phones, and creates three custom fields on the way: City, Customer number and Account manager. Shop name goes to Description for now. The import reports 1,812 imported, 41 updated (they had already chatted with the website assistant and existed as contacts) and 47 skipped, all rows with no email or phone. She tags the batch `customers-2026`, merges 12 near-duplicates in Duplicates, and builds a segment from the tag for the spring price-list call campaign."
+    },
+    {
+      "h2": "Mistakes to avoid when importing contacts",
+      "md": "- **Phones without country codes.** They match badly and dial badly. Fix them in the spreadsheet first.\n- **Several values in one cell.** \"London; Leeds\" becomes one odd value. Split columns before importing.\n- **Importing everything \"just in case\".** Old leads with no consent to be contacted are better left out of campaign lists.\n- **No tag on the batch.** Without it, finding or fixing the import later is guesswork.\n- **Skipping the error details.** A handful of errors usually means one bad column; fix it and re-import, since existing contacts are updated, not duplicated."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Prepare the spreadsheet",
+      "text": "One header row, one person per row, an email or phone for each, phones with country codes."
+    },
+    {
+      "name": "Open Import / Export",
+      "text": "In CRM → Contacts choose Import / Export and drop the Excel, CSV or TSV file.",
+      "screen": "media/screens/crm-contacts-list.png"
+    },
+    {
+      "name": "Map each column",
+      "text": "Map columns to First name, Last name or Full name, Email, Phones, Description, Notes or a custom field; use \"+ Create custom field…\" for new ones and \"Don't import\" for the rest."
+    },
+    {
+      "name": "Start the import",
+      "text": "Press Start Import; it runs in the background and you can close the panel."
+    },
+    {
+      "name": "Check the results",
+      "text": "Read Imported, Updated, Skipped and Errors on the job card and open the error details."
+    },
+    {
+      "name": "Tag the batch and merge duplicates",
+      "text": "Select the new contacts and use the bulk \"Add tag\"; then review CRM → Duplicates."
+    },
+    {
+      "name": "Turn the batch into a call list",
+      "text": "In Telephony → Segments build a \"Filter by tags\" segment from the batch tag for a campaign.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Import deals the same way",
+      "text": "On CRM → Deals use Import for a Pipedrive export or a spreadsheet; you see what the file will do before anything is written.",
+      "screen": "media/screens/crm-deal-board.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Which file types can I import into FineGuide CRM?",
+      "a": "Excel (.xlsx, .xls), CSV and TSV files with a header row."
+    },
+    {
+      "q": "What if a contact already exists?",
+      "a": "It is matched by email or phone (or an external id) and updated with the file's values instead of duplicated."
+    },
+    {
+      "q": "Why were some rows skipped?",
+      "a": "Rows with neither an email nor a phone are skipped, because contacts need at least one of these to be created."
+    },
+    {
+      "q": "Can I import my own fields, like customer number?",
+      "a": "Yes. Map the column to an existing custom field, or choose \"+ Create custom field…\" during the mapping."
+    },
+    {
+      "q": "Can I export contacts too?",
+      "a": "Yes. Import / Export also downloads contacts as a CSV file with the columns you choose, in the order you choose."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/integrations/pipedrive/",
+    "/campaigns/",
+    "/compare/hubspot/",
+    "/best/ai-crm/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/crm-contacts-list.png",
+    "media/screens/campaign-contacts.png",
+    "media/screens/crm-deal-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm-contacts.json importExport.import.* (description, start, noHeaderRow), importExport.dropzone.formats, importExport.file.size, importExport.mapping.* (targets, createField, required), importExport.status.*, importExport.job.stats.* (Imported, Updated, Skipped, Errors), importExport.job.errorDetails, importExport.recent.title, importExport.export.description, list.bulk.addTag",
+    "API apps/backoffice-api/src/modules/crm/contact/contact.service.ts:574-645 runImportJob (rows with no email and no phone skipped; updated counter), :2409-2412 (existing contact resolved by external id → email → phone)",
+    "FE locales/en/crm-pipelines.json page.empty.body (deal import, see what the file will do); FE locales/en/crm-dashboard.json duplicates.*",
+    "FE locales/en/telephony-segments.json create.mode.tags.*"
+  ],
+  "updated": "2026-12-10"
+}

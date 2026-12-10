@@ -1,0 +1,124 @@
+{
+  "set": "guides",
+  "slug": "let-chatbot-look-up-orders",
+  "lang": "en",
+  "title": "How to let your chatbot look up order status",
+  "description": "Let your FineGuide assistant answer \"where is my order?\" in chat by calling your order system: an action from a cURL command, an input, a test.",
+  "h1": "How to let your chatbot look up an order in your own system with FineGuide",
+  "target_phrase": "chatbot order status lookup",
+  "answer": "Open the assistant's Actions and choose \"From a cURL command\". Paste the request your order system's API documents for one order, name it (for example get_order_status) and write \"When to use it\". Turn the order number into an input in the address, keep the API key in a header as a saved secret, then Test it with a real order number.",
+  "takeaways": [
+    "An action is a request the assistant sends while it chats; it decides when to use it from the name and \"When to use it\".",
+    "Pasting a cURL command fills the method, address, headers and body for you.",
+    "The order number becomes an input the assistant asks the customer for; keys go in a header as a secret, never in the address.",
+    "Test sends a real request with sample inputs before any customer sees the answer."
+  ],
+  "sections": [
+    {
+      "h2": "Why let the chatbot check orders?",
+      "md": "\"Where is my order?\" is the most common question an online shop or a distributor gets, and it is the one an assistant cannot answer from documents: the answer lives in your order system and changes by the hour. Without a lookup, the assistant can only say \"please contact support\", which sends the customer to your team for something a computer could answer in a second.\n\nFineGuide **Actions** close that gap. The app describes them as \"What the assistant can do in your other systems while it chats: look up an order, book a slot, open a ticket.\" You describe one request to your order system; the assistant asks the customer for the order number, sends the request, reads the answer and tells the customer in plain words. Actions run in the chat channels: website chat, the chat link, and messaging apps connected to the assistant."
+    },
+    {
+      "h2": "What do you need before you start?",
+      "md": "- **An API in your order system** that returns one order's status for an order number (most shop platforms, ERPs and warehouse systems have one), and its documentation.\n- **An API key or token** with read access to orders only. Ask whoever runs the system for a key that can read and nothing else.\n- **One example request** that works, ideally as a cURL command from the API documentation, plus a real order number to test with.\n- **A decision about what the customer must give.** Order number alone? Order number and email? Asking for both makes it harder for someone to look up another person's order."
+    },
+    {
+      "h2": "How do you build the order-lookup action?",
+      "md": "In the assistant's menu open **Actions**. The toolbar offers **\"From n8n\"**, **\"From a cURL command\"** and **\"New action\"**.\n\n**From a cURL command** is the quickest. It asks for:\n\n- **Name**: \"Letters and underscores, like create_ticket. The assistant sees this name.\" Use something plain, such as `get_order_status`.\n- **When to use it**: the sentence the assistant uses to decide. The app's own example for an order lookup: \"Looks up an order by its number when the visitor asks where their order is.\"\n- **cURL command**: \"Copy it from your API's documentation or your browser's network tab. The method, address, headers and body are read from it.\"\n\nThen edit the action to make it general:\n\n- **Inputs**: \"What the assistant fills in from the conversation before it sends the request.\" Add `order_number` (Text, Required) with a description such as \"The order number from the confirmation email, like A-10482\". An input can go in the address, the query, the body or a header.\n- **Address**: replace the sample order number in the address with the input in double braces, `{{order_number}}`.\n- **Headers and secrets**: put your API key in a header and use a saved secret, written as `{{secrets.name}}`. The app is strict here: \"A secret can only be sent in a header. An address shows up in logs and error messages, so the assistant leaves this action out until the secret moves into a header.\" A key typed into a header as plain text gets the warning \"This key is stored in the action as plain text, readable by anyone who can open Actions\", with a **\"Move it to a secret\"** button.\n\nFinally, press **Test**. Under \"Try it with these inputs\" fill in a real order number and choose **\"Send the request\"**. The result says \"It answered\" with the response, or \"Failed\" with the status code."
+    },
+    {
+      "h2": "How does the assistant use the answer?",
+      "md": "When a customer asks about an order, the assistant asks for the inputs it needs (the order number, and the email if you added it), sends the request and turns the response into a sentence: \"Your order A-10482 left our warehouse yesterday and is with the carrier; tracking number …\". The response can include anything your API returns; the assistant uses what is relevant to the question.\n\nTwo settings around it matter. In **Custom instructions**, tell the assistant what to do with statuses that need a person (\"If the status is 'on hold' or 'payment failed', say a colleague will contact the customer today\"). In **Human Handoff**, add your own reason such as \"a damaged or missing parcel\", so those conversations go to your team in Messages."
+    },
+    {
+      "h2": "A worked example: a spare-parts webshop",
+      "md": "*An illustration, not a customer.* A webshop for bicycle spare parts gets about 40 \"where is my order\" messages a day. Its order system has an API with a documented request for one order that returns the status, the carrier and the tracking number.\n\nThe developer copies the documented cURL command, adds it under Actions → From a cURL command as `get_order_status` with the description \"Looks up an order by its number and the customer's email when the customer asks about delivery, tracking or order status.\" He adds two required inputs, `order_number` and `email`, puts the API token in an Authorization header as the secret `{{secrets.shop_api}}`, and tests with a real order: \"It answered\", with the carrier and tracking number.\n\nThe shop owner adds one custom instruction: \"If an order is older than 14 days and not delivered, apologise and hand the chat to the team.\" Within a week most order questions are answered in the chat, and the team only sees the delayed parcels."
+    },
+    {
+      "h2": "Mistakes to avoid when connecting a chatbot to orders",
+      "md": "- **A key with full access.** The assistant only needs to read one order. Use a read-only key.\n- **Looking up by order number alone** when numbers are short and sequential. Ask for the email or postcode too, and have your API check both.\n- **A vague \"When to use it\".** \"Order API\" tells the assistant nothing. Describe the situation in the customer's words.\n- **Returning internal codes.** If your API answers \"ST_04\", the assistant cannot explain it. Return readable statuses, or list the codes and their meaning in custom instructions.\n- **Skipping Test.** A wrong header or address shows up in Test in seconds; in a live chat it shows up as a confused customer."
+    },
+    {
+      "h2": "How do you check it works in real chats?",
+      "md": "Ask in the chat the way customers do: \"where's my parcel\", \"order A-10482 hasn't arrived\", \"tracking?\". Check that the assistant asks for the inputs, uses the action, and answers correctly. Then follow real chats in the assistant's **Conversations**, and watch **Analytics**: order-status intents should resolve in the chat instead of ending in a handoff."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Open Actions",
+      "text": "In the assistant's menu choose Actions; the toolbar has \"From n8n\", \"From a cURL command\" and \"New action\".",
+      "screen": "media/screens/assistant-actions.png"
+    },
+    {
+      "name": "Add it from a cURL command",
+      "text": "Choose \"From a cURL command\", give a Name (get_order_status), write \"When to use it\" and paste the documented command."
+    },
+    {
+      "name": "Turn the order number into an input",
+      "text": "Edit the action: under Inputs add order_number (Text, Required) and put {{order_number}} in the Address.",
+      "screen": "media/screens/assistant-action-edit.png"
+    },
+    {
+      "name": "Move the API key into a secret header",
+      "text": "Put the key in a header using a saved secret {{secrets.name}}; never in the address."
+    },
+    {
+      "name": "Test with a real order",
+      "text": "Press Test, fill in a real order number and choose \"Send the request\"; look for \"It answered\"."
+    },
+    {
+      "name": "Add instructions and a handoff reason",
+      "text": "In Custom instructions say what to do with problem statuses; in Human Handoff add damaged or missing parcels as your own reason.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Watch real chats",
+      "text": "Follow order questions in Conversations and their resolution in Analytics.",
+      "screen": "media/screens/assistant-analytics.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can my chatbot tell customers where their order is?",
+      "a": "Yes, in chat. Add an action under Actions that requests one order from your order system's API; the assistant asks for the order number, calls it and answers with the status."
+    },
+    {
+      "q": "Do I need to write code?",
+      "a": "No code, but you need your order system's API details. \"From a cURL command\" reads the method, address, headers and body from a command copied from the API documentation."
+    },
+    {
+      "q": "Where do I keep the API key?",
+      "a": "In a header, as a saved secret written {{secrets.name}}. The assistant leaves an action out while a secret sits in the address."
+    },
+    {
+      "q": "Can I use n8n instead of calling the API directly?",
+      "a": "Yes. \"From n8n\" lists your n8n workflows that start with a webhook; pick one and it becomes an action."
+    },
+    {
+      "q": "Does it work in WhatsApp too?",
+      "a": "Actions run in the assistant's chat channels, so a WhatsApp chat handled by the assistant can use the same lookup."
+    }
+  ],
+  "related": [
+    "/integrations/api-actions/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/integrations/n8n/",
+    "/industries/ecommerce/whatsapp-assistant/",
+    "/templates/assistant-starter/online-store/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-action-edit.png",
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/assistant-analytics.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-actions.json page.description, page.toolbar.* (From n8n, From a cURL command, New action), form.what.* (name hint, When to use it placeholder \"Looks up an order by its number…\"), form.request.addressHint/secretInAddress, form.inputs.* (types, locations Body/Address/Query/Header, Required), pairs.plainKey/moveToSecret",
+    "FE locales/en/agents-actions.json curl.* (nameHint, commandHint \"The method, address, headers and body are read from it\"), test.* (Try it with these inputs, Send the request, It answered, Failed · status), n8n.description",
+    "BRIEF 4.2 Actions; secrets as {{secrets.name}}; BRIEF 0: actions confirmed for chat channels (SPEC Wave 2)",
+    "screens README assistant-actions.png, assistant-action-edit.png (track_shipment with {{tracking_number}} and {{secrets.acme_api_key}})",
+    "FE locales/en/agents.json persona.instructions, handoff.when.reasons"
+  ],
+  "updated": "2026-12-10"
+}

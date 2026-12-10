@@ -1,0 +1,116 @@
+{
+  "set": "guides",
+  "slug": "send-call-scores-to-your-own-system",
+  "lang": "en",
+  "title": "How to send call scores to your own system",
+  "description": "Get every scored call out of FineGuide Voice QA and into your BI, CRM or data warehouse: department webhooks with the whole call as JSON, or a workflow.",
+  "h1": "How to send call scores and transcripts to your own system with FineGuide",
+  "target_phrase": "export call scores to your system",
+  "answer": "Two ways. In the Voice QA department open Settings → Integrations → \"Other webhooks\" and add your https address: each call is posted to it as JSON once it has been processed. Or build a workflow on \"On call evaluated\" (or \"On call transcribed\") with an \"HTTP request\" step that sends just the fields you want, with your API key kept as a secret.",
+  "takeaways": [
+    "Department webhooks post each call as JSON to every address you list, after it is processed, transcribed or scored.",
+    "A workflow on \"On call evaluated\" gets the score out of 100, the conclusion, each rule's result and the outcome.",
+    "The workflow's HTTP request step reads keys from saved secrets, which never appear in the run history.",
+    "Use webhooks for \"everything, as is\"; use a workflow to shape, filter or route the data."
+  ],
+  "sections": [
+    {
+      "h2": "Why send call scores elsewhere?",
+      "md": "Voice QA's own reports answer most questions about call quality. But many teams also want the numbers next to their other data: sales figures in a BI dashboard, agent performance in an HR system, call outcomes on the customer record in another CRM, or everything in a data warehouse where analysts join it with revenue. Copying numbers out by hand each month is slow and goes stale.\n\nFineGuide can send each call as soon as it is ready, in two ways: department webhooks that post the whole call, and workflows that send exactly what you choose to wherever you choose."
+    },
+    {
+      "h2": "Option 1: department webhooks",
+      "md": "Open **Voice QA → Departments → [department] → Settings → Integrations**. The page says it covers \"Where each call is sent once it has been processed, transcribed or scored: the CRM the department works in, and any other system.\"\n\nUnder **\"Other webhooks\"**: \"Each call is posted to these as JSON, whatever the CRM sync.\" Choose **\"New webhook address\"** and enter the whole address, \"starting with https://\". You can list several addresses; each receives every call. Removing one stops it: \"Remove? Calls stop going here.\"\n\nThis is the simplest route when your system can receive a POST and you want everything: scores, transcripts and evaluations for every call of the department. Your side stores the JSON and maps the fields it needs."
+    },
+    {
+      "h2": "Option 2: a workflow with an HTTP request",
+      "md": "In **Workflows → New workflow**, pick a call trigger:\n\n- **\"On call evaluated\"**: \"A call has been scored: its score out of 100, the conclusion, how it did on each of your rules, and how it ended. Only fires where the call was scored.\"\n- **\"On call transcribed\"**: \"A call's transcript is ready: what was said, what the caller wanted, and who took it.\"\n- **\"On call received\"**: \"A call arrives… It has no transcript yet.\"\n\nEach starts \"once per call\". Then add **\"HTTP request\"** (\"Call another system, with your own secrets\"):\n\n- **Method** and **Address** of your endpoint;\n- **Headers**: \"Refer to a saved secret by name. Its value is put in as the request leaves, and never appears in the run history.\" Save the key under **Workflows → Secrets** first.\n- **Body**: \"Sent as JSON. Build it as a tree, or switch to Text and type it yourself\", with values from the run: the staff member, the score, the outcome, the department.\n\nThe step outputs the **Status code**, whether it **Succeeded**, and the **Response**, so later steps can react (for example **Notify** someone when the send failed). Use **If / else** to send only some calls, such as scores under 60 or a particular outcome."
+    },
+    {
+      "h2": "Which option should you choose?",
+      "md": "| You want… | Use |\n|---|---|\n| Every call, all data, minimal setup | Other webhooks |\n| Only some calls, or only some fields | Workflow + If / else + HTTP request |\n| An authenticated API with a key | Workflow (secrets in headers) |\n| Several systems with different formats | Several workflows, one per system |\n\nBoth can run side by side: a warehouse gets everything by webhook while a workflow posts low scores to the team's own ticketing system."
+    },
+    {
+      "h2": "A worked example: scores in a BI dashboard",
+      "md": "*An illustration, not a customer.* A contact centre with three Voice QA departments wants daily quality figures in its BI tool, next to sales. Its data team sets up a small HTTPS endpoint that stores whatever it receives.\n\nFor the raw feed, each department gets the endpoint under **Other webhooks**: every scored call arrives as JSON. For the HR system, which needs a simple record per call with an API key, a workflow on **\"On call evaluated\"** sends the staff member, date, score and outcome through **HTTP request**, with the key saved as the secret `hr_api_key`. An If / else in front skips calls from the training department. After a week the BI dashboard shows average score by team and day, matching Voice QA's own reports."
+    },
+    {
+      "h2": "Mistakes to avoid when exporting call data",
+      "md": "- **An http address.** Webhook addresses must start with https://.\n- **Keys typed into the body or address.** Use saved secrets in headers; they never show in the run history.\n- **Sending every call when you need some.** Filter in the workflow and keep your system lean.\n- **No error handling.** Check the step's \"Succeeded\" output and notify someone on failure.\n- **Duplicating Voice QA reports.** Export what you join with other data; read the rest in Voice QA, where it is explained call by call."
+    },
+    {
+      "h2": "How do you check the data arrives?",
+      "md": "For webhooks, upload or wait for one call in the department and check your endpoint received it. For workflows, use the builder's **Tests** tab first, then watch **Runs**: each run shows what every step did, including the HTTP request's status code. Compare a day's averages in your system with Voice QA's **Reports** to be sure nothing is missing."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Open the department's Integrations",
+      "text": "In Voice QA → Departments → your department → Settings → Integrations."
+    },
+    {
+      "name": "Add an Other webhooks address",
+      "text": "Under \"Other webhooks\" choose \"New webhook address\" and enter your https address; each call is posted as JSON."
+    },
+    {
+      "name": "Or start a workflow on a call trigger",
+      "text": "In Workflows → New workflow pick \"On call evaluated\" (or \"On call transcribed\").",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Save your API key as a secret",
+      "text": "In Workflows → Secrets save the key your endpoint needs."
+    },
+    {
+      "name": "Add the HTTP request step",
+      "text": "Set Method, Address, Headers (with the secret) and a JSON Body with values from the run; filter with If / else.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Test and watch the runs",
+      "text": "Run it on the Tests tab, then check Runs and your endpoint after real calls.",
+      "screen": "media/screens/voiceqa-calls-list-full.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can FineGuide send call scores to my own server?",
+      "a": "Yes. Add your https address under the Voice QA department's Integrations → \"Other webhooks\"; each call is posted as JSON."
+    },
+    {
+      "q": "Can I send only low-scoring calls?",
+      "a": "Yes, with a workflow on \"On call evaluated\", an If / else on the score, and an HTTP request step."
+    },
+    {
+      "q": "Where do I keep the API key for my system?",
+      "a": "Save it in Workflows → Secrets and refer to it in the HTTP request's headers; its value never appears in the run history."
+    },
+    {
+      "q": "Does the workflow get each rule's result?",
+      "a": "Yes. \"On call evaluated\" carries the score out of 100, the conclusion, how the call did on each rule, and how it ended."
+    },
+    {
+      "q": "Can I send transcripts without scores?",
+      "a": "Yes. Use \"On call transcribed\", which fires when a call's transcript is ready."
+    }
+  ],
+  "related": [
+    "/integrations/pbx-api/",
+    "/integrations/rest-api/",
+    "/voice-qa/",
+    "/docs/",
+    "/automations/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-step-settings.png",
+    "media/screens/voiceqa-calls-list-full.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa-departments.json integrations.description, integrations.other.title/description (\"Each call is posted to these as JSON, whatever the CRM sync\"), integrations.other.new, integrations.urls.invalid (https://), integrations.urls.removeConfirm",
+    "FE locales/en/workflows-elements.json triggers.callEvaluated/callTranscribed/callReceived descriptions (once per call), http.* (Method, Address, Headers help: secrets never in run history, Body JSON, outputs Status code / Succeeded / Response), condition.*, notify.*",
+    "FE locales/en/workflows-list.json Secrets; BRIEF 4.4 Tests tab, Runs; secrets never show in run history"
+  ],
+  "updated": "2026-12-10"
+}

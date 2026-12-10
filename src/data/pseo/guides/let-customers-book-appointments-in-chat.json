@@ -1,0 +1,129 @@
+{
+  "set": "guides",
+  "slug": "let-customers-book-appointments-in-chat",
+  "lang": "en",
+  "title": "How to let customers book appointments in the chat",
+  "description": "Let your FineGuide assistant check free slots and book appointments in your own booking system during a chat, with two actions or an n8n workflow.",
+  "h1": "How to let customers book appointments in the chat with FineGuide",
+  "target_phrase": "chatbot appointment booking",
+  "answer": "Give the assistant two actions under Actions: one that asks your booking system for free slots (date and service as inputs) and one that books the chosen slot (name, phone, slot). Build each from a cURL command or from an n8n workflow that starts with a webhook. Describe in \"When to use it\" when each applies, test both, and tell the assistant to confirm details before booking.",
+  "takeaways": [
+    "Booking in chat is two steps for the assistant: find free slots, then book the one the customer picks.",
+    "Each step is an action that calls your booking system, directly or through an n8n workflow.",
+    "The assistant collects the inputs (service, date, name, phone) from the conversation before it sends a request.",
+    "On phone calls, the assistant takes a callback request as a task in your CRM instead."
+  ],
+  "sections": [
+    {
+      "h2": "Why book appointments inside the chat?",
+      "md": "A customer who asks \"Can I come in on Thursday afternoon?\" wants a yes and a time. Sending them to a booking page means they start again: choose the service, scroll the calendar, type their details. Sending them to a phone number during closed hours means they book elsewhere.\n\nWhen the assistant can see your free slots and book one, the question becomes the booking. FineGuide does this with **Actions**: \"What the assistant can do in your other systems while it chats: look up an order, book a slot, open a ticket.\" Your booking system stays the single source of truth; the assistant reads from it and writes to it, in the chat, at any hour."
+    },
+    {
+      "h2": "What do you need before you start?",
+      "md": "- **A booking system with an API** (or one n8n can talk to). Salon, clinic, garage and class-booking tools often have one; ask your provider for the documentation.\n- **Two requests**: one that returns free slots for a service and date, one that creates a booking. Ideally with example cURL commands.\n- **A key or token** that can read availability and create bookings, and nothing more.\n- **Your booking rules written down**: which services can be booked online, how far ahead, the minimum notice, what the customer must provide."
+    },
+    {
+      "h2": "How do you design the two actions?",
+      "md": "Open **Actions** in the assistant's menu. For each request choose **\"From a cURL command\"** (paste the documented command) or **\"From n8n\"** (\"Your n8n workflows that start with a webhook. Pick one and it becomes an action\").\n\n**Action 1: find free slots.** Name it `find_free_slots`. Its **\"When to use it\"** might read: \"Finds free appointment times for a service on a date when the customer asks when they can come or wants to book.\" Inputs: `service` and `date`, both required, each with a description so the assistant knows what to ask (\"The service the customer wants, such as haircut or colour\"; \"The day the customer asks about, as YYYY-MM-DD\").\n\n**Action 2: book a slot.** Name it `book_slot`. \"When to use it\": \"Books the slot the customer chose, after they confirmed the time, service, name and phone number.\" Inputs: `slot`, `service`, `name`, `phone`, all required.\n\nThe app reads \"the name and the description to decide when to use it\", so write those two sentences carefully: the second action should only run after the customer has confirmed. Keep keys in headers as saved secrets (`{{secrets.name}}`); the app leaves an action out while a secret sits in the address. Use **Test** on each (\"Try it with these inputs\", then \"Send the request\") before switching them on."
+    },
+    {
+      "h2": "Why use n8n for booking?",
+      "md": "If your booking tool has no simple API, or booking needs several steps (check the calendar, create the booking, send a confirmation, add the customer to your mailing list), build it as an n8n workflow that starts with a webhook and returns a short result. FineGuide can run a managed n8n for you or connect your own, and **\"From n8n\"** turns the workflow into an action. The assistant then sees one simple action, while n8n does the work behind it."
+    },
+    {
+      "h2": "What should the assistant say and do around a booking?",
+      "md": "Add a few lines to **Custom instructions** in Assistant Persona:\n\n- \"Before booking, repeat the service, date, time and the customer's name, and ask them to confirm.\"\n- \"Offer at most three free times at once.\"\n- \"If no time suits, offer the next available day.\"\n- \"Never book for someone under 16 without a parent's phone number.\" (or whatever rule your business has)\n\nUnder **Session Variables** you can collect the booked service and date from each conversation, so workflows and reports can act on them; and with **Lead collection** on, the customer's details are saved as a contact in the FineGuide CRM with the conversation linked.\n\nOn **phone calls**, set up the Voice page to take a callback request: with \"Take a callback request\" or \"Also take callback requests\", \"The assistant notes what the caller needs and their number, and adds a callback task to your CRM.\" Your team then books it and confirms."
+    },
+    {
+      "h2": "A worked example: a physiotherapy practice",
+      "md": "*An illustration, not a customer.* A physiotherapy practice with three therapists uses an online booking tool with an API. Most new patients write in the evening.\n\nThe practice's IT contractor adds `find_free_slots` and `book_slot` from the tool's documented cURL commands, with the API token as a secret in the Authorization header. The custom instructions say: first appointments are 45 minutes; follow-ups can only be booked by existing patients; always confirm before booking; never give medical advice, offer an appointment instead.\n\nAt 21:15 a visitor writes: \"My knee hurts after running, can I see someone this week?\" The assistant explains it cannot advise on the injury, asks which day suits, calls `find_free_slots` for a first appointment on Wednesday, offers 08:30, 13:15 and 17:45, takes the name and phone number, repeats the details, and books 17:45 after the visitor confirms. The booking appears in the practice's own tool, and the contact in the FineGuide CRM with the chat linked."
+    },
+    {
+      "h2": "Mistakes to avoid with chat booking",
+      "md": "- **Booking without confirmation.** Always repeat the details and wait for a yes. Say it in Custom instructions and in the second action's \"When to use it\".\n- **Free-text dates.** \"Next Thursday\" means nothing to an API. Describe the input format in the input's description, so the assistant converts it.\n- **Time zones.** If customers book from abroad, make your availability request return times in your local time and say so in the answer.\n- **Offering every slot.** Ten options in a chat bubble are unreadable. Ask for three.\n- **No way to cancel or move.** Customers will ask. Add a third action for it, or hand those chats to a person with a Human Handoff reason."
+    },
+    {
+      "h2": "How do you check bookings work?",
+      "md": "Book three test appointments yourself through the chat: one simple, one where the first day is full, one where you change your mind before confirming. Check each in your booking system. Then read real booking conversations in the assistant's **Conversations** during the first week, and keep an eye on **Analytics** for booking intents that end unresolved."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Write down your booking rules",
+      "text": "Services bookable online, notice period, what the customer must give."
+    },
+    {
+      "name": "Add the find-free-slots action",
+      "text": "In Actions choose \"From a cURL command\" or \"From n8n\"; name it find_free_slots and add service and date as required inputs.",
+      "screen": "media/screens/assistant-actions.png"
+    },
+    {
+      "name": "Add the book-a-slot action",
+      "text": "Add book_slot with slot, service, name and phone as inputs; keep the key in a header as a secret.",
+      "screen": "media/screens/assistant-action-edit.png"
+    },
+    {
+      "name": "Test both actions",
+      "text": "Use Test → \"Send the request\" with real values and check the booking appears in your system."
+    },
+    {
+      "name": "Add booking rules to Custom instructions",
+      "text": "In Assistant Persona say to confirm details before booking and offer three times at most.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Set calls to take callback requests",
+      "text": "On the Voice page choose \"Take a callback request\" (or \"Also take callback requests\") so phone bookings become callback tasks in the CRM.",
+      "screen": "media/screens/crm-tasks-board.png"
+    },
+    {
+      "name": "Book test appointments and review",
+      "text": "Book three test appointments in the chat and read the first week's booking conversations."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the chatbot book directly into my booking software?",
+      "a": "Yes, in chat, when your booking system has an API (or n8n can reach it). Two actions do it: one finds free slots, one books the chosen slot."
+    },
+    {
+      "q": "Can the AI book appointments over the phone?",
+      "a": "On calls, the assistant takes a callback request: it notes what the caller needs and their number and adds a callback task to your CRM, and your team books it."
+    },
+    {
+      "q": "Does the customer get a confirmation?",
+      "a": "The assistant confirms in the chat. A confirmation email or message is sent by your booking system, or by the n8n workflow behind the action."
+    },
+    {
+      "q": "Can I use Google Calendar for bookings?",
+      "a": "Through an n8n workflow that starts with a webhook and works with your calendar, turned into an action with \"From n8n\"."
+    },
+    {
+      "q": "How do I stop double bookings?",
+      "a": "Let your booking system decide: the assistant always asks it for free slots first and books through it, so its own rules apply."
+    }
+  ],
+  "related": [
+    "/integrations/api-actions/",
+    "/integrations/n8n/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/industries/beauty-salons/whatsapp-assistant/",
+    "/blog/how-to-train-your-ai-assistants-to-trigger-n8n-workflows/",
+    "/blog/ai-assistant-for-clinics-and-service-businesses/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-action-edit.png",
+    "media/screens/assistant-persona.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-actions.json page.description (\"look up an order, book a slot, open a ticket\"), toolbar (From n8n, From a cURL command), form.what.description (\"reads the name and the description to decide when to use it\"), form.inputs.*, form.request.secretInAddress, test.*, n8n.description",
+    "BRIEF 4.4 n8n managed or your own; BRIEF 0/SPEC Wave 2: booking in the customer's own system confirmed for chat only; on calls → callback task",
+    "FE locales/en/agents-voice.json handoff.callbackOnly.label/hint (\"adds a callback task to your CRM\"), handoff.callback.label",
+    "FE locales/en/agents-variables.json page.description; FE agents-features.json leads.*; lead capture (API modules/crm/lead/lead.service.ts)",
+    "FE locales/en/agents.json persona.instructions"
+  ],
+  "updated": "2026-12-10"
+}

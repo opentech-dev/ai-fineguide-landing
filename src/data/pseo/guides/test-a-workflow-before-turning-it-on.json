@@ -1,0 +1,118 @@
+{
+  "set": "guides",
+  "slug": "test-a-workflow-before-turning-it-on",
+  "lang": "en",
+  "title": "How to test a workflow before turning it on",
+  "description": "Try a FineGuide workflow on a real chat, call, email or record without writing anything: the Tests tab, changed values, saved tests, Runs and publishing.",
+  "h1": "How to test an automation workflow before turning it on in FineGuide",
+  "target_phrase": "test workflow before going live",
+  "answer": "Open the workflow's Tests tab and pick what it runs on: a real contact, deal, task, call, chat or email thread. Change any value to try another case, then press \"Run test\": it \"Writes nothing\" and each step lists what it would have written. Save useful tests to run again after edits. When the results look right, Publish the changes and turn the workflow on, then watch Runs.",
+  "takeaways": [
+    "A test runs the workflow's steps on a real record, call or chat and writes nothing.",
+    "You can change values the run reads to try edge cases, such as an empty field or a low score.",
+    "Saved tests run again after every edit; their runs stay in Runs, marked \"Test, nothing written\".",
+    "Edits are unpublished until you publish them; the live version keeps running in the meantime."
+  ],
+  "sections": [
+    {
+      "h2": "Why test before turning a workflow on?",
+      "md": "An automation that is wrong is worse than no automation: it sends the wrong email to a hundred customers, assigns every lead to the same person, or tags every chat \"complaint\". The usual way to test (turn it on and watch) means the mistakes happen to real people.\n\nFineGuide workflows have a proper test bench. A test takes a real record from your workspace (a deal, a call, a chat, an email thread), runs every step on it, and records what each step would have done, without writing anything. You see the whole chain before a single customer is touched."
+    },
+    {
+      "h2": "How does a test run work?",
+      "md": "In the workflow builder, the tabs are **Builder**, **Tests** and **Runs**. Open **Tests** and press **New test**:\n\n1. **Run it on**: pick what the trigger would bring, for example \"Run it on a deal\", \"Run it on a call\", \"Run it on a chat\". For a call: \"A real call. The test reads what Voice QA stored for it and writes nothing.\" For a chat: \"A real chat of your assistants. The test reads it and writes nothing.\"\n2. **The change it reacts to**: for triggers that react to a change (a deal's status becoming WON), it is \"Filled from the trigger. Change it to try another case.\"\n3. **What the run reads**: the values taken from the record. **\"Change values\"** lets you try another case: \"Change a value to try another case. Everything else is read as it is.\" Set a score to 45, empty an email, switch an outcome to No.\n4. **Run test**: the test \"Writes nothing\". In **Runs**, the run is labelled \"Test, nothing written\", and \"Each step lists what it would have written\", step by step, with what it was **Given**, its **Result** and what it **Would write**.\n\nFor a workflow started by **\"On a post to this workflow\"**, the test uses **\"The post that starts it\"**, \"Checked the way a real post is, so a missing required field is refused here too.\""
+    },
+    {
+      "h2": "How do you save tests and keep them?",
+      "md": "**Save test** keeps a test \"on this workflow with what it runs on and the values you changed, to run again after an edit\". Name them after the case they prove: \"Low score, Greeting failed\", \"Lead without phone\", \"Deal won over 10,000\". The list shows each one's status: **Passed**, **Stopped for review**, **Not run yet**. Deleting a test keeps its runs in Runs.\n\nA good set covers the normal case, each branch of every If / else, and the \"value is empty\" cases. Five saved tests take a minute to re-run and catch most mistakes an edit can introduce."
+    },
+    {
+      "h2": "How do publishing and going live work?",
+      "md": "Edits in the builder are **unpublished changes**: \"The version that runs is unchanged until you publish. A test run uses these changes, so try them here first.\" For a workflow that is off: \"Nothing uses them until you publish, and the workflow cannot be turned on while they are unpublished.\"\n\nWhen tests pass, press **Publish**: \"Runs from now on use the published version; runs already started finish on the old one.\" Or **discard** to go back to the version that runs. In the Workflows list, a workflow with saved but unpublished edits shows **\"Unpublished changes\"**, and each workflow shows its status: **Active**, **Paused** or **Draft**.\n\nThere is also **\"Run for real…\"**, which runs on the picked record and writes (\"Run and write\"). Use it once, deliberately, on a record of your own, when you want to see the real result end to end."
+    },
+    {
+      "h2": "A worked example: a coaching workflow",
+      "md": "*An illustration, not a customer.* A call-centre lead adapts the **\"Coaching after a low-scoring call\"** template: on **\"On call evaluated\"**, when the score is under 60 or the \"Greeting\" rule failed, it creates a coaching task for the agent's team lead and notifies them.\n\nShe saves three tests: a real call that scored 45 (expect a task and a notification), the same call with the score changed to 82 (expect nothing), and a call where the Greeting failed but the score is 75 (expect a task). The second test shows a mistake: a task would still be created, because she put the Notify step outside the If / else. She moves it, re-runs all three (all Passed), publishes, and turns the workflow on. In Runs the next morning, the first real runs match the tests."
+    },
+    {
+      "h2": "Mistakes to avoid when testing workflows",
+      "md": "- **Testing only the happy path.** Test every branch and the empty values.\n- **Testing on made-up data.** Pick real records; real data is messier.\n- **Publishing without re-running saved tests.** One edit can break another branch.\n- **Using \"Run for real\" as a test.** It writes. Use it only on your own record, on purpose.\n- **Never looking at Runs after going live.** Check the first day's runs; tests cannot foresee everything."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Open the Tests tab",
+      "text": "In the workflow builder switch from Builder to Tests and press New test.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Pick what it runs on",
+      "text": "Choose a real contact, deal, task, call, chat or email thread under \"Run it on\"."
+    },
+    {
+      "name": "Try other cases",
+      "text": "Use \"Change values\" under \"What the run reads\" to test empty fields, low scores or other outcomes."
+    },
+    {
+      "name": "Run the test",
+      "text": "Press \"Run test\"; it writes nothing, and the run in Runs lists what each step would have written.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Save the tests you need again",
+      "text": "Save test with a name for the case it proves; re-run them after every edit."
+    },
+    {
+      "name": "Publish and turn it on",
+      "text": "Press Publish when tests pass, then turn the workflow on; the list shows Active.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Check the first real runs",
+      "text": "Open Runs after the first real triggers and compare with your tests."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I test a workflow without sending emails or changing records?",
+      "a": "Yes. A test run on the Tests tab writes nothing; each step lists what it would have written."
+    },
+    {
+      "q": "Can I test with a real call or chat?",
+      "a": "Yes. Pick a real call, chat, email thread or CRM record; the test reads it and writes nothing."
+    },
+    {
+      "q": "Do my edits affect the live workflow straight away?",
+      "a": "No. Edits are unpublished until you press Publish; the published version keeps running until then."
+    },
+    {
+      "q": "Can I keep tests for later?",
+      "a": "Yes. Save test keeps what it runs on and the values you changed, to run again after an edit."
+    },
+    {
+      "q": "What does \"Unpublished changes\" mean in the list?",
+      "a": "Changes were saved that do not run yet. Open the workflow to publish or discard them."
+    }
+  ],
+  "related": [
+    "/automations/",
+    "/blog/workflow-automation-templates-sales-support/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/business-automation/",
+    "/best/ai-business-automation-platforms/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/workflow-step-settings.png",
+    "media/screens/workflows-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/workflows-tests.json editor.runOn.* (Run it on…; call/chat hints \"writes nothing\"), editor.change.*, editor.post.*, editor.values.* (Change values, hint), editor.run.* (Run test, Writes nothing, Run for real…), editor.forReal.confirm (Run and write), editor.cases.* (New test, Passed, Stopped for review, Not run yet, deleteHint runs stay), editor.save.*, editor.nameForm.body",
+    "FE locales/en/workflows-runs.json runs.label.dryRun (\"Test, nothing written\"), runs.detail.dryRun, runs.step.given/result/wouldWrite",
+    "FE locales/en/workflows.json builder.draft.* (whenActive, whenOff), builder.publish.* (whenActive, doneActive), builder.discard.*",
+    "FE locales/en/workflows-list.json list.row.unpublished/unpublishedHint, list.row.status.* (Active, Paused, Draft)",
+    "BRIEF 4.5 template 7 \"Coaching after a low-scoring call\" (score < 60 or failed \"Greeting\"); FE workflows-elements.json triggers.callEvaluated"
+  ],
+  "updated": "2026-12-10"
+}

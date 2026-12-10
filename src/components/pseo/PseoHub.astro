@@ -1,6 +1,6 @@
 ---
 /**
- * A set's hub (/integrations/, /alternatives/, /vs/, /templates/, /industries/, and /templates/<kind>/): the pages of
+ * A set's hub (/integrations/, /alternatives/, /vs/, /templates/, /industries/, /guides/, and /templates/<kind>/): the pages of
  * the set that passed the gate, grouped (by category, industry or kind) with a jump to each group and a filter box,
  * each linked by its own name and summary. CollectionPage + ItemList for search engines. English only. A hub with no
  * published page yet stays out of the index.
@@ -35,7 +35,9 @@ for (const r of records) {
   const g = groupOf(r);
   groups.set(g, [...(groups.get(g) ?? []), r]);
 }
-const grouped = [...groups.entries()].sort(([a], [b]) => (a === 'More' ? 1 : b === 'More' ? -1 : a.localeCompare(b)));
+// A set that names its groups' order (the guides' areas) lists them that way; the others alphabetically, "More" last.
+const rank = (g: string) => (g === 'More' ? 1e9 : (set.hub.groups?.indexOf(g) ?? -1) >= 0 ? set.hub.groups!.indexOf(g) : 1e6);
+const grouped = [...groups.entries()].sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b));
 const anchor = (g: string) => `g-${g.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 const industryOverview = (rs: typeof records) => (setId === 'industries' ? extra?.items.find((i) => i.href === `/industries/${parts(rs[0])[0]}/`)?.href : undefined);
 
@@ -133,6 +135,7 @@ const crumbs: Array<[string, string]> = kind ? [[set.base, set.label], [path, ki
           <a href="/vs/" class="font-semibold text-[var(--color-primary)] hover:underline">X vs Y</a> ·
           <a href="/industries/" class="font-semibold text-[var(--color-primary)] hover:underline">Industries</a> ·
           <a href="/templates/" class="font-semibold text-[var(--color-primary)] hover:underline">Templates</a> ·
+          <a href="/guides/" class="font-semibold text-[var(--color-primary)] hover:underline">How-to guides</a> ·
           <a href="/compare/" class="font-semibold text-[var(--color-primary)] hover:underline">Fineguide comparisons</a> ·
           <a href="/best/" class="font-semibold text-[var(--color-primary)] hover:underline">Software guides</a> ·
           <a href="/changelog/" class="font-semibold text-[var(--color-primary)] hover:underline">What’s new</a>{HAS_CHANGES && <> ·
