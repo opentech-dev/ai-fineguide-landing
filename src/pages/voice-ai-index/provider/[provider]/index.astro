@@ -1,0 +1,73 @@
+---
+// /voice-ai-index/provider/<provider>/ — one provider's models in every language, published once the API counts seven
+// measured days for the provider (src/pseo/voice-index/data.ts).
+import Frame from '../../../../components/voice-index/VoiceIndexFrame.astro';
+import Section from '../../../../components/voice-index/Section.astro';
+import { BASE, DOWNLOADS, kindName, languagePath, longDate, pct, providerPath, providerView, secs, unitOf, unitShort, voiceIndex, type VoiceIndexData } from '../../../../pseo/voice-index/data';
+import { providerAnswer, publishedLanguages, publishedProviders } from '../../../../pseo/voice-index/content';
+import { datasetLd } from '../../../../pseo/voice-index/jsonld';
+
+export async function getStaticPaths() {
+  const d = await voiceIndex();
+  return d.pages.providers.filter((p) => d.providers[p.provider]).map((p) => ({ params: { provider: d.providers[p.provider].slug }, props: { provider: p.provider } }));
+}
+const { provider } = Astro.props as { provider: string };
+const d: VoiceIndexData = await voiceIndex();
+const v = providerView(d, provider);
+const info = d.providers[provider];
+const path = providerPath(info.slug);
+const kinds = [...new Set(v.models.map((m) => m.model.kind))];
+const title = `${info.name} speech ${kinds.length > 1 ? 'recognition and voices' : kinds[0] === 'stt' ? 'recognition' : 'voices'} by language: daily benchmark`;
+const description = `${info.name}'s ${v.models.map((m) => m.model.label.replace(`${info.name} `, '')).join(', ')} measured every day in ${d.languages.length} languages on the same FLEURS test set: error rate, speed and failures.`;
+const answer = providerAnswer(d, provider);
+const jsonLd = [datasetLd(d, { name: `Fineguide Voice AI index: ${info.name}`, description, path, variables: ['word or character error rate', 'time to first result (ms)', 'total time (ms)', 'failed requests'], keywords: [`${info.name} accuracy`, `${info.name} latency`, `${info.name} benchmark`] })];
+const th = 'pb-3 pr-5 text-sm font-semibold text-[var(--color-muted)] align-bottom whitespace-nowrap';
+const td = 'py-3 pr-5 text-base text-[var(--color-foreground)] tabular-nums whitespace-nowrap';
+const pages = new Set(d.pages.languages.map((p) => `${p.kind}|${p.language}`));
+---
+
+<Frame title={title} description={description} h1={`${info.name} in the Voice AI index`} path={path} answer={answer} day={v.last} trail={[[BASE, 'Voice AI index'], [path, info.name]]} jsonLd={jsonLd}>
+  {v.models.map((m, i) => (
+    <Section id={m.model.key.replace(/[^a-z0-9]+/gi, '-')} title={`${m.model.label}: ${kindName(m.model.kind).toLowerCase()}`} tint={i % 2 === 0} intro={`Model \`${m.model.model}\`, asked at ${m.model.endpoint}. Newest day ${longDate(v.last)}; 30-day columns average the days measured.`}>
+      <div class="-mx-6 px-6 overflow-x-auto">
+        <table class="w-full md:min-w-[52rem] text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--color-border)]">
+              <th scope="col" class={th}>Language</th>
+              <th scope="col" class={th}>{m.model.kind === 'stt' ? 'Error rate' : 'Round-trip error rate'}, newest day</th>
+              <th scope="col" class={th}>{m.model.kind === 'stt' ? 'First text' : 'First audio'}, p50</th>
+              <th scope="col" class={th}>Total, p50</th>
+              <th scope="col" class={th}>Error rate, 30 days</th>
+              <th scope="col" class={th}>Failed, 30 days</th>
+            </tr>
+          </thead>
+          <tbody>
+            {m.languages.map((x) => (
+              <tr class="border-b border-[var(--color-border)]">
+                <th scope="row" class="py-3 pr-5 text-base font-semibold text-[var(--color-foreground)]">
+                  {pages.has(`${m.model.kind}|${x.language.code}`) ? <a class="hover:text-[var(--color-primary)] underline decoration-[var(--color-border)] underline-offset-4" href={languagePath(m.model.kind, x.language)}>{x.language.name}</a> : x.language.name}
+                  <span class="ml-1 text-xs font-normal text-[var(--color-muted)]">{unitShort(unitOf(x.language.code))}</span>
+                </th>
+                <td class={td}>{pct(x.today?.errorRate)}</td>
+                <td class={td}>{secs(x.today?.firstMsP50)}</td>
+                <td class={td}>{secs(x.today?.totalMsP50)}</td>
+                <td class={td}>{pct(x.w30.errorRate)}</td>
+                <td class={td}>{x.w30.failures} of {x.w30.samples}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Section>
+  ))}
+
+  <Section id="more" title="Keep reading">
+    <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+      {publishedProviders(d).filter((p) => p.id !== provider).map((p) => <li class="border-t border-[var(--color-border)] py-4"><a class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)]" href={p.path}>{p.name} in the index</a></li>)}
+      {(['stt', 'tts'] as const).flatMap((k) => publishedLanguages(d, k).slice(0, 4).map((l) => <li class="border-t border-[var(--color-border)] py-4"><a class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)]" href={languagePath(k, l)}>{l.name} {kindName(k).toLowerCase()}</a></li>))}
+      <li class="border-t border-[var(--color-border)] py-4"><a class="text-lg font-semibold text-[var(--color-primary)] hover:underline" href={`${BASE}method/`}>How the index is measured</a></li>
+      <li class="border-t border-[var(--color-border)] py-4"><a class="text-lg font-semibold text-[var(--color-primary)] hover:underline" href={DOWNLOADS.csv}>Download every result (CSV, CC BY 4.0)</a></li>
+    </ul>
+    <p class="mt-8 max-w-4xl text-sm text-[var(--color-muted)]">{info.name}'s own site: <a class="underline underline-offset-4" href={info.site} rel="nofollow noopener">{info.site.replace(/^https?:\/\//, '')}</a>. The index publishes no prices.</p>
+  </Section>
+</Frame>

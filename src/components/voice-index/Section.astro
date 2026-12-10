@@ -1,0 +1,13 @@
+---
+/** A section of a Voice AI index page: an anchored heading, optional intro, then its content. */
+interface Props { id: string; title: string; tint?: boolean; intro?: string }
+const { id, title, tint = false, intro } = Astro.props as Props;
+---
+
+<section id={id} class={`scroll-mt-24 py-14 md:py-16 px-6 ${tint ? 'band-tint' : 'border-t border-[var(--color-border)]/60'}`}>
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight leading-tight text-balance text-[var(--color-foreground)]">{title}</h2>
+    {intro && <p class="mt-4 max-w-4xl text-base md:text-lg text-[var(--color-muted)] leading-relaxed">{intro}</p>}
+    <div class="mt-8"><slot /></div>
+  </div>
+</section>

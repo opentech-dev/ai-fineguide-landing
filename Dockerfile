@@ -15,6 +15,10 @@ COPY astro.config.mjs tsconfig.json ./
 # when the published posts changed. Without it the build a publish asks for would reuse its cached output.
 ADD https://fineguide.ai/api/core/blog/posts?full=1&limit=1000 .blog-posts.json
 
+# The Voice AI index's data (src/pseo/voice-index/data.ts), from the API: fetched on every build like the posts,
+# so a new day's results rerun this stage.
+ADD https://fineguide.ai/api/core/voice-index/data .voice-index.json
+
 RUN npm run build
 
 # Production stage: plain Apache, no PHP. The whole site is static, the blog included

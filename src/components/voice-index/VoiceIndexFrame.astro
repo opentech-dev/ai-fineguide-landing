@@ -1,0 +1,63 @@
+---
+/**
+ * The frame of every Voice AI index page (src/pseo/voice-index/): the site's layout in English only, the eyebrow with
+ * the measured date, the title, the short answer, the page's own content, the link to its Markdown copy and the footer.
+ * `data-voice-index-day` carries the newest measured day: the API looks for it to know the site shows a run.
+ */
+import '../../styles/pseo.css';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import { useTranslations } from '../../i18n/utils';
+import { BASE, SITE, longDate } from '../../pseo/voice-index/data';
+
+interface Props {
+  title: string;
+  description: string;
+  h1: string;
+  path: string;
+  answer?: string;
+  day?: string | null;
+  trail: Array<[string, string]>;
+  jsonLd: Record<string, unknown>[];
+}
+const { title, description, h1, path, answer, day, trail, jsonLd } = Astro.props as Props;
+const t = useTranslations('en');
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="en"
+  ogImage="/images/og-default.png"
+  jsonLd={jsonLd}
+  hreflang={[['en', path]]}
+  breadcrumb={trail}
+  alternates={[{ type: 'text/markdown', href: `${SITE}${path}index.md`, title: `${title} (Markdown)` }]}
+>
+  <Navbar t={t} lang="en" />
+  <main id="main-content" data-voice-index-day={day ?? ''}>
+    <section class="pt-36 pb-12 md:pt-44 md:pb-14 px-6">
+      <div class="max-w-7xl mx-auto">
+        <p class="eyebrow mb-5">
+          <a href={BASE} class="hover:underline">Voice AI index</a>
+          {day && <><span aria-hidden="true"> · </span>Measured <time datetime={day}>{longDate(day)}</time></>}
+          <span aria-hidden="true"> · </span><a href={`${BASE}method/`} class="hover:underline">Method</a>
+        </p>
+        <h1 class="font-[var(--font-display)] text-[clamp(2.1rem,7vw,2.75rem)] sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.06] text-[var(--color-foreground)] text-balance max-w-5xl">{h1}</h1>
+        {answer && (
+          <div class="mt-10 max-w-4xl rounded-xl border border-[var(--color-border)] band-tint px-6 py-6 md:px-8 md:py-7">
+            <p class="eyebrow mb-3">Short answer</p>
+            <p class="text-lg md:text-xl text-[var(--color-foreground)] leading-relaxed text-pretty">{answer}</p>
+          </div>
+        )}
+        <slot name="hero" />
+      </div>
+    </section>
+    <slot />
+    <p class="px-6 pt-10 pb-16 max-w-7xl mx-auto text-sm text-[var(--color-muted)]">
+      This page as Markdown: <a href={`${path}index.md`} class="underline underline-offset-4" type="text/markdown">{`${path}index.md`}</a>
+    </p>
+  </main>
+  <Footer t={t} lang="en" />
+</Layout>

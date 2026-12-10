@@ -1,0 +1,204 @@
+---
+// /voice-ai-index/<speech-to-text|text-to-speech>/<language>/ — one language's daily results, published once the API
+// counts seven measured days for it (src/pseo/voice-index/data.ts).
+import Frame from '../../../../components/voice-index/VoiceIndexFrame.astro';
+import Section from '../../../../components/voice-index/Section.astro';
+import Chart from '../../../../components/voice-index/Chart.astro';
+import {
+  BASE, DOWNLOADS, historySeries, kindName, kindSlug, languagePath, languageView, lineChart, longDate, modelLabel, pct, secs,
+  unitName, unitOf, unitShort, voiceIndex, type Kind, type Language, type VoiceIndexData,
+} from '../../../../pseo/voice-index/data';
+import { languageAnswer, languageFaq, languageTitle, publishedLanguages, publishedProviders } from '../../../../pseo/voice-index/content';
+import { datasetLd, faqLd } from '../../../../pseo/voice-index/jsonld';
+
+export async function getStaticPaths() {
+  const d = await voiceIndex();
+  return d.pages.languages
+    .map((p) => ({ p, l: d.languages.find((x) => x.code === p.language) }))
+    .filter((x) => x.l)
+    .map(({ p, l }) => ({ params: { kind: kindSlug(p.kind), language: l!.slug }, props: { kind: p.kind, language: l! } }));
+}
+const { kind, language: l } = Astro.props as { kind: Kind; language: Language };
+const d: VoiceIndexData = await voiceIndex();
+const v = languageView(d, kind, l.code);
+const path = languagePath(kind, l);
+const unit = unitShort(unitOf(l.code));
+const stt = kind === 'stt';
+const title = languageTitle(kind, l);
+const description = stt
+  ? `${l.name} speech-to-text APIs measured daily on the same FLEURS clips: ${unit}, time to transcript and failures by model, with 30- and 90-day history.`
+  : `${l.name} text-to-speech engines measured daily on the same sentences: time to first audio, round-trip ${unit} and failures, with 30- and 90-day history.`;
+const answer = languageAnswer(d, kind, l);
+const faq = languageFaq(d, kind, l);
+
+const err30 = historySeries(d, v.rows, v.last, 30, 'errorRate');
+const time30 = historySeries(d, v.rows, v.last, 30, 'totalMsP50');
+const err90 = historySeries(d, v.rows, v.last, 90, 'errorRate');
+const charts = [
+  { ...err30, svg: lineChart(err30.series, { days: err30.days, format: (x) => `${x.toFixed(0)}%`, title: `${unit} by day, last 30 days` }), caption: `${unit} by day, last 30 days (lower is better)` },
+  { ...time30, svg: lineChart(time30.series, { days: time30.days, format: (x) => secs(x), title: 'Median total time by day, last 30 days' }), caption: `Median time to the ${stt ? 'whole transcript' : 'last audio byte'}, last 30 days` },
+  ...(err90.days.length > err30.days.length ? [{ ...err90, svg: lineChart(err90.series, { days: err90.days, format: (x) => `${x.toFixed(0)}%`, title: `${unit} by day, last 90 days` }), caption: `${unit} by day, last 90 days` }] : []),
+];
+
+// What was heard on the newest day: three samples, each model's text next to the reference.
+const set = d.testSet.languages[l.code];
+const refs = stt
+  ? (set?.clips ?? []).map((c) => ({ ref: c.id, text: c.text, note: `${c.seconds.toFixed(1)} s, ${c.gender} speaker` }))
+  : (set?.tts ?? []).map((s) => ({ ref: String(s.sentenceId), text: s.text, note: `FLEURS sentence ${s.sentenceId}` }));
+const heard = refs
+  .map((r) => ({ ...r, by: v.latest.map((x) => ({ model: x.model, s: x.samples.find((s) => s.ref === r.ref) })).filter((x) => x.s) }))
+  .filter((r) => r.by.length)
+  .slice(0, 3);
+
+const other: Kind = stt ? 'tts' : 'stt';
+const otherPublished = publishedLanguages(d, other).some((x) => x.code === l.code);
+const siblings = publishedLanguages(d, kind).filter((x) => x.code !== l.code);
+const providers = publishedProviders(d).filter((p) => v.models.some((m) => m.startsWith(`${p.id}/`)));
+const jsonLd = [
+  datasetLd(d, {
+    name: `Fineguide Voice AI index: ${l.name} ${kindName(kind).toLowerCase()}`,
+    description,
+    path,
+    variables: stt ? [unitName(unitOf(l.code)), 'time to first transcript text (ms)', 'time to whole transcript (ms)', 'failed requests', 'timeouts'] : ['time to first audio byte (ms)', 'time to last audio byte (ms)', `round-trip ${unitName(unitOf(l.code))}`, 'failed requests', 'timeouts'],
+    keywords: stt ? [`${l.name} speech to text`, `${l.name} speech recognition accuracy`, `${l.name} ASR benchmark`, 'word error rate'] : [`${l.name} text to speech`, `${l.name} TTS benchmark`, 'TTS latency'],
+  }),
+  faqLd(faq),
+];
+const th = 'pb-3 pr-5 text-sm font-semibold text-[var(--color-muted)] align-bottom whitespace-nowrap';
+const td = 'py-3 pr-5 text-base text-[var(--color-foreground)] tabular-nums whitespace-nowrap';
+---
+
+<Frame title={title} description={description} h1={title} path={path} answer={answer} day={v.last} trail={[[BASE, 'Voice AI index'], [path, `${l.name} ${kindName(kind).toLowerCase()}`]]} jsonLd={jsonLd}>
+  <Section id="results" title={`Results on ${longDate(v.last)}`} tint intro={stt
+    ? `Each model transcribed the same ${set?.clips.length ?? 10} FLEURS clips of read ${l.name} (${(set?.clips ?? []).reduce((s, c) => s + c.seconds, 0).toFixed(0)} seconds of audio). ${unit}: ${unitName(unitOf(l.code))}, lower is better. Times from sending the request, median (p50) and 90th percentile (p90).`
+    : `Each engine spoke the day's FLEURS sentences in ${l.name}; ${modelLabel(d, d.roundTripModel)} then transcribed the audio. Round-trip ${unit}: how far that transcript is from the sentence, lower is better.`}>
+    <div class="-mx-6 px-6 overflow-x-auto">
+      <table class="w-full md:min-w-[52rem] text-left border-collapse">
+        <thead>
+          <tr class="border-b border-[var(--color-border)]">
+            <th scope="col" class={th}>#</th>
+            <th scope="col" class={th}>{stt ? 'Model' : 'Voice engine'}</th>
+            <th scope="col" class={th}>{stt ? unit : `Round-trip ${unit}`}</th>
+            <th scope="col" class={th}>{stt ? 'First text, p50' : 'First audio, p50'}</th>
+            <th scope="col" class={th}>Total, p50</th>
+            <th scope="col" class={th}>Total, p90</th>
+            <th scope="col" class={th}>Failed / timed out</th>
+            <th scope="col" class={th}>Samples</th>
+          </tr>
+        </thead>
+        <tbody>
+          {v.today.map((r, i) => (
+            <tr class="border-b border-[var(--color-border)] align-top">
+              <td class={td}>{i + 1}</td>
+              <th scope="row" class="py-3 pr-5 text-base font-semibold text-[var(--color-foreground)]">
+                {modelLabel(d, r.model)}
+                {r.modelUsed && <span class="block text-xs font-normal text-[var(--color-muted)]">reported: {r.modelUsed}</span>}
+              </th>
+              <td class={td}>{pct(r.errorRate)}</td>
+              <td class={td}>{secs(r.firstMsP50)}</td>
+              <td class={td}>{secs(r.totalMsP50)}</td>
+              <td class={td}>{secs(r.totalMsP90)}</td>
+              <td class={td}>{r.failures} / {r.timeouts}</td>
+              <td class={td}>{r.samples}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section id="history" title="Over time" intro={`Mean of the daily ${unit}s and median of the daily median total times, over the days measured in each window (${v.days.length} days measured since ${longDate(v.days[0])}).`}>
+    <div class="-mx-6 px-6 overflow-x-auto">
+      <table class="w-full md:min-w-[52rem] text-left border-collapse">
+        <thead>
+          <tr class="border-b border-[var(--color-border)]">
+            <th scope="col" class={th}>{stt ? 'Model' : 'Voice engine'}</th>
+            <th scope="col" class={th}>{unit}, 7 days</th>
+            <th scope="col" class={th}>{unit}, 30 days</th>
+            <th scope="col" class={th}>{unit}, 90 days</th>
+            <th scope="col" class={th}>Total p50, 30 days</th>
+            <th scope="col" class={th}>Failed, 30 days</th>
+          </tr>
+        </thead>
+        <tbody>
+          {v.w30.map((w) => {
+            const w7 = v.w7.find((x) => x.model === w.model);
+            const w90 = v.w90.find((x) => x.model === w.model);
+            return (
+              <tr class="border-b border-[var(--color-border)]">
+                <th scope="row" class="py-3 pr-5 text-base font-semibold text-[var(--color-foreground)]">{modelLabel(d, w.model)}</th>
+                <td class={td}>{pct(w7?.errorRate)}</td>
+                <td class={td}>{pct(w.errorRate)}</td>
+                <td class={td}>{pct(w90?.errorRate)}</td>
+                <td class={td}>{secs(w.totalMs)}</td>
+                <td class={td}>{w.failures} of {w.samples}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <div class="mt-10 grid grid-cols-1 gap-8">
+      {charts.map((c) => <Chart svg={c.svg} series={c.series} caption={c.caption} />)}
+    </div>
+  </Section>
+
+  {heard.length > 0 && (
+    <Section id="heard" title={stt ? `What the models wrote on ${longDate(v.last)}` : `What ${modelLabel(d, d.roundTripModel)} heard on ${longDate(v.last)}`} tint intro={stt ? `Three of the day's clips: the FLEURS reference, then each model's transcript and its errors (${unit === 'CER' ? 'characters' : 'words'} wrong, missing or added, out of the reference).` : 'Three of the day\'s sentences: the text each engine spoke, then the round-trip transcript of its audio and the errors counted.'}>
+      <div class="space-y-10 max-w-5xl">
+        {heard.map((h) => (
+          <div>
+            <p class="text-sm text-[var(--color-muted)]">{h.note}</p>
+            <p class="mt-1 text-lg font-semibold text-[var(--color-foreground)]" lang={l.code}>{h.text}</p>
+            <dl class="mt-4 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
+              {h.by.map((b) => (
+                <div class="py-3 grid grid-cols-1 md:grid-cols-[16rem_1fr_7rem] gap-x-6 gap-y-1">
+                  <dt class="text-sm font-semibold text-[var(--color-foreground)]">{modelLabel(d, b.model)}</dt>
+                  <dd class="text-base text-[var(--color-foreground)]" lang={l.code}>{b.s!.ok ? (b.s!.hyp || '(nothing)') : <span class="text-[var(--color-muted)]">failed: {b.s!.error}</span>}</dd>
+                  <dd class="text-sm text-[var(--color-muted)] tabular-nums">{b.s!.edits != null ? `${b.s!.edits} of ${b.s!.refLen}` : '–'}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+    </Section>
+  )}
+
+  <Section id="questions" title="Questions people ask">
+    <dl class="max-w-4xl">
+      {faq.map((f) => (
+        <div class="border-t border-[var(--color-border)] py-6">
+          <dt class="text-lg md:text-xl font-semibold text-[var(--color-foreground)]">{f.q}</dt>
+          <dd class="mt-3 text-base text-[var(--color-muted)] leading-relaxed">{f.a}</dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+
+  <Section id="test-set" title="The test material" intro={`Google FLEURS, test split, ${d.testSet.license}. The same every day; test set ${d.testSet.version}.`}>
+    <ol class="max-w-5xl space-y-3 text-base text-[var(--color-foreground)]">
+      {stt
+        ? (set?.clips ?? []).map((c) => (
+            <li class="border-t border-[var(--color-border)] pt-3">
+              <span lang={l.code}>{c.text}</span>
+              <span class="block text-sm text-[var(--color-muted)]">{c.seconds.toFixed(1)} s · {c.gender} · <a class="underline underline-offset-4" href={`${d.testSet.clipBaseUrl}/${l.code}/${c.id}.flac`} rel="nofollow">clip {c.id}</a></span>
+            </li>
+          ))
+        : (set?.tts ?? []).map((s) => (
+            <li class="border-t border-[var(--color-border)] pt-3"><span lang={l.code}>{s.text}</span><span class="block text-sm text-[var(--color-muted)]">FLEURS sentence {s.sentenceId}</span></li>
+          ))}
+    </ol>
+  </Section>
+
+  <Section id="more" title="Keep reading">
+    <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+      {otherPublished && <li class="border-t border-[var(--color-border)] py-4"><a class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)]" href={languagePath(other, l)}>{l.name} {kindName(other).toLowerCase()} results</a></li>}
+      {siblings.map((x) => <li class="border-t border-[var(--color-border)] py-4"><a class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)]" href={languagePath(kind, x)}>{x.name} {kindName(kind).toLowerCase()}</a></li>)}
+      {providers.map((p) => <li class="border-t border-[var(--color-border)] py-4"><a class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)]" href={p.path}>{p.name} in every language</a></li>)}
+      <li class="border-t border-[var(--color-border)] py-4"><a class="text-lg font-semibold text-[var(--color-primary)] hover:underline" href={`${BASE}method/`}>How the index is measured</a></li>
+      <li class="border-t border-[var(--color-border)] py-4"><a class="text-lg font-semibold text-[var(--color-primary)] hover:underline" href={DOWNLOADS.csv}>Download every result (CSV, CC BY 4.0)</a></li>
+      <li class="border-t border-[var(--color-border)] py-4"><a class="text-lg font-semibold text-[var(--color-primary)] hover:underline" href="/voice-ai/">Fineguide AI telephony</a></li>
+    </ul>
+  </Section>
+</Frame>

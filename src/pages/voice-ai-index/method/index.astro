@@ -1,0 +1,30 @@
+---
+// /voice-ai-index/method/ — how the index is measured (src/pseo/voice-index/content.ts methodSections), with the
+// models and languages it covers. Exists from the first day: the method is the same with or without results.
+import Frame from '../../../components/voice-index/VoiceIndexFrame.astro';
+import Section from '../../../components/voice-index/Section.astro';
+import { BASE, voiceIndex } from '../../../pseo/voice-index/data';
+import { methodSections } from '../../../pseo/voice-index/content';
+import { renderMarkdown } from '../../../blog';
+
+const d = await voiceIndex();
+const path = `${BASE}method/`;
+const sections = await Promise.all(methodSections(d).map(async (s, i) => ({ ...s, id: `m-${i + 1}`, html: (await renderMarkdown(s.md)).html })));
+const title = 'Voice AI index method: how STT and TTS are measured';
+const description = 'How Fineguide measures speech-to-text and text-to-speech every day: the FLEURS test set, timing points, WER/CER normalisation and what is not measured.';
+const jsonLd = [{
+  '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, description, url: `https://fineguide.ai${path}`, inLanguage: 'en',
+  ...(d.lastDay ? { dateModified: d.lastDay } : {}),
+  author: { '@type': 'Organization', '@id': 'https://fineguide.ai/#org', name: 'Fineguide.AI' },
+  publisher: { '@type': 'Organization', '@id': 'https://fineguide.ai/#org', name: 'Fineguide.AI' },
+}];
+---
+
+<Frame title={title} description={description} h1="How the Voice AI index is measured" path={path} day={d.lastDay} trail={[[BASE, 'Voice AI index'], [path, 'Method']]} jsonLd={jsonLd}
+  answer="Every day the same open test clips (Google FLEURS) go to every speech-to-text model, and the same sentences to every text-to-speech engine, from one server, one request at a time per provider. We time each request, score transcripts by word or character error rate after the same normalisation, and score voices by how well one fixed model transcribes them.">
+  {sections.map((s, i) => (
+    <Section id={s.id} title={s.h2} tint={i % 2 === 0}>
+      <div class="pseo-prose" set:html={s.html} />
+    </Section>
+  ))}
+</Frame>
