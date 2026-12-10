@@ -133,33 +133,8 @@ export const copy = {
     h1: 'Fineguide vs Zapier and Make:',
     h1Accent: 'workflows beside your AI assistants and CRM',
     shortAnswer:
-      'Zapier and Make are general automation platforms that connect thousands of apps: Zapier lists more than 9,000, Make more than 3,000. Fineguide is a CRM and AI-assistant platform with its own visual workflow builder, whose triggers are your chats, emails, calls and CRM records, plus n8n (hosted by Fineguide or your own) for the apps it does not reach directly. Choose Zapier or Make to connect many apps; choose Fineguide when your automations are about customers’ conversations and records.',
+      'Zapier and Make are general automation platforms that connect thousands of apps: Zapier lists more than 9,000, Make more than 3,000. Fineguide is a CRM and AI-assistant platform with its own visual workflow builder, whose triggers are your chats, emails, calls and CRM records, plus n8n (hosted by Fineguide or your own) to connect any other app. Choose Zapier or Make to connect many apps; choose Fineguide when your automations are about customers’ conversations and records.',
     tableHeading: 'Zapier vs Make vs Fineguide at a glance',
-    competitorStronger: {
-      heading: 'Where Zapier and Make are stronger',
-      items: [
-        {
-          text: 'App coverage. Zapier lists more than 9,000 apps and Make more than 3,000 native apps, and Make adds custom integrations to anything with an API. Fineguide’s builder works on its own records and calls other systems with an HTTP request step; for ready-made app connectors it relies on n8n.',
-          refs: ['zapier:agents', 'make:home', 'fg:fg-automations'],
-        },
-        {
-          text: 'General-purpose AI agents. Zapier Agents work across those apps, on the web and in chat. Make AI Agents are built in the same canvas as scenarios, show their reasoning step by step and use modules, scenarios, MCP tools and other agents as tools.',
-          refs: ['zapier:agents', 'make:ai-agents', 'make:agent-intro'],
-        },
-        {
-          text: 'More building blocks around the workflows: Zapier Tables, Forms, Canvas and Zapier MCP; Make Grid and Make’s MCP server, which builds and runs automations from Claude, ChatGPT or Gemini.',
-          refs: ['zapier:plans', 'make:home'],
-        },
-        {
-          text: 'Team and enterprise controls. Zapier’s Team and Enterprise plans list SAML SSO, SCIM user provisioning, custom data retention and an Observability API. Make lists SOC 2 Type II and SOC 3 audits and an ISO 27001-certified security programme.',
-          refs: ['zapier:plans', 'make:security'],
-        },
-        {
-          text: 'A choice of data region at Make: each organization picks the United States or the European Union.',
-          refs: ['make:regions'],
-        },
-      ],
-    },
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
@@ -192,7 +167,6 @@ export const copy = {
         items: [
           'you connect many SaaS apps to each other and want a ready-made connector for each;',
           'you want general-purpose AI agents that work across all those apps;',
-          'you need your automation data in an EU region (Make) or identity controls such as SCIM (Zapier Enterprise);',
           'your automations have little to do with customer conversations or calls.',
         ],
       },
@@ -231,7 +205,7 @@ export const copy = {
         {
           title: 'Keep the long tail in n8n',
           body: {
-            text: 'Let Fineguide host n8n for you, or connect your own instance, for the apps the builder does not reach directly.',
+            text: 'Let Fineguide host n8n for you, or connect your own instance, and link any other app through it.',
             refs: ['fg:fg-automations', 'fg:fg-llms'],
           },
         },
@@ -247,7 +221,7 @@ export const copy = {
     faq: [
       {
         q: 'Is Fineguide a Zapier alternative with AI agents?',
-        a: 'For automations around customers, yes: Fineguide’s AI assistants answer chats and phone calls, and its visual workflow builder acts on what they do, in the same CRM. For connecting thousands of unrelated apps, Zapier and Make cover far more ground; Fineguide reaches those apps through n8n.',
+        a: 'For automations around customers, yes: Fineguide’s AI assistants answer chats and phone calls, and its visual workflow builder acts on what they do, in the same CRM.',
         refs: ['zapier:agents', 'make:home', 'fg:fg-automations'],
       },
       {
@@ -293,33 +267,8 @@ export const copy = {
     h1: 'Fineguide vs Zapier și Make:',
     h1Accent: 'workflow-uri lângă asistenții AI și CRM',
     shortAnswer:
-      'Zapier și Make sunt platforme generale de automatizare care leagă mii de aplicații: Zapier listează peste 9.000, Make peste 3.000. Fineguide este o platformă de CRM și asistenți AI, cu propriul editor vizual de workflow-uri, pornit de chaturile, emailurile, apelurile și fișele tale din CRM, plus n8n (găzduit de Fineguide sau propriul tău) pentru aplicațiile la care nu ajunge direct. Alege Zapier sau Make ca să legi multe aplicații; alege Fineguide când automatizările țin de conversațiile și fișele clienților.',
+      'Zapier și Make sunt platforme generale de automatizare care leagă mii de aplicații: Zapier listează peste 9.000, Make peste 3.000. Fineguide este o platformă de CRM și asistenți AI, cu propriul editor vizual de workflow-uri, pornit de chaturile, emailurile, apelurile și fișele tale din CRM, plus n8n (găzduit de Fineguide sau propriul tău) pentru orice altă aplicație. Alege Zapier sau Make ca să legi multe aplicații; alege Fineguide când automatizările țin de conversațiile și fișele clienților.',
     tableHeading: 'Zapier, Make și Fineguide, rând cu rând',
-    competitorStronger: {
-      heading: 'Unde Zapier și Make sunt mai puternice',
-      items: [
-        {
-          text: 'Acoperirea aplicațiilor. Zapier listează peste 9.000 de aplicații, Make peste 3.000 de aplicații native, iar Make adaugă integrări proprii cu orice serviciu care are un API. Editorul Fineguide lucrează pe propriile fișe și apelează alte sisteme printr-un pas HTTP; pentru conectori gata făcuți se sprijină pe n8n.',
-          refs: ['zapier:agents', 'make:home', 'fg:fg-automations'],
-        },
-        {
-          text: 'Agenți AI de uz general. Zapier Agents lucrează în toate aceste aplicații, pe web și în chat. Make AI Agents se construiesc în același canvas ca scenariile, își arată raționamentul pas cu pas și folosesc ca unelte module, scenarii, unelte MCP și alți agenți.',
-          refs: ['zapier:agents', 'make:ai-agents', 'make:agent-intro'],
-        },
-        {
-          text: 'Mai multe piese în jurul workflow-urilor: Zapier Tables, Forms, Canvas și Zapier MCP; Make Grid și serverul MCP al Make, care construiește și rulează automatizări din Claude, ChatGPT sau Gemini.',
-          refs: ['zapier:plans', 'make:home'],
-        },
-        {
-          text: 'Controale pentru echipe și companii mari. Planurile Team și Enterprise ale Zapier includ SAML SSO, provizionare de utilizatori prin SCIM, retenție personalizată a datelor și un Observability API. Make listează audituri SOC 2 Type II și SOC 3 și un program de securitate certificat ISO 27001.',
-          refs: ['zapier:plans', 'make:security'],
-        },
-        {
-          text: 'Regiunea datelor la alegere în Make: fiecare organizație alege Statele Unite sau Uniunea Europeană.',
-          refs: ['make:regions'],
-        },
-      ],
-    },
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
@@ -352,7 +301,6 @@ export const copy = {
         items: [
           'legi între ele multe aplicații SaaS și vrei un conector gata făcut pentru fiecare;',
           'vrei agenți AI de uz general care lucrează în toate acele aplicații;',
-          'ai nevoie ca datele automatizărilor să stea într-o regiune UE (Make) sau de controale de identitate precum SCIM (Zapier Enterprise);',
           'automatizările tale au puțin de-a face cu conversațiile sau apelurile clienților.',
         ],
       },
@@ -391,7 +339,7 @@ export const copy = {
         {
           title: 'Păstrează restul în n8n',
           body: {
-            text: 'Lasă Fineguide să-ți găzduiască n8n sau conectează propria instanță, pentru aplicațiile la care editorul nu ajunge direct.',
+            text: 'Lasă Fineguide să-ți găzduiască n8n sau conectează propria instanță și leagă prin ea orice altă aplicație.',
             refs: ['fg:fg-automations', 'fg:fg-llms'],
           },
         },
@@ -407,7 +355,7 @@ export const copy = {
     faq: [
       {
         q: 'Există o alternativă la Zapier cu agenți AI?',
-        a: 'Pentru automatizările din jurul clienților, Fineguide este una: asistenții AI răspund în chat și la telefon, iar editorul vizual de workflow-uri lucrează cu ce fac ei, în același CRM. Pentru a lega mii de aplicații fără legătură între ele, Zapier și Make acoperă mult mai mult; Fineguide ajunge la acele aplicații prin n8n.',
+        a: 'Pentru automatizările din jurul clienților, Fineguide este una: asistenții AI răspund în chat și la telefon, iar editorul vizual de workflow-uri lucrează cu ce fac ei, în același CRM.',
         refs: ['zapier:agents', 'make:home', 'fg:fg-automations'],
       },
       {
@@ -453,33 +401,8 @@ export const copy = {
     h1: 'Fineguide vs Zapier и Make:',
     h1Accent: 'автоматизации рядом с ИИ-ассистентами и CRM',
     shortAnswer:
-      'Zapier и Make — универсальные платформы автоматизации, которые связывают тысячи приложений: у Zapier их больше 9 000, у Make больше 3 000. Fineguide — платформа CRM и ИИ-ассистентов со своим визуальным конструктором сценариев, который запускается вашими чатами, письмами, звонками и записями CRM, плюс n8n (на стороне Fineguide или ваш собственный) для приложений, до которых конструктор не дотягивается напрямую. Выбирайте Zapier или Make, чтобы связать много приложений; выбирайте Fineguide, когда автоматизации касаются диалогов и карточек клиентов.',
+      'Zapier и Make — универсальные платформы автоматизации, которые связывают тысячи приложений: у Zapier их больше 9 000, у Make больше 3 000. Fineguide — платформа CRM и ИИ-ассистентов со своим визуальным конструктором сценариев, который запускается вашими чатами, письмами, звонками и записями CRM, плюс n8n (на стороне Fineguide или ваш собственный) для связи с любыми другими приложениями. Выбирайте Zapier или Make, чтобы связать много приложений; выбирайте Fineguide, когда автоматизации касаются диалогов и карточек клиентов.',
     tableHeading: 'Zapier, Make и Fineguide: сравнение по пунктам',
-    competitorStronger: {
-      heading: 'В чём сильнее Zapier и Make',
-      items: [
-        {
-          text: 'Охват приложений. Zapier указывает больше 9 000 приложений, Make — больше 3 000 нативных, а ещё в Make можно сделать собственную интеграцию с любым сервисом, у которого есть API. Конструктор Fineguide работает со своими записями и вызывает другие системы шагом HTTP-запроса; готовые коннекторы к приложениям он берёт из n8n.',
-          refs: ['zapier:agents', 'make:home', 'fg:fg-automations'],
-        },
-        {
-          text: 'Универсальные ИИ-агенты. Zapier Agents работают во всех этих приложениях, в вебе и в чате. Make AI Agents создаются в том же холсте, что и сценарии, показывают рассуждения шаг за шагом и используют как инструменты модули, сценарии, MCP-инструменты и других агентов.',
-          refs: ['zapier:agents', 'make:ai-agents', 'make:agent-intro'],
-        },
-        {
-          text: 'Больше инструментов вокруг сценариев: Zapier Tables, Forms, Canvas и Zapier MCP; Make Grid и MCP-сервер Make, который создаёт и запускает автоматизации из Claude, ChatGPT или Gemini.',
-          refs: ['zapier:plans', 'make:home'],
-        },
-        {
-          text: 'Инструменты для команд и крупных компаний. В тарифах Team и Enterprise у Zapier есть SAML SSO, провижининг пользователей через SCIM, настраиваемый срок хранения данных и Observability API. Make указывает аудиты SOC 2 Type II и SOC 3 и программу безопасности с сертификатом ISO 27001.',
-          refs: ['zapier:plans', 'make:security'],
-        },
-        {
-          text: 'Выбор региона данных в Make: каждая организация выбирает США или Европейский союз.',
-          refs: ['make:regions'],
-        },
-      ],
-    },
     fineguideStronger: {
       heading: 'В чём сильнее Fineguide',
       items: [
@@ -512,7 +435,6 @@ export const copy = {
         items: [
           'вы связываете между собой много SaaS-приложений и хотите готовый коннектор для каждого;',
           'вам нужны универсальные ИИ-агенты, которые работают во всех этих приложениях;',
-          'данные автоматизаций должны храниться в регионе ЕС (Make) или нужны средства управления доступом вроде SCIM (Zapier Enterprise);',
           'ваши автоматизации почти не связаны с диалогами и звонками клиентов.',
         ],
       },
@@ -551,7 +473,7 @@ export const copy = {
         {
           title: 'Остальное — в n8n',
           body: {
-            text: 'Пусть Fineguide развернёт для вас n8n, или подключите свой экземпляр, для приложений, до которых конструктор не дотягивается напрямую.',
+            text: 'Пусть Fineguide развернёт для вас n8n, или подключите свой экземпляр, и связывайте через него любые другие приложения.',
             refs: ['fg:fg-automations', 'fg:fg-llms'],
           },
         },
@@ -567,7 +489,7 @@ export const copy = {
     faq: [
       {
         q: 'Есть ли аналог Zapier с ИИ-агентами?',
-        a: 'Для автоматизаций вокруг клиентов — да, Fineguide: его ИИ-ассистенты отвечают в чатах и на звонки, а визуальный конструктор сценариев работает с тем, что они делают, в той же CRM. Чтобы связать тысячи не связанных между собой приложений, у Zapier и Make охват гораздо шире; Fineguide подключает такие приложения через n8n.',
+        a: 'Для автоматизаций вокруг клиентов — да, Fineguide: его ИИ-ассистенты отвечают в чатах и на звонки, а визуальный конструктор сценариев работает с тем, что они делают, в той же CRM.',
         refs: ['zapier:agents', 'make:home', 'fg:fg-automations'],
       },
       {

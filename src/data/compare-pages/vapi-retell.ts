@@ -171,31 +171,6 @@ export const copy = {
     shortAnswer:
       'Vapi and Retell AI are platforms for building AI voice agents. Vapi is developer-first, with APIs, SDKs and a choice of speech and language models; Retell adds a no-code flow builder, an outbound dialer and AI QA. Fineguide puts AI assistants on your own phone system (SIP) and on chat channels, inside a CRM with a team inbox, outbound call campaigns and Voice QA call scoring, all set up without code. Choose Vapi or Retell for voice-agent depth; choose Fineguide when calls belong on the same customer record as chats, emails and deals.',
     tableHeading: 'Vapi vs Retell AI vs Fineguide at a glance',
-    competitorStronger: {
-      heading: 'Where Vapi and Retell AI are stronger',
-      items: [
-        {
-          text: 'Voice depth and choice. Vapi lets you pick the transcriber, the model and the voice from providers such as OpenAI, Anthropic, Google, Deepgram and ElevenLabs, and splits complex calls across Squads of assistants. Retell builds agents from a single prompt or a conversation flow with nodes for dialogue, tools, transfers and code.',
-          refs: ['vapi:intro', 'retell:intro'],
-        },
-        {
-          text: 'More call languages. Vapi’s provider tables list 125+ languages for Google speech recognition and 140+ for Azure voices; Retell lists 57 voice languages and 55 for speech recognition. Fineguide’s AI calls run in 14.',
-          refs: ['vapi:languages', 'retell:languages', 'fg:fg-voice-ai'],
-        },
-        {
-          text: 'Telephony reach. Vapi imports numbers from Twilio, Telnyx and DIDWW, takes your own SIP trunk and connects contact-centre systems such as Genesys Cloud, Five9, Talkdesk and Amazon Connect. Retell sells US and Canada numbers in its dashboard and connects any provider over SIP trunking. Both also run SMS conversations.',
-          refs: ['vapi:phone', 'vapi:phone-systems', 'vapi:sms', 'retell:intro', 'retell:telephony', 'retell:chat'],
-        },
-        {
-          text: 'Testing and scale. Retell runs simulation tests and A/B tests that split live traffic between agents. Vapi states 1 billion calls supported and more than 1 million developers; Retell states more than 4,000 customers and 100 million calls a month.',
-          refs: ['retell:intro', 'vapi:home', 'retell:home'],
-        },
-        {
-          text: 'Compliance programmes. Vapi says it is SOC 2, HIPAA and PCI compliant and offers an EU region; Retell is HIPAA and GDPR compliant and SOC 2 Type 1 and Type 2 certified, with data retention set per agent.',
-          refs: ['vapi:home', 'vapi:eu-region', 'retell:compliance'],
-        },
-      ],
-    },
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
@@ -227,8 +202,6 @@ export const copy = {
         label: 'Choose Vapi or Retell AI if…',
         items: [
           'you are building a voice product and want to choose each speech, language and voice model yourself;',
-          'you need calls in many more than 14 languages, SMS conversations, or numbers bought in the dashboard;',
-          'you run HIPAA workloads or connect a large contact-centre platform such as Genesys or Five9;',
           'you want developer tooling around the agent: APIs, SDKs, simulations and A/B tests.',
         ],
       },
@@ -298,7 +271,7 @@ export const copy = {
       },
       {
         q: 'Which languages can the AI speak on calls?',
-        a: 'Fineguide’s AI calls run in 14 languages: English, Spanish, French, German, Italian, Portuguese, Polish, Turkish, Arabic, Japanese, Korean, Chinese, Romanian and Russian. Vapi and Retell depend on the speech providers you choose; Retell lists 57 voice languages and Vapi’s providers list more than 100.',
+        a: 'Fineguide’s AI calls run in 14 languages: English, Spanish, French, German, Italian, Portuguese, Polish, Turkish, Arabic, Japanese, Korean, Chinese, Romanian and Russian.',
         refs: ['fg:fg-llms', 'retell:languages', 'vapi:languages'],
       },
       {
@@ -332,31 +305,6 @@ export const copy = {
     shortAnswer:
       'Vapi și Retell AI sunt platforme pentru construit agenți vocali AI. Vapi e gândit întâi pentru dezvoltatori, cu API-uri, SDK-uri și modele de vorbire și de limbaj la alegere; Retell adaugă un editor de fluxuri fără cod, un dialer pentru apeluri efectuate și AI QA. Fineguide pune asistenți AI pe propria ta centrală telefonică (SIP) și pe canalele de chat, într-un CRM cu inbox de echipă, campanii de apeluri și evaluarea apelurilor cu Voice QA, totul configurat fără cod. Alege Vapi sau Retell pentru profunzime pe agenții vocali; alege Fineguide când apelurile trebuie să stea pe aceeași fișă de client cu chaturile, emailurile și tranzacțiile.',
     tableHeading: 'Vapi, Retell AI și Fineguide, rând cu rând',
-    competitorStronger: {
-      heading: 'Unde Vapi și Retell AI sunt mai puternice',
-      items: [
-        {
-          text: 'Profunzime și alegere pe voce. Vapi te lasă să alegi transcrierea, modelul și vocea de la furnizori precum OpenAI, Anthropic, Google, Deepgram și ElevenLabs și împarte apelurile complexe între asistenții unui Squad. Retell construiește agenți dintr-un singur prompt sau dintr-un conversation flow cu noduri pentru dialog, unelte, transferuri și cod.',
-          refs: ['vapi:intro', 'retell:intro'],
-        },
-        {
-          text: 'Mai multe limbi pe apeluri. Tabelele Vapi listează peste 125 de limbi pentru recunoașterea vorbirii Google și peste 140 pentru vocile Azure; Retell listează 57 de limbi pentru voci și 55 pentru recunoașterea vorbirii. Apelurile AI Fineguide rulează în 14.',
-          refs: ['vapi:languages', 'retell:languages', 'fg:fg-voice-ai'],
-        },
-        {
-          text: 'Acoperire în telefonie. Vapi importă numere din Twilio, Telnyx și DIDWW, acceptă propriul trunchi SIP și conectează sisteme de contact center precum Genesys Cloud, Five9, Talkdesk și Amazon Connect. Retell vinde din dashboard numere din SUA și Canada și conectează orice furnizor prin SIP trunking. Ambele poartă și conversații prin SMS.',
-          refs: ['vapi:phone', 'vapi:phone-systems', 'vapi:sms', 'retell:intro', 'retell:telephony', 'retell:chat'],
-        },
-        {
-          text: 'Testare și scară. Retell rulează teste prin simulare și teste A/B care împart traficul real între agenți. Vapi declară 1 miliard de apeluri suportate și peste 1 milion de dezvoltatori; Retell, peste 4.000 de clienți și 100 de milioane de apeluri pe lună.',
-          refs: ['retell:intro', 'vapi:home', 'retell:home'],
-        },
-        {
-          text: 'Programe de conformitate. Vapi spune că respectă SOC 2, HIPAA și PCI și oferă o regiune UE; Retell respectă HIPAA și GDPR și are certificare SOC 2 Type 1 și Type 2, cu retenția datelor setată pe fiecare agent.',
-          refs: ['vapi:home', 'vapi:eu-region', 'retell:compliance'],
-        },
-      ],
-    },
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
@@ -388,8 +336,6 @@ export const copy = {
         label: 'Alege Vapi sau Retell AI dacă…',
         items: [
           'construiești un produs vocal și vrei să alegi singur fiecare model de vorbire, de limbaj și de voce;',
-          'ai nevoie de apeluri în mult mai mult de 14 limbi, de conversații prin SMS sau de numere cumpărate din dashboard;',
-          'lucrezi cu date medicale sub HIPAA sau conectezi o platformă mare de contact center, precum Genesys sau Five9;',
           'vrei unelte de dezvoltator în jurul agentului: API-uri, SDK-uri, simulări și teste A/B.',
         ],
       },
@@ -459,7 +405,7 @@ export const copy = {
       },
       {
         q: 'În ce limbi vorbește AI-ul la telefon?',
-        a: 'Apelurile AI Fineguide rulează în 14 limbi: engleză, spaniolă, franceză, germană, italiană, portugheză, poloneză, turcă, arabă, japoneză, coreeană, chineză, română și rusă. La Vapi și Retell depinde de furnizorii de vorbire aleși; Retell listează 57 de limbi pentru voci, iar furnizorii Vapi peste 100.',
+        a: 'Apelurile AI Fineguide rulează în 14 limbi: engleză, spaniolă, franceză, germană, italiană, portugheză, poloneză, turcă, arabă, japoneză, coreeană, chineză, română și rusă.',
         refs: ['fg:fg-llms', 'retell:languages', 'vapi:languages'],
       },
       {
@@ -493,31 +439,6 @@ export const copy = {
     shortAnswer:
       'Vapi и Retell AI — платформы для создания голосовых ИИ-агентов. Vapi ориентирован прежде всего на разработчиков: API, SDK и выбор моделей распознавания и генерации речи; у Retell есть конструктор сценариев без кода, дайлер для исходящих звонков и AI QA. Fineguide подключает ИИ-ассистентов к вашей телефонии (SIP) и к мессенджерам внутри CRM с общим inbox, кампаниями обзвона и оценкой звонков в Voice QA, и всё это настраивается без кода. Выбирайте Vapi или Retell ради глубины голосовых агентов; выбирайте Fineguide, когда звонки должны быть в той же карточке клиента, что и чаты, письма и сделки.',
     tableHeading: 'Vapi, Retell AI и Fineguide: сравнение по пунктам',
-    competitorStronger: {
-      heading: 'В чём сильнее Vapi и Retell AI',
-      items: [
-        {
-          text: 'Глубина и выбор в голосе. В Vapi распознавание речи, модель и голос выбираются у провайдеров вроде OpenAI, Anthropic, Google, Deepgram и ElevenLabs, а сложные звонки делятся между ассистентами в Squads. Retell собирает агентов на одном промпте или на conversation flow с узлами для диалога, инструментов, переводов и кода.',
-          refs: ['vapi:intro', 'retell:intro'],
-        },
-        {
-          text: 'Больше языков в звонках. В таблицах Vapi — 125+ языков для распознавания речи Google и 140+ для голосов Azure; у Retell — 57 языков для голосов и 55 для распознавания речи. ИИ-звонки Fineguide работают на 14 языках.',
-          refs: ['vapi:languages', 'retell:languages', 'fg:fg-voice-ai'],
-        },
-        {
-          text: 'Охват телефонии. Vapi импортирует номера из Twilio, Telnyx и DIDWW, принимает собственный SIP-транк и подключает контакт-центры вроде Genesys Cloud, Five9, Talkdesk и Amazon Connect. Retell продаёт номера США и Канады прямо в дашборде и подключает любого провайдера через SIP trunking. Оба также ведут диалоги по SMS.',
-          refs: ['vapi:phone', 'vapi:phone-systems', 'vapi:sms', 'retell:intro', 'retell:telephony', 'retell:chat'],
-        },
-        {
-          text: 'Тестирование и масштаб. Retell проводит тесты на симуляциях и A/B-тесты, которые делят живой трафик между агентами. Vapi заявляет 1 миллиард поддержанных звонков и более 1 миллиона разработчиков; Retell — более 4 000 клиентов и 100 миллионов звонков в месяц.',
-          refs: ['retell:intro', 'vapi:home', 'retell:home'],
-        },
-        {
-          text: 'Программы соответствия. Vapi сообщает о соответствии SOC 2, HIPAA и PCI и предлагает регион ЕС; Retell соответствует HIPAA и GDPR и сертифицирован по SOC 2 Type 1 и Type 2, срок хранения данных задаётся для каждого агента.',
-          refs: ['vapi:home', 'vapi:eu-region', 'retell:compliance'],
-        },
-      ],
-    },
     fineguideStronger: {
       heading: 'В чём сильнее Fineguide',
       items: [
@@ -549,8 +470,6 @@ export const copy = {
         label: 'Выбирайте Vapi или Retell AI, если…',
         items: [
           'вы делаете голосовой продукт и хотите сами выбирать каждую модель распознавания, генерации и голоса;',
-          'вам нужны звонки на гораздо большем числе языков, чем 14, диалоги по SMS или номера, купленные прямо в дашборде;',
-          'вы работаете с медицинскими данными по HIPAA или подключаете крупный контакт-центр вроде Genesys или Five9;',
           'вам нужны инструменты разработчика вокруг агента: API, SDK, симуляции и A/B-тесты.',
         ],
       },
@@ -620,7 +539,7 @@ export const copy = {
       },
       {
         q: 'На каких языках ИИ говорит по телефону?',
-        a: 'ИИ-звонки Fineguide работают на 14 языках: английском, испанском, французском, немецком, итальянском, португальском, польском, турецком, арабском, японском, корейском, китайском, румынском и русском. У Vapi и Retell это зависит от выбранных провайдеров речи; Retell указывает 57 языков для голосов, провайдеры Vapi — больше 100.',
+        a: 'ИИ-звонки Fineguide работают на 14 языках: английском, испанском, французском, немецком, итальянском, португальском, польском, турецком, арабском, японском, корейском, китайском, румынском и русском.',
         refs: ['fg:fg-llms', 'retell:languages', 'vapi:languages'],
       },
       {

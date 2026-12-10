@@ -93,16 +93,6 @@ export const copy = {
     shortAnswer:
       'Chatbase builds AI agents trained on your website, files, Notion pages and past tickets, and deploys them on website chat, email, WhatsApp, Messenger, Instagram, Slack and inbound phone calls, with many help-desk integrations. Fineguide trains assistants on websites, documents and your own Q&A as well, and adds what Chatbase leaves to other tools: a CRM, a team inbox with your own email, AI calls both inbound and outbound over your phone system, call campaigns and Voice QA scoring. Choose Chatbase for a focused support agent beside your help desk; choose Fineguide when the agent should sit on the customer record with sales and calls.',
     tableHeading: 'Chatbase vs Fineguide at a glance',
-    competitorStronger: {
-      heading: 'Where Chatbase is stronger',
-      items: [
-        { text: 'More training sources out of the box. Besides websites, files, text and Q&A, Chatbase learns from Notion pages and from closed tickets in Salesforce or Zendesk, and imports Zendesk macros.', refs: ['chatbase:data-sources'] },
-        { text: 'Works inside many help desks. It answers or escalates in Zendesk, Zendesk Messaging, Salesforce, Freshdesk, Intercom, HubSpot, Help Scout, Gorgias, Zoho Desk and Odoo, and adds commerce actions for Shopify and Stripe.', refs: ['chatbase:integrations'] },
-        { text: 'More chat languages and a model choice. Chatbase cites 95+ languages and lets you test models from several AI providers in its playground.', refs: ['chatbase:home'] },
-        { text: 'Optimisation tools for the agent: sentiment, topic and resolution analytics, and Backstage to query customer issues and trends.', refs: ['chatbase:analytics', 'chatbase:home'] },
-        { text: 'Compliance programmes: SOC 2 Type II, GDPR support and HIPAA-eligible Enterprise workspaces.', refs: ['chatbase:security'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
@@ -120,8 +110,7 @@ export const copy = {
         label: 'Choose Chatbase if…',
         items: [
           'you want an AI support agent that lives inside the help desk you already run, such as Zendesk, Salesforce or Intercom;',
-          'your knowledge is in Notion or in years of closed support tickets;',
-          'you need chat in many languages or a HIPAA-eligible workspace.',
+          'your knowledge is in Notion or in years of closed support tickets.',
         ],
       },
       fineguide: {
@@ -169,16 +158,6 @@ export const copy = {
     shortAnswer:
       'Chatbase construiește agenți AI antrenați pe site-ul, fișierele, paginile Notion și tichetele tale vechi și îi pune pe chatul de pe site, email, WhatsApp, Messenger, Instagram, Slack și pe apelurile primite, cu multe integrări de helpdesk. Fineguide antrenează și el asistenți pe site-uri, documente și întrebările-răspunsurile tale și adaugă ce Chatbase lasă altor unelte: un CRM, un inbox de echipă cu emailul tău, apeluri AI primite și efectuate prin propria centrală, campanii de apeluri și evaluarea cu Voice QA. Alege Chatbase pentru un agent de suport lângă helpdesk-ul tău; alege Fineguide când agentul trebuie să stea pe fișa clientului, alături de vânzări și apeluri.',
     tableHeading: 'Chatbase și Fineguide, rând cu rând',
-    competitorStronger: {
-      heading: 'Unde Chatbase este mai puternic',
-      items: [
-        { text: 'Mai multe surse de antrenare direct. Pe lângă site-uri, fișiere, text și întrebări-răspunsuri, Chatbase învață din pagini Notion și din tichete închise din Salesforce sau Zendesk și importă macro-uri Zendesk.', refs: ['chatbase:data-sources'] },
-        { text: 'Lucrează în multe helpdesk-uri. Răspunde sau escaladează în Zendesk, Zendesk Messaging, Salesforce, Freshdesk, Intercom, HubSpot, Help Scout, Gorgias, Zoho Desk și Odoo și are acțiuni de comerț pentru Shopify și Stripe.', refs: ['chatbase:integrations'] },
-        { text: 'Mai multe limbi pe chat și modele la alegere. Chatbase indică peste 95 de limbi și te lasă să testezi modele de la mai mulți furnizori de AI.', refs: ['chatbase:home'] },
-        { text: 'Unelte de optimizare a agentului: analiza sentimentului, a subiectelor și a ratei de rezolvare, plus Backstage pentru a interoga problemele și tendințele clienților.', refs: ['chatbase:analytics', 'chatbase:home'] },
-        { text: 'Programe de conformitate: SOC 2 Type II, conformitate GDPR și workspace-uri Enterprise eligibile HIPAA.', refs: ['chatbase:security'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
@@ -196,8 +175,7 @@ export const copy = {
         label: 'Alege Chatbase dacă…',
         items: [
           'vrei un agent AI de suport care trăiește în helpdesk-ul pe care îl ai deja, cum ar fi Zendesk, Salesforce sau Intercom;',
-          'cunoștințele tale sunt în Notion sau în ani de tichete de suport închise;',
-          'ai nevoie de chat în multe limbi sau de un workspace eligibil HIPAA.',
+          'cunoștințele tale sunt în Notion sau în ani de tichete de suport închise.',
         ],
       },
       fineguide: {
@@ -245,16 +223,6 @@ export const copy = {
     shortAnswer:
       'Chatbase создаёт ИИ-агентов, обученных на вашем сайте, файлах, страницах Notion и старых тикетах, и подключает их к чату на сайте, почте, WhatsApp, Messenger, Instagram, Slack и входящим звонкам, с множеством интеграций с хелпдесками. Fineguide тоже обучает ассистентов на сайтах, документах и ваших вопросах-ответах и добавляет то, что Chatbase оставляет другим инструментам: CRM, общий inbox с вашей почтой, ИИ-звонки — входящие и исходящие — через вашу телефонию, обзвоны и оценку звонков Voice QA. Выбирайте Chatbase для агента поддержки рядом с вашим хелпдеском; Fineguide — когда агент должен работать в карточке клиента вместе с продажами и звонками.',
     tableHeading: 'Chatbase и Fineguide: коротко',
-    competitorStronger: {
-      heading: 'Где сильнее Chatbase',
-      items: [
-        { text: 'Больше источников обучения сразу. Кроме сайтов, файлов, текста и вопросов-ответов, Chatbase учится на страницах Notion и закрытых тикетах Salesforce или Zendesk и импортирует макросы Zendesk.', refs: ['chatbase:data-sources'] },
-        { text: 'Работает внутри многих хелпдесков. Отвечает или передаёт обращения в Zendesk, Zendesk Messaging, Salesforce, Freshdesk, Intercom, HubSpot, Help Scout, Gorgias, Zoho Desk и Odoo, есть действия для Shopify и Stripe.', refs: ['chatbase:integrations'] },
-        { text: 'Больше языков в чате и выбор моделей. Chatbase называет 95+ языков и даёт протестировать модели нескольких ИИ-провайдеров.', refs: ['chatbase:home'] },
-        { text: 'Инструменты для улучшения агента: аналитика тональности, тем и доли решённых обращений, плюс Backstage для запросов о проблемах и трендах клиентов.', refs: ['chatbase:analytics', 'chatbase:home'] },
-        { text: 'Программы соответствия: SOC 2 Type II, поддержка GDPR и Enterprise-пространства, допустимые для HIPAA.', refs: ['chatbase:security'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Где сильнее Fineguide',
       items: [
@@ -272,8 +240,7 @@ export const copy = {
         label: 'Выбирайте Chatbase, если…',
         items: [
           'нужен ИИ-агент поддержки внутри хелпдеска, который у вас уже есть, например Zendesk, Salesforce или Intercom;',
-          'ваши знания лежат в Notion или в годах закрытых тикетов;',
-          'нужен чат на многих языках или пространство, допустимое для HIPAA.',
+          'ваши знания лежат в Notion или в годах закрытых тикетов.',
         ],
       },
       fineguide: {

@@ -101,16 +101,6 @@ export const copy = {
     shortAnswer:
       'Synthflow is a no-code platform for AI voice agents, built in a visual Flow Designer or a Prompt Builder, with many telephony connections (Twilio, Telnyx, Vonage, Five9, Genesys Cloud, Zoom, RingCentral, 8x8), a Test Center, 33 to 60 call languages and US or EU data clusters. Fineguide is also set up without code, and puts the same AI assistants on your own phone system (SIP) and on chat channels, inside a CRM with a team inbox, outbound campaigns built from your contacts and Voice QA scoring of your team’s calls. Choose Synthflow for voice-agent depth inside a contact center; choose Fineguide when calls belong on the same customer record as chats, emails and deals.',
     tableHeading: 'Synthflow vs Fineguide at a glance',
-    competitorStronger: {
-      heading: 'Where Synthflow is stronger',
-      items: [
-        { text: 'Telephony and contact-center connections. Numbers bought in Synthflow (US, Canada, Australia), your own Twilio numbers, Telnyx and Vonage over SIP, and built-in connections for Five9, Genesys Cloud, Zoom, RingCentral, 8x8 and Freshcaller.', refs: ['synthflow:telephony', 'synthflow:home'] },
-        { text: 'More call languages. 33 languages for a single-language agent and up to 60 with Synthflow’s own speech recognition, with callers switching language mid-call. Fineguide’s AI calls run in 14.', refs: ['synthflow:languages', 'synthflow:home', 'fg:fg-voice-ai'] },
-        { text: 'Testing and release tools: a Test Center that simulates calls before launch, version control with rollback, and custom evaluations of each call against your own success criteria.', refs: ['synthflow:test', 'synthflow:versions', 'synthflow:evaluations'] },
-        { text: 'A choice of data region and compliance programmes: US, EU or Global clusters; ISO/IEC 27001, SOC 2 Type II, PCI DSS and a HIPAA BAA.', refs: ['synthflow:region', 'synthflow:home'] },
-        { text: 'Integrations with CRMs and schedulers such as Salesforce, HubSpot, Freshworks and GoHighLevel, read and updated during calls.', refs: ['synthflow:integrations', 'synthflow:home'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
@@ -127,7 +117,6 @@ export const copy = {
         label: 'Choose Synthflow if…',
         items: [
           'you run voice agents inside a contact center such as Five9, Genesys Cloud, Zoom or 8x8;',
-          'you need calls in many more than 14 languages, or US, EU or Global data clusters;',
           'you want simulations, version control and per-call evaluations around each voice agent;',
           'your CRM is Salesforce, HubSpot or GoHighLevel and should stay the system of record.',
         ],
@@ -157,7 +146,7 @@ export const copy = {
       { q: 'Is Fineguide no-code like Synthflow?', a: 'Yes. Assistants, phone routing, campaigns and call-scoring rules are set up in the Fineguide workspace without code; actions are made from a pasted cURL command. Synthflow builds agents in its Flow Designer or Prompt Builder.', refs: ['fg:fg-llms', 'synthflow:create'] },
       { q: 'Can I keep my own phone numbers?', a: 'With both. Fineguide answers over your carrier or PBX through SIP, so numbers and carrier minutes stay with your carrier. Synthflow takes your Twilio numbers or a SIP connection, which its docs list as an Enterprise feature.', refs: ['fg:fg-call-center', 'synthflow:telephony'] },
       { q: 'Does Synthflow work on WhatsApp?', a: 'Synthflow’s chat docs say WhatsApp and SMS run through your own Twilio account for US-region workspaces only; the website widget and API chat work in all regions. Fineguide answers on WhatsApp in any region, beside Telegram, Instagram, Messenger and the website chat.', refs: ['synthflow:chat', 'fg:fg-assistants'] },
-      { q: 'Which languages can the AI speak on calls?', a: 'Fineguide’s AI calls run in 14 languages: English, Romanian, Russian, Spanish, French, German, Italian, Portuguese, Polish, Turkish, Arabic, Japanese, Korean and Chinese. Synthflow lists 33 languages for single-language agents and up to 60 with its own speech recognition.', refs: ['fg:fg-llms', 'synthflow:languages'] },
+      { q: 'Which languages can the AI speak on calls?', a: 'Fineguide’s AI calls run in 14 languages: English, Romanian, Russian, Spanish, French, German, Italian, Portuguese, Polish, Turkish, Arabic, Japanese, Korean and Chinese.', refs: ['fg:fg-llms', 'synthflow:languages'] },
     ],
     closing: { heading: 'Hear an assistant on your own number', body: 'Start on the Free plan, no card needed, or book a 30-minute walkthrough with your phone system.' },
     extraLinks: [
@@ -176,16 +165,6 @@ export const copy = {
     shortAnswer:
       'Synthflow este o platformă fără cod pentru agenți vocali AI, construiți într-un Flow Designer vizual sau în Prompt Builder, cu multe conexiuni de telefonie (Twilio, Telnyx, Vonage, Five9, Genesys Cloud, Zoom, RingCentral, 8x8), un Test Center, între 33 și 60 de limbi pe apeluri și clustere de date în SUA sau UE. Fineguide se configurează tot fără cod și pune aceiași asistenți AI pe propria ta centrală (SIP) și pe canalele de chat, într-un CRM cu inbox de echipă, campanii construite din contactele tale și evaluarea cu Voice QA a apelurilor echipei. Alege Synthflow pentru agenți vocali avansați într-un contact center; alege Fineguide când apelurile trebuie să stea pe aceeași fișă de client cu chaturile, emailurile și ofertele.',
     tableHeading: 'Synthflow și Fineguide, rând cu rând',
-    competitorStronger: {
-      heading: 'Unde Synthflow este mai puternic',
-      items: [
-        { text: 'Conexiuni de telefonie și contact center. Numere cumpărate în Synthflow (SUA, Canada, Australia), propriile numere Twilio, Telnyx și Vonage prin SIP și conexiuni integrate pentru Five9, Genesys Cloud, Zoom, RingCentral, 8x8 și Freshcaller.', refs: ['synthflow:telephony', 'synthflow:home'] },
-        { text: 'Mai multe limbi pe apeluri. 33 de limbi pentru un agent într-o singură limbă și până la 60 cu recunoașterea vorbirii proprie Synthflow, iar apelanții pot schimba limba în timpul apelului. Apelurile AI Fineguide rulează în 14.', refs: ['synthflow:languages', 'synthflow:home', 'fg:fg-voice-ai'] },
-        { text: 'Unelte de testare și lansare: un Test Center care simulează apeluri înainte de lansare, controlul versiunilor cu revenire și evaluări personalizate ale fiecărui apel după propriile criterii de reușită.', refs: ['synthflow:test', 'synthflow:versions', 'synthflow:evaluations'] },
-        { text: 'Alegerea regiunii datelor și programe de conformitate: clustere US, EU sau Global; ISO/IEC 27001, SOC 2 Type II, PCI DSS și BAA HIPAA.', refs: ['synthflow:region', 'synthflow:home'] },
-        { text: 'Integrări cu CRM-uri și programatoare precum Salesforce, HubSpot, Freshworks și GoHighLevel, citite și actualizate în timpul apelurilor.', refs: ['synthflow:integrations', 'synthflow:home'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
@@ -202,7 +181,6 @@ export const copy = {
         label: 'Alege Synthflow dacă…',
         items: [
           'rulezi agenți vocali într-un contact center ca Five9, Genesys Cloud, Zoom sau 8x8;',
-          'ai nevoie de apeluri în mult mai mult de 14 limbi sau de clustere de date US, EU ori Global;',
           'vrei simulări, controlul versiunilor și evaluări pe fiecare apel în jurul fiecărui agent vocal;',
           'CRM-ul tău este Salesforce, HubSpot sau GoHighLevel și trebuie să rămână sistemul principal.',
         ],
@@ -232,7 +210,7 @@ export const copy = {
       { q: 'Este Fineguide fără cod, ca Synthflow?', a: 'Da. Asistenții, rutarea telefonică, campaniile și regulile de evaluare se configurează în workspace-ul Fineguide fără cod; acțiunile se fac dintr-o comandă cURL lipită. Synthflow construiește agenții în Flow Designer sau Prompt Builder.', refs: ['fg:fg-llms', 'synthflow:create'] },
       { q: 'Îmi pot păstra numerele de telefon?', a: 'Cu amândouă. Fineguide răspunde prin operatorul sau centrala ta, prin SIP, așa că numerele și minutele rămân la operator. Synthflow acceptă numerele tale Twilio sau o conexiune SIP, pe care documentația o listează ca funcție Enterprise.', refs: ['fg:fg-call-center', 'synthflow:telephony'] },
       { q: 'Funcționează Synthflow pe WhatsApp?', a: 'Documentația de chat Synthflow spune că WhatsApp și SMS rulează prin propriul cont Twilio, doar pentru workspace-urile din regiunea SUA; widgetul și chatul prin API funcționează în toate regiunile. Fineguide răspunde pe WhatsApp în orice regiune, alături de Telegram, Instagram, Messenger și chatul de pe site.', refs: ['synthflow:chat', 'fg:fg-assistants'] },
-      { q: 'În ce limbi vorbește AI-ul la telefon?', a: 'Apelurile AI Fineguide rulează în 14 limbi: română, engleză, rusă, spaniolă, franceză, germană, italiană, portugheză, poloneză, turcă, arabă, japoneză, coreeană și chineză. Synthflow listează 33 de limbi pentru agenții într-o singură limbă și până la 60 cu propria recunoaștere a vorbirii.', refs: ['fg:fg-llms', 'synthflow:languages'] },
+      { q: 'În ce limbi vorbește AI-ul la telefon?', a: 'Apelurile AI Fineguide rulează în 14 limbi: română, engleză, rusă, spaniolă, franceză, germană, italiană, portugheză, poloneză, turcă, arabă, japoneză, coreeană și chineză.', refs: ['fg:fg-llms', 'synthflow:languages'] },
     ],
     closing: { heading: 'Ascultă un asistent pe propriul număr', body: 'Începe cu planul Free, fără card, sau programează o prezentare de 30 de minute cu centrala ta.' },
     extraLinks: [
@@ -251,16 +229,6 @@ export const copy = {
     shortAnswer:
       'Synthflow — no-code платформа голосовых ИИ-агентов: их собирают в визуальном Flow Designer или Prompt Builder, есть много подключений к телефонии (Twilio, Telnyx, Vonage, Five9, Genesys Cloud, Zoom, RingCentral, 8x8), Test Center, от 33 до 60 языков на звонках и кластеры данных в США или ЕС. Fineguide тоже настраивается без кода и ставит тех же ИИ-ассистентов на вашу телефонию (SIP) и в чаты, внутри CRM с общим inbox, обзвонами по вашим контактам и оценкой звонков команды Voice QA. Выбирайте Synthflow для продвинутых голосовых агентов внутри контакт-центра; Fineguide — когда звонки должны быть в той же карточке клиента, что и чаты, письма и сделки.',
     tableHeading: 'Synthflow и Fineguide: коротко',
-    competitorStronger: {
-      heading: 'Где сильнее Synthflow',
-      items: [
-        { text: 'Подключения к телефонии и контакт-центрам. Номера, купленные в Synthflow (США, Канада, Австралия), свои номера Twilio, Telnyx и Vonage по SIP и встроенные подключения к Five9, Genesys Cloud, Zoom, RingCentral, 8x8 и Freshcaller.', refs: ['synthflow:telephony', 'synthflow:home'] },
-        { text: 'Больше языков на звонках. 33 языка для одноязычного агента и до 60 с собственным распознаванием речи Synthflow, звонящий может сменить язык посреди разговора. ИИ-звонки Fineguide — на 14 языках.', refs: ['synthflow:languages', 'synthflow:home', 'fg:fg-voice-ai'] },
-        { text: 'Инструменты тестирования и выпуска: Test Center симулирует звонки до запуска, контроль версий с откатом и пользовательские оценки каждого звонка по вашим критериям успеха.', refs: ['synthflow:test', 'synthflow:versions', 'synthflow:evaluations'] },
-        { text: 'Выбор региона данных и программы соответствия: кластеры US, EU или Global; ISO/IEC 27001, SOC 2 Type II, PCI DSS и HIPAA BAA.', refs: ['synthflow:region', 'synthflow:home'] },
-        { text: 'Интеграции с CRM и планировщиками — Salesforce, HubSpot, Freshworks и GoHighLevel, — которые читаются и обновляются во время звонка.', refs: ['synthflow:integrations', 'synthflow:home'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Где сильнее Fineguide',
       items: [
@@ -277,7 +245,6 @@ export const copy = {
         label: 'Выбирайте Synthflow, если…',
         items: [
           'вы запускаете голосовых агентов внутри контакт-центра вроде Five9, Genesys Cloud, Zoom или 8x8;',
-          'нужны звонки на гораздо большем числе языков, чем 14, или кластеры данных US, EU или Global;',
           'вокруг каждого голосового агента нужны симуляции, контроль версий и оценка каждого звонка;',
           'ваша CRM — Salesforce, HubSpot или GoHighLevel, и она должна оставаться основной системой.',
         ],
@@ -307,7 +274,7 @@ export const copy = {
       { q: 'Fineguide тоже без кода, как Synthflow?', a: 'Да. Ассистенты, маршрутизация звонков, кампании и правила оценки настраиваются в рабочем пространстве Fineguide без кода; действия создаются из вставленной команды cURL. В Synthflow агенты собираются во Flow Designer или Prompt Builder.', refs: ['fg:fg-llms', 'synthflow:create'] },
       { q: 'Можно ли оставить свои номера телефонов?', a: 'В обоих. Fineguide отвечает через вашего оператора или АТС по SIP, так что номера и минуты остаются у оператора. Synthflow принимает ваши номера Twilio или SIP-подключение, которое в документации указано как функция Enterprise.', refs: ['fg:fg-call-center', 'synthflow:telephony'] },
       { q: 'Работает ли Synthflow в WhatsApp?', a: 'В документации по чатам Synthflow сказано, что WhatsApp и SMS работают через ваш аккаунт Twilio и только для пространств в регионе США; виджет и чат через API доступны во всех регионах. Fineguide отвечает в WhatsApp в любом регионе, а также в Telegram, Instagram, Messenger и чате на сайте.', refs: ['synthflow:chat', 'fg:fg-assistants'] },
-      { q: 'На каких языках ИИ говорит по телефону?', a: 'ИИ-звонки Fineguide идут на 14 языках: русском, английском, румынском, испанском, французском, немецком, итальянском, португальском, польском, турецком, арабском, японском, корейском и китайском. Synthflow указывает 33 языка для одноязычных агентов и до 60 с собственным распознаванием речи.', refs: ['fg:fg-llms', 'synthflow:languages'] },
+      { q: 'На каких языках ИИ говорит по телефону?', a: 'ИИ-звонки Fineguide идут на 14 языках: русском, английском, румынском, испанском, французском, немецком, итальянском, португальском, польском, турецком, арабском, японском, корейском и китайском.', refs: ['fg:fg-llms', 'synthflow:languages'] },
     ],
     closing: { heading: 'Послушайте ассистента на своём номере', body: 'Начните с бесплатного тарифа без карты или запишитесь на 30-минутную демонстрацию с вашей телефонией.' },
     extraLinks: [

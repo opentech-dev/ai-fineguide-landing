@@ -93,18 +93,8 @@ export const copy = {
     h1: 'Fineguide vs Freshdesk:',
     h1Accent: 'AI on chats, email and live calls',
     shortAnswer:
-      'Freshdesk is the more established help desk: ticketing with a customer portal and knowledge base, Freddy AI agents for chat and email in 60+ languages, its own phone numbers in 90+ countries and more than 1,000 marketplace integrations. Fineguide is a smaller AI-first platform, with AI assistants on nine chat channels and on live calls over your own phone system, Voice QA call scoring and a CRM on one customer record. Choose Freshdesk for help-desk depth and self-service; choose Fineguide for AI on customer conversations and calls.',
+      'Freshdesk is an established help desk: ticketing with a customer portal and knowledge base, Freddy AI agents for chat and email in 60+ languages, its own phone numbers in 90+ countries and more than 1,000 marketplace integrations. Fineguide is an AI-first platform, with AI assistants on nine chat channels and on live calls over your own phone system, Voice QA call scoring and a CRM on one customer record. Choose Freshdesk for help-desk depth and self-service; choose Fineguide for AI on customer conversations and calls.',
     tableHeading: 'Freshdesk Omni vs Fineguide at a glance',
-    competitorStronger: {
-      heading: 'Where Freshdesk is stronger',
-      items: [
-        { text: 'Help desk and self-service. A customer portal and knowledge base on every plan, and a multilingual help desk from Pro, in 47 languages that include Romanian and Russian.', refs: ['freshdesk:plans', 'freshdesk:languages'] },
-        { text: 'The Freddy AI family. Chat and email AI agents in 60+ languages, vertical AI agents with 50+ agentic workflows and integrations (Shopify, Stripe, PayPal, FedEx), Copilot for reply drafts, summaries and live translation, and Insights that alert on anomalies in service metrics.', refs: ['freshdesk:ai-agent', 'freshdesk:copilot', 'freshdesk:insights'] },
-        { text: 'Phone numbers of its own. Freshcaller sells numbers from 90+ countries, with IVR, speech-enabled IVR, call recording and AI-powered voice bots.', refs: ['freshdesk:phone'] },
-        { text: 'Ecosystem: more than 1,000 ready-to-install integrations in the Freshworks Marketplace.', refs: ['freshdesk:integrations'] },
-        { text: 'A choice of data centre: the US, the EEA, the UAE, India or Australia, picked when you set up the account.', refs: ['freshdesk:datacenters', 'freshdesk:plans'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
@@ -122,8 +112,7 @@ export const copy = {
         items: [
           'you need a mature ticketing system with a customer portal and a multilingual knowledge base;',
           'you want phone numbers, IVR and voice bots from the same vendor;',
-          'you plan to use Freddy AI agents with ready workflows for Shopify, Stripe or PayPal;',
-          'you must pick a data centre, such as the EEA, the UAE or India.',
+          'you plan to use Freddy AI agents with ready workflows for Shopify, Stripe or PayPal.',
         ],
       },
       fineguide: {
@@ -150,7 +139,7 @@ export const copy = {
     faq: [
       {
         q: 'Is Fineguide a Freshdesk alternative for small teams?',
-        a: 'For teams that mostly answer customers on chat, messaging apps, email and the phone, yes: it covers the AI assistants, the shared inbox, handover to a person and the CRM. A team that depends on a public customer portal should weigh that first.',
+        a: 'For teams that mostly answer customers on chat, messaging apps, email and the phone, yes: it covers the AI assistants, the shared inbox, handover to a person and the CRM.',
       },
       {
         q: 'Does Freddy AI answer phone calls?',
@@ -190,18 +179,8 @@ export const copy = {
     h1: 'Fineguide vs Freshdesk:',
     h1Accent: 'AI pe chat, email și la telefon',
     shortAnswer:
-      'Freshdesk este helpdesk-ul mai consacrat: tichete cu portal pentru clienți și bază de cunoștințe, agenți Freddy AI pentru chat și email în peste 60 de limbi, numere de telefon proprii în peste 90 de țări și peste 1.000 de integrări în marketplace. Fineguide este o platformă mai mică, construită pe AI, cu asistenți AI pe nouă canale de chat și pe apeluri în direct prin propria ta centrală telefonică, evaluarea apelurilor cu Voice QA și un CRM, totul pe o singură fișă de client. Alege Freshdesk pentru un helpdesk complet și autoservire; alege Fineguide pentru AI pe conversațiile și apelurile cu clienții.',
+      'Freshdesk este un helpdesk consacrat: tichete cu portal pentru clienți și bază de cunoștințe, agenți Freddy AI pentru chat și email în peste 60 de limbi, numere de telefon proprii în peste 90 de țări și peste 1.000 de integrări în marketplace. Fineguide este o platformă construită pe AI, cu asistenți AI pe nouă canale de chat și pe apeluri în direct prin propria ta centrală telefonică, evaluarea apelurilor cu Voice QA și un CRM, totul pe o singură fișă de client. Alege Freshdesk pentru un helpdesk complet și autoservire; alege Fineguide pentru AI pe conversațiile și apelurile cu clienții.',
     tableHeading: 'Freshdesk Omni și Fineguide, rând cu rând',
-    competitorStronger: {
-      heading: 'Unde Freshdesk este mai puternic',
-      items: [
-        { text: 'Helpdesk și autoservire. Portal pentru clienți și bază de cunoștințe pe toate planurile și helpdesk multilingv de la Pro, în 47 de limbi, printre care româna și rusa.', refs: ['freshdesk:plans', 'freshdesk:languages'] },
-        { text: 'Familia Freddy AI. Agenți AI pentru chat și email în peste 60 de limbi, agenți AI pe domenii cu peste 50 de fluxuri agentice și integrări (Shopify, Stripe, PayPal, FedEx), Copilot pentru ciorne de răspuns, rezumate și traducere live și Insights, care semnalează anomaliile din indicatorii de servire.', refs: ['freshdesk:ai-agent', 'freshdesk:copilot', 'freshdesk:insights'] },
-        { text: 'Numere de telefon proprii. Freshcaller oferă numere din peste 90 de țări, cu IVR, IVR cu recunoaștere vocală, înregistrarea apelurilor și roboți vocali cu AI.', refs: ['freshdesk:phone'] },
-        { text: 'Ecosistem: peste 1.000 de integrări gata de instalat în Freshworks Marketplace.', refs: ['freshdesk:integrations'] },
-        { text: 'Centrul de date la alegere: SUA, SEE, Emiratele Arabe Unite, India sau Australia, ales la crearea contului.', refs: ['freshdesk:datacenters', 'freshdesk:plans'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
@@ -219,8 +198,7 @@ export const copy = {
         items: [
           'ai nevoie de un sistem de tichete matur, cu portal pentru clienți și bază de cunoștințe în mai multe limbi;',
           'vrei numere de telefon, IVR și roboți vocali de la același furnizor;',
-          'plănuiești să folosești agenți Freddy AI cu fluxuri gata făcute pentru Shopify, Stripe sau PayPal;',
-          'trebuie să alegi centrul de date, de exemplu SEE, Emiratele Arabe Unite sau India.',
+          'plănuiești să folosești agenți Freddy AI cu fluxuri gata făcute pentru Shopify, Stripe sau PayPal.',
         ],
       },
       fineguide: {
@@ -247,7 +225,7 @@ export const copy = {
     faq: [
       {
         q: 'Este Fineguide o alternativă la Freshdesk pentru echipe mici?',
-        a: 'Pentru echipele care răspund clienților mai ales pe chat, în mesagerii, pe email și la telefon, da: acoperă asistenții AI, inboxul comun, preluarea de către un om și CRM-ul. O echipă care depinde de un portal public pentru clienți ar trebui să țină cont de asta.',
+        a: 'Pentru echipele care răspund clienților mai ales pe chat, în mesagerii, pe email și la telefon, da: acoperă asistenții AI, inboxul comun, preluarea de către un om și CRM-ul.',
       },
       {
         q: 'Freddy AI răspunde la telefon?',
@@ -287,18 +265,8 @@ export const copy = {
     h1: 'Fineguide vs Freshdesk:',
     h1Accent: 'ИИ в чатах, почте и звонках',
     shortAnswer:
-      'Freshdesk — более известный хелпдеск: тикеты с клиентским порталом и базой знаний, ИИ-агенты Freddy для чата и почты на 60+ языках, собственные номера в 90+ странах и более 1 000 интеграций в маркетплейсе. Fineguide — платформа поменьше, изначально построенная на ИИ: ИИ-ассистенты в девяти каналах чата и на живых звонках через вашу телефонию, оценка звонков в Voice QA и CRM — всё в одной карточке клиента. Выбирайте Freshdesk ради полноценного хелпдеска и самообслуживания; выбирайте Fineguide ради ИИ в диалогах и звонках с клиентами.',
+      'Freshdesk — известный хелпдеск: тикеты с клиентским порталом и базой знаний, ИИ-агенты Freddy для чата и почты на 60+ языках, собственные номера в 90+ странах и более 1 000 интеграций в маркетплейсе. Fineguide — платформа, изначально построенная на ИИ: ИИ-ассистенты в девяти каналах чата и на живых звонках через вашу телефонию, оценка звонков в Voice QA и CRM — всё в одной карточке клиента. Выбирайте Freshdesk ради полноценного хелпдеска и самообслуживания; выбирайте Fineguide ради ИИ в диалогах и звонках с клиентами.',
     tableHeading: 'Freshdesk Omni и Fineguide: сравнение по пунктам',
-    competitorStronger: {
-      heading: 'В чём сильнее Freshdesk',
-      items: [
-        { text: 'Хелпдеск и самообслуживание. Клиентский портал и база знаний на всех тарифах, мультиязычный хелпдеск с Pro — на 47 языках, включая русский и румынский.', refs: ['freshdesk:plans', 'freshdesk:languages'] },
-        { text: 'Семейство Freddy AI. ИИ-агенты для чата и почты на 60+ языках, отраслевые ИИ-агенты с 50+ готовыми сценариями и интеграциями (Shopify, Stripe, PayPal, FedEx), Copilot для черновиков ответов, саммари и живого перевода и Insights, который предупреждает об аномалиях в показателях сервиса.', refs: ['freshdesk:ai-agent', 'freshdesk:copilot', 'freshdesk:insights'] },
-        { text: 'Собственные номера. Freshcaller предлагает номера из 90+ стран, IVR, голосовое IVR, запись звонков и голосовых ботов с ИИ.', refs: ['freshdesk:phone'] },
-        { text: 'Экосистема: более 1 000 готовых интеграций в Freshworks Marketplace.', refs: ['freshdesk:integrations'] },
-        { text: 'Выбор дата-центра: США, ЕЭЗ, ОАЭ, Индия или Австралия — при создании аккаунта.', refs: ['freshdesk:datacenters', 'freshdesk:plans'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'В чём сильнее Fineguide',
       items: [
@@ -316,8 +284,7 @@ export const copy = {
         items: [
           'вам нужна зрелая система тикетов с клиентским порталом и мультиязычной базой знаний;',
           'вы хотите номера, IVR и голосовых ботов от одного поставщика;',
-          'вы планируете ИИ-агентов Freddy с готовыми сценариями для Shopify, Stripe или PayPal;',
-          'вам нужно выбрать дата-центр, например ЕЭЗ, ОАЭ или Индию.',
+          'вы планируете ИИ-агентов Freddy с готовыми сценариями для Shopify, Stripe или PayPal.',
         ],
       },
       fineguide: {
@@ -344,7 +311,7 @@ export const copy = {
     faq: [
       {
         q: 'Подойдёт ли Fineguide как аналог Freshdesk для небольшой команды?',
-        a: 'Для команд, которые в основном отвечают клиентам в чатах, мессенджерах, почте и по телефону, да: Fineguide закрывает ИИ-ассистентов, общий inbox, передачу человеку и CRM. Команде, которой нужен публичный клиентский портал, стоит учесть это заранее.',
+        a: 'Для команд, которые в основном отвечают клиентам в чатах, мессенджерах, почте и по телефону, да: Fineguide закрывает ИИ-ассистентов, общий inbox, передачу человеку и CRM.',
       },
       {
         q: 'Отвечает ли Freddy AI на звонки?',

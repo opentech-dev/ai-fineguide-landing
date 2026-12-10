@@ -110,19 +110,8 @@ export const copy = {
     h1: 'Fineguide vs Zendesk:',
     h1Accent: 'instead of it, or beside it',
     shortAnswer:
-      'Zendesk is the larger, more mature help desk: ticketing, help centers in 40+ languages, AI agents across messaging, email and voice, its own phone numbers and more than 1,000 marketplace apps. Fineguide is a smaller AI-first platform, with AI assistants on nine chat channels and on live calls over your own phone system, Voice QA call scoring and a CRM on one customer record. It also connects to Zendesk, so support requests from Fineguide chats can land in a Zendesk group and the two can run side by side.',
+      'Zendesk is a mature help desk: ticketing, help centers in 40+ languages, AI agents across messaging, email and voice, its own phone numbers and more than 1,000 marketplace apps. Fineguide is an AI-first platform, with AI assistants on nine chat channels and on live calls over your own phone system, Voice QA call scoring and a CRM on one customer record. It also connects to Zendesk, so support requests from Fineguide chats can land in a Zendesk group and the two can run side by side.',
     tableHeading: 'Zendesk Suite vs Fineguide at a glance',
-    competitorStronger: {
-      heading: 'Where Zendesk is stronger',
-      items: [
-        { text: 'Help desk depth. Ticketing, a help center with a knowledge builder and contextual self-service, and up to five help centers on Suite Professional, localised in 40+ languages.', refs: ['zendesk:plans'] },
-        { text: 'AI agents across messaging, email and voice that take actions through APIs, MCP and connected tools, fully supported in 80 languages, plus Copilot for agents on Suite Professional and higher.', refs: ['zendesk:ai-agents', 'zendesk:ai-languages', 'zendesk:plans'] },
-        { text: 'A phone system of its own: toll-free and international numbers, IVR with overflow and after-hours routing, AI summaries with the call transcription, and SIP-IN lines to bring your own carrier.', refs: ['zendesk:voice', 'zendesk:lines', 'zendesk:plans'] },
-        { text: 'Quality assurance on every channel. Zendesk QA’s AutoQA reviews every conversation, human and AI, voice included, with custom prompt-based categories, Spotlight and coaching.', refs: ['zendesk:qa'] },
-        { text: 'Ecosystem and interface languages: more than 1,000 prebuilt apps in the Zendesk Marketplace, and an agent interface in 33 languages, Romanian and Russian among them.', refs: ['zendesk:plans', 'zendesk:languages'] },
-        { text: 'A choice of hosting location: the US, the EEA, the UK, Japan or Australia with the Data Center Location add-on on Suite Professional and higher.', refs: ['zendesk:locality'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
@@ -140,8 +129,7 @@ export const copy = {
         items: [
           'you need a mature ticketing system with a public help center in many languages;',
           'you want phone numbers, IVR and call routing from the same vendor;',
-          'you rely on Zendesk Marketplace apps or on Zendesk QA across every channel;',
-          'you must pick where your data is hosted, such as the EEA or the UK.',
+          'you rely on Zendesk Marketplace apps or on Zendesk QA across every channel.',
         ],
       },
       fineguide: {
@@ -173,7 +161,7 @@ export const copy = {
       },
       {
         q: 'Is Fineguide a Zendesk alternative for small teams?',
-        a: 'For teams that mostly answer customers on chat, messaging apps, email and the phone, yes: it covers the AI assistants, the shared inbox, handover to a person and the CRM. Teams that depend on a public help center or on Zendesk Marketplace apps can keep Zendesk and connect Fineguide to it.',
+        a: 'For teams that mostly answer customers on chat, messaging apps, email and the phone, yes: it covers the AI assistants, the shared inbox, handover to a person and the CRM.',
       },
       {
         q: 'Can Zendesk AI agents answer phone calls?',
@@ -208,19 +196,8 @@ export const copy = {
     h1: 'Fineguide vs Zendesk:',
     h1Accent: 'în locul lui sau alături de el',
     shortAnswer:
-      'Zendesk este helpdesk-ul mai mare și mai matur: tichete, centre de ajutor în peste 40 de limbi, agenți AI pe mesagerie, email și voce, numere de telefon proprii și peste 1.000 de aplicații în marketplace. Fineguide este o platformă mai mică, construită pe AI, cu asistenți AI pe nouă canale de chat și pe apeluri în direct prin propria ta centrală telefonică, evaluarea apelurilor cu Voice QA și un CRM, totul pe o singură fișă de client. Se conectează și la Zendesk, așa că cererile de suport din chaturile Fineguide pot ajunge într-un grup Zendesk, iar cele două pot lucra în paralel.',
+      'Zendesk este un helpdesk matur: tichete, centre de ajutor în peste 40 de limbi, agenți AI pe mesagerie, email și voce, numere de telefon proprii și peste 1.000 de aplicații în marketplace. Fineguide este o platformă construită pe AI, cu asistenți AI pe nouă canale de chat și pe apeluri în direct prin propria ta centrală telefonică, evaluarea apelurilor cu Voice QA și un CRM, totul pe o singură fișă de client. Se conectează și la Zendesk, așa că cererile de suport din chaturile Fineguide pot ajunge într-un grup Zendesk, iar cele două pot lucra în paralel.',
     tableHeading: 'Zendesk Suite și Fineguide, rând cu rând',
-    competitorStronger: {
-      heading: 'Unde Zendesk este mai puternic',
-      items: [
-        { text: 'Helpdesk matur. Tichete, un centru de ajutor cu knowledge builder și autoservire contextuală și până la cinci centre de ajutor pe Suite Professional, traduse în peste 40 de limbi.', refs: ['zendesk:plans'] },
-        { text: 'Agenți AI pe mesagerie, email și voce, care acționează prin API-uri, MCP și unelte conectate, suportați complet în 80 de limbi, plus Copilot pentru operatori pe Suite Professional și mai sus.', refs: ['zendesk:ai-agents', 'zendesk:ai-languages', 'zendesk:plans'] },
-        { text: 'Telefonie proprie: numere gratuite și internaționale, IVR cu rutare la supraîncărcare și în afara programului, rezumate AI cu transcrierea apelului și linii SIP-IN pentru propriul operator.', refs: ['zendesk:voice', 'zendesk:lines', 'zendesk:plans'] },
-        { text: 'Controlul calității pe toate canalele. AutoQA din Zendesk QA verifică fiecare conversație, a oamenilor și a AI-ului, inclusiv apelurile, cu categorii proprii pe bază de prompt, Spotlight și coaching.', refs: ['zendesk:qa'] },
-        { text: 'Ecosistem și limbi de interfață: peste 1.000 de aplicații gata făcute în Zendesk Marketplace și o interfață pentru operatori în 33 de limbi, printre care româna și rusa.', refs: ['zendesk:plans', 'zendesk:languages'] },
-        { text: 'Locul de găzduire la alegere: SUA, SEE, Marea Britanie, Japonia sau Australia, cu add-on-ul Data Center Location pe Suite Professional și mai sus.', refs: ['zendesk:locality'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
@@ -238,8 +215,7 @@ export const copy = {
         items: [
           'ai nevoie de un sistem de tichete matur, cu un centru de ajutor public în multe limbi;',
           'vrei numere de telefon, IVR și rutarea apelurilor de la același furnizor;',
-          'te bazezi pe aplicații din Zendesk Marketplace sau pe Zendesk QA pe toate canalele;',
-          'trebuie să alegi unde sunt găzduite datele, de exemplu în SEE sau în Marea Britanie.',
+          'te bazezi pe aplicații din Zendesk Marketplace sau pe Zendesk QA pe toate canalele.',
         ],
       },
       fineguide: {
@@ -271,7 +247,7 @@ export const copy = {
       },
       {
         q: 'Este Fineguide o alternativă la Zendesk pentru echipe mici?',
-        a: 'Pentru echipele care răspund clienților mai ales pe chat, în mesagerii, pe email și la telefon, da: acoperă asistenții AI, inboxul comun, preluarea de către un om și CRM-ul. Echipele care depind de un centru de ajutor public sau de aplicații din Zendesk Marketplace pot păstra Zendesk și conecta Fineguide la el.',
+        a: 'Pentru echipele care răspund clienților mai ales pe chat, în mesagerii, pe email și la telefon, da: acoperă asistenții AI, inboxul comun, preluarea de către un om și CRM-ul.',
       },
       {
         q: 'Agenții AI din Zendesk pot răspunde la telefon?',
@@ -306,19 +282,8 @@ export const copy = {
     h1: 'Аналог Zendesk с ИИ:',
     h1Accent: 'вместо него или вместе с ним',
     shortAnswer:
-      'Zendesk — более крупный и зрелый хелпдеск: тикеты, справочные центры на 40+ языках, ИИ-агенты в мессенджерах, почте и голосе, собственные телефонные номера и более 1 000 приложений в маркетплейсе. Fineguide — платформа поменьше, изначально построенная на ИИ: ИИ-ассистенты в девяти каналах чата и на живых звонках через вашу телефонию, оценка звонков в Voice QA и CRM — всё в одной карточке клиента. Fineguide подключается и к Zendesk: заявки из чатов Fineguide могут уходить в группу Zendesk, и системы работают параллельно.',
+      'Zendesk — зрелый хелпдеск: тикеты, справочные центры на 40+ языках, ИИ-агенты в мессенджерах, почте и голосе, собственные телефонные номера и более 1 000 приложений в маркетплейсе. Fineguide — платформа, изначально построенная на ИИ: ИИ-ассистенты в девяти каналах чата и на живых звонках через вашу телефонию, оценка звонков в Voice QA и CRM — всё в одной карточке клиента. Fineguide подключается и к Zendesk: заявки из чатов Fineguide могут уходить в группу Zendesk, и системы работают параллельно.',
     tableHeading: 'Zendesk Suite и Fineguide: сравнение по пунктам',
-    competitorStronger: {
-      heading: 'В чём сильнее Zendesk',
-      items: [
-        { text: 'Зрелый хелпдеск. Тикеты, справочный центр с knowledge builder и контекстным самообслуживанием, до пяти справочных центров на Suite Professional с локализацией на 40+ языков.', refs: ['zendesk:plans'] },
-        { text: 'ИИ-агенты в мессенджерах, почте и голосе, которые выполняют действия через API, MCP и подключённые инструменты и полностью поддерживают 80 языков, плюс Copilot для операторов на Suite Professional и выше.', refs: ['zendesk:ai-agents', 'zendesk:ai-languages', 'zendesk:plans'] },
-        { text: 'Собственная телефония: бесплатные и международные номера, IVR с маршрутизацией при перегрузке и в нерабочее время, ИИ-саммари с расшифровкой звонка и линии SIP-IN для своего оператора связи.', refs: ['zendesk:voice', 'zendesk:lines', 'zendesk:plans'] },
-        { text: 'Контроль качества во всех каналах. AutoQA в Zendesk QA проверяет каждый диалог, и людей, и ИИ, включая звонки, по собственным категориям на основе промптов, со Spotlight и коучингом.', refs: ['zendesk:qa'] },
-        { text: 'Экосистема и языки интерфейса: более 1 000 готовых приложений в Zendesk Marketplace и интерфейс операторов на 33 языках, среди них русский и румынский.', refs: ['zendesk:plans', 'zendesk:languages'] },
-        { text: 'Выбор места хранения данных: США, ЕЭЗ, Великобритания, Япония или Австралия — с дополнением Data Center Location на Suite Professional и выше.', refs: ['zendesk:locality'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'В чём сильнее Fineguide',
       items: [
@@ -336,8 +301,7 @@ export const copy = {
         items: [
           'вам нужна зрелая система тикетов с публичным справочным центром на многих языках;',
           'вы хотите номера, IVR и маршрутизацию звонков от одного поставщика;',
-          'вы опираетесь на приложения из Zendesk Marketplace или на Zendesk QA во всех каналах;',
-          'вам нужно выбрать, где хранятся данные, например в ЕЭЗ или Великобритании.',
+          'вы опираетесь на приложения из Zendesk Marketplace или на Zendesk QA во всех каналах.',
         ],
       },
       fineguide: {
@@ -369,7 +333,7 @@ export const copy = {
       },
       {
         q: 'Подойдёт ли Fineguide как аналог Zendesk для небольшой команды?',
-        a: 'Для команд, которые в основном отвечают клиентам в чатах, мессенджерах, почте и по телефону, да: Fineguide закрывает ИИ-ассистентов, общий inbox, передачу человеку и CRM. Командам, которым нужен публичный справочный центр или приложения из Zendesk Marketplace, можно оставить Zendesk и подключить к нему Fineguide.',
+        a: 'Для команд, которые в основном отвечают клиентам в чатах, мессенджерах, почте и по телефону, да: Fineguide закрывает ИИ-ассистентов, общий inbox, передачу человеку и CRM.',
       },
       {
         q: 'Могут ли ИИ-агенты Zendesk отвечать на звонки?',

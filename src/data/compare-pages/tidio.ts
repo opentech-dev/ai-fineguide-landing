@@ -89,17 +89,6 @@ export const copy = {
     shortAnswer:
       'Tidio is a polished live chat and help desk built for online stores: Lyro answers in 51 languages on chat, email, WhatsApp, Instagram and Messenger, Flows automate the website, and Tidio connects to Shopify, WordPress, Wix and 120+ other tools. Fineguide is an AI-first platform where AI assistants, a sales CRM, a team inbox with your own email, AI phone calls over your own phone system and Voice QA call scoring share one customer record. Choose Tidio for an e-commerce storefront; choose Fineguide when chats, calls and the sales pipeline belong together.',
     tableHeading: 'Tidio (with Lyro) vs Fineguide at a glance',
-    competitorStronger: {
-      heading: 'Where Tidio is stronger',
-      items: [
-        { text: 'Built for online stores. Lyro answers from your store data, recommends products and recovers carts, and Flows come with 40+ e-commerce templates for cart nudges and exit-intent messages.', refs: ['tidio:home'] },
-        { text: 'Integrations. Tidio lists 120+ integrations, among them Shopify, WooCommerce, WordPress, Wix, Klaviyo, Mailchimp, HubSpot, Zoho CRM and Pipedrive, plus an OpenAPI and hundreds of apps through Zapier.', refs: ['tidio:home', 'tidio:features'] },
-        { text: 'Lyro inside another help desk. Lyro Connect adds Lyro to Zendesk, Intercom, Salesforce and 20+ other platforms without a migration, on Plus and Premium.', refs: ['tidio:lyro'] },
-        { text: 'Lyro in 51 languages, on chat, email, WhatsApp, Instagram and Messenger, with Smart Actions for order updates, lead qualification and ticket routing, now with MCP.', refs: ['tidio:lyro-languages', 'tidio:plans', 'tidio:features', 'tidio:lyro'] },
-        { text: 'Apps on every device: browser, macOS, Windows, iOS and Android.', refs: ['tidio:features'] },
-        { text: 'A panel in six languages (English, German, Spanish, French, Italian and Portuguese), and data stored on servers in the EEA.', refs: ['tidio:languages', 'tidio:privacy'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
@@ -118,8 +107,7 @@ export const copy = {
         items: [
           'you run an online store on Shopify, WooCommerce, WordPress or Wix and want product recommendations and cart recovery in the chat;',
           'you rely on many ready-made integrations or on Zapier;',
-          'you want to add an AI agent to the Zendesk, Intercom or Salesforce help desk you already use;',
-          'your team wants mobile and desktop apps, or a panel in German, Spanish, French, Italian or Portuguese.',
+          'you want to add an AI agent to the Zendesk, Intercom or Salesforce help desk you already use.',
         ],
       },
       fineguide: {
@@ -184,17 +172,6 @@ export const copy = {
     shortAnswer:
       'Tidio este un chat live și help desk bine finisat, construit pentru magazinele online: Lyro răspunde în 51 de limbi pe chat, email, WhatsApp, Instagram și Messenger, Flows automatizează site-ul, iar Tidio se conectează la Shopify, WordPress, Wix și peste 120 de alte unelte. Fineguide este o platformă construită pe AI, în care asistenții AI, un CRM de vânzări, un inbox de echipă cu emailul tău, apelurile AI prin propria centrală și evaluarea apelurilor cu Voice QA folosesc aceeași fișă de client. Alege Tidio pentru un magazin online; alege Fineguide când chaturile, apelurile și pâlnia de vânzări trebuie să stea împreună.',
     tableHeading: 'Tidio (cu Lyro) și Fineguide, rând cu rând',
-    competitorStronger: {
-      heading: 'Unde Tidio este mai puternic',
-      items: [
-        { text: 'Construit pentru magazine online. Lyro răspunde din datele magazinului, recomandă produse și recuperează coșurile abandonate, iar Flows vin cu peste 40 de șabloane pentru e-commerce, pentru coșuri abandonate și mesaje la ieșirea de pe pagină.', refs: ['tidio:home'] },
-        { text: 'Integrări. Tidio listează peste 120 de integrări, printre ele Shopify, WooCommerce, WordPress, Wix, Klaviyo, Mailchimp, HubSpot, Zoho CRM și Pipedrive, plus un OpenAPI și sute de aplicații prin Zapier.', refs: ['tidio:home', 'tidio:features'] },
-        { text: 'Lyro în alt help desk. Lyro Connect aduce Lyro în Zendesk, Intercom, Salesforce și peste 20 de alte platforme, fără migrare, pe Plus și Premium.', refs: ['tidio:lyro'] },
-        { text: 'Lyro în 51 de limbi, pe chat, email, WhatsApp, Instagram și Messenger, cu Smart Actions pentru stadiul comenzilor, calificarea lead-urilor și direcționarea tichetelor, acum și cu MCP.', refs: ['tidio:lyro-languages', 'tidio:plans', 'tidio:features', 'tidio:lyro'] },
-        { text: 'Aplicații pentru orice dispozitiv: browser, macOS, Windows, iOS și Android.', refs: ['tidio:features'] },
-        { text: 'Un panou în șase limbi (engleză, germană, spaniolă, franceză, italiană și portugheză) și date stocate pe servere din SEE.', refs: ['tidio:languages', 'tidio:privacy'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
@@ -213,8 +190,7 @@ export const copy = {
         items: [
           'ai un magazin online pe Shopify, WooCommerce, WordPress sau Wix și vrei recomandări de produse și recuperarea coșurilor direct în chat;',
           'te bazezi pe multe integrări gata făcute sau pe Zapier;',
-          'vrei să adaugi un agent AI în help desk-ul Zendesk, Intercom sau Salesforce pe care îl folosești deja;',
-          'echipa vrea aplicații pentru mobil și desktop sau un panou în germană, spaniolă, franceză, italiană ori portugheză.',
+          'vrei să adaugi un agent AI în help desk-ul Zendesk, Intercom sau Salesforce pe care îl folosești deja.',
         ],
       },
       fineguide: {
@@ -279,17 +255,6 @@ export const copy = {
     shortAnswer:
       'Tidio — аккуратный онлайн-чат и хелпдеск для интернет-магазинов: Lyro отвечает на 51 языке в чате, почте, WhatsApp, Instagram и Messenger, Flows автоматизируют сайт, а сам Tidio подключается к Shopify, WordPress, Wix и ещё 120+ сервисам. Fineguide — платформа, изначально построенная на ИИ: ИИ-ассистенты, CRM для продаж, общий inbox с вашей почтой, ИИ-звонки через вашу телефонию и оценка звонков в Voice QA работают с одной карточкой клиента. Выбирайте Tidio для интернет-магазина; выбирайте Fineguide, когда чаты, звонки и воронка продаж должны быть вместе.',
     tableHeading: 'Tidio (с Lyro) и Fineguide: сравнение по пунктам',
-    competitorStronger: {
-      heading: 'В чём сильнее Tidio',
-      items: [
-        { text: 'Создан для интернет-магазинов. Lyro отвечает по данным магазина, рекомендует товары и возвращает брошенные корзины, а для Flows есть 40+ шаблонов для e-commerce: напоминания о корзине и сообщения при уходе со страницы.', refs: ['tidio:home'] },
-        { text: 'Интеграции. Tidio указывает 120+ интеграций, среди них Shopify, WooCommerce, WordPress, Wix, Klaviyo, Mailchimp, HubSpot, Zoho CRM и Pipedrive, а также OpenAPI и сотни приложений через Zapier.', refs: ['tidio:home', 'tidio:features'] },
-        { text: 'Lyro внутри другого хелпдеска. Lyro Connect встраивает Lyro в Zendesk, Intercom, Salesforce и ещё 20+ платформ без миграции — на Plus и Premium.', refs: ['tidio:lyro'] },
-        { text: 'Lyro на 51 языке — в чате, почте, WhatsApp, Instagram и Messenger, со Smart Actions для статусов заказов, квалификации лидов и маршрутизации тикетов, теперь и с MCP.', refs: ['tidio:lyro-languages', 'tidio:plans', 'tidio:features', 'tidio:lyro'] },
-        { text: 'Приложения для всех устройств: браузер, macOS, Windows, iOS и Android.', refs: ['tidio:features'] },
-        { text: 'Панель на шести языках (английский, немецкий, испанский, французский, итальянский и португальский) и хранение данных на серверах в ЕЭЗ.', refs: ['tidio:languages', 'tidio:privacy'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'В чём сильнее Fineguide',
       items: [
@@ -308,8 +273,7 @@ export const copy = {
         items: [
           'у вас интернет-магазин на Shopify, WooCommerce, WordPress или Wix и нужны рекомендации товаров и возврат брошенных корзин прямо в чате;',
           'вы опираетесь на множество готовых интеграций или на Zapier;',
-          'вы хотите добавить ИИ-агента в уже используемый хелпдеск Zendesk, Intercom или Salesforce;',
-          'команде нужны мобильные и десктопные приложения или панель на немецком, испанском, французском, итальянском или португальском.',
+          'вы хотите добавить ИИ-агента в уже используемый хелпдеск Zendesk, Intercom или Salesforce.',
         ],
       },
       fineguide: {

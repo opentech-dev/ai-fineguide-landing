@@ -614,9 +614,9 @@ export const FINEGUIDE_FACTS: Record<RowKey, Fact> = {
     src: ['fg-voice-qa'],
   },
   languages: {
-    en: 'Workspace in English. Chat widget interface in 24 languages, including Romanian and Russian; AI phone calls in 14. Website in English, Romanian and Russian; support in English and Romanian.',
-    ro: 'Workspace-ul este în engleză. Interfața widgetului de chat, în 24 de limbi, inclusiv română și rusă; apelurile AI, în 14. Site în română, engleză și rusă; suport în română și engleză.',
-    ru: 'Рабочее пространство — на английском. Интерфейс чат-виджета — на 24 языках, включая русский и румынский; ИИ-звонки — на 14. Сайт — на английском, румынском и русском; поддержка — на английском и румынском.',
+    en: 'Workspace in 19 languages. Chat widget interface in 24 languages, including Romanian and Russian; AI phone calls in 14. Website in English, Romanian and Russian; support in English and Romanian.',
+    ro: 'Workspace-ul, în 19 limbi. Interfața widgetului de chat, în 24 de limbi, inclusiv română și rusă; apelurile AI, în 14. Site în română, engleză și rusă; suport în română și engleză.',
+    ru: 'Рабочее пространство — на 19 языках. Интерфейс чат-виджета — на 24 языках, включая русский и румынский; ИИ-звонки — на 14. Сайт — на английском, румынском и русском; поддержка — на английском и румынском.',
     src: ['fg-llms'],
   },
   data: {

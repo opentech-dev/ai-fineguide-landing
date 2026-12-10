@@ -3,7 +3,8 @@
  * One head-to-head comparison: Fineguide against one competitor (or Kommo and amoCRM together, which are
  * the same company's two editions). The facts and their sources come from src/data/compare.ts; the page
  * file passes its own copy. Sections run in the order answer engines quote them: short answer, table,
- * where they are stronger, where Fineguide is stronger, who should choose which, switching, FAQ, sources.
+ * where Fineguide is stronger, who should choose which, switching, FAQ, sources. Marketing promotes: no page lists
+ * what Fineguide lacks (no "where they are stronger" section); "who should choose which" says what each one suits.
  *
  * The table compares capabilities only: no competitor prices, by the owner's decision (see the header of
  * src/data/compare.ts). Under it, one line states Fineguide's own plans (PlansLine.astro).
@@ -72,7 +73,7 @@ for (const r of rivals) {
   }
 }
 const copyRefs = [
-  ...[...copy.competitorStronger.items, ...copy.fineguideStronger.items, ...copy.switching.steps.map((s) => s.body)].flatMap(
+  ...[...copy.fineguideStronger.items, ...copy.switching.steps.map((s) => s.body)].flatMap(
     (l) => (typeof l === 'string' ? [] : l.refs),
   ),
   ...copy.faq.flatMap((f) => f.refs ?? []),
@@ -234,21 +235,6 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
           </table>
         </div>
         <PlansLine lang={lang} class="mt-10" />
-      </div>
-    </section>
-
-    <!-- Where the competitor is stronger -->
-    <section class="py-20 md:py-28 px-6 border-t border-[var(--color-border)]/60">
-      <div class="max-w-7xl mx-auto">
-        <h2 class={`${h2} text-[var(--color-foreground)]`}>{copy.competitorStronger.heading}</h2>
-        <ul class="mt-12 max-w-4xl">
-          {copy.competitorStronger.items.map((item) => (
-            <li class="border-t border-[var(--color-border)] py-5 text-lg text-[var(--color-foreground)] leading-relaxed">
-              {lineText(item)}
-              <Refs nums={lineNums(item)} />
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
 

@@ -86,18 +86,8 @@ export const copy = {
     h1: 'Fineguide vs Salesforce:',
     h1Accent: 'an AI-first CRM your team sets up itself',
     shortAnswer:
-      'Salesforce is the broadest CRM platform: Sales Cloud editions from Starter Suite to Max, Agentforce AI agents, a contact center, AgentExchange apps and certified implementation partners. Fineguide is a smaller AI-first CRM for teams that talk to customers, with AI assistants on chat, email and live phone calls and Voice QA call scoring, which a team sets up on its own. Choose Salesforce for depth and customisation; choose Fineguide to put AI on every customer conversation in one product.',
+      'Salesforce is the broadest CRM platform: Sales Cloud editions from Starter Suite to Max, Agentforce AI agents, a contact center, AgentExchange apps and certified implementation partners. Fineguide is an AI-first CRM for teams that talk to customers, with AI assistants on chat, email and live phone calls and Voice QA call scoring, which a team sets up on its own. Choose Salesforce for depth and customisation; choose Fineguide to put AI on every customer conversation in one product.',
     tableHeading: 'Salesforce vs Fineguide at a glance',
-    competitorStronger: {
-      heading: 'Where Salesforce is stronger',
-      items: [
-        { text: 'Breadth. Salesforce brings sales, service, marketing, commerce and Slack onto one platform, and Sales Cloud Max adds Salesforce Spiff, Sales Planning, Sales Programs and Salesforce Maps.', refs: ['salesforce:small-business', 'salesforce:editions'] },
-        { text: 'Customisation. Flow Builder, Flow Orchestration and sandboxes (a Full and a Partial sandbox on Advanced and Max) let admins shape the CRM around complex processes.', refs: ['salesforce:editions'] },
-        { text: 'Agentforce. Agents built in the low-code Agent Builder work on the web, on the phone and in apps from CRM and Data 360 data; Conversation Intelligence with coaching insights is in every Sales Cloud edition.', refs: ['salesforce:agentforce', 'salesforce:voice', 'salesforce:ci'] },
-        { text: 'Contact-center depth. Messaging covers SMS, WhatsApp, Messenger, Apple Messages for Business and LINE, with Bring Your Own Channel for others; the contact center reviews 100% of human and AI interactions against quality standards and gives supervisors a live view.', refs: ['salesforce:digital', 'salesforce:contact-center'] },
-        { text: 'Ecosystem and data residency. AgentExchange (formerly AppExchange), Professional Services and Salesforce Certified Partners, and Hyperforce regions that keep data in the country of the org or within the EU.', refs: ['salesforce:appexchange', 'salesforce:editions', 'salesforce:hyperforce'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
@@ -115,7 +105,6 @@ export const copy = {
         items: [
           'you want sales, service, marketing and commerce on one platform you can customise deeply;',
           'you have admins or a partner to build flows and run sandboxes;',
-          'your data must stay in a specific country or within the EU;',
           'you depend on apps from AgentExchange.',
         ],
       },
@@ -147,7 +136,7 @@ export const copy = {
       },
       {
         q: 'Is Fineguide an Agentforce alternative?',
-        a: 'For customer conversations, yes: Fineguide’s assistants answer on the website chat, messaging apps, email and live phone calls from your own knowledge, and hand over to a person. Agentforce is broader, with agents for sales, service and more built in Agent Builder on Salesforce and Data 360 data.',
+        a: 'For customer conversations, yes: Fineguide’s assistants answer on the website chat, messaging apps, email and live phone calls from your own knowledge, and hand over to a person.',
         refs: ['fg:fg-assistants', 'fg:fg-voice-ai', 'salesforce:agentforce'],
       },
       {
@@ -183,18 +172,8 @@ export const copy = {
     h1: 'Fineguide vs Salesforce:',
     h1Accent: 'un CRM construit pe AI, pus în funcțiune de echipa ta',
     shortAnswer:
-      'Salesforce este cea mai vastă platformă CRM: ediții Sales Cloud de la Starter Suite la Max, agenți AI Agentforce, contact center, aplicații din AgentExchange și parteneri certificați de implementare. Fineguide este un CRM mai mic, construit pe AI, pentru echipele care vorbesc cu clienții, cu asistenți AI pe chat, email și apeluri în direct și evaluarea apelurilor cu Voice QA, pe care echipa îl pune singură în funcțiune. Alege Salesforce pentru amploare și personalizare; alege Fineguide ca să ai AI pe fiecare conversație cu clienții, într-un singur produs.',
+      'Salesforce este cea mai vastă platformă CRM: ediții Sales Cloud de la Starter Suite la Max, agenți AI Agentforce, contact center, aplicații din AgentExchange și parteneri certificați de implementare. Fineguide este un CRM construit pe AI pentru echipele care vorbesc cu clienții, cu asistenți AI pe chat, email și apeluri în direct și evaluarea apelurilor cu Voice QA, pe care echipa îl pune singură în funcțiune. Alege Salesforce pentru amploare și personalizare; alege Fineguide ca să ai AI pe fiecare conversație cu clienții, într-un singur produs.',
     tableHeading: 'Salesforce și Fineguide, rând cu rând',
-    competitorStronger: {
-      heading: 'Unde Salesforce este mai puternic',
-      items: [
-        { text: 'Amploare. Salesforce aduce vânzările, service-ul, marketingul, comerțul și Slack pe o singură platformă, iar Sales Cloud Max adaugă Salesforce Spiff, Sales Planning, Sales Programs și Salesforce Maps.', refs: ['salesforce:small-business', 'salesforce:editions'] },
-        { text: 'Personalizare. Flow Builder, Flow Orchestration și mediile sandbox (un sandbox Full și unul Partial pe Advanced și Max) le permit administratorilor să adapteze CRM-ul la procese complexe.', refs: ['salesforce:editions'] },
-        { text: 'Agentforce. Agenții construiți în Agent Builder (low-code) lucrează pe web, la telefon și în aplicații, pe datele din CRM și Data 360; Conversation Intelligence, cu analize de coaching, este în toate edițiile Sales Cloud.', refs: ['salesforce:agentforce', 'salesforce:voice', 'salesforce:ci'] },
-        { text: 'Un contact center complet. Mesageria acoperă SMS, WhatsApp, Messenger, Apple Messages for Business și LINE, plus Bring Your Own Channel pentru alte servicii; contact centerul verifică 100% din interacțiunile oamenilor și ale AI după standarde de calitate și le oferă supervizorilor o imagine în timp real.', refs: ['salesforce:digital', 'salesforce:contact-center'] },
-        { text: 'Ecosistem și rezidența datelor. AgentExchange (fostul AppExchange), Professional Services și Salesforce Certified Partners, plus regiuni Hyperforce care păstrează datele în țara organizației sau în UE.', refs: ['salesforce:appexchange', 'salesforce:editions', 'salesforce:hyperforce'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
@@ -212,7 +191,6 @@ export const copy = {
         items: [
           'vrei vânzări, service, marketing și comerț pe o singură platformă, personalizabilă în profunzime;',
           'ai administratori sau un partener care să construiască fluxuri și să lucreze cu medii sandbox;',
-          'datele trebuie să rămână într-o anumită țară sau în UE;',
           'depinzi de aplicații din AgentExchange.',
         ],
       },
@@ -244,7 +222,7 @@ export const copy = {
       },
       {
         q: 'Este Fineguide o alternativă la Agentforce?',
-        a: 'Pentru conversațiile cu clienții, da: asistenții Fineguide răspund în widgetul de chat, în aplicațiile de mesagerie, pe email și la apeluri în direct, din cunoștințele tale, și predau conversația unui om. Agentforce este mai larg, cu agenți pentru vânzări, service și altele, construiți în Agent Builder pe datele din Salesforce și Data 360.',
+        a: 'Pentru conversațiile cu clienții, da: asistenții Fineguide răspund în widgetul de chat, în aplicațiile de mesagerie, pe email și la apeluri în direct, din cunoștințele tale, și predau conversația unui om.',
         refs: ['fg:fg-assistants', 'fg:fg-voice-ai', 'salesforce:agentforce'],
       },
       {
@@ -280,18 +258,8 @@ export const copy = {
     h1: 'Fineguide vs Salesforce:',
     h1Accent: 'CRM с ИИ, которую команда запускает сама',
     shortAnswer:
-      'Salesforce — самая широкая CRM-платформа: редакции Sales Cloud от Starter Suite до Max, ИИ-агенты Agentforce, контакт-центр, приложения AgentExchange и сертифицированные партнёры по внедрению. Fineguide — CRM поменьше, построенная вокруг ИИ, для команд, которые общаются с клиентами: ИИ-ассистенты в чатах, почте и на живых звонках и оценка звонков в Voice QA, а запускает её сама команда. Выбирайте Salesforce ради глубины и гибкой настройки, Fineguide — чтобы ИИ работал в каждом разговоре с клиентом в одном продукте.',
+      'Salesforce — самая широкая CRM-платформа: редакции Sales Cloud от Starter Suite до Max, ИИ-агенты Agentforce, контакт-центр, приложения AgentExchange и сертифицированные партнёры по внедрению. Fineguide — CRM, построенная вокруг ИИ, для команд, которые общаются с клиентами: ИИ-ассистенты в чатах, почте и на живых звонках и оценка звонков в Voice QA, а запускает её сама команда. Выбирайте Salesforce ради глубины и гибкой настройки, Fineguide — чтобы ИИ работал в каждом разговоре с клиентом в одном продукте.',
     tableHeading: 'Salesforce и Fineguide: сравнение по пунктам',
-    competitorStronger: {
-      heading: 'В чём сильнее Salesforce',
-      items: [
-        { text: 'Широта. Salesforce объединяет продажи, сервис, маркетинг, коммерцию и Slack на одной платформе, а Sales Cloud Max добавляет Salesforce Spiff, Sales Planning, Sales Programs и Salesforce Maps.', refs: ['salesforce:small-business', 'salesforce:editions'] },
-        { text: 'Настройка. Flow Builder, Flow Orchestration и песочницы (Full и Partial в Advanced и Max) позволяют администраторам подстроить CRM под сложные процессы.', refs: ['salesforce:editions'] },
-        { text: 'Agentforce. Агенты из low-code Agent Builder работают на сайте, по телефону и в приложениях на данных CRM и Data 360; Conversation Intelligence с аналитикой для коучинга есть во всех редакциях Sales Cloud.', refs: ['salesforce:agentforce', 'salesforce:voice', 'salesforce:ci'] },
-        { text: 'Полноценный контакт-центр. Мессенджеры: SMS, WhatsApp, Messenger, Apple Messages for Business и LINE, плюс Bring Your Own Channel для других сервисов; контакт-центр проверяет 100% разговоров людей и ИИ по стандартам качества и даёт супервайзерам картину в реальном времени.', refs: ['salesforce:digital', 'salesforce:contact-center'] },
-        { text: 'Экосистема и размещение данных. AgentExchange (бывший AppExchange), Professional Services и Salesforce Certified Partners, а также регионы Hyperforce, где данные хранятся в стране организации или в пределах ЕС.', refs: ['salesforce:appexchange', 'salesforce:editions', 'salesforce:hyperforce'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Почему Fineguide — альтернатива Salesforce',
       items: [
@@ -309,7 +277,6 @@ export const copy = {
         items: [
           'нужны продажи, сервис, маркетинг и коммерция на одной глубоко настраиваемой платформе;',
           'у вас есть администраторы или партнёр, чтобы строить потоки и вести песочницы;',
-          'данные должны храниться в определённой стране или в пределах ЕС;',
           'вы зависите от приложений из AgentExchange.',
         ],
       },
@@ -341,7 +308,7 @@ export const copy = {
       },
       {
         q: 'Есть ли аналог Agentforce?',
-        a: 'Для разговоров с клиентами — да: ассистенты Fineguide отвечают в чат-виджете, мессенджерах, почте и на живых звонках по вашим материалам и передают разговор человеку. Agentforce шире: агенты для продаж, сервиса и других задач, которые собираются в Agent Builder на данных Salesforce и Data 360.',
+        a: 'Для разговоров с клиентами — да: ассистенты Fineguide отвечают в чат-виджете, мессенджерах, почте и на живых звонках по вашим материалам и передают разговор человеку.',
         refs: ['fg:fg-assistants', 'fg:fg-voice-ai', 'salesforce:agentforce'],
       },
       {

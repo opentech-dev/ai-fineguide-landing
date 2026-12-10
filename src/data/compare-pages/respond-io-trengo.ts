@@ -145,17 +145,6 @@ export const copy = {
     shortAnswer:
       'respond.io and Trengo are omnichannel inboxes: they put WhatsApp, Instagram, Messenger, Telegram, TikTok, email, website chat and calls in one place, with AI agents that answer messages and inbound calls and hand over to people. Fineguide is an AI-first platform where the same assistants answer chats and also make outbound calls over your own phone system, with a sales CRM, outbound call campaigns and Voice QA call scoring on one customer record. Choose respond.io or Trengo for the widest messaging inbox; choose Fineguide when sales, calls and support belong together.',
     tableHeading: 'respond.io and Trengo vs Fineguide at a glance',
-    competitorStronger: {
-      heading: 'Where respond.io and Trengo are stronger',
-      items: [
-        { text: 'More messaging apps. respond.io connects Viber, LINE, WeChat, RCS, TikTok and SMS beside WhatsApp, Instagram, Messenger and Telegram; Trengo adds TikTok and SMS to its inbox.', refs: ['respond-io:integrations', 'trengo:inbox'] },
-        { text: 'WhatsApp and Messenger calls. respond.io takes WhatsApp Business Calling and Messenger calls in the same inbox as chats, and its Voice AI Agent can answer them.', refs: ['respond-io:voip', 'respond-io:voice-agent'] },
-        { text: 'Phone numbers from the vendor. Trengo Voice gives local or national numbers in 80+ countries, with IVR menus and queues, without an outside phone provider; respond.io’s VoIP calls run on Telnyx numbers, including ported ones.', refs: ['trengo:voice', 'respond-io:voip'] },
-        { text: 'Native CRM connectors. respond.io connects to HubSpot and Salesforce natively and shows CRM fields beside each chat; Trengo lists HubSpot and Salesforce integrations, plus hospitality and e-commerce systems such as Shopify, Lightspeed, Mews and Cloudbeds.', refs: ['respond-io:platform', 'trengo:home'] },
-        { text: 'AI agents in many languages: Trengo’s AI Agent and AI Voice Agent work in 70+ languages, respond.io’s Voice AI Agent in 32.', refs: ['trengo:ai-agent', 'respond-io:voice-agent'] },
-        { text: 'Security statements on record: respond.io is ISO 27001 certified; Trengo processes personal data in the EEA by default under its data processing addendum.', refs: ['respond-io:security', 'trengo:dpa'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
@@ -172,8 +161,6 @@ export const copy = {
       competitor: {
         label: 'Choose respond.io or Trengo if…',
         items: [
-          'your customers write on Viber, LINE, WeChat, RCS or SMS as well as WhatsApp and Instagram;',
-          'you want WhatsApp or Messenger calls in the same inbox as chats (respond.io);',
           'you want phone numbers and IVR from the inbox vendor itself (Trengo Voice);',
           'your sales team lives in HubSpot or Salesforce and you only need the conversations beside it.',
         ],
@@ -227,17 +214,6 @@ export const copy = {
     shortAnswer:
       'respond.io și Trengo sunt inboxuri omnicanal: aduc WhatsApp, Instagram, Messenger, Telegram, TikTok, email, chatul de pe site și apelurile într-un singur loc, cu agenți AI care răspund la mesaje și la apelurile primite și predau conversația oamenilor. Fineguide este o platformă construită pe AI, în care aceiași asistenți răspund pe chat și dau și apeluri prin propria ta centrală, cu CRM de vânzări, campanii de apeluri și evaluarea apelurilor cu Voice QA pe aceeași fișă de client. Alege respond.io sau Trengo pentru cel mai larg inbox de mesagerie; alege Fineguide când vânzările, apelurile și suportul trebuie să stea împreună.',
     tableHeading: 'respond.io și Trengo față de Fineguide, rând cu rând',
-    competitorStronger: {
-      heading: 'Unde respond.io și Trengo sunt mai puternice',
-      items: [
-        { text: 'Mai multe aplicații de mesagerie. respond.io conectează Viber, LINE, WeChat, RCS, TikTok și SMS pe lângă WhatsApp, Instagram, Messenger și Telegram; Trengo adaugă TikTok și SMS în inbox.', refs: ['respond-io:integrations', 'trengo:inbox'] },
-        { text: 'Apeluri WhatsApp și Messenger. respond.io primește apelurile WhatsApp Business Calling și Messenger în același inbox cu chaturile, iar agentul AI vocal poate răspunde la ele.', refs: ['respond-io:voip', 'respond-io:voice-agent'] },
-        { text: 'Numere de telefon de la furnizor. Trengo Voice oferă numere locale sau naționale în peste 80 de țări, cu meniuri IVR și cozi, fără un operator telefonic separat; apelurile VoIP din respond.io folosesc numere Telnyx, inclusiv portate.', refs: ['trengo:voice', 'respond-io:voip'] },
-        { text: 'Conectori CRM nativi. respond.io se conectează nativ la HubSpot și Salesforce și arată câmpurile CRM lângă fiecare chat; Trengo listează integrări cu HubSpot și Salesforce, plus sisteme pentru ospitalitate și e-commerce ca Shopify, Lightspeed, Mews și Cloudbeds.', refs: ['respond-io:platform', 'trengo:home'] },
-        { text: 'Agenți AI în multe limbi: AI Agent și AI Voice Agent de la Trengo funcționează în peste 70 de limbi, agentul AI vocal respond.io în 32.', refs: ['trengo:ai-agent', 'respond-io:voice-agent'] },
-        { text: 'Angajamente de securitate scrise: respond.io are certificarea ISO 27001; Trengo prelucrează implicit datele personale în SEE, conform acordului de prelucrare a datelor.', refs: ['respond-io:security', 'trengo:dpa'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
@@ -254,8 +230,6 @@ export const copy = {
       competitor: {
         label: 'Alege respond.io sau Trengo dacă…',
         items: [
-          'clienții îți scriu pe Viber, LINE, WeChat, RCS sau SMS, nu doar pe WhatsApp și Instagram;',
-          'vrei apeluri WhatsApp sau Messenger în același inbox cu chaturile (respond.io);',
           'vrei numere de telefon și IVR chiar de la furnizorul inboxului (Trengo Voice);',
           'echipa de vânzări lucrează în HubSpot sau Salesforce și ai nevoie doar de conversații alături.',
         ],
@@ -309,17 +283,6 @@ export const copy = {
     shortAnswer:
       'respond.io и Trengo — омниканальные inbox: WhatsApp, Instagram, Messenger, Telegram, TikTok, почта, чат на сайте и звонки в одном месте, с ИИ-агентами, которые отвечают на сообщения и входящие звонки и передают разговор людям. Fineguide — платформа, построенная вокруг ИИ: те же ассистенты отвечают в чатах и сами звонят через вашу телефонию, а CRM для продаж, исходящие обзвоны и оценка звонков Voice QA работают с одной карточкой клиента. Выбирайте respond.io или Trengo ради самого широкого inbox мессенджеров; Fineguide — когда продажи, звонки и поддержка должны быть вместе.',
     tableHeading: 'respond.io и Trengo против Fineguide: коротко',
-    competitorStronger: {
-      heading: 'Где сильнее respond.io и Trengo',
-      items: [
-        { text: 'Больше мессенджеров. respond.io подключает Viber, LINE, WeChat, RCS, TikTok и SMS помимо WhatsApp, Instagram, Messenger и Telegram; Trengo добавляет в inbox TikTok и SMS.', refs: ['respond-io:integrations', 'trengo:inbox'] },
-        { text: 'Звонки WhatsApp и Messenger. respond.io принимает звонки WhatsApp Business Calling и Messenger в том же inbox, что и чаты, а голосовой ИИ-агент может на них отвечать.', refs: ['respond-io:voip', 'respond-io:voice-agent'] },
-        { text: 'Номера от самого сервиса. Trengo Voice даёт местные или национальные номера в 80+ странах, с IVR-меню и очередями, без стороннего оператора; VoIP-звонки respond.io идут через номера Telnyx, в том числе перенесённые.', refs: ['trengo:voice', 'respond-io:voip'] },
-        { text: 'Готовые коннекторы к CRM. respond.io напрямую подключается к HubSpot и Salesforce и показывает поля CRM рядом с чатом; Trengo указывает интеграции с HubSpot и Salesforce, а также системами для гостиниц и e-commerce — Shopify, Lightspeed, Mews, Cloudbeds.', refs: ['respond-io:platform', 'trengo:home'] },
-        { text: 'ИИ-агенты на многих языках: AI Agent и AI Voice Agent у Trengo работают на 70+ языках, голосовой ИИ-агент respond.io — на 32.', refs: ['trengo:ai-agent', 'respond-io:voice-agent'] },
-        { text: 'Задокументированная безопасность: у respond.io сертификат ISO 27001; Trengo по умолчанию обрабатывает персональные данные в ЕЭЗ по своему соглашению об обработке данных.', refs: ['respond-io:security', 'trengo:dpa'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Где сильнее Fineguide',
       items: [
@@ -336,8 +299,6 @@ export const copy = {
       competitor: {
         label: 'Выбирайте respond.io или Trengo, если…',
         items: [
-          'клиенты пишут вам в Viber, LINE, WeChat, RCS или SMS, а не только в WhatsApp и Instagram;',
-          'нужны звонки WhatsApp или Messenger в том же inbox, что и чаты (respond.io);',
           'нужны номера и IVR от самого сервиса (Trengo Voice);',
           'продажи живут в HubSpot или Salesforce, и вам нужны только диалоги рядом.',
         ],

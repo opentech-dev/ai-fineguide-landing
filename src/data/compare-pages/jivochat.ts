@@ -97,15 +97,6 @@ export const copy = {
     shortAnswer:
       'JivoChat (Jivo) is a mature live chat that more than 200,000 businesses use, with built-in telephony, a CRM section and an AI Agent of its own. Fineguide is an AI-first CRM whose assistants answer chats, email and live phone calls and score recorded calls. You do not have to choose on day one: a Fineguide assistant can answer your Jivo chats and hand them to your Jivo operators.',
     tableHeading: 'JivoChat vs Fineguide at a glance',
-    competitorStronger: {
-      heading: 'Where JivoChat is stronger',
-      items: [
-        { text: 'Scale and apps. Jivo says more than 200,000 businesses use it, with more than 14 million chats a month and 65,000 live operators, and it has operator apps for iOS, Android, Huawei, Windows, Mac and Linux.', refs: ['jivo:home', 'jivo:features'] },
-        { text: 'Phone numbers built in. You can buy a number in more than 50 countries and take calls in the operator app; Telephony Plus adds SIP numbers, call recordings and call statistics, with IVR, callback, SMS and video calls beside it. Fineguide works over the phone system you already have (SIP).', refs: ['jivo:telephony', 'jivo:telephony-plus', 'jivo:help', 'fg:fg-voice-ai'] },
-        { text: 'More messaging channels. Jivo connects Viber and Apple Messages for Business, and its Russian service also lists MAX, VK, Avito and AliExpress. Fineguide does not list these.', refs: ['jivo:help', 'jivo:ru-home'] },
-        { text: 'Ready-made integrations. The help centre has guides for Pipedrive, Bitrix24, Zoho CRM, RetailCRM and other CRMs, and for several outside bot platforms connected through the Bot API.', refs: ['jivo:help', 'jivo:bot-api'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
@@ -122,7 +113,6 @@ export const copy = {
         label: 'Choose JivoChat if…',
         items: [
           'you want live chat, phone numbers, IVR and callback from one vendor;',
-          'your customers write on Viber, Apple Messages, VK or Avito;',
           'you rely on Jivo’s ready CRM integrations or its apps for every phone and desktop (you can still add a Fineguide assistant inside Jivo).',
         ],
       },
@@ -163,11 +153,6 @@ export const copy = {
         refs: ['jivo:ai-agent', 'jivo:telephony', 'fg:fg-voice-ai'],
       },
       {
-        q: 'What languages does JivoChat support?',
-        a: 'Jivo’s help centre lists 25 chat-window languages, and Jivo says its AI Agent speaks more than 50. Fineguide’s chat widget interface comes in 24 languages, its AI phone calls in 14 and its Voice QA reports in 30.',
-        refs: ['jivo:languages', 'jivo:ai-agent', 'fg:fg-llms'],
-      },
-      {
         q: 'How do I move my data from Jivo?',
         a: 'Export deals from Jivo’s CRM section as CSV or Excel, then import the file into the Fineguide CRM, which reads CSV, TSV, XLS and XLSX and asks a person to confirm every duplicate merge.',
         refs: ['jivo:export-deals', 'fg:fg-llms'],
@@ -192,15 +177,6 @@ export const copy = {
     shortAnswer:
       'JivoChat (Jivo) este un chat live matur, folosit de peste 200.000 de companii, cu telefonie integrată, o secțiune CRM și propriul AI Agent. Fineguide este un CRM construit pe AI, ai cărui asistenți răspund pe chat, pe email și la apeluri în direct și evaluează apelurile înregistrate. Nu trebuie să alegi din prima zi: un asistent Fineguide poate răspunde la chaturile din Jivo și le poate preda operatorilor tăi din Jivo.',
     tableHeading: 'JivoChat și Fineguide, rând cu rând',
-    competitorStronger: {
-      heading: 'Unde JivoChat este mai puternic',
-      items: [
-        { text: 'Amploare și aplicații. Jivo spune că îl folosesc peste 200.000 de companii, cu peste 14 milioane de chaturi pe lună și 65.000 de operatori activi, și are aplicații pentru operatori pe iOS, Android, Huawei, Windows, Mac și Linux.', refs: ['jivo:home', 'jivo:features'] },
-        { text: 'Numere de telefon incluse. Poți cumpăra un număr din peste 50 de țări și răspunzi la apeluri din aplicația operatorului; Telephony Plus adaugă numere prin SIP, înregistrări și statistici ale apelurilor, iar alături sunt IVR, apel invers, SMS și apeluri video. Fineguide lucrează prin centrala telefonică pe care o ai deja (SIP).', refs: ['jivo:telephony', 'jivo:telephony-plus', 'jivo:help', 'fg:fg-voice-ai'] },
-        { text: 'Mai multe canale de mesagerie. Jivo conectează Viber și Apple Messages for Business, iar serviciul său rusesc listează și MAX, VK, Avito și AliExpress. Fineguide nu le listează.', refs: ['jivo:help', 'jivo:ru-home'] },
-        { text: 'Integrări gata făcute. Centrul de ajutor are ghiduri pentru Pipedrive, Bitrix24, Zoho CRM, RetailCRM și alte CRM-uri, plus pentru mai multe platforme de chatboți conectate prin Bot API.', refs: ['jivo:help', 'jivo:bot-api'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
@@ -217,7 +193,6 @@ export const copy = {
         label: 'Alege JivoChat dacă…',
         items: [
           'vrei chat live, numere de telefon, IVR și apel invers de la un singur furnizor;',
-          'clienții îți scriu pe Viber, Apple Messages, VK sau Avito;',
           'te bazezi pe integrările CRM gata făcute ale Jivo sau pe aplicațiile lui pentru orice telefon și calculator (poți adăuga oricum un asistent Fineguide în Jivo).',
         ],
       },
@@ -258,11 +233,6 @@ export const copy = {
         refs: ['jivo:ai-agent', 'jivo:telephony', 'fg:fg-voice-ai'],
       },
       {
-        q: 'În ce limbi funcționează JivoChat?',
-        a: 'Centrul de ajutor Jivo listează 25 de limbi pentru fereastra de chat, inclusiv româna, iar Jivo spune că AI Agent vorbește peste 50. Interfața widgetului Fineguide este în 24 de limbi, apelurile AI în 14, iar rapoartele Voice QA în 30.',
-        refs: ['jivo:languages', 'jivo:ai-agent', 'fg:fg-llms'],
-      },
-      {
         q: 'Cum îmi mut datele din Jivo?',
         a: 'Exportă tranzacțiile din secțiunea CRM a Jivo în CSV sau Excel, apoi importă fișierul în CRM-ul Fineguide, care citește CSV, TSV, XLS și XLSX și cere unui om să confirme fiecare unire de duplicate.',
         refs: ['jivo:export-deals', 'fg:fg-llms'],
@@ -287,16 +257,6 @@ export const copy = {
     shortAnswer:
       'Jivo (ранее JivoSite) — зрелый онлайн-чат, которым пользуются более 200 тысяч компаний, со встроенной телефонией, разделом CRM и собственным ИИ-агентом. Fineguide — CRM, построенная вокруг ИИ: её ассистенты отвечают в чатах, почте и на живых звонках и оценивают записанные разговоры. Выбирать сразу не нужно: ассистент Fineguide может отвечать в чатах Jivo и передавать их вашим операторам в Jivo.',
     tableHeading: 'Jivo и Fineguide: сравнение по пунктам',
-    competitorStronger: {
-      heading: 'В чём сильнее Jivo',
-      items: [
-        { text: 'Масштаб и приложения. По данным Jivo, им пользуются более 200 тысяч компаний, через него проходит более 14 миллионов диалогов в месяц, а приложения для операторов есть для iOS, Android, Huawei, Windows, Mac и Linux.', refs: ['jivo:ru-home', 'jivo:home', 'jivo:features'] },
-        { text: 'Свои телефонные номера. Номер можно купить более чем в 50 странах и принимать звонки в приложении оператора; «Телефония Плюс» добавляет подключение номера по SIP, записи и статистику звонков, а рядом есть IVR, обратный звонок, SMS и видеозвонки. Fineguide работает через вашу текущую телефонию (SIP).', refs: ['jivo:telephony', 'jivo:telephony-plus', 'jivo:help', 'fg:fg-voice-ai'] },
-        { text: 'Больше мессенджеров. Jivo подключает Viber и Apple Messages for Business, а на jivo.ru также MAX, VK, Авито и AliExpress. В списке Fineguide их нет.', refs: ['jivo:help', 'jivo:ru-home'] },
-        { text: 'Готовые интеграции. В справке есть инструкции для Pipedrive, Битрикс24, Zoho CRM, RetailCRM и других CRM, а также для нескольких сторонних платформ чат-ботов через Bot API.', refs: ['jivo:help', 'jivo:bot-api'] },
-        { text: 'Серверы в России. Для jivo.ru персональные данные размещаются только в дата-центрах на территории России — это важно, если ваша компания обязана хранить данные в России.', refs: ['jivo:ru-security'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Почему Fineguide — аналог Jivo и ИИ-бот для него',
       items: [
@@ -313,8 +273,6 @@ export const copy = {
         label: 'Выбирайте Jivo, если…',
         items: [
           'нужны онлайн-чат, телефонные номера, IVR и обратный звонок у одного поставщика;',
-          'клиенты пишут вам в Viber, MAX, VK или на Авито;',
-          'вы обязаны хранить данные в России;',
           'вы опираетесь на готовые интеграции Jivo с CRM или его приложения для любых телефонов и компьютеров (ассистента Fineguide всё равно можно подключить внутрь Jivo).',
         ],
       },

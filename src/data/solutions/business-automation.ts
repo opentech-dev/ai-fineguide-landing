@@ -125,7 +125,7 @@ const solution: Solution = {
           },
           {
             term: 'CRM suites such as HubSpot and Salesforce',
-            desc: 'Large suites with AI agents and deep sales and marketing tools. Fineguide is a smaller AI-first platform where the same assistants answer on messaging apps and on live calls over your own phone system, and every recorded call can be scored.',
+            desc: 'Large suites with AI agents and deep sales and marketing tools. Fineguide is an AI-first platform where the same assistants answer on messaging apps and on live calls over your own phone system, and every recorded call can be scored.',
             path: '/compare/hubspot',
             label: 'Fineguide vs HubSpot',
           },
@@ -268,7 +268,7 @@ const solution: Solution = {
           'Cele mai multe firme automatizează munca cu clienții legând mai multe unelte. Acestea sunt alegerile obișnuite, descrise după ce fac, cu comparațiile complete, cu surse, la un clic distanță.',
         items: [
           { term: 'Unelte de automatizare ca Zapier și Make', desc: 'Leagă mii de aplicații și construiesc acum agenți AI, dar chatbotul, CRM-ul și telefonia rămân produse separate pe care le conectezi singur. Fineguide ține asistenții, CRM-ul, apelurile și fluxurile pe aceeași fișă și rulează n8n pentru aplicațiile pe care nu le acoperă.', path: '/compare/zapier-make', label: 'Fineguide vs Zapier și Make' },
-          { term: 'Suite CRM ca HubSpot și Salesforce', desc: 'Suite mari, cu agenți AI și unelte ample de vânzări și marketing. Fineguide este o platformă mai mică, construită pe AI, în care aceiași asistenți răspund în aplicațiile de mesagerie și la apeluri în direct prin propria ta centrală, iar fiecare apel înregistrat poate fi evaluat.', path: '/compare/hubspot', label: 'Fineguide vs HubSpot' },
+          { term: 'Suite CRM ca HubSpot și Salesforce', desc: 'Suite mari, cu agenți AI și unelte ample de vânzări și marketing. Fineguide este o platformă construită pe AI, în care aceiași asistenți răspund în aplicațiile de mesagerie și la apeluri în direct prin propria ta centrală, iar fiecare apel înregistrat poate fi evaluat.', path: '/compare/hubspot', label: 'Fineguide vs HubSpot' },
           { term: 'Un chatbot plus un CRM separat', desc: 'Un chatbot pe site sau pe WhatsApp trimite lead-urile într-un CRM printr-o integrare. În Fineguide asistentul scrie lead-ul în propriul CRM, iar echipa preia în aceeași conversație.', path: '/best/ai-chatbots-for-websites', label: 'Cei mai buni chatboți AI pentru site-uri' },
           { term: 'Toată categoria, alături', desc: 'Fineguide, HubSpot, Make, Salesforce, Zapier și Zoho CRM, fiecare cu ce spun paginile lui oficiale că face.', path: '/best/ai-business-automation-platforms', label: 'Cele mai bune platforme AI de automatizare' },
         ],
@@ -377,7 +377,7 @@ const solution: Solution = {
           'Чаще всего работу с клиентами автоматизируют, связывая несколько сервисов. Вот привычные варианты — по тому, что они делают, — а полные сравнения с источниками в одном клике.',
         items: [
           { term: 'Сервисы автоматизации: Zapier и Make', desc: 'Связывают тысячи приложений и теперь строят ИИ-агентов, но чат-бот, CRM и телефония остаются отдельными продуктами, которые вы связываете сами. В Fineguide ассистенты, CRM, звонки и сценарии работают с одной карточкой, а для остальных приложений есть n8n.', path: '/compare/zapier-make', label: 'Fineguide и Zapier с Make' },
-          { term: 'CRM-пакеты: HubSpot и Salesforce', desc: 'Большие пакеты с ИИ-агентами и широкими инструментами продаж и маркетинга. Fineguide — платформа поменьше, построенная вокруг ИИ: одни и те же ассистенты отвечают в мессенджерах и на живых звонках через вашу телефонию, и каждый записанный звонок можно оценить.', path: '/compare/hubspot', label: 'Fineguide и HubSpot' },
+          { term: 'CRM-пакеты: HubSpot и Salesforce', desc: 'Большие пакеты с ИИ-агентами и широкими инструментами продаж и маркетинга. Fineguide — платформа, построенная вокруг ИИ: одни и те же ассистенты отвечают в мессенджерах и на живых звонках через вашу телефонию, и каждый записанный звонок можно оценить.', path: '/compare/hubspot', label: 'Fineguide и HubSpot' },
           { term: 'Чат-бот плюс отдельная CRM', desc: 'Чат-бот на сайте или в WhatsApp передаёт лиды в CRM через интеграцию. В Fineguide ассистент записывает лид в собственную CRM, а команда подключается в том же диалоге.', path: '/best/ai-chatbots-for-websites', label: 'Лучшие ИИ-чат-боты для сайта' },
           { term: 'Вся категория рядом', desc: 'Fineguide, HubSpot, Make, Salesforce, Zapier и Zoho CRM — у каждого то, что о нём говорят его собственные страницы.', path: '/best/ai-business-automation-platforms', label: 'Лучшие ИИ-платформы автоматизации бизнеса' },
         ],
