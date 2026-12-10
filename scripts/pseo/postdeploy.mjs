@@ -13,7 +13,8 @@
  * 2. Keeps only the ones the live site already answers with 200 (the deploy may still be rolling out: run again later).
  * 3. IndexNow (Bing, Yandex, …) with the site's key (public/<key>.txt), in batches.
  * 4. Search Console: resubmits /sitemap-index.xml and each set's sitemap, with the service account the SEO tools use
- *    (GSC_TOOLS, default ~/.local/share/fg-launch/geo/onsite/tools/gsc.py; key in the macOS Keychain).
+ *    (GSC_TOOLS, default ~/.local/share/fg-launch/geo/onsite/tools/gsc.py; key in the macOS Keychain), run with
+ *    GSC_PYTHON or the first Python found whose `cryptography` module works (gsc.py needs it).
  * Only then does it write the state, for the addresses it pinged.
  */
 import { createHash } from 'node:crypto';
@@ -99,8 +100,17 @@ if (existsSync(join(GSC, 'gsc.py'))) {
     "    r = api('PUT', f'https://www.googleapis.com/webmasters/v3/sites/{q(SITE)}/sitemaps/{q(sm)}')",
     "    print('[postdeploy] Search Console', sm, r.get('_status', r))",
   ].join('\n');
+  // The first Python whose crypto module works (gsc.py signs the service account's token with it).
+  const python = [process.env.GSC_PYTHON, '/opt/homebrew/bin/python3.12', '/usr/bin/python3', 'python3'].filter(Boolean).find((x) => {
+    try {
+      execFileSync(/** @type {string} */ (x), ['-c', 'from cryptography.hazmat.primitives import hashes; hashes.Hash'], { stdio: 'ignore' });
+      return true;
+    } catch {
+      return false;
+    }
+  }) ?? 'python3';
   try {
-    process.stdout.write(execFileSync('python3', ['-c', py, ...maps], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }));
+    process.stdout.write(execFileSync(python, ['-c', py, ...maps], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }));
   } catch (e) {
     console.log(`[postdeploy] Search Console: ${/** @type {Error} */ (e).message.split('\n')[0]}`);
   }
