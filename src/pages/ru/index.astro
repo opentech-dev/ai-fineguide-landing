@@ -14,6 +14,8 @@ import IntegrationsRibbon from '../../components/IntegrationsRibbon.astro';
 import SecurityStrip from '../../components/SecurityStrip.astro';
 import FinalCta from '../../components/FinalCta.astro';
 import Footer from '../../components/Footer.astro';
+import FurtherReading from '../../components/FurtherReading.astro';
+import { BEST_GUIDES } from '../../data/best';
 import { getLangFromUrl, useTranslations, getLocalizedPath } from '../../i18n/utils';
 import type { Lang } from '../../i18n/utils';
 
@@ -76,6 +78,14 @@ const t = useTranslations(lang);
     <Industries t={t} />
     <IntegrationsRibbon t={t} />
     <SecurityStrip t={t} lang={lang} />
+    {/* Every software guide and the comparisons people search for most: the home page is the most-linked page, and
+        without these links Google had found the guides but never fetched them (Search Console, 2026-12-10). */}
+    <FurtherReading
+      lang={lang}
+      label={{ en: 'Software guides', ro: 'Ghiduri de software', ru: 'Обзоры программ' }[lang]}
+      guideSlugs={BEST_GUIDES.map((g) => g.slug)}
+      compares={['hubspot', 'kommo-amocrm', 'intercom', 'zendesk', 'aircall-talkdesk', 'zapier-make']}
+    />
     <FinalCta t={t} lang={lang} />
   </main>
   <Footer t={t} lang={lang} />

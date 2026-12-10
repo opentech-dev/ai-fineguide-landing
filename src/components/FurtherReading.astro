@@ -3,28 +3,41 @@
  * "Further reading" under a page: the software guide of the page's category first (/best/<slug>/ in the page's
  * language), then blog posts by path (titles come from the blog itself; a post that is not published is skipped).
  * Links from the product and solution pages are how readers, search engines and answer engines reach the guides and
- * how-to posts that already rank on page two.
+ * how-to posts that already rank on page two. Pages can also list several guides (the home page lists them all) and the
+ * /compare/ pages of their category, each named "Fineguide vs <tool>" as on the comparison pages themselves.
  */
 import { blogPosts } from '../blog';
 import { guide, bestPath } from '../data/best';
+import { COMPARE_PAGES, comparePath, pick } from '../data/compare';
 import type { Lang } from '../i18n/utils';
 
 interface Props {
   lang: Lang;
   /** Slug of a guide in src/data/best/index.ts. */
   guideSlug?: string;
+  /** More guides after the first one (src/data/best/index.ts slugs). */
+  guideSlugs?: string[];
+  /** Slugs of /compare/<slug>/ pages, listed after the guides. */
+  compares?: string[];
+  /** The list's eyebrow, when "Further reading" is not the right word for it. */
+  label?: string;
   /** Blog paths like '/blog/what-is-an-ai-crm/'. */
   posts?: string[];
   /** Render without its own section frame (inside a section that already has one). */
   bare?: boolean;
 }
 
-const { lang, guideSlug, posts = [], bare = false } = Astro.props as Props;
-const g = guideSlug ? guide(guideSlug) : undefined;
+const { lang, guideSlug, guideSlugs = [], compares = [], label, posts = [], bare = false } = Astro.props as Props;
+const guides = [...(guideSlug ? [guideSlug] : []), ...guideSlugs].map((slug) => guide(slug));
+const vs = compares.map((slug) => {
+  const p = COMPARE_PAGES.find((x) => x.slug === slug);
+  if (!p) throw new Error(`FurtherReading: no comparison "${slug}" in COMPARE_PAGES`);
+  return { href: comparePath(lang, slug), label: `Fineguide vs ${pick(p.label, lang)}` };
+});
 const all = await blogPosts();
 const reading = posts.map((p) => all.find((x) => x.path === p)).filter((x) => x !== undefined);
-const LABEL = { en: 'Further reading', ro: 'De citit mai departe', ru: 'Читать дальше' }[lang];
-const show = !!g || reading.length > 0;
+const LABEL = label ?? { en: 'Further reading', ro: 'De citit mai departe', ru: 'Читать дальше' }[lang];
+const show = guides.length > 0 || vs.length > 0 || reading.length > 0;
 ---
 
 {show && (
@@ -32,11 +45,16 @@ const show = !!g || reading.length > 0;
     <div class={bare ? '' : 'max-w-7xl mx-auto'}>
       <p class="eyebrow mb-3">{LABEL}</p>
       <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-12">
-        {g && (
+        {guides.map((g) => (
           <li class="border-t border-[var(--color-border)] py-4">
             <a href={bestPath(lang, g.slug)} class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{g.copy[lang].crumb}</a>
           </li>
-        )}
+        ))}
+        {vs.map((c) => (
+          <li class="border-t border-[var(--color-border)] py-4">
+            <a href={c.href} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{c.label}</a>
+          </li>
+        ))}
         {reading.map((r) => (
           <li class="border-t border-[var(--color-border)] py-4">
             <a href={r.path} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{r.title}</a>
