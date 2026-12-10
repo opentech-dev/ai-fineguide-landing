@@ -204,6 +204,14 @@ export const en = {
   numbers: {
     eyebrow: 'By the numbers',
     items: [
+      // Counted in the production database (read-only), 2026-12-10: conversations started in November 2026 in which a
+      // customer wrote at least one message and the business's assistant replied at least once, in workspaces that are
+      // not deleted, minus our own test workspaces (1,753 in all, 1,700 without ours), rounded down. Recount before
+      // changing the month; ro.ts and ru.ts carry the same figure.
+      {
+        figure: '1500+',
+        prose: 'conversations in November 2026 where a customer wrote to a business and its Fineguide assistant replied. Our own test workspaces are not counted.',
+      },
       {
         figure: '24/7',
         prose: 'assistants answering on every channel you have connected, nights and weekends included.',
