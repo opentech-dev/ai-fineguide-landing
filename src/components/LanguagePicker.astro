@@ -10,12 +10,14 @@
 import type { Lang } from '../i18n/utils';
 import { LANGS, LANG_NAMES, switchLangPath } from '../i18n/utils';
 import { publishedMadeLanguages } from '../i18n/published.mjs';
+import { isEnglishOnly } from '../pseo/config.mjs';
 const { lang = 'en' } = Astro.props as { lang?: Lang };
 
 const currentPath = Astro.url.pathname;
 // The blog is in one language: from a post, another language's door is its home page, not a /ro/blog/ address
 // that only redirects back.
-const onBlog = currentPath.startsWith('/blog');
+// The same for the English-only pages (src/pseo/config.mjs: the programmatic pages, their hubs, /changelog/).
+const onBlog = currentPath.startsWith('/blog') || isEnglishOnly(currentPath);
 // The 404 page is a file (404.html), not a folder, so no language has a copy of it: its doors are home pages.
 const on404 = /^\/404(\.html)?\/?$/.test(currentPath);
 const englishPath = switchLangPath(currentPath, 'en');

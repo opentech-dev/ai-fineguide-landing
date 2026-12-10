@@ -9,6 +9,7 @@
 // descriptions across URLs make Google pick one page and drop the other.
 import fs from 'node:fs';
 import path from 'node:path';
+import { isEnglishOnly } from '../src/pseo/config.mjs';
 
 const SITE = 'https://fineguide.ai';
 const TITLE_MAX = 60;
@@ -80,7 +81,8 @@ for (const file of list) {
       m[2],
     ]),
   );
-  for (const k of ['en', 'ro', 'x-default']) {
+  // The English-only pages (src/pseo/config.mjs) name English and x-default alone.
+  for (const k of isEnglishOnly(route) ? ['en', 'x-default'] : ['en', 'ro', 'x-default']) {
     if (!alts[k]) bad(route, `missing hreflang="${k}"`);
   }
   if (alts.en && alts['x-default'] && alts.en !== alts['x-default'])

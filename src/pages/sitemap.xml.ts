@@ -5,6 +5,7 @@
 // date is worse than none, and IndexNow tells Bing and Yandex when something changes.
 import type { APIRoute } from 'astro';
 import { publishedMadeLanguages } from '../i18n/published.mjs';
+import { isEnglishOnly } from '../pseo/config.mjs';
 
 const SITE = 'https://fineguide.ai';
 const files = Object.keys(import.meta.glob('./**/*.astro'));
@@ -12,8 +13,9 @@ const toPath = (file: string): string => {
   const p = file.replace(/^\.\//, '/').replace(/\.astro$/, '').replace(/(^|\/)index$/, '$1');
   return p.endsWith('/') ? p : `${p}/`;
 };
-// The blog lists itself; dynamic routes have no single address; the 404 page is not a page to find.
-const pages = files.filter((f) => !f.startsWith('./blog/') && !f.includes('[') && f !== './404.astro').map(toPath);
+// The blog lists itself; dynamic routes have no single address; the 404 page is not a page to find; the English-only
+// pages (the programmatic sets' hubs, /changelog/) are in their own sitemaps (/sitemaps/<set>.xml), with no copies.
+const pages = files.filter((f) => !f.startsWith('./blog/') && !f.includes('[') && f !== './404.astro').map(toPath).filter((p) => !isEnglishOnly(p));
 const has = new Set(pages);
 
 // The languages made from every English page after the build (src/integrations/translate-pages.mjs).

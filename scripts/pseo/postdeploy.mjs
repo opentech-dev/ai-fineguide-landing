@@ -1,0 +1,112 @@
+#!/usr/bin/env node
+// @ts-check
+/**
+ * After a deploy that publishes or changes programmatic pages (src/data/pseo) or "What's new": tells search engines.
+ *
+ *   node scripts/pseo/postdeploy.mjs            ping what is new or changed since the last run, resubmit the sitemaps
+ *   node scripts/pseo/postdeploy.mjs --dry-run  only list what it would ping
+ *   node scripts/pseo/postdeploy.mjs --all      ping every page again
+ *
+ * 1. Works out the addresses: every record that passes the quality gate (src/pseo/gate.mjs), its set's hub, /changelog/;
+ *    each with a fingerprint of what it shows (the record file; the changelog's data). New or changed since the last
+ *    run (state: ~/.local/share/fg-launch/pseo/.pinged.json, or PSEO_PING_STATE) = to ping.
+ * 2. Keeps only the ones the live site already answers with 200 (the deploy may still be rolling out: run again later).
+ * 3. IndexNow (Bing, Yandex, …) with the site's key (public/<key>.txt), in batches.
+ * 4. Search Console: resubmits /sitemap-index.xml and each set's sitemap, with the service account the SEO tools use
+ *    (GSC_TOOLS, default ~/.local/share/fg-launch/geo/onsite/tools/gsc.py; key in the macOS Keychain).
+ * Only then does it write the state, for the addresses it pinged.
+ */
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { runGate } from '../../src/pseo/load.mjs';
+import { SETS, SITE, SITEMAP_SETS } from '../../src/pseo/config.mjs';
+
+const args = process.argv.slice(2);
+const dry = args.includes('--dry-run');
+const all = args.includes('--all');
+const STATE = process.env.PSEO_PING_STATE ?? join(homedir(), '.local/share/fg-launch/pseo/.pinged.json');
+const GSC = process.env.GSC_TOOLS ?? join(homedir(), '.local/share/fg-launch/geo/onsite/tools');
+const hash = (/** @type {string} */ s) => createHash('sha1').update(s).digest('hex').slice(0, 16);
+
+// 1. The addresses and what they show.
+const { accepted } = await runGate({ refresh: 'none' });
+/** @type {Map<string, string>} */
+const now = new Map();
+for (const r of accepted) now.set(`${SITE}${r.path}`, hash(readFileSync(r.file, 'utf8')));
+for (const id of Object.keys(SETS)) {
+  const rs = accepted.filter((r) => r.set === id);
+  if (rs.length) now.set(`${SITE}${SETS[id].base}`, hash(rs.map((r) => `${r.path}${r.updated}`).join('|')));
+}
+const changelog = readFileSync('src/data/changelog.json', 'utf8');
+now.set(`${SITE}/changelog/`, hash(changelog));
+now.set(`${SITE}/changelog/rss.xml`, hash(changelog));
+
+/** @type {Record<string, string>} */
+const before = existsSync(STATE) ? JSON.parse(readFileSync(STATE, 'utf8')) : {};
+let todo = [...now].filter(([u, h]) => all || before[u] !== h).map(([u]) => u);
+console.log(`[postdeploy] ${now.size} address(es), ${todo.length} new or changed`);
+
+// 2. Live already?
+/** @param {string} u */
+const live = async (u) => {
+  try {
+    const r = await fetch(u, { method: 'GET', redirect: 'manual', headers: { 'User-Agent': 'fineguide-postdeploy' }, signal: AbortSignal.timeout(20000) });
+    r.body?.cancel().catch(() => {});
+    return r.status === 200;
+  } catch {
+    return false;
+  }
+};
+const ok = [];
+for (let i = 0; i < todo.length; i += 8) {
+  const batch = todo.slice(i, i + 8);
+  const res = await Promise.all(batch.map(live));
+  batch.forEach((u, j) => (res[j] ? ok.push(u) : console.log(`[postdeploy] not live yet: ${u}`)));
+}
+todo = ok;
+if (dry) {
+  for (const u of todo) console.log(`[postdeploy] would ping ${u}`);
+  process.exit(0);
+}
+
+// 3. IndexNow.
+const key = readdirSync('public').find((f) => /^[0-9a-f]{32}\.txt$/.test(f))?.slice(0, -4);
+if (todo.length && key) {
+  for (let i = 0; i < todo.length; i += 1000) {
+    const body = JSON.stringify({ host: 'fineguide.ai', key, keyLocation: `${SITE}/${key}.txt`, urlList: todo.slice(i, i + 1000) });
+    for (const ep of ['https://api.indexnow.org/indexnow', 'https://yandex.com/indexnow']) {
+      try {
+        const r = await fetch(ep, { method: 'POST', body, headers: { 'Content-Type': 'application/json; charset=utf-8' }, signal: AbortSignal.timeout(30000) });
+        console.log(`[postdeploy] IndexNow ${ep}: ${r.status} (${todo.slice(i, i + 1000).length} urls)`);
+      } catch (e) {
+        console.log(`[postdeploy] IndexNow ${ep}: ${/** @type {Error} */ (e).message}`);
+      }
+    }
+  }
+}
+
+// 4. Search Console: the sitemap index and each sitemap in it.
+const maps = [`${SITE}/sitemap-index.xml`, ...SITEMAP_SETS.map((s) => `${SITE}/sitemaps/${s}.xml`)];
+if (existsSync(join(GSC, 'gsc.py'))) {
+  const py = [
+    'import sys',
+    `sys.path.insert(0, ${JSON.stringify(GSC)})`,
+    'from gsc import api, q, SITE',
+    'for sm in sys.argv[1:]:',
+    "    r = api('PUT', f'https://www.googleapis.com/webmasters/v3/sites/{q(SITE)}/sitemaps/{q(sm)}')",
+    "    print('[postdeploy] Search Console', sm, r.get('_status', r))",
+  ].join('\n');
+  try {
+    process.stdout.write(execFileSync('python3', ['-c', py, ...maps], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }));
+  } catch (e) {
+    console.log(`[postdeploy] Search Console: ${/** @type {Error} */ (e).message.split('\n')[0]}`);
+  }
+} else console.log(`[postdeploy] Search Console skipped: no ${join(GSC, 'gsc.py')}`);
+
+for (const u of todo) before[u] = /** @type {string} */ (now.get(u));
+mkdirSync(dirname(STATE), { recursive: true });
+writeFileSync(STATE, `${JSON.stringify(before, null, 1)}\n`);
+console.log(`[postdeploy] done: ${todo.length} pinged; state in ${STATE}`);
