@@ -2,6 +2,7 @@
 import type { Translations, Lang } from '../i18n/utils';
 import { getLocalizedPath } from '../i18n/utils';
 import { MCP_NAV_LABEL } from '../data/mcp';
+import { pseoRecords } from '../pseo/site';
 const { t, lang = 'en' } = Astro.props as { t: Translations; lang?: Lang };
 
 // The capability pages (src/data/solutions), under their own heading so the product list stays the modules.
@@ -27,6 +28,18 @@ const extras = {
   ro: { guides: 'Ghiduri de software', facts: 'Fineguide pe scurt' },
   ru: { guides: 'Обзоры программ', facts: 'Fineguide в фактах' },
 }[lang];
+// A hub is linked once it has a page to list.
+const published = new Set((await pseoRecords()).map((r) => `/${r.path.split('/')[1]}/`));
+// The English-only pages (src/pseo/config.mjs): the programmatic sets' hubs and what's new. Linked from every
+// language's footer to the English page; left off the made-language copies (data-english-only).
+const englishOnly = {
+  en: [['/integrations/', 'Integrations'], ['/alternatives/', 'Alternatives'], ['/vs/', 'X vs Y'], ['/industries/', 'All industries'], ['/templates/', 'Templates'], ['/changelog/', 'What’s new']],
+  ro: [['/integrations/', 'Integrări (EN)'], ['/alternatives/', 'Alternative (EN)'], ['/vs/', 'X vs Y (EN)'], ['/industries/', 'Toate domeniile (EN)'], ['/templates/', 'Șabloane (EN)'], ['/changelog/', 'Noutăți (EN)']],
+  ru: [['/integrations/', 'Интеграции (EN)'], ['/alternatives/', 'Альтернативы (EN)'], ['/vs/', 'X против Y (EN)'], ['/industries/', 'Все отрасли (EN)'], ['/templates/', 'Шаблоны (EN)'], ['/changelog/', 'Что нового (EN)']],
+}[lang].filter(([href]) => ['/industries/', '/changelog/'].includes(href) || published.has(href));
+// For developers, in every language: "API" (the word stays) is the REST API's public reference that the API serves,
+// "Docs" the developer page (/docs/, English only: the REST API, webhooks, the MCP server, API keys, integrations).
+const docsLabel = { en: 'Docs', ro: 'Documentație', ru: 'Документация' }[lang];
 const legal = {
   en: { rights: '#your-rights', dataProtection: 'Data protection', cookies: 'Cookie settings' },
   ro: { rights: '#drepturile-tale', dataProtection: 'Protecția datelor', cookies: 'Setări cookie' },
@@ -98,6 +111,11 @@ const productOf = {
             <a href={getLocalizedPath('/facts', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{extras.facts}</a>
             <a href={getLocalizedPath('/compare', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.footer.compare}</a>
             <a href={getLocalizedPath('/best', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{extras.guides}</a>
+            <a href="https://fineguide.ai/api/core/docs" class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors" translate="no">API</a>
+            <a href="/docs/" hreflang="en" class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{docsLabel}</a>
+            {englishOnly.map(([href, label]) => (
+              <a href={href} hreflang="en" data-english-only class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{label}</a>
+            ))}
             <a href={getLocalizedPath('/enterprise', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.footer.enterprise}</a>
             <a href={getLocalizedPath('/partners', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.footer.partners}</a>
             <a href={getLocalizedPath('/schedule-demo', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.footer.scheduleDemo}</a>

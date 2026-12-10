@@ -1,0 +1,187 @@
+---
+/**
+ * /docs/ — for developers: the ways into a Fineguide workspace from code, each with what it does and where its
+ * reference is. Every fact is the code's (2026-12-10): the REST API's own OpenAPI reference
+ * (ai-backoffice-api, served at /api/core/docs, 356 operations on 234 paths that day), the API Keys screen
+ * (ai-backoffice-frontend locales/en/settings.json apiKeys), the assistant webhooks screen (agents-webhooks.json), the
+ * MCP server (src/data/mcp.ts, src/data/mcp-actions.json), the workflow builder and the chat widget's embed
+ * (packages/ui EmbeddableChatWidget, learning contexts). English only.
+ */
+import '../../styles/pseo.css';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
+import { useTranslations } from '../../i18n/utils';
+import { LABELS as CL } from '../../components/compare/labels';
+import { MCP_ENDPOINT, MCP_TOTAL_ACTIONS } from '../../data/mcp';
+import { pseoRecords } from '../../pseo/site';
+
+const SITE = 'https://fineguide.ai';
+const t = useTranslations('en');
+const integrations = (await pseoRecords('integrations')).length;
+const REF = `${SITE}/api/core/docs`;
+const title = 'Fineguide developer docs: REST API, webhooks, MCP';
+const description = 'Build on Fineguide: the REST API with API keys and its OpenAPI reference, assistant webhooks, assistant actions, workflow webhooks and the MCP server.';
+const faq = [
+  { q: 'Does Fineguide have a public API?', a: `Yes. The REST API answers at ${SITE}/api/core/rest/ and its full reference, generated from the code as OpenAPI, is public at ${REF}. Each call carries an organization API key in the x-api-key header.` },
+  { q: 'Where do I get an API key?', a: 'In the app, under Settings, API Keys: press New key. The key is shown once, for 30 seconds, so copy it then. A new key has full access; switch it to Read only if it should never change anything, and disable or delete it at any time.' },
+  { q: 'Can Fineguide call my server when something happens?', a: 'Yes, in three ways: assistant webhooks POST to your https address on the events you pick, a workflow can send an HTTP request as one of its steps, and an assistant action calls your API in the middle of a conversation.' },
+  { q: 'Can ChatGPT, Claude or Cursor work in my Fineguide account?', a: `Yes, through the MCP server at ${MCP_ENDPOINT}. You sign in with your Fineguide account (or use an API key), and the AI app works with your own permissions across ${MCP_TOTAL_ACTIONS} actions.` },
+];
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: title,
+    description,
+    url: `${SITE}/docs/`,
+    inLanguage: 'en',
+    dateModified: '2026-12-10',
+    publisher: { '@id': `${SITE}/#org` },
+    about: { '@type': 'SoftwareApplication', name: 'Fineguide', url: `${SITE}/`, applicationCategory: 'BusinessApplication' },
+    hasPart: [
+      { '@type': 'WebAPI', name: 'Fineguide REST API', documentation: REF, url: `${SITE}/api/core/rest/`, provider: { '@id': `${SITE}/#org` } },
+      { '@type': 'WebAPI', name: 'Fineguide MCP server', documentation: `${SITE}/mcp/`, url: MCP_ENDPOINT, provider: { '@id': `${SITE}/#org` } },
+    ],
+  },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+const h2 = 'text-3xl md:text-4xl font-semibold tracking-tight leading-tight text-balance text-[var(--color-foreground)]';
+const toc = [
+  ['rest-api', 'REST API'],
+  ['api-keys', 'API keys'],
+  ['webhooks', 'Assistant webhooks'],
+  ['actions', 'Assistant actions'],
+  ['workflows', 'Workflows and n8n'],
+  ['mcp', 'MCP server'],
+  ['widget', 'The chat widget'],
+  ['more', 'Integrations and changes'],
+];
+---
+
+<Layout title={title} description={description} lang="en" jsonLd={jsonLd} hreflang={[['en', '/docs/']]} breadcrumb={[['/docs/', 'Docs']]}>
+  <Navbar t={t} lang="en" />
+  <main id="main-content">
+    <section class="pt-36 pb-14 md:pt-44 md:pb-16 px-6">
+      <div class="max-w-7xl mx-auto">
+        <p class="eyebrow mb-5">Docs · for developers</p>
+        <h1 class="font-[var(--font-display)] text-[clamp(2.25rem,8vw,3rem)] sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.04] text-[var(--color-foreground)] text-balance">
+          Build on Fineguide<span class="text-[var(--color-primary)]">: API, webhooks and MCP</span>
+        </h1>
+        <p class="mt-8 max-w-4xl text-lg md:text-xl text-[var(--color-muted)] leading-relaxed">
+          Everything in a Fineguide workspace can be reached from code: read and write the CRM, assistants, inbox, workspace documents and Voice QA through the REST API; get a request on your server when something happens; let an assistant call your systems mid-conversation; or connect an AI app through the MCP server.
+        </p>
+        <nav aria-label="On this page" class="mt-10 flex flex-wrap gap-2">
+          {toc.map(([id, label]) => <a href={`#${id}`} class="pseo-chip rounded-full border border-[var(--color-border)] px-4 py-2 text-sm text-[var(--color-foreground)] hover:border-[var(--color-accent-soft)]">{label}</a>)}
+        </nav>
+      </div>
+    </section>
+
+    <section id="rest-api" class="scroll-mt-24 py-14 md:py-16 px-6 border-t border-[var(--color-border)]/60">
+      <div class="max-w-7xl mx-auto">
+        <h2 class={h2}>REST API</h2>
+        <div class="pseo-prose mt-7">
+          <p>The REST API answers at <code>{SITE}/api/core/rest/</code>. Every request carries an organization API key in the <code>x-api-key</code> header and works in that organization only. The reference is generated from the code as OpenAPI and is public: <a href={REF}>the REST API reference</a>, with the machine-readable file at <a href={`${REF}/openapi.json`}><code>/api/core/docs/openapi.json</code></a> for code generators and API clients.</p>
+          <p>On 10 December 2026 it held 356 operations on 234 paths. What they cover:</p>
+          <ul>
+            <li><strong>CRM</strong>: contacts, companies, deals and pipelines with their stages, deal types and won and lost reasons, tasks with their boards, statuses and types, tags, comments, custom fields, duplicates, files, invoices, email templates and saved replies.</li>
+            <li><strong>AI assistants</strong>: the assistants and their settings, their knowledge (websites, documents, questions and answers), their actions, and their conversations with the messages and the details collected in them.</li>
+            <li><strong>Inbox</strong>: threads, assignment, tags, internal notes and drafts.</li>
+            <li><strong>Workspace</strong>: folders and documents.</li>
+            <li><strong>Voice QA</strong>: departments, staff and scored calls, so call recordings can be posted in and results read out (into Power BI or any reporting tool).</li>
+          </ul>
+          <pre><code>curl https://fineguide.ai/api/core/rest/bots \
+  -H "x-api-key: $FINEGUIDE_API_KEY"</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="api-keys" class="scroll-mt-24 py-14 md:py-16 px-6 band-tint">
+      <div class="max-w-7xl mx-auto">
+        <h2 class={h2}>API keys</h2>
+        <div class="pseo-prose mt-7">
+          <p>Keys are made in the app under <strong>Settings → API Keys</strong> with <strong>New key</strong>. A key is shown once, for 30 seconds after it is created: copy it then and keep it somewhere safe. A new key has <strong>Full access</strong>; set it to <strong>Read only</strong> when it should never change anything. A key can be disabled and enabled again, or deleted, at any time, and the same key also works for the MCP server.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="webhooks" class="scroll-mt-24 py-14 md:py-16 px-6">
+      <div class="max-w-7xl mx-auto">
+        <h2 class={h2}>Assistant webhooks</h2>
+        <div class="pseo-prose mt-7">
+          <p>Each assistant has a <strong>Webhooks</strong> page: Fineguide sends a POST request to your <code>https://</code> address when one of the events you pick happens in that assistant's chats. Plain http is refused. You can name a security header; Fineguide generates its secret value and sends it with every request, so your server can check that the request came from Fineguide.</p>
+          <p>The events: <strong>Message</strong> (a new message is sent or received), <strong>Session Open</strong> (a chat starts), <strong>Session Closed</strong> (a chat ends), <strong>Ticket</strong> (a support ticket is created), <strong>Rate Message</strong> (someone rates an assistant's reply), <strong>Variable Update</strong> (a detail collected in the chat changes) and <strong>Message Delivery</strong> (a team member's reply was refused by Instagram, Messenger or another channel, or got through when sent again).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="actions" class="scroll-mt-24 py-14 md:py-16 px-6 band-tint">
+      <div class="max-w-7xl mx-auto">
+        <h2 class={h2}>Assistant actions</h2>
+        <div class="pseo-prose mt-7">
+          <p>An action lets an assistant call your own system while it talks to a customer: check an order, book a slot, look up stock. You build it by pasting a cURL command; the request can use secrets you stored once for the organization, which are only ever sent to the addresses you allow. A test panel runs the call before the assistant uses it. An n8n workflow that starts with a webhook can be imported as an action.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflows" class="scroll-mt-24 py-14 md:py-16 px-6">
+      <div class="max-w-7xl mx-auto">
+        <h2 class={h2}>Workflows and n8n</h2>
+        <div class="pseo-prose mt-7">
+          <p>The workflow builder (paid plans) can start from an <strong>incoming webhook</strong>, so any system can start a Fineguide workflow, as well as from chats, email, calls, Voice QA scores, CRM changes and schedules. Its <strong>HTTP request</strong> step calls any web address, with the same stored secrets. Tests run on sample data or a real chat or call and write nothing, and every run is kept with what each step received. For larger automations, Fineguide hosts an n8n instance for you or connects your own. More: <a href="/automations/">Automations</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="mcp" class="scroll-mt-24 py-14 md:py-16 px-6 band-tint">
+      <div class="max-w-7xl mx-auto">
+        <h2 class={h2}>MCP server</h2>
+        <div class="pseo-prose mt-7">
+          <p>ChatGPT, Claude, Cursor, VS Code and any other MCP client connect at <code>{MCP_ENDPOINT}</code> (Streamable HTTP). People sign in with their Fineguide account (OAuth 2.1), or a client sends an API key; either way the AI app works as that person, with exactly their permissions. It lists about forty tools by default, including a search and a run tool that reach all {MCP_TOTAL_ACTIONS} actions. Setup for each client and <a href="/mcp/#all-actions">every action by name</a>: <a href="/mcp/">the MCP server page</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="widget" class="scroll-mt-24 py-14 md:py-16 px-6">
+      <div class="max-w-7xl mx-auto">
+        <h2 class={h2}>The chat widget</h2>
+        <div class="pseo-prose mt-7">
+          <p>An assistant goes on a website with one script tag, copied from the assistant's install page; the same page gives a link to the chat on a page of its own and an iframe code with a size you choose.</p>
+          <pre><code>&lt;script&gt;window.FINEGUIDE_CHATBOT_ID = "your-assistant-id";&lt;/script&gt;
+&lt;script src="https://cdn.fineguide.ai/fineguide.min.js"&gt;&lt;/script&gt;</code></pre>
+          <p>One assistant can answer each of your users from that user's own knowledge context plus your shared FAQ: pass a <code>context_id</code> in the chat's address, in the widget's configuration, or from your page with a message to the widget, and the assistant searches only that context and the shared ones.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="more" class="scroll-mt-24 py-14 md:py-16 px-6 band-tint">
+      <div class="max-w-7xl mx-auto">
+        <h2 class={h2}>Integrations and changes</h2>
+        <ul class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-12">
+          {integrations > 0 && <li class="border-t border-[var(--color-border)] py-4"><a href="/integrations/" class="text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)]">Every integration, one page each</a></li>}
+          <li class="border-t border-[var(--color-border)] py-4"><a href="/changelog/" class="text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)]">What’s new (also as RSS)</a></li>
+          <li class="border-t border-[var(--color-border)] py-4"><a href={REF} class="text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)]">REST API reference (OpenAPI)</a></li>
+          <li class="border-t border-[var(--color-border)] py-4"><a href="/mcp/" class="text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)]">MCP server</a></li>
+          <li class="border-t border-[var(--color-border)] py-4"><a href="/llms.txt" class="text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)]">The whole site for language models: llms.txt</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq" class="scroll-mt-24 py-16 md:py-20 px-6">
+      <div class="max-w-7xl mx-auto">
+        <h2 class={h2}>{CL.en.faqHeading}</h2>
+        <dl class="mt-10 max-w-4xl">
+          {faq.map((f) => (
+            <div class="border-t border-[var(--color-border)] py-6">
+              <dt class="text-lg md:text-xl font-semibold text-[var(--color-foreground)]">{f.q}</dt>
+              <dd class="mt-3 text-base text-[var(--color-muted)] leading-relaxed">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+    <ClosingCta lang="en" rule heading="Get an API key in a minute" body="Start on the Free plan, no card needed, and make a key under Settings → API Keys." ctaPrimary={CL.en.ctaPrimary} ctaSecondary={CL.en.ctaSecondary} />
+  </main>
+  <Footer t={t} lang="en" />
+</Layout>

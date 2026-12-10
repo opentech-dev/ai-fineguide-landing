@@ -10,6 +10,7 @@ import { blogPosts } from '../blog';
 import { guide, bestPath } from '../data/best';
 import { COMPARE_PAGES, comparePath, pick } from '../data/compare';
 import type { Lang } from '../i18n/utils';
+import { listName, pagesLinkingTo, pseoRecords, SETS } from '../pseo/site';
 
 interface Props {
   lang: Lang;
@@ -37,7 +38,15 @@ const vs = compares.map((slug) => {
 const all = await blogPosts();
 const reading = posts.map((p) => all.find((x) => x.path === p)).filter((x) => x !== undefined);
 const LABEL = label ?? { en: 'Further reading', ro: 'De citit mai departe', ru: 'Читать дальше' }[lang];
-const show = guides.length > 0 || vs.length > 0 || reading.length > 0;
+// The programmatic pages (src/data/pseo) that name this page among their related links: its integration, industry,
+// alternatives and template pages, on the English page (they are in English only; data-english-only keeps them off the
+// made-language copies). The home page lists the hubs that have pages instead.
+const here = Astro.url.pathname;
+const back = lang === 'en' && here !== '/' ? await pagesLinkingTo(here) : [];
+const isHome = /^\/((ro|ru)\/)?$/.test(here);
+const hubSets = isHome ? [...new Set((await pseoRecords()).map((r) => r.set))] : [];
+const hubLabel = (s: string) => ({ en: `${SETS[s].label}: all pages`, ro: `${SETS[s].label} (EN)`, ru: `${SETS[s].label} (EN)` })[lang];
+const show = guides.length > 0 || vs.length > 0 || reading.length > 0 || back.length > 0 || isHome;
 ---
 
 {show && (
@@ -58,6 +67,21 @@ const show = guides.length > 0 || vs.length > 0 || reading.length > 0;
         {reading.map((r) => (
           <li class="border-t border-[var(--color-border)] py-4">
             <a href={r.path} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{r.title}</a>
+          </li>
+        ))}
+        {back.map((r) => (
+          <li class="border-t border-[var(--color-border)] py-4" data-english-only>
+            <a href={r.path} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{listName(r)}</a>
+          </li>
+        ))}
+        {isHome && (
+          <li class="border-t border-[var(--color-border)] py-4" data-english-only>
+            <a href="/changelog/" hreflang="en" class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{{ en: 'What’s new in Fineguide', ro: 'Ce e nou în Fineguide (EN)', ru: 'Что нового в Fineguide (EN)' }[lang]}</a>
+          </li>
+        )}
+        {hubSets.map((s) => (
+          <li class="border-t border-[var(--color-border)] py-4" data-english-only>
+            <a href={SETS[s].base} hreflang="en" class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{hubLabel(s)}</a>
           </li>
         ))}
       </ul>
