@@ -1,0 +1,103 @@
+{
+ "set": "mcp-tools",
+ "slug": "voice-qa-staff",
+ "lang": "en",
+ "category": "Voice QA (call scoring)",
+ "title": "Voice QA staff scores over MCP: coaching data for AI apps",
+ "description": "The 4 read-only MCP actions for Fineguide Voice QA staff: each person's calls and average score, their figures for a period, and day-by-day history.",
+ "h1": "Staff call scores and their history, read by an AI app",
+ "target_phrase": "agent call quality scores mcp",
+ "answer": "Four read-only actions cover the staff whose calls Voice QA scores. An AI app can list staff with their calls, average score and department, read one person's figures for a period, follow their score, minutes or number of calls day by day (optionally for one rule category), and list deleted staff.",
+ "takeaways": [
+  "All four actions only read.",
+  "The history action follows score, minutes or calls per day over any period.",
+  "History can narrow to one rule category, such as greeting or closing.",
+  "Staff lists sort by rate, average score, calls, creation date or department."
+ ],
+ "examples": [
+  {
+   "ask": "Who has the lowest average score this month?",
+   "does": "voiceqa_list_staff sorted by average score ascending returns staff with their calls and average, and the app names the bottom three."
+  },
+  {
+   "ask": "How has Ana's score changed since the training on the 1st?",
+   "does": "voiceqa_get_staff_history for Ana with metric score from before the 1st to today returns the score day by day, and the app compares before and after."
+  },
+  {
+   "ask": "How many minutes did Victor spend on calls last week?",
+   "does": "voiceqa_get_staff_history with metric minutes for last week sums them up."
+  },
+  {
+   "ask": "Show Ana's figures for November",
+   "does": "voiceqa_get_staff_member with November's start and end dates returns her figures for that month."
+  },
+  {
+   "ask": "Is the closing score improving for the support team?",
+   "does": "The app reads each support staff member's history for the closing category and compares the trend."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Staff in Voice QA",
+   "md": "In Voice QA, staff are the people on your side of the scored calls: sales reps, support agents, receptionists. Each has their calls, an average score and a department. These four actions read those figures; none of them changes a person or a score.\n\nThe point of reading them through an AI app is coaching. Numbers on a dashboard show who is behind; an assistant that can read a person's history and their worst calls can also say what to work on and whether last month's training made a difference."
+  },
+  {
+   "h2": "Listing staff",
+   "md": "`voiceqa_list_staff` lists the staff whose calls are scored, with each one's calls, average score and department. It narrows by a keyword or department and sorts by rate, average score, number of calls, creation date or department. `voiceqa_list_deleted_staff` lists staff members who were deleted, which keeps older reports explainable when someone has left."
+  },
+  {
+   "h2": "One person's figures and history",
+   "md": "`voiceqa_get_staff_member` returns one staff member's figures, for a period when one is given. `voiceqa_get_staff_history` returns their score, minutes or number of calls day by day over a period, and can narrow to one rule category. That last option is what makes the history useful for coaching: an overall score hides that a person greets callers perfectly and never confirms next steps; the category history shows it."
+  },
+  {
+   "h2": "A coaching session with an AI app",
+   "md": "A team lead might ask: \"For each person in support, show their score trend over the last 60 days, and for the two who dropped most, find three of their lowest calls and summarise what the rules flagged.\" The app reads the staff list for the department, the history for each person, picks the two with the biggest drop, lists their lowest-scoring calls, and reads each call's rule results. The answer is a short brief per person, with the calls to listen to. Every figure in it comes from Voice QA as it stands at that moment."
+  },
+  {
+   "h2": "Using the numbers fairly",
+   "md": "Scores are a starting point for a conversation, not a verdict. A drop can come from a new product, a difficult week of callers or a rule that was changed. Reading the department's rules and the calls themselves alongside the numbers keeps coaching about what happened on the calls. Because these actions follow the person's own permissions, a team lead sees the staff their role covers in Voice QA, as in the app."
+  },
+  {
+   "h2": "Periods and what they mean",
+   "md": "All three figure actions take a start and an end day. The member's figures for a period answer \"how did Ana do in November\"; the history over the same period answers \"and how did it move day by day\". Choosing the metric matters: score is quality, minutes is workload, calls is volume. A person whose score fell in a week when their minutes doubled tells a different story from one whose score fell on a quiet week, and an app that reads both can say which it is."
+  },
+  {
+   "h2": "Connecting staff to the rest of the team",
+   "md": "Voice QA staff are the people on the calls, which is not always the same list as the organization's members who sign in to Fineguide. The team actions list members and their access; the staff actions list who is scored. When a coaching task should go to a person's lead, the app reads the department (from this group or the departments group), finds the lead among the organization's members, and creates the task with the CRM actions."
+  },
+  {
+   "h2": "Questions the history answers well",
+   "md": "Did the new script help? Compare the history of the relevant rule category in the weeks before and after it was introduced. Is someone overloaded? Read minutes per day across the team. Who should mentor whom? Find the people with consistently high scores in the category where a colleague struggles. Each is a handful of read calls and a comparison the app writes out in plain words."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI compare staff members?",
+   "a": "Yes: it reads each person's figures and history and compares them; the list sorts staff by average score."
+  },
+  {
+   "q": "Can it show a score trend for one skill?",
+   "a": "Yes: the history action narrows to one rule category."
+  },
+  {
+   "q": "Does it see people who left?",
+   "a": "voiceqa_list_deleted_staff lists deleted staff members."
+  },
+  {
+   "q": "Can it change a staff member's score?",
+   "a": "No. These actions only read."
+  }
+ ],
+ "related": [
+  "/mcp/tools/call-scores/",
+  "/mcp/tools/voice-qa-departments/",
+  "/mcp/tools/voice-qa-staff/voiceqa-get-staff-history/",
+  "/mcp/tools/team/",
+  "/voice-qa/",
+  "/call-center/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts voiceqa_list_staff, voiceqa_get_staff_member, voiceqa_get_staff_history, voiceqa_list_deleted_staff"
+ ],
+ "updated": "2026-12-10"
+}

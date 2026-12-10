@@ -1,0 +1,80 @@
+{
+ "set": "mcp-tools",
+ "slug": "crm-overview/crm-get-deal-forecast",
+ "action": "crm_get_deal_forecast",
+ "lang": "en",
+ "category": "CRM",
+ "title": "crm_get_deal_forecast: weighted forecast and funnel over MCP",
+ "description": "crm_get_deal_forecast returns Fineguide's deal reports to an AI app: open value, weighted forecast, won and lost, funnel by stage, speed and top closers.",
+ "h1": "crm_get_deal_forecast: the deal reports an AI app can read",
+ "target_phrase": "weighted sales forecast api",
+ "answer": "crm_get_deal_forecast returns the deal reports: the open pipeline value and its weighted forecast, deals won and lost in a period, the funnel by stage, how fast deals move between stages, and who closed most. It narrows to one pipeline, one owner and a period. Archived deals count, deleted ones do not, and values are added as stored, whatever their currency.",
+ "takeaways": [
+  "Weighted forecast counts each open deal by its probability.",
+  "The period applies to the won and lost figures.",
+  "Speed by stage shows where deals wait longest.",
+  "Read-only; found through action search on a default connection."
+ ],
+ "examples": [
+  {
+   "ask": "What is the weighted forecast for the next quarter?",
+   "does": "The app reads the report for the main pipeline and reports the open value and the weighted forecast, then lists the largest open deals behind it."
+  },
+  {
+   "ask": "Where do our deals get stuck?",
+   "does": "The speed figures show how long deals spend in each stage, and the app names the slowest stage."
+  },
+  {
+   "ask": "Who closed the most in November?",
+   "does": "With November's dates, the report's top closers answer it, ranked."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "A report rather than a list",
+   "md": "Most deal actions return deals. This one returns conclusions about them, worked out by Fineguide from every deal in scope: totals, a forecast, a funnel, speeds and a leaderboard. An AI app uses it when the question is about the shape of the pipeline rather than any one deal, and then reads individual deals only to explain a number.\n\nIt is not one of the actions listed by default, so an app finds it with the action search (\"deal forecast\", \"sales report\") and runs it through the run tool, or lists it directly on a connection set to list every action."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`pipelineId` limits the report to one pipeline. Mixing pipelines whose stages mean different things (first sales and renewals, say) blurs the funnel, so naming one is usually better. `ownerId` limits it to one person's deals, by user id. `from` and `to` set the period for the won and lost figures; the open value and forecast describe the deals open now."
+  },
+  {
+   "h2": "Reading the figures correctly",
+   "md": "The weighted forecast multiplies each open deal's value by its probability and adds them up: a deal of 10,000 at 30% adds 3,000. A new deal takes its stage's probability unless one is given, so a pipeline whose stages carry sensible probabilities gives a forecast worth planning with.\n\nArchived deals count in the report, because archiving only tidies the board; an open deal archived still sits in the pipeline until closed. Deleted deals in the trash do not count. Values are added as stored, whatever their currency, so with several currencies the totals mix them; the deal list shows each deal's currency for a split by hand."
+  },
+  {
+   "h2": "Turning the report into decisions",
+   "md": "Funnel and speed together tell a story: many deals entering a stage, few leaving, and a long average stay mean that stage needs attention, perhaps a missing step or an unclear handover. The won and lost figures for the period, set against the lost reasons on those deals, show why. An app can assemble that from this report and a filtered deal list in a few calls and write it up as a one-page review."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does the forecast convert currencies?",
+   "a": "No. Values are added as stored; read the deal list for each deal's currency."
+  },
+  {
+   "q": "Do archived deals count?",
+   "a": "Yes. Deleted deals do not."
+  },
+  {
+   "q": "How is the weighted forecast calculated?",
+   "a": "Each open deal's value times its probability, added up."
+  },
+  {
+   "q": "Can it report on one salesperson?",
+   "a": "Yes, with their user id as ownerId."
+  }
+ ],
+ "related": [
+  "/mcp/tools/crm-overview/",
+  "/mcp/tools/crm-overview/crm-get-dashboard/",
+  "/mcp/tools/pipelines/",
+  "/mcp/tools/deals/",
+  "/crm/",
+  "/integrations/claude/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_get_deal_forecast"
+ ],
+ "updated": "2026-12-10"
+}

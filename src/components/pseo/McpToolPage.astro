@@ -1,0 +1,360 @@
+---
+/**
+ * One MCP tools page (src/data/pseo/mcp-tools/, src/pseo/mcp-tools/): a group of the MCP server's actions
+ * (/mcp/tools/<group>/) or one action (/mcp/tools/<group>/<action>/). The record's own words (short answer, takeaways,
+ * example requests, sections, questions) framed by what the server itself says: every action with what it does,
+ * whether it reads or changes, its inputs, the permission it needs, and its calls, success rate and median time over the
+ * last 30 days from the API's daily snapshot. English only, like the other programmatic pages.
+ */
+import '../../styles/pseo.css';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import ClosingCta from '../ClosingCta.astro';
+import { useTranslations } from '../../i18n/utils';
+import { LABELS as CL } from '../compare/labels';
+import { SITE, listName, longDate, md, pageLabel } from '../../pseo/site';
+import {
+  ACTIONS, BASE, CORE, GROUP_INFO, KIND_LABEL, MODULE_LABEL, TOTAL_ACTIONS, actionPages, actionPath, actionsOf, callsText, day, groupLabel,
+  groupPath, isActionPage, medianText, statOf, successText, usage, verbOf, windowText, type Action, type McpRecord,
+} from '../../pseo/mcp-tools/data';
+
+interface Props {
+  record: McpRecord;
+}
+const { record: r } = Astro.props as Props;
+const t = useTranslations('en');
+const L = CL.en;
+const u = await usage();
+const isAction = isActionPage(r);
+const group = r.slug.split('/')[0];
+const own: Action | undefined = isAction ? ACTIONS[r.action!] : undefined;
+const listed: Action[] = isAction ? [own!] : actionsOf(group);
+const url = `${SITE}${r.path}`;
+const mdUrl = `${SITE}${r.path}index.md`;
+const pages = await actionPages();
+const pageFor = new Map(pages.map((p) => [p.action!, p]));
+const siblings = pages.filter((p) => p.slug.startsWith(`${group}/`) && p.path !== r.path);
+
+const trail: Array<[string, string]> = [['/mcp/', 'MCP server'], [BASE, 'MCP tools']];
+if (isAction) trail.push([groupPath(group), groupLabel(group)]);
+trail.push([r.path, listName(r)]);
+
+const stat = isAction ? statOf(u, 'action', own!.name) : statOf(u, 'group', group);
+const groupStat = statOf(u, 'group', group);
+const reads = listed.filter((a) => a.kind === 'read').length;
+const changes = listed.length - reads;
+const modules = [...new Set(listed.map((a) => a.module).filter((m): m is string => !!m))];
+
+const sections = await Promise.all(r.sections.map(async (s, i) => ({ h2: s.h2, id: `s-${i + 1}`, html: await md(s.md) })));
+const related = await Promise.all(r.related.map(async (path) => ({ path, label: await pageLabel(path) })));
+const inputType = (i: Action['inputs'][number]) => `${i.type}${i.values?.length ? `: ${i.values.join(', ')}` : ''}${i.min !== undefined || i.max !== undefined ? ` (${i.min ?? '…'} to ${i.max ?? '…'})` : ''}`;
+const anchorOf = (a: Action) => `action-${a.name}`;
+// A long tool name may wrap after an underscore, never inside a word.
+const wrapName = (n: string) => n.replace(/_/g, '_<wbr>');
+
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: r.title,
+    description: r.description,
+    url,
+    inLanguage: 'en',
+    datePublished: r.updated,
+    dateModified: u.day && u.day > r.updated ? u.day : r.updated,
+    author: { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Fineguide.AI', url: `${SITE}/` },
+    publisher: { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Fineguide.AI', logo: { '@type': 'ImageObject', url: `${SITE}/images/fineguide-mark-512.png` } },
+    image: `${SITE}/images/og/pseo-mcp-tools.png`,
+    mainEntityOfPage: url,
+    about: { '@id': `${SITE}/#app` },
+    keywords: r.target_phrase,
+    proficiencyLevel: 'Beginner',
+    dependencies: 'A Fineguide account and an AI app that connects to remote MCP servers',
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    '@id': `${SITE}/#app`,
+    name: 'Fineguide',
+    url: `${SITE}/`,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    publisher: { '@id': `${SITE}/#org` },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', description: 'Free plan', url: `${SITE}/pricing/` },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'en',
+    mainEntity: r.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+
+const h2 = 'text-3xl md:text-4xl font-semibold tracking-tight leading-tight text-balance text-[var(--color-foreground)]';
+const kindClass = (k: Action['kind']) => (k === 'read' ? 'text-[var(--color-muted)]' : k === 'destructive' ? 'text-[#b42318] font-semibold' : 'text-[var(--color-primary)] font-semibold');
+---
+
+<Layout
+  title={r.title}
+  description={r.description}
+  lang="en"
+  ogImage="/images/og/pseo-mcp-tools.png"
+  jsonLd={jsonLd}
+  hreflang={[['en', r.path]]}
+  breadcrumb={trail}
+  alternates={[{ type: 'text/markdown', href: mdUrl, title: `${r.title} (Markdown)` }]}
+>
+  <Navbar t={t} lang="en" />
+
+  <main id="main-content" data-mcp-usage-day={u.day ?? ''}>
+    <section class="pt-36 pb-12 md:pt-44 md:pb-14 px-6">
+      <div class="max-w-7xl mx-auto">
+        <p class="eyebrow mb-5">
+          <a href={BASE} class="hover:underline">MCP tools</a>
+          <span aria-hidden="true"> · </span>
+          {isAction ? <a href={groupPath(group)} class="hover:underline">{groupLabel(group)}</a> : GROUP_INFO[group]?.area}
+          <span aria-hidden="true"> · </span>
+          Updated <time datetime={r.updated}>{longDate(r.updated)}</time>
+        </p>
+        <h1 class="font-[var(--font-display)] text-[clamp(2.1rem,7vw,2.75rem)] sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.06] text-[var(--color-foreground)] text-balance max-w-5xl" set:html={wrapName(r.h1.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'))} />
+        {isAction && <p class="mt-5 font-mono text-base md:text-lg text-[var(--color-primary)]" set:html={wrapName(own!.name)} />}
+        <div class="mt-10 max-w-4xl rounded-xl border border-[var(--color-border)] band-tint px-6 py-6 md:px-8 md:py-7">
+          <p class="eyebrow mb-3">{L.shortAnswer}</p>
+          <p class="text-lg md:text-xl text-[var(--color-foreground)] leading-relaxed text-pretty">{r.answer}</p>
+        </div>
+        <ul class="mt-8 max-w-4xl space-y-3">
+          {r.takeaways.map((k) => (
+            <li class="flex gap-3 text-base md:text-lg text-[var(--color-foreground)] leading-relaxed">
+              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" aria-hidden="true"></span>
+              <span>{k}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section id="numbers" class="scroll-mt-24 py-12 md:py-14 px-6 band-tint">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{isAction ? 'How often it is used' : 'How often these actions are used'}</h2>
+        <dl class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl">
+          <div class="rounded-xl border border-[var(--color-border)] bg-white px-5 py-5">
+            <dt class="text-sm text-[var(--color-muted)]">Calls, last 30 days</dt>
+            <dd class="mt-2 text-2xl font-semibold text-[var(--color-foreground)]">{u.day ? callsText(stat) : 'collecting'}</dd>
+          </div>
+          <div class="rounded-xl border border-[var(--color-border)] bg-white px-5 py-5">
+            <dt class="text-sm text-[var(--color-muted)]">Carried out successfully</dt>
+            <dd class="mt-2 text-2xl font-semibold text-[var(--color-foreground)]">{successText(stat)}</dd>
+          </div>
+          <div class="rounded-xl border border-[var(--color-border)] bg-white px-5 py-5">
+            <dt class="text-sm text-[var(--color-muted)]">Median response time</dt>
+            <dd class="mt-2 text-2xl font-semibold text-[var(--color-foreground)]">{medianText(stat)}</dd>
+          </div>
+        </dl>
+        <p class="mt-6 max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed">
+          {u.day ? <>Numbers updated <time datetime={u.day}>{day(u.day)}</time>. </> : <>Numbers being collected. </>}
+          {windowText(u)} Totals across every Fineguide customer, our own and test accounts left out; a count under 10 shows as “fewer than 10” with no rate or time.
+          {isAction && <> The whole group, {groupLabel(group).toLowerCase()}: {callsText(groupStat)} calls.</>} <a href="#about-numbers" class="underline underline-offset-4">How these are counted</a>
+        </p>
+      </div>
+    </section>
+
+    {!isAction && (
+      <section id="actions" class="scroll-mt-24 py-14 md:py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+          <h2 class={h2}>The {listed.length} actions</h2>
+          <p class="mt-5 max-w-4xl text-base md:text-lg text-[var(--color-muted)] leading-relaxed">
+            {reads} {reads === 1 ? 'only reads' : 'only read'}, {changes} {changes === 1 ? 'changes' : 'change'} something. {modules.length > 0 && <>A person needs their role’s permission in the {modules.map((m) => MODULE_LABEL[m] ?? m).join(' and ')} module{modules.length > 1 ? 's' : ''} to use them.</>} Each name is the tool name an AI app sees.
+          </p>
+          <div class="mt-8 -mx-6 px-6 overflow-x-auto">
+            <table class="w-full md:min-w-[56rem] text-left border-collapse">
+              <caption class="sr-only">The actions of {groupLabel(group)}, with what each does and its numbers over the last 30 days</caption>
+              <thead>
+                <tr class="border-b border-[var(--color-border)]">
+                  <th scope="col" class="pb-3 pr-5 text-sm font-semibold text-[var(--color-muted)]">Action</th>
+                  <th scope="col" class="pb-3 pr-5 text-sm font-semibold text-[var(--color-muted)]">What it does</th>
+                  <th scope="col" class="pb-3 pr-5 text-sm font-semibold text-[var(--color-muted)]">Effect</th>
+                  <th scope="col" class="pb-3 pr-5 text-sm font-semibold text-[var(--color-muted)] whitespace-nowrap">Calls (30 d)</th>
+                  <th scope="col" class="pb-3 pr-5 text-sm font-semibold text-[var(--color-muted)]">Success</th>
+                  <th scope="col" class="pb-3 text-sm font-semibold text-[var(--color-muted)]">Median</th>
+                </tr>
+              </thead>
+              <tbody>
+                {listed.map((a) => {
+                  const s = statOf(u, 'action', a.name);
+                  const page = pageFor.get(a.name);
+                  return (
+                    <tr class="border-b border-[var(--color-border)] align-top">
+                      <th scope="row" class="py-4 pr-5 font-mono text-sm font-semibold text-[var(--color-foreground)] min-w-[12rem]">
+                        <a href={page ? page.path : `#${anchorOf(a)}`} class="hover:text-[var(--color-primary)] underline decoration-[var(--color-border)] underline-offset-4" set:html={wrapName(a.name)} />
+                      </th>
+                      <td class="py-4 pr-5 text-sm leading-relaxed text-[var(--color-foreground)] min-w-[18rem]">{a.description}</td>
+                      <td class={`py-4 pr-5 text-sm whitespace-nowrap ${kindClass(a.kind)}`}>{KIND_LABEL[a.kind]}</td>
+                      <td class="py-4 pr-5 text-sm whitespace-nowrap tabular-nums">{u.day ? callsText(s) : '—'}</td>
+                      <td class="py-4 pr-5 text-sm whitespace-nowrap tabular-nums">{successText(s)}</td>
+                      <td class="py-4 text-sm whitespace-nowrap tabular-nums">{medianText(s)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    )}
+
+    {isAction && (
+      <section id="at-a-glance" class="scroll-mt-24 py-14 md:py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+          <h2 class={h2}>At a glance</h2>
+          <dl class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-12 max-w-5xl">
+            <div class="border-t border-[var(--color-border)] py-4"><dt class="text-sm text-[var(--color-muted)]">Tool name</dt><dd class="mt-1 font-mono text-base break-all">{own!.name}</dd></div>
+            <div class="border-t border-[var(--color-border)] py-4"><dt class="text-sm text-[var(--color-muted)]">What it does</dt><dd class="mt-1 text-base">{own!.description}</dd></div>
+            <div class="border-t border-[var(--color-border)] py-4"><dt class="text-sm text-[var(--color-muted)]">Effect</dt><dd class={`mt-1 text-base ${kindClass(own!.kind)}`}>{KIND_LABEL[own!.kind]}{own!.kind === 'read' ? ': available on a read-only connection' : ': not offered on a read-only connection'}</dd></div>
+            <div class="border-t border-[var(--color-border)] py-4"><dt class="text-sm text-[var(--color-muted)]">Permission it needs</dt><dd class="mt-1 text-base">{own!.module ? `${MODULE_LABEL[own!.module] ?? own!.module}: ${verbOf(own!)}` : own!.builtIn ? 'None of its own: every connection has it' : 'Only a signed-in member of the organization'}</dd></div>
+            <div class="border-t border-[var(--color-border)] py-4"><dt class="text-sm text-[var(--color-muted)]">How an AI app finds it</dt><dd class="mt-1 text-base">{own!.builtIn ? 'Always listed' : CORE.includes(own!.name) ? 'Listed as a tool of its own on every connection' : 'Through fineguide_search_actions, then run with fineguide_run_action (or listed directly with ?tools=all)'}</dd></div>
+            <div class="border-t border-[var(--color-border)] py-4"><dt class="text-sm text-[var(--color-muted)]">Part of</dt><dd class="mt-1 text-base"><a href={groupPath(group)} class="text-[var(--color-primary)] underline underline-offset-4">{groupLabel(group)}</a>, {actionsOf(group).length} actions</dd></div>
+          </dl>
+        </div>
+      </section>
+    )}
+
+    <section id="examples" class="scroll-mt-24 py-14 md:py-16 px-6 band-tint">
+      <div class="max-w-7xl mx-auto">
+        <h2 class={h2}>What people ask their AI app</h2>
+        <p class="mt-5 max-w-4xl text-base md:text-lg text-[var(--color-muted)] leading-relaxed">Typed in ChatGPT, Claude, Cursor or another app connected to Fineguide, and what happens next.</p>
+        <ol class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          {r.examples.map((e) => (
+            <li class="rounded-xl border border-[var(--color-border)] bg-white px-6 py-5">
+              <p class="text-lg font-semibold text-[var(--color-foreground)] leading-snug">“{e.ask}”</p>
+              <p class="mt-3 text-base text-[var(--color-muted)] leading-relaxed">{e.does}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    {sections.map((s) => (
+      <section id={s.id} class="scroll-mt-24 py-14 md:py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+          <h2 class={h2}>{s.h2}</h2>
+          <div class="pseo-prose mt-7" set:html={s.html} />
+        </div>
+      </section>
+    ))}
+
+    <section id="inputs" class="scroll-mt-24 py-14 md:py-16 px-6 border-t border-[var(--color-border)]/60">
+      <div class="max-w-7xl mx-auto">
+        <h2 class={h2}>{isAction ? 'Its inputs' : 'Each action’s inputs'}</h2>
+        <p class="mt-5 max-w-4xl text-base text-[var(--color-muted)] leading-relaxed">As the server describes them to the AI app. The app fills them in from what you ask; ids come from the list and search actions, never guessed. The organization is the connection’s own and is never an input.</p>
+        {listed.map((a) => (
+          <div id={anchorOf(a)} class="scroll-mt-24 mt-10 max-w-5xl">
+            <h3 class="font-mono text-lg font-semibold text-[var(--color-foreground)]">{pageFor.get(a.name) && !isAction ? <a href={pageFor.get(a.name)!.path} class="underline decoration-[var(--color-border)] underline-offset-4 hover:text-[var(--color-primary)]" set:html={wrapName(a.name)} /> : <span set:html={wrapName(a.name)} />}</h3>
+            <p class="mt-2 text-base text-[var(--color-foreground)] leading-relaxed">{a.description} <span class={`text-sm ${kindClass(a.kind)}`}>({KIND_LABEL[a.kind].toLowerCase()}{a.module ? `; needs ${MODULE_LABEL[a.module] ?? a.module} ${verbOf(a)}` : ''})</span></p>
+            {a.inputs.length ? (
+              <div class="mt-4 -mx-6 px-6 overflow-x-auto">
+                <table class="w-full md:min-w-[44rem] text-left border-collapse text-sm">
+                  <thead>
+                    <tr class="border-b border-[var(--color-border)]">
+                      <th scope="col" class="pb-2 pr-5 font-semibold text-[var(--color-muted)]">Input</th>
+                      <th scope="col" class="pb-2 pr-5 font-semibold text-[var(--color-muted)]">Type</th>
+                      <th scope="col" class="pb-2 pr-5 font-semibold text-[var(--color-muted)]">Required</th>
+                      <th scope="col" class="pb-2 font-semibold text-[var(--color-muted)]">Meaning</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {a.inputs.map((i) => (
+                      <tr class="border-b border-[var(--color-border)] align-top">
+                        <th scope="row" class="py-2.5 pr-5 font-mono font-medium text-[var(--color-foreground)]">{i.name}</th>
+                        <td class="py-2.5 pr-5 text-[var(--color-muted)] min-w-[7rem]">{inputType(i)}</td>
+                        <td class="py-2.5 pr-5">{i.required ? 'yes' : 'no'}</td>
+                        <td class="py-2.5 text-[var(--color-foreground)] leading-relaxed min-w-[16rem]">{i.description || '—'}{i.default !== undefined && <span class="text-[var(--color-muted)]"> Default: {String(i.default)}.</span>}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p class="mt-3 text-sm text-[var(--color-muted)]">No inputs: it answers for the connection’s organization and person.</p>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="permissions" class="scroll-mt-24 py-14 md:py-16 px-6 band-tint">
+      <div class="max-w-7xl mx-auto">
+        <h2 class={h2}>Who can do what</h2>
+        <div class="pseo-prose mt-7">
+          <ul>
+            <li><strong>You sign in and choose.</strong> Connecting an app opens Fineguide’s own page, “&lt;app&gt; wants to connect to Fineguide”, where you pick the organization and leave <strong>Allow changes</strong> on or switch it off. Off, the connection only reads: {isAction ? (own!.kind === 'read' ? 'this action stays available.' : 'this action is not offered at all.') : `here, ${reads} of the ${listed.length} actions stay available.`}</li>
+            <li><strong>It acts as you.</strong> Every call runs with your own role and permissions in that organization, and your plan. {modules.length > 0 ? <>These actions need the {modules.map((m) => MODULE_LABEL[m] ?? m).join(' and ')} module: reading needs “read”, creating and changing “write”, removing “delete”.</> : <>These actions need no module permission of their own.</>} What your role does not allow, the app cannot do either.</li>
+            <li><strong>Only your organization.</strong> The organization is the connection’s own, never an input, so an app cannot reach another workspace’s records.</li>
+            <li><strong>Secrets stay out of the chat.</strong> Passwords, API keys and other secrets are entered on their Fineguide page, never through the AI app.</li>
+            <li><strong>Limits and leaving.</strong> A connection makes up to 120 calls a minute. You can disconnect any app at any time in Settings → AI connectors.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="scroll-mt-24 py-16 md:py-20 px-6">
+      <div class="max-w-7xl mx-auto">
+        <h2 class={h2}>{L.faqHeading}</h2>
+        <dl class="mt-10 max-w-4xl">
+          {r.faq.map((f) => (
+            <div class="border-t border-[var(--color-border)] py-6">
+              <dt class="text-lg md:text-xl font-semibold text-[var(--color-foreground)]">{f.q}</dt>
+              <dd class="mt-3 text-base text-[var(--color-muted)] leading-relaxed">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section id="about-numbers" class="scroll-mt-24 py-12 md:py-14 px-6 border-t border-[var(--color-border)]/60">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">How the numbers are counted</h2>
+        <p class="mt-5 max-w-4xl text-base text-[var(--color-muted)] leading-relaxed">
+          {u.scope || 'Calls to Fineguide’s MCP server from connected AI apps and from the AI agent built into the Fineguide app, across every customer, our own and test accounts left out, rounded, with a count under 10 published only as “fewer than 10”.'} The server keeps, for each call, only which action ran, how long it took and how it ended: never what it was asked or what it answered. The numbers are worked out again every night. All of them, for every action: <a href={`${BASE}usage.json`} class="underline underline-offset-4">{`${BASE}usage.json`}</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-20 px-6 border-t border-[var(--color-border)]/60">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{L.keepReading}</h2>
+        <ul class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-12">
+          {isAction && (
+            <li class="border-t border-[var(--color-border)] py-4">
+              <a href={groupPath(group)} class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">All {actionsOf(group).length} actions: {groupLabel(group)}</a>
+            </li>
+          )}
+          {siblings.map((p) => (
+            <li class="border-t border-[var(--color-border)] py-4">
+              <a href={p.path} class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{listName(p)}</a>
+            </li>
+          ))}
+          {related.map((x) => (
+            <li class="border-t border-[var(--color-border)] py-4">
+              <a href={x.path} class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{x.label}</a>
+            </li>
+          ))}
+          <li class="border-t border-[var(--color-border)] py-4">
+            <a href={BASE} class="text-lg font-semibold text-[var(--color-primary)] hover:underline">All {TOTAL_ACTIONS} MCP actions, by area</a>
+          </li>
+          <li class="border-t border-[var(--color-border)] py-4">
+            <a href="/mcp/" class="text-lg font-semibold text-[var(--color-primary)] hover:underline">Connect an AI app to Fineguide</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <p class="px-6 pb-4 max-w-7xl mx-auto text-sm text-[var(--color-muted)]">
+      This page as Markdown: <a href={`${r.path}index.md`} class="underline underline-offset-4" type="text/markdown">{`${r.path}index.md`}</a>
+    </p>
+
+    <ClosingCta lang="en" rule heading="Connect your AI app to Fineguide" body="Start on the Free plan, no card needed, add https://fineguide.ai/api/core/mcp to ChatGPT, Claude or Cursor, and ask it to work in your workspace." ctaPrimary={L.ctaPrimary} ctaSecondary={L.ctaSecondary} />
+  </main>
+
+  <Footer t={t} lang="en" />
+</Layout>

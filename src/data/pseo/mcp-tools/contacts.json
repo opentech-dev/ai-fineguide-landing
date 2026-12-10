@@ -1,0 +1,100 @@
+{
+ "set": "mcp-tools",
+ "slug": "contacts",
+ "lang": "en",
+ "category": "CRM",
+ "title": "Contacts MCP tools: CRM contacts from ChatGPT or Claude",
+ "description": "The 18 MCP actions for Fineguide CRM contacts: find, create, update, link to companies, record chat handles, follow imports and use the trash.",
+ "h1": "Contacts in Fineguide, from ChatGPT, Claude or Cursor",
+ "target_phrase": "crm contacts mcp server",
+ "answer": "Fineguide's MCP server has 18 actions for contacts. An AI app you connect can search and count contacts, read one with its deals and timeline, create and update contacts (an email that already exists updates that contact instead of making a twin), link them to companies, record their WhatsApp, Telegram, Instagram or Facebook account, follow file imports, and move contacts to the trash and back.",
+ "takeaways": [
+  "7 of the 18 contact actions only read; the other 11 change records and are left out of a read-only connection.",
+  "Creating a contact with an email the CRM already has updates the existing contact, so an AI app does not make duplicates by email.",
+  "The search filters cover tags, company, created dates, whether a phone or email is on file, and your own custom fields.",
+  "Deleting moves contacts to the trash; crm_restore_contact brings one back with its history."
+ ],
+ "examples": [
+  {
+   "ask": "Find everyone tagged VIP who has no phone number yet",
+   "does": "The app runs crm_list_tags to get the VIP tag's id, then crm_list_contacts with tagIds and hasPhone=false, and lists the names and emails it found."
+  },
+  {
+   "ask": "Add Maria Lopez, maria@lopez-studio.com, +34 600 123 456, she works at Lopez Studio",
+   "does": "It looks the company up with crm_list_companies, then calls crm_create_contact with first and last name, the email, the phone in international form and the company's id. If maria@lopez-studio.com is already a contact, that contact is updated instead."
+  },
+  {
+   "ask": "What happened with Daniel Kim this month?",
+   "does": "crm_list_contacts finds Daniel, then crm_get_contact_timeline returns the changes, comments, deals, tasks and messages on his record, newest first, which the app sums up."
+  },
+  {
+   "ask": "Daniel's WhatsApp is +44 7700 900123, save it",
+   "does": "crm_set_contact_channel records the number as his WhatsApp account, so the next message from that number lands on his record."
+  },
+  {
+   "ask": "How did yesterday's contact import go?",
+   "does": "crm_list_contact_imports shows the recent imports, and crm_get_contact_import gives rows read, created, updated and failed for the one you mean."
+  },
+  {
+   "ask": "Put these three test contacts in the trash",
+   "does": "After it shows you the three names, crm_delete_contacts moves them to the trash in one call; crm_list_deleted_contacts and crm_restore_contact can bring any of them back."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "What can an AI app do with your contacts?",
+   "md": "Contacts are the people your business talks to: customers, leads who wrote in through a chat, suppliers, partners. In Fineguide each contact carries a name, email, phone, the company they work for, a longer description in Markdown, free notes, your organization's own custom fields, tags, and the deals, tasks, comments and conversations linked to them.\n\nThe contact actions let an assistant such as ChatGPT or Claude work on those records the way you would in the CRM screen. Reading covers listing and searching (`crm_list_contacts`), a quick total (`crm_count_contacts`), one contact in full with their deals (`crm_get_contact`), the timeline of everything that happened on the record (`crm_get_contact_timeline`), and the trash (`crm_list_deleted_contacts`). Changing covers creating, editing, moving to the trash and restoring, both one at a time and several at once for the trash.\n\nTwo things make contacts more than a flat address book. A contact can belong to several companies, one of them primary, with a role at each (\"Billing contact\"). And a contact can carry their messaging accounts, so a WhatsApp number or a Telegram handle you record is how Fineguide recognises them when they write."
+  },
+  {
+   "h2": "How does search work, and what filters are there?",
+   "md": "`crm_list_contacts` takes free words (matched against name, email, phone and tags) or exact fields: an exact email in any case, an exact phone number, part of a name. On top of that you can narrow by tags (any of several, or none of several with `excludeTagIds`), by company, by whether a phone or an email is on file, and by when the contact was created.\n\nCustom fields are searchable too. The `cf` input takes a small list of conditions such as tier equals Gold or budget at least 10,000, with the operators eq, contains, in, gte, lte, is_set and not_set. That is how a request like \"contacts in the Gold tier created after March without an email\" becomes one call instead of a spreadsheet export.\n\nResults come a page at a time, up to 100 per page, sorted by name, email, created or updated date, company, or how many deals or tasks a contact has. A good AI app asks for the next page instead of guessing, and uses `crm_count_contacts` when you only want the number."
+  },
+  {
+   "h2": "Creating and updating without making a mess",
+   "md": "The create action expects first and last names separately; a single name that cannot be split goes in `name`. Phones go in international form with the country code. The company is given by its id, which the app first looks up among your companies.\n\nThe most useful rule is the one about email: when the email already belongs to a contact, `crm_create_contact` updates that contact instead of adding a second one. Ask \"add Maria from Lopez Studio\" twice and you still have one Maria.\n\n`crm_update_contact` changes only the fields it is sent, and a field sent empty is cleared, so an app should send exactly what you asked to change. It is also where a contact's billing address lives (up to six lines and a country), which is what invoices billed to that person print."
+  },
+  {
+   "h2": "Companies, channels and imports",
+   "md": "Linking a contact to a company is its own action, `crm_link_contact_company`. The first company a contact gets becomes their primary one; you can make another primary later with `crm_update_contact_company_link`, or change their role there. Unlinking the primary company makes their oldest other company primary, so a contact is never left with links but no primary.\n\n`crm_set_contact_channel` records where a contact can be reached on Telegram, WhatsApp, Instagram or Facebook, written the way the person gave it: a handle, a profile link or a WhatsApp number. `crm_remove_contact_channel` forgets one.\n\nImports from a file are started in the app, and an AI app can follow them: the list of recent imports with their progress, one import's counts of rows read, created, updated and failed, and a way to stop an import that is still waiting or running. Contacts an import already wrote stay when it is stopped."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can ChatGPT delete my contacts?",
+   "a": "Only if you connected it with Allow changes on and your role allows it. Even then, deleting moves contacts to the trash, from where crm_restore_contact brings them back."
+  },
+  {
+   "q": "Will the AI create duplicate contacts?",
+   "a": "Not by email: creating a contact with an email another contact already has updates that contact. Different spellings of a name with no shared email can still end up as two records; the duplicates actions find and merge those."
+  },
+  {
+   "q": "Can it import a CSV file of contacts?",
+   "a": "It can follow imports you start in Fineguide, show their results and stop one that is running. Starting an import from a file is done on the contacts page in the app."
+  },
+  {
+   "q": "Does it see contacts of other organizations?",
+   "a": "No. A connection belongs to one organization, chosen when you connected the app, and every call works there only."
+  },
+  {
+   "q": "What does the timeline include?",
+   "a": "Changes to the record, comments, deals, tasks and messages, newest first. The app can ask for only the newest entries when you want a short summary."
+  }
+ ],
+ "related": [
+  "/mcp/tools/companies/",
+  "/mcp/tools/deals/",
+  "/mcp/tools/tags/",
+  "/mcp/tools/duplicates/",
+  "/mcp/tools/comments/",
+  "/crm/",
+  "/integrations/chatgpt/",
+  "/integrations/claude/"
+ ],
+ "facts_from_code": [
+  "ai-backoffice-api mcp-catalog.generated.ts crm_* contact entries",
+  "mcp-usage.groups.ts contacts",
+  "mcp-server.service.ts (runs as the person)",
+  "mcp-oauth.service.ts decide() allowChanges"
+ ],
+ "updated": "2026-12-10"
+}

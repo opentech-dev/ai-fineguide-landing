@@ -1,0 +1,80 @@
+{
+ "set": "mcp-tools",
+ "slug": "contacts/crm-get-contact-timeline",
+ "action": "crm_get_contact_timeline",
+ "lang": "en",
+ "category": "CRM",
+ "title": "crm_get_contact_timeline: a contact's history for AI apps",
+ "description": "crm_get_contact_timeline returns everything that happened on a Fineguide contact, newest first: changes, comments, deals, tasks and messages.",
+ "h1": "crm_get_contact_timeline: a person's whole history in one read",
+ "target_phrase": "contact activity history api",
+ "answer": "crm_get_contact_timeline returns what happened on a contact, newest first: changes to the record, comments, deals, tasks and messages. It can return only the newest entries or the whole timeline. It only reads, needs read permission in the CRM module, and is the action an AI app uses to brief you before a call or catch you up on a customer.",
+ "takeaways": [
+  "Newest first, across record changes, comments, deals, tasks and messages.",
+  "limit returns only the newest entries; leave it out for everything.",
+  "Needs the contact's id, from the contact list.",
+  "Read-only."
+ ],
+ "examples": [
+  {
+   "ask": "Brief me on Daniel Kim before my 3 pm call",
+   "does": "The app finds Daniel, reads the newest twenty timeline entries, and writes a short brief: open deal, last comment, pending task, last message."
+  },
+  {
+   "ask": "When did we last talk to Maria Lopez?",
+   "does": "It reads her timeline and answers with the newest message and comment and their dates."
+  },
+  {
+   "ask": "What changed on this contact since Monday?",
+   "does": "It reads the timeline and keeps the entries since Monday."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "The story of a customer",
+   "md": "A contact record shows the current state; the timeline shows how it got there. Every change to the record, every comment, every deal and task linked to the person and every message they exchanged with your business appear in one list, newest first. For an AI app, that list is the richest single source on a person, and summarising it is exactly what such apps do well."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`contactId` is required, taken from the contact list or search; the server tells apps never to guess an id. `limit` returns only that many of the newest entries. Leaving it out returns the whole timeline, which suits a full review but can be long for a customer of many years; for a quick brief, twenty or thirty entries are usually enough."
+  },
+  {
+   "h2": "Typical uses",
+   "md": "Before a call, the app reads the newest entries and writes a brief: who the person is, what is open, what was last said. After a holiday, \"catch me up on my top five customers\" becomes five timeline reads and five short paragraphs. When a complaint arrives, the timeline shows whether the issue was raised before and what was promised.\n\nThe timeline pairs well with the comments actions: after a call, the app writes what was agreed as a comment, and the next person reading the timeline sees it in place."
+  },
+  {
+   "h2": "What it does not show",
+   "md": "Entries are about this contact. A deal's own timeline (stage moves on the deal) and a company's timeline are separate actions, and a long email thread is read in full through the inbox actions. The app should say which source it summarised, so a brief built from the contact's timeline is not mistaken for the full account history."
+  },
+  {
+   "h2": "Permissions and privacy",
+   "md": "Reading a timeline needs read permission in the CRM module and works on a read-only connection. It shows the contact as the person's role allows in the app, in the connection's own organization only. A timeline can hold personal details and conversations, so the summary an app writes stays in the chat with the person who asked, unless they choose to save it as a comment."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does the timeline include emails and chats?",
+   "a": "It includes messages along with changes, comments, deals and tasks. Full email threads are read with the inbox actions."
+  },
+  {
+   "q": "Can I get just the latest activity?",
+   "a": "Yes: set limit to the number of newest entries you want."
+  },
+  {
+   "q": "Does reading the timeline change anything?",
+   "a": "No. It only reads."
+  }
+ ],
+ "related": [
+  "/mcp/tools/contacts/",
+  "/mcp/tools/comments/",
+  "/mcp/tools/deals/",
+  "/mcp/tools/tasks/",
+  "/crm/",
+  "/integrations/claude/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_get_contact_timeline"
+ ],
+ "updated": "2026-12-10"
+}

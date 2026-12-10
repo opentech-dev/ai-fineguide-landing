@@ -1,0 +1,91 @@
+{
+ "set": "mcp-tools",
+ "slug": "workflows",
+ "lang": "en",
+ "category": "Workflows",
+ "title": "Workflows MCP tools: build automations from AI apps",
+ "description": "The 16 MCP actions for Fineguide workflows: read the step guide, create drafts, edit, publish, turn on or off, copy, start from a template, manage secrets.",
+ "h1": "Workflows built, published and switched on from an AI app",
+ "target_phrase": "workflow automation mcp server",
+ "answer": "Sixteen actions let an AI app build and run Fineguide's workflow automations. It can list workflows, read one whole, learn how steps are written and which values a trigger offers, create a workflow as a draft, change it, publish its unpublished changes or discard them, turn it on or off, copy it, delete it, start one from a ready template, and list or delete saved secrets.",
+ "takeaways": [
+  "A new workflow is always a draft: nothing runs until it is turned on.",
+  "On a running workflow, changes to its steps wait as unpublished changes until published.",
+  "Every change names the version it read, so two editors never overwrite each other.",
+  "Seventeen triggers start a run, from a resolved chat or a scored call to a schedule or a webhook."
+ ],
+ "examples": [
+  {
+   "ask": "When a chat is resolved, summarise it and add the summary as a comment on the contact",
+   "does": "The app reads the step guide for the steps it needs, then workflows_create_workflow makes a draft with the chat-resolved trigger and those steps; the save lists any problem by step."
+  },
+  {
+   "ask": "What automations do we have running?",
+   "does": "workflows_list_workflows returns each workflow's trigger and status: active, paused or draft."
+  },
+  {
+   "ask": "Start from a template for new leads",
+   "does": "workflows_list_templates shows the templates with their trigger and step count, and workflows_create_from_template makes your own draft from the one you pick."
+  },
+  {
+   "ask": "Turn on the call follow-up workflow",
+   "does": "workflows_set_status sets it to ACTIVE; it is refused while a step has a problem that would stop a run or while there are unpublished changes."
+  },
+  {
+   "ask": "Make a copy of the welcome workflow for the Spanish assistant",
+   "does": "workflows_copy_workflow copies it as a new draft with a name you give."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Workflows, in short",
+   "md": "A workflow is an automation: a trigger that starts a run, and steps that do the work. Triggers cover what happens in Fineguide: a chat starts, ends (is resolved) or is rated; an assistant first collects a visitor's details; a contact or a lead is created from a chat; a call is received, ends, is transcribed or is scored; an email opens a thread; a visitor raises a support request; a form is submitted; a record (contact, deal, company or task) is created or a field changes; a schedule fires at set times; another system posts to a webhook; or someone runs it by hand. Steps then classify, summarise or extract with AI, create tasks, add comments, tag, move deals, send email, notify, call other systems, and branch, loop or wait.\n\nThe workflow actions let an AI app write those automations from a description, which is often faster than dragging blocks: \"when a scored call has a score under 60, create a task for the team lead with the call's summary\" is one sentence for you."
+  },
+  {
+   "h2": "Reading before writing",
+   "md": "`workflows_list_workflows` lists the workflows with trigger and status (ACTIVE, PAUSED, DRAFT). `workflows_get_workflow` returns one whole: trigger and its settings, steps, status, time zone, step limit, and its unpublished changes when it has some, plus the updatedAt any change must name.\n\nThree reading actions exist mainly for the AI app's benefit. `workflows_get_step_guide` explains how steps are written (the tree's shape, references, rules and dates) and, for the step types asked for, each type in full with its settings and an example; the server tells the app to read it before writing steps. `workflows_list_values` lists the values a run of a given trigger can read, such as contact.firstName or conversation.collected.email, typed as the save checks them. `workflows_get_builder_resources` returns your organization's own values a step names: field codes, teammates, tags, pipeline stages, assistants, mailboxes, departments, task types and boards. Asking only for the parts needed keeps the answer short."
+  },
+  {
+   "h2": "Drafts, publishing and switching on",
+   "md": "`workflows_create_workflow` creates a workflow as a draft with a name, an optional description, its trigger and trigger settings, its steps, a time zone and a step limit (10 to 5,000, 500 when left out). The save checks every step and answers each problem by step, so an app can fix them before anything runs.\n\n`workflows_update_workflow` saves changes, steps always sent whole. On a workflow that is off, changes apply as saved. On one that is running, changes to its trigger, steps, time zone or step limit are kept as unpublished changes that do not run until `workflows_publish_changes`; its name and description change at once. `workflows_discard_changes` drops the unpublished changes and keeps the running version. Each of these names the updatedAt the app last read, and a workflow changed since is refused.\n\n`workflows_set_status` turns a workflow on (ACTIVE), off (PAUSED) or marks it unfinished (DRAFT). Turning on is refused while a step has a problem that would stop a run, and while there are unpublished changes. `workflows_copy_workflow` copies one as a new draft, and `workflows_delete_workflow` deletes a workflow with its run history; turning it off is the way to keep it."
+  },
+  {
+   "h2": "Templates and secrets",
+   "md": "`workflows_list_templates` returns the templates Fineguide ships that your organization may use, with key, name, description, trigger and step count, and `workflows_create_from_template` starts your own draft from one. It does nothing until somebody turns it on.\n\nA workflow step that calls another system may need a key. Secrets are saved by a person on the Secrets page, never through the AI app; `workflows_list_secrets` shows them by name with their last few characters and the addresses each may be sent to, never a value, and `workflows_delete_secret` deletes one. A step sends a secret as `{{secrets.<name>}}`, only to its allowed addresses."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can ChatGPT build a workflow for me?",
+   "a": "It can write one as a draft from your description, using the step guide, and the save checks every step. It runs only once you, or it with your approval, turn it on."
+  },
+  {
+   "q": "Will editing a running workflow change it immediately?",
+   "a": "Changes to its trigger or steps wait as unpublished changes until published; the running version keeps running meanwhile."
+  },
+  {
+   "q": "Can the AI see my API keys?",
+   "a": "No. Secrets are saved on the Secrets page; the app sees only their names, last few characters and allowed addresses."
+  },
+  {
+   "q": "What triggers are there?",
+   "a": "Chat events, collected details, contacts and leads created from chats, call events including scoring, incoming email, support requests, forms, record changes, schedules, webhooks and manual runs."
+  },
+  {
+   "q": "Can it test a workflow before switching it on?",
+   "a": "Yes: the workflow test actions run it on a real chat, call, thread or record without acting on anything."
+  }
+ ],
+ "related": [
+  "/mcp/tools/workflow-tests/",
+  "/mcp/tools/collected-values/",
+  "/mcp/tools/workflows/workflows-create-workflow/",
+  "/mcp/tools/workflows/workflows-create-from-template/",
+  "/automations/",
+  "/integrations/n8n/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts workflows_* entries (workflows group)"
+ ],
+ "updated": "2026-12-10"
+}

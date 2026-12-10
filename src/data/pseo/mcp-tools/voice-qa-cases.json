@@ -1,0 +1,107 @@
+{
+ "set": "mcp-tools",
+ "slug": "voice-qa-cases",
+ "lang": "en",
+ "category": "Voice QA (call scoring)",
+ "title": "Voice QA cases over MCP: calls grouped by matter",
+ "description": "The 4 read-only MCP actions for Fineguide Voice QA cases, the calls gathered around one matter, and the case categories they are judged by.",
+ "h1": "Cases: several calls about one matter, read by an AI app",
+ "target_phrase": "call case management mcp",
+ "answer": "Four read-only actions cover Voice QA cases. A case gathers the calls about one matter, such as a complaint that took three calls, and is judged as a whole. An AI app can list cases with how far each got, read one with its calls and how it was judged, list the categories cases are judged by, and read one category with its rules.",
+ "takeaways": [
+  "All four actions only read.",
+  "A case is judged across its calls, not call by call.",
+  "Case categories carry their own rules.",
+  "Cases filter by processing state and keyword and page through results."
+ ],
+ "examples": [
+  {
+   "ask": "What cases are still being processed?",
+   "does": "voiceqa_list_cases filtered by processing state returns the cases still pending or processing."
+  },
+  {
+   "ask": "How was the Nordwind complaint judged?",
+   "does": "voiceqa_list_cases finds it by keyword and voiceqa_get_case returns its calls and how the case was judged."
+  },
+  {
+   "ask": "What do we judge complaint cases on?",
+   "does": "voiceqa_list_case_categories lists the categories and voiceqa_get_case_category returns the complaint category with its rules."
+  },
+  {
+   "ask": "Summarise the calls in case 14",
+   "does": "voiceqa_get_case returns the case with its calls, and the app reads each call for the summary."
+  },
+  {
+   "ask": "Which complaint cases this month were judged worst?",
+   "does": "voiceqa_list_cases returns the month's cases, and the app reads each completed one with voiceqa_get_case and ranks them by how they were judged."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Why cases exist",
+   "md": "Some matters do not fit in one call. A complaint opens on Monday, is escalated on Wednesday and resolved on Friday; a sale starts with an enquiry and closes three calls later. Scoring each call alone misses the point: was the matter handled well from start to end? A Voice QA case gathers the calls about one matter and is judged as a whole, against the rules of its case category.\n\nThese four actions read cases and their categories. They do not create cases or change judgements."
+  },
+  {
+   "h2": "Listing and reading cases",
+   "md": "`voiceqa_list_cases` lists cases with how far each got: pending, processing, completed, failed and so on. It narrows by processing state and by words, and pages with a page size you choose. `voiceqa_get_case` returns one case whole, with its calls and how it was judged.\n\nAn AI app reading a case can do what is tedious by hand: put the calls in order, say what changed between them, and point to where the matter turned. The judgement itself comes from Voice QA; the narrative is the app's."
+  },
+  {
+   "h2": "Case categories",
+   "md": "`voiceqa_list_case_categories` returns the categories a case can be judged by, and `voiceqa_get_case_category` returns one category with its rules. Categories make the standard explicit: a complaint might be judged on acknowledging the problem, keeping the promise of a callback and closing with the customer's confirmation, while a sale is judged on discovery and next steps."
+  },
+  {
+   "h2": "Cases and the rest of Fineguide",
+   "md": "Cases connect naturally to other groups. The callers group shows how often a client called; cases show which of those calls belonged together. The CRM groups hold the contact and any deal the case concerns, so an app can write the outcome of a case as a comment on the contact or create a follow-up task. For a manager, the list of cases that are completed and judged poorly is a short, concrete agenda for the next team meeting."
+  },
+  {
+   "h2": "A reading routine for supervisors",
+   "md": "Once a week, ask the app for the cases completed in the last seven days, judged in each category, and the three with the weakest judgement. For each, have it read the calls and write two sentences: what happened and what could have gone better. That review takes minutes to read and points straight at the calls worth listening to."
+  },
+  {
+   "h2": "Cases next to single calls",
+   "md": "Single-call scores and case judgements answer different questions. A call can score well on its own (polite, clear, quick) while the matter it belonged to went badly because nobody called back as promised. A case's judgement catches that; a call's score cannot. Reading both, an AI app can tell a team lead whether a problem is in how people speak on calls or in what happens between them."
+  },
+  {
+   "h2": "Processing states",
+   "md": "A case moves through the same states as calls: waiting, being processed, completed, or failed and stopped in rare cases. The list's state filter is the quickest way to see what is still being worked on and which cases have a judgement ready to read. Cases still processing have no final judgement yet, so a careful app says so instead of summarising a partial result."
+  },
+  {
+   "h2": "Permissions",
+   "md": "All four actions need the Voice QA module's read permission and work on a read-only connection. Like the rest of Voice QA through the MCP server, they read results; nothing about calls, cases or their judgement is changed by an AI app."
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is a Voice QA case?",
+   "a": "A set of calls about one matter, judged as a whole against the rules of its case category."
+  },
+  {
+   "q": "Can the AI create a case?",
+   "a": "No. These actions read cases and categories."
+  },
+  {
+   "q": "Can it read every call in a case?",
+   "a": "Yes: voiceqa_get_case returns the case with its calls, and each call can be read in full."
+  },
+  {
+   "q": "How are cases judged?",
+   "a": "Against the rules of their case category; voiceqa_get_case_category shows them."
+  },
+  {
+   "q": "Why does a case have no judgement yet?",
+   "a": "It is still being processed. The list's state filter shows which cases are completed and ready to read."
+  }
+ ],
+ "related": [
+  "/mcp/tools/call-scores/",
+  "/mcp/tools/voice-qa-clients/",
+  "/mcp/tools/voice-qa-departments/",
+  "/mcp/tools/voice-qa-cases/voiceqa-get-case/",
+  "/voice-qa/",
+  "/help-desk/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts voiceqa_list_cases, voiceqa_get_case, voiceqa_list_case_categories, voiceqa_get_case_category"
+ ],
+ "updated": "2026-12-10"
+}

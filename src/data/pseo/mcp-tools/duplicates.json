@@ -1,0 +1,95 @@
+{
+ "set": "mcp-tools",
+ "slug": "duplicates",
+ "lang": "en",
+ "category": "CRM",
+ "title": "Duplicate contacts MCP tools: find and merge in Fineguide",
+ "description": "The 9 MCP actions for duplicates in Fineguide CRM: scan contacts and companies, list likely pairs, tune how alike names must be, dismiss pairs and merge.",
+ "h1": "Duplicate contacts and companies, found and merged from an AI app",
+ "target_phrase": "merge duplicate contacts crm mcp",
+ "answer": "Nine actions deal with duplicates. An AI app can read when contacts and companies were last scanned and how many likely pairs were found, list those pairs most alike first, change how alike two names must be or switch the scan off, start a fresh scan, mark a pair as not the same, and merge two contacts or two companies into one.",
+ "takeaways": [
+  "Merging moves the second record's deals, tasks, comments and details onto the first, and the second goes to the trash.",
+  "The scan runs in the background; listing pairs reads the last scan's results.",
+  "Dismissing a pair stops it being suggested again.",
+  "How alike names must be is a number from 0.1 to 1, set separately for contacts and companies."
+ ],
+ "examples": [
+  {
+   "ask": "Do we have duplicate contacts?",
+   "does": "crm_get_duplicate_scan_status says when the last scan ran and how many pairs it found, and crm_list_duplicate_contacts lists them, most alike first."
+  },
+  {
+   "ask": "Merge Dan Kim into Daniel Kim",
+   "does": "After showing both records, the app calls crm_merge_contacts with Daniel as the one that stays; Dan's deals, tasks, comments and details move over and Dan goes to the trash."
+  },
+  {
+   "ask": "Anna Berg and Anna Bergström are different people",
+   "does": "crm_dismiss_duplicate marks the pair as not the same, so it is not suggested again."
+  },
+  {
+   "ask": "Scan again, we just imported 2,000 contacts",
+   "does": "crm_scan_duplicates starts a fresh scan of contacts and companies in the background."
+  },
+  {
+   "ask": "Be stricter about company duplicates",
+   "does": "crm_update_duplicate_settings raises the threshold for COMPANY, and a new scan follows."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Where duplicates come from",
+   "md": "Duplicates creep into every CRM: a lead writes in through the chat with one email and calls later from a different number, a list is imported twice, a colleague types \"Nordwind GmbH\" while the record says \"Nordwind Logistics\". Fineguide prevents the easy case (creating a contact with an email that already exists updates that contact) and finds the rest with a background scan, tuned by how alike two names must be.\n\nThe duplicate actions let an AI app run that clean-up with you: see what the scan found, decide pair by pair, and merge or dismiss. It is a good job to hand over, because the app can read both records of a pair side by side and explain why they look alike before anything is changed."
+  },
+  {
+   "h2": "Reading what the scan found",
+   "md": "`crm_get_duplicate_scan_status` tells when contacts and companies were last scanned, how many pairs were found, and whether a scan is running now. `crm_list_duplicate_contacts` and `crm_list_duplicate_companies` return the pairs, most alike first. Each can apply its own threshold (how alike names must be, from 0 to 1) for this one listing, limit how many pairs come back, and keep only names containing some words. `crm_get_duplicate_settings` shows whether each scan is on and its saved threshold."
+  },
+  {
+   "h2": "Tuning and running the scan",
+   "md": "`crm_update_duplicate_settings` sets, separately for contacts and companies, whether the scan runs and how alike two names must be (0.1 to 1); a new scan follows the change. Switching a scan off clears its suggestions and stops detection for that kind of record. `crm_scan_duplicates` starts a fresh scan right away, in the background, which is worth doing after a big import rather than waiting."
+  },
+  {
+   "h2": "Merging and dismissing",
+   "md": "`crm_merge_contacts` takes the contact that stays and the one folded into it. Everything on the second (deals, tasks, comments, details) moves to the first, and the second goes to the trash. `crm_merge_companies` does the same for companies, moving the second company's contacts, deals and details. Both are marked destructive, since a merge reshapes two records into one, and both need write permission in the CRM module.\n\nWhen a pair is a false alarm, `crm_dismiss_duplicate` records that the two are not the same, so the pair is not suggested again. Over time that teaches the list to show only the pairs that need a decision."
+  },
+  {
+   "h2": "A sensible clean-up routine",
+   "md": "Ask the app to start with the most alike pairs, show you both records of each with their deals and last activity, and propose which one should stay (usually the one with more history). Merge the clear cases, dismiss the false ones, leave the doubtful ones for a person who knows the customer. Repeat after every large import."
+  },
+  {
+   "h2": "Why merge rather than delete",
+   "md": "Deleting one of two duplicate contacts throws away whatever was only on that record: a deal, a task, a comment from last spring. Merging keeps all of it on the record that stays, so the customer's history is complete in one place and the next person to open it sees everything. The merged-away record still goes to the trash rather than vanishing, which leaves a way back for a mistaken merge of the record itself."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is a merge reversible?",
+   "a": "The merged-away record goes to the trash, from where it can be restored, but what moved onto the record that stayed does not move back by itself. That is why the app should show both records first."
+  },
+  {
+   "q": "Does the scan run automatically?",
+   "a": "Yes, while it is switched on for that kind of record; crm_scan_duplicates starts one at once."
+  },
+  {
+   "q": "Can it compare by email or phone too?",
+   "a": "The setting you tune is how alike names must be. Creating a contact with an email that already exists updates that contact instead, so exact email duplicates are prevented at the door."
+  },
+  {
+   "q": "Who can merge records?",
+   "a": "A person whose role may change CRM records, through an app connected with Allow changes on."
+  }
+ ],
+ "related": [
+  "/mcp/tools/contacts/",
+  "/mcp/tools/companies/",
+  "/mcp/tools/duplicates/crm-merge-contacts/",
+  "/mcp/tools/tags/",
+  "/crm/",
+  "/integrations/chatgpt/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_*duplicate*, crm_merge_contacts, crm_merge_companies, crm_scan_duplicates, crm_dismiss_duplicate"
+ ],
+ "updated": "2026-12-10"
+}

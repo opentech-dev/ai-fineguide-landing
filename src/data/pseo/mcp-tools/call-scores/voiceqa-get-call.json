@@ -1,0 +1,85 @@
+{
+ "set": "mcp-tools",
+ "slug": "call-scores/voiceqa-get-call",
+ "action": "voiceqa_get_call",
+ "lang": "en",
+ "category": "Voice QA (call scoring)",
+ "title": "voiceqa_get_call: a scored call's transcript and rules",
+ "description": "voiceqa_get_call gives an AI app one Fineguide Voice QA call whole: transcript, each rule's score, conclusion, recommendations and caller details.",
+ "h1": "voiceqa_get_call: everything Voice QA knows about one call",
+ "target_phrase": "call transcript and score api",
+ "answer": "voiceqa_get_call returns one scored call whole: its transcript, how each rule scored, the conclusion and recommendations, and what was extracted about the caller. It takes the call's id from the call list. It only reads, is listed on every connection, and needs read permission in the Voice QA module.",
+ "takeaways": [
+  "Transcript plus every rule's result in one read.",
+  "The conclusion and recommendations are Voice QA's own.",
+  "Extracted values depend on the department's settings.",
+  "Read-only; the score is never changed through it."
+ ],
+ "examples": [
+  {
+   "ask": "Why did this call score 54?",
+   "does": "The app reads the call and explains the rules that failed, quoting the moments in the transcript where each was missed."
+  },
+  {
+   "ask": "Write a coaching note for Victor about his call with Nordwind",
+   "does": "It reads the call and writes three points from the recommendations and the transcript, in a friendly tone."
+  },
+  {
+   "ask": "What did the caller want?",
+   "does": "It answers from the values extracted about the caller, such as the reason for calling."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "One call, fully explained",
+   "md": "A score is a number; this action is the explanation behind it. It returns everything Voice QA produced for a call: the transcript, each rule with its result, the overall conclusion, the recommendations, and the values extracted about the caller. An AI app can then do what people rarely have time for: read the whole thing and say what happened."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`id` is the call's id, from voiceqa_list_calls. The list is where an app finds the call in the first place: by staff member, caller, department, sentiment, date or score."
+  },
+  {
+   "h2": "What an app does with it",
+   "md": "Explain a score in plain words, rule by rule, with the moments in the transcript that made the difference. Draft coaching notes from the recommendations, specific to the call. Answer a manager's question about a complaint without anyone listening to the recording. Pull out commitments made on the call (\"we will send the quote on Friday\") and, with the CRM actions, turn them into tasks or comments."
+  },
+  {
+   "h2": "How it fits with the department's rules",
+   "md": "The rules a call is scored by belong to its department, and their weights decide how much each failure costs. Reading the department's rules alongside the call (voiceqa_list_rules) lets an app say not only which rules failed but which mattered most. If a call was judged by the wrong standard, the department's phone numbers usually explain why."
+  },
+  {
+   "h2": "Reading, not judging",
+   "md": "Voice QA scores calls as they arrive; this action reads the result and never re-scores. An app summarising a call should keep Voice QA's conclusion separate from its own reading of the transcript, so a person knows which is which."
+  },
+  {
+   "h2": "A worked example",
+   "md": "A sales lead asks: \"Victor's call with Nordwind this morning scored low; what happened and what should he do differently?\" The app lists today's calls for Victor, finds the Nordwind one, and reads it. Two heavily weighted rules failed: the price was given before the customer's needs were asked about, and the call ended without a next step. The app quotes the two moments from the transcript, adds Voice QA's recommendations, and drafts a three-line note for Victor. On \"and log the follow-up\", it creates a task on Nordwind's deal to send the proposal Victor forgot to offer."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI read the full transcript?",
+   "a": "Yes: voiceqa_get_call returns it with every rule's result."
+  },
+  {
+   "q": "Can it change a call's score?",
+   "a": "No. It only reads."
+  },
+  {
+   "q": "Where does it find the call's id?",
+   "a": "In voiceqa_list_calls, filtered by staff, caller, department, sentiment, dates or score."
+  }
+ ],
+ "related": [
+  "/mcp/tools/call-scores/",
+  "/mcp/tools/call-scores/voiceqa-get-dashboard/",
+  "/mcp/tools/voice-qa-departments/",
+  "/mcp/tools/voice-qa-staff/",
+  "/voice-qa/",
+  "/call-center/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts voiceqa_get_call, voiceqa_list_calls",
+  "mcp-core-tools.ts (core)"
+ ],
+ "updated": "2026-12-10"
+}

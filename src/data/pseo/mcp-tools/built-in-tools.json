@@ -1,0 +1,94 @@
+{
+ "set": "mcp-tools",
+ "slug": "built-in-tools",
+ "lang": "en",
+ "category": "The server's own tools",
+ "title": "MCP action search, action runner and voice benchmark",
+ "description": "The 3 tools Fineguide's MCP server adds to its actions: search all actions by what they do, run any action by name, and a public voice AI benchmark.",
+ "h1": "The server's own tools: finding any action, running it, and a voice benchmark",
+ "target_phrase": "mcp tool search run action",
+ "answer": "Besides its actions, Fineguide's MCP server offers three tools of its own. fineguide_search_actions finds actions by what they do among those the person may use; fineguide_run_action runs any of them by name, as the person; voice_benchmark answers the Voice AI index's newest speech measurements for a language. The first two let a connection reach every action while listing only 38.",
+ "takeaways": [
+  "A connection lists 38 actions as tools plus these; any other action is found by search and run by name.",
+  "Search only returns actions the person may use, and only reads on a read-only connection.",
+  "The run tool runs an action exactly as the app would, with the person's permissions and plan.",
+  "voice_benchmark is public data, the same for every connection."
+ ],
+ "examples": [
+  {
+   "ask": "Can you add a website to our support assistant?",
+   "does": "The app calls fineguide_search_actions with \"add a website to an assistant\", gets agents_add_website with its arguments, and runs it with fineguide_run_action."
+  },
+  {
+   "ask": "What can you do with invoices in Fineguide?",
+   "does": "fineguide_search_actions with \"invoice\" returns the invoice actions this person may use, each with what it does."
+  },
+  {
+   "ask": "Which speech-to-text is most accurate in Romanian?",
+   "does": "voice_benchmark with language Romanian returns the newest day's numbers by model and each model's last 30 days."
+  },
+  {
+   "ask": "Run crm_get_deal_forecast for this quarter",
+   "does": "fineguide_run_action runs it by name with the quarter's dates, since it is not one of the listed tools."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Why a server with hundreds of actions lists only a few",
+   "md": "Some AI apps cap how many tools a server may list, and every listed tool costs the model attention on every turn. So Fineguide's server lists the 38 actions people use most as tools of their own (contacts, deals, tasks, the dashboard, assistants, the inbox, workflows, Voice QA) plus its own tools. Everything else is one search away. An app that prefers every action listed can connect with `?tools=all` on the server address, and then each action is a tool of its own.\n\nThe two tools that make this work are on this page, with a third that has nothing to do with your workspace: a public benchmark of voice AI."
+  },
+  {
+   "h2": "fineguide_search_actions",
+   "md": "The search tool takes a few words of what you want to do (\"add a website to an assistant\", \"void an invoice\") and returns the actions that best match, up to 25 (10 by default). Each comes with its name, whether it reads or changes, what it does and its arguments, so the app can run it right away.\n\nIt only searches actions the person may use: their role's modules and rights decide, and on a read-only connection it returns only reading actions. That keeps an app from proposing something that would then be refused. Matching weighs words in the action's name above words in its description, and ignores small words such as \"the\" or \"my\"."
+  },
+  {
+   "h2": "fineguide_run_action",
+   "md": "The run tool runs one action by its name with its arguments. It runs as the person, with their permissions and plan, exactly as the app would; actions that change or delete something do so for real. If the name is not an action, it says to search for one; if the action exists but the person's role, plan or a read-only connection does not allow it, it says so plainly.\n\nCalls through the run tool count against the same limit as any call, 120 a minute per connection, and are recorded the same way: the usage numbers on each action's page include calls made through the run tool, and this tool's own number counts how many calls came through it."
+  },
+  {
+   "h2": "voice_benchmark",
+   "md": "The third tool reads Fineguide's Voice AI index, where speech-to-text and text-to-speech providers are measured every day on the same open test set. For one language, given by name or code, it answers the newest day's numbers by model (error rate, time to first result and to the whole answer, failures and timeouts) and each model's last 30 days. It is public data: the same for every connection, with no organization's data in it, so no permission is needed beyond being connected."
+  },
+  {
+   "h2": "How an AI app uses search and run in practice",
+   "md": "Most requests never touch these tools, because the listed actions cover them. They come into play for the long tail: voiding an invoice, reordering pipeline stages, reading a survey's comments. A well-behaved app searches with the words of your request, reads the arguments of the best match, fills them from what you said and what earlier calls answered, and runs the action. When the search returns several close matches, it picks by the descriptions, or asks you which one you meant."
+  },
+  {
+   "h2": "Why one action can be reached two ways",
+   "md": "An action listed as its own tool can also be run through the run tool; the result is the same. What differs is only how the app finds it. That is also why the published numbers count each call under the action that ran, whichever way it was reached."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Why doesn't my AI app list all Fineguide actions?",
+   "a": "By default the server lists the 38 most used plus the search and run tools, which reach the rest. Add ?tools=all to the address to list every action."
+  },
+  {
+   "q": "Can the search tool show actions I'm not allowed to use?",
+   "a": "No. It searches only the actions the person may use, and only reading actions on a read-only connection."
+  },
+  {
+   "q": "Is running an action through fineguide_run_action different from calling it directly?",
+   "a": "No. It runs as you, with your permissions and plan, exactly as the action would on its own."
+  },
+  {
+   "q": "What languages does the voice benchmark cover?",
+   "a": "The languages the Voice AI index measures; the method page lists them."
+  }
+ ],
+ "related": [
+  "/mcp/tools/built-in-tools/fineguide-search-actions/",
+  "/mcp/tools/built-in-tools/voice-benchmark/",
+  "/voice-ai-index/",
+  "/mcp/",
+  "/integrations/cursor-vs-code/",
+  "/docs/"
+ ],
+ "facts_from_code": [
+  "mcp-core-tools.ts (MCP_CORE_ACTIONS 38, SEARCH_TOOL, RUN_TOOL)",
+  "mcp-tools.ts searchActions, listTools, SEARCH_TOOL_DEFINITION, RUN_TOOL_DEFINITION",
+  "mcp-voice-index-tool.ts",
+  "mcp-server.service.ts"
+ ],
+ "updated": "2026-12-10"
+}

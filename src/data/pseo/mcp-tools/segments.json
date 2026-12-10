@@ -1,0 +1,99 @@
+{
+ "set": "mcp-tools",
+ "slug": "segments",
+ "lang": "en",
+ "category": "Call campaigns",
+ "title": "Contact segments MCP tools: audiences for call campaigns",
+ "description": "The 4 read-only MCP actions for Fineguide contact segments: list segments with their size, read a segment's rule, its contacts, and a tagging preview.",
+ "h1": "Contact segments, the audiences campaigns are built from, read by an AI app",
+ "target_phrase": "contact segments mcp",
+ "answer": "Four read-only actions cover contact segments, the groups of contacts that call campaigns are built from. An AI app can list segments with how many contacts each holds, read one segment with its rule if it has one, list the contacts in it, and preview how many of its contacts already carry the segment's tag and how many would get it.",
+ "takeaways": [
+  "All four actions only read; segments are made and changed in the app.",
+  "A segment may have a rule that decides who is in it.",
+  "The tagging preview counts before anything is tagged.",
+  "Segment contacts can be searched by name, email or number."
+ ],
+ "examples": [
+  {
+   "ask": "What segments do we have, and how big are they?",
+   "does": "campaigns_list_segments returns each segment with how many contacts it holds."
+  },
+  {
+   "ask": "Who is in the Lapsed customers segment?",
+   "does": "campaigns_get_segment shows its rule and size, and campaigns_list_segment_contacts lists the contacts, a page at a time."
+  },
+  {
+   "ask": "Is Maria Lopez in the VIP segment?",
+   "does": "campaigns_list_segment_contacts with her email as the search returns her if she is in it."
+  },
+  {
+   "ask": "How many VIP contacts already have the vip tag?",
+   "does": "campaigns_preview_segment_tagging returns how many already carry the segment's tag and how many would get it."
+  },
+  {
+   "ask": "Which segment would add the most people to the spring campaign?",
+   "does": "campaigns_list_addable_segments, from the campaigns group, lists segments with how many contacts each would add to that campaign."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "What a segment is",
+   "md": "A segment is a named group of contacts: lapsed customers, VIPs, everyone who attended an event. Some segments have a rule that decides who belongs; others are groups put together without one. Their main use is as the audience of a call campaign: pick a segment and its contacts are called.\n\nThese four actions read segments. Making and editing them happens in the app."
+  },
+  {
+   "h2": "Reading segments",
+   "md": "`campaigns_list_segments` lists the contact segments campaigns are built from, with how many contacts each holds, searchable by name and pageable. `campaigns_get_segment` returns one segment: its name, its rule if it has one, and its size. `campaigns_list_segment_contacts` lists the contacts in a segment, searchable by name, email or number, a page at a time.\n\nReading the rule matters before using a segment. \"Lapsed customers\" might mean no order for six months in one company and twelve in another; the rule says which, and an AI app can explain it in plain words before you build a campaign on it."
+  },
+  {
+   "h2": "The segment's tag",
+   "md": "Segments and tags work together: a segment can put its tag on its contacts, which makes the group findable everywhere tags are used (contact lists, campaigns, filters). `campaigns_preview_segment_tagging` shows how many of the segment's contacts already carry its tag and how many would get it, without tagging anyone. That preview answers \"is the tag up to date?\" and shows the size of a change before anyone makes it."
+  },
+  {
+   "h2": "Segments in campaign planning",
+   "md": "Planning a campaign is mostly choosing who to call. With the segment actions and the campaign actions, an AI app can lay the options side by side: each segment's size, how many of its contacts a given campaign does not call yet, and which contacts appear in more than one segment. You then choose and add the audience in the app. For the contacts themselves, the CRM actions read their details and history, which helps check that a segment holds the people you think it does."
+  },
+  {
+   "h2": "Keeping segments trustworthy",
+   "md": "A segment that nobody has looked at for a year may hold people who should no longer be called: customers who asked not to be, contacts whose number changed. Before a campaign, ask the app to read the segment's rule and a sample of its contacts with their latest activity. Fixing the rule or the records happens in the app and the CRM; the reading here shows what needs fixing."
+  },
+  {
+   "h2": "Read-only by design",
+   "md": "Every action on this page reads. Segments decide who receives AI phone calls, so changes to them stay in the app, where the person making them sees the whole audience. The CRM's tag actions can tag contacts individually or in bulk when that is the intended change."
+  },
+  {
+   "h2": "A worked example: choosing an audience",
+   "md": "A marketing lead plans a spring promotion by phone and asks: \"Which of our segments should we call, and how many people is that?\" The app lists the segments with their sizes, reads the rules of the three likeliest, and, for the draft campaign, lists how many contacts each segment would add (some are already in it). It points out that two segments overlap heavily by reading a sample of each segment's contacts. The answer is a short recommendation with numbers; the lead adds the chosen segment in the app."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI create a segment?",
+   "a": "No. Segments are made in the app; these actions read them."
+  },
+  {
+   "q": "Can it tell me who is in a segment?",
+   "a": "Yes: campaigns_list_segment_contacts lists them, searchable by name, email or number."
+  },
+  {
+   "q": "What does the tagging preview do?",
+   "a": "It counts how many of the segment's contacts already carry its tag and how many would get it, without tagging anyone."
+  },
+  {
+   "q": "Are segments the same as tags?",
+   "a": "No. A segment is a group of contacts, often defined by a rule; a segment can carry a tag that marks its contacts."
+  }
+ ],
+ "related": [
+  "/mcp/tools/campaigns/",
+  "/mcp/tools/tags/",
+  "/mcp/tools/contacts/",
+  "/mcp/tools/segments/campaigns-preview-segment-tagging/",
+  "/campaigns/",
+  "/crm/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts campaigns_list_segments, campaigns_get_segment, campaigns_list_segment_contacts, campaigns_preview_segment_tagging"
+ ],
+ "updated": "2026-12-10"
+}

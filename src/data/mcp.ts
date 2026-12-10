@@ -167,9 +167,10 @@ const en: McpCopy = {
       {
         name: 'ChatGPT',
         steps: [
-          'Open Settings and go to the page where you add MCP servers (Plugins, called Apps & Connectors on some accounts).',
-          'Add a custom MCP server and paste the address.',
+          'In ChatGPT on the web, go to Plugins, press + and choose Add custom MCP server.',
+          'Name it, paste the address under Connection, choose OAuth, tick I understand and want to continue, then select Create as a plugin.',
           'Sign in with Fineguide and approve the connection.',
+          'Custom MCP servers are on ChatGPT Business, Enterprise and Edu; developer mode is no longer needed.',
         ],
       },
       {
@@ -379,9 +380,10 @@ const ro: McpCopy = {
       {
         name: 'ChatGPT',
         steps: [
-          'Deschide Settings și mergi la pagina unde adaugi servere MCP (Plugins, numită Apps & Connectors pe unele conturi).',
-          'Adaugă un server MCP personalizat și lipește adresa.',
+          'În ChatGPT pe web, mergi la Plugins, apasă + și alege Add custom MCP server.',
+          'Dă-i un nume, lipește adresa la Connection, alege OAuth, bifează I understand and want to continue, apoi selectează Create as a plugin.',
           'Autentifică-te cu Fineguide și aprobă conexiunea.',
+          'Serverele MCP personalizate sunt disponibile în ChatGPT Business, Enterprise și Edu; modul dezvoltator nu mai este necesar.',
         ],
       },
       {
@@ -591,9 +593,10 @@ const ru: McpCopy = {
       {
         name: 'ChatGPT',
         steps: [
-          'Откройте Settings и перейдите на страницу, где добавляются MCP-серверы (Plugins, в некоторых аккаунтах Apps & Connectors).',
-          'Добавьте свой MCP-сервер и вставьте адрес.',
+          'В ChatGPT в браузере откройте Plugins, нажмите + и выберите Add custom MCP server.',
+          'Задайте имя, вставьте адрес в поле Connection, выберите OAuth, отметьте I understand and want to continue и нажмите Create as a plugin.',
           'Войдите через Fineguide и подтвердите подключение.',
+          'Свои MCP-серверы доступны в ChatGPT Business, Enterprise и Edu; режим разработчика больше не нужен.',
         ],
       },
       {

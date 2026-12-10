@@ -1,0 +1,80 @@
+{
+ "set": "mcp-tools",
+ "slug": "workflows/workflows-publish-changes",
+ "action": "workflows_publish_changes",
+ "lang": "en",
+ "category": "Workflows",
+ "title": "workflows_publish_changes: put workflow edits live via MCP",
+ "description": "workflows_publish_changes makes a running Fineguide workflow's unpublished changes the version that runs; refused while a step would stop a run.",
+ "h1": "workflows_publish_changes: editing a live automation safely",
+ "target_phrase": "publish workflow changes api",
+ "answer": "workflows_publish_changes makes a workflow's unpublished changes the version that runs. On a workflow that is on, edits to its trigger, steps, time zone or step limit wait as unpublished changes until published, and publishing is refused while a step has a problem that would stop a run. It names the version it read and needs write permission in the Workflows module.",
+ "takeaways": [
+  "Running workflows keep running the old version until changes are published.",
+  "Publishing is refused while a step has a run-stopping problem.",
+  "workflows_discard_changes drops unpublished changes instead.",
+  "Every call names the updatedAt the app last read."
+ ],
+ "examples": [
+  {
+   "ask": "Publish the changes I made to the lead routing workflow",
+   "does": "The app reads the workflow to get its updatedAt and the unpublished changes, says what will change, and publishes."
+  },
+  {
+   "ask": "I tested the new step, put it live",
+   "does": "After you read the test run, the app publishes the changes so the next run uses them."
+  },
+  {
+   "ask": "Throw away my edits to the welcome workflow",
+   "does": "It discards the unpublished changes instead, keeping the version that runs."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Two versions of one workflow",
+   "md": "A workflow that is switched on handles real chats, calls and records as they happen. Editing it in place would mean every half-finished change running immediately. Fineguide avoids that by keeping two versions: the one that runs, and unpublished changes. When a running workflow's trigger, steps, time zone or step limit are changed, the change waits as unpublished; its name and description change at once, since they do not affect runs.\n\nworkflows_publish_changes is the switch that makes the waiting changes the running version."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`id` is the workflow. `expectedUpdatedAt` is the workflow's updatedAt as the app last read it with workflows_get_workflow. If anyone changed the workflow since, the call is refused, so nobody's edit is overwritten; the app reads it again and redoes the step."
+  },
+  {
+   "h2": "Safety checks",
+   "md": "While the workflow is on, publishing is refused if a step has a problem that would stop a run. That keeps a running automation from being replaced by a broken one. The problems are the same ones the save reports step by step, so the fix is an update and then a second try.\n\nTesting in between is the good habit. A test runs the unpublished changes on a real chat, call, thread or record without acting on anything and shows what each step would have done. Reading that result before publishing turns \"I think it works\" into \"I saw it work on last Tuesday's chat\"."
+  },
+  {
+   "h2": "Related switches",
+   "md": "Turning a workflow on is refused while it has unpublished changes: publish or discard them first, so it is always clear which version runs. workflows_discard_changes drops the unpublished changes for good and keeps the running version. Turning a workflow off (PAUSED) stops it without losing anything."
+  },
+  {
+   "h2": "A tidy editing session with an AI app",
+   "md": "Read the workflow; describe the change; save it (it waits as unpublished); run one or two saved tests; read the results with you; publish. Each step is one action, and nothing reaches real customers until the last one."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do my edits to a running workflow apply immediately?",
+   "a": "Changes to the trigger, steps, time zone or step limit wait until published; name and description change at once."
+  },
+  {
+   "q": "Why was publishing refused?",
+   "a": "A step has a problem that would stop a run, or the workflow changed since the app read it."
+  },
+  {
+   "q": "Can I drop the changes instead?",
+   "a": "Yes: workflows_discard_changes keeps the version that runs."
+  }
+ ],
+ "related": [
+  "/mcp/tools/workflows/",
+  "/mcp/tools/workflow-tests/",
+  "/mcp/tools/workflows/workflows-create-workflow/",
+  "/mcp/tools/workflow-tests/workflows-test-workflow/",
+  "/automations/",
+  "/integrations/n8n/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts workflows_publish_changes, workflows_update_workflow, workflows_discard_changes, workflows_get_workflow, workflows_set_status"
+ ],
+ "updated": "2026-12-10"
+}

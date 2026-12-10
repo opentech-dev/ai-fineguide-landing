@@ -1,0 +1,85 @@
+{
+ "set": "mcp-tools",
+ "slug": "built-in-tools/fineguide-search-actions",
+ "action": "fineguide_search_actions",
+ "lang": "en",
+ "category": "The server's own tools",
+ "title": "fineguide_search_actions: find any Fineguide MCP action",
+ "description": "fineguide_search_actions lets an AI app find any of Fineguide's MCP actions by what it does, among those the signed-in person may use, with its arguments.",
+ "h1": "fineguide_search_actions: how an AI app finds the right action",
+ "target_phrase": "mcp tool search",
+ "answer": "fineguide_search_actions finds Fineguide actions by what they do, among every action the signed-in person may use, and answers each one's name, whether it reads or changes, what it does and its arguments. It takes a few words and a limit (10 by default, up to 25). Every connection lists it. Run what it finds with fineguide_run_action.",
+ "takeaways": [
+  "Searches only the actions this person may use.",
+  "On a read-only connection, only reading actions come back.",
+  "Words in an action's name count more than words in its description.",
+  "Answers the arguments, so the app can run the action straight away."
+ ],
+ "examples": [
+  {
+   "ask": "Void invoice INV-0040",
+   "does": "The app searches \"void invoice\", finds crm_void_invoice with its arguments, finds the invoice's id, and runs it through fineguide_run_action after you confirm."
+  },
+  {
+   "ask": "What can you do with pipelines?",
+   "does": "It searches \"pipeline\" and lists the matching actions with what each does."
+  },
+  {
+   "ask": "Reorder the stages of the sales pipeline",
+   "does": "It searches \"reorder stages\", finds crm_reorder_pipeline_stages, reads the stages and runs the reorder."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "The door to every action",
+   "md": "Fineguide's MCP server lists 38 actions as tools of their own and keeps the rest one search away, because some AI apps cap how many tools a server may list and every listed tool costs attention on every turn. This tool is the search. Given a few words of what you want (\"add a website to an assistant\", \"void an invoice\"), it returns the actions that best match, ready to run."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`query` is what you want to do, in a few words. `limit` is how many actions to return, from 1 to 25, 10 when left out."
+  },
+  {
+   "h2": "How matching works",
+   "md": "The search splits the words, drops small ones such as \"the\", \"my\" or \"how\", and compares the rest with each action's name and description, with simple handling of plurals. A word found in the action's name counts most, part of a name word counts a little less, and a word in the description counts least. Ties keep the catalog's order. That favours precise action names: \"invoice\" finds the invoice actions before actions that only mention invoices."
+  },
+  {
+   "h2": "Only what you may use",
+   "md": "The search runs over the actions the signed-in person may use: their role's modules and rights decide, and on a connection with Allow changes switched off, only reading actions are searched. An app is therefore never shown an action that would be refused. If nothing matches, the answer says to try other words."
+  },
+  {
+   "h2": "What comes back",
+   "md": "For each action: its name, whether it reads or changes, what it does (as the catalog describes it) and its arguments with their types and descriptions. The answer ends with a hint to run one with fineguide_run_action, which is the next call."
+  },
+  {
+   "h2": "A worked example",
+   "md": "In Cursor, a developer types: \"Make our sales assistant collect the visitor's company size.\" No listed tool does that, so the app searches \"assistant collect value\" and gets agents_add_collected_values first, with its arguments: the assistant's id and a list of values, each with a name, type and description. It finds the assistant's id with the listed assistants tool, writes the value (company_size, a number, described as the number of employees) and runs the action through fineguide_run_action. Three calls, and the assistant starts asking."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Why can't my AI app see all Fineguide actions as tools?",
+   "a": "The server lists the 38 most used; this search finds any other. Add ?tools=all to the address to list every action instead."
+  },
+  {
+   "q": "Will it show actions my role cannot use?",
+   "a": "No. It searches only the actions you may use."
+  },
+  {
+   "q": "How many results does it return?",
+   "a": "10 by default, up to 25."
+  }
+ ],
+ "related": [
+  "/mcp/tools/built-in-tools/",
+  "/mcp/tools/built-in-tools/voice-benchmark/",
+  "/mcp/",
+  "/integrations/claude/",
+  "/integrations/cursor-vs-code/",
+  "/docs/"
+ ],
+ "facts_from_code": [
+  "mcp-tools.ts SEARCH_TOOL_DEFINITION, searchActions (name words 3, partial 2, description 1, stop words), usableEntries",
+  "mcp-server.service.ts (search handler)"
+ ],
+ "updated": "2026-12-10"
+}

@@ -1,0 +1,85 @@
+{
+ "set": "mcp-tools",
+ "slug": "phone-systems/telephony-test-integration",
+ "action": "telephony_test_integration",
+ "lang": "en",
+ "category": "Team, account and phone",
+ "title": "telephony_test_integration: check a Twilio connection",
+ "description": "telephony_test_integration checks from an AI app that a Twilio connection is set up to send calls to Fineguide, and records the verdict as its status.",
+ "h1": "telephony_test_integration: is Twilio sending calls to Fineguide?",
+ "target_phrase": "twilio connection check",
+ "answer": "telephony_test_integration checks that a Twilio connection in Fineguide's Telephony is set up to send calls to Fineguide, and records the verdict as the connection's status. Only Twilio connections can be checked; any other kind is refused. It takes the connection's id, needs write permission in the CRM module because it records a status, and runs only with Allow changes on.",
+ "takeaways": [
+  "Twilio only; other connection kinds are refused.",
+  "The verdict becomes the connection's status.",
+  "The connection's id comes from telephony_list_integrations.",
+  "Pairs with telephony_get_integration's last error and the SIP address."
+ ],
+ "examples": [
+  {
+   "ask": "Our Twilio number stopped reaching the assistant, check it",
+   "does": "The app finds the Twilio connection, runs the check, and reads the connection back to report the verdict and any last error."
+  },
+  {
+   "ask": "Is the new Twilio connection ready?",
+   "does": "It runs the check after setup and answers with the recorded status."
+  },
+  {
+   "ask": "Check every phone connection",
+   "does": "It runs the check on Twilio connections and explains that other kinds cannot be checked this way."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "A check, not a call",
+   "md": "When an AI phone assistant stops answering a number, the cause is often in the phone provider's setup rather than in Fineguide. For Twilio connections, this action checks that the Twilio side is set up to send calls to Fineguide, and stores the verdict as the connection's status, where the app and people can see it. It does not place a call."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`id` is the connection's id, from telephony_list_integrations, which lists every phone connection with its kind, host, status and lines. The check only works on a Twilio connection; for any other kind, the server refuses it."
+  },
+  {
+   "h2": "Why it counts as a change",
+   "md": "Reading a connection changes nothing, but this check writes its verdict to the connection's status. That is why it is not offered on a read-only connection and needs write permission in the CRM module, where Telephony's settings sit in Fineguide's roles."
+  },
+  {
+   "h2": "Troubleshooting around it",
+   "md": "A useful sequence: list the connections and their status; read the Twilio connection with telephony_get_integration for its last error (secrets are hidden); run this check; and read telephony_get_sip_endpoint for the address calls should be sent to, if the setup routes calls by SIP. If the verdict and the last error do not explain the problem, support_request_help asks the Fineguide team to help connect the phone line, with the findings in the note."
+  },
+  {
+   "h2": "What the AI app never sees",
+   "md": "Account credentials are entered in the app and stay hidden in every answer. The check uses what is stored; the AI app only sees the verdict."
+  },
+  {
+   "h2": "What exactly is checked",
+   "md": "The check asks Twilio, with the connection's stored account details, whether the phone numbers the organization's lines use on that connection are set up to send their calls to Fineguide's SIP address. It checks the numbers your lines actually use, not every number in the Twilio account. A connection missing its account details is refused before anything is asked. The result is the status shown on the connection: working, or a problem with what was found."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can it check a SIP or PBX connection?",
+   "a": "No. Only Twilio connections can be checked; other kinds are refused."
+  },
+  {
+   "q": "Does the check make a phone call?",
+   "a": "No. It checks the setup and records the verdict as the connection's status."
+  },
+  {
+   "q": "Will the AI see our Twilio credentials?",
+   "a": "No. Secrets stay hidden in every answer."
+  }
+ ],
+ "related": [
+  "/mcp/tools/phone-systems/",
+  "/mcp/tools/call-scores/",
+  "/integrations/twilio/",
+  "/integrations/sip-trunk/",
+  "/voice-ai/",
+  "/mcp/tools/built-in-tools/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts telephony_test_integration, telephony_list_integrations, telephony_get_integration, telephony_get_sip_endpoint",
+  "telephony-integration.service.ts testConnection (Twilio only, verifies the channels numbers against the SIP host)"
+ ],
+ "updated": "2026-12-10"
+}

@@ -1,0 +1,96 @@
+{
+ "set": "mcp-tools",
+ "slug": "comments",
+ "lang": "en",
+ "category": "CRM",
+ "title": "Comments MCP tools: notes on contacts, deals and tasks",
+ "description": "The 15 MCP actions for comments on Fineguide contacts, deals and tasks: read the thread, add a comment with @mentions, edit or delete your own.",
+ "h1": "Comments on contacts, deals and tasks, written from your AI app",
+ "target_phrase": "crm comments mcp",
+ "answer": "Fifteen actions handle comments, five each for contacts, deals and tasks. An AI app can read the comments on a record newest first with who wrote each and when, read one comment, add a comment written as you (up to 5,000 characters, with @mentions that notify the people named), and rewrite or delete a comment, which only its author can do.",
+ "takeaways": [
+  "Comments are always written as the signed-in person, never as a bot account.",
+  "Mentioning a member as @[Their name](their user id) notifies them.",
+  "Only a comment's author can rewrite or delete it, through the AI app as in the app.",
+  "Two of the comment actions, on contacts and on deals, are listed as tools of their own on every connection."
+ ],
+ "examples": [
+  {
+   "ask": "Note on the Acme deal that they want the price in two instalments",
+   "does": "crm_comment_on_deal adds the note to the deal's timeline, written as you."
+  },
+  {
+   "ask": "Tell Ana on the Baltic Freight task that the delivery slot moved to Friday",
+   "does": "The app finds Ana's user id with org_list_assignable_people and writes the comment with @[Ana Popescu](her id), which notifies her."
+  },
+  {
+   "ask": "What did the team say on Daniel Kim's record last week?",
+   "does": "crm_list_contact_comments returns the comments newest first with their authors and dates, and the app keeps last week's."
+  },
+  {
+   "ask": "Fix the typo in my last comment on TSK-21",
+   "does": "crm_list_task_comments finds your latest comment and crm_update_task_comment rewrites it; it works because you are its author."
+  },
+  {
+   "ask": "Delete my duplicate note on the Acme deal",
+   "does": "After showing you which one it means, crm_delete_deal_comment removes it."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Where comments live",
+   "md": "Every contact, deal and task in Fineguide has a timeline, and comments are the part of it people write. They hold what does not fit a field: what was said on a call, why a delivery moved, what the client hinted at. The comment actions come in three identical sets of five, one per kind of record, so an app always knows which record a comment belongs to by the action it uses.\n\nReading is `crm_list_contact_comments`, `crm_list_deal_comments` or `crm_list_task_comments`, each returning the record's comments newest first with who wrote each and when, and the matching get action for one comment by its id. Writing is `crm_comment_on_contact`, `crm_comment_on_deal` or `crm_comment_on_task`; rewriting and deleting have their own actions per record."
+  },
+  {
+   "h2": "Written as you, with mentions",
+   "md": "A comment added through the MCP server is written as the person who connected the app, with their name on it, exactly as if they had typed it in the CRM. There is no separate bot author, which keeps the timeline honest about who said what: your AI app is a way of typing, not another member of the team.\n\nContent is 1 to 5,000 characters. To mention a colleague, the app writes @[Their name](their user id), and every member it mentions is notified. The user id comes from the team actions, which list everyone a record can be given to. On a deal, adding a comment also lands in the deal's timeline next to stage moves and tasks."
+  },
+  {
+   "h2": "Editing and deleting: the author's right",
+   "md": "Only the author of a comment can rewrite or delete it. That rule is the app's, and the MCP server does not get around it: an AI app acting for you can fix your own typo but cannot change a colleague's words, whatever your role. Rewriting replaces the whole text; deleting removes the comment.\n\nThat makes comments a safe place to let an AI app write. The worst it can do is add or change notes signed with your own name, which you can see and correct."
+  },
+  {
+   "h2": "Good uses",
+   "md": "Comments are the natural landing place for an AI app's summaries. After a call recording is scored, an app can write the key points on the contact. After a long email thread, it can leave a three-line note on the deal saying where things stand. Before a handover, it can comment on each open task with what is left to do. Each note sits on the record where the next person will look, instead of in a chat window that nobody else sees."
+  },
+  {
+   "h2": "What a connection without changes can still do",
+   "md": "With Allow changes switched off, the six reading actions stay: an app can list and read the comments on any contact, deal or task your role can see. That is enough for a briefing before a meeting (\"what has the team written about Acme this month?\") or for a weekly digest of notes on the deals you own, without giving the app the ability to post anything.\n\nWith changes allowed, the three posting actions and the six rewrite and delete actions become available, and the author rule still holds. A sales manager whose role can edit every deal still cannot use an AI app to reword a salesperson's comment, because the server checks the author the same way the app does."
+  },
+  {
+   "h2": "Mentions that reach the right person",
+   "md": "A mention needs a member's user id, not just a name, which protects against notifying the wrong Ana. A careful app reads the list of people a record can be given to, matches the name you used, and only then writes the comment. If two people share a first name, it asks which one you mean before anyone gets a notification."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI edit a colleague's comment?",
+   "a": "No. Only a comment's author can rewrite or delete it, and the AI app acts as you."
+  },
+  {
+   "q": "Does a comment from ChatGPT show as written by ChatGPT?",
+   "a": "No. It is written as you, the person who connected the app."
+  },
+  {
+   "q": "How do mentions work?",
+   "a": "The comment names a member as @[Their name](their user id); everyone mentioned is notified."
+  },
+  {
+   "q": "How long can a comment be?",
+   "a": "From 1 to 5,000 characters."
+  }
+ ],
+ "related": [
+  "/mcp/tools/contacts/",
+  "/mcp/tools/deals/",
+  "/mcp/tools/tasks/",
+  "/mcp/tools/team/",
+  "/crm/",
+  "/integrations/chatgpt/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_*_comment* entries",
+  ".claude/rules/crm-module.md (only author can edit/delete)"
+ ],
+ "updated": "2026-12-10"
+}

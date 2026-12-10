@@ -1,0 +1,95 @@
+{
+ "set": "mcp-tools",
+ "slug": "assistant-knowledge",
+ "lang": "en",
+ "category": "AI assistants",
+ "title": "Assistant knowledge MCP tools: teach websites, docs, FAQ",
+ "description": "The 14 MCP actions that teach a Fineguide assistant: add websites to read daily or weekly, manage documents and Notion pages, and exact answers.",
+ "h1": "What an assistant knows: websites, documents and answers, from an AI app",
+ "target_phrase": "train ai chatbot on website mcp",
+ "answer": "Fourteen actions manage what a Fineguide assistant answers from. An AI app can teach it a website (with the pages under or linked from it, read again daily or weekly), read it again now, change or remove it; list its documents and Notion pages, read what one says, switch one on or off, re-read or remove documents; and list, add, change or remove the questions and answers it was taught.",
+ "takeaways": [
+  "A website is read again on a daily or weekly schedule when the plan allows it.",
+  "Documents are uploaded on the app's page; through MCP they are listed, read, switched on or off, re-read and removed.",
+  "A document can be kept but switched off, so the assistant stops answering from it without deleting it.",
+  "Taught questions and answers are what the assistant answers from, meaning for meaning."
+ ],
+ "examples": [
+  {
+   "ask": "Teach the assistant our help centre at help.lopezstudio.com, including all its pages, weekly",
+   "does": "agents_add_website adds the address with includeSubpaths on and a weekly schedule; reading takes a few minutes and agents_list_websites says when it is done."
+  },
+  {
+   "ask": "We changed the returns page, update the assistant",
+   "does": "agents_reread_website reads that website again now, so the assistant knows what changed."
+  },
+  {
+   "ask": "What does the price list PDF say, as the assistant read it?",
+   "does": "agents_list_documents finds the file and agents_read_document returns its text as the assistant read it."
+  },
+  {
+   "ask": "Stop using the 2025 catalogue but keep it",
+   "does": "agents_use_document switches the document off; it stays in the list, unused."
+  },
+  {
+   "ask": "Teach it: Do you ship to Norway? Yes, in 3 to 5 working days",
+   "does": "agents_add_answer adds the question and answer, which the assistant then answers from."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Three kinds of knowledge",
+   "md": "A Fineguide assistant answers from what it was taught, and there are three kinds. Websites are pages it reads, optionally with the pages under them or linked from them, and reads again on a schedule. Documents are files uploaded in the app (PDF, Word, Excel, CSV, text and others) and Notion pages. Questions and answers are exact answers you write, which the assistant gives meaning for meaning when a visitor asks that question.\n\nThe knowledge actions let an AI app keep all three up to date. That is a natural job for an assistant: it can read your release notes and add the new answers, notice that a page changed and re-read it, or switch off a document that is out of date."
+  },
+  {
+   "h2": "Websites",
+   "md": "`agents_list_websites` lists the websites an assistant learns from, with when each was last read and whether reading it worked, and filters by status (scheduled, in progress, completed, failed) or type. `agents_add_website` teaches a website: a name, the full addresses to read, whether to read the pages under each address and whether to follow links on each page, and a daily or weekly schedule, with automatic re-reading on that schedule where the plan allows it. Reading takes a few minutes.\n\n`agents_update_website` changes a website's name, addresses, reach, schedule, or whether the assistant uses it; switching it off keeps it without answering from it. `agents_reread_website` reads one again now, and `agents_delete_website` removes it from what the assistant knows."
+  },
+  {
+   "h2": "Documents",
+   "md": "Uploading a file happens on the assistant's page in the app. Through MCP, `agents_list_documents` lists the uploaded files and Notion pages with whether each was read, searchable by name and sortable by date, name, size or last read; `agents_read_document` returns what a document says as the assistant read it, which is the quickest way to check an answer's source. `agents_use_document` switches a document on or off for answering, `agents_reread_documents` reads several again now, and `agents_delete_document` removes a document and its file."
+  },
+  {
+   "h2": "Questions and answers",
+   "md": "`agents_list_answers` returns the questions and answers an assistant was taught. `agents_add_answer` adds one: the question as a visitor would ask it, and the answer in full. `agents_update_answer` rewrites one, sending both question and answer as they should read, and `agents_delete_answer` removes one.\n\nExact answers are best for what must be said one way: opening hours, delivery terms, the refund rule, a phone number. Websites and documents are best for broad material the assistant should search. Using both, with the exact answers for the sensitive facts, keeps answers accurate where it matters most."
+  },
+  {
+   "h2": "Keeping knowledge fresh with an AI app",
+   "md": "A practical loop: ask the app each week for the conversations scored as needing improvement (the conversation actions return them), read what visitors asked there, add the missing answers, and re-read any page that changed. Because adding an answer is a change, it needs Allow changes on and the Assistants module's write permission, as in the app."
+  },
+  {
+   "h2": "Checking an answer at its source",
+   "md": "When a visitor reports a wrong answer, the fastest check is to look where it came from. An assistant can show visitors links to the pages an answer used, and an AI app working with you can go further: list the websites and documents, read the document the answer most likely came from, and compare. If the document is outdated, switch it off or re-read the updated file; if the question needs a fixed reply, add it as a taught answer. Each step is one action, and the result is visible in the assistant at once."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can ChatGPT upload a PDF to my assistant?",
+   "a": "Uploading is done on the assistant's page in Fineguide. Through MCP the app can list, read, switch on or off, re-read and remove documents."
+  },
+  {
+   "q": "How often is a website re-read?",
+   "a": "Daily or weekly, as set on the website, when automatic re-reading is on and the plan includes it. agents_reread_website reads it now."
+  },
+  {
+   "q": "Can the AI see what the assistant learned from a document?",
+   "a": "Yes: agents_read_document returns the document's text as the assistant read it."
+  },
+  {
+   "q": "What is the difference between an answer and a document?",
+   "a": "An answer is an exact question and answer you wrote; a document is material the assistant searches."
+  }
+ ],
+ "related": [
+  "/mcp/tools/assistants/",
+  "/mcp/tools/assistant-knowledge/agents-add-website/",
+  "/mcp/tools/assistant-knowledge/agents-add-answer/",
+  "/mcp/tools/conversations/",
+  "/knowledge-base/",
+  "/ai-assistants/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts agents_*website*, agents_*document*, agents_*answer* entries"
+ ],
+ "updated": "2026-12-10"
+}

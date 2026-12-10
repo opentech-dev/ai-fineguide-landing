@@ -1,0 +1,92 @@
+{
+ "set": "mcp-tools",
+ "slug": "crm-overview",
+ "lang": "en",
+ "category": "CRM",
+ "title": "CRM dashboard and deal reports over MCP | Fineguide",
+ "description": "Four read-only MCP actions: the Fineguide CRM dashboard, deal reports with a weighted forecast and funnel, and finding tasks and deals by number.",
+ "h1": "The CRM dashboard, deal reports and record search, for AI apps",
+ "target_phrase": "crm dashboard mcp",
+ "answer": "Four read-only actions give an AI app the CRM's overview. crm_get_dashboard answers what the CRM home shows for a period; crm_get_deal_forecast returns the deal reports, from weighted forecast to funnel, speed and top closers; crm_search_records finds tasks and deals by number or title; crm_find_record_by_number opens the one a number like TSK-21 names.",
+ "takeaways": [
+  "All four actions only read, so they work on a read-only connection.",
+  "Both report actions narrow to one pipeline, one owner and a date range.",
+  "The forecast adds values as stored, whatever their currency; each deal's currency is in the deal list.",
+  "Every task and deal has a number such as TSK-21 or DEAL-7 that these actions understand."
+ ],
+ "examples": [
+  {
+   "ask": "How did sales go last month?",
+   "does": "crm_get_dashboard with last month's dates answers deals won and lost, new deals, open pipeline value, and the deals and tasks needing attention, which the app sums up."
+  },
+  {
+   "ask": "What is our weighted forecast for the Enterprise pipeline?",
+   "does": "crm_list_pipelines finds the pipeline's id, then crm_get_deal_forecast returns the open value and its weighted forecast for that pipeline."
+  },
+  {
+   "ask": "Who closed the most deals this quarter?",
+   "does": "crm_get_deal_forecast with the quarter's dates includes who closed most, and the app ranks the names."
+  },
+  {
+   "ask": "Open DEAL-7",
+   "does": "crm_find_record_by_number returns the deal that number names, and the app reads it in full with crm_get_deal if you want more."
+  },
+  {
+   "ask": "Find the task about the Hamburg warehouse",
+   "does": "crm_search_records looks for those words in task and deal titles and answers each match with its number, id and status."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Why the overview is its own group",
+   "md": "Most CRM actions touch one record. These four look across all of them. They are what an assistant needs to answer questions a manager asks on a Monday morning (\"how is the quarter going\", \"what needs attention\", \"where is DEAL-7\") without paging through hundreds of deals.\n\nNone of them changes anything. That makes them safe to use on a connection with Allow changes switched off, which is a sensible way to give a reporting tool or a colleague's assistant a view of the numbers without the ability to edit."
+  },
+  {
+   "h2": "The dashboard and the deal reports",
+   "md": "`crm_get_dashboard` answers what the CRM's home screen shows for a period: deals won and lost, open pipeline value, new deals, and the deals and tasks that need attention. It takes a start and end date, and can narrow to one pipeline or one owner's deals.\n\n`crm_get_deal_forecast` is the deeper report. It returns the open pipeline value and its weighted forecast (each deal's value counted by its probability), the deals won and lost in a period, the funnel by stage, how fast deals move through the stages, and who closed most. The same filters apply: a pipeline, an owner, and a period for the won and lost figures. Archived deals count, since they are still real sales; deleted ones do not.\n\nOne detail an app should say out loud: values are added up as they are stored, whatever their currency. If your deals are in several currencies, the totals mix them, and the deal list shows the currency of each deal so the app can split them when it matters."
+  },
+  {
+   "h2": "Numbers instead of ids",
+   "md": "People refer to records by the numbers they see in the app. Every task and deal has one: TSK-21, DEAL-7. `crm_find_record_by_number` takes such a number and returns the record it names. `crm_search_records` is the looser search: a number or words in a title, across tasks, deals or both. Each result comes with its id and a short subtitle, a task's status or a deal's stage and its contact's name.\n\nThe subtitle is deliberately short. For the owner, the value or the dates, the app reads the record by its id with the task or deal actions. That two-step pattern (search, then read) is also how an app avoids guessing ids, which the server asks every client not to do."
+  },
+  {
+   "h2": "A Monday-morning example",
+   "md": "A sales lead types into ChatGPT: \"Give me last week in sales, and tell me which deals are slipping.\" The app calls `crm_get_dashboard` for last week's dates: deals won and lost, new deals, open pipeline value, and the deals and tasks that need attention. Then it calls `crm_get_deal_forecast` for the same period to add the funnel by stage and how fast deals moved, and names who closed most. The deals flagged as needing attention become a short list with their numbers, so \"open DEAL-12\" in the next message goes straight to `crm_find_record_by_number`.\n\nEverything in that answer comes from the CRM at the moment of asking. Nothing is copied into a spreadsheet first, and running the same request next Monday gives next Monday's numbers. When a team keeps several pipelines (new business and renewals, say), asking for one pipeline at a time keeps the forecast meaningful, because a renewal and a first sale move at very different speeds."
+  },
+  {
+   "h2": "Good habits for reporting through an AI app",
+   "md": "Give the period explicitly (\"from 1 to 30 November\") rather than \"recently\", so the dates the app sends match what you mean. Name the pipeline when you have more than one. And when the totals matter for money decisions, ask the app to list the deals behind a figure: the deal list carries each deal's value, currency and owner, so a total can always be checked against the records it came from."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI build a sales report for my manager?",
+   "a": "It can read the dashboard and the deal reports for any period, pipeline or owner and write the summary in its own words. The numbers come from Fineguide; the wording is the app's."
+  },
+  {
+   "q": "Does the forecast convert currencies?",
+   "a": "No. Values are added as stored. When deals are in several currencies, the app can read each deal's currency from the deal list and keep them apart."
+  },
+  {
+   "q": "What is a weighted forecast?",
+   "a": "The open deals' values, each counted by its chance of winning. A 10,000 deal at 30% adds 3,000."
+  },
+  {
+   "q": "Can it find a deal if I only remember part of the name?",
+   "a": "Yes. crm_search_records finds words in deal and task titles; crm_list_deals searches names, contacts' emails and phones too."
+  }
+ ],
+ "related": [
+  "/mcp/tools/deals/",
+  "/mcp/tools/pipelines/",
+  "/mcp/tools/tasks/",
+  "/mcp/tools/crm-overview/crm-get-dashboard/",
+  "/mcp/tools/crm-overview/crm-get-deal-forecast/",
+  "/crm/",
+  "/integrations/cursor-vs-code/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_get_dashboard, crm_get_deal_forecast, crm_search_records, crm_find_record_by_number"
+ ],
+ "updated": "2026-12-10"
+}

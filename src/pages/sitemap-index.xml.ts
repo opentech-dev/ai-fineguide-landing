@@ -7,7 +7,7 @@ import { SITEMAP_SETS } from '../pseo/config.mjs';
 const SITE = 'https://fineguide.ai';
 
 export const GET: APIRoute = () => {
-  const maps = ['/sitemap.xml', '/blog/sitemap.xml', ...SITEMAP_SETS.map((s) => `/sitemaps/${s}.xml`), '/sitemaps/voice-ai-index.xml', '/sitemaps/mcp-tools.xml'];
+  const maps = ['/sitemap.xml', '/blog/sitemap.xml', ...SITEMAP_SETS.map((s) => `/sitemaps/${s}.xml`), '/sitemaps/voice-ai-index.xml'];
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

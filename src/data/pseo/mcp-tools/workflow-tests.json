@@ -1,0 +1,91 @@
+{
+ "set": "mcp-tools",
+ "slug": "workflow-tests",
+ "lang": "en",
+ "category": "Workflows",
+ "title": "Workflow tests and runs over MCP: dry-run automations",
+ "description": "The 10 MCP actions to test Fineguide workflows on real records without acting, save tests, run them again, and read each run step by step.",
+ "h1": "Testing workflows and reading their runs, from an AI app",
+ "target_phrase": "test workflow automation mcp",
+ "answer": "Ten actions let an AI app try a workflow before it goes live and see what it did after. It can test a workflow on a real chat, call, email thread or record without acting on anything, preview what the test would start from, pick test subjects, save tests and run them again, and read a workflow's runs with each step's input and result.",
+ "takeaways": [
+  "A test acts on nothing: no record changes, no email, notification or request is sent.",
+  "AI steps in a test do ask the AI and use credits like a real run, and the app should say so first.",
+  "Saved tests run again in one call, which makes re-checking after a change quick.",
+  "Reading a run waits up to 25 seconds for a run that is still going."
+ ],
+ "examples": [
+  {
+   "ask": "Test the lead routing workflow on yesterday's chat with Maria",
+   "does": "workflows_list_test_subjects finds the chat, workflows_test_workflow runs the workflow on it without acting, and workflows_get_run shows what each step would have done."
+  },
+  {
+   "ask": "Why did the call follow-up workflow fail this morning?",
+   "does": "workflows_list_runs with status FAILED returns the failed runs with why they failed, and workflows_get_run opens the one you mean step by step."
+  },
+  {
+   "ask": "Save this test as Spanish visitor, so we can run it again",
+   "does": "workflows_save_test keeps what it ran on and the changed values under that name."
+  },
+  {
+   "ask": "Rerun all the tests after my change",
+   "does": "workflows_list_tests lists the saved tests and workflows_run_test runs each without acting."
+  },
+  {
+   "ask": "What would the test start with?",
+   "does": "workflows_preview_test returns every record the run reads first, as it would read them, before anything runs."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Why test with real records",
+   "md": "A workflow that works on an invented example can still fail on the chat a real customer wrote. Fineguide's tests run on your own records: a real chat, call, email thread or CRM record of the kind the trigger watches. What makes that safe is that a test acts on nothing. No record changes, no email is sent, no notification goes out and no request reaches another system; each step lists what it would have done instead. The test is kept in the workflow's run history, marked as a test.\n\nOne thing does happen for real: a step that asks the AI to classify, summarise or extract does ask it, and uses its credits as a real run would. The server tells the app to say so before testing a workflow that has such a step, so you are not surprised by the credit use."
+  },
+  {
+   "h2": "Running a test",
+   "md": "`workflows_list_test_subjects` returns what a test of a given trigger can run on: the newest calls, chats, email threads, or records of the kind the workflow watches, each with the reference a test names it by, narrowed by a name, number, assistant, subject or mailbox. `workflows_preview_test` shows every record the run would read first, which helps check the data or choose sample values.\n\n`workflows_test_workflow` runs the test. It names what to run on, and depending on the trigger, a record change (field, before, after, or a creation), the fields of a webhook post, or sample values laid over the real record, such as a collected email. It tries the unpublished changes when the workflow has some, which is exactly what you want before publishing. It answers a run id."
+  },
+  {
+   "h2": "Reading runs",
+   "md": "`workflows_get_run` returns one run: its status and each step with what it was given, what it did, and on a test, what it would have written. A run still going is read again until it ends, for up to 25 seconds. After a test, the server asks the app to tell you step by step what it did or would have done before anything else.\n\n`workflows_list_runs` lists a workflow's runs newest first: when each started, its status (pending, running, completed, needs review, failed), whether it was a test, and why it failed. It pages up to 100 at a time and filters by status, which turns \"what broke this week?\" into one call."
+  },
+  {
+   "h2": "Saved tests",
+   "md": "`workflows_save_test` keeps a test under a name on its workflow: what it runs on and the values it changes. `workflows_list_tests` shows the saved tests, the run each last started, and whether each still fits the workflow's trigger. `workflows_run_test` runs a saved test, AI steps and their credits included, without acting on anything; `workflows_update_test` changes one; `workflows_delete_test` removes one while the runs it started stay in the history.\n\nA small set of saved tests (a typical chat, an edge case, a visitor who gave no email) is the workflow equivalent of a checklist: after every change, run them all and read the results before publishing."
+  },
+  {
+   "h2": "A test, end to end",
+   "md": "Suppose a workflow tags a chat as a complaint and creates a task for the support lead when a visitor is unhappy. Before switching it on, you ask Claude to try it on last Tuesday's chat with an angry customer. The app lists the recent chats as test subjects, picks that one, and runs the test. A few seconds later it reads the run: the classify step said complaint, the tag step would have added the complaint tag, the task step would have created a task titled with the customer's name and assigned it to the lead. Nothing was tagged and no task exists; you read what would have happened, and only then say \"turn it on\"."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does a workflow test send emails or change records?",
+   "a": "No. A test acts on nothing; each step lists what it would have done. AI steps do run and use credits."
+  },
+  {
+   "q": "Can the AI tell me why a run failed?",
+   "a": "Yes: workflows_list_runs shows each run's status and why it failed, and workflows_get_run shows every step's input and result."
+  },
+  {
+   "q": "Does a test use the published version or my latest edits?",
+   "a": "It tries the unpublished changes when there are some."
+  },
+  {
+   "q": "Are tests visible in the run history?",
+   "a": "Yes, kept with the workflow's runs and marked as tests."
+  }
+ ],
+ "related": [
+  "/mcp/tools/workflows/",
+  "/mcp/tools/workflow-tests/workflows-test-workflow/",
+  "/mcp/tools/collected-values/",
+  "/mcp/tools/conversations/",
+  "/automations/",
+  "/integrations/n8n/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts workflows_list_runs, workflows_get_run (waitWhile 25 s), workflows_test_workflow, workflows_preview_test, workflows_list_test_subjects, workflows_list_tests, workflows_save_test, workflows_update_test, workflows_delete_test, workflows_run_test"
+ ],
+ "updated": "2026-12-10"
+}

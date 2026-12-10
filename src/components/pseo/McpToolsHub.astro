@@ -1,0 +1,137 @@
+---
+/**
+ * /mcp/tools/: every action of the MCP server by area, each group with its page (src/data/pseo/mcp-tools/) and numbers
+ * from the API's daily snapshot, the action pages under their group, and the server's totals. Carries
+ * data-mcp-usage-day, which the API looks for before it tells IndexNow about the day's pages
+ * (ai-backoffice-api mcp-usage.service.ts). CollectionPage + ItemList. English only.
+ */
+import '../../styles/pseo.css';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import ClosingCta from '../ClosingCta.astro';
+import { useTranslations } from '../../i18n/utils';
+import { LABELS as CL } from '../compare/labels';
+import { SETS, SITE, listName } from '../../pseo/site';
+import {
+  AREAS, BASE, CORE, GROUPS, GROUP_INFO, TOTAL_ACTIONS, actionPages, actionsOf, callsText, day, groupLabel, groupPages, medianText,
+  statOf, successText, usage, windowText,
+} from '../../pseo/mcp-tools/data';
+
+const t = useTranslations('en');
+const L = CL.en;
+const set = SETS['mcp-tools' as keyof typeof SETS];
+const u = await usage();
+const groups = await groupPages();
+const actions = await actionPages();
+const pageOf = new Map(groups.map((g) => [g.slug, g]));
+const byArea = AREAS.map((area) => ({ area, groups: GROUPS.filter((g) => GROUP_INFO[g.slug]?.area === area && pageOf.has(g.slug)) })).filter((a) => a.groups.length);
+const anchor = (s: string) => `a-${s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+const reads = Object.values(GROUPS).reduce((n, g) => n + actionsOf(g.slug).filter((a) => a.kind === 'read' && !a.builtIn).length, 0);
+const updated = [...groups, ...actions].map((r) => r.updated).sort().pop();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: set.hub.title.replace(/ \| Fineguide$/, ''),
+  url: `${SITE}${BASE}`,
+  inLanguage: 'en',
+  description: set.hub.description,
+  ...(updated ? { dateModified: u.day && u.day > updated ? u.day : updated } : {}),
+  publisher: { '@id': `${SITE}/#org` },
+  about: { '@type': 'SoftwareApplication', name: 'Fineguide', url: `${SITE}/`, applicationCategory: 'BusinessApplication' },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: groups.length + actions.length,
+    itemListElement: [...groups, ...actions].map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: listName(r), url: `${SITE}${r.path}` })),
+  },
+};
+const h2 = 'text-3xl md:text-4xl font-semibold tracking-tight leading-tight text-balance text-[var(--color-foreground)]';
+---
+
+<Layout
+  title={set.hub.title}
+  description={set.hub.description}
+  lang="en"
+  ogImage={set.og}
+  jsonLd={jsonLd}
+  hreflang={[['en', BASE]]}
+  breadcrumb={[['/mcp/', 'MCP server'], [BASE, 'MCP tools']]}
+  alternates={[{ type: 'text/markdown', href: `${SITE}${BASE}index.md`, title: 'Fineguide MCP tools (Markdown)' }]}
+>
+  <Navbar t={t} lang="en" />
+
+  <main id="main-content" data-mcp-usage-day={u.day ?? ''}>
+    <section class="pt-36 pb-12 md:pt-44 md:pb-14 px-6">
+      <div class="max-w-7xl mx-auto">
+        <p class="eyebrow mb-5"><a href="/mcp/" class="hover:underline">MCP server</a><span aria-hidden="true"> · </span>{TOTAL_ACTIONS} actions in {GROUPS.length - 1} groups</p>
+        <h1 class="font-[var(--font-display)] text-[clamp(2.1rem,7vw,2.75rem)] sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.06] text-[var(--color-foreground)] text-balance max-w-5xl">
+          {set.hub.h1}<span class="text-[var(--color-primary)]">{set.hub.h1Accent}</span>
+        </h1>
+        <p class="mt-8 max-w-4xl text-lg md:text-xl text-[var(--color-muted)] leading-relaxed text-pretty">{set.hub.intro}</p>
+        <div class="mt-8 max-w-4xl rounded-xl border border-[var(--color-border)] band-tint px-6 py-5">
+          <p class="text-base text-[var(--color-foreground)] leading-relaxed">
+            Server address: <code class="font-mono text-[var(--color-primary)] break-all">https://fineguide.ai/api/core/mcp</code>. Sign in with your Fineguide account; the app then works as you, with your permissions. {CORE.length} of the actions are listed as tools of their own on every connection; the app finds any other one with <a href="/mcp/tools/built-in-tools/fineguide-search-actions/" class="underline underline-offset-4">fineguide_search_actions</a>. {reads} of the {TOTAL_ACTIONS} only read, so a connection with “Allow changes” switched off keeps those. <a href="/mcp/" class="underline underline-offset-4">How to connect ChatGPT, Claude, Cursor or VS Code</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="numbers" class="scroll-mt-24 py-12 md:py-14 px-6 band-tint">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">The whole server, last 30 days</h2>
+        <dl class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl">
+          <div class="rounded-xl border border-[var(--color-border)] bg-white px-5 py-5"><dt class="text-sm text-[var(--color-muted)]">Calls</dt><dd class="mt-2 text-2xl font-semibold">{u.day ? callsText(u.total) : 'collecting'}</dd></div>
+          <div class="rounded-xl border border-[var(--color-border)] bg-white px-5 py-5"><dt class="text-sm text-[var(--color-muted)]">Carried out successfully</dt><dd class="mt-2 text-2xl font-semibold">{successText(u.total)}</dd></div>
+          <div class="rounded-xl border border-[var(--color-border)] bg-white px-5 py-5"><dt class="text-sm text-[var(--color-muted)]">Median response time</dt><dd class="mt-2 text-2xl font-semibold">{medianText(u.total)}</dd></div>
+        </dl>
+        <p class="mt-6 max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed">
+          {u.day ? <>Numbers updated <time datetime={u.day}>{day(u.day)}</time>. </> : <>Numbers being collected. </>}{windowText(u)} Totals across every Fineguide customer, our own and test accounts left out, rounded; under 10 shows as “fewer than 10”. Every action’s numbers as data: <a href={`${BASE}usage.json`} class="underline underline-offset-4">{`${BASE}usage.json`}</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="py-10 px-6">
+      <div class="max-w-7xl mx-auto">
+        <nav aria-label="Areas" class="flex flex-wrap gap-2">
+          {byArea.map((a) => <a href={`#${anchor(a.area)}`} class="rounded-full border border-[var(--color-border)] px-4 py-1.5 text-sm font-medium text-[var(--color-foreground)] hover:border-[var(--color-accent-soft)]">{a.area}</a>)}
+        </nav>
+      </div>
+    </section>
+
+    {byArea.map((a) => (
+      <section id={anchor(a.area)} class="scroll-mt-24 py-12 md:py-14 px-6 border-t border-[var(--color-border)]/60">
+        <div class="max-w-7xl mx-auto">
+          <h2 class={h2}>{a.area}</h2>
+          <ul class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {a.groups.map((g) => {
+              const rec = pageOf.get(g.slug)!;
+              const s = statOf(u, 'group', g.slug);
+              const deep = actions.filter((p) => p.slug.startsWith(`${g.slug}/`));
+              return (
+                <li class="rounded-xl border border-[var(--color-border)] bg-white px-6 py-5">
+                  <a href={rec.path} class="text-xl font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)]">{groupLabel(g.slug)}</a>
+                  <p class="mt-2 text-base text-[var(--color-muted)] leading-relaxed">{rec.description}</p>
+                  <p class="mt-3 text-sm text-[var(--color-muted)]">{g.actions.length} actions · {u.day ? `${callsText(s)} calls` : 'calls being counted'}{s.successPct != null && ` · ${successText(s)} successful · median ${medianText(s)}`}</p>
+                  {deep.length > 0 && (
+                    <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+                      {deep.map((p) => <li><a href={p.path} class="font-mono text-sm text-[var(--color-primary)] underline decoration-[var(--color-border)] underline-offset-4">{p.action}</a></li>)}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>
+    ))}
+
+    <p class="px-6 py-6 max-w-7xl mx-auto text-sm text-[var(--color-muted)]">
+      This page as Markdown: <a href={`${BASE}index.md`} class="underline underline-offset-4" type="text/markdown">{`${BASE}index.md`}</a>. The REST API’s reference: <a href="/docs/" class="underline underline-offset-4">developer docs</a>.
+    </p>
+
+    <ClosingCta lang="en" rule heading="Connect your AI app to Fineguide" body="Start on the Free plan, no card needed, then add the MCP server to ChatGPT, Claude, Cursor or VS Code and ask it to work in your workspace." ctaPrimary={L.ctaPrimary} ctaSecondary={L.ctaSecondary} />
+  </main>
+
+  <Footer t={t} lang="en" />
+</Layout>

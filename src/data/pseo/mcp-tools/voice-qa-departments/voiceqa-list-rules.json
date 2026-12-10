@@ -1,0 +1,88 @@
+{
+ "set": "mcp-tools",
+ "slug": "voice-qa-departments/voiceqa-list-rules",
+ "action": "voiceqa_list_rules",
+ "lang": "en",
+ "category": "Voice QA (call scoring)",
+ "title": "voiceqa_list_rules: the rules calls are scored by, via MCP",
+ "description": "voiceqa_list_rules gives an AI app the rules a Fineguide Voice QA department's calls are scored by, with what each rule is worth, for one category or all.",
+ "h1": "voiceqa_list_rules: the standard every call is measured against",
+ "target_phrase": "call scoring rules api",
+ "answer": "voiceqa_list_rules returns the rules a department's calls are scored by, with what each is worth, optionally for one rule category. It takes the department's id. It only reads and needs read permission in the Voice QA module; rules are written and changed in the app.",
+ "takeaways": [
+  "Rules belong to a department; categories group them.",
+  "Each rule has a weight: what it is worth in the score.",
+  "Read the rules to explain any score.",
+  "Read-only."
+ ],
+ "examples": [
+  {
+   "ask": "What are we scoring sales calls on?",
+   "does": "The app reads the sales department's rules and lists them by category with their weights."
+  },
+  {
+   "ask": "Which closing rules carry the most weight?",
+   "does": "It reads the rules of the closing category and ranks them by weight."
+  },
+  {
+   "ask": "Are our support rules too strict?",
+   "does": "It reads the rules alongside a sample of low-scoring calls and suggests which rules fail most often and why."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "The standard behind every score",
+   "md": "Voice QA scores each call against its department's rules: did the agent greet properly, ask about needs, confirm next steps, follow a required disclosure. Each rule is worth a share of the score. This action returns those rules with their weights, which is what any explanation of a score ultimately rests on."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`id` is the department's id, from voiceqa_list_departments. `categoryId` keeps the answer to one rule category, from voiceqa_list_rule_categories, such as opening or closing."
+  },
+  {
+   "h2": "Why reading rules matters",
+   "md": "A score of 62 means little without the rules. With them, an AI app can say that the call lost most of its points on two heavily weighted closing rules while passing every greeting rule. That turns a number into advice. Reading the rules also helps when calls are judged unexpectedly: a rule written too broadly fails calls it was not meant for, and the pattern shows up when the rules are read next to the calls."
+  },
+  {
+   "h2": "Improving the rules",
+   "md": "Rules are written and changed in the app, by people who know what the department expects. An AI app can prepare that work: read the rules and their weights, read a sample of calls where a rule failed, and propose wording that matches what the team actually wants. For organisations starting from nothing, the help request in the phone group asks the Fineguide team to connect the phone system and write the first scoring rules with you, and the templates on this site include call scorecards to adapt."
+  },
+  {
+   "h2": "A rule review in practice",
+   "md": "Once a quarter, ask the app for each department's rules with their weights, the rules that fail most often in the period, and three calls per failing rule. Read them with the team lead: some rules need clearer wording, some need coaching, and some are fine and just hard. The review keeps the standard fair and current."
+  },
+  {
+   "h2": "Permissions",
+   "md": "Reading rules needs read permission in the Voice QA module and works on a read-only connection. The answer covers the department named, within the connection's organization."
+  },
+  {
+   "h2": "Reading rules with call results",
+   "md": "The most useful moment to read rules is right after reading a call. The call shows which rules passed and failed; the rules show what each is worth and how it is worded. Together they let an app tell a staff member exactly which behaviour cost the most points, rather than repeating a score."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI change the scoring rules?",
+   "a": "No. It reads them; rules are changed in the app."
+  },
+  {
+   "q": "What does a rule's weight mean?",
+   "a": "How much the rule is worth in a call's score."
+  },
+  {
+   "q": "Can it list rules for one category only?",
+   "a": "Yes, with categoryId."
+  }
+ ],
+ "related": [
+  "/mcp/tools/voice-qa-departments/",
+  "/mcp/tools/call-scores/voiceqa-get-call/",
+  "/mcp/tools/call-scores/voiceqa-get-dashboard/",
+  "/mcp/tools/phone-systems/",
+  "/voice-qa/",
+  "/templates/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts voiceqa_list_rules, voiceqa_list_rule_categories, support_request_help (call analysis)"
+ ],
+ "updated": "2026-12-10"
+}

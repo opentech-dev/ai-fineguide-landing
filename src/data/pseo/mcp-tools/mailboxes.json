@@ -1,0 +1,103 @@
+{
+ "set": "mcp-tools",
+ "slug": "mailboxes",
+ "lang": "en",
+ "category": "Email inbox",
+ "title": "Mailboxes and inbox setup MCP tools | Fineguide",
+ "description": "The 10 read-only MCP actions about Fineguide's inbox setup: mailboxes, who can be assigned, tags, saved views, routing rules, signature, hosted domain.",
+ "h1": "Mailboxes, views and routing rules, read by an AI app",
+ "target_phrase": "email inbox rules mcp",
+ "answer": "Ten read-only actions describe how Fineguide's inbox is set up. An AI app can read which departments' mail you see, the mailboxes and whether each can send, who a thread can be assigned to, the conversation tags, your saved views, the routing rules for incoming mail, your signature, the hosted sending domain, a hosted address preview, and the likely server settings for an address.",
+ "takeaways": [
+  "All ten actions only read; nothing about the inbox's setup is changed through them.",
+  "Rules are listed in the order they run, with what each matches and what it does.",
+  "A mailbox is either hosted by Fineguide or the organization's own account connected.",
+  "Previewing a hosted address creates nothing."
+ ],
+ "examples": [
+  {
+   "ask": "Which mailboxes do we have, and which can send?",
+   "does": "inbox_list_mailboxes returns each address, whether it is hosted or connected, and whether it can send."
+  },
+  {
+   "ask": "Why did this email land with the billing team?",
+   "does": "inbox_list_rules returns the rules in the order they run, and the app finds the one whose sender or subject match sent it there."
+  },
+  {
+   "ask": "Who can I assign threads to?",
+   "does": "inbox_list_members returns everyone a thread can be assigned to or mentioned in a note, by id."
+  },
+  {
+   "ask": "What address would a hosted support mailbox get?",
+   "does": "inbox_preview_hosted_address returns the address without creating anything."
+  },
+  {
+   "ask": "How do I connect ana@lopezstudio.com?",
+   "does": "inbox_guess_mail_provider says which provider the address is most likely on and its server settings, for connecting it in the app."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "The inbox behind the threads",
+   "md": "Before an AI app can help with email well, it needs to know how the inbox is arranged: which mailboxes feed it, which departments' mail the person sees, how incoming mail is sorted, who can take a thread. These ten actions answer exactly that, and all of them only read. Changing the setup (adding a mailbox, editing a rule) stays in the app, where a person does it.\n\nThat makes this group safe to use on any connection, read-only included, and useful for two jobs: explaining the setup to a new team member, and finding out why a particular email went where it did."
+  },
+  {
+   "h2": "Who sees what",
+   "md": "`inbox_get_scope` says which departments the person works in and which departments' mail the inbox shows them. It is the reason two colleagues can see different threads, and the first thing to read when someone asks \"why can't I see the email from Nordwind?\". `inbox_list_members` returns everyone a thread can be assigned to or mentioned in a note, by id, which the reply and note features need."
+  },
+  {
+   "h2": "Mailboxes and sending",
+   "md": "`inbox_list_mailboxes` lists the organization's mailboxes: each address, whether it is hosted by Fineguide or the organization's own account connected, and whether it can send. Hosted mailboxes send from a domain Fineguide sets up; `inbox_get_hosted_domain` says whether that sending domain is ready, with its DNS records, and `inbox_preview_hosted_address` shows the address the organization would get for a new hosted mailbox, creating nothing.\n\nFor connecting an existing account, `inbox_guess_mail_provider` takes an address and answers the provider it is most likely on with that provider's server settings. The connection itself is made in the app."
+  },
+  {
+   "h2": "Sorting: rules, views and tags",
+   "md": "`inbox_list_rules` returns the rules applied to mail that opens a thread, in the order they run: what each matches (mailbox, sender, subject) and what it does (assign, set a department, tag). Reading them in order explains any routing decision, because the first matching rules shape where a thread lands. `inbox_list_views` returns the person's saved views, each a folder with its filters. `inbox_list_tags` lists the conversation tags a thread can carry, the same set chats use."
+  },
+  {
+   "h2": "The signature",
+   "md": "`inbox_get_signature` returns the person's own email signature. It is mostly read so an app knows not to add one: replies written into the reply box get the signature from the reply box itself."
+  },
+  {
+   "h2": "Explaining a routing puzzle, step by step",
+   "md": "\"An email from accounts@nordwind.de went to Billing, but it was about a delivery\" is a typical question. The app reads the rules in order, finds that a rule matching the sender's domain assigns everything from nordwind.de to the billing department, reads your scope to confirm why you did not see it, and suggests a narrower rule (match the subject as well) that you then set up in the app. No setting changes until you change it."
+  },
+  {
+   "h2": "Permissions for reading the setup",
+   "md": "These actions need the Inbox module's read permission. Each answers for the person signed in: the scope, the views and the signature are their own; the mailboxes, members, tags and rules are the organization's, as the inbox's settings show them to that person."
+  },
+  {
+   "h2": "A setup review for a new teammate",
+   "md": "\"Explain our inbox to Victor, who starts on Monday\" becomes: the mailboxes and which can send, the departments and whose mail each sees, the rules in order with what they do, and the tags in use. The app writes it as a one-page guide, and nothing in the setup changes while it reads."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI change our inbox rules?",
+   "a": "No. These actions only read the rules, views and mailboxes; changes are made in the app."
+  },
+  {
+   "q": "Can it connect a new mailbox?",
+   "a": "It can suggest the provider's server settings and preview a hosted address; connecting a mailbox is done in the app."
+  },
+  {
+   "q": "Why do I see different threads than my colleague?",
+   "a": "Each person sees the departments' mail their scope allows; inbox_get_scope shows yours."
+  },
+  {
+   "q": "Does a hosted mailbox need DNS changes?",
+   "a": "inbox_get_hosted_domain shows whether the hosted sending domain is ready, with its DNS records."
+  }
+ ],
+ "related": [
+  "/mcp/tools/email-inbox/",
+  "/mcp/tools/team/",
+  "/mcp/tools/tags/",
+  "/mcp/tools/invoices/",
+  "/messages/",
+  "/integrations/email/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts inbox_get_scope, inbox_list_mailboxes, inbox_list_members, inbox_list_tags, inbox_list_views, inbox_list_rules, inbox_get_signature, inbox_get_hosted_domain, inbox_preview_hosted_address, inbox_guess_mail_provider"
+ ],
+ "updated": "2026-12-10"
+}

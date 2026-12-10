@@ -1,0 +1,84 @@
+{
+ "set": "mcp-tools",
+ "slug": "email-inbox/inbox-write-reply",
+ "action": "inbox_write_reply",
+ "lang": "en",
+ "category": "Email inbox",
+ "title": "inbox_write_reply: draft an email reply for a person to send",
+ "description": "inbox_write_reply puts a reply in your own reply box on a Fineguide inbox thread, for you to read, change and send. The AI app sends nothing.",
+ "h1": "inbox_write_reply: a reply drafted by your AI app, sent by you",
+ "target_phrase": "ai draft email reply shared inbox",
+ "answer": "inbox_write_reply writes a reply into the person's own reply box on an inbox thread, as plain text or Markdown, to whoever last wrote or to everyone on the last message. Nothing is sent: the person sees it next time they open the thread, reads it, changes it and sends it. It replaces whatever they had started writing there. It needs write permission in the Inbox module.",
+ "takeaways": [
+  "Never sends: a person always presses send.",
+  "Read the thread first and answer its last message in its language.",
+  "Leave out the signature; the reply box adds it.",
+  "Overwrites unsent text in that reply box; inbox_get_unsent_text reads it first."
+ ],
+ "examples": [
+  {
+   "ask": "Draft a reply to Nordwind confirming Friday's delivery",
+   "does": "The app reads the thread, then writes a short German reply to the last message, since Nordwind wrote in German; you open the thread and send it."
+  },
+  {
+   "ask": "Reply to all on the Baltic thread that we need the signed order first",
+   "does": "It writes the reply with mode replyAll, addressed to everyone on the last message."
+  },
+  {
+   "ask": "Polish what I started writing to Maria",
+   "does": "It reads your unsent text, improves it and writes it back into the reply box."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Help with writing, not with sending",
+   "md": "Most of the time spent on email is reading and writing, not pressing send. This action gives an AI app the writing part and keeps the sending with a person. The reply appears in the person's own reply box on the thread, under their name, where they can read it, change a word or rewrite it, and send it when they are happy.\n\nIt is the only inbox action that writes anything, and what it writes never leaves the organization by itself."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`key` is the thread's id, from the thread list. `mode` is reply (to whoever last wrote) or replyAll (to everyone on the last message). `text` is the reply, as plain text or Markdown."
+  },
+  {
+   "h2": "How the server asks apps to write",
+   "md": "The action's description gives the AI app three rules. Read the thread first with inbox_get_thread, so the reply answers what was actually said. Answer the last message in the language it was written in, so a German email gets a German reply even if you asked in English. Leave out the signature, because the reply box adds the person's own."
+  },
+  {
+   "h2": "The one thing to watch",
+   "md": "Writing a reply replaces whatever the person had already started in that reply box. A careful app reads the unsent text first with inbox_get_unsent_text and either builds on it or asks before replacing it. The person sees the new draft the next time they open the thread."
+  },
+  {
+   "h2": "Good uses",
+   "md": "Long threads where the reply must address several points; customers writing in a language the person reads slowly; routine confirmations that still deserve a personal touch. In each case the app saves the drafting time and the person keeps the judgement."
+  },
+  {
+   "h2": "Permissions",
+   "md": "Reading threads needs read permission in the Inbox module; writing into the reply box needs write permission and a connection with Allow changes on. The app sees the threads the person sees, and writes only into that person's own reply box, never into a colleague's."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does the AI send emails?",
+   "a": "No. It writes into your reply box; you send."
+  },
+  {
+   "q": "What language will the reply be in?",
+   "a": "The language of the thread's last message."
+  },
+  {
+   "q": "Will it overwrite what I was typing?",
+   "a": "Yes, in that reply box; the app can read your unsent text first."
+  }
+ ],
+ "related": [
+  "/mcp/tools/email-inbox/",
+  "/mcp/tools/mailboxes/",
+  "/mcp/tools/contacts/",
+  "/mcp/tools/comments/",
+  "/messages/",
+  "/integrations/email/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts inbox_write_reply, inbox_get_thread, inbox_get_unsent_text"
+ ],
+ "updated": "2026-12-10"
+}

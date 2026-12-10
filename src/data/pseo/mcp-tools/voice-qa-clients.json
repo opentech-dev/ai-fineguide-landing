@@ -1,0 +1,103 @@
+{
+ "set": "mcp-tools",
+ "slug": "voice-qa-clients",
+ "lang": "en",
+ "category": "Voice QA (call scoring)",
+ "title": "Voice QA callers over MCP: client call history and scores",
+ "description": "The 4 read-only MCP actions for the callers on Fineguide Voice QA calls: list them by number and name, read one caller's calls, and their history.",
+ "h1": "The callers on your scored calls, read by an AI app",
+ "target_phrase": "customer call history mcp",
+ "answer": "Four read-only actions cover the clients on recorded calls, the people who called you or whom you called. An AI app can list them by phone number and name where known, with their calls and average score; list only the ones with a known name; read one client's calls and figures for a period; and follow their score, minutes or calls day by day.",
+ "takeaways": [
+  "All four actions only read.",
+  "Clients are recognised by phone number; a name appears where one is known.",
+  "A client's history shows score, minutes or calls per day over a period.",
+  "Lists sort by average score, number of calls or creation date, and narrow by department."
+ ],
+ "examples": [
+  {
+   "ask": "Which callers had the worst experience this month?",
+   "does": "voiceqa_list_clients sorted by average score ascending returns callers with their calls and average, and the app reads the lowest ones' calls."
+  },
+  {
+   "ask": "Show every call with +44 7700 900123",
+   "does": "voiceqa_list_clients finds the caller by number and voiceqa_get_client returns their calls and figures."
+  },
+  {
+   "ask": "How often has Nordwind's buyer called support since September?",
+   "does": "voiceqa_get_client_history with metric conversations from September to today returns the calls day by day."
+  },
+  {
+   "ask": "List the callers we know by name",
+   "does": "voiceqa_list_named_clients returns the clients whose name is known."
+  },
+  {
+   "ask": "Did the caller who complained last week call again?",
+   "does": "The app reads that client's calls with voiceqa_get_client for the days since and checks for new ones."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Clients in Voice QA",
+   "md": "On a scored call there are two sides: your staff member and the client. Voice QA keeps the client side as its own list, recognised by phone number, with a name where one is known, and each client's calls and average score. That view answers questions the staff view cannot: is one customer having a bad time with everyone, how often does a caller come back, which callers drive the most minutes.\n\nThe four actions read that list. They do not change clients or calls."
+  },
+  {
+   "h2": "Listing callers",
+   "md": "`voiceqa_list_clients` lists clients on recorded calls, by phone number and name where known, with their calls and average score. It narrows by department, by a keyword, and to clients with a name, and sorts by average score, number of calls or when the client first appeared. `voiceqa_list_named_clients` returns just the clients whose name is known, a shorter list for matching against CRM contacts."
+  },
+  {
+   "h2": "One caller's story",
+   "md": "`voiceqa_get_client` returns one client's calls and figures, for a period when given. `voiceqa_get_client_history` returns their score, minutes or number of calls day by day between two dates. Together they show a relationship over time: a customer whose calls grow longer and score lower week after week is worth a call from a manager before they leave."
+  },
+  {
+   "h2": "Callers and the CRM",
+   "md": "Voice QA clients and CRM contacts are separate lists that meet at the phone number. An AI app can bridge them: take a caller's number from Voice QA, find the contact with that exact phone in the CRM, and then write a comment on the contact with the summary of a difficult call, or create a follow-up task. On the CRM side, each contact's calls show their Voice QA score as well."
+  },
+  {
+   "h2": "Repeat callers",
+   "md": "A caller who rings three times in a week about the same matter is a signal: either the first answer did not solve it, or something is wrong elsewhere. Reading a client's history with the metric set to calls, over a short period, finds repeat callers quickly. For matters that span several calls, Voice QA's cases gather the calls around one matter, which the cases actions read."
+  },
+  {
+   "h2": "Reading responsibly",
+   "md": "Client records hold phone numbers and what was said on calls. The actions follow the person's own permissions in the Voice QA module and the connection's organization; the usage numbers published on this page count calls to the actions, never which client was read."
+  },
+  {
+   "h2": "A worked example: before calling an unhappy customer back",
+   "md": "A manager is about to call back a customer who complained. They ask Claude: \"Everything about the caller on +44 7700 900123 in the last 60 days.\" The app finds the client by the number, reads their calls and figures for the period, and their score history. It then reads the two lowest-scoring calls in full, with the transcript and the rules each one missed, and the values extracted from them (say, an order number and the reason for calling). Finally it checks the CRM for a contact with that phone and lists any open deal or task. The manager gets one page: who the caller is, how many times they called, what went wrong each time, and what is still open, all read in a minute and nothing changed."
+  },
+  {
+   "h2": "Sorting the list for different questions",
+   "md": "Sorted by average score ascending, the list shows customers whose calls go worst. Sorted by number of calls, it shows the heaviest callers, who may need a dedicated contact or a better self-service answer. Sorted by when they first appeared, it shows new callers, useful after a campaign to see who responded by phone."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI find all calls from one phone number?",
+   "a": "Yes: it finds the client by number and reads their calls with voiceqa_get_client."
+  },
+  {
+   "q": "Are Voice QA clients the same as CRM contacts?",
+   "a": "They are separate lists that share the phone number; an app can match them, and each contact's calls in the CRM show their Voice QA score."
+  },
+  {
+   "q": "Can it tell if a customer keeps calling back?",
+   "a": "Yes: the client's history with the calls metric over a short period shows repeat calls."
+  },
+  {
+   "q": "Does it change anything?",
+   "a": "No. These four actions only read."
+  }
+ ],
+ "related": [
+  "/mcp/tools/call-scores/",
+  "/mcp/tools/voice-qa-staff/",
+  "/mcp/tools/contacts/",
+  "/mcp/tools/voice-qa-cases/",
+  "/voice-qa/",
+  "/call-center/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts voiceqa_list_clients, voiceqa_list_named_clients, voiceqa_get_client, voiceqa_get_client_history"
+ ],
+ "updated": "2026-12-10"
+}

@@ -1,0 +1,15 @@
+---
+// One /mcp/tools/<group>/<action>/ page per action record in src/data/pseo/mcp-tools/<group>/ that passes the gate.
+import McpToolPage from '../../../../../components/pseo/McpToolPage.astro';
+import { actionPages, type McpRecord } from '../../../../../pseo/mcp-tools/data';
+
+export async function getStaticPaths() {
+  return (await actionPages()).map((record) => {
+    const [group, action] = record.slug.split('/');
+    return { params: { group, action }, props: { record } };
+  });
+}
+const { record } = Astro.props as { record: McpRecord };
+---
+
+<McpToolPage record={record} />

@@ -1,0 +1,107 @@
+{
+ "set": "mcp-tools",
+ "slug": "voice-qa-departments",
+ "lang": "en",
+ "category": "Voice QA (call scoring)",
+ "title": "Voice QA departments and scoring rules over MCP",
+ "description": "The 9 read-only MCP actions for Fineguide Voice QA departments: their figures, history, phone numbers, extracted values, and the rules calls are scored by.",
+ "h1": "Departments and their scoring rules, read by an AI app",
+ "target_phrase": "call scoring rules mcp",
+ "answer": "Nine read-only actions describe how Voice QA is organised. An AI app can list departments, read one's figures for a period or one staff member, follow its score, minutes or calls day by day, list the phone numbers whose calls belong to it, see deleted departments, read the values extracted from its calls, and read its scoring rules with their weights, grouped in categories.",
+ "takeaways": [
+  "All nine actions only read; rules are written and changed in the app.",
+  "A department's phone numbers decide which calls belong to it.",
+  "Rules are grouped in categories and each rule has a weight.",
+  "Departments can extract values from calls, such as an order number or the reason for calling."
+ ],
+ "examples": [
+  {
+   "ask": "What are the scoring rules for the sales department?",
+   "does": "voiceqa_list_departments finds its id and voiceqa_list_rules returns the rules with what each is worth."
+  },
+  {
+   "ask": "Which rule category drags the support score down?",
+   "does": "voiceqa_get_department with rule averages for the period returns the averages by category, and the app names the weakest."
+  },
+  {
+   "ask": "Which numbers count as the reception department?",
+   "does": "voiceqa_list_department_phones returns the phone numbers whose calls belong to it."
+  },
+  {
+   "ask": "What do we extract from support calls?",
+   "does": "voiceqa_list_department_variables returns the values taken from that department's calls, by name."
+  },
+  {
+   "ask": "How did the department's score move this quarter?",
+   "does": "voiceqa_get_department_history with metric score returns it day by day."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Departments are the frame of Voice QA",
+   "md": "Voice QA scores calls per department, because a sales call and a support call are judged by different standards. Each department has the phone numbers whose calls belong to it, its scoring rules grouped in categories, and the values it extracts from calls. These nine actions read all of that, plus each department's figures. None of them changes the setup."
+  },
+  {
+   "h2": "Departments and their figures",
+   "md": "`voiceqa_list_departments` lists the departments whose calls are scored, by id, searchable and pageable. `voiceqa_get_department` returns a department's figures for a period, optionally for one staff member, including the rule averages by category unless asked to leave them out (they read every scored call's rule results in the period, so leaving them out answers faster). `voiceqa_get_department_history` returns the department's score, minutes or calls day by day between two dates. `voiceqa_list_deleted_departments` lists departments that were deleted."
+  },
+  {
+   "h2": "Which calls belong where",
+   "md": "`voiceqa_list_department_phones` returns the phone numbers whose calls belong to a department, searchable by part of a number. This is the mapping that decides which rules score a call, and the first thing to check when a call was judged by the wrong standard."
+  },
+  {
+   "h2": "Rules and categories",
+   "md": "`voiceqa_list_rule_categories` returns the categories a department's rules are grouped in, such as opening, discovery or closing. `voiceqa_list_rules` returns the rules a department's calls are scored by, with what each is worth, optionally for one category. Reading them is how an AI app explains a score: a call scored low because it missed two heavily weighted closing rules, not because the greeting was short."
+  },
+  {
+   "h2": "Values extracted from calls",
+   "md": "Departments can extract values from their calls: an order number, the reason for calling, a product mentioned. `voiceqa_get_variable_types` returns the kinds of value a department can extract, and `voiceqa_list_department_variables` returns the values one department's calls are mined for, by name. Those values appear on each scored call, which makes calls searchable and countable by what was discussed."
+  },
+  {
+   "h2": "Improving rules with an AI app",
+   "md": "Rules are written and changed in the app. An AI app is still useful before that change: it can read a department's rules and their weights, read a sample of calls that scored unexpectedly, and suggest which rule is too strict or missing. For organisations that want help writing their first rules, the phone group's help request asks the Fineguide team to set up call analysis with them."
+  },
+  {
+   "h2": "Reading a department's setup end to end",
+   "md": "A new quality manager asks: \"Explain how the support department is scored.\" The app lists the department, reads its rule categories and every rule with its weight, the phone numbers whose calls belong to it, and the values extracted from its calls. It writes the answer as a short guide: which calls count as support, what a perfect call looks like by category, which rules weigh most, and what Voice QA pulls out of each call. Reading the department's figures for the last month with rule averages then shows where the team stands against that standard, category by category."
+  },
+  {
+   "h2": "Figures for a period and for one person",
+   "md": "The department figures action takes an optional staff member. With it, the answer is that person's results inside the department, which is how a lead compares one agent to the team average on the same rules and the same period. Without it, the answer is the whole department."
+  },
+  {
+   "h2": "History and trends",
+   "md": "The department history action reads score, minutes or calls day by day. Minutes and calls show load (which days the phones are busiest, whether a campaign doubled the calls), while the score over the same days shows whether quality held up under that load. An app can read all three for a quarter and point out the weeks where volume rose and quality fell, which are the weeks worth looking into."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI change the scoring rules?",
+   "a": "No. These actions read rules and categories; rules are written in the app."
+  },
+  {
+   "q": "Why was a call scored by the wrong rules?",
+   "a": "The call's phone number decides its department; voiceqa_list_department_phones shows which numbers belong where."
+  },
+  {
+   "q": "What are rule averages?",
+   "a": "The average results of a department's rules by category over a period, read from every scored call in it."
+  },
+  {
+   "q": "Can Voice QA pull an order number out of a call?",
+   "a": "Yes, when the department extracts that value; voiceqa_list_department_variables lists what it extracts."
+  }
+ ],
+ "related": [
+  "/mcp/tools/call-scores/",
+  "/mcp/tools/voice-qa-staff/",
+  "/mcp/tools/voice-qa-cases/",
+  "/mcp/tools/voice-qa-departments/voiceqa-list-rules/",
+  "/mcp/tools/phone-systems/",
+  "/voice-qa/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts voiceqa_list_departments, voiceqa_get_department, voiceqa_get_department_history, voiceqa_list_department_phones, voiceqa_list_deleted_departments, voiceqa_get_variable_types, voiceqa_list_department_variables, voiceqa_list_rules, voiceqa_list_rule_categories"
+ ],
+ "updated": "2026-12-10"
+}

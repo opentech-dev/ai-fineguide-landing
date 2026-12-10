@@ -1,0 +1,80 @@
+{
+ "set": "mcp-tools",
+ "slug": "custom-actions/agents-create-custom-action",
+ "action": "agents_create_custom_action",
+ "lang": "en",
+ "category": "AI assistants",
+ "title": "agents_create_custom_action: let a chatbot call your API",
+ "description": "agents_create_custom_action gives a Fineguide assistant a call to another system, made in conversation; keys stay on the Secrets page.",
+ "h1": "agents_create_custom_action: an assistant that can look things up in your systems",
+ "target_phrase": "chatbot call external api",
+ "answer": "agents_create_custom_action gives an assistant a custom action: a call to another system it makes in a conversation when the action's description says it should. The app writes the method, the address, headers, typed parameters and a body. Authentication keys never go this way: they are saved on the Secrets page and the header is added on the action's page.",
+ "takeaways": [
+  "The description decides when the assistant calls it.",
+  "Parameters are typed, can be required, and can list allowed values.",
+  "An authenticating header is added in the app, never through the AI app.",
+  "Needs write permission in the Assistants module."
+ ],
+ "examples": [
+  {
+   "ask": "Let the shop assistant check an order's status at shop.example.com/api/orders/{number}",
+   "does": "The app creates a GET action named order_status with a required path parameter number and a description telling the assistant to call it when a visitor asks about their order."
+  },
+  {
+   "ask": "Add a stock check that sends the product code",
+   "does": "It creates an action with a query parameter product_code and a description for questions about availability."
+  },
+  {
+   "ask": "Our API needs a key",
+   "does": "The app creates the action without the key and tells you to save the key on the Secrets page and add the header on the action's page."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "From answering to doing",
+   "md": "An assistant that can only answer from text cannot tell a visitor where their parcel is. A custom action can: it is a call to your order system, booking tool or inventory that the assistant makes during the conversation, filling the parameters from what the visitor said and using the answer in its reply. This action creates one."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`botId` is the assistant and `name` labels the action. `params` holds the whole call: a one-word `name` for the action (order_status), a `description` of when the assistant should call it, the `method` (get, post, put, patch or delete), the `url` with {param} placeholders for path parameters, the content type, headers, the `parameters` (each with a name, a type of text, number or yes/no, whether it is required, where it goes, a description and optionally the allowed values), and for methods that send one, a `body` with {{param}} placeholders."
+  },
+  {
+   "h2": "The description is the trigger",
+   "md": "The assistant decides to call an action by reading its description. \"Call this when the visitor asks where their order is or when it will arrive; ask for the order number if they have not given it\" works far better than \"order API\". Parameter descriptions guide what the assistant asks the visitor for, so \"the order number from the confirmation email, like FG-12345\" helps it ask the right question."
+  },
+  {
+   "h2": "Keys stay out of the chat",
+   "md": "A header that authenticates, such as Authorization or an API key, is not sent through the AI app. The rule is the server's: the key is saved by a person on the Secrets page, and the header is added on the action's page in the app, where it appears as a reference to the saved secret. That keeps credentials out of chat transcripts and out of any AI app's memory, and it is why an action with such a header is also changed on its page rather than through the update action."
+  },
+  {
+   "h2": "Testing it",
+   "md": "Before relying on an action, try it in a real conversation with the assistant and read the reply. In the app, actions can also be tested from their page."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI give my chatbot access to my API key?",
+   "a": "No. Keys are saved on the Secrets page and added to the action in the app."
+  },
+  {
+   "q": "When will the assistant call the action?",
+   "a": "When the conversation matches the action's description."
+  },
+  {
+   "q": "Which HTTP methods are supported?",
+   "a": "get, post, put, patch and delete."
+  }
+ ],
+ "related": [
+  "/mcp/tools/custom-actions/",
+  "/mcp/tools/assistants/",
+  "/mcp/tools/collected-values/",
+  "/mcp/tools/workflows/",
+  "/integrations/api-actions/",
+  "/integrations/rest-api/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts agents_create_custom_action, agents_get_custom_action, agents_update_custom_action"
+ ],
+ "updated": "2026-12-10"
+}

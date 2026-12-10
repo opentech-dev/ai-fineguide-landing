@@ -19,6 +19,7 @@
  */
 import { createHash } from 'node:crypto';
 import { SETS, addressParts, recordId, recordPath } from './config.mjs';
+import { checkMcpRecord } from './mcp-tools/set.mjs';
 
 /** @typedef {{ ok: boolean, status?: number, note?: string }} SourceAnswer */
 /**
@@ -57,6 +58,8 @@ export function prose(r) {
     r.answer ?? '',
     ...(Array.isArray(r.sections) ? r.sections.map((s) => `${s?.h2 ?? ''}\n${plain(s?.md ?? '')}`) : []),
     ...(Array.isArray(r.faq) ? r.faq.map((f) => `${f?.q ?? ''}\n${f?.a ?? ''}`) : []),
+    // The example requests of the MCP tools pages, which are the page's own words too.
+    ...(Array.isArray(r.examples) ? r.examples.map((e) => `${e?.ask ?? ''}\n${e?.does ?? ''}`) : []),
   ].join('\n');
 }
 
@@ -69,7 +72,7 @@ export function shingles(w, n = 5) {
 
 /** Everything a reader sees, for the banned-word scan. @param {any} r */
 function visible(r) {
-  return JSON.stringify([r.title, r.description, r.h1, r.answer, r.takeaways, r.sections, r.table, r.steps, r.faq, r.template, r.category]);
+  return JSON.stringify([r.title, r.description, r.h1, r.answer, r.takeaways, r.sections, r.table, r.steps, r.faq, r.template, r.category, r.examples]);
 }
 
 // ── rules ────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -178,7 +181,9 @@ export function checkRecord(r, ctx) {
 
   // Words of its own.
   const n = words(prose(r)).length;
-  if (n < set.minWords) errors.push(`${n} words of prose (${set.minWords} at least for ${set.id})`);
+  const min = /** @type {any} */ (set).minWordsDeep && addressParts(r)?.length === 2 ? /** @type {any} */ (set).minWordsDeep : set.minWords;
+  if (n < min) errors.push(`${n} words of prose (${min} at least for ${set.id}${min !== set.minWords ? ' action pages' : ''})`);
+  if (set.id === 'mcp-tools') errors.push(...checkMcpRecord(r));
 
   // Banned words, headings, prices, raw HTML.
   const seen = visible(r);
@@ -221,7 +226,7 @@ export function checkRecord(r, ctx) {
       continue;
     }
     const p = normPath(l);
-    if (ctx.sitePaths.has(p) || isPseoPath(p)) continue;
+    if (ctx.sitePaths.has(p) || isProgrammatic(p)) continue;
     if (p.startsWith('/blog/') && !ctx.blogKnown) {
       warnings.push(`related ${p}: the blog's posts could not be read, not checked`);
       continue;
@@ -233,6 +238,8 @@ export function checkRecord(r, ctx) {
 
 /** @param {string} p */
 const isPseoPath = (p) => /^\/(integrations|alternatives|vs|templates|guides)\/./.test(p) || /^\/industries\/[^/]+\/[^/]+\/$/.test(p);
+/** A programmatic page's address, the MCP tools pages (/mcp/tools/…) included. @param {string} p */
+const isProgrammatic = (p) => isPseoPath(p) || /^\/mcp\/tools\/./.test(p);
 
 /**
  * The whole gate over every record: each record's own checks, then uniqueness within its set, then links between
@@ -305,7 +312,7 @@ export function gate(items, ctx) {
     dropped = new Map();
     for (const x of live) {
       const all = (x.record.related ?? []).map(normPath);
-      const bad = all.filter((p) => isPseoPath(p) && !paths.has(p) && !ctx.sitePaths.has(p));
+      const bad = all.filter((p) => isProgrammatic(p) && !paths.has(p) && !ctx.sitePaths.has(p));
       if (all.length - bad.length < 3) refuse(x.id, x.file, x.record.set, [`only ${all.length - bad.length} related link(s) left once unpublished pages are taken out (${bad.join(', ')}); 3 at least`]);
       else {
         if (bad.length) dropped.set(x.file, bad);

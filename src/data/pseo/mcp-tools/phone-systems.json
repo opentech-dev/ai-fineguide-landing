@@ -1,0 +1,95 @@
+{
+ "set": "mcp-tools",
+ "slug": "phone-systems",
+ "lang": "en",
+ "category": "Team, account and phone",
+ "title": "Phone systems MCP tools: telephony connections and help",
+ "description": "The 6 MCP actions about Fineguide phone connections: telephony and call-import systems, the SIP address, a Twilio check, and asking for setup help.",
+ "h1": "Phone system connections and setup help, from an AI app",
+ "target_phrase": "telephony integration mcp",
+ "answer": "Six actions cover how Fineguide connects to phones. An AI app can list telephony connections with their kind, host, status and lines, read one with every secret hidden, read Fineguide's own SIP address for carriers and PBXs, check a Twilio connection, list every phone system with what uses it, and ask the Fineguide team to help set up call analysis, a phone line or a mailbox.",
+ "takeaways": [
+  "Four of the six actions only read; the Twilio check and the help request change something.",
+  "Logins and secrets are never shown: connections are read with every secret hidden.",
+  "Only Twilio connections can be checked; other kinds are refused.",
+  "A help request is sent once a day at most; asking again the same day says it was already asked."
+ ],
+ "examples": [
+  {
+   "ask": "Which phone connections do we have, and are they working?",
+   "does": "telephony_list_integrations returns each connection's kind, host, status and how many lines use it."
+  },
+  {
+   "ask": "Why is our Twilio number not reaching the assistant?",
+   "does": "telephony_test_integration checks that the Twilio connection is set up to send calls to Fineguide and records the verdict as its status; telephony_get_integration shows the last error."
+  },
+  {
+   "ask": "What SIP address do I give our carrier?",
+   "does": "telephony_get_sip_endpoint returns Fineguide's own SIP address, or says it is not set up on this server."
+  },
+  {
+   "ask": "Is our PBX still importing calls into Voice QA?",
+   "does": "voiceqa_list_phone_systems shows each phone system, whether Voice QA imports from it, when it last read calls and whether it is failing now, with why."
+  },
+  {
+   "ask": "Ask Fineguide to help us connect our phone system for call scoring",
+   "does": "support_request_help sends the call analysis request with your note; the team emails you to agree a time."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Two ways phones meet Fineguide",
+   "md": "Phones connect to Fineguide for two different jobs. Telephony places and receives AI calls through a phone connection, such as a Twilio account or a SIP trunk, so an assistant can answer your number or call customers. Voice QA imports recorded calls from a phone system to score them. One phone system can serve both, and this group reads both sides.\n\nSetting up a connection means entering logins and keys, which never pass through an AI app; that happens in the app. What an app can do here is read the state of every connection, check a Twilio one, and ask a person on the Fineguide team for help."
+  },
+  {
+   "h2": "Telephony connections",
+   "md": "`telephony_list_integrations` lists the organization's phone system connections in Telephony, each with its kind, host, status and how many lines use it. `telephony_get_integration` returns one connection whole, its kind, host, status, last error and settings, with every secret hidden. The last error is usually the fastest clue when calls stop arriving.\n\n`telephony_get_sip_endpoint` returns Fineguide's own SIP address: the address a carrier or PBX sends calls to, such as a Twilio trunk's origination address or a PBX trunk's destination. When the server has none set up, it says so.\n\n`telephony_test_integration` checks that a Twilio connection is set up to send calls to Fineguide and records the verdict as the connection's status. It only works on Twilio connections; any other kind is refused. Because it records a status, it is a change and needs Allow changes."
+  },
+  {
+   "h2": "Phone systems across Voice QA and Telephony",
+   "md": "`voiceqa_list_phone_systems` lists every phone system the organization has and what uses it. For Voice QA it shows whether importing calls is on, and for systems on the new import, when calls were last read and whether the import is failing now, with why. For Telephony it shows the system placing calls. A PBX used by both appears once. It gives each system's name, kind and host, never its login."
+  },
+  {
+   "h2": "Asking a person to help",
+   "md": "`support_request_help` asks the Fineguide team to set something up with you, for jobs that need a person: connecting your phone system and writing the scoring rules for call analysis, connecting a phone line for an AI voice, connecting a mailbox, or something else described in a note. The team emails you to agree a time, and the action answers with the address they will write from. If you sent the same request in the last day, it answers that it was already asked, so nothing is sent twice."
+  },
+  {
+   "h2": "Troubleshooting with an AI app",
+   "md": "When calls stop reaching the assistant, a short sequence covers most causes: list the connections and their status, read the failing one's last error, for Twilio run the check, and read the SIP address the carrier should be sending to. If the answer is not clear from that, the help request brings in a person, with the app's findings in the note."
+  },
+  {
+   "h2": "Permissions",
+   "md": "Reading connections and phone systems needs read permission in the module each action belongs to (the CRM module for Telephony connections, Voice QA for its phone systems); running the Twilio check needs write permission; the help request needs only a signed-in member."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI add a phone connection?",
+   "a": "No. Connections need logins and keys, which are entered in the app. The app can read connections, check a Twilio one and ask the team for help."
+  },
+  {
+   "q": "Does it see our SIP or Twilio passwords?",
+   "a": "No. Connections are read with every secret hidden."
+  },
+  {
+   "q": "Can it test any phone connection?",
+   "a": "Only Twilio connections; other kinds are refused."
+  },
+  {
+   "q": "What does the help request do?",
+   "a": "It asks the Fineguide team to help with call analysis, a phone line, a mailbox or something else; they email you to agree a time."
+  }
+ ],
+ "related": [
+  "/mcp/tools/call-scores/",
+  "/mcp/tools/voice-qa-departments/",
+  "/mcp/tools/phone-systems/telephony-test-integration/",
+  "/integrations/twilio/",
+  "/integrations/sip-trunk/",
+  "/voice-ai/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts telephony_list_integrations, telephony_get_integration, telephony_get_sip_endpoint, telephony_test_integration, voiceqa_list_phone_systems, support_request_help"
+ ],
+ "updated": "2026-12-10"
+}

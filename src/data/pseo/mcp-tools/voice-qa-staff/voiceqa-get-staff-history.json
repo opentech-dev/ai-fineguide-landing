@@ -1,0 +1,84 @@
+{
+ "set": "mcp-tools",
+ "slug": "voice-qa-staff/voiceqa-get-staff-history",
+ "action": "voiceqa_get_staff_history",
+ "lang": "en",
+ "category": "Voice QA (call scoring)",
+ "title": "voiceqa_get_staff_history: an agent's call scores over time",
+ "description": "voiceqa_get_staff_history gives an AI app a Fineguide Voice QA staff member's score, minutes or calls day by day, optionally for one rule category.",
+ "h1": "voiceqa_get_staff_history: how one person's calls change over time",
+ "target_phrase": "agent performance trend api",
+ "answer": "voiceqa_get_staff_history returns a staff member's score, minutes or number of calls day by day over a period, optionally for one rule category such as greeting or closing. It takes the staff member's id, the metric, and the period's start and end. It only reads and needs read permission in the Voice QA module.",
+ "takeaways": [
+  "metric is score, minutes or conversations.",
+  "categoryId narrows the score to one group of rules.",
+  "Shows trends that one month's average hides.",
+  "Read-only."
+ ],
+ "examples": [
+  {
+   "ask": "Has Ana's closing improved since her training on the 1st?",
+   "does": "The app reads Ana's closing-category score day by day from two weeks before the 1st to today and compares the two halves."
+  },
+  {
+   "ask": "Is Victor taking more calls than the rest of the team?",
+   "does": "It reads each person's history with metric conversations for the month and compares them."
+  },
+  {
+   "ask": "Show Ana's score for the last 60 days",
+   "does": "It reads the score day by day and describes the trend, pointing out the days that stand out."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Trends, not snapshots",
+   "md": "An average for the month says where someone stands; the history says where they are heading. This action returns one staff member's figure for every day in a period, which is what coaching needs: did the training help, is the new person improving, did a difficult week pull the score down or is it a lasting change?"
+  },
+  {
+   "h2": "Inputs",
+   "md": "`agentId` is the staff member's id from voiceqa_list_staff (staff are called agents in the system). `metric` is score, minutes or conversations. `startDate` and `endDate` set the period. `categoryId` narrows the score to one rule category, from the department's categories."
+  },
+  {
+   "h2": "Choosing the metric",
+   "md": "Score measures quality. Minutes measures how much time someone spends on calls; conversations, how many calls they take. Reading score and load together separates two situations that look alike on a dashboard: quality dropping because someone is overloaded, and quality dropping in a normal week."
+  },
+  {
+   "h2": "Categories make coaching specific",
+   "md": "An overall score mixes everything. With a category, the history shows one skill: greeting, discovery, handling objections, closing, as the department's rule categories are named. A person can be strong in four categories and weak in one, and coaching that targets the one works faster than general feedback. An app can read the history per category and point to the weakest."
+  },
+  {
+   "h2": "Before and after",
+   "md": "To judge a change (training, a new script, a new product), read the same metric and category for an equal number of days before and after. An AI app can lay both periods side by side and say whether the difference is larger than the usual day-to-day movement, which keeps conclusions honest."
+  },
+  {
+   "h2": "A worked example",
+   "md": "A team lead prepares monthly one-to-ones and asks: \"For each person in support, how did their score move this month, and what is each one's weakest category?\" The app lists the support staff, reads each person's score history for the month and their history per category, and writes one line each: the trend, the weakest category, and one call to listen to together. Preparing the meetings takes a few minutes of reading instead of an afternoon of clicking through dashboards."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can it show one skill's trend?",
+   "a": "Yes, with categoryId for that rule category."
+  },
+  {
+   "q": "What metrics are there?",
+   "a": "Score, minutes and number of calls."
+  },
+  {
+   "q": "Does it change anything?",
+   "a": "No. It only reads."
+  }
+ ],
+ "related": [
+  "/mcp/tools/voice-qa-staff/",
+  "/mcp/tools/call-scores/voiceqa-get-dashboard/",
+  "/mcp/tools/call-scores/voiceqa-get-call/",
+  "/mcp/tools/team/",
+  "/voice-qa/",
+  "/call-center/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts voiceqa_get_staff_history, voiceqa_list_staff, voiceqa_get_staff_member"
+ ],
+ "updated": "2026-12-10"
+}

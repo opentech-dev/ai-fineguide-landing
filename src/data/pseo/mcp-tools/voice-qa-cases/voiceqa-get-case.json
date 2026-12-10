@@ -1,0 +1,88 @@
+{
+ "set": "mcp-tools",
+ "slug": "voice-qa-cases/voiceqa-get-case",
+ "action": "voiceqa_get_case",
+ "lang": "en",
+ "category": "Voice QA (call scoring)",
+ "title": "voiceqa_get_case: a multi-call case and its judgement",
+ "description": "voiceqa_get_case gives an AI app one Fineguide Voice QA case whole: the calls gathered around one matter and how the case was judged.",
+ "h1": "voiceqa_get_case: one matter, across all of its calls",
+ "target_phrase": "call case review api",
+ "answer": "voiceqa_get_case returns one Voice QA case whole: the calls gathered around one matter and how the case was judged against its category's rules. It takes the case's id from voiceqa_list_cases. It only reads and needs read permission in the Voice QA module.",
+ "takeaways": [
+  "A case spans several calls about one matter.",
+  "The judgement is of the whole case, not each call.",
+  "Each call in it can be read in full with voiceqa_get_call.",
+  "Read-only."
+ ],
+ "examples": [
+  {
+   "ask": "What happened in the Nordwind complaint case?",
+   "does": "The app reads the case, puts its calls in order and tells the story: first report, escalation, resolution, with the judgement at the end."
+  },
+  {
+   "ask": "Why was case 14 judged poorly?",
+   "does": "It reads the case and its category's rules and explains which rules the handling missed."
+  },
+  {
+   "ask": "Summarise every call in the warranty case for the manager",
+   "does": "It reads the case, then each call, and writes a one-paragraph summary per call."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Matters, not moments",
+   "md": "A customer's problem often takes more than one call: a report, a follow-up, a fix, a confirmation. Judging each call alone can rate every call well while the matter went badly, because the promised callback never happened. A Voice QA case gathers the calls about one matter and is judged as a whole, by the rules of its case category. This action reads one case."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`id` is the case's id, from voiceqa_list_cases, which lists cases by processing state and words."
+  },
+  {
+   "h2": "What comes back",
+   "md": "The case with its calls and how it was judged. From there, an AI app can read each call in full with voiceqa_get_call, read the case category's rules with voiceqa_get_case_category, and assemble a narrative: what the customer needed, what each call did about it, where the handling turned, and how the case was judged. That narrative is what a manager needs before talking to the customer or the team."
+  },
+  {
+   "h2": "Closing the loop in the CRM",
+   "md": "A case's outcome belongs on the customer's record. With the CRM actions, an app can write a short summary as a comment on the contact and, if something is still open, create a task. The case stays in Voice QA; the CRM gets the part the next person dealing with the customer needs."
+  },
+  {
+   "h2": "When the judgement is not ready",
+   "md": "Cases are processed like calls. A case still waiting or processing has no final judgement, and an app should say so rather than summarise a partial result. The case list's state filter shows which cases are complete."
+  },
+  {
+   "h2": "A worked example",
+   "md": "A customer emails the manager: \"This is the third time I have called about my warranty.\" The manager asks Claude for the warranty case. The app finds it, reads it with its three calls, and tells the story: the first call logged the fault, the second promised a callback within two days, the third came a week later with no callback made. The case was judged poorly on keeping promises. The app drafts an apology for the manager to send from the inbox and creates a task for the support lead to review why the callback was missed."
+  },
+  {
+   "h2": "Permissions",
+   "md": "Reading cases needs read permission in the Voice QA module and works on a read-only connection."
+  }
+ ],
+ "faq": [
+  {
+   "q": "What is the difference between a case and a call?",
+   "a": "A case gathers several calls about one matter and is judged as a whole."
+  },
+  {
+   "q": "Can the AI read each call in the case?",
+   "a": "Yes, with voiceqa_get_call for each."
+  },
+  {
+   "q": "Does it change the case?",
+   "a": "No. It only reads."
+  }
+ ],
+ "related": [
+  "/mcp/tools/voice-qa-cases/",
+  "/mcp/tools/call-scores/voiceqa-get-call/",
+  "/mcp/tools/voice-qa-clients/",
+  "/mcp/tools/comments/",
+  "/voice-qa/",
+  "/help-desk/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts voiceqa_get_case, voiceqa_list_cases, voiceqa_get_case_category"
+ ],
+ "updated": "2026-12-10"
+}

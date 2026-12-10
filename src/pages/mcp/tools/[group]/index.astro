@@ -1,0 +1,12 @@
+---
+// One /mcp/tools/<group>/ page per group record in src/data/pseo/mcp-tools/ that passes the quality gate.
+import McpToolPage from '../../../../components/pseo/McpToolPage.astro';
+import { groupPages, type McpRecord } from '../../../../pseo/mcp-tools/data';
+
+export async function getStaticPaths() {
+  return (await groupPages()).map((record) => ({ params: { group: record.slug }, props: { record } }));
+}
+const { record } = Astro.props as { record: McpRecord };
+---
+
+<McpToolPage record={record} />

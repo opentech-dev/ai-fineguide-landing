@@ -1,0 +1,84 @@
+{
+ "set": "mcp-tools",
+ "slug": "workflows/workflows-create-workflow",
+ "action": "workflows_create_workflow",
+ "lang": "en",
+ "category": "Workflows",
+ "title": "workflows_create_workflow: automations from a sentence",
+ "description": "workflows_create_workflow lets an AI app write a Fineguide workflow as a draft: a trigger, its settings and steps, checked step by step on save.",
+ "h1": "workflows_create_workflow: an automation written as a draft",
+ "target_phrase": "create workflow automation api ai",
+ "answer": "workflows_create_workflow creates a workflow as a draft: a name, an optional description, a trigger with its settings, the steps, a time zone and a step limit. Nothing runs until it is turned on. The save checks every step and answers each problem by step, so the app can fix them first. It needs write permission in the Workflows module.",
+ "takeaways": [
+  "Always a draft; turning it on is workflows_set_status.",
+  "Steps are written as workflows_get_step_guide describes; the app reads it first.",
+  "Trigger settings narrow when it runs: one assistant, some mailboxes, a field change, set times.",
+  "The step limit runs from 10 to 5,000, 500 by default."
+ ],
+ "examples": [
+  {
+   "ask": "When a call scores under 60, create a task for the department lead with the call's conclusion",
+   "does": "The app reads the step guide for a condition and a task step, then creates a draft triggered by a scored call with those steps."
+  },
+  {
+   "ask": "Every Monday at 9, remind the sales lead to review stale deals",
+   "does": "It creates a scheduled draft for 09:00 on day 1 with a notify step addressed to the lead."
+  },
+  {
+   "ask": "When an email arrives at billing@, tag the thread invoice",
+   "does": "It creates a draft on the email-received trigger, narrowed to that mailbox, with a tag step."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Writing automations by describing them",
+   "md": "Workflow builders are powerful and fiddly. Describing the automation is often quicker: \"when a call scores under 60, create a task for the lead with the call's conclusion\". This action is how an AI app turns such a sentence into a real Fineguide workflow, saved as a draft so nothing happens until a person turns it on."
+  },
+  {
+   "h2": "What the app reads first",
+   "md": "Three reading actions make the difference between a draft that works and one full of problems. The step guide explains how steps are written and, for the types the app will use, each type in full with its settings and an example; the server tells the app to read it before writing steps. The values list says which values the chosen trigger offers, such as call.values or conversation.collected.email. The builder resources give the organization's own ids and codes a step names: teammates, tags, pipeline stages, mailboxes, task types and more."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`name` (up to 200 characters) and `description` say what it is. `triggerType` says what starts a run, from chat events and collected details to calls being received, transcribed or scored, incoming email, support requests, forms, record changes, schedules, webhooks and manual runs. `triggerConfig` narrows it: one assistant and channels for a chat trigger, mailboxes for email, departments for calls (and whether hand-processed calls count), the record kind, field and value for a record change, times and weekdays for a schedule, the expected fields for a webhook. `steps` is the whole list, written as the guide says. `timeZone` is where its dates and times are read, the person's own when left out. `maxSteps` caps how many steps one run may take."
+  },
+  {
+   "h2": "The save checks the work",
+   "md": "On save, every step is checked and each problem is answered by step. That turns an AI app's first attempt into a short loop: create, read the problems, fix with workflows_update_workflow, until the draft is clean. The person sees the steps as an outline in the app at every point."
+  },
+  {
+   "h2": "Before turning it on",
+   "md": "A draft can be tested on real chats, calls, threads or records without acting on anything, with the workflow test actions. Turning it on is a separate action, refused while a step has a problem that would stop a run. A template may also be closer to what you want than a blank draft; workflows_list_templates shows them."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Will the workflow start running right away?",
+   "a": "No. It is created as a draft and runs only once turned on."
+  },
+  {
+   "q": "How does the AI know how to write steps?",
+   "a": "It reads workflows_get_step_guide, which describes every step type with its settings and an example."
+  },
+  {
+   "q": "What happens if a step is wrong?",
+   "a": "The save answers each problem by step, and the app fixes it before turning the workflow on."
+  },
+  {
+   "q": "Can I see what it built?",
+   "a": "Yes: the steps show as an outline in the workflow builder in the app."
+  }
+ ],
+ "related": [
+  "/mcp/tools/workflows/",
+  "/mcp/tools/workflow-tests/",
+  "/mcp/tools/workflows/workflows-create-from-template/",
+  "/mcp/tools/workflow-tests/workflows-test-workflow/",
+  "/automations/",
+  "/integrations/n8n/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts workflows_create_workflow, workflows_get_step_guide, workflows_list_values, workflows_get_builder_resources, workflows_set_status"
+ ],
+ "updated": "2026-12-10"
+}

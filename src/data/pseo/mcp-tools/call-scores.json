@@ -1,0 +1,100 @@
+{
+ "set": "mcp-tools",
+ "slug": "call-scores",
+ "lang": "en",
+ "category": "Voice QA (call scoring)",
+ "title": "Call scoring MCP tools: Voice QA calls and dashboard",
+ "description": "The 4 read-only MCP actions for Fineguide Voice QA: list scored calls with many filters, read a call's transcript and rule scores, and the dashboard.",
+ "h1": "Scored calls and the Voice QA dashboard, read by an AI app",
+ "target_phrase": "call scoring mcp server",
+ "answer": "Four read-only actions give an AI app Fineguide's Voice QA results. It can list recorded calls with their length, staff member, caller, department, score, sentiment and processing state, filtered many ways; read one call whole with its transcript, each rule's score, the conclusion and recommendations, and what was extracted about the caller; read the dashboard for a period, department and rule category; and read the person's own Voice QA settings.",
+ "takeaways": [
+  "All four actions only read; scoring itself happens in Fineguide as calls arrive.",
+  "A call's detail includes the transcript, every rule's result, the conclusion and recommendations.",
+  "The dashboard needs a period, a department and a rule category, and shows calls, minutes or credits and scores.",
+  "Calls filter by department, staff member, caller, sentiment, tags, processing state and recorded or evaluated dates."
+ ],
+ "examples": [
+  {
+   "ask": "Show me last week's calls that scored lowest",
+   "does": "voiceqa_list_calls with last week's recording dates, sorted by score ascending, returns the calls with their staff member, caller and score."
+  },
+  {
+   "ask": "What went wrong on this call?",
+   "does": "voiceqa_get_call returns the transcript and how each rule scored, with the conclusion and recommendations, and the app explains the rules that failed."
+  },
+  {
+   "ask": "How did the sales department score in November?",
+   "does": "voiceqa_list_departments and voiceqa_list_rule_categories give the ids, and voiceqa_get_dashboard returns November's calls, minutes and scores for that department and category."
+  },
+  {
+   "ask": "Any negative calls with Nordwind today?",
+   "does": "voiceqa_list_calls filtered by sentiment NEGATIVE and today's date, with the caller's id from the clients list, returns them."
+  },
+  {
+   "ask": "Which calls are still being processed?",
+   "does": "voiceqa_list_calls filtered by processing state shows those pending, transcribing or processing."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Voice QA in a sentence",
+   "md": "Voice QA is Fineguide's call scoring: recorded calls arrive from your phone system, are transcribed, and are scored by AI against your own rules, per department, with sentiment, a conclusion, recommendations and values extracted about the caller. The actions on this page read those results. They never score or re-score a call; that happens in Fineguide as calls come in.\n\nBecause they only read, they work on a read-only connection, which suits a manager who wants an assistant to answer questions about call quality without any ability to change records."
+  },
+  {
+   "h2": "Listing calls",
+   "md": "`voiceqa_list_calls` lists recorded calls newest first: when, how long, the staff member and the caller, the department, the score, the sentiment, and how far processing got (pending, transcribing, transcribed, processing, completed, failed or stopped). It filters by department, staff member, caller, sentiment, tags, processing state, and the dates a call was recorded or evaluated, with a keyword too. It sorts by creation or recording date, length, score or credits used, and pages.\n\nSorting by score is the quickest route to coaching material: the lowest scores of the week are where a supervisor's time pays off. Filtering by negative sentiment finds unhappy callers, whatever the score."
+  },
+  {
+   "h2": "Reading one call",
+   "md": "`voiceqa_get_call` returns one call whole: the transcript, how each rule scored, the conclusion and the recommendations, and what was extracted about the caller (for example the reason for calling or an order number, as the department's settings define). An AI app can explain a score in plain words, quote the moment a rule was missed, or draft a short coaching note for the staff member."
+  },
+  {
+   "h2": "The dashboard",
+   "md": "`voiceqa_get_dashboard` returns Voice QA's statistics for a period, one department and one rule category: calls, minutes or credits (as you choose) and scores. The department and category ids come from the departments and rule categories actions. `voiceqa_get_my_settings` returns the person's own Voice QA settings."
+  },
+  {
+   "h2": "Questions managers ask",
+   "md": "\"Which agent improved most this month?\" is a staff history question; \"which rule fails most in support?\" is a dashboard and rules question; \"what did callers complain about this week?\" is a list of negative calls read one by one. The call actions here are the base of all of them, and the staff, client and department actions add the per-person and per-team views."
+  },
+  {
+   "h2": "Where the calls come from",
+   "md": "Calls reach Voice QA from the organization's phone system, from the Android call-recorder app on staff phones, or by uploading recordings by hand; the phone systems action in this server's phone group lists what is connected and whether its import is working. Each call is then transcribed and scored against the rules of the department it belongs to, which is decided by the phone numbers assigned to that department.\n\nThat chain explains most questions an AI app gets about a missing or odd call. A call that is not in the list may not have been imported yet (check the phone system), may still be processing (check its state), or may belong to another department (check the department's numbers). The app can walk through those checks with the read actions alone."
+  },
+  {
+   "h2": "From a score to an action",
+   "md": "A score is most useful when it leads somewhere. With the CRM actions, an app can turn a call's recommendations into a task for the staff member's lead, or write the call's conclusion as a comment on the caller's contact record. With the workflow actions, the same can happen on its own: a workflow triggered when a call is scored can create a task whenever the score is below a threshold. The reading actions on this page are what an app uses to check that such a workflow picks the right calls."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI score a call?",
+   "a": "No. Calls are scored in Fineguide as they arrive; these actions read the results."
+  },
+  {
+   "q": "Can it read the call transcript?",
+   "a": "Yes: voiceqa_get_call returns the transcript with each rule's score, the conclusion and recommendations."
+  },
+  {
+   "q": "Can it filter calls by sentiment?",
+   "a": "Yes: positive, negative or neutral, along with department, staff member, caller, tags, state and dates."
+  },
+  {
+   "q": "Does it need a department for the dashboard?",
+   "a": "Yes: the dashboard is for one department and one rule category over a period."
+  }
+ ],
+ "related": [
+  "/mcp/tools/voice-qa-staff/",
+  "/mcp/tools/voice-qa-departments/",
+  "/mcp/tools/voice-qa-clients/",
+  "/mcp/tools/call-scores/voiceqa-get-call/",
+  "/mcp/tools/call-scores/voiceqa-get-dashboard/",
+  "/voice-qa/",
+  "/call-center/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts voiceqa_list_calls, voiceqa_get_call, voiceqa_get_dashboard, voiceqa_get_my_settings"
+ ],
+ "updated": "2026-12-10"
+}

@@ -7,6 +7,8 @@
  * after the build, no alternates in the sitemap).
  */
 
+import { MCP_TOOLS_SET } from './mcp-tools/set.mjs';
+
 export const SITE = 'https://fineguide.ai';
 
 /** Where the records live in the repo (the source of truth once imported). */
@@ -165,6 +167,8 @@ export const SETS = {
     },
   },
 };
+// The MCP tools pages (/mcp/tools/<group>/ and /mcp/tools/<group>/<action>/): src/pseo/mcp-tools/set.mjs.
+Object.assign(SETS, { 'mcp-tools': MCP_TOOLS_SET });
 
 export const SET_IDS = /** @type {Array<keyof typeof SETS>} */ (Object.keys(SETS));
 
@@ -190,7 +194,8 @@ export function addressParts(r) {
   const slug = r.slug.trim().replace(/^\/+|\/+$/g, '');
   /** @type {string[]} */
   let parts;
-  if (set.levels === 1) parts = [slug];
+  if (/** @type {any} */ (set).deep && slug.includes('/')) parts = slug.split('/');
+  else if (set.levels === 1) parts = [slug];
   else if (slug.includes('/')) parts = slug.split('/');
   else if (set.id === 'industries') {
     if (r.industry && r.solution) parts = [String(r.industry), String(r.solution)];
@@ -199,7 +204,7 @@ export function addressParts(r) {
       parts = sol ? [slug.slice(0, -sol.length - 1), sol] : [];
     }
   } else parts = r.kind ? [String(r.kind), slug] : [];
-  if (parts.length !== set.levels || !parts.every((p) => PART.test(p))) return null;
+  if ((/** @type {any} */ (set).deep ? parts.length > 2 : parts.length !== set.levels) || !parts.every((p) => PART.test(p))) return null;
   return parts;
 }
 
@@ -225,6 +230,7 @@ export function isEnglishOnly(path) {
   const p = path.endsWith('/') ? path : `${path}/`;
   if (ENGLISH_ONLY_HUBS.includes(p)) return true;
   if (p.startsWith('/voice-ai-index/')) return true; // the Voice AI index (src/pseo/voice-index/)
+  if (p.startsWith('/mcp/tools/')) return true; // the MCP tools pages (src/pseo/mcp-tools/)
   if (/^\/(integrations|alternatives|vs|templates|guides|changelog|changes)\//.test(p)) return true;
   return /^\/industries\/[^/]+\/[^/]+\//.test(p);
 }

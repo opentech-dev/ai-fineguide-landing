@@ -1,0 +1,85 @@
+{
+ "set": "mcp-tools",
+ "slug": "call-scores/voiceqa-get-dashboard",
+ "action": "voiceqa_get_dashboard",
+ "lang": "en",
+ "category": "Voice QA (call scoring)",
+ "title": "voiceqa_get_dashboard: call quality statistics via MCP",
+ "description": "voiceqa_get_dashboard gives an AI app Fineguide Voice QA's statistics for a period, department and rule category: calls, minutes or credits, and scores.",
+ "h1": "voiceqa_get_dashboard: the call-quality numbers for a team and a period",
+ "target_phrase": "call quality dashboard api",
+ "answer": "voiceqa_get_dashboard returns Voice QA's statistics for a period, one department and one rule category: the number of calls, the minutes or credits they took, and the scores. All four of period start, end, department and category are required; minutes or credits is a choice. It only reads, is listed on every connection, and needs read permission in the Voice QA module.",
+ "takeaways": [
+  "Required: from, to, departmentId, categoryId.",
+  "view chooses minutes or credits.",
+  "Department and category ids come from their list actions.",
+  "Read-only."
+ ],
+ "examples": [
+  {
+   "ask": "How did support score on greetings in November?",
+   "does": "The app finds the support department and its greeting category, then reads the dashboard for November."
+  },
+  {
+   "ask": "How many minutes of calls did sales have this week?",
+   "does": "It reads the dashboard for this week with view minutes."
+  },
+  {
+   "ask": "Compare October and November for the reception desk",
+   "does": "It reads the dashboard for both months and sets the figures side by side."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "The team view of call quality",
+   "md": "Single calls show what happened once; the dashboard shows what happens usually. For a department and a rule category over a period, it returns how many calls there were, how many minutes or credits they took, and the scores. That is the view a quality manager opens first, and through an AI app it becomes a question in plain words."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`from` and `to` are the period's first and last days. `departmentId` comes from voiceqa_list_departments and `categoryId` from voiceqa_list_rule_categories for that department, since categories belong to departments. `view` is credits or minutes. Requiring a department and a category is deliberate: scores only compare within the same rules, and a sales call and a support call are judged differently."
+  },
+  {
+   "h2": "Reading it well",
+   "md": "Scores per category point to skills: a team that greets well and closes poorly needs closing practice, not a general talk about quality. Minutes and call counts give the load behind the scores; a dip in quality in a week of double volume is a different problem from a dip in a quiet week. Comparing two periods with the same department and category shows whether a change helped."
+  },
+  {
+   "h2": "Going from numbers to calls",
+   "md": "When a figure looks wrong, the call list for the same department and dates, sorted by score, shows the calls behind it, and the call action explains each one. The staff history shows whether one person or the whole team moved."
+  },
+  {
+   "h2": "Monthly reporting with an AI app",
+   "md": "For each department and its main categories, read the dashboard for this month and last, and write a one-page summary with the biggest changes and two calls worth listening to. The reads are quick, and the summary is in plain language for people who never open the dashboard themselves."
+  },
+  {
+   "h2": "A worked example",
+   "md": "A quality manager asks: \"Did the new greeting script help the reception desk?\" The script started on the 1st. The app reads the dashboard for reception's greeting category for the three weeks before and the three weeks after, in minutes, and reports both scores and volumes side by side. The score rose while minutes stayed flat, so the change was not just a quieter period. It then lists the lowest-scoring greeting calls since the change, so the manager can hear where the script is still not used."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Why does it need a department and a category?",
+   "a": "Scores compare only within the same rules, which belong to a department and are grouped in categories."
+  },
+  {
+   "q": "Can it show credits instead of minutes?",
+   "a": "Yes: set view to credits."
+  },
+  {
+   "q": "Does it change anything?",
+   "a": "No. It only reads."
+  }
+ ],
+ "related": [
+  "/mcp/tools/call-scores/",
+  "/mcp/tools/call-scores/voiceqa-get-call/",
+  "/mcp/tools/voice-qa-departments/",
+  "/mcp/tools/voice-qa-staff/voiceqa-get-staff-history/",
+  "/voice-qa/",
+  "/call-center/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts voiceqa_get_dashboard, voiceqa_list_departments, voiceqa_list_rule_categories",
+  "mcp-core-tools.ts (core)"
+ ],
+ "updated": "2026-12-10"
+}

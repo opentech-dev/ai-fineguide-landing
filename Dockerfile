@@ -14,6 +14,9 @@ COPY astro.config.mjs tsconfig.json ./
 # The blog's posts (src/blog.ts), from the API: a remote ADD is fetched on every build, so this stage reruns exactly
 # when the published posts changed. Without it the build a publish asks for would reuse its cached output.
 ADD https://fineguide.ai/api/core/blog/posts?full=1&limit=1000 .blog-posts.json
+# The MCP tools pages' numbers (src/pseo/mcp-tools/data.ts), from the API's daily snapshot: a new day's numbers rerun
+# the build the API asks for after making them (ai-backoffice-api mcp-usage.service.ts).
+ADD https://fineguide.ai/api/core/mcp-usage/data .mcp-usage.json
 
 # The Voice AI index's data (src/pseo/voice-index/data.ts), from the API: fetched on every build like the posts,
 # so a new day's results rerun this stage.

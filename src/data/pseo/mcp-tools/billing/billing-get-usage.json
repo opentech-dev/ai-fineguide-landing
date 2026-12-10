@@ -1,0 +1,84 @@
+{
+ "set": "mcp-tools",
+ "slug": "billing/billing-get-usage",
+ "action": "billing_get_usage",
+ "lang": "en",
+ "category": "Team, account and phone",
+ "title": "billing_get_usage: Fineguide credits and usage via MCP",
+ "description": "billing_get_usage tells an AI app your Fineguide plan and this cycle's usage: credits used and left by model, assistants, members, knowledge, and history.",
+ "h1": "billing_get_usage: what your organization has used this cycle",
+ "target_phrase": "ai credits usage api",
+ "answer": "billing_get_usage returns the organization's plan and what it has used this billing cycle: credits used and left by model, assistants, members, knowledge characters, credits bought on top, and the history of purchases and credit use. The history can be grouped by day, month or year and count messages, conversations or Voice QA. It only reads and needs read permission in the Billing module.",
+ "takeaways": [
+  "Credits used and left, per model.",
+  "History grouped by day, month or year.",
+  "usageType counts messages, conversations or Voice QA.",
+  "Read-only; buying credits happens in the app."
+ ],
+ "examples": [
+  {
+   "ask": "How many credits do we have left?",
+   "does": "The app reads the usage and answers with credits used and left this cycle, by model."
+  },
+  {
+   "ask": "What used the most credits this month?",
+   "does": "It reads the history by day for each usage type and says which grew most."
+  },
+  {
+   "ask": "Are we using more than last month?",
+   "does": "It reads the history grouped by month and compares the two."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Where the credits go",
+   "md": "AI work costs credits: assistants answering, calls being scored, models being asked. This action shows the organization's plan and its use this billing cycle in one read: credits used and left per model, the number of assistants and members, knowledge characters stored, credits bought on top of the plan, and the history of purchases and credit use."
+  },
+  {
+   "h2": "Inputs",
+   "md": "Both are optional. `usageRange` groups the history by day, month or year. `usageType` chooses what the history counts: messages, conversation, or voiceqa. Reading the history once per type gives the breakdown behind the total."
+  },
+  {
+   "h2": "Questions it answers",
+   "md": "\"Will we run out before the cycle ends?\" Credits left, set against the daily pace in the history, gives a rough date; billing_get_auto_refill says whether credits top up by themselves and up to what monthly cap. \"What is driving the use?\" The three usage types side by side show whether chats, conversations or scored calls grew. \"Which model costs us most?\" Credits by model answer directly."
+  },
+  {
+   "h2": "What it does not do",
+   "md": "It reads. Buying credits, changing the plan or the auto-refill settings is done in the app's billing pages. Prices are on the pricing page rather than in this answer's figures, which are about use."
+  },
+  {
+   "h2": "For finance and owners",
+   "md": "The Billing module is where an organization decides who may read its account. A finance colleague with read access can ask their AI app for a monthly usage summary without access to customers' chats or the CRM, since those are other modules."
+  },
+  {
+   "h2": "A worked example",
+   "md": "Mid-month, an owner asks: \"Are we on track with credits?\" The app reads the usage: credits used and left, and the history by day for conversations and Voice QA. Use has been steady for chats but doubled for scored calls since a new phone line was connected. At the current pace, credits run out about a week before renewal. The app reads the auto-refill settings and reports that a top-up would step in, up to its monthly cap, and suggests checking whether every new call needs scoring."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI buy more credits?",
+   "a": "No. It reads usage; purchases are made in the app."
+  },
+  {
+   "q": "Can I see usage per day?",
+   "a": "Yes: set usageRange to day."
+  },
+  {
+   "q": "Does it show which model used the most?",
+   "a": "Yes: credits used and left are given by model."
+  }
+ ],
+ "related": [
+  "/mcp/tools/billing/",
+  "/mcp/tools/team/",
+  "/mcp/tools/assistant-knowledge/",
+  "/mcp/tools/conversations/",
+  "/pricing/",
+  "/workspace/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts billing_get_usage, billing_get_auto_refill, billing_get_subscription"
+ ],
+ "updated": "2026-12-10"
+}

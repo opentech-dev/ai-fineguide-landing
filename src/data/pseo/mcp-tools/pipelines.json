@@ -1,0 +1,91 @@
+{
+ "set": "mcp-tools",
+ "slug": "pipelines",
+ "lang": "en",
+ "category": "CRM",
+ "title": "Pipelines MCP tools: stages and boards in Fineguide CRM",
+ "description": "The 14 MCP actions for Fineguide deal pipelines: read a pipeline and its board, create pipelines and stages, set won and lost stages, reorder and hide.",
+ "h1": "Deal pipelines and their stages, set up from an AI app",
+ "target_phrase": "sales pipeline mcp tools",
+ "answer": "Fourteen actions shape the pipelines deals move through. An AI app can list pipelines, read one with its stages, read a pipeline's board with its open deals, create a pipeline and add stages (with a probability, a colour, a won or lost flag and a stale-after number of days), rename, recolour, reorder, hide or delete stages, and change how the board shows.",
+ "takeaways": [
+  "Five pipeline actions only read; the other nine change your sales setup and need write or delete permission in the CRM module.",
+  "A new pipeline starts with no stages: the app adds them one by one, the won and lost stages included.",
+  "Each pipeline has at most one won stage and one lost stage.",
+  "Hiding a stage takes it off the board but leaves its deals where they are."
+ ],
+ "examples": [
+  {
+   "ask": "Show me the Partnerships pipeline as a board",
+   "does": "crm_list_pipelines finds its id and crm_get_pipeline_board returns each stage with its open deals, as the deals page shows them."
+  },
+  {
+   "ask": "Set up a pipeline for renewals: Up for renewal, Quote sent, Negotiating, Renewed, Churned",
+   "does": "crm_create_pipeline makes the pipeline, then crm_create_pipeline_stage adds each stage in order, with Renewed as the won stage and Churned as the lost stage."
+  },
+  {
+   "ask": "Flag deals that sit in Negotiating for more than 14 days",
+   "does": "crm_update_pipeline_stage sets that stage's stale-after days to 14, so deals waiting longer are marked stale."
+  },
+  {
+   "ask": "Put Demo booked before Proposal sent",
+   "does": "The app reads the stages with crm_list_pipeline_stages and sends every stage id in the new order to crm_reorder_pipeline_stages."
+  },
+  {
+   "ask": "Hide won and lost deals from the board after a week",
+   "does": "crm_update_pipeline_board_settings sets the days after which closed deals leave the board to 7."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Pipelines, stages and boards",
+   "md": "A pipeline is the path a deal takes from first contact to a decision. Fineguide lets an organization keep several (new business, renewals, partnerships) with one marked as the default, where new deals land unless told otherwise. Each pipeline has stages in order; each stage has a name, a colour, a probability that a deal there is won, and optionally a number of days after which a deal sitting in it is marked stale. One stage can be the won stage and one the lost stage.\n\nReading takes three levels. `crm_list_pipelines` lists the pipelines with which is the default. `crm_get_pipeline` returns one pipeline with its stages in order and which is won or lost, which is what an app needs before moving a deal. `crm_list_pipeline_stages` adds the hidden stages and each stage's probability. Then there is the board: `crm_get_pipeline_board` returns every stage with its open deals, the same view as the deals page, and `crm_get_pipeline_board_settings` how that board is set to show."
+  },
+  {
+   "h2": "Building a pipeline from a description",
+   "md": "The strength of an AI app here is turning a sentence into a setup. \"Renewals: up for renewal, quote sent, negotiating, renewed, churned\" is five stages, two of them special. The server makes the app do it properly: `crm_create_pipeline` creates the pipeline with no stages at all, and `crm_create_pipeline_stage` adds each stage at the end, so the order you said is the order you get. The won and lost flags are set on the stages that end a deal; a pipeline holds at most one of each.\n\nProbabilities are worth giving at creation. They feed the weighted forecast, where each open deal counts by its stage's chance. A pipeline whose stages climb from 10% to 80% gives a forecast you can plan with; one where every stage is 0% gives none."
+  },
+  {
+   "h2": "Changing stages later",
+   "md": "`crm_update_pipeline_stage` renames or recolours a stage, changes its probability or stale-after days, and can make it the won or lost stage. `crm_reorder_pipeline_stages` takes every stage id in the new order, so the app first reads the stages, then sends the whole list back rearranged. `crm_toggle_pipeline_stage` hides a stage from the board or shows it again; its deals stay where they are, which makes hiding the safe choice for a stage you are retiring.\n\n`crm_delete_pipeline_stage` removes a stage, and `crm_delete_pipeline` removes a pipeline with its stages. Both are announced to the AI app as destructive (the server marks them so in each tool's description), and both need delete permission in the CRM module, so a role that may only edit deals cannot remove the structure they sit in."
+  },
+  {
+   "h2": "The pipeline itself and its board",
+   "md": "`crm_update_pipeline` renames a pipeline, changes its description, makes it the default, or sets the stage new deals start in. `crm_update_pipeline_board_settings` changes the board: its title and description, the starting stage, whether stage columns show a deal count, whether cards show the deal's source, and after how many days won and lost deals leave the board (0 keeps them)."
+  },
+  {
+   "h2": "Who should change pipelines",
+   "md": "Pipelines are shared structure: every salesperson's deals sit in them, and every report reads them. That is why the server gates these actions on the CRM module's write and delete permissions like the app does. In a team where only a sales lead designs the process, give the other members a role that reads the CRM but cannot change its setup; their AI apps then get the board and the stages to work with, and the setup actions are refused for them exactly as the buttons would be in the app.\n\nFor someone exploring the setup for the first time, a read-only connection is a good start: the app can read every pipeline, stage and board and suggest changes in words, and you make the ones you agree with."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI create a whole pipeline from a list of stage names?",
+   "a": "Yes. It creates the pipeline, then adds each stage in the order you gave, with the won and lost stages flagged."
+  },
+  {
+   "q": "What happens to deals in a stage I hide?",
+   "a": "Nothing: they stay in that stage. Hiding only takes the column off the board, and showing it again brings it back."
+  },
+  {
+   "q": "Can a pipeline have two won stages?",
+   "a": "No. A pipeline has at most one won stage and one lost stage."
+  },
+  {
+   "q": "Do stage probabilities matter?",
+   "a": "They feed the weighted forecast and are a new deal's default probability, so they are worth setting."
+  }
+ ],
+ "related": [
+  "/mcp/tools/deals/",
+  "/mcp/tools/deal-types-and-reasons/",
+  "/mcp/tools/crm-overview/",
+  "/mcp/tools/tasks/",
+  "/crm/",
+  "/integrations/chatgpt/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_*pipeline* entries"
+ ],
+ "updated": "2026-12-10"
+}

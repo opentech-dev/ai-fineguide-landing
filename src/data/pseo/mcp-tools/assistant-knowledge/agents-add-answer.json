@@ -1,0 +1,85 @@
+{
+ "set": "mcp-tools",
+ "slug": "assistant-knowledge/agents-add-answer",
+ "action": "agents_add_answer",
+ "lang": "en",
+ "category": "AI assistants",
+ "title": "agents_add_answer: teach a chatbot an exact answer via MCP",
+ "description": "agents_add_answer teaches a Fineguide assistant one question and its answer, which it then gives meaning for meaning. Listed on every MCP connection.",
+ "h1": "agents_add_answer: the answers that must be said exactly one way",
+ "target_phrase": "add faq to chatbot api",
+ "answer": "agents_add_answer teaches an assistant a question and its answer: the question as a visitor would ask it, and the answer in full. The assistant then answers that question from it, meaning for meaning. It is listed as a tool on every connection, needs write permission in the Assistants module, and is the fastest way to fix a wrong or missing answer.",
+ "takeaways": [
+  "Two inputs besides the assistant: question and answer.",
+  "Write the question the way visitors ask it.",
+  "Best for facts that must be exact: hours, terms, contacts.",
+  "agents_update_answer and agents_delete_answer change or remove one."
+ ],
+ "examples": [
+  {
+   "ask": "Teach the assistant that we are closed on 24 and 25 December",
+   "does": "The app adds \"Are you open over Christmas?\" with the answer that you are closed on the 24th and 25th and open as usual from the 26th."
+  },
+  {
+   "ask": "A visitor asked about shipping to Norway and the bot did not know",
+   "does": "It adds the question with your shipping terms for Norway, so the next visitor gets them."
+  },
+  {
+   "ask": "Turn these 10 lines from our FAQ document into answers",
+   "does": "It adds each question and answer in turn and lists what it added."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Why exact answers still matter",
+   "md": "An assistant that has read your website answers most questions well. Some answers, though, must be exactly right every time: holiday opening hours, the refund window, the number to call in an emergency, what is included in a service. Taught answers give the assistant those words directly, so it does not have to piece them together from pages that may disagree.\n\nThat is why this is one of the actions every connection lists: fixing an answer is the most common change people make to an assistant."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`botId` is the assistant. `question` is the question as a visitor would ask it, in their words (\"Do you deliver on Saturdays?\", not \"Saturday delivery policy\"). `answer` is the full answer, written as the assistant should give it. One question per answer keeps each easy to find and change later."
+  },
+  {
+   "h2": "The fix-a-bad-answer loop",
+   "md": "When a visitor got a wrong or empty answer, the fix takes three steps with an AI app: read the conversation to see what was asked, add the question with the right answer, and, if the answer came from an outdated page, re-read or switch off that source. The next visitor asking the same thing gets the taught answer."
+  },
+  {
+   "h2": "Keeping answers tidy",
+   "md": "agents_list_answers shows everything taught, which is worth reading now and then: answers about last year's promotion or an old address should be updated or removed. agents_update_answer rewrites one, with both question and answer sent as they should read; agents_delete_answer removes one."
+  },
+  {
+   "h2": "Answers versus instructions",
+   "md": "Instructions in the assistant's settings shape how it behaves everywhere (\"be brief\", \"always offer a callback\"); a taught answer settles one question. When a request is about tone or behaviour, it belongs in the instructions; when it is a fact, it belongs here."
+  },
+  {
+   "h2": "A worked example",
+   "md": "After the holidays are announced, a store owner types: \"Teach the shop assistant our holiday hours: closed 24 to 26 December, open 10 to 4 on the 27th, normal hours from the 28th.\" The app adds one taught answer for \"What are your opening hours over the holidays?\" with the full schedule, checks whether an older holiday answer exists and offers to remove it, and in January a single \"remove the holiday hours answer\" takes it out again."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Will the assistant repeat the answer word for word?",
+   "a": "It answers from it, meaning for meaning, so the facts stay exactly as taught."
+  },
+  {
+   "q": "Can I add many answers at once?",
+   "a": "The app adds them one by one, each with its own call."
+  },
+  {
+   "q": "Can it fix an answer that is wrong?",
+   "a": "Yes: agents_update_answer rewrites a taught answer."
+  }
+ ],
+ "related": [
+  "/mcp/tools/assistant-knowledge/",
+  "/mcp/tools/assistants/",
+  "/mcp/tools/conversations/",
+  "/mcp/tools/assistant-knowledge/agents-add-website/",
+  "/knowledge-base/",
+  "/ai-assistants/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts agents_add_answer, agents_list_answers, agents_update_answer, agents_delete_answer",
+  "mcp-core-tools.ts (core)"
+ ],
+ "updated": "2026-12-10"
+}

@@ -1,0 +1,80 @@
+{
+ "set": "mcp-tools",
+ "slug": "invoices/crm-send-invoice",
+ "action": "crm_send_invoice",
+ "lang": "en",
+ "category": "Invoices and billing plans",
+ "title": "crm_send_invoice: email a draft invoice from an AI app",
+ "description": "crm_send_invoice sends a Fineguide draft invoice to its client: it takes the next number and the PDF is emailed. It cannot be undone, only voided.",
+ "h1": "crm_send_invoice: the step that makes an invoice real",
+ "target_phrase": "send invoice api",
+ "answer": "crm_send_invoice sends a draft invoice to its client: it takes the next number in the organization's series and its PDF is emailed from the invoice's mailbox. A draft waiting for approval is approved by sending it. The call answers at once with sending true, and the invoice reads SENT once the email has gone. It cannot be undone: a sent invoice can only be voided.",
+ "takeaways": [
+  "Drafts have no number; sending gives the next one.",
+  "The PDF goes from the mailbox chosen on the invoice.",
+  "Sending approves a draft that was waiting for approval.",
+  "No undo: voiding is the only way back."
+ ],
+ "examples": [
+  {
+   "ask": "Send the Nordwind invoice I drafted",
+   "does": "The app reads the draft, repeats the client, total and recipient, and sends it once you confirm; it then checks until the invoice reads SENT."
+  },
+  {
+   "ask": "Approve and send the invoices waiting for approval",
+   "does": "It lists the drafts waiting for approval, shows each, and sends the ones you approve."
+  },
+  {
+   "ask": "Did the invoice to Baltic go out?",
+   "does": "Reading the invoice shows whether it is SENT and its history, including any failed send."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "The point of no return",
+   "md": "Creating an invoice in Fineguide is safe by design: it makes a draft, with no number and no email. crm_send_invoice is the moment the invoice becomes real for the client. The server describes the consequences to the AI app in plain words (it takes the next invoice number and cannot be unsent), which is a strong hint that a well-behaved app should confirm before calling it."
+  },
+  {
+   "h2": "What happens on send",
+   "md": "The draft gets the next number in the organization's series, set in the invoicing settings with its prefix. Its PDF is attached to the invoice's email, with the subject and message the draft holds and their fields filled in (number, total, due date), and sent from the mailbox chosen on the invoice to the recipient chosen for the client. If the draft was waiting for approval, as invoices from approve-first billing plans do, sending it is the approval.\n\nThe call answers at once with sending set to true. The email goes out right after; the invoice reads SENT when it has gone, and a failed send is recorded in its history. An app can read the invoice again to confirm before telling you it is done."
+  },
+  {
+   "h2": "Before sending: a short checklist",
+   "md": "The draft can still be changed until it is sent, so this is the moment to check it. A careful app reads it whole and repeats the essentials: client and recipient email, lines and total with currency, issue and due dates, the mailbox it goes from. Mistakes found now cost one update; found after sending, they cost a void and a new invoice."
+  },
+  {
+   "h2": "After sending",
+   "md": "Payment is recorded with crm_mark_invoice_paid on the day it was paid. An invoice sent by mistake or with wrong details is voided with crm_void_invoice: it stops counting as owed and keeps its number, so the series has no gaps, and the client is not told, so a short note to them is usually needed."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI send an invoice without asking me?",
+   "a": "It can if the connection allows changes and your role allows it, so set up your AI app to confirm before sending. The server describes sending as final to the app."
+  },
+  {
+   "q": "Can a sent invoice be cancelled?",
+   "a": "Not unsent: it can only be voided, which keeps its number."
+  },
+  {
+   "q": "Which mailbox does it go from?",
+   "a": "The mailbox chosen on the invoice, from the invoicing options."
+  },
+  {
+   "q": "How do I know it was delivered?",
+   "a": "The invoice reads SENT once the email has gone; its history shows failed sends."
+  }
+ ],
+ "related": [
+  "/mcp/tools/invoices/",
+  "/mcp/tools/recurring-billing/",
+  "/mcp/tools/recurring-billing/crm-create-billing-plan/",
+  "/mcp/tools/companies/",
+  "/crm/",
+  "/integrations/chatgpt/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_send_invoice, crm_get_invoice, crm_void_invoice"
+ ],
+ "updated": "2026-12-10"
+}

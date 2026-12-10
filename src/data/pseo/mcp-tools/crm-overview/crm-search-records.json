@@ -1,0 +1,81 @@
+{
+ "set": "mcp-tools",
+ "slug": "crm-overview/crm-search-records",
+ "action": "crm_search_records",
+ "lang": "en",
+ "category": "CRM",
+ "title": "crm_search_records: find tasks and deals by number or words",
+ "description": "crm_search_records lets an AI app find Fineguide tasks and deals by their number (TSK-21, DEAL-7) or words in the title, with ids for the next step.",
+ "h1": "crm_search_records: finding a task or deal from how people name it",
+ "target_phrase": "find crm record by number api",
+ "answer": "crm_search_records finds tasks and deals by their number, such as TSK-21 or DEAL-7, or by words in their title. Each result comes with its id and a short subtitle: a task's status, or a deal's stage and the name of its contact. It is listed on every connection, only reads, and is usually the first step before an app reads or changes the record it found.",
+ "takeaways": [
+  "Searches tasks, deals or both (both by default).",
+  "Results carry ids, so the next action never has to guess one.",
+  "The subtitle is short on purpose; read the record for owner, value or dates.",
+  "For an exact number, crm_find_record_by_number returns the one record."
+ ],
+ "examples": [
+  {
+   "ask": "Close TSK-21",
+   "does": "The app searches for TSK-21, gets the task's id and status, reads the board's done status and moves the task there."
+  },
+  {
+   "ask": "Where is the deal about the Hamburg warehouse?",
+   "does": "Searching the words returns the deal with its stage and contact, and the app answers with both."
+  },
+  {
+   "ask": "Find everything about the website redesign",
+   "does": "With kinds task,deal, the search returns matching tasks and deals, each with its number, so you can pick."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "The problem it solves",
+   "md": "People do not talk in ids. They say \"TSK-21\", \"the Acme deal\", \"that task about the invoice template\". Every action that changes a task or deal, though, needs the record's id, and the server instructs AI apps never to guess one. crm_search_records is the bridge: it turns how a person names a record into the id an action needs.\n\nIt is among the actions listed on every connection, so an app has it at hand from the first message."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`q` is a number or words. A number like TSK-21 or DEAL-7 matches that record; words match titles. `kinds` chooses what to search: task, deal, or task,deal, which is the default. Nothing else is needed; the organization is the connection's own."
+  },
+  {
+   "h2": "What comes back",
+   "md": "Each match comes with its id and a subtitle. For a task, the subtitle is its status; for a deal, its stage and its contact's name (not its owner). That is enough to tell two similar results apart and to confirm with the person (\"the deal with Daniel Kim in Proposal sent?\") before acting.\n\nIt is deliberately not the whole record. For owner, value, due date or anything else, the app reads the record by its id with crm_get_task or crm_get_deal. The two-step pattern keeps search answers short when there are many matches."
+  },
+  {
+   "h2": "Choosing between the search actions",
+   "md": "For an exact number, crm_find_record_by_number returns the single record it names. For deals by contact email, phone or tags, the deal list's own search covers more fields. For contacts and companies, their list actions search names, emails, phones and tax ids. crm_search_records is the quick one for tasks and deals by title or number, which is what most \"find that thing\" requests are."
+  },
+  {
+   "h2": "A small example of doing it right",
+   "md": "You type \"push TSK-21 to Friday and make it high priority\". The app searches for TSK-21 and finds one task, \"Send revised quote to Acme\", status In progress. It reads the task to see its current due time, then updates the due date to Friday at the same hour and the priority to P1, and answers with what changed. Had the search found nothing, it would have said so rather than changing a different task with a similar name."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does it find contacts?",
+   "a": "No: tasks and deals. Contacts and companies have their own list and search actions."
+  },
+  {
+   "q": "Why is the subtitle so short?",
+   "a": "It is meant to tell results apart. Read the record by its id for everything else."
+  },
+  {
+   "q": "What does a number like DEAL-7 mean?",
+   "a": "Every task and deal has a number people use in conversation; the search understands it."
+  }
+ ],
+ "related": [
+  "/mcp/tools/crm-overview/",
+  "/mcp/tools/tasks/",
+  "/mcp/tools/deals/",
+  "/mcp/tools/crm-overview/crm-get-dashboard/",
+  "/crm/",
+  "/integrations/cursor-vs-code/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_search_records, crm_find_record_by_number",
+  "mcp-core-tools.ts"
+ ],
+ "updated": "2026-12-10"
+}

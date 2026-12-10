@@ -1,0 +1,86 @@
+{
+ "set": "mcp-tools",
+ "slug": "collected-values/agents-add-collected-values",
+ "action": "agents_add_collected_values",
+ "lang": "en",
+ "category": "AI assistants",
+ "title": "agents_add_collected_values: make a chatbot collect details",
+ "description": "agents_add_collected_values has a Fineguide assistant collect more values from visitors, each with a name, type and description, for workflows and the CRM.",
+ "h1": "agents_add_collected_values: what the assistant should find out",
+ "target_phrase": "chatbot collect lead information api",
+ "answer": "agents_add_collected_values has an assistant collect more values from its visitors in conversation. Each value needs a name (one word, like order_number), a type (text, number, yes/no, single choice or multiple choice) and a description the assistant asks from; choice values carry their options. Workflows then read the values, and deal fields can be synced with them. It needs write permission in the Assistants module.",
+ "takeaways": [
+  "Several values can be added in one call.",
+  "The description is how the assistant knows what to ask.",
+  "Choice types keep answers consistent for workflows to branch on.",
+  "Make a value required in the assistant's lead settings to ask every visitor."
+ ],
+ "examples": [
+  {
+   "ask": "Have the clinic assistant collect the patient's preferred day for an appointment",
+   "does": "The app adds a SINGLE_SELECT value preferred_day with the weekdays as options and a description for the assistant to ask from."
+  },
+  {
+   "ask": "Ask visitors for their company size",
+   "does": "It adds a NUMBER value company_size described as the number of employees."
+  },
+  {
+   "ask": "Collect email and phone on the sales assistant",
+   "does": "It adds email and phone as text values with clear descriptions, then offers to make them required in the lead settings."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Turning chats into structured data",
+   "md": "A conversation is free text; a business needs fields. Collected values bridge the two: the assistant asks for specific details in the course of the chat and stores each in a typed value with the conversation. This action adds such values to an assistant."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`botId` is the assistant. `variables` is a list, each with a `name` (one word, such as order_number), a `type` (STRING, NUMBER, BOOLEAN, SINGLE_SELECT or MULTI_SELECT), a `description` the assistant asks from, and for the choice types, `options`, each with a value and a description. agents_get_collected_value_types returns the kinds of value available and how each is written."
+  },
+  {
+   "h2": "Writing good descriptions",
+   "md": "The description is what the assistant reads to decide what to ask and how to recognise the answer. \"The order number from the confirmation email, like FG-12345\" gets better results than \"order\". For choices, short options with clear descriptions (\"Team: 5 to 20 people\") help the assistant map a visitor's words to the right one."
+  },
+  {
+   "h2": "Where the values go",
+   "md": "Values are stored with the conversation. Workflows triggered by chat events read them (for example conversation.collected.email), so a workflow can create a deal when a budget arrives or notify a team by the service chosen. crm_sync_assistant_fields brings deal fields in line with what assistants collect, so leads from the chat carry the values into the CRM. And the assistant's lead settings can list values every visitor is asked for, with a strictness from asking once to asking before answering."
+  },
+  {
+   "h2": "A sensible order of work",
+   "md": "Add the values, make the essential ones required in the lead settings, sync the deal fields, then build or adjust the workflow that uses them, and test it on a real chat. Each step is a separate action, and the app can do them in one session with you."
+  },
+  {
+   "h2": "Collect less, but use it",
+   "md": "Every value is one more question for a visitor. The values worth adding are the ones someone acts on: an email or phone for a follow-up, an order number for support, a budget or a plan for sales. A value that no workflow reads and no person looks at only lengthens the chat, so an app suggesting values should say what each will be used for."
+  }
+ ],
+ "faq": [
+  {
+   "q": "What kinds of value can an assistant collect?",
+   "a": "Text, number, yes/no, single choice and multiple choice."
+  },
+  {
+   "q": "Will the assistant ask every visitor?",
+   "a": "Only values listed as required in its lead settings are asked of every visitor."
+  },
+  {
+   "q": "Can a workflow use what was collected?",
+   "a": "Yes: workflows read collected values from the conversation."
+  }
+ ],
+ "related": [
+  "/mcp/tools/collected-values/",
+  "/mcp/tools/assistants/",
+  "/mcp/tools/workflows/",
+  "/mcp/tools/custom-fields/",
+  "/ai-assistants/",
+  "/crm/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts agents_add_collected_values, agents_get_collected_value_types, agents_list_collected_values",
+  "agents_update_assistant_settings leadRequiredVariables",
+  "crm_sync_assistant_fields"
+ ],
+ "updated": "2026-12-10"
+}

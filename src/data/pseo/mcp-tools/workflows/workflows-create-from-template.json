@@ -1,0 +1,84 @@
+{
+ "set": "mcp-tools",
+ "slug": "workflows/workflows-create-from-template",
+ "action": "workflows_create_from_template",
+ "lang": "en",
+ "category": "Workflows",
+ "title": "workflows_create_from_template: start from a ready workflow",
+ "description": "workflows_create_from_template starts a Fineguide workflow from one of its ready templates as your own draft; it does nothing until turned on.",
+ "h1": "workflows_create_from_template: a ready automation, made yours",
+ "target_phrase": "workflow templates api",
+ "answer": "workflows_create_from_template starts a new workflow from one of the templates Fineguide ships, as the organization's own draft. It takes the template's key, from workflows_list_templates, and optionally a name. The draft does nothing until somebody turns it on, and can be changed like any workflow first. It needs write permission in the Workflows module.",
+ "takeaways": [
+  "Templates are listed with key, name, description, trigger and step count.",
+  "Only templates the organization may use are listed.",
+  "The new workflow is a draft of your own; the template stays as it was.",
+  "Rename it at creation, or keep the template's name."
+ ],
+ "examples": [
+  {
+   "ask": "What workflow templates are there for leads?",
+   "does": "workflows_list_templates returns the templates, and the app picks out the ones whose trigger or description is about leads."
+  },
+  {
+   "ask": "Start the new-lead follow-up template and call it Website leads",
+   "does": "The app creates the draft from that template's key with the name Website leads."
+  },
+  {
+   "ask": "Set up the call-scoring alert template, but only for the sales department",
+   "does": "It starts the draft from the template, then changes its trigger settings to the sales department with workflows_update_workflow."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Why start from a template",
+   "md": "A template is a workflow someone has already thought through: the right trigger, sensible steps, the common edge cases. Starting from one is faster than writing steps from scratch and usually closer to what works in practice. The server even suggests it to AI apps: the create action's description points to the templates when one may be closer to what is wanted."
+  },
+  {
+   "h2": "Finding the right template",
+   "md": "workflows_list_templates returns the templates Fineguide ships that this organization may use, each with its key, name, description, trigger and number of steps. The trigger is the quickest filter: a template on \"information collected\" is about leads from chats; one on \"call evaluated\" is about scored calls. An app reading the list can suggest two or three that match a request and explain the difference."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`key` is the template's key from the list. `name` is optional, for when the new workflow should be called something other than the template's name. That is all: everything else comes from the template."
+  },
+  {
+   "h2": "After creating",
+   "md": "The result is the organization's own workflow, a draft that does nothing until turned on. It can be read whole, adapted with the update action (a different assistant, other mailboxes, an extra step), tested on real records without acting, and only then switched on. The template itself is unchanged, so starting it again later gives a fresh copy.\n\nA typical session: list the templates, start the closest, change the trigger settings to your assistant or department, run one test on a recent chat or call, read the result, and turn it on."
+  },
+  {
+   "h2": "Templates and the app's own builder",
+   "md": "A workflow started from a template through an AI app is the same workflow you would get by picking the template in the app's gallery: it shows in the workflow list as a draft, opens in the builder as an outline of steps, and can be edited there by hand. Mixing the two ways is normal: the app starts and adapts the template, and a person adjusts a detail in the builder before switching it on. Every change through the server names the version it read, so the app and a person editing at the same time never overwrite each other silently; the later save is refused and redone on the newer version."
+  },
+  {
+   "h2": "Permissions",
+   "md": "Listing templates needs read permission in the Workflows module, and starting one needs write permission, as creating any workflow does. On a read-only connection the app can still list the templates and explain them."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does starting a template turn the workflow on?",
+   "a": "No. It creates a draft that does nothing until turned on."
+  },
+  {
+   "q": "Can I change the workflow after starting from a template?",
+   "a": "Yes, like any workflow: the copy is your own."
+  },
+  {
+   "q": "Which templates can I use?",
+   "a": "Those workflows_list_templates returns for your organization."
+  }
+ ],
+ "related": [
+  "/mcp/tools/workflows/",
+  "/mcp/tools/workflows/workflows-create-workflow/",
+  "/mcp/tools/workflow-tests/",
+  "/mcp/tools/workflow-tests/workflows-test-workflow/",
+  "/automations/",
+  "/templates/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts workflows_list_templates, workflows_create_from_template"
+ ],
+ "updated": "2026-12-10"
+}

@@ -1,0 +1,85 @@
+{
+ "set": "mcp-tools",
+ "slug": "deals/crm-move-deal-stage",
+ "action": "crm_move_deal_stage",
+ "lang": "en",
+ "category": "CRM",
+ "title": "crm_move_deal_stage: move a deal along its pipeline via MCP",
+ "description": "crm_move_deal_stage moves a Fineguide deal to another stage of its pipeline from an AI app; the won stage wins it, and lost needs a reason.",
+ "h1": "crm_move_deal_stage: moving a deal through the pipeline",
+ "target_phrase": "move deal stage api",
+ "answer": "crm_move_deal_stage moves a deal to another stage of its own pipeline. Moving it to the won stage marks it won; moving a closed deal to an ordinary stage reopens it. It will not move a deal to the lost stage, because losing a deal needs a reason: that is crm_set_deal_status. It is listed on every connection and needs write permission in the CRM module.",
+ "takeaways": [
+  "Needs the deal's id and the id of a stage in the deal's own pipeline.",
+  "The won stage closes the deal as won.",
+  "The lost stage is refused here; use crm_set_deal_status with a lost reason.",
+  "Reopening a closed deal is a move back to an ordinary stage."
+ ],
+ "examples": [
+  {
+   "ask": "Move the Acme deal to Negotiation",
+   "does": "The app finds the deal, reads its pipeline's stages, picks Negotiation's id and moves it."
+  },
+  {
+   "ask": "Acme signed, mark it won",
+   "does": "Moving the deal to the pipeline's won stage marks it won."
+  },
+  {
+   "ask": "Reopen the Baltic deal, they came back",
+   "does": "The app moves the deal from the lost stage to the stage you name, which reopens it."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "The most common CRM change",
+   "md": "Moving a deal from one stage to the next is the daily motion of a sales pipeline, and the action an AI app uses most after creating records. \"Move Acme to Proposal sent\" after a call, \"Baltic is in negotiation now\" in a quick note: each is one call once the app knows two ids."
+  },
+  {
+   "h2": "Getting the two ids right",
+   "md": "`leadId` is the deal's id (deals are called leads in the system's internals), from the deal list or the record search. `stageId` is the target stage's id, and it must belong to the deal's own pipeline. A careful app reads the pipeline first with crm_get_pipeline, which lists the stages in order with which is won or lost, and matches the stage by name. Two pipelines may both have a \"Proposal sent\" stage with different ids; reading the deal's own pipeline avoids moving a deal across pipelines by accident."
+  },
+  {
+   "h2": "Winning, reopening and the lost rule",
+   "md": "Moving to the won stage marks the deal won, the same as closing it as won. Moving a won or lost deal back to an ordinary stage reopens it. The one move the action refuses is to the lost stage: a lost deal needs a lost reason, which the person gives. For that, the app uses crm_set_deal_status with LOST and a reason from the organization's list, so the reports on why deals are lost stay complete."
+  },
+  {
+   "h2": "What happens around the move",
+   "md": "The deal's timeline records the stage move, and the time it entered the new stage starts, which is what the reports' speed figures measure. Workflows triggered by record changes can react to changes on deals, so a move can set other work in motion."
+  },
+  {
+   "h2": "Moving several deals",
+   "md": "The action moves one deal. For a batch (\"move all deals from the demo last week to Follow-up\"), the app lists the deals, shows them, and moves each in turn; every move is a separate call, each recorded on its deal's timeline."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI mark a deal lost by moving it?",
+   "a": "No. Moving to the lost stage is refused; crm_set_deal_status closes a deal as lost with a reason."
+  },
+  {
+   "q": "What if the stage is in another pipeline?",
+   "a": "It must be a stage of the deal's own pipeline. Read the pipeline first to pick the right stage."
+  },
+  {
+   "q": "Does moving to the won stage close the deal?",
+   "a": "Yes, it marks the deal won."
+  },
+  {
+   "q": "Is the move recorded?",
+   "a": "Yes, on the deal's timeline."
+  }
+ ],
+ "related": [
+  "/mcp/tools/deals/",
+  "/mcp/tools/pipelines/",
+  "/mcp/tools/deals/crm-set-deal-status/",
+  "/mcp/tools/crm-overview/crm-get-deal-forecast/",
+  "/crm/",
+  "/integrations/chatgpt/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_move_deal_stage, crm_get_pipeline",
+  "mcp-core-tools.ts"
+ ],
+ "updated": "2026-12-10"
+}

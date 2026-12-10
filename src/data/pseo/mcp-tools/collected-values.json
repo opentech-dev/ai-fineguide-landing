@@ -1,0 +1,96 @@
+{
+ "set": "mcp-tools",
+ "slug": "collected-values",
+ "lang": "en",
+ "category": "AI assistants",
+ "title": "Collected values MCP tools: what assistants ask visitors",
+ "description": "The 5 MCP actions for the values a Fineguide assistant collects in conversation (email, order number, budget), which workflows and the CRM then use.",
+ "h1": "The values an assistant collects from visitors, set from an AI app",
+ "target_phrase": "chatbot lead capture fields mcp",
+ "answer": "Five actions manage what a Fineguide assistant collects from visitors in conversation, such as an email, an order number or what they want. An AI app can read the kinds of value available, list what an assistant collects, have it collect more (each value with a name, a type and a description it asks from), change values, and stop collecting some.",
+ "takeaways": [
+  "Each value has a name (one word like order_number), a type and a description the assistant asks from.",
+  "Types are text, number, yes/no, single choice and multiple choice.",
+  "Workflows read collected values; renaming one breaks a workflow that reads the old name.",
+  "Stopping collection keeps what was already collected in past conversations."
+ ],
+ "examples": [
+  {
+   "ask": "Have the support assistant ask for the order number",
+   "does": "agents_add_collected_values adds a STRING value named order_number with a description such as The order number from the confirmation email."
+  },
+  {
+   "ask": "What does our sales assistant collect from visitors?",
+   "does": "agents_list_collected_values returns each value's name, type, description and id."
+  },
+  {
+   "ask": "Ask visitors which plan interests them: Starter, Team or Business",
+   "does": "It adds a SINGLE_SELECT value with those three options, each with a short description."
+  },
+  {
+   "ask": "Stop asking for the company size",
+   "does": "agents_delete_collected_values stops that value; what past visitors gave stays with their conversations."
+  },
+  {
+   "ask": "Rename budget to budget_eur",
+   "does": "agents_update_collected_values sends the value whole with its id and new name; the app should warn that workflows reading budget will no longer find it."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "What collected values are",
+   "md": "While an assistant chats with a visitor, it can gather specific pieces of information and store them with the conversation: the visitor's email, their order number, their budget, the service they want. Those are collected values. The assistant asks for them naturally in conversation, guided by the description you give each one, and stores them in a typed form a machine can use.\n\nThat last part is why they matter. Workflows read collected values (conversation.collected.email, for instance) to decide what to do: create a deal when a budget is given, notify the right team by the service chosen, look up an order by its number in another system. And deal fields can be kept in line with what assistants collect, so a lead from the chat arrives in the CRM with its values already filled."
+  },
+  {
+   "h2": "Reading and adding values",
+   "md": "`agents_get_collected_value_types` returns the kinds of value an assistant can collect and how each is written. `agents_list_collected_values` lists what one assistant collects, by name, with each value's id.\n\n`agents_add_collected_values` adds one or more values to an assistant. Each needs a name (a single word such as order_number), a type (text, number, yes/no, single choice or multiple choice) and a description the assistant asks from. Choice values carry their options, each with a value and a short description. The description is the part worth writing well: \"The order number from the confirmation email, like FG-12345\" gets better answers than \"order\"."
+  },
+  {
+   "h2": "Changing and removing values",
+   "md": "`agents_update_collected_values` changes values, each sent whole with its id. The server warns about one consequence directly: a renamed value is no longer read by a workflow that reads the old name. An app that renames a value should tell you which workflows use it, so you can update them in the same session.\n\n`agents_delete_collected_values` stops an assistant collecting the values you name. Nothing is lost: what was collected in past conversations stays with them."
+  },
+  {
+   "h2": "Connecting values to the rest of Fineguide",
+   "md": "The assistant's settings decide when it asks. Lead collection can ask once, ask again, or ask before answering, and a list of required values names those every visitor is asked for. On the CRM side, the custom fields action that syncs assistant fields brings the deal fields in line with what assistants collect. And in workflows, the list of values a chat trigger offers includes each assistant's collected values, which is how a workflow step knows conversation.collected.budget exists.\n\nA typical setup through an AI app: add the values to the assistant, make the important ones required in its settings, sync the deal fields, and build a workflow that creates a deal when the budget arrives."
+  },
+  {
+   "h2": "Choosing good values",
+   "md": "Collect what someone will act on. An email or phone lets a person follow up; an order number lets support find the order; a budget or a plan choice lets sales qualify the lead. Values nobody reads only make the conversation longer for the visitor. Choice values are worth preferring over free text when the answers fall into a few options, because a workflow can branch on \"Team\" reliably but not on twelve spellings of it."
+  },
+  {
+   "h2": "Reading values without changing anything",
+   "md": "On a read-only connection the two reading actions stay available. That is enough for an audit across assistants (\"which of our assistants ask for a phone number, and how do they describe it?\") or for documenting a setup before a colleague changes it. Changing what assistants collect needs Allow changes and write permission in the Assistants module; stopping collection needs delete permission."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Where do collected values end up?",
+   "a": "With the conversation, where workflows read them; deal fields can be synced with what assistants collect, so leads carry them into the CRM."
+  },
+  {
+   "q": "What types of value can an assistant collect?",
+   "a": "Text, number, yes/no, single choice and multiple choice."
+  },
+  {
+   "q": "Will removing a value delete what visitors already told us?",
+   "a": "No. What was collected in past conversations stays with them."
+  },
+  {
+   "q": "Can I make the assistant ask every visitor for their email?",
+   "a": "Yes: add the value, then list it among the required values in the assistant's lead collection settings."
+  }
+ ],
+ "related": [
+  "/mcp/tools/assistants/",
+  "/mcp/tools/workflows/",
+  "/mcp/tools/custom-fields/",
+  "/mcp/tools/collected-values/agents-add-collected-values/",
+  "/ai-assistants/",
+  "/crm/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts agents_get_collected_value_types, agents_list_collected_values, agents_add_collected_values, agents_update_collected_values, agents_delete_collected_values",
+  "workflows_list_values (conversation.collected.*)"
+ ],
+ "updated": "2026-12-10"
+}

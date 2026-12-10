@@ -1,0 +1,85 @@
+{
+ "set": "mcp-tools",
+ "slug": "assistant-knowledge/agents-add-website",
+ "action": "agents_add_website",
+ "lang": "en",
+ "category": "AI assistants",
+ "title": "agents_add_website: teach a chat assistant your website",
+ "description": "agents_add_website teaches a Fineguide assistant a website from an AI app: the pages given, the pages under or linked from them, re-read on a schedule.",
+ "h1": "agents_add_website: an assistant that knows your site, and keeps up with it",
+ "target_phrase": "train chatbot on website api",
+ "answer": "agents_add_website teaches an assistant a website. It reads the full addresses given, and when asked the pages under each address or the links on each page, and reads them again daily or weekly when automatic re-reading is on and the plan allows it. Reading takes a few minutes; agents_list_websites says when it is done. It needs write permission in the Assistants module.",
+ "takeaways": [
+  "Addresses are full URLs starting with https://.",
+  "includeSubpaths reads the pages under each address; followLinks follows links on each page.",
+  "syncFrequency is DAILY or WEEKLY; autoSync turns re-reading on where the plan allows it.",
+  "agents_reread_website reads it again at once after a big change."
+ ],
+ "examples": [
+  {
+   "ask": "Teach the support assistant everything under lopezstudio.com/help",
+   "does": "The app adds https://lopezstudio.com/help with includeSubpaths on and a weekly re-read, then checks the website list until reading has completed."
+  },
+  {
+   "ask": "Add just our pricing and returns pages",
+   "does": "It adds those two full addresses with includeSubpaths and followLinks off."
+  },
+  {
+   "ask": "Our blog changes daily, keep the assistant current",
+   "does": "It adds the blog's address with syncFrequency DAILY and autoSync on, if the plan allows automatic re-reading."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "The quickest way to make an assistant useful",
+   "md": "Most of what visitors ask is already answered somewhere on your website. Teaching the assistant that website is usually the first and biggest step in making it useful, and through an AI app it is one sentence: \"learn our help centre\"."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`id` is the assistant. `name` labels the website in its knowledge list. `urls` are the pages to read, as full addresses. `includeSubpaths` also reads the pages under each address: give https://example.com/help and every page under /help is read. `followLinks` follows the links found on each page, which reaches further but can wander into pages you did not mean. `syncFrequency` is DAILY or WEEKLY, and `autoSync` turns re-reading on that schedule on, where the plan includes it."
+  },
+  {
+   "h2": "Choosing how far to read",
+   "md": "Narrow is often better. A help centre under one path is ideal for includeSubpaths. A whole marketing site with a blog, a careers page and legal text gives the assistant a lot to sift through; naming the useful sections, or adding separate websites for each, keeps answers focused. followLinks suits small sites whose pages link to each other without a common path."
+  },
+  {
+   "h2": "After adding",
+   "md": "Reading takes a few minutes. agents_list_websites shows each website with when it was last read and whether reading worked, so an app checks back before telling you the assistant knows the new pages. If a site changes a lot (a new price list, a new returns policy), agents_reread_website reads it again at once instead of waiting for the schedule. agents_update_website changes the name, addresses, reach or schedule, or switches the website off while keeping it."
+  },
+  {
+   "h2": "Storage and plans",
+   "md": "Websites count towards the organization's knowledge storage; the billing actions show each assistant's share against what the plan and storage packs allow. Automatic re-reading depends on the plan."
+  },
+  {
+   "h2": "A worked example",
+   "md": "\"Our help centre moved to help.lopezstudio.com; teach the support assistant the new one and drop the old pages.\" The app lists the assistant's websites, adds the new address with its sub-pages and a weekly re-read, waits until reading has completed, then switches the old website off, keeping it in the list in case anything was missed. It answers with what the assistant now learns from and when each source was last read."
+  }
+ ],
+ "faq": [
+  {
+   "q": "How long until the assistant knows the website?",
+   "a": "Reading takes a few minutes; agents_list_websites shows when it has completed."
+  },
+  {
+   "q": "Will it notice when the site changes?",
+   "a": "On its daily or weekly schedule when automatic re-reading is on and the plan includes it; agents_reread_website reads it now."
+  },
+  {
+   "q": "Can it read only some pages?",
+   "a": "Yes: give those pages' addresses with includeSubpaths and followLinks off."
+  }
+ ],
+ "related": [
+  "/mcp/tools/assistant-knowledge/",
+  "/mcp/tools/assistants/",
+  "/mcp/tools/assistant-knowledge/agents-add-answer/",
+  "/mcp/tools/billing/",
+  "/knowledge-base/",
+  "/ai-assistants/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts agents_add_website, agents_list_websites, agents_reread_website, agents_update_website",
+  "features.md (crawl, daily/weekly sync)"
+ ],
+ "updated": "2026-12-10"
+}
