@@ -199,7 +199,6 @@ export const ENGLISH_ONLY_HUBS = ['/integrations/', '/alternatives/', '/vs/', '/
 export function isEnglishOnly(path) {
   const p = path.endsWith('/') ? path : `${path}/`;
   if (ENGLISH_ONLY_HUBS.includes(p)) return true;
-  if (p.startsWith('/voice-ai-index/')) return true; // the Voice AI index (src/pseo/voice-index/)
   if (/^\/(integrations|alternatives|vs|templates|changelog|changes)\//.test(p)) return true;
   return /^\/industries\/[^/]+\/[^/]+\//.test(p);
 }
