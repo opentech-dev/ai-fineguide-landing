@@ -1,0 +1,120 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/subscription-cancellation-calls",
+  "lang": "en",
+  "title": "Subscription Cancellation Call Scorecard (Voice QA)",
+  "description": "A Voice QA scorecard for subscription cancellation calls: cancel on the call, one clear offer at most, end and last charge dates, data, written proof.",
+  "h1": "Subscription cancellation call scorecard",
+  "target_phrase": "subscription cancellation call scorecard",
+  "answer": "This scorecard rates subscription cancellation calls out of 100. Three General rules check identity, repeating back the request and avoiding guilt lines. The Cancelling category weighs cancelling on the call, one offer at most, the end and last charge dates, data and written proof. A pause category, a Request completed outcome, four call data details and three Needs attention tabs finish it.",
+  "takeaways": [
+    "Cancelling during the call is the heaviest rule; sending the customer elsewhere fails it.",
+    "One retention offer with its terms is allowed; repeating it after a no is a recorded reason.",
+    "Telling the customer the last charge date carries 15 points.",
+    "Cancellation reasons collected on every call become a churn report.",
+    "Unprocessed requests land in a Needs attention tab and a same-day task."
+  ],
+  "sections": [
+    {
+      "h2": "The subscription cancellation call scorecard",
+      "md": "Copy it into Voice QA following the steps below. Points sum to 100; edit the bracketed wording and reasons to match your product.\n\n```yaml\ndepartment: Cancellations\nscoring_type: Weighted Scoring        # own points per rule; total 100\nreport_language: English\n\ncategories:\n  - name: General                     # every call\n    rules:\n      - rule: Confirms it is the account holder\n        passes: Completes the usual identity check before changing anything on the subscription\n        type: Incoming\n        points: 5\n      - rule: Repeats back what the customer wants\n        passes: Restates the request in plain words (cancel, pause, change plan) and the customer agrees\n        type: Incoming\n        points: 5\n      - rule: No guilt or fear lines\n        passes: Does not tell the customer they will regret it, lose everything, or are making a mistake\n        type: All Calls\n        points: 5\n\n  - name: Cancelling\n    scored: Only on calls it applies to\n    what_it_covers: The customer asks to cancel, stop renewing, or end a subscription or membership.\n    rules:\n      - rule: Cancels on this call\n        passes: Processes the cancellation, or schedules it for the end of the term, during the call; does not send the customer to another channel or ask them to call back\n        type: Incoming\n        points: 20\n      - rule: One offer at most, with its terms\n        passes: Makes no more than one retention offer, says its price and how long it lasts, and drops it after a no\n        type: Incoming\n        points: 10\n      - rule: Says when access and billing stop\n        passes: States the last day of access and the date and amount of the last charge, or that there are none\n        type: Incoming\n        points: 15\n      - rule: Explains what happens to their data\n        passes: Says what happens to the account, files, history or saved balances and how to export them before the end date\n        type: Incoming\n        points: 10\n      - rule: Gives a reference and written proof\n        passes: Gives a cancellation reference or says exactly where the written confirmation will arrive\n        type: Incoming\n        points: 10\n      - rule: Asks why once\n        passes: Asks the reason once and accepts the answer without arguing\n        type: Incoming\n        points: 5\n\n  - name: Pause or plan change\n    scored: Only on calls it applies to\n    what_it_covers: The customer pauses the subscription or moves to another plan instead of cancelling.\n    rules:\n      - rule: States when billing restarts or changes\n        passes: Says the date billing resumes or the new price starts, and the new amount\n        type: Incoming\n        points: 10\n      - rule: Hears a clear yes\n        passes: The customer says yes to the pause or the new plan in their own words before it is applied\n        type: Incoming\n        points: 5\n\noutcome:\n  name: Request completed\n  what_to_ask_of_each_call: Did the customer leave the call with the change they asked for, or one they clearly chose instead?\n  answer: One of a few choices\n  choices: [Cancelled as asked, Paused, Moved to another plan, Stayed after an offer, Not processed]\n  counts_as_success: [Cancelled as asked, Paused, Moved to another plan, Stayed after an offer]\n  when_it_is_not_a_success: [Sent to another channel, Identity check failed, Customer undecided, System problem, Offer repeated after a no]\n\ncall_data:\n  - name: cancel_reason\n    type: One of a list\n    values: [Price, Not using it enough, Missing feature, Moving to another provider, Billing problem, Short break, Other]\n  - name: months_subscribed\n    type: Number\n    what_to_look_for: How long the customer has subscribed, when it is said on the call.\n  - name: offer_made\n    type: Yes or no\n    what_to_look_for: Yes when the agent offered a discount, pause or cheaper plan.\n  - name: refund_asked\n    type: Yes or no\n    what_to_look_for: Yes when the customer asked for money back.\n\nneeds_attention_tabs:\n  - name: Left without cancelling\n    list_a_call_when: Request completed is Not processed\n    # What to do: process the cancellation today and send the confirmation in writing.\n  - name: Sent elsewhere\n    list_a_call_when: The reason is Sent to another channel\n    # What to do: check why the agent could not cancel; fix the tool access or the script.\n  - name: No end date given\n    list_a_call_when: \"Says when access and billing stop\" scored 0 of 15\n    # What to do: email the customer the end date and last charge today.\n```"
+    },
+    {
+      "h2": "Who should use it?",
+      "md": "Any team that takes calls from people ending a recurring service: software and apps, meal and product boxes, streaming and news, memberships, software licences sold by phone, maintenance plans. It is written for the moment the customer has already decided. The call is short, and what they remember is whether it was easy.\n\nThat is why **Cancels on this call** is the biggest rule at 20 points. \"You'll need to email us\", \"please call back on the first of the month\" or \"I can't do that from here\" each fail it. **Says when access and billing stop** follows at 15, because the most common complaint after a cancellation is a charge the customer did not expect. Together with the reference and the data rule, the **Cancelling** category measures one thing: does the customer hang up knowing exactly what ends, when, and what proof they hold."
+    },
+    {
+      "h2": "Is there a rule behind making cancellation simple?",
+      "md": "For subscriptions sold online in the United States, the Restore Online Shoppers' Confidence Act (15 U.S.C. 8403, read on govinfo.gov on 10 December 2026) makes it unlawful to charge a consumer through an online negative option feature unless the seller, among other things, \"provides simple mechanisms for a consumer to stop recurring charges\" from being placed on their card or account. Other countries and US states have their own subscription and cancellation rules, and some say more about cancelling by phone; check the ones that apply to your customers. This scorecard does not decide what the law requires of you. It measures whether your agents make stopping easy on the phone, which is good practice wherever you trade.\n\nRetention still has a place. **One offer at most, with its terms** allows a single offer, stated clearly, and the **Stayed after an offer** answer counts as a success. What fails is the second and third offer after a no, which the reason **Offer repeated after a no** records."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **No pause option**: delete the **Pause or plan change** category and move its 15 points to **Explains what happens to their data**, or to a new rule about refunds if your policy allows them.\n- **Annual plans**: change **Says when access and billing stop** to require the renewal date and whether any part of the year is refunded.\n- **Physical boxes**: add \"States whether any box already prepared will still arrive\" to Cancelling and take 5 points from **Asks why once**.\n- **Separate save desk**: if a specialist team takes cancellations, keep general support in its own department so the cancellation reports are not diluted.\n- **Fixed Scoring**: choose it if you want each rule worth 10; keep all three tabs so unprocessed requests still surface each morning."
+    },
+    {
+      "h2": "What will managers see?",
+      "md": "Each call arrives with transcript, sentiment, a result for each rule that applied, quotes, a conclusion and suggestions, plus the outcome and the four call data values. **Reports → Progress** shows **How calls ended** and **Why calls were not Request completed**. Read cancel_reason over a quarter and you have a churn report built from customers' own words, without a survey.\n\nTwo workflows close the loop. **On call evaluated** → **If / else** on the call's Outcome being Not processed → **Create task** \"Finish cancellation and confirm in writing\" for the billing team, due today, linked to the contact. Another one, on the same trigger, can **Add or remove tags** to tag the contact \"cancelled\" when the outcome is Cancelled as asked, so no win-back campaign reaches them before you decide it should."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Set up the Cancellations department",
+      "text": "In Voice QA → Departments → Add Department, enter Cancellations and choose Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the three General rules",
+      "text": "Open Scoring → Rules → General and add the account holder, repeat-back and no-guilt rules with their points."
+    },
+    {
+      "name": "Create Cancelling and Pause or plan change",
+      "text": "Add both categories with Add Category, paste the What it covers text, select Only on calls it applies to, then add their eight rules."
+    },
+    {
+      "name": "Configure Request completed",
+      "text": "In Scoring → Outcome, add the five answers, tick the four success answers and enter the five reasons. Add the four details in Call data.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Add three Needs attention tabs",
+      "text": "In Scoring → Needs attention, create Left without cancelling, Sent elsewhere and No end date given, each with a What to do line for the person who acts on it."
+    },
+    {
+      "name": "Start scoring",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls, then send calls through your phone system's Custom integration or upload last week's cancellation calls.",
+      "screen": "media/screens/voiceqa-progress.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does keeping a customer raise the agent's score?",
+      "a": "No. The score measures whether the request was handled cleanly. A customer who stays after one clear offer and a customer who cancels in two minutes can both score 100."
+    },
+    {
+      "q": "Why does the scorecard allow a retention offer at all?",
+      "a": "Some customers are leaving over something an offer genuinely fixes, such as price or a short break. One offer with its terms helps them; repeated offers after a no only delay them."
+    },
+    {
+      "q": "Can we see which reasons cost us the most customers?",
+      "a": "Yes. cancel_reason is recorded on every cancellation call, and Reports → Progress shows unsuccessful calls by reason. Compare months to see whether a price change or a missing feature drives churn."
+    },
+    {
+      "q": "What if the agent cannot cancel because the billing system is down?",
+      "a": "Pick the reason System problem. The call still appears in Left without cancelling, so someone finishes the cancellation once the system is back and confirms it in writing."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/telecom-retention-calls/",
+    "/templates/voice-qa-scorecard/complaint-handling/",
+    "/industries/saas-support/crm/",
+    "/blog/what-is-speech-analytics/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap110-sec8403.htm",
+      "title": "15 U.S.C. 8403 - Negative option marketing on the Internet (Restore Online Shoppers' Confidence Act), govinfo.gov",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-dashboard.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-progress.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.*: Add Department, Department Name, Scoring Type Weighted Scoring / Fixed Scoring",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*: General scored on every call; Add Category with What it covers; On every call / Only on calls it applies to; a rule that does not apply is left out, never zero; FE voiceqa.json rulesEditor.*: rule types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.scoring.*: Fixed (each rule 10 points) or Weighted (own points); call score out of 100",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, name, What to ask of each call, Yes or No / One of a few choices, Counts as a success, When it is not a success reasons; FE voiceqa-reports.json missed.*: Why calls were not <outcome>",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; Text, Number, Yes or no, One of a list, Several from a list; What to look for",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs listing the day's calls by score, a rule's points, the outcome or its reason; What to do line; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language (30 languages); Excluded numbers never scored",
+    "FEAT: each call gets transcript, sentiment, Pass / Partial / Fail per rule (N/A when it does not apply), quotes, conclusion, suggestions; each CRM contact's calls show their Voice QA score",
+    "BRIEF section 0: call sources Android recorder, Custom integration (any phone system with an HTTP API), manual upload",
+    "FE locales/en/voiceqa-reports.json: Progress (Over time, What moved, How calls ended, Why calls were not ...), Rules (Strongest / Weakest rules); FE voiceqa.json review.*, nav.myCalls: Well done / To improve / Managers only, My calls",
+    "API modules/workflow/schema/workflow-data.ts VOICE_CALL_EVALUATED roots call + evaluation; callRecord fields outcome, outcomeSuccess (Counted as a success), outcomeReason (Why not), values (the department's variables); FE locales/en/workflows-elements.json triggers.callEvaluated, If / else, Create task, Notify",
+    "FE locales/en/workflows-elements.json steps: Create task, Add or remove tags"
+  ],
+  "updated": "2026-12-10"
+}

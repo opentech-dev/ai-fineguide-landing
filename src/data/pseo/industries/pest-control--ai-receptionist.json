@@ -1,0 +1,173 @@
+{
+  "set": "industries",
+  "slug": "pest-control/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Pest Control: Pest ID, Prep, Re-entry",
+  "description": "An AI receptionist for pest control firms: gathers pest sightings, reads your prep and re-entry sheets, and puts stinging-insect calls through to a person.",
+  "h1": "AI receptionist for pest control companies",
+  "target_phrase": "ai receptionist for pest control",
+  "answer": "An AI receptionist for a pest control company answers every call, asks where the pest was seen and what it looked like, reads back your own prep and re-entry instructions, and books the inspection as a callback task in your CRM. A nest near someone allergic, a customer who feels unwell after a treatment, or a restaurant facing an inspection goes straight to a person.",
+  "takeaways": [
+    "The assistant collects the sighting (where, when, size, droppings, wings) so the technician arrives knowing what to look for.",
+    "Prep and re-entry answers come word for word from your own sheets and the product labels, never from the assistant's own judgement.",
+    "Nests near allergic people, illness after a treatment and commercial emergencies are transferred to your team number.",
+    "A separate commercial line can ring its own assistant through Telephony → Number Routing.",
+    "Your office's re-service calls are scored in Voice QA, and a low score raises a coaching task."
+  ],
+  "sections": [
+    {
+      "h2": "What do callers ask a pest control company?",
+      "md": "Most callers have just seen something and want to know two things: what it is and how fast someone can come. A typical week on a residential and light-commercial line:\n\n- \"Flying insects are coming out of the skirting board in the hallway. Are they termites or ants?\"\n- \"We heard scratching in the loft last night and found droppings by the boiler. How soon can you come?\"\n- \"How long do we have to stay out of the house after you spray?\"\n- \"We have a dog and two cats. Are the bait boxes outside safe for them?\"\n- \"There's a wasps' nest above the front door and my son is allergic.\"\n- \"I think I brought bed bugs back from a trip. Do I have to throw the mattress away?\"\n- \"Do I need to empty the kitchen cupboards before the cockroach treatment?\"\n- \"The ants came back two weeks after your visit. Is the second visit included?\"\n- \"We're selling the house. How quickly can you do a termite inspection and send the report?\"\n- \"What does the quarterly plan cover, and do you come inside every time?\"\n- \"Is your technician licensed? Can I see the label of what you use?\"\n- \"I run a café and saw a mouse in the store room. The health inspector is due on Friday.\"\n- \"It's raining. Is tomorrow's outside treatment still on?\"\n\nRoughly two thirds are a booking request with a description of the pest. The rest are questions about preparation, safety around children and pets, and plan terms, which have fixed answers you can load once."
+    },
+    {
+      "h2": "How does the assistant help a caller describe the pest?",
+      "md": "A technician who knows what to expect brings the right bait, dust or monitors on the first visit. Write the questions you want asked into **Assistants → (your assistant) → Voice → Call settings → Instructions for calls**, which replace the Persona instructions while the assistant is on a call:\n\n> Ask where the pest was seen (room, outside wall, loft, kitchen), when (day or night), how many, and its size and colour compared with a grain of rice or a coin. Ask about droppings, gnaw marks, shed wings or a smell. For flying insects, ask whether the wings look the same length. Never tell the caller what the pest is; say the technician confirms it at the inspection. Ask the caller to keep a dead insect in a sealed bag or take a photo if they safely can.\n\nThe wing question matters because swarming termites and flying ants are the classic mix-up in spring. The US EPA's termite page describes ants as having front wings longer than the hind wings and antennae bent at a right angle, while termite wings are roughly equal in length and their antennae are straight and may droop (EPA, read 10 December 2026). The assistant writes down what the caller sees; the identification stays with your licensed technician.\n\nEverything the caller says goes into the **callback task** the Voice page creates in your CRM, with their number and the time that suits them, so the office books the slot without calling back to ask the same questions."
+    },
+    {
+      "h2": "What does it say about preparation and going back inside?",
+      "md": "Prep and re-entry are where a wrong answer causes real harm, so the assistant only repeats what you have written. Put one answer per treatment type under **Learning Context → Questions and answers**, taken from your prep sheets and the label of the product you actually use, and add a line to **Instructions for calls**: \"Answer preparation and re-entry questions only from your answers; for any other product or treatment, say the technician confirms it before leaving.\"\n\nTwo official points are worth building your answers around. The EPA's advice on selecting a pest control service tells households not to allow children or pets into treated areas until the pesticide spray has dried, and to remove other household pets from the treatment area. Its bed bug preparation page says proper preparation is an essential first step whether you hire a professional or not, and lists steps such as moving the bed at least 6 inches from the wall, putting encasements on the mattress and box spring, getting rid of cardboard boxes, and running items through a household dryer at high heat for 30 minutes (both EPA, read 10 December 2026). These are US pages; use your own country's guidance and the product label where you work.\n\nThe assistant reads your sheet, confirms the caller understood the key steps, and moves on. It does not guess a re-entry time for a product you have not listed."
+    },
+    {
+      "h2": "Which calls go to a person, and which become callback tasks?",
+      "md": "On the **Voice** page, under **Transfer to a person**, choose **Transfer the call to your team**, enter the on-call technician's mobile as the **Team number** with its country code, and set **When** to **Only during team hours** with **Also take callback requests** on. Outside team hours the caller's request and number become a task instead of a dead end.\n\nTransfer at once:\n\n- a wasp, hornet or bee nest near a door, a play area or someone who says they are allergic;\n- anyone who says they or a pet feel unwell after a treatment (your instructions should tell them to call [your country's emergency or poison centre number] first);\n- a food business with a live rodent or cockroach sighting and an inspection or service coming up;\n- a customer who is angry about damage or a missed appointment.\n\nTake as a callback task: new inspections, plan enquiries, re-service requests, termite inspections for a sale, and quotes for exclusion work such as sealing entry points or fitting door brushes. Add a line to the instructions telling the assistant to put the word **URGENT** at the start of the request when the caller mentions a nest, a bite reaction or a food premises, so the office can spot those tasks first."
+    },
+    {
+      "h2": "How should the lines be set up?",
+      "md": "Many pest control firms run two numbers: the main residential number on the vans and a commercial number given to restaurants, warehouses, schools and property managers. In **Telephony → Number Routing**, send each to its own assistant. The commercial assistant greets callers by account, asks for the site address and the area of the building, and transfers more readily, because a sighting in a kitchen can close a business.\n\nOn the residential assistant's Voice page:\n\n1. **Greeting**: \"Thanks for calling [Company]. Tell me what you've seen and where, and I'll get a technician booked.\"\n2. **Greet returning callers by name**: on. Quarterly plan customers ring often, and their numbers are already in Contacts.\n3. **Answering hours**: **Always** suits most firms, since sightings happen at night. If you prefer the office to take daytime calls, choose **On a schedule** with **Outside these hours** set to **Play a message, then take a callback request**.\n4. **Languages**: add the languages your customers speak; the assistant answers in the caller's language.\n5. **Longest call**: a booking with a pest description takes three to four minutes; set a limit a little above that.\n\nCalls arrive over Twilio or your own SIP trunk, so the number printed on your vans does not change."
+    },
+    {
+      "h2": "Which answers should the phone assistant have word for word?",
+      "md": "Load these under **Learning Context → Questions and answers** (Add a question → Question, Answer). They cover what callers ask in the middle of a booking. Prices, services and plan wording for chat belong in the [pest control assistant starter](/templates/assistant-starter/pest-control/).\n\n1. **Q:** How long do we stay out after the inside treatment? **A:** For our [general pest spray], keep people and pets out of treated rooms until the surfaces are dry, which usually takes about [time]. Your technician confirms this before leaving.\n2. **Q:** Do I need to empty the kitchen cupboards? **A:** For cockroach treatments, yes: please empty the cupboards under the sink and [list], and cover food and dishes. For ant treatments, [no].\n3. **Q:** Are the outside bait boxes safe for pets? **A:** Our rodent stations are [locked and tamper-resistant / placed where pets cannot reach]. Tell the technician about any pets so they can place them accordingly.\n4. **Q:** What do I do before a bed bug treatment? **A:** We send you a prep sheet. In short: [wash and dry bedding on high heat, clear the floor, move the bed away from the wall, do not move items to other rooms].\n5. **Q:** Is a second visit included if pests come back? **A:** On [named treatments] we come back free within [number] days if you still see activity.\n6. **Q:** Will you treat outside if it rains? **A:** We reschedule exterior treatments when [heavy rain is forecast]; we call you the day before.\n7. **Q:** Can I see the label of the product you use? **A:** Yes. The technician can show you the label and leaves [a service report listing the products used].\n8. **Q:** How soon will I get the termite inspection report for a sale? **A:** We usually send it within [number] working days of the inspection."
+    },
+    {
+      "h2": "How should your office's re-service calls be scored?",
+      "md": "When pests come back after a treatment, the call that books the return visit decides whether a plan customer renews. If your office records calls with the Android recorder app, or through a **Custom integration** from a phone system with an HTTP API, score them in **Voice QA → Departments**. Add a department for the office, choose **Weighted Scoring**, then open **Scoring → Rules** and create a category \"Re-service calls\" with \"What it covers\" set to calls from existing customers reporting pests after a treatment, scored **Only on calls it applies to**. The rules in the table below total 100.\n\nUnder **Scoring → Call data**, add \"Re-service booked\" (Yes or no) and \"Likely reason\" (One of a list: Prep not done, Too soon after treatment, New entry point, Neighbouring infestation, Different pest). The reasons show which explanation your team gives most, and whether prep sheets need rewriting. For first-time booking calls, use the separate [pest control booking call scorecard](/templates/voice-qa-scorecard/pest-control-booking-calls/)."
+    },
+    {
+      "h2": "Which workflow turns a weak re-service call into coaching?",
+      "md": "Start from the ready-made template: **Workflows → Templates → Coaching after a low-scoring call → Use this template**. It runs **On call evaluated**; when a call scores under 60, or fails a rule you name, it creates a task to review the call with the agent, due in 2 days, holding the evaluation's conclusion and the rules that were not passed, and tells the person who has the task.\n\nTwo changes before you turn it on:\n\n- replace the rule name \"Greeting\" with **Asks whether prep was followed**, the rule that most often explains a repeat visit;\n- give the task to your service manager instead of the account owner.\n\nThe trigger fires only for departments where calls are scored automatically, so check **Scoring → Processing** has \"Score new calls\" on. Run it once in **Tests** on a recent call before switching it on."
+    },
+    {
+      "h2": "Which numbers show the line is working?",
+      "md": "- **Inspection requests per week**, and how many were booked within a day: **CRM → Tasks**, callback tasks filtered by date.\n- **URGENT tasks**: how many came in and how fast they were picked up, also on the tasks board.\n- **What people call about**: intents on the assistant's **Analytics** page. A rise in termite or flying-ant intents in spring tells you to free up inspection slots.\n- **Re-service rate and reasons**: the \"Re-service booked\" and \"Likely reason\" call data in **Voice QA → Reports**.\n- **The weakest re-service rule**: **Voice QA → Reports → Rules**, Weakest rules."
+    },
+    {
+      "h2": "What could a spring Saturday look like? An example",
+      "md": "An illustration, not data from a real company. A firm with five technicians and a two-person office, first warm weekend of spring:\n\n- **07:10**: a caller describes winged insects near a window. The assistant asks about the wings, notes \"wings look equal, dropped wings on the sill\", and takes a callback task for a termite inspection.\n- **09:30**: a wasps' nest above a nursery door. The caller mentions a child with an allergy; the assistant transfers the call to the on-call technician, who goes out before lunch.\n- **11:00–15:00**: nine calls about ants in kitchens. The assistant reads the ant prep answer, notes where the trails are, and books callbacks for Monday.\n- **16:45**: a café owner reports a mouse in the store room; the call goes through to the technician on duty.\n- **Monday 08:00**: the office sorts the board, URGENT tasks first, then calls back the rest in route order.\n- **Tuesday**: Voice QA has scored Monday's re-service calls. One agent skipped the prep question twice; the workflow gives the service manager a review task."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for re-service calls (Weighted, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the account and last visit",
+        "Agent confirms the address, the plan or job and the date of the last treatment",
+        "10"
+      ],
+      [
+        "Asks what was seen since",
+        "Agent asks which pest, where, how many and since when",
+        "20"
+      ],
+      [
+        "Asks whether prep was followed",
+        "Agent asks about prep and re-entry without blaming the customer",
+        "20"
+      ],
+      [
+        "States the re-service terms",
+        "Agent says whether the return visit is included and why",
+        "15"
+      ],
+      [
+        "Gives a visit window",
+        "Agent books a window or says when the office will confirm one",
+        "15"
+      ],
+      [
+        "Repeats the prep for the return visit",
+        "Agent tells the customer what to do before the technician comes back",
+        "15"
+      ],
+      [
+        "Closes with a recap",
+        "Agent repeats the date, the window and the number to call if it gets worse",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the assistant tell a caller which pest they have?",
+      "a": "It asks the questions a technician would ask and records the answers, but it does not name the pest. Your instructions tell it to say the technician confirms the identification at the inspection."
+    },
+    {
+      "q": "What if someone asks how long to stay out of the house after a spray?",
+      "a": "It reads the answer you wrote for that treatment, based on the product label and your prep sheet. If a product is not on your list, it says the technician will confirm before leaving."
+    },
+    {
+      "q": "Does it book straight into our routing software?",
+      "a": "On calls it takes the job as a callback task with the address, the pest description and preferred times, and your office confirms the slot. In website chats and WhatsApp, an assistant action can check free slots in your own system when that system has an API."
+    },
+    {
+      "q": "Can restaurant and warehouse clients have their own number?",
+      "a": "Yes. Telephony → Number Routing sends each number to the assistant you choose, so a commercial line can have its own greeting, instructions and transfer rules."
+    },
+    {
+      "q": "Will it answer in Spanish or other languages?",
+      "a": "Add the languages on the Voice page. The assistant answers in the language the caller speaks."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/templates/assistant-starter/pest-control/",
+    "/templates/voice-qa-scorecard/pest-control-booking-calls/",
+    "/industries/pest-control/crm/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/industries/home-services/ai-receptionist/",
+    "/blog/ai-phone-assistant-for-small-business/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.epa.gov/safepestcontrol/termites-how-identify-and-control-them",
+      "title": "Termites: How to Identify and Control Them - US EPA",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.epa.gov/safepestcontrol/tips-selecting-pest-control-service",
+      "title": "Tips for Selecting a Pest Control Service - US EPA",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.epa.gov/bedbugs/preparing-treatment-against-bed-bugs",
+      "title": "Preparing for Treatment Against Bed Bugs - US EPA",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/crm-tasks-board.png",
+    "media/screens/learning-context-faq.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json callSettings.*: Instructions for calls used instead of the Persona instructions while on a call; Longest call",
+    "FE locales/en/agents-voice.json handoff.*: Transfer the call to your team, Team number with country code, When: Only during team hours, Also take callback requests (request and number as a task in your CRM)",
+    "FE locales/en/agents-voice.json answering.*: Always / On a schedule; Outside these hours: Play a message, then take a callback request",
+    "FE locales/en/agents-voice.json sound.*: Greeting, Languages (answers in the language the caller speaks), Greet returning callers by name when saved in Contacts",
+    "FE locales/en/telephony.json routing.*: Telephony -> Number Routing, each number to the assistant you choose; BRIEF 0: Twilio or your own SIP trunk",
+    "CLIN: API modules/voice/voice.service.ts createCallbackTask: callback task with phone, name, request",
+    "FE locales/en/agents-context.json faq.*: Learning Context -> Questions and answers, Add a question",
+    "BRIEF 0 / W2 A: actions confirmed for chat channels; FE modules/agents/actions/ActionsPage.tsx",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*, processing.*: Weighted, Only on calls it applies to, Yes or no / One of a list, Score new calls",
+    "BRIEF 0: Voice QA call sources Android recorder, Custom integration (HTTP API), manual upload",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: On call evaluated, score < 60 or failed 'Greeting', review task due in 2 days with conclusion and failed rules, notify; only departments with automatic evaluation",
+    "FE locales/en/workflows-list.json: Templates, Use this template; builder tab Tests",
+    "FE locales/en/voiceqa-reports.json: Reports, Rules strongest / weakest; FEAT Analytics intents"
+  ],
+  "updated": "2026-12-10"
+}

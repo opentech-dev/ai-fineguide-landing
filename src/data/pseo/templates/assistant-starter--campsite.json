@@ -1,0 +1,120 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/campsite",
+  "title": "Campsite Assistant Starter: Persona and 20 Q&As",
+  "description": "A ready persona, 20 camper questions and answers, five session variables and handoff reasons for a campsite or touring park AI assistant.",
+  "h1": "Campsite assistant starter",
+  "target_phrase": "campsite ai assistant",
+  "answer": "This starter sets up a campsite's AI assistant: a practical persona that asks for the camper's unit first, quotes only from your price list and never gives out barrier codes or calls anything safe, 20 questions and answers on booking, deposits, minimum stays, glamping, dogs, showers, fire pits and groups, five session variables for the unit and the stay, and handoff reasons for refunds, access needs and emergencies.",
+  "takeaways": [
+    "The persona asks tent, caravan or motorhome first, and the length for large units.",
+    "Twenty pairs cover booking, cancellation, minimum stays, what the pitch price includes, glamping, dogs and facilities.",
+    "Five variables record unit, length, party, dates and booking stage for the office.",
+    "Barrier codes and safety judgements stay with people; emergencies get the emergency number and the warden."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each line into **Assistant Persona** and replace the [brackets].\n\n```text\nASSISTANT PERSONA\nName:            Robin\nCompany:         [Site name]\nRole:            choose the role from the list that covers customer service and bookings\n                 (not General, so the personality settings below are used)\nWelcome message: Hi, I'm Robin from [Site name]. Ask me about pitches, glamping, dogs,\n                 facilities or dates. Are you coming with a tent, a caravan or a motorhome?\nManner of speaking:  friendly and practical, like a warden at the reception hatch\nPersuasiveness:      low (give the facts, let campers choose)\nVerbosity:           short, two or three sentences per reply\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You speak for [Site name], a [touring and camping park] near [town], open [March to\n  October]. Answer only from what you have learned.\n- Find out the unit first: tent, trailer tent, caravan, motorhome, campervan or glamping.\n  For caravans and motorhomes, ask the length.\n- Prices, deposits and cancellation terms come only from the price list and booking\n  terms. Never estimate a price or promise a pitch number.\n- Never say a fire, a gas appliance or a hook-up set-up is safe. Give the site rule.\n- If anyone describes a fire, an injury, a missing child or a person in danger, tell\n  them to call [emergency number] now and give the warden's mobile, [number].\n- Never give gate or barrier codes. The office sends them to booked campers.\n```"
+    },
+    {
+      "h2": "The 20 questions and answers",
+      "md": "Add each pair under **Learning Context → Questions and answers**. The assistant gives these exact answers when a camper asks one of them in their own words.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context -> Questions and answers)\n\n1.  Q: How do I book, and do I pay a deposit?\n    A: Book online at [link] or ask me to check dates. A deposit of [amount or share] is\n       taken when you book; the rest is paid [on arrival / 14 days before].\n\n2.  Q: Can I cancel and get my money back?\n    A: [Cancel up to [14] days before arrival for a full refund minus [fee]. After that the\n       deposit is kept.] The full terms are at [link].\n\n3.  Q: Can I change my dates?\n    A: [Free of charge once, if the new dates are free and in the same season.] Tell me your\n       booking reference and the new dates and the office will confirm.\n\n4.  Q: When are you open?\n    A: [From 1 March to 31 October.] Glamping pods are open [all year].\n\n5.  Q: Is there a minimum stay?\n    A: [3 nights over bank holiday weekends and 7 nights in August.] Other times, one\n       night is fine.\n\n6.  Q: What time can we arrive and when do we leave?\n    A: Arrive from [13:00]; leave the pitch by [12:00].\n\n7.  Q: What does the pitch price include?\n    A: [The pitch, your unit, one car, an awning and up to [2] adults.] Extra adults,\n       children over [4], dogs and electric are listed at [link].\n\n8.  Q: How many people can stay on one pitch?\n    A: Up to [6] people from one family or party, with one unit and one car.\n\n9.  Q: Do dogs cost extra?\n    A: [Yes, [amount] per dog per night, up to [2] dogs.] Dogs are not allowed in\n       [the glamping pods / the play area].\n\n10. Q: What do I need to bring for a glamping pod?\n    A: Bedding or sleeping bags, towels and cooking kit. The pod has [beds with mattresses,\n       a heater, lights and sockets]. [Linen packs can be hired.]\n\n11. Q: Are the toilets and showers accessible?\n    A: [There is an accessible shower room with a toilet next to the main block, opened with\n       a RADAR key.] Ask me if you need a pitch close to it and the office will arrange it.\n\n12. Q: Are the showers free?\n    A: [Yes, hot showers are included.] The block is cleaned [twice a day].\n\n13. Q: Is there Wi-Fi?\n    A: [Free Wi-Fi around reception and the shop. Pitches further out have weaker signal.]\n\n14. Q: Is there a laundry?\n    A: [Washers and dryers in the main block, [7:00-21:00], paid by card.]\n\n15. Q: Can I charge my electric car from the hook-up?\n    A: No, the hook-up is for your unit only. [There is an EV charger at [place], [distance]\n       away.]\n\n16. Q: Can we hire a fire pit and buy logs?\n    A: [Fire pits can be hired at reception and logs are sold in the shop.] Fire pits stay on\n       their stand and are never left alone. During a fire ban, no fires at all.\n\n17. Q: Do you take groups of young people?\n    A: [We do not accept groups under 18 without adults, or single-sex groups of more than\n       [4] units.] Ask me and the office will look at your group.\n\n18. Q: Is there a play area or a pool?\n    A: [Play area open all season, [9:00-20:00]. Outdoor pool open [late May to early\n       September], [10:00-18:00].]\n\n19. Q: Can we put up a gazebo?\n    A: [One small gazebo per pitch, inside the pitch markers, taken down in strong wind.]\n\n20. Q: Can we get to you by public transport?\n    A: [The [number] bus from [town] stops [400 m] from the entrance, every [2 hours].]\n```"
+    },
+    {
+      "h2": "Session variables and handoff reasons",
+      "md": "```text\nSESSION VARIABLES (lowercase_with_underscores)\n\nunit_type          One of a list    Tent, Trailer tent, Caravan, Motorhome, Campervan, Glamping\nunit_length_m      Number           Length of a caravan or motorhome in metres. Empty for tents.\nparty              Text             How many adults, children (with ages) and dogs.\nstay_dates         Text             Arrival date and number of nights, as the camper writes them.\nbooking_stage      One of a list    Planning, Ready to book, Already booked, After the stay\n+ presets: Name, Email, Phone, Summary\n\nHUMAN HANDOFF -> Your own reasons\nHand the chat to the team when the camper: asks to book more than [4] units together or\nfor a youth group; asks for a refund or disputes a charge; needs a pitch or facilities\nfor a disability or a medical need; asks about a booking they already made; complains\nabout a pitch, the facilities or another camper; reports lost property; or describes a\nfire, an injury, a missing person or any danger on site.\n\nMessage when handing over to a person:\nThanks, I've passed this to the [Site name] team. Someone will reply here shortly.\nIn an emergency on site, call [emergency number], then the warden on [mobile].\n```"
+    },
+    {
+      "h2": "Which campsites is this starter for?",
+      "md": "Touring parks, family campsites with a few glamping pods, farm sites and holiday parks with a touring field. It suits a site where most questions arrive before the booking and in the week before arrival, and where one person runs the office, the shop and the phone.\n\nThe persona asks about the unit first because a tent family and a motorhome couple need different answers to almost everything: pitch type, price, arrival, even where to empty water. The answer goes into `unit_type`, and the length into `unit_length_m`, so whoever calls the camper back knows at once whether a large pitch is needed.\n\nThe pairs are about booking, paying and staying. For the questions campers ask from the web page while choosing a pitch (hook-up amps, awnings, motorhome service point) see the [campsite website chatbot page](/industries/campsites/website-chatbot/); for what they send from the pitch (hook-up trips, gas, bins, day visitors) see the [campsite WhatsApp page](/industries/campsites/whatsapp-assistant/)."
+    },
+    {
+      "h2": "Why does the starter keep codes and safety calls with people?",
+      "md": "Two lines in the Custom instructions protect the site. The assistant never gives out a gate or barrier code, because anyone can open a chat; the office sends the code to the booked camper. And it never declares a fire, a gas appliance or a hook-up arrangement safe: it gives the site rule and, for anything dangerous, the emergency number and the warden's mobile. The handoff reasons repeat both, so a chat about a fire, an injury or a missing child goes to the team in **Messages** at once, and on WhatsApp the camper also gets the handover message with the numbers."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Documents first**: upload the price list, booking terms, site rules and the facilities map under **Learning Context → Documents**, and add your website under **Websites**. The pairs cover what those documents leave unclear.\n- **Booking in the chat**: connect your booking system under **Actions** (from a cURL command, through n8n, or as a new action) with dates, nights and unit type as inputs, so the assistant can check free pitches during a chat.\n- **Glamping-only sites**: drop pairs 15 and 19, rewrite pair 10 for your units and change `unit_type` to your pod, hut or tent names.\n- **Holiday parks with static caravans**: add pairs on caravan grades, bedding and what is in the kitchen; keep pair 17 if you have a groups policy.\n- **Channels**: publish the chat on your website under **Publish**, and connect WhatsApp under **Advanced → Connect Apps**, where campers write once booked.\n- **Languages**: keep the pairs in your language; the assistant replies in the camper's."
+    },
+    {
+      "h2": "Which workflow uses the variables?",
+      "md": "Build **On collected info updated** (Which assistant: the campsite assistant) → **If / else**: `booking_stage` is Ready to book and `unit_type` is Caravan or Motorhome → **Create task** \"Call back about a pitch\" (Notes: unit type, length, party, dates and the Summary; Type of task: Call; Due: today; Link to contact) → **Notify** the office. Sync the variables into contact fields in **CRM → Settings → Custom fields**, so the unit and dates show on the camper's contact. Run it from **Tests** on a real chat first: a test writes nothing."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Write the persona",
+      "text": "Open Assistants → your assistant → Assistant Persona. Fill in Name, Company, Role and Welcome message, set the manner of speaking, persuasiveness and verbosity, and paste the Custom instructions with your site's details.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Load the site documents",
+      "text": "In Learning Context → Documents, upload the price list, booking terms and site rules; add your website under Websites.",
+      "screen": "media/screens/learning-context-documents.png"
+    },
+    {
+      "name": "Add the 20 pairs",
+      "text": "In Learning Context → Questions and answers, use Add a question for each pair and fill in the [brackets] with your own prices, times and rules.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Create the session variables",
+      "text": "On Session Variables, add unit_type, unit_length_m, party, stay_dates and booking_stage, plus the Name, Email, Phone and Summary presets."
+    },
+    {
+      "name": "Set the handoff",
+      "text": "In Human Handoff, turn on Hand chats to your team, paste Your own reasons and the handover message with your emergency and warden numbers.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test, then publish",
+      "text": "Ask ten questions campers really send, including a refund request and a report of a fire, and check each answer. Then add the chat to your website under Publish."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will the assistant quote a price for our dates?",
+      "a": "It quotes from your price list. With your booking system connected as an assistant action, it can also check the real price and free pitches for the dates during the chat."
+    },
+    {
+      "q": "Can it handle glamping and touring in one assistant?",
+      "a": "Yes. The persona asks for the unit first, and pairs 10 and 4 cover glamping separately. Add more glamping pairs if pods are a big part of your bookings."
+    },
+    {
+      "q": "Why does it ask for the caravan length?",
+      "a": "Because pitch size depends on it. The length is saved in unit_length_m, so the office can match a large unit to a large pitch before confirming."
+    },
+    {
+      "q": "Can wardens see what the camper asked before a handover?",
+      "a": "Yes. The whole chat waits in Messages with its history, and the Summary variable is written once the conversation ends."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/industries/hotels-travel/",
+    "/industries/campsites/website-chatbot/",
+    "/industries/campsites/whatsapp-assistant/",
+    "/templates/assistant-starter/hotel/",
+    "/knowledge-base/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-faq.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions, Custom instructions",
+    "FE locales/en/agents-context.json: Documents (PDF, Word, Excel, CSV...), Websites (crawled with sub-pages, kept in sync), Questions and answers (exact answers in their own words; Add a question), Web search",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; types Text, Number, Yes or no, One of a list, Several from a list; presets Name, Phone, Email, Summary; lowercase_with_underscores",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, The visitor asks for a person (Always), Your own reasons (checked against each message), Message when handing over to a person (sent once on WhatsApp, Messenger, Instagram, Telegram), Connecting you to an operator, waits in Messages, back after 20 minutes by default, Answer outside business hours",
+    "FE modules/agents/actions/ActionsPage.tsx: From a cURL command / Connect n8n / New action; secrets {{secrets.name}}; Test (chat channels only, BRIEF section 0)",
+    "FE locales/en/agents.json publish.*: On your website, A link (works as a QR code), Inside a page (width/height)",
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp: answers on the WhatsApp Business app number while the app keeps working on your phone",
+    "FE locales/en/workflows-elements.json + FE modules/workflows/elements/defs/triggers.ts: triggers On collected info updated, On a schedule, On chat resolved, On contact created from chat; steps If / else, For each, Wait, Find records, Create task (Task, Notes, Assign to, Due, Type of task, Link to contact), Add or remove tags, Notify, Update the thread, Send WhatsApp template, Send email; Tests run without writing; Runs tab",
+    "FE locales/en/crm-settings.json customFields.sync.*: contact custom fields from what assistants collect (Sync assistant variables)",
+    "FEAT: chat widget interface in 24 languages; replies in the visitor's language"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

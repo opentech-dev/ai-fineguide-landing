@@ -1,0 +1,148 @@
+{
+  "set": "industries",
+  "slug": "campsites/whatsapp-assistant",
+  "title": "WhatsApp Assistant for Campsites: On-Site Questions",
+  "description": "A WhatsApp assistant for campsites answers campers on the way and on the pitch, hands faults and noise to wardens, and sends departure-day templates.",
+  "h1": "WhatsApp assistant for campsites and holiday parks",
+  "target_phrase": "whatsapp assistant for campsites",
+  "answer": "A WhatsApp assistant for a campsite answers campers on the number they already have: directions to the real entrance, late arrival, gas, the shop, pool times, bins, day visitors, check-out and today's fire rule. Hook-up faults, noise, lost children and anything dangerous go to the warden on duty in Messages, with a handover message on WhatsApp, and a workflow sends departure-day templates.",
+  "takeaways": [
+    "The assistant answers on your WhatsApp Business app number while the app keeps working on the office phone.",
+    "On-site faults, noise and emergencies go to a Wardens department in Messages with a handover message.",
+    "A daily workflow sends an approved departure-day template and tags campers for a rebooking offer.",
+    "Fire bans are changed in one answer under Questions and answers, so every chat gives the current rule.",
+    "Seasonal pitch calls get their own Voice QA rules and an outcome with reasons."
+  ],
+  "sections": [
+    {
+      "h2": "What do campers send a campsite on WhatsApp?",
+      "md": "WhatsApp is where campers write once they have booked: on the motorway, at the gate and from the pitch. The questions change with the moment.\n\n**On the way:**\n- \"Sat nav says turn left after the church but there's a farm track. Is that you?\"\n- \"We're stuck in traffic, now arriving 21:00. Will someone be at reception?\"\n- \"Can we stop at the service point before we pitch?\"\n\n**On site:**\n- \"Our hook-up keeps tripping. Is it us or the post?\"\n- \"Does the shop sell gas bottles? We need a 6 kg.\"\n- \"Is the pool open today?\"\n- \"Which bins are for glass?\"\n- \"Can my parents visit us for the afternoon? Do they pay?\"\n- \"There's a group on pitch 40 playing music after midnight.\"\n- \"Is there a fire ban today?\"\n\n**Afterwards:**\n- \"We left a windbreak on pitch 12.\"\n- \"Can we book the same pitch for next August?\"\n\nThese messages arrive in bursts on Friday evenings and Saturday mornings, often while the warden is out on a quad bike."
+    },
+    {
+      "h2": "Can the assistant answer on the number campers already have?",
+      "md": "Yes. Connect WhatsApp under **Advanced → Connect Apps**. The assistant can answer on your **WhatsApp Business app** number, and the app keeps working on the office phone, so staff still read and reply from it.\n\nWhile connecting, bring in your chats from the last six months and your contacts from the app. Seasonal pitch holders and returning families then arrive with their history: last year's pitch, the dog's name, the late-arrival chat. The WhatsApp card shows the number's status from Meta: whether the display name is approved, the quality rating and how many customers a day you can start a conversation with."
+    },
+    {
+      "h2": "What does the assistant answer, and what goes to the warden?",
+      "md": "**It answers what is printed somewhere**: directions to the real entrance, reception and shop hours, gas exchange, pool times, recycling, visitor rules, check-out time, the nearest supermarket and pub. Load the site guide under **Learning Context → Documents** and add pairs under **Questions and answers** for the things campers ask from the pitch (below).\n\n**It hands over what needs someone on the ground.** In **Human Handoff**, turn on **Hand chats to your team**, and write **Your own reasons**:\n\n> Hand over when a camper reports a fault on a hook-up post, water or drainage problem on the pitch, complains about noise or another camper, reports a lost child or a missing dog, describes damage to their unit or the site, asks to change pitch or dates, or describes a fire, an injury or anyone in danger.\n\nWrite the **Message when handing over to a person**, sent once on WhatsApp: \"Thanks, I've passed this to the warden on duty. They'll reply here shortly. In an emergency call [emergency number], then the warden on [mobile].\" The assistant stops and the chat waits in **Messages → Conversations**.\n\nSplit the work in Messages settings: a **Departments** entry for the Office (bookings, money, changes) and one for Wardens (on-site problems), each with its own people. Add **Canned Responses** for the replies wardens type most, such as \"On my way to your pitch now.\" If you set **Chat hours** on the **Features** page to **Only during set hours**, write a **Message outside working hours**: it is sent on WhatsApp once each time you are closed, so a camper writing at midnight knows who to call."
+    },
+    {
+      "h2": "How do you message everyone leaving today?",
+      "md": "Messages the campsite starts go out as Meta-approved templates, sent by a workflow with the **Send WhatsApp template** step (From, Template, To). A departure-morning workflow built in **Workflows → Yours → New workflow**:\n\n- **On a schedule**: every day at 8:00\n- → **Find records**: contacts tagged \"Leaves today\", a tag the office adds, or your booking system adds through n8n or an **HTTP request**\n- → **For each** contact\n- → **Send WhatsApp template**: From the site number, Template \"departure_day\" (\"Morning [name], check-out is by [12:00]. Please leave the hook-up cable coiled at the post and drop recycling at the bin store. Reply here if you'd like to stay another night.\"), To the contact's phone\n- → **Add or remove tags**: remove \"Leaves today\", add \"Rebook offer\"\n\nA camper who replies \"can we stay till Monday?\" is answered in the same thread; when the booking system is connected as an assistant action, the assistant checks the pitch in the chat. Watch the quality rating on the WhatsApp card: if campers block the message, Meta may lower the daily limit.\n\n**Fire bans and storm warnings** change by the day. Update the pair \"Can we have a fire tonight?\" under Questions and answers the moment a ban starts, so every chat gives the current answer, and tell campers already on site with an approved \"site_notice\" template sent to contacts tagged \"On site\"."
+    },
+    {
+      "h2": "Which on-site questions and answers should you load?",
+      "md": "Add these under **Learning Context → Questions and answers**, with your details in the [brackets]. Booking, deposit and facilities answers for every channel are in the [campsite assistant starter](/templates/assistant-starter/campsite/).\n\n1. **Q:** My hook-up keeps tripping. **A:** Unplug everything, then reset the switch on the post. If it trips again with only the cable plugged in, tell me your pitch number and a warden will check the post.\n2. **Q:** Do you sell gas? **A:** The shop exchanges [6 kg and 13 kg propane and butane] bottles, [8:00-18:00].\n3. **Q:** Can friends visit us for the day? **A:** Day visitors are welcome until [21:00]. They park in the visitor car park and [pay [amount] per adult at reception].\n4. **Q:** Where do the bins go? **A:** All rubbish and recycling goes to the bin store by [the entrance]: glass, cans and plastic, card, food waste and general waste.\n5. **Q:** Where can we walk the dog? **A:** On the dog walk field behind [the play area]. Dogs stay on a lead everywhere else on site.\n6. **Q:** What time do we need to leave the pitch? **A:** By [12:00]. If you'd like a later departure, ask before [10:00] and we'll check the pitch is free.\n7. **Q:** Is there a fire ban today? **A:** [No ban today. Fire pits only, raised off the ground, never left alone.] Bans are posted here and on the noticeboard.\n8. **Q:** Where's the nearest doctor or pharmacy? **A:** [Pharmacy on [street], [town], open [hours]. For anything urgent call [emergency number].]"
+    },
+    {
+      "h2": "How should calls about seasonal pitches be scored?",
+      "md": "Seasonal pitch holders keep a caravan on site for the whole season, and those enquiries start on WhatsApp (\"Do you have a seasonal pitch for next year?\") and end on the phone with the park manager. If those calls are recorded, score them in **Voice QA → Departments → the department → Scoring → Rules**: a category \"Seasonal pitch enquiries\", **Only on calls it applies to**, with \"What it covers\": \"a call with a camper asking to rent a pitch for the whole season\", and **Weighted Scoring**. Example rules are in the table.\n\nAdd an **Outcome** \"Seasonal agreed\" with **One of a few choices**: Agreed, Viewing booked, Thinking it over, Not going ahead; Agreed and Viewing booked count as a success. Reasons when it is not a success: Price, Pitch location, Season length, Caravan age rule, Chose another park."
+    },
+    {
+      "h2": "Which numbers should a campsite watch on WhatsApp?",
+      "md": "- **What campers ask about**: intents on the assistant's **Analytics** page; a run of \"hook-up tripping\" chats from one row points at a faulty post.\n- **Share of chats handed to wardens**, and how quickly they reply: **Messages → Conversations**.\n- **Departure messages sent and rebookings asked for**: the workflow's **Runs** tab and contacts tagged \"Rebook offer\".\n- **Number quality and daily limit**: the WhatsApp card in **Connect Apps**.\n- **Seasonal pitch results**: \"Seasonal agreed\" in **Voice QA → Reports → Progress**, and \"Why calls were not Seasonal agreed\"."
+    },
+    {
+      "h2": "What does a hot Saturday in August look like? An example",
+      "md": "An illustration for a 150-pitch family park, not measured data:\n\n- **8:00**: the departure workflow sends 38 template messages. Eleven families reply; four ask to stay another night and the assistant checks their pitches through the booking action.\n- **10:30**: the warden declares a fire ban after a dry week. The office changes the fire answer under Questions and answers; from then on every \"can we light the fire pit?\" gets the ban.\n- **13:00**: a camper reports that the hook-up on pitch 67 trips with nothing plugged in. The chat goes to the Wardens department and the warden replies \"On my way to your pitch now.\"\n- **16:00**: 22 chats about the pool, gas, day visitors and the bin store, answered without anyone picking up the phone.\n- **23:40**: a noise complaint arrives. The handover message gives the warden's mobile; the night warden takes the chat in Messages and walks over."
+    },
+    {
+      "h2": "What should campers be told about fires near tents?",
+      "md": "Fire questions on WhatsApp are often really \"how close to the tent can we put the fire pit?\". Answer them with your own site rule, and make sure the rule is at least as careful as the official advice where you are.\n\nIn the United States, the U.S. Fire Administration's outdoor fire safety advice says to build campfires at least 25 feet away from tents, shrubs and anything that can burn (U.S. Fire Administration, Outdoor Fire Safety, read 10 December 2026). Put your own distance, the fire pits you allow and the bucket-of-water rule into the pair about fires, and add to the persona's Custom instructions: \"Never tell a camper that a fire is safe. Give the site rule and, if a fire is out of control, tell them to call [emergency number].\" Other countries set their own rules, so check the ones that apply to your site."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for seasonal pitch enquiry calls (scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Asks about the caravan",
+        "Asks the make, length and year of the caravan or lodge before offering a pitch",
+        "15"
+      ],
+      [
+        "Explains the season",
+        "States the opening and closing dates and whether winter storage is offered",
+        "15"
+      ],
+      [
+        "Describes the pitch options",
+        "Names at least two pitch locations or types and what each includes, such as hook-up, water or hardstanding",
+        "20"
+      ],
+      [
+        "States what the fee covers",
+        "Says what the seasonal fee includes and what is charged separately, such as metered electric or gas",
+        "20"
+      ],
+      [
+        "Explains the site rules for seasonals",
+        "Mentions rules that affect them: subletting, visitors, unit age or condition, dogs",
+        "15"
+      ],
+      [
+        "Agrees the next step",
+        "Books a viewing, sends the agreement, or sets a date to call back",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can wardens answer from their own phones?",
+      "a": "Yes. The WhatsApp Business app keeps working on the phone, and chats handed over wait in Messages, where any team member in the Wardens department can reply."
+    },
+    {
+      "q": "Can we text everyone on site about a storm?",
+      "a": "Send an approved WhatsApp template from a workflow to contacts tagged On site. Campers who reply are answered in the same thread."
+    },
+    {
+      "q": "Will it remember returning campers?",
+      "a": "If you bring in your chats from the last six months and your contacts when connecting, past conversations and contacts are there from day one."
+    },
+    {
+      "q": "What does a camper get when they message at 2 in the morning?",
+      "a": "If you set chat hours, they get your Message outside working hours once each time you are closed, so put the night warden's number in it for anything urgent."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/industries/hotels-travel/",
+    "/templates/assistant-starter/campsite/",
+    "/industries/campsites/website-chatbot/",
+    "/blog/whatsapp-business-app-coexistence-ai/",
+    "/blog/human-handoff-ai-to-live-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.usfa.fema.gov/prevention/outdoor-fires/",
+      "title": "Outdoor Fire Safety - U.S. Fire Administration",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-connect-apps.png",
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/workflow-builder-canvas.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp: answers on the WhatsApp Business app number while the app keeps working on your phone",
+    "FE locales/en/agents-apps.json whatsapp.sync.*: chats from the last six months and contacts brought in",
+    "FE locales/en/agents-apps.json whatsapp.chips.*: Name approved, Quality high/medium/low, customers a day limit",
+    "FE locales/en/agents-context.json: Documents (PDF, Word, Excel, CSV...), Websites (crawled with sub-pages, kept in sync), Questions and answers (exact answers in their own words; Add a question), Web search",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, The visitor asks for a person (Always), Your own reasons (checked against each message), Message when handing over to a person (sent once on WhatsApp, Messenger, Instagram, Telegram), Connecting you to an operator, waits in Messages, back after 20 minutes by default, Answer outside business hours",
+    "FE locales/en/messages-settings.json tabs.*: Team, Departments, Routing, Tags, Notifications, Working Hours, Canned Responses; FEAT: Messages Conversations one list, internal notes with @-mentions, Resolve, reply goes to original channel",
+    "FE locales/en/agents-features.json hours.outsideLabel / outsideHint: Message outside working hours, sent on WhatsApp, Messenger, Instagram and Telegram once each time you are closed",
+    "FE locales/en/workflows-elements.json sendWhatsapp.* (From, Template, To); API modules/workflow/engine/handlers/send-whatsapp-template.handler.ts",
+    "FE locales/en/workflows-elements.json + FE modules/workflows/elements/defs/triggers.ts: triggers On collected info updated, On a schedule, On chat resolved, On contact created from chat; steps If / else, For each, Wait, Find records, Create task (Task, Notes, Assign to, Due, Type of task, Link to contact), Add or remove tags, Notify, Update the thread, Send WhatsApp template, Send email; Tests run without writing; Runs tab",
+    "FE modules/agents/actions/ActionsPage.tsx: From a cURL command / Connect n8n / New action; secrets {{secrets.name}}; Test (chat channels only, BRIEF section 0)",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*: General on every call; custom category Only on calls it applies to (What it covers); Weighted Scoring; outcome.* Yes or No / One of a few choices, Counts as a success, When it is not a success; voiceqa-reports.json Why calls were not <outcome>",
+    "FEAT: assistant Analytics sessions analysed, average score, satisfaction, sentiment, intents, needs-improvement; screen assistant-analytics.png"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

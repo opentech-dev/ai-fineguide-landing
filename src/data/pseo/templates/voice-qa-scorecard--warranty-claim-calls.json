@@ -1,0 +1,119 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/warranty-claim-calls",
+  "lang": "en",
+  "title": "Warranty Claim Call Scorecard: Voice QA Template",
+  "description": "A weighted Voice QA scorecard for fault and warranty claim calls: product details, the caller's rights, remedy and time, early faults and plan claims.",
+  "h1": "Warranty claim call scorecard",
+  "target_phrase": "warranty claim call scorecard",
+  "answer": "This scorecard scores fault and warranty claim calls out of 100. General rules check that the agent identifies the product and purchase, understands the fault, states the caller's rights correctly instead of sending them to the manufacturer, explains the remedy and its timing, prepares them for the repair and gives a reference. Early faults and protection plan claims add their own rules only when they apply.",
+  "takeaways": [
+    "Stating the caller's rights correctly carries 20 points, the most of any rule.",
+    "Faulty-on-arrival and protection plan rules are scored only on calls they apply to.",
+    "A Claim progressed outcome counts calls that stalled, by reason.",
+    "Product category, months since purchase, fault type and plan claims are picked out of every call."
+  ],
+  "sections": [
+    {
+      "h2": "The warranty claim call scorecard",
+      "md": "Copy it into Voice QA as the steps show. Pass criteria are written for a transcript; the points total 100.\n\n```yaml\ndepartment: Warranty and repairs\nscoring_type: Weighted Scoring        # rules carry their own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Identifies the product and purchase\n        passes: The agent records the model, the serial number where there is one, the purchase date and the order or receipt\n        type: All Calls\n        points: 10\n      - rule: Understands the fault\n        passes: The agent asks what happens, since when and whether it is constant or occasional, before suggesting a cause\n        type: All Calls\n        points: 10\n      - rule: Tries the agreed checks first\n        passes: Where the policy lists basic checks (reset, charger, settings), the agent walks the caller through them before booking a repair\n        type: All Calls\n        points: 5\n      - rule: States the caller's rights correctly\n        passes: The agent does not send the caller to the manufacturer instead of the store, and does not refuse because the manufacturer's warranty or a protection plan has ended, where the store's policy and the law give the caller rights\n        type: All Calls\n        points: 20\n      - rule: Explains the remedy and the time\n        passes: The agent says whether the item will be repaired, replaced or refunded under the policy, and how long it will take\n        type: All Calls\n        points: 15\n      - rule: Prepares the caller for the repair\n        passes: For devices that hold data, the agent tells the caller to back up and remove accounts or locks; for large items, explains collection or the engineer's visit\n        type: All Calls\n        points: 10\n      - rule: Gives a claim reference\n        passes: The caller gets a claim reference and knows how they will be updated\n        type: All Calls\n        points: 5\n\n  - name: Faulty on arrival\n    scored: Only on calls it applies to\n    what_it_covers: The item did not work, or arrived broken or incomplete, on delivery or within the first days of use.\n    rules:\n      - rule: Offers the early-fault remedy\n        passes: The agent offers what the policy gives for an item faulty on arrival, such as an exchange or a refund, without first requiring a repair\n        type: All Calls\n        points: 10\n\n  - name: Protection plan claim\n    scored: Only on calls it applies to\n    what_it_covers: The caller claims under a protection plan, extended warranty or service contract sold by the store.\n    rules:\n      - rule: Explains the plan's claim terms\n        passes: The agent states any excess, who handles the claim and what the plan covers for this fault\n        type: All Calls\n        points: 10\n      - rule: Keeps plan and rights apart\n        passes: Where the fault may also be covered by the caller's legal rights, the agent does not charge the plan's excess without saying so\n        type: All Calls\n        points: 5\n\noutcome:\n  name: Claim progressed\n  what_to_ask_of_each_call: Did the call end with the fault fixed or a repair, replacement or refund agreed?\n  answer: One of a few choices\n  choices: [Fixed on the call, Repair booked, Replacement agreed, Refund agreed, Declined with a reason, Not progressed]\n  counts_as_success: [Fixed on the call, Repair booked, Replacement agreed, Refund agreed]\n  when_it_is_not_a_success: [Proof of purchase missing, Sent to the manufacturer, Damage not covered, Waiting for a manager, Caller ended the call]\n\ncall_data:\n  - name: product_category\n    type: One of a list\n    values: [Phone, Laptop or tablet, TV and audio, Large appliance, Small appliance, Camera, Gaming, Furniture, Other]\n  - name: months_since_purchase\n    type: Number\n    what_to_look_for: Months between the purchase or delivery date and the call.\n  - name: fault_type\n    type: One of a list\n    values: [Does not switch on, Battery or charging, Screen or display, Noise or leak, Physical damage, Software, Missing parts, Other]\n  - name: plan_claim\n    type: Yes or no\n    what_to_look_for: The caller mentions a protection plan or extended warranty.\n\nneeds_attention_tabs:\n  - name: Sent to the manufacturer\n    list_a_call_when: Claim progressed reason is Sent to the manufacturer, or \"States the caller's rights correctly\" has under 20 of 20 points\n    # What to do: Call the customer back today and take the claim.\n  - name: Early fault not offered\n    list_a_call_when: \"Offers the early-fault remedy\" has under 10 of 10 points\n    # What to do: Offer the exchange or refund today.\n  - name: Not progressed\n    list_a_call_when: Claim progressed is Not progressed\n    # What to do: Owner calls back by the end of the day.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "Retailers and service desks that take fault and warranty calls: electronics and appliance stores, furniture and mattress retailers, phone shops, online stores with a repairs desk, and call centres that handle claims for them. The rules are about the agent's handling of the claim, not the product, so they work for a phone that will not charge and for a washing machine that leaks.\n\n\"States the caller's rights correctly\" carries the most points because it is where claims go wrong for the customer and the store alike. The most common failure is the sentence \"you'll need to contact the manufacturer\", said to a customer whose contract is with the store. The second is \"your warranty has expired\", said about the manufacturer's one-year warranty when the caller's legal rights run longer."
+    },
+    {
+      "h2": "What do the rules on rights rest on?",
+      "md": "On the law where you sell and on your own policy. One example: in the EU, the Your Europe page on guarantees says consumers always have the right to a minimum 2-year guarantee from the moment they received the goods, that a faulty item must be repaired or replaced at no cost, with a full or partial refund when that is impossible or cannot be done in a reasonable time without significant inconvenience, and that if a defect appears within a year of delivery the consumer does not have to prove it existed at delivery (Your Europe, read 10 December 2026). Under such rules, a 14-month-old tablet that stops charging is still the seller's matter.\n\nRules differ by country, and so do the store's own terms. Before you load the scorecard, write your checked position into the pass criteria in plain words, for example \"within [2] years of delivery the store arranges the repair; the agent never sends the customer to the manufacturer\". The AI then scores every call against that sentence, with the quote that passed or failed it."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Furniture and mattresses**: replace \"Prepares the caller for the repair\" with \"Arranges an inspection\": the agent books a technician or asks for photos per the policy before agreeing a remedy.\n- **No protection plans**: delete that category and add its 15 points to \"Explains the remedy and the time\" and \"Identifies the product and purchase\".\n- **Early-fault window**: put your number of days into the Faulty on arrival \"What it covers\" text, for example \"within [30] days of delivery\".\n- **Outbound updates**: if the repairs desk phones customers with repair results, copy General into a category set to **Outgoing** with rules for explaining the engineer's findings.\n- **Coaching**: in **Workflows → Templates**, the template **Coaching after a low-scoring call** makes a review task when a call scores under 60 or fails the \"Greeting\" rule; change \"Greeting\" to \"States the caller's rights correctly\"."
+    },
+    {
+      "h2": "What does a scored claim call show?",
+      "md": "Each call shows a transcript, sentiment, a Pass, Partial or Fail on every rule that applied (N/A where it did not), the quotes behind each result, a conclusion and suggestions, plus the outcome and the four call data values. **Reports → Progress → Why calls were not Claim progressed** shows how often claims stall on missing proof of purchase or on calls sent to the manufacturer, and call data shows which fault types and product categories bring the most claims.\n\nTo act on each claim, build a workflow: **On call evaluated** (In these departments: Warranty and repairs) → **If / else** Claim progressed is Repair booked → **Find contact** by the caller's phone → **Create task** \"Repair: [fault_type]\" on a Repairs board, Due in 2 days, **Link to contact**. Each CRM contact's calls also show their Voice QA score, so the next agent sees how the last claim call went."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "Go to Voice QA → Departments → Add Department, name it Warranty and repairs and choose Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Write your rights position into the rules",
+      "text": "Under Scoring → Rules, open General and add the seven rules. Edit the pass criteria of States the caller's rights correctly with your checked policy before saving."
+    },
+    {
+      "name": "Add the two categories",
+      "text": "Use Add Category for Faulty on arrival and Protection plan claim, paste What it covers with your own day count, choose Only on calls it applies to, and add their rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call: Claim progressed, six choices, four successes, five reasons. Under Call data, add product_category, months_since_purchase, fault_type and plan_claim.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the four tabs with their conditions and What to do lines, and turn on Only quotes found in the transcript.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    },
+    {
+      "name": "Calibrate on real calls",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls, then upload ten past claim calls under Calls and compare the scores with your own judgement before agents see them."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will an agent lose points for declining a claim that really isn't covered?",
+      "a": "No. Declined with a reason is a possible outcome, and the rules score whether the agent identified the product, understood the fault and explained the position correctly, not whether the answer was yes."
+    },
+    {
+      "q": "Can the AI tell how old the product is?",
+      "a": "It picks months_since_purchase out of what is said on the call, such as \"I bought it in March last year\", and shows it on the call next to the rule results."
+    },
+    {
+      "q": "Does this work for claims on furniture and mattresses?",
+      "a": "Yes. Swap the data-backup rule for one about arranging an inspection or photos, and add furniture fault types to the call data."
+    },
+    {
+      "q": "Why score the basic checks at only 5 points?",
+      "a": "They save a repair when the fix is a reset or a charger, but a caller who has already tried them should not be made to repeat them, so the rule is light."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/electronics-retail/call-scoring/",
+    "/industries/electronics-retail/website-chatbot/",
+    "/templates/voice-qa-scorecard/complaint-handling/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/coach-call-center-agents-with-voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/guarantees-returns/index_en.htm",
+      "title": "Guarantees on goods bought in the EU - Your Europe",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-progress.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*, rules.addCategory, category.*: General every call; Add Category; What it covers; Only on calls it applies to; never zero",
+    "FE locales/en/voiceqa.json rulesEditor.*: rule type All Calls / Outgoing",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: One of a list, Number, Yes or no",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs by rule points, outcome, reason; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls",
+    "FEAT: transcript, sentiment, Pass / Partial / Fail, N/A, quotes, conclusion, suggestions; each CRM contact's calls show their Voice QA score",
+    "FE locales/en/voiceqa-reports.json: Progress Why calls were not <outcome>",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score under 60 or failed Greeting, review task",
+    "FE locales/en/workflows-elements.json: On call evaluated (In these departments), If / else, Find contact (Phone), Create task (Board, Due, Link to contact)",
+    "FE locales/en/voiceqa-integration.json: upload under Calls"
+  ],
+  "updated": "2026-12-10"
+}

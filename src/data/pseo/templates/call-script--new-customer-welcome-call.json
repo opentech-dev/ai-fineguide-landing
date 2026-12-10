@@ -1,0 +1,116 @@
+{
+  "set": "templates",
+  "slug": "call-script/new-customer-welcome-call",
+  "lang": "en",
+  "title": "New Customer Welcome Call Script (AI Outreach Campaign)",
+  "description": "A welcome call script for new customers, run as an AI outreach campaign: thanks, the next step, a named contact, an early problem check, and no upselling.",
+  "h1": "New customer welcome call script",
+  "target_phrase": "new customer welcome call script",
+  "answer": "This script welcomes new customers by AI phone call two to five days after they start. The assistant names the company and number, thanks them in one sentence, explains the next step for their product, asks whether everything has arrived or worked, gives their named contact and answers simple questions. It never sells. Problems raised become tasks for the account manager the same day.",
+  "takeaways": [
+    "An outreach campaign with a ten-step custom script, written for the first week.",
+    "The early problem check catches missing deliveries and lost logins before they become complaints.",
+    "No offers or add-ons, so the call stays a service call.",
+    "Each customer hears the name and contact details of the person who looks after them.",
+    "Missing custom fields do not stop the call; the assistant works without them."
+  ],
+  "sections": [
+    {
+      "h2": "The new customer welcome call script",
+      "md": "The blocks follow the campaign wizard's own order. Replace the [brackets] with your next-step facts and contact details.\n\n```text\nCAMPAIGN DETAILS\nName:           Welcome calls - customers who started [month]\nCampaign type:  Outreach (you write the call script yourself)\nDescription:    New customers 2-5 days after their first order or contract. Thank them,\n                explain what happens next, name their contact, catch problems early.\n\nAI AGENT\nAssistant:      [your voice assistant]\nFirst message:  Hello {{firstName}}, this is the automated assistant from [Company],\n                phone [main number]. I'm calling to welcome you and make sure everything\n                is set up. Have you got two minutes?\n\nCustom script:\nYou make welcome calls for [Company] to customers who started with us this week.\n{{firstName}} began {{product_name}} on {{start_date}}. Their contact person is\n{{account_manager}}.\n\nGoal: the customer ends the call knowing what happens next and who to ask.\n\n1. If now is a bad time, ask when suits them better, thank them, end the call.\n2. Thank them for choosing [Company]. One sentence, no more.\n3. Explain the next step for {{product_name}} using only these facts:\n   [first delivery date and window / installation visit / login email and first\n   session / first invoice date and amount style].\n4. Ask: \"Has everything arrived or worked as you expected so far?\"\n   - If something is missing or wrong, ask what exactly, repeat it back, and say\n     {{account_manager}} or the support team will call them by [time] tomorrow.\n   - Do not promise refunds, discounts or replacements. A person decides those.\n5. Tell them who to contact: {{account_manager}}, at [direct number or email],\n   and [support hours].\n6. Ask if they have any question. Answer only from what you have learned about\n   [Company]. If you are not sure, say a colleague will call back with the answer.\n7. Do not offer upgrades, add-ons or other products, even if asked. Say their\n   contact person can talk about that.\n8. If they ask not to be called again, confirm it and end the call.\n9. Close: repeat the next step and the contact details, thank them.\n\nPlaceholders: {{firstName}} (built in); {{product_name}}, {{start_date}},\n{{account_manager}} (contact custom fields)\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer - after 1440 min (next day)\n                     Busy      - after 45 min\n                     Failed    - after 90 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nChannel:                [your Twilio or SIP line]\nMaximum parallel calls: 3\n\nSCHEDULE\nCalling hours:  Mon-Fri 10:00-12:00 and 14:00-17:30\nTime zone:      [your customers' time zone]\n```"
+    },
+    {
+      "h2": "What is a welcome call for?",
+      "md": "The first week decides whether a new customer feels looked after or forgotten. A short call two to five days after the start catches the things that sour a relationship early: a delivery that did not arrive, a login email in the spam folder, an installer who has not called, a first invoice that looks wrong. It also gives the customer one named person to contact, which cuts the number of \"who do I ask?\" emails that land in a shared inbox.\n\nIt suits businesses with a start moment: a first box or wholesale order, a broadband or energy switch, a software account, a cleaning or maintenance contract, an insurance policy, a new patient or client registration, a gym or club joining. Keep it short. Four facts and one question are enough; anything longer feels like a sales call."
+    },
+    {
+      "h2": "Why does the script refuse to upsell?",
+      "md": "A welcome call that slips in an add-on is no longer only a service call. In the United States, the FCC's February 2024 Declaratory Ruling (FCC 24-17, read 10 December 2026) says that callers using AI technologies that generate human voices must obtain the prior express consent of the called party, absent an emergency purpose or exemption, and that every such message must carry identification and disclosure information for the business making the call. Where the message includes or introduces an advertisement or is telemarketing, the ruling adds that it must also offer opt-out methods so the person can ask to stop calls to that number.\n\nStep 7 keeps the call clear of all that by forbidding offers, and the first message names the company and its number. Rules differ by country, and the consent your customer gave at sign-up may or may not cover an automated call; check before launching."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **The next-step facts in step 3** are the heart of the call. Write them for each product line, or run one campaign per product so the facts stay short.\n- **No account manager**: replace {{account_manager}} with \"our customer team\" and give the support number. A contact without the field is still called; the placeholder is left blank and the assistant is told it does not have that name.\n- **Business customers**: call the person who signed, add \"Ask who else in your team will use [product]\" after step 4, and have the account manager follow up with those names.\n- **Counting answers**: if you want a tally of \"everything arrived: yes or no\", run the same questions as a **Survey** campaign with a consent question first; each answer then lands in the survey report.\n- **Several languages**: override **Call languages** on the AI agent step for a campaign aimed at customers who chose another language at sign-up."
+    },
+    {
+      "h2": "How do you act on the calls?",
+      "md": "An outreach campaign reports how calls ended: the **Outcome breakdown** shows Completed, No answer, Busy, Rejected, Not interested, Failed and Skipped. The campaign's contact list adds the detail: each contact's status, retries, last call, duration, **Result** and the **Recording**, and **Open VoiceQA conversation** shows the call's transcript.\n\nA working routine: each afternoon, open the completed calls and look for problems the customer raised in step 4. Each one becomes a task in **CRM → Tasks** for the account manager, due by the time the script promised. Customers who asked not to be called again get a note on their contact the same day. After a month, read the problems together: if one product line produces most of them, the onboarding of that line needs work, not the welcome call."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start an outreach campaign",
+      "text": "Open Telephony → Call Campaigns → New campaign, name it Welcome calls with the month, and choose Outreach."
+    },
+    {
+      "name": "Paste the first message and script",
+      "text": "On the AI agent step, select the voice assistant, paste the first message and the custom script, and insert {{firstName}}, {{product_name}}, {{start_date}} and {{account_manager}} with the field buttons."
+    },
+    {
+      "name": "Pick this week's new customers",
+      "text": "In Segments, add a segment of contacts who started in the last week, or import a CSV or XLSX with product_name, start_date and account_manager columns.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retry logic",
+      "text": "Allow 2 retries with the next-day delay for no answer, tick all three Do not retry on reasons, pick the outbound channel and 3 parallel calls."
+    },
+    {
+      "name": "Test on your own phone",
+      "text": "Save, set calling hours and the time zone on the campaign page, and place a test call with a sample contact to hear how the placeholders sound."
+    },
+    {
+      "name": "Launch and review daily",
+      "text": "Launch, then check the Outcome breakdown and the completed calls each afternoon, turning any problem raised into a task.",
+      "screen": "media/screens/campaign-outcome-chart.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How soon after the purchase should the welcome call happen?",
+      "a": "Two to five days is a good window: late enough that the first delivery, login or visit has happened, early enough that a problem has not yet become a complaint."
+    },
+    {
+      "q": "Can the assistant fix a problem on the call?",
+      "a": "It records what is wrong, repeats it back and says who will call and when. Refunds, replacements and account changes stay with a person."
+    },
+    {
+      "q": "What if the customer wants to buy more during the call?",
+      "a": "The script tells the assistant to pass that to their contact person instead of selling, so the welcome call stays a service call."
+    },
+    {
+      "q": "Is a welcome call worth it for low-value customers?",
+      "a": "Use the segment to decide. Many businesses call every customer on a contract or subscription and skip one-off small orders."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/templates/workflow/new-contact-follow-up/",
+    "/templates/call-script/customer-satisfaction-survey/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "title": "FCC Declaratory Ruling FCC 24-17 on AI technologies and the TCPA (CG Docket No. 23-362, released 8 February 2024)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-outcome-chart.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.outreach / survey / promotion: write the script yourself; answers extracted per call into a report; accepted / declined / callback conversion report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message replaces the assistant's greeting, Call languages override for this campaign only, Custom script / Pitch script replaces the assistant's prompt, Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; other tokens are contact custom-field codes",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (commit c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: pick segments or Add all CRM contacts (contacts with a phone number); BRIEF 4.7 CSV/XLSX import; Telephony -> Segments",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed each with Retry after (min), Do not retry on: Person declined the call / Conversation finished / Person asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Channel (SIP / PBX / Twilio trunk, its caller ID), Maximum parallel calls 1-100",
+    "FE locales/en/telephony-campaigns.json schedule.*, checklist.*: start, last day, calling hours per weekday, time zone (Every contact is called on this clock, wherever they are); Test call places a real call with the campaign's exact configuration; Duplicate copies as a new draft",
+    "FE locales/en/telephony-campaigns.json outcomeChart.labels.*: Outcome breakdown Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped; contacts.columns.*: Status, Retries, Last call, Duration, Recording, Result; contacts.row.playRecording, openVoiceQa",
+    "FE locales/en/crm.json nav.*: CRM -> Tasks"
+  ],
+  "updated": "2026-12-10"
+}

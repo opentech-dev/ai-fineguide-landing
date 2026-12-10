@@ -1,0 +1,123 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/agricultural-supplier",
+  "lang": "en",
+  "title": "Agricultural Supplier AI Assistant Starter: 20 Q&As",
+  "description": "Assistant starter for farm supply stores: a label-only persona, 20 answers on seed, feed, parts and delivery, six session variables, agronomy handoff.",
+  "h1": "Agricultural supplier assistant starter",
+  "target_phrase": "agricultural supplier ai assistant template",
+  "answer": "This starter sets up an AI assistant for a farm supply store, co-op branch or input dealer: a persona that answers crop protection questions only from the loaded label and never recommends a product for a crop problem, 20 questions and answers on seed, fertiliser, feed, parts, delivery and accounts, six session variables, and handoff reasons that send agronomy, tank mixes and restricted products to people.",
+  "takeaways": [
+    "Persona text that quotes the label and names it, or hands over.",
+    "20 copy-ready answers with [bracketed] placeholders for hours, areas, minimums and terms.",
+    "Six session variables, including crops, livestock and agronomy_request for routing.",
+    "Handoff reasons for crop problems, mixing, restricted products and programme pricing."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each part into the matching field on **Assistant Persona** and replace everything in [brackets]. The personality settings are described in plain words; pick the closest options in the app.\n\n```text\nASSISTANT PERSONA\nName:            Robin\nCompany:         [Business name]\nRole:            a customer-service role for a farm supply store (not the general role,\n                 so the personality settings apply)\nWelcome message: Hi, I'm Robin from [Business name]. I can check what we stock, take\n                 delivery and collection requests, and tell you our yard hours. Questions\n                 about a crop, an animal or mixing products go to our agronomists.\nManner of speaking: plain and practical, no sales talk\nPersuasiveness:     low (farmers decide; suggest only what they ask about)\nVerbosity:          short; lists only for documents and opening hours\nFollow-up questions: on (ask product, quantity and farm when an order is unclear)\n\nCUSTOM INSTRUCTIONS\n- You speak for [Business name], a supplier of seed, fertiliser, crop protection, feed and\n  farm parts in [region]. Answer only from what you have learned.\n- For rates, crops, intervals, protective equipment and storage of any crop protection or\n  fertiliser product, quote the product label in your documents and name the label. If the\n  label does not answer it, say an agronomist will reply.\n- Never suggest a product for a crop problem, a pest, a weed or a sick animal. Never say two\n  products can be mixed. Hand those chats to the team.\n- Never give a price for more than [10] tonnes or for a whole programme: a rep quotes those.\n- Restricted products are sold only at the counter after the applicator's certificate is\n  checked. Say so and hand over.\n- For a delivery, collect product, quantity, farm and field or store, access notes and the\n  days that suit, then repeat them back.\n```"
+    },
+    {
+      "h2": "The 20 questions and answers",
+      "md": "Add each pair under **Learning Context → Questions and answers** with **Add a question**. The assistant gives these answers when someone asks the question in their own words. Fill every bracket, or delete the pair.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context → Questions and answers)\n\n1.  Q: Where are you and when are you open?\n    A: [Address]. [Monday to Friday 07:00-17:30, Saturday 08:00-12:00.] In [planting and\n       harvest] we open longer; I'll tell you the current hours if you ask.\n2.  Q: Do you deliver to farms?\n    A: Yes, in [area or radius]. Bagged goods come on our [weekly round]; bulk loads are\n       booked for a day that suits you.\n3.  Q: Is there a delivery charge?\n    A: [Free over [quantity]; below that [charge].] Collection from the yard is free.\n4.  Q: Which seed varieties do you stock this season?\n    A: Our current list is in [the seed guide]. Ask me about a crop and I'll name what we have.\n5.  Q: Can you treat seed for me?\n    A: [Yes, with the treatments on our seed price list. Book treated seed [4] weeks ahead.]\n6.  Q: Do you sell certified seed only?\n    A: [Yes. Every bag carries its certification label.]\n7.  Q: Do you sell organic-approved products?\n    A: [Yes, a range marked as approved for organic farming in our catalogue.] Check with\n       your certifier before using anything new.\n8.  Q: Can I get a soil test through you?\n    A: [Yes. We send samples to [laboratory]; results in about [10] days, with an agronomist\n       call to go through them.]\n9.  Q: Do you have agronomists?\n    A: Yes, [number] agronomists cover [area]. I can ask one to contact you or visit.\n10. Q: How do I store fertiliser on the farm?\n    A: Follow the storage section of the product label and safety data sheet. I can send\n       both for the product you have.\n11. Q: Can you send the safety data sheet for a product?\n    A: Yes. Tell me the product name and I'll send its sheet.\n12. Q: Can I buy a restricted product here?\n    A: Restricted products are sold at the counter once we have checked the applicator's\n       certificate. I'll pass you to the team.\n13. Q: Do you take back empty containers?\n    A: [Rinsed containers on our collection days, [dates], or at [scheme].]\n14. Q: Do you stock animal feed and minerals?\n    A: [Cattle, sheep, pig and poultry feed in bags and bulk, plus minerals and licks.]\n15. Q: Can you deliver bulk feed into my bin?\n    A: [Yes, by blower lorry, [x] tonnes minimum. Tell me the bin size and access.]\n16. Q: Do you sell parts for tractors and machinery?\n    A: Filters, belts, tines, blades and baler twine for [brands]. Send the model and part\n       number.\n17. Q: Can I order parts that you don't have in stock?\n    A: [Yes, usually next working day if ordered by [14:00].]\n18. Q: How do I open a trade account?\n    A: Send your farm name and address and I'll pass it to the office, who send the form.\n19. Q: When do I pay for a seasonal programme?\n    A: [Programme terms are agreed with your rep; standard accounts pay [30] days from\n       invoice.]\n20. Q: Can I talk to my rep?\n    A: Yes. Tell me your farm name and what it's about, and I'll ask them to call you.\n```"
+    },
+    {
+      "h2": "Session variables and handoff reasons",
+      "md": "Create the variables under **Session Variables**; they are filled once a conversation ends and can become contact fields. Paste the reasons and the message into **Human Handoff**.\n\n```text\nSESSION VARIABLES (lowercase_with_underscores; workflows read them by name)\n\nenquiry_type      One of a list    Stock, Delivery, Collection, Parts, Account, Agronomy,\n                                   Restricted product, Other\nfarm_name         Text             The farm or business name the customer gives.\ncrops             Several from a list   Wheat, Barley, Maize, Oilseed rape, Soybeans,\n                                   Grassland, Potatoes, Vegetables, Other\nlivestock         Several from a list   Dairy, Beef, Sheep, Pigs, Poultry, None\nhectares          Number           Area the customer mentions for the crop in question.\nagronomy_request  Yes or no        The customer asked about a crop, pest, weed or animal\n                                   problem, or wants a visit.\n+ presets: Name, Phone, Summary, Intent\n\nHUMAN HANDOFF → Your own reasons\nHand over when the customer describes a crop, pest, weed or animal problem; asks whether\nproducts can be mixed; asks about a use not on the label; wants a restricted product; asks\nfor a programme price or more than [10] tonnes; wants different payment terms; reports a\nwrong, short or damaged delivery; or asks for their rep.\n\nMessage when handing over to a person:\nI've passed this to the team at [Business name]. Someone will reply here during opening\nhours. For crop questions, the field, the crop and its growth stage help us answer faster.\n```"
+    },
+    {
+      "h2": "Who is this starter for?",
+      "md": "It fits independent farm supply stores, branches of a farmers' co-op and input dealers who sell seed, fertiliser, crop protection, feed and machinery parts to farms. It works on the website chat, on WhatsApp through **Advanced → Connect Apps**, and on phone calls once **Answer voice calls** is on.\n\nThe persona draws one firm line. Questions about how to use a crop protection product are answered by quoting the label, because the label is what sets the legal use: in the US, the EPA states that using a pesticide in a manner inconsistent with its labeling violates federal law (EPA, read 10 December 2026). Check the rules in your own country. Everything the label does not cover goes to an agronomist.\n\nFor that to work, upload each product's current label and safety data sheet under **Learning Context → Documents**, and on **Features** set **What it answers** to **Only what it has learned**."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Livestock-only stores**: drop pairs 4 to 8, and add pairs on feed rations by species, mineral licks, bedding and animal health products sold at the counter, with animal health questions in the handoff reasons.\n- **Machinery dealers with a parts counter**: expand pairs 16 and 17 into a parts section and add an assistant action that checks stock by part number, if your parts system has an API.\n- **Peak season**: in planting and harvest, change the welcome message to the season's hours and add your cut-off time for next-day delivery.\n- **Phone**: on the **Voice** page, paste the label and mixing rules into **Instructions for calls**, and choose **Take a callback request** so agronomy questions become a callback task in the CRM.\n- **Languages**: the assistant answers in the language the customer uses, which helps with seasonal workers who order for the farm."
+    },
+    {
+      "h2": "Which workflow puts the variables to work?",
+      "md": "In **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: this one)\n- → **If / else**: agronomy_request is Yes → **Create task** \"Agronomist to contact {farm}\", Due tomorrow, Board: Agronomy, crops and hectares in the notes, Link to contact → **Notify** the agronomist on duty\n- → else **If / else**: enquiry_type is Account → **Create task** \"Send account form\" for the office\n\nThen open **CRM → Settings → Custom fields** and press **Sync assistant variables**, so crops, livestock and farm name arrive on each contact. Run the workflow from **Tests** on a real conversation before turning it on."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Fill in the persona",
+      "text": "Open Assistants → your assistant → Assistant Persona. Enter Name, Company, Role and Welcome message, set the personality, and paste the Custom instructions with your tonnage limit.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Load labels and data sheets",
+      "text": "In Learning Context → Documents, upload the current label and safety data sheet of every crop protection and fertiliser product you stock, plus your seed guide and price list.",
+      "screen": "media/screens/learning-context-documents.png"
+    },
+    {
+      "name": "Add the 20 pairs",
+      "text": "In Learning Context → Questions and answers, use Add a question for each pair and fill every bracket.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Create the session variables",
+      "text": "In Session Variables, add enquiry_type, farm_name, crops, livestock, hectares and agronomy_request with the types shown."
+    },
+    {
+      "name": "Set the handoff",
+      "text": "In Human Handoff, turn on Hand chats to your team and paste the reasons and the handover message.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test with real questions",
+      "text": "Ask it a rate question that the label answers, one it does not, a tank-mix question and a restricted product order. Check each answer, then Publish."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does the assistant say if a farmer asks what to spray on a weed?",
+      "a": "It does not suggest a product. It says an agronomist will reply, collects the crop, field and what the farmer sees, and the handoff reasons pass the chat to a person."
+    },
+    {
+      "q": "Why does the persona name the label in every rate answer?",
+      "a": "So the farmer can check the source, and so an outdated document is spotted quickly. Replace the PDF whenever a label changes."
+    },
+    {
+      "q": "Can it take orders for delivery?",
+      "a": "Yes. It collects product, quantity, farm, access and suitable days and repeats them back; a workflow can turn the request into a task for the yard."
+    },
+    {
+      "q": "Will it quote prices?",
+      "a": "It answers from your loaded price list for normal quantities. Programme prices and loads above your limit go to a rep, as the persona says."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/industries/agricultural-suppliers/whatsapp-assistant/",
+    "/industries/agricultural-suppliers/crm/",
+    "/knowledge-base/",
+    "/blog/train-a-chatbot-on-your-documents/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.epa.gov/pesticide-labels/introduction-pesticide-labels",
+      "title": "Introduction to Pesticide Labels - US EPA",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-documents.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions, Custom instructions",
+    "FE locales/en/agents-context.json: Documents, Questions and answers, Add a question",
+    "FE locales/en/agents-variables.json: Text, Number, Yes or no, One of a list, Several from a list; presets Name, Phone, Summary, Intent; filled once a conversation ends",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person",
+    "FE locales/en/agents-features.json scope.*: What it answers, Only what it has learned",
+    "FE locales/en/agents-voice.json page.enableLabel, callSettings.instructionsLabel, handoff.callbackOnly (callback task in CRM), sound.languagesHint",
+    "FE modules/agents/apps/types.ts: Advanced → Connect Apps (WhatsApp)",
+    "FE locales/en/workflows-elements.json: On collected info updated, If / else, Create task (Due, Board, Notes, Link to contact), Notify; Tests",
+    "FE locales/en/crm-settings.json customFields.sync.button: Sync assistant variables",
+    "FE modules/agents/actions/ActionsPage.tsx: assistant actions (chat)"
+  ],
+  "updated": "2026-12-10"
+}

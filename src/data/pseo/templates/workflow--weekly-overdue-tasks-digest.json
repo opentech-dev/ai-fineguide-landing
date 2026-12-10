@@ -1,0 +1,116 @@
+{
+  "set": "templates",
+  "slug": "workflow/weekly-overdue-tasks-digest",
+  "lang": "en",
+  "title": "Overdue Tasks Reminder Workflow: Weekly Recipe",
+  "description": "A FineGuide workflow recipe: every Monday at 8:00, find tasks whose deadline passed last week and are not done, remind each assignee, and tell the lead.",
+  "h1": "A Monday reminder for every task that slipped last week",
+  "target_phrase": "overdue tasks reminder workflow",
+  "answer": "This recipe, built in Workflows → New workflow, runs On a schedule every Monday at 08:00. Find records lists the tasks whose deadline fell in the last 7 days and whose status is not Done. A For each loop sends each task's assignee a notification that opens the task, and after the loop your team lead gets one line with the count. A week with nothing overdue sends nothing.",
+  "takeaways": [
+    "Made by hand from New workflow; it is not a card on the Templates tab.",
+    "One database query finds the tasks: deadline in the last 7 days, status not Done.",
+    "Each person hears only about their own tasks; the lead gets a single total.",
+    "The lead's message goes in After the loop, so it is sent once, not once per task."
+  ],
+  "sections": [
+    {
+      "h2": "Why a weekly sweep of overdue tasks?",
+      "md": "Tasks slip quietly. A callback due Thursday gets pushed by a busy afternoon, Friday goes, and by the next week nobody looks at it because it is no longer in the *today* view. Workflows across FineGuide create plenty of tasks: callbacks from calls, follow-ups from chats, quotes to prepare. Something has to catch the ones that were never finished.\n\nThis recipe is that net, once a week, at a time people plan their week. It fits any team that lives on the task board: a sales team with follow-ups, a support desk with callbacks, an agency with client to-dos, a clinic with patient calls to return."
+    },
+    {
+      "h2": "The recipe",
+      "md": "The time, the day and the status name are examples; the labels are the builder's own.\n\n```text\nRecipe: Monday reminders for tasks that slipped last week\nBuild it from: Workflows → New workflow   (assembled by you; Templates has no such card)\n\nWHEN  On a schedule\n      Times: 08:00\n      Days:  Monday\n      (read on the workflow's own time zone: More → Settings)\n\n1. Find records  \"Tasks that slipped last week\"      (step id: find_overdue)\n     Find: Tasks\n     Where: Deadline   is in the last   7 (days)\n            Status     is not           Done\n   ├─ Found records\n   │    For each  \"Each overdue task\"\n   │      List to loop over: Matching tasks\n   │      Take at most this many records: 200\n   │      Call each item: task\n   │      ├─ For each item\n   │      │    Notify  \"Remind whoever has it\"\n   │      │      And a person from the run: current item › Assignee\n   │      │      Subject:      Overdue: {{item.title}}\n   │      │      What it says: \"{{item.title}}\" was due {{item.deadline}} and is\n   │      │                    still open. Finish it, or give it a new deadline.\n   │      │      Links to:     A task    That record's id: current item › Task ID\n   │      └─ After the loop\n   │           Notify  \"Weekly count for the team lead\"\n   │             Tell:         your team lead\n   │             What it says: {{nodes.find_overdue.count}} tasks passed their\n   │                           deadline last week and are still open. Each\n   │                           assignee has been reminded.\n   └─ No matches → nothing (a clean week sends no message)\n```"
+    },
+    {
+      "h2": "How does Find records pick the overdue tasks?",
+      "md": "A run started **On a schedule** begins with nothing but your organization, so the first step goes and finds what to act on. **Find records** with *Find: Tasks* takes two rules, and both must hold:\n\n1. **Deadline is in the last 7 days.** The window is counted back from the moment the step runs, so on Monday at 08:00 it covers the previous Monday morning up to now.\n2. **Status is not Done.** A task's status is the column it sits in, matched by its name. *Done* is the name of the finished column on a new board; if yours says *Completed*, use that, and add one more rule per extra finished column.\n\nThe filter is answered by the database in one query and never returns archived tasks. The seven-day window is deliberate: each Monday reminds people about last week's slips, rather than repeating the same long list every week."
+    },
+    {
+      "h2": "Who gets what?",
+      "md": "Inside the **For each** loop, the current item is one task. **Notify** with *And a person from the run: current item › Assignee* tells the person the task is assigned to, by its title and deadline, and pressing the notification opens the task. Somebody with three overdue tasks gets three short notifications, each one a click from being fixed. A task with no assignee tells nobody, and the run carries on.\n\nThe second Notify sits in the loop's **After the loop** lane, which runs once when the list is finished. **{{nodes.find_overdue.count}}** is how many tasks Find records found, so the lead reads *7 tasks passed their deadline last week* once, not seven times. The loop takes at most 200 tasks; a longer list stops the run before the loop starts, so an unexpected flood never turns into hundreds of messages."
+    },
+    {
+      "h2": "Testing it on your real board",
+      "md": "A schedule has nothing to pick, so in **Tests** you simply press **Run test**. It runs now against your real tasks and lists every reminder it would send, to whom, and the count for the lead, without sending any. If the list is longer than you expected, check the status rule matches the name of your finished column. Then open **More → Settings** to set the workflow's time zone, **Publish**, and set the status to **Active**."
+    },
+    {
+      "h2": "Adapting the sweep",
+      "md": "- **Daily instead of weekly.** Set *Days* to Monday to Friday and the window to *is in the last 1 days*, so each morning catches yesterday's slips.\n- **Everything ever overdue.** Replace the window with *Deadline is before*, *In… 0 days from now*, which means before today. Expect a long first list.\n- **One board only.** Add a rule *Board is Support*, so the support lead's digest is not mixed with sales follow-ups.\n- **Only important work.** Add *Priority is High* to remind people only about tasks that matter most."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create a scheduled workflow",
+      "text": "In Workflows press New workflow, choose On a schedule, add 08:00 under Times and Monday under Days. Set the time zone under More → Settings.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Find the overdue tasks",
+      "text": "Add Find records, choose Tasks, and add two rules under Where: Deadline is in the last 7 days, and Status is not Done.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Loop and remind",
+      "text": "Under Found records add For each over the matching tasks. Inside it add Notify with current item › Assignee as the person from the run, and link it to the task.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Tell the lead once",
+      "text": "In the After the loop lane add a second Notify for your team lead with the count from Find records."
+    },
+    {
+      "name": "Test and switch on",
+      "text": "Press Run test in Tests to see the reminders it would send today, then Publish and set the status to Active.",
+      "screen": "media/screens/crm-tasks-board.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does it change the tasks in any way?",
+      "a": "No. It only sends notifications. Moving a deadline or closing a task stays with the person who has it."
+    },
+    {
+      "q": "Do people get an email as well as the in-app notification?",
+      "a": "Yes, unless they turned workflow emails off. The notification's subject becomes the email's subject, so it reads \"Overdue: [task title]\"."
+    },
+    {
+      "q": "What if the platform is restarting at 08:00 on Monday?",
+      "a": "A slot missed by more than five minutes is skipped rather than fired late, so nobody gets reminders at lunchtime. The next Monday runs as normal."
+    },
+    {
+      "q": "Can the lead get the list of task titles too?",
+      "a": "The lead's message carries the count. To see the tasks themselves, the lead can open CRM → Tasks in the Calendar view, which lays tasks out by deadline, or get a copy of each reminder by being added under Tell in the first Notify."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/automations/",
+    "/business-automation/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/templates/workflow/renewal-date-reminder/",
+    "/templates/workflow/deal-stage-alert/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/workflow-step-settings.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:645-647 (SCHEDULE: nothing but the organization); FE locales/en/workflows-help.json manual.triggers.schedule.* (Times, Days, workflow time zone in Settings, a slot missed by more than five minutes is skipped)",
+    "API apps/backoffice-api/src/modules/workflow/workflow-crm.service.ts:1333-1337 (task filters: assignee, board, status by id or name), :1546-1548 + :1773-1785 (Deadline is in the last N days: from now back N days), :1410-1420 (named: by id or by name, case-insensitive)",
+    "API prisma/schema.prisma Task @wf expose Title, Deadline (Date), Priority, Board, Status, Assignee; apps/backoffice-api/src/modules/crm/task-status/task-status.service.ts:7-11 (default columns Todo, In Progress, Done)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/find-many.handler.ts (Found records / No matches; items and count; never archived, at most 500); API apps/backoffice-api/src/modules/workflow/workflow-engine.service.ts:998-1020 (inside a loop over tasks the item is the task)",
+    "FE locales/en/workflows-elements.json forEach.* (List to loop over, Take at most this many records: a longer list stops the run before the loop starts, Call each item), findMany.*, notify.*; FE workflows-help.json sections.building.body.afterLoop (After the loop runs once)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/notify.handler.ts:1-23 (person from the run; nobody to tell is not a failure; subject is the email subject); FE notify.person.help (email unless workflow emails turned off)",
+    "API apps/backoffice-api/src/modules/workflow/schema/relative-date.ts:64-76 + list date rule \"is before\" = before the start of that day: API apps/backoffice-api/src/modules/workflow/workflow-crm.service.ts:1786-1791",
+    "FE .claude/rules/crm-module.md: Tasks Calendar view by deadline; count reference {{nodes.<find id>.count}} as in API apps/backoffice-api/src/modules/workflow/templates/stale-deals-weekday-mornings.template.ts",
+    "Recipe built by hand from Workflows → New workflow; not one of the 12 templates in API apps/backoffice-api/src/modules/workflow/templates/index.ts (origin/main efc8eee2f)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json list.header.newWorkflow (New workflow), list.tabs (Yours / Templates); FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.palette.title (Add a step), canvas.insert.add, builder.publish.*; FE locales/en/workflows-builder-tools.json status.* (Draft / Active / Paused), more.settings (Description, time zone, steps per run)",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs on a real record, writes nothing, Change values, Save test, nothing sent or notified); API apps/backoffice-api/src/modules/workflow/engine/context.ts:266 (a test run does not wait), :718 (a test run lists an HTTP request and sends nothing)",
+    "FE locales/en/workflows-help.json sections.values.body.* (values inserted as {{ref}}, fallback {{ref ?? text}}, records followed three deep); API apps/backoffice-api/src/modules/workflow/engine/template.ts:5 ({{ref ?? fallback}})"
+  ],
+  "updated": "2026-12-10"
+}

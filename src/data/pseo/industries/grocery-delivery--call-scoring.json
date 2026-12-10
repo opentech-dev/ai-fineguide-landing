@@ -1,0 +1,159 @@
+{
+  "set": "industries",
+  "slug": "grocery-delivery/call-scoring",
+  "lang": "en",
+  "title": "Call Scoring for Grocery Delivery: Care and Shopper Calls",
+  "description": "Score grocery delivery calls with AI: shoppers' substitution calls, care calls about missing or warm items, refunds promised, and coaching.",
+  "h1": "Call scoring for grocery delivery services",
+  "target_phrase": "call scoring for grocery delivery",
+  "answer": "Call scoring for a grocery delivery service reads every recorded call and scores it against your own rules: personal shoppers asking about substitutes before the van is loaded, and care agents handling missing items, late vans and warm chilled food. Each call gets a score out of 100, a pass or fail per rule with quotes, an outcome, the details you ask for, such as refunds promised, and coaching notes.",
+  "takeaways": [
+    "Two departments with their own rules: personal shoppers (outgoing) and customer care (incoming).",
+    "Substitution calls are checked for the allergy question before a substitute is agreed.",
+    "Call data picks out refunds promised, allergy mentions and the kind of item missing on each call.",
+    "Needs attention lists the day's risky calls for the care lead each morning.",
+    "A low score or a failed allergy rule can open a coaching task through a workflow template."
+  ],
+  "sections": [
+    {
+      "h2": "Which grocery delivery calls are worth scoring?",
+      "md": "A grocery service handles more phone calls per order than most retailers, because food is perishable, slots are tight and many customers who phone are the ones least comfortable ordering online. The calls fall into a few kinds, and each needs different rules:\n\n- **Substitution calls (outgoing)**: a personal shopper calls during picking: \"We're out of the lactose-free milk. Would you like the organic one, or shall I leave it out?\"\n- **Missing or wrong items (incoming)**: a bag left in the van, eggs broken, a product on the receipt that never arrived.\n- **Temperature complaints (incoming)**: chilled or frozen food that arrived warm or soft.\n- **Late or failed deliveries (incoming)**: the slot has passed and the van has not come.\n- **Phone orders and slot bookings (incoming)**: often older customers who order by phone every week.\n- **Refund and payment questions (incoming)**: a charge the customer does not recognise, a refund not yet seen.\n\nScoring every call, rather than a supervisor's sample of five a week, shows patterns that matter on a grocery floor: which shopper never asks about allergies, which agent promises refunds outside policy, and which day of the week sends the most temperature complaints."
+    },
+    {
+      "h2": "How do you set up Voice QA for a grocery service?",
+      "md": "In **Voice QA → Departments → Add Department**, create two departments with **Weighted Scoring**, so a rule worth 20 counts twice as much as one worth 10:\n\n1. **Personal shoppers**, for outgoing calls made during picking. If shoppers call from company Android phones, add the **Android recorder** as the call source; the app records the calls made on the phone and uploads them.\n2. **Customer care**, for incoming calls to your care line. Connect your phone system through a **Custom integration** when it has an HTTP API, or upload recordings by hand to start.\n\nIn each department, under **Scoring → Processing**, turn on **Score new calls** and **Transcribe new calls**, and set the **Report language** your managers read. Under **Settings → Excluded numbers**, add the depot, your suppliers and your own drivers' numbers, so internal calls are never scored.\n\nKeep the **General** category short for each department (says the company name, confirms the order number, polite close) and put the real checks in custom categories scored **Only on calls it applies to**. A shopper's call about a missing brand of pasta should not lose points for not discussing allergens; a call about a free-from product should. The AI decides from each category's \"What it covers\" text whether the category applies, and a rule that does not apply is left out of the score, never counted as zero."
+    },
+    {
+      "h2": "What should a substitution call check?",
+      "md": "The riskiest moment in grocery picking is a substitute that contains an allergen the original did not. In the United States, the FDA lists nine major food allergens: milk, eggs, fish, crustacean shellfish, tree nuts, peanuts, wheat, soybeans and sesame, which became the ninth on 1 January 2023 under the FASTER Act (FDA, Food Allergies, read 10 December 2026). The UK and EU lists are longer. Whatever your market, a shopper offering a substitute for a free-from product should ask about allergies and read the substitute's allergen line from the pack before the customer agrees.\n\nThe table on this page holds the rules for a \"Substitution calls\" category in the Personal shoppers department, with \"What it covers\": \"A shopper calls a customer during picking to agree a substitute for an item that is out of stock.\" Set each rule to **Outgoing**.\n\nAdd an **Outcome** under **Scoring → Outcome**: name \"Substitute settled\", \"What to ask of each call\": \"Did the customer accept a substitute or choose to remove the item on this call?\", answer **One of a few choices**: Accepted, Removed, No answer. Tick Accepted and Removed as **Counts as a success**. Under **When it is not a success**, add the reasons \"Customer unreachable\", \"Customer unsure, asked to call back\", \"Allergy concern unresolved\"."
+    },
+    {
+      "h2": "How should care calls about warm or missing items be scored?",
+      "md": "Temperature complaints need a firm, consistent answer, because the agent is talking about food safety. GOV.UK's food hygiene guidance for businesses says chilled food must be kept at 8°C or below, which is a legal requirement in England, Wales and Northern Ireland and recommended in Scotland, and advises setting fridges to 5°C or below (Food hygiene for businesses: chilling and freezing, read 10 December 2026). Check the rules where you deliver. A care agent should never tell a customer that chilled food which arrived warm is fine to eat; they should follow your refund or replacement policy and log the van and the slot.\n\nFor the Customer care department, use the ready [grocery delivery support scorecard](/templates/voice-qa-scorecard/grocery-delivery-support/): it covers missing items, late vans, temperature complaints and refunds with weights that add up to 100. Add one rule of your own to its temperature category if your vans have a temperature log: \"Agent asks for the van or slot so the temperature log can be checked\"."
+    },
+    {
+      "h2": "Which call data and Needs attention tabs help a care lead?",
+      "md": "Under **Scoring → Call data**, add details the AI picks out of each call besides its score. Each value shows on the call, and workflows can act on it:\n\n| Name | Type | What to look for |\n|---|---|---|\n| item_issue | One of a list (Chilled, Frozen, Ambient, Alcohol, Household) | The kind of item the call is about, when an item is missing, damaged or warm |\n| refund_promised | Yes or no | The agent said the customer will get money back or a refund |\n| allergy_mentioned | Yes or no | The customer mentions an allergy, intolerance or coeliac disease |\n| substitutes_count | Number | How many substitutes the shopper offered on the call |\n\nUnder **Scoring → Needs attention**, add tabs that list the day's calls for the care lead in **Reports**:\n\n- **Allergy, low score**: allergy_mentioned is Yes and the score of the call is under 80. What to do: \"Listen today and call the customer back if the substitute is still in the order.\"\n- **Unresolved substitutions**: Substitute settled is not a success. What to do: \"Check the order before loading; remove the item if nobody confirmed.\"\n- **Refund promised**: refund_promised is Yes. What to do: \"Check the refund was issued.\"\n\nTurn on **Only quotes found in the transcript**, so every quote shown on a call is found word for word in it."
+    },
+    {
+      "h2": "Which workflow turns scores into coaching?",
+      "md": "Start from **Workflows → Templates → Coaching after a low-scoring call → Use this template**. It makes a draft copy: when a call scores under 60, or fails the \"Greeting\" rule, it creates a task to review the call with the agent, due in 2 days, with the evaluation's conclusion, and tells the person who has the task. Before you turn it on:\n\n- change \"Greeting\" to \"Asks about allergies before offering\", so every failed allergy question gets a review, whatever the total score;\n- change the account owner to your shopper team lead;\n- in the trigger, **On call evaluated**, limit **In these departments** to Personal shoppers.\n\nMake a second copy for Customer care with the rule \"Follows the refund policy\". In the review itself, the lead writes **Well done** and **To improve** notes, and the agent reads them under **My calls**. Use **Managers only** for notes the agent should not see."
+    },
+    {
+      "h2": "Which numbers should a grocery operations manager watch?",
+      "md": "- **Average score per department** and its trend in **Reports → Progress → Over time**.\n- **Weakest rules** in **Reports → Rules**: if \"Asks about allergies before offering\" sits at the bottom, retrain before the next free-from range launch.\n- **Why calls were not Substitute settled**: a rising \"Customer unreachable\" share means shoppers call too late in the picking window.\n- **Staff scoring under 60** on the Staff list, for one-to-one coaching.\n- **item_issue counts** on scored care calls: Chilled and Frozen together point to a van or a packing problem, not an agent problem.\n- **refund_promised** against refunds actually issued in your own system."
+    },
+    {
+      "h2": "What does a scored week look like? An example",
+      "md": "An illustration, not data from a real grocer. A delivery service with 12 personal shoppers and a care team of five:\n\n- **Monday**: 410 calls scored. Substitution calls average 81, care calls 74. The Needs attention tab \"Allergy, low score\" lists three calls; in one, a shopper offered a standard bread for a gluten-free loaf without asking. The lead calls the customer before the van leaves and the item comes out of the order.\n- **Tuesday**: Reports show \"Offers a like-for-like substitute first\" as the weakest shopper rule. Two shoppers default to the cheapest brand.\n- **Wednesday**: item_issue shows 11 care calls marked Frozen, all for the afternoon slots of one van. The depot checks the van's freezer section.\n- **Thursday**: the coaching workflow opens five review tasks. Leads write To improve notes; shoppers read them under My calls.\n- **Friday**: \"Customer unreachable\" is the top reason substitutions were not settled. The team moves substitution calls to the first hour of picking."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for personal shoppers' substitution calls (scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Names the missing item",
+        "Shopper says exactly which item on the order is out of stock, with brand and size",
+        "10"
+      ],
+      [
+        "Asks about allergies before offering",
+        "Before agreeing a substitute for a food item, shopper asks whether anyone in the household has an allergy or intolerance",
+        "25"
+      ],
+      [
+        "Reads the substitute's allergens",
+        "When the customer asks, or the original was free-from, shopper reads the allergen line from the substitute's pack, not from memory",
+        "20"
+      ],
+      [
+        "Offers a like-for-like substitute first",
+        "First offer is the closest match in size, type and diet (organic for organic, free-from for free-from)",
+        "15"
+      ],
+      [
+        "States any price difference",
+        "Shopper says whether the substitute costs more or less",
+        "10"
+      ],
+      [
+        "Offers to leave it out",
+        "Customer is told they can have no substitute at all",
+        "10"
+      ],
+      [
+        "Confirms the decision",
+        "Shopper repeats what was agreed and that the customer can still refuse it at the door",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can it tell a substitution call from a complaint call?",
+      "a": "Yes. Each custom category has a \"What it covers\" text, and the AI decides per call whether the category applies. Rules in a category that does not apply are left out of the score."
+    },
+    {
+      "q": "Our shoppers call from their own mobiles. Can those calls be scored?",
+      "a": "Calls made on Android phones with the Android recorder app are uploaded to Voice QA. Calls from your phone system come in through a Custom integration, and any recording can be uploaded by hand."
+    },
+    {
+      "q": "Can we see how many refunds agents promised this week?",
+      "a": "Add refund_promised as a Yes or no call data detail. Each scored call shows the value, a Needs attention tab can list the day's calls with Yes, and workflows can act on it."
+    },
+    {
+      "q": "Do calls in other languages get scored?",
+      "a": "Yes. Write the rules once; calls in your customers' languages are scored against them, and reports come in the language set under Processing, from 30 languages."
+    },
+    {
+      "q": "Will supplier calls to the depot be scored too?",
+      "a": "Not if you add those numbers under Settings → Excluded numbers. Excluded numbers are never scored."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/grocery-delivery-support/",
+    "/industries/grocery-delivery/whatsapp-assistant/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/integrations/android-call-recorder/",
+    "/best/call-center-qa-software/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies",
+      "title": "Food Allergies - U.S. Food and Drug Administration",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.gov.uk/food-hygiene-businesses/chilling-and-freezing",
+      "title": "Food hygiene for businesses: Chilling and freezing - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-reports-coaching.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Weighted Scoring; voiceqa-departments.json rules.*: Weighted, a rule worth 20 counts twice one worth 10",
+    "FE locales/en/voiceqa-integration.txt new.choices.android.*: Android recorder records calls made on the phone and uploads them; BRIEF 0: Custom integration (HTTP API), manual upload",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; excluded.*: Excluded numbers never scored; nav.*: Scoring, Settings",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; What it covers; Only on calls it applies to; a rule that does not apply is left out, never zero; rule types Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json outcome.*: What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: Text / Number / Yes or no / One of a list, What to look for, each value shows on the call, workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: Needs attention tabs listing the day's calls by score, outcome or reason; What to do; Only quotes found in the transcript",
+    "API apps/backoffice-api/src/modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score under 60 or failed Greeting, review task due in 2 days with the conclusion, notify; change Greeting and the account owner",
+    "FE locales/en/workflows-elements.json triggers.callEvaluated.*: On call evaluated; triggers.ts DEPARTMENT_FILTER: In these departments",
+    "FE locales/en/voiceqa.json review.*, coaching.*: Well done, To improve, Managers only, My calls",
+    "FE locales/en/voiceqa-reports.json: Progress (Over time, Why calls were not ...), Rules (weakest), Staff list Scoring under 60",
+    "FEAT: Pass / Partial / Fail, quotes, conclusion; reports in 30 languages"
+  ],
+  "updated": "2026-12-10"
+}

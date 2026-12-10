@@ -1,0 +1,116 @@
+{
+  "set": "templates",
+  "slug": "call-script/course-enrolment-follow-up",
+  "title": "Course Enrolment Follow-Up Call Script (AI Campaign)",
+  "description": "An AI outreach call script for learners who asked about a course but did not enrol: first message, consent, objection handling, retries and calling hours.",
+  "h1": "Course enrolment follow-up call script",
+  "target_phrase": "course enrolment follow up script",
+  "answer": "This call script lets an AI voice assistant call adult learners who asked about a course or took a placement test but have not enrolled. It says it is automated, asks what is holding them back, answers from your published dates and fees, offers a placement test, never advises on visas or takes payment, and records why others say no. It runs as an outreach campaign with two retries.",
+  "takeaways": [
+    "Outreach campaign reading {{course_interest}}, {{enquiry_date}} and {{placement_level}} from the contact.",
+    "Only adult learners who agreed to a follow-up call go into the segment.",
+    "No discounts, deadlines, payment details or visa advice on the call.",
+    "Ready learners get the enrolment link and an admissions call the same day."
+  ],
+  "sections": [
+    {
+      "h2": "The course enrolment follow-up script",
+      "md": "Copy each block into the campaign wizard as the steps show. Replace the [brackets] with your details.\n\n```text\nCAMPAIGN DETAILS\nName:           Course enrolment follow-up - [month]\nCampaign type:  Outreach (write the call script yourself)\nDescription:    Adult learners who asked about a course or took the placement test in the\n                last 30 days, agreed to a follow-up call, and have not enrolled.\n                Goal: answer what is holding them back and agree a next step.\n\nAI AGENT\nAssistant:      [your voice-enabled school assistant]\nFirst message:  Hello {{firstName}}, this is Mira, the automated assistant from [School name].\n                You asked us about our {{course_interest}} course, and I'm calling to see if\n                I can help with anything. Is now a good time?\n\nCustom script:\nYou are calling {{firstName}} {{lastName}} for [School name], a language school in [city].\nOn {{enquiry_date}} they asked about the {{course_interest}} course. Their placement\nresult was {{placement_level}}. You are an automated assistant and you say so first.\n\n1. If it is not a good time, ask when would be better, thank them and end the call.\n2. Ask whether they are still planning to study, and when they would like to start.\n3. Ask one open question: \"Is there anything that's stopping you from enrolling?\"\n4. Answer only from what you have learned: start dates, timetables, lessons per week,\n   class size, online options, accommodation and fees as published. Never offer a\n   discount, invent a deadline or say places are running out unless the facts say so.\n5. If they are unsure about their level, explain that the placement test sets it and\n   offer to have admissions book one.\n6. If they ask about visas, permission to work or immigration, say you cannot advise\n   on that, that the official immigration website has the rules, and that admissions\n   will call them back about the school's letter.\n7. If they are ready to enrol, thank them and say admissions will email the enrolment\n   link and call today. Never take card or bank details on this call.\n8. If they want to speak to a person, ask for the best day and time for admissions.\n9. If they have decided not to study with us, accept it, ask once for the main reason\n   (timetable, price, level, another school, plans changed), thank them and end.\n10. If they ask not to be called again, confirm it and end the call. Do not ask why.\n11. Before ending, repeat the next step and the admissions number: [number].\n\nContact-field placeholders: {{firstName}}, {{lastName}} (built in);\n{{course_interest}}, {{enquiry_date}}, {{placement_level}} (contact custom fields)\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer - after 1440 min (next day)\n                     Busy      - after 30 min\n                     Failed    - after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nMaximum parallel calls: 3\n\nSCHEDULE (campaign page)\nCalling hours: Mon-Fri 11:00-13:00 and 17:00-19:30; Sat 10:00-12:00 (one time zone)\n```"
+    },
+    {
+      "h2": "When should you run it?",
+      "md": "Course enquiries cool quickly. Someone who asks about an evening course in August has often chosen a school, or given up, by mid-September. A short call within a few weeks finds out which: the timetable did not fit, the price surprised them, they were unsure of their level, or they simply forgot to finish the form. Admissions teams rarely have the hours to call every one.\n\nRun the campaign every two weeks before each start date on adult learners who enquired or took the placement test in the last 30 days and have not enrolled. Leave out anyone under 18: their follow-up belongs with a member of staff talking to a parent. Leave out anyone who has said no in writing.\n\nBuild the list in **Telephony → Segments**: contacts with an enquiry date in the window, no enrolment, and a recorded agreement to a follow-up call. If your enquiries arrive through the website chat, sync the chat's session variables into contact fields from **CRM → Settings → Custom fields**, so `course_interest` is already on each contact. Fill all three custom fields for every contact in the segment; a test call shows how the script sounds with real values."
+    },
+    {
+      "h2": "Which calling rules should you check first?",
+      "md": "An enrolment follow-up is a marketing call made by an automated voice, so check the rules for the countries you call before you launch; this is not legal advice.\n\n**United States.** The FCC's Declaratory Ruling of February 2024 recognises that robocalls using AI voices are \"artificial\" under the Telephone Consumer Protection Act, and the FCC says its rules require telemarketers to obtain prior express written consent from consumers before robocalling them (FCC news release, 8 February 2024, read 10 December 2026).\n\n**United Kingdom.** Regulation 19 of the Privacy and Electronic Communications Regulations 2003 says recorded matter for direct marketing may be sent through an automated calling or communication system only where the subscriber has previously notified the caller that, for the time being, they consent to such communications (legislation.gov.uk, read 10 December 2026).\n\nIn practice: add a tick box to your enquiry form and placement test, \"I agree to a follow-up call about my course, which may be made by an automated assistant\", store the answer on the contact as a Yes or no field or a tag, and put only those contacts in the segment. International students abroad are subject to the rules of their own country too."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Language**: under **Call languages**, override the assistant's languages for this campaign if you call students in their first language. The assistant keeps its own languages everywhere else.\n- **Counting enrolments**: an outreach campaign reports how calls ended. To have each call marked accepted, declined or callback in a conversion report, run the same script as a **Promotion** campaign, with the Offer \"enrolling on the {{course_interest}} course starting [date]\" and the script as the **Pitch script**.\n- **Exam courses**: add to step 4 the exam dates and the weeks you recommend per score band, word for word.\n- **Corporate learners**: make a separate campaign for employees whose company pays; the next step there is a call from the account manager, not an enrolment link.\n- **Retries**: two retries suit an enquiry list. A learner who does not answer three times gets an email from admissions instead.\n- **Time zones**: the campaign calls every contact on one clock. Students in other countries need their own campaign on their own time zone."
+    },
+    {
+      "h2": "How do you use the results?",
+      "md": "The campaign report shows the **Outcome breakdown**: Completed, No answer, Busy, Rejected, Not interested, Failed and Skipped. Export it and act the same day: learners ready to enrol get the enrolment link and a call from admissions; those unsure of their level get a placement test booking; visa questions go to the admissions officer; every no is marked lost in the CRM with the reason they gave, so the CRM Dashboard's **Why deals were lost** shows whether you lose learners on timetable or on price.\n\nIf your admissions team's own calls are scored in Voice QA, their callbacks from this campaign can be scored with the [course enquiry call scorecard](/templates/voice-qa-scorecard/course-enquiry-calls/)."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start an outreach campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. Enter the name and description and choose Campaign type: Outreach."
+    },
+    {
+      "name": "Write the first message and script",
+      "text": "In AI agent, choose your voice-enabled assistant, paste the First message and the Custom script, and insert {{course_interest}}, {{enquiry_date}} and {{placement_level}} with Insert a contact field."
+    },
+    {
+      "name": "Add the consented learners",
+      "text": "In Segments, choose the segment of adult enquirers who agreed to a follow-up call, or import them as a CSV or XLSX with the three custom fields.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the channel",
+      "text": "In Retry logic, set Max retry attempts to 2, the three Retry on delays, and tick all three Do not retry on reasons. In Outbound channel, choose your number and Maximum parallel calls 3, then save on Review."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "On the campaign page, set the calling hours per weekday and the time zone. Place a test call to your own phone, then Launch.",
+      "screen": "media/screens/campaign-report.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will the assistant offer a discount to get the enrolment?",
+      "a": "No. The script forbids discounts, invented deadlines and pressure about places; it answers from your published fees and timetable."
+    },
+    {
+      "q": "Can it take the course payment on the call?",
+      "a": "No. Admissions emails the enrolment link and calls the same day; card and bank details are never taken on the automated call."
+    },
+    {
+      "q": "What if the learner asks about a student visa?",
+      "a": "The assistant says it cannot advise on visas, points to the official immigration website, and the call ends with admissions calling back about the school's letter."
+    },
+    {
+      "q": "Should we call learners under 18?",
+      "a": "This script is for adult learners. Follow up junior enquiries with a member of staff speaking to the parent."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/education/crm/",
+    "/industries/language-schools/whatsapp-assistant/",
+    "/templates/voice-qa-scorecard/course-enquiry-calls/",
+    "/templates/call-script/open-quote-follow-up/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/DOC-400393A1.txt",
+      "title": "FCC news release on AI voices in robocalls under the TCPA (8 February 2024)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/19",
+      "title": "The Privacy and Electronic Communications (EC Directive) Regulations 2003, regulation 19 - legislation.gov.uk",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-report.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.outreach / promotion: outreach writes the script yourself; promotion outcome accepted / declined / callback in a conversion report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.firstMessage.*, step2.script.*: First message (replaces the assistant greeting for this campaign), Custom script / Pitch script, Offer, Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; contact custom-field codes",
+    "FE locales/en/telephony-campaigns-wizard.json step2.languages.*: Call languages, Override for this campaign; the assistant keeps its own languages",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: segments, CSV/XLSX import; step5.*: Max retry attempts, Retry on with delay in min, Do not retry on (declined, finished, asked not to be contacted again); step6.*: Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json checklist.timeZone.body: Every contact is called on this clock, wherever they are; detail.tabs.testCall: Test call",
+    "FE locales/en/telephony-campaigns.json outcomeChart.*; BRIEF 4.7: Outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped), Export",
+    "FE locales/en/crm-settings.json customFields.sync.*: contact custom fields from what assistants collect (Sync assistant variables)",
+    "screen crm-dashboard.png: Why deals were lost"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,169 @@
+{
+  "set": "industries",
+  "slug": "furniture-stores/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Furniture Stores: Sizes, Delivery",
+  "description": "A website chatbot for furniture stores: dimension and doorway questions, lead times, two-person delivery, custom-size quotes handed to your sales team.",
+  "h1": "Website chatbot for furniture stores",
+  "target_phrase": "website chatbot for furniture stores",
+  "answer": "A website chatbot for a furniture store answers the measuring questions shoppers ask late in the evening: will the sofa fit through the door, which parts come off, how long made-to-order takes, whether delivery includes carrying upstairs and assembly. It answers from your dimension sheet and product pages, checks delivery dates in your order system through an assistant action, and passes custom sizes and damage reports to your team.",
+  "takeaways": [
+    "Dimensions, packed sizes and detachable parts come only from your own product data.",
+    "Lead times are stated before the order; booked delivery dates come from your order system through an assistant action.",
+    "Custom sizes, damage after delivery and late deliveries are handed to your team in Messages.",
+    "Quote request from a chat turns a custom-size chat into a task for your made-to-order lead.",
+    "Sales callbacks on made-to-order leads are scored in Voice QA with an Order placed outcome."
+  ],
+  "sections": [
+    {
+      "h2": "What do furniture shoppers ask a store's website chat?",
+      "md": "Furniture is bought by the centimetre. A shopper looking at a corner sofa at 22:00 has a tape measure in one hand and the product page in the other, and the questions are about whether the piece will physically work in their home, when it can arrive and who carries it up:\n\n- \"The sofa is 92 cm deep. Will it go through a 76 cm front door?\"\n- \"Do the legs and the back cushions come off for delivery?\"\n- \"I live on the fourth floor with no lift. Will your team carry it up?\"\n- \"Do you assemble the bed and take the cardboard away?\"\n- \"Can you collect my old mattress when you deliver the new one?\"\n- \"It says 8 to 10 weeks for the velvet. Why so long, and can I get it sooner in stock fabric?\"\n- \"Can you send me fabric swatches before I order?\"\n- \"Is the dining table solid oak or oak veneer?\"\n- \"What is the seat height of this armchair? My mother needs at least 48 cm.\"\n- \"Does the chest of drawers come with a wall fixing?\"\n- \"Can I see this one in your showroom before I buy?\"\n- \"Can you make the bookcase 20 cm narrower?\"\n- \"I paid a deposit in March. When is my delivery?\"\n\nMost of these have a fixed answer in your product data: dimensions, packed sizes, materials, which parts detach, delivery service levels. A few need a person: custom sizes, a delivery that is already late, a piece that arrived marked. The chatbot's job is to give the measured answers precisely and pass the rest on with the order number and the photos already in the chat."
+    },
+    {
+      "h2": "How does the chatbot answer dimension and access questions correctly?",
+      "md": "Only from numbers you give it. Load your product range under **Learning Context**: the product pages under **Websites** (crawled with sub-pages and kept in sync, so a new range is picked up without a re-upload) and a dimension sheet under **Documents** as Excel or CSV, one row per product, with width, depth, height, seat height, the **packed** size of the largest box, and whether legs, backs or arms detach. The packed size is the number a doorway question actually needs.\n\nThen put the rule in **Assistant Persona → Custom instructions**:\n\n> Give dimensions only from the product data, in cm, with inches in brackets. For a doorway or stairs question, compare the packed size of the largest part with the measurements the shopper gives, say which parts come off, and if it is close (within 5 cm) or the stairs turn, offer a check by the delivery team instead of a yes.\n\nOn **Features**, set **What it answers** to **Only what it has learned**, so the assistant never estimates a size from general knowledge, and turn on **Images** under **Visitors can send**: a photo of a tight stairwell or a narrow hall with a tape measure in it tells your delivery planner more than a paragraph. The chat interface comes in 24 languages and the assistant replies in the shopper's language, which helps a store selling across borders keep one dimension sheet."
+    },
+    {
+      "h2": "How does the chat handle delivery dates on made-to-order pieces?",
+      "md": "Two kinds of delivery question arrive, and they need different sources.\n\n**Before the order**, the question is the lead time: stock items, made-to-order upholstery, items shipped from a supplier. Write each lead time as a range with what it depends on (fabric, finish, factory holidays) on the product page or in the dimension sheet. In the UK, the government's guidance on distance selling says goods must be delivered within 30 days unless you have agreed otherwise with the customer (GOV.UK, read 10 December 2026). A 10-week sofa is therefore something to state clearly before the order, in the chat as on the product page, and to confirm in writing; check the equivalent rule in each country you deliver to.\n\n**After the order**, the question is the date. That is live data, so it comes from your own order or delivery system through an **assistant action**. Under **Assistants → (your assistant) → Actions**, add one **From a cURL command**, through **Connect n8n**, or as a **New action**; name it, for example, `get_delivery_date`, and write in **When to use it**: \"Looks up the delivery status and booked date of an order when the shopper asks when their furniture arrives.\" Make the order number and the postcode required inputs, keep the API key in a header as `{{secrets.name}}`, and press **Test** with a real order before turning it on."
+    },
+    {
+      "h2": "Which chats should go to a person in a furniture store?",
+      "md": "On **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons** in the store's own terms:\n\n> Hand over when the shopper asks for a size, fabric or finish that is not offered; reports damage, marks or missing parts after delivery; says a piece did not fit through the door on delivery day; wants to cancel or change a made-to-order item; asks about finance or paying in instalments; says the delivery is later than the date we confirmed; or complains about the delivery crew.\n\nThe shopper sees \"Connecting you to an operator…\", the assistant stops, and the chat waits for your team in **Messages → Conversations** with the whole conversation above it, photos included. The assistant goes back to answering after 20 minutes in which nobody writes, unless you change that under **When the assistant answers again**.\n\nFor shoppers who would rather be phoned, **Calls and contact requests** on the **Features** page lets them ask for a call; each request opens in your **Inbox** and is emailed to your team. Showroom sales staff usually take these: a shopper who wants to talk through a modular sofa layout is close to buying."
+    },
+    {
+      "h2": "Which questions and answers should a furniture store load?",
+      "md": "Add these under **Learning Context → Questions and answers** (Add a question → Question, Answer). They are pre-sale and delivery-day questions; replace everything in [brackets]. The full set for persona, ordering, care and returns is in the [furniture store assistant starter](/templates/assistant-starter/furniture-store/).\n\n1. **Q:** How do I check a sofa will fit through my door? **A:** Measure the door's width and height, the narrowest point of the hall or stairs, and any turn. Compare them with the packed size on the product page. Our sofas' legs [unscrew] and [the back cushions are loose].\n2. **Q:** Do you carry furniture upstairs? **A:** [Our two-person delivery carries to any room up to the [3rd] floor without a lift. Above that, tell us before you order.]\n3. **Q:** Do you assemble what you deliver? **A:** [Beds, wardrobes and dining tables are assembled in the room of your choice. Packaging is taken away.]\n4. **Q:** Can you take my old furniture away? **A:** [Yes, one item like for like, booked at checkout. It must be [dismantled and free of bedding].]\n5. **Q:** Can I order fabric swatches? **A:** Yes, up to [5] free swatches, posted within [3] working days from the swatch page.\n6. **Q:** Is it solid wood? **A:** The product page names the material of each part, for example [solid oak top, oak veneer on the legs].\n7. **Q:** Which pieces are on display in the showroom? **A:** The product page shows \"In the showroom\" with the address. Our showroom in [town] is open [hours].\n8. **Q:** Do chests of drawers come with a wall fixing? **A:** Yes, [every chest of drawers and wardrobe] comes with an anti-tip fixing kit and instructions. Fix it to the wall before use.\n\nThe last answer matters in the United States in particular: CPSC's business guidance on clothing storage units says the mandatory tip-over rule (16 CFR part 1261) applies to units manufactured after September 1, 2023 that are free-standing, at least 27 inches tall, weigh at least 30 pounds and have at least 3.2 cubic feet of enclosed storage, and that an anti-tip device meeting ASTM F3096 must be packaged with the product (CPSC, read 10 December 2026). Answer from what your own products ship with."
+    },
+    {
+      "h2": "How do you set up lead collection and the chat button?",
+      "md": "On **Assistants → (your assistant) → Features**:\n\n- **Suggested questions**: \"Will it fit through my door?\", \"Delivery and assembly\", \"Lead times\", \"Order swatches\".\n- **Lead collection**: turn on **Collect leads**, with **When it asks** set to **When the visitor shows interest**. Under **Fields a lead needs**, tick name, phone and postcode, created first as session variables. A shopper who asks for a custom size or a showroom appointment becomes a contact in your CRM with the chat linked, and a follow-up task due in 24 hours is created when the conversation showed interest.\n- **Chat hours**: **Always**. Furniture is browsed in the evening, when the showroom is closed.\n- **NPS Survey**: on, with categories such as Product information, Delivery, Showroom.\n\nThen **Publish → On your website** puts the chat button on every page. **Inside a page** is useful on a \"Delivery and assembly\" page, where the chat sits next to the service levels it explains."
+    },
+    {
+      "h2": "Which workflow turns a custom-size chat into a quote?",
+      "md": "Start from the template **Quote request from a chat** (Workflows → Templates → Use this template). It runs **On collected info updated**, once per chat, and checks whether the `intent` your assistant collects contains \"quote\". If it does, it creates a task to prepare the quote due in 2 hours, notifies the person who has it, and, when the shopper left an email, emails them that the quote is on its way.\n\nChanges for a furniture store before you turn it on:\n\n- Assign the task to your made-to-order or showroom sales lead instead of the account owner.\n- Add a session variable `piece_and_size` (Text, \"the product and the custom dimensions or fabric asked for\") and add it to the task's **Notes**, so the quote can be priced without reading the whole chat.\n- Rewrite the confirmation email to say when quotes for custom sizes are usually sent, for example within [2] working days, since the factory may need to confirm.\n\nOpen **Tests** and run it on a real chat first; a test runs the steps without writing anything."
+    },
+    {
+      "h2": "How should the sales team's callbacks on chat leads be scored?",
+      "md": "A chat lead for a made-to-order sofa usually ends with a phone call from a sales advisor, and that call decides the order. Score these calls in **Voice QA → Departments**: add a department such as \"Showroom sales\" with **Weighted Scoring**, open **Scoring → Rules**, and add a category \"Made-to-order callbacks\" with \"What it covers\" set to \"The store calls a shopper who asked about a made-to-order or custom piece\", scored **Only on calls it applies to**, with the rules in the table below as type **Outgoing**.\n\nAdd an **Outcome** \"Order placed\" (One of a few choices: Order placed, Swatches sent, Showroom visit booked, Not going ahead), with the first three counting as a success and reasons such as Lead time, Price, Size not possible. **Reports → Progress → Why calls were not Order placed** then shows whether lead times or prices lose more sales."
+    },
+    {
+      "h2": "Which numbers show the chatbot is working?",
+      "md": "- **What shoppers ask about**: intents on the assistant's **Analytics** page. A cluster of doorway questions about one sofa points to a product page that needs its packed size.\n- **Leads from the chat**: contacts created from chats in **CRM → Contacts**, and the follow-up tasks in **CRM → Tasks**.\n- **Quote speed**: tasks from Quote request from a chat still open after their 2-hour due time.\n- **Handed-over chats**: chats waiting in **Messages → Conversations** against sessions analysed on **Analytics**; read them weekly for answers you could load.\n- **Callback results**: the Order placed rate and its reasons in **Voice QA → Reports**."
+    },
+    {
+      "h2": "What does a day look like for a furniture store's chatbot?",
+      "md": "An illustration, not data from a real store. A furniture retailer with two showrooms and a two-person delivery team, a Sunday in October:\n\n- **19:00–23:30**: 36 chats while both showrooms are closed. 11 are doorway and stairs questions; the assistant compares the packed sizes with the shopper's measurements and offers a delivery-team check for 3 that are within 5 cm. 8 ask about lead times for upholstery. 6 ask about delivery dates and get them from the order system after giving an order number and postcode.\n- **21:40**: a shopper asks for the corner sofa 30 cm shorter. The chat hands over, lead collection saves her name, phone and postcode, and the quote workflow creates a task for the made-to-order lead, due Monday morning.\n- **Monday 09:00**: the team finds 4 handed-over chats in **Messages**: the custom size, a scratched table leg with photos, a delivery two days late and a finance question.\n- **Monday 11:00**: the sales advisor calls the custom-size lead, confirms the room size and access, explains the 10-week lead time, and books a showroom visit. Voice QA scores the call that afternoon."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for sales callbacks on made-to-order chat leads (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Picks up from the chat",
+        "Advisor mentions the piece and the size or fabric the shopper asked about in the chat",
+        "10"
+      ],
+      [
+        "Checks the room and the access",
+        "Advisor asks for the room size and the narrowest door, hall or stair turn on the way in",
+        "20"
+      ],
+      [
+        "States the lead time as a range",
+        "Advisor gives the lead time range for this fabric or finish and what can change it",
+        "20"
+      ],
+      [
+        "Explains deposit and cancellation terms",
+        "Before taking an order, advisor explains the deposit and the store's cancellation terms for made-to-order items",
+        "20"
+      ],
+      [
+        "Offers swatches or a showroom visit",
+        "Advisor offers fabric swatches or a visit to see the piece when the shopper is undecided",
+        "10"
+      ],
+      [
+        "Confirms the delivery service",
+        "Advisor confirms which room it goes to, assembly, and any old-furniture removal",
+        "10"
+      ],
+      [
+        "Agrees the next step",
+        "Call ends with a written quote, an order, swatches or a visit agreed, with a date",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot tell a shopper whether a sofa fits through their door?",
+      "a": "It compares the packed size and detachable parts from your dimension sheet with the measurements the shopper gives. When the margin is small or the stairs turn, it offers a check by your delivery team instead of a yes."
+    },
+    {
+      "q": "Where does the chat get delivery dates for orders already placed?",
+      "a": "From your own order or delivery system, through an assistant action that looks up the order by its number and postcode. Lead times before an order come from your product pages and dimension sheet."
+    },
+    {
+      "q": "Can shoppers send a photo of their hallway or stairs?",
+      "a": "Yes. Turn on Images under Visitors can send on the Features page. The photo stays in the chat, so your delivery planner sees it when the chat is handed over."
+    },
+    {
+      "q": "Who handles requests for custom sizes or fabrics?",
+      "a": "Your team. The handoff reasons pass them to a person in Messages, and the Quote request from a chat workflow creates a task for your made-to-order lead with the shopper's details."
+    },
+    {
+      "q": "Does the chat stay open when the showroom is closed?",
+      "a": "Set Chat hours to Always and it answers product, dimension and delivery questions at any hour; handed-over chats wait in Messages for the team's next shift."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/ecommerce/",
+    "/industries/ecommerce/website-chatbot/",
+    "/templates/assistant-starter/furniture-store/",
+    "/templates/workflow/quote-request-from-chat/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/templates/call-script/delivery-slot-confirmation/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/online-and-distance-selling-for-businesses",
+      "title": "Online and distance selling for businesses - GOV.UK",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.cpsc.gov/Business--Manufacturing/Business-Education/Business-Guidance/Clothing-Storage-Units",
+      "title": "Clothing Storage Units - CPSC.gov",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-documents.png",
+    "media/screens/assistant-action-edit.png",
+    "media/screens/messages-handover-website.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Learning Context Websites (crawled with sub-pages, kept in sync), Documents (Excel, CSV), Questions and answers, Add a question",
+    "FE locales/en/agents.json persona.*: Custom instructions",
+    "FE locales/en/agents-features.json scope.* (What it answers, Only what it has learned), attachments.* (Visitors can send, Images), questions.* (Suggested questions), leads.* (Collect leads, When it asks, When the visitor shows interest, Fields a lead needs from Session Variables), requests.contactLabel (Calls and contact requests: opens in Inbox, emailed to team), hours.* (Chat hours, Always), nps.*",
+    "FEAT; CLIN: chat widget interface in 24 languages, replies in the visitor's language",
+    "FE locales/en/agents-actions.json page.*, form.*: Actions, From a cURL command, Connect n8n, New action, Name (letters and underscores), When to use it, secret only in a header, Test; BRIEF 0: actions confirmed for chat channels",
+    "FE modules/agents/actions/ActionsPage.tsx: secrets as {{secrets.name}}",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, 'Connecting you to an operator…', assistant stops, chat waits in Messages, back after 20 minutes, When the assistant answers again",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created, conversation linked, follow-up task due in 24 hours on interest",
+    "FE locales/en/agents.json publish.*: Publish, On your website, Inside a page",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: On collected info updated once per chat, intent contains 'quote', task due in 2 hours to account owner, notify, email visitor if email collected",
+    "FE locales/en/agents-variables.json: session variable types Text",
+    "API templates stickyNotes: Tests run steps without writing anything",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*: Weighted, Only on calls it applies to, Outgoing rule type (voiceqa.json rulesEditor), Outcome One of a few choices, Counts as a success, reasons; voiceqa-reports.json missed.*: Why calls were not …",
+    "FEAT; screen assistant-analytics.png: Analytics intents, sessions analysed"
+  ],
+  "updated": "2026-12-10"
+}

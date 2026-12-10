@@ -1,0 +1,164 @@
+{
+  "set": "industries",
+  "slug": "mortgage-brokers/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Mortgage Brokers: Calls, Callbacks",
+  "description": "An AI receptionist for mortgage brokers: answers process and licence questions, never rates or approvals, transfers live calls and books weekend callbacks.",
+  "h1": "AI receptionist for mortgage brokers",
+  "target_phrase": "ai receptionist for mortgage brokers",
+  "answer": "An AI receptionist for a mortgage broker answers every call, day and night, in the caller's language: it explains how the brokerage works, which documents an application needs and how to check the firm's licence, puts the caller through to a broker during team hours, and otherwise takes a callback request that lands as a task in the CRM. It never quotes rates, judges eligibility or promises an approval.",
+  "takeaways": [
+    "Instructions for calls keep rates, eligibility and approval out of every phone answer.",
+    "Callers who ask about licensing get the firm's licence number and where to check it.",
+    "Transfer the call to your team during team hours; Also take callback requests covers the rest.",
+    "Number Routing gives realtor partners their own line and their own assistant.",
+    "Weekend house hunters reach the brokerage on Saturday and get a callback task for Monday morning."
+  ],
+  "sections": [
+    {
+      "h2": "Who calls a mortgage broker, and what do they ask?",
+      "md": "Brokers get four kinds of callers: people starting to look, borrowers with a file in progress, realtors and builders who need a date, and the occasional lender or settlement agent. Their questions on the phone:\n\n- \"What rates are you seeing for a 30-year fixed right now?\"\n- \"Can you pre-approve me today? We want to make an offer tonight.\"\n- \"I'm self-employed with two years of returns. Can you help me?\"\n- \"Do you charge me a fee, or does the lender pay you?\"\n- \"Are you licensed in [state]? What's your NMLS number?\"\n- \"Somebody called saying they're from your office and asked for my bank login. Was that you?\"\n- \"Where's my application? The lender hasn't called me.\"\n- \"This is [name] from [realty]. Has the Garcia file cleared to close?\"\n- \"I sent my pay stubs on Monday. Did you get them?\"\n- \"Can I speak to [broker]?\"\n- \"What documents should I have ready for the first meeting?\"\n- \"How long does it take from application to closing?\"\n\nMany come in the evening and at weekends, when buyers are viewing homes. A receptionist that answers then, says what it can and books the rest, keeps those buyers from calling the next broker on the list."
+    },
+    {
+      "h2": "What may the assistant say, and what must wait for a broker?",
+      "md": "**It answers**: how the brokerage works, the lenders and loan types you arrange in general terms, the documents a first meeting needs, your office hours, how a broker is paid at your firm in the words you approve, where to check your licence, and what happens after an application in general.\n\n**It never answers**: what rate the caller would get, whether they would qualify or be approved, how much they could borrow, which loan is right for them, or anything about a specific file's status before identity is confirmed by a person. It never asks for a Social Security number, account numbers or passwords.\n\nWrite this into **Voice → Call settings → Instructions for calls**, which is used instead of the Persona instructions on calls:\n\n> You answer phone calls for [Brokerage], a mortgage broker licensed in [states]. Never quote or estimate an interest rate, a payment, an amount someone can borrow, or their chance of approval; say a licensed loan officer covers that and offer a call. Never ask for Social Security numbers, account numbers or passwords, and tell callers we never ask for them by phone. For a question about an existing file, take the caller's name, number and the property address and offer a callback from the processor. If the caller says they were contacted by someone claiming to be us, give our main number [number] and take a callback request marked urgent.\n\nSet **Longest call** so a forgotten line does not stay open."
+    },
+    {
+      "h2": "How should licence and identity questions be answered?",
+      "md": "Licence questions are common and easy to answer well. In the US, the CFPB explains that the Nationwide Mortgage Licensing System & Registry (NMLS) maintains a free service where consumers can check whether a company or professional is authorised to conduct business in their state, and that disciplinary orders can usually be checked with the state regulator (CFPB, read 10 December 2026). Add a Question and answer with your company NMLS ID and each loan officer's ID, and point callers to the NMLS lookup.\n\nIn the UK, the FCA describes the Financial Services Register as the official public record of firms and individuals, and warns about clone firms that copy a genuine authorised firm's details; it advises checking that the contact details you were given match those on its Firm Checker (FCA, read 10 December 2026). An assistant that gives your register number and tells callers to compare the phone number on the register helps them spot a clone. Check the rules for your own country."
+    },
+    {
+      "h2": "How is the Voice page set up for a brokerage?",
+      "md": "Open **Assistants → (your assistant) → Voice** and turn on **Answer voice calls**. Then:\n\n- **Phone numbers**: assign your main number in **Telephony**, over Twilio or your own SIP trunk. Under **Telephony → Number Routing**, send a second number, the one you give realtors and builders, to a separate partner assistant whose instructions focus on file status callbacks.\n- **Greeting**: \"Thanks for calling [Brokerage]. I'm the virtual receptionist. I can answer questions about how we work or get a loan officer to call you.\" Turn on **Greet returning callers by name**, which works when the caller's number is saved in Contacts.\n- **Languages**: add the languages your borrowers speak; it answers in the language the caller speaks.\n- **Answering hours**: **Always**, so evening and weekend callers are answered.\n- **Transfer to a person**: **Transfer the call to your team** with your team number, When: **Only during team hours**, and turn on **Also take callback requests**, so outside team hours the assistant takes the caller's request and number as a task in your CRM.\n\nUse **Test the voice** to hear the greeting before calls go live."
+    },
+    {
+      "h2": "Which questions and answers should be loaded?",
+      "md": "Add these under **Learning Context → Questions and answers**. Replace each [bracket]. The [mortgage broker assistant starter](/templates/assistant-starter/mortgage-broker/) has a set for the website chat.\n\n1. **Q:** What's your NMLS number? **A:** Our company NMLS ID is [number]. You can look it up on the NMLS consumer lookup, and each loan officer has their own ID, which I can give you.\n2. **Q:** Can I get a rate over the phone? **A:** A loan officer gives rate information once they know your situation. I can have one call you [today / next business morning].\n3. **Q:** Can you pre-approve me tonight? **A:** A pre-approval needs a loan officer to review your details and documents. I can book the earliest callback and tell you what to have ready.\n4. **Q:** What should I have ready for the first call? **A:** [Two recent pay stubs, two years of W-2s or tax returns, two months of bank statements, and photo ID.] Don't send them by phone; your loan officer sends you an upload link.\n5. **Q:** Do you work with self-employed borrowers? **A:** [Yes.] A loan officer will ask about your returns and business income on the callback.\n6. **Q:** Did your office call me asking for my bank login? **A:** We never ask for passwords or account logins by phone. Please call us back on [main number] and I'll have someone call you urgently.\n7. **Q:** How long does it take to close? **A:** [Often 30 to 45 days from application], depending on the lender, the appraisal and how quickly documents arrive. Your loan officer gives you a timeline for your file.\n8. **Q:** Where's my application? **A:** I'll take your name, number and property address and the processor will call you back with an update."
+    },
+    {
+      "h2": "How should the team's callbacks be scored?",
+      "md": "A callback task is only as good as the call that follows it. Score those calls in **Voice QA → Departments → Add Department** \"Callbacks\", **Weighted Scoring**, using the rules in the table, in a category whose What it covers is \"a loan officer calling back someone who left a request with the receptionist\", type **Outgoing**. Set an **Outcome** \"Application started or meeting booked\" (Yes or No) with reasons such as Called too late, Already working with another lender, Only wanted a rate."
+    },
+    {
+      "h2": "What happens to a callback request?",
+      "md": "Each request becomes a callback task in **CRM → Tasks**, in the first column of the default board. The title reads \"Callback request:\" followed by the borrower's name and number, and the description gives the phone, the name and, after \"Request:\", what they need. To make sure no request waits unseen, and a weekend one is first on Monday's list, add a sweep in **Workflows → Yours → New workflow**:\n\n```text\nWHEN  On a schedule\n      Times: 09:00, 10:30, 12:00, 13:30, 15:00, 16:30, 18:00\n      Days:  Monday … Saturday\n1. Find records  \"Borrower callbacks waiting\"   (step id: find_callbacks)\n     Find: Tasks\n     Where: Title   contains   Callback request\n            Status  is         Todo\n   ├─ Found records → For each\n   │      List to loop over: Matching tasks     Call each item: task\n   │      Notify  Tell: loan officer on duty\n   │              Subject:      {{item.title}}\n   │              What it says: {{item.description}}\n   │              Links to:     A task — current item › Task ID\n   └─ No matches → nothing\n```\n\nThe Title rule limits it to requests from the phone line: tasks the team writes for itself, such as chasing a missing pay stub, never reach the loan officer this way. A request that is still in the first column comes back at the next run, so a borrower's call stays in front of the officer on duty until a broker moves it to In Progress. Monday's 09:00 run therefore opens with everything taken since Saturday evening. Times follow the workflow's own time zone, set under **More → Settings**, and a run missed by more than five minutes is skipped. Press **Run test** in **Tests** to see who would be told about which requests, without anyone being notified.\n\nWhen the callback is recorded, the template **Call summary on the contact** writes a short summary on the borrower's contact and makes a new task when a date was promised."
+    },
+    {
+      "h2": "Which numbers show the receptionist is working?",
+      "md": "- **Calls answered and what they were about**: sessions and intents on the assistant's **Analytics** page.\n- **Callback requests**: tasks created per week in **CRM → Tasks**, and how many were completed the same or next business day.\n- **Transfers**: how many calls were put through during team hours.\n- **Callback quality**: the Callbacks department's average score and **Why calls were not** reasons in **Voice QA → Reports → Progress**.\n- **Sources**: deals created from callbacks with the lead source Phone, on the **CRM → Dashboard**."
+    },
+    {
+      "h2": "What does a Saturday look like? An example",
+      "md": "An illustration, not data from a real business:\n\n- **10:05**: a couple viewing homes calls to ask whether they can be pre-approved before an open house at 2 pm. The assistant explains a loan officer must review their details, tells them what to have ready, and takes a callback request marked today.\n- **10:30**: the sweep puts the request in front of the on-duty loan officer, who calls at 11.\n- **13:40**: a caller asks for the firm's NMLS ID; the assistant gives it and explains where to look it up.\n- **16:15**: a realtor calls the partner number about a closing date; the partner assistant takes a callback request for the processor on Monday.\n- **19:30**: a caller asks what rates are like. The assistant offers a callback, which the caller accepts for Monday 9:00."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for loan officers' callbacks after the receptionist took a request",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "References the request",
+        "Loan officer mentions what the caller asked the receptionist about",
+        "15"
+      ],
+      [
+        "Introduces self with licence details",
+        "Gives own name, the firm and their licence number or offers it",
+        "10"
+      ],
+      [
+        "Asks before advising",
+        "Asks purpose, timeline, income type and property before discussing loan options",
+        "20"
+      ],
+      [
+        "Gives rate information responsibly",
+        "Any rate mentioned is described as depending on the application and current pricing, with no promise",
+        "20"
+      ],
+      [
+        "Promises no approval",
+        "Does not say or suggest the caller will qualify before an application is reviewed",
+        "15"
+      ],
+      [
+        "Agrees the next step",
+        "Books the application, a meeting or a document list with a date",
+        "15"
+      ],
+      [
+        "Recaps by email",
+        "Says a summary and the document list will follow by email",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will the AI receptionist tell callers today's rates?",
+      "a": "No. The instructions for calls tell it never to quote or estimate a rate, a payment or an approval. It offers a callback from a loan officer instead."
+    },
+    {
+      "q": "Can realtors get file updates from it?",
+      "a": "Give partners their own number, routed to a partner assistant, which takes a callback request for the processor. File details are given by a person after checking who is calling."
+    },
+    {
+      "q": "What happens when a caller asks for a broker by name?",
+      "a": "During team hours the call is transferred to your team number. Outside team hours the assistant takes the request and number as a callback task in the CRM."
+    },
+    {
+      "q": "Can it speak Spanish with borrowers?",
+      "a": "Yes. Add the languages on the Voice page; it answers in the language the caller speaks."
+    },
+    {
+      "q": "Does it collect Social Security numbers or bank details?",
+      "a": "No. The instructions tell it never to ask for them and to tell callers your firm does not request them by phone."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/industries/mortgage-brokers/crm/",
+    "/industries/mortgage-brokers/call-scoring/",
+    "/templates/assistant-starter/mortgage-broker/",
+    "/industries/real-estate/ai-receptionist/",
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/blog/twilio-ai-voice-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/is-there-any-way-i-can-check-to-see-if-the-company-or-person-i-contact-is-permitted-to-make-or-broker-mortgage-loans-en-133/",
+      "title": "Is there any way I can check to see if the company or person I contact is permitted to make or broker mortgage loans? - CFPB",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.fca.org.uk/consumers/how-check-firm-individual-authorised",
+      "title": "How to check a firm or individual is authorised - Financial Conduct Authority",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/assistant-analytics.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json page.enableLabel Answer voice calls; numbers.description (assigned in Telephony); sound.greetingLabel, sound.personalizedLabel/Hint (number saved in Contacts), sound.languagesHint",
+    "FE locales/en/agents-voice.json answering.always; handoff.transfer.*, handoff.teamNumber, handoff.when.team, handoff.callback.hintTeamHours (task in CRM)",
+    "FE locales/en/agents-voice.json callSettings.instructionsLabel/Hint (instead of Persona instructions on calls), callSettings.longestLabel/Hint; playground.title Test the voice",
+    "FE locales/en/telephony.json routing.*: Number Routing, each number to the assistant you choose; BRIEF section 0: Twilio or your own SIP trunk",
+    "FE locales/en/agents-context.json faq.*: Questions and answers",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*",
+    "API apps/backoffice-api/src/modules/voice/voice.service.ts:1831-1880 createCallbackTask: title 'Callback request: <caller name> (<phone>)' or 'Callback request (<phone>)', description with Phone, Name and Request:, on the default task board in its first column; API apps/backoffice-api/src/modules/crm/task-status/task-status.service.ts:7-11 (default columns Todo, In Progress, Done)",
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:645-647 (a scheduled run starts with nothing but the organization); FE locales/en/workflows-elements.json triggers.schedule.*, FE workflows-help.json manual.triggers.schedule.* (On a schedule: Times, Days, the workflow's own time zone, a slot missed by more than five minutes is skipped)",
+    "API prisma/schema.prisma model Task (@wf expose Title, Description, Deadline, Priority, Board, Status); API apps/backoffice-api/src/modules/workflow/workflow-crm.service.ts:1333-1337 (task status/board/assignee), :1410-1420 (named by name, case-insensitive), :1553-1595 (text columns: contains, case-insensitive); engine/context.ts CrmListFilter (every rule must hold); FE workflows-elements.json findMany.* (Find records: Find, Tasks, Where; never archived, at most 500)",
+    "FE locales/en/workflows-elements.json forEach.* (List to loop over, Call each item), notify.* (Tell, Subject, What it says, Links to); API apps/backoffice-api/src/modules/workflow/workflow-engine.service.ts:998-1020 (inside a loop over tasks the item is the task: {{item.title}}, {{item.description}}, Task ID); API engine/handlers/notify.handler.ts:1-23",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs the workflow without sending or notifying anything)",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts",
+    "FEAT; screen assistant-analytics.png: sessions, intents; voiceqa-reports.json missed.*"
+  ],
+  "updated": "2026-12-10"
+}

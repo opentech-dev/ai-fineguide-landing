@@ -1,0 +1,150 @@
+{
+  "set": "industries",
+  "slug": "florists/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Florists: Phone Orders on Peak Days",
+  "description": "An AI receptionist for florists: answers the shop phone while designers work, takes order requests with the card message read back, passes urgent calls on.",
+  "h1": "AI receptionist for florists",
+  "target_phrase": "ai receptionist for florists",
+  "answer": "An AI receptionist for a florist picks up the shop phone while the designers are at the bench. It answers opening hours, delivery areas, cut-offs and prices, takes order requests with the recipient, address, date and card message read back, and leaves each as a callback task for the team to confirm. Funeral directors, complaints and callers who ask for a person are put through during shop hours.",
+  "takeaways": [
+    "The phone is answered on the busiest mornings of the year, in the caller's language.",
+    "Order requests arrive as callback tasks with every detail, including the card message.",
+    "Card numbers are never taken by the assistant; your team confirms and takes payment.",
+    "Staff phone-order calls are scored, and low scores become coaching tasks."
+  ],
+  "sections": [
+    {
+      "h2": "Who rings a florist, and what do they ask?",
+      "md": "The phone still matters to a flower shop. Older customers order by phone, funeral directors ring through orders for the families they serve, and offices call about their weekly arrangements. The calls on a normal Tuesday:\n\n- \"Are you open until six today?\"\n- \"I'd like to send flowers to my sister in [town]. Do you go that far?\"\n- \"What's the latest I can order for delivery today?\"\n- \"Funeral director here. Mrs Allen's family would like a casket spray in white for Friday at ten.\"\n- \"Can you deliver to the maternity ward at [hospital]?\"\n- \"Someone sent me beautiful flowers but the card has no name. Who are they from?\"\n- \"I ordered a bouquet for my wife yesterday. Did it arrive?\"\n- \"Can I collect an order at lunchtime instead?\"\n- \"Our weekly reception arrangement didn't come this morning.\"\n- \"Do you take card payment over the phone?\"\n- \"How much would a hand-tied bouquet with roses be?\"\n- \"Can I add chocolates or a balloon?\"\n\nOn Valentine's Day the phone rings every minute from 7:30, and each unanswered call is an order that goes to the next shop on the map. A designer who stops to answer is not making bouquets. A voice assistant takes the calls that have a written answer and turns the rest into a tidy list."
+    },
+    {
+      "h2": "How is the shop phone set up?",
+      "md": "Connect the shop number through Twilio or your own SIP trunk, then under **Telephony → Number Routing** send it to the florist assistant. On the assistant's **Voice** page:\n\n- Turn on **Answer voice calls**. Choose a **Voice** and write a **Greeting**: \"[Shop name], good morning! I can help with orders, delivery and opening hours.\"\n- **Answering hours**: **Always**, or **On a schedule** with **Outside these hours** set to **Play a message, then take a callback request**: \"We're closed now. Our same-day cut-off is [13:00]. Leave your name, number and what you'd like, and we'll call you from [8:00].\"\n- **Transfer to a person**: **Transfer the call to your team**, with the shop's mobile or the owner's phone as **Team number**, **When** set to **Only during team hours**, and **Also take callback requests** on. Outside team hours the assistant takes the caller's request and number as a task in your CRM.\n- Turn on **Greet returning callers by name**: a regular customer whose number is saved in **Contacts** is welcomed by name, which florists' regulars notice."
+    },
+    {
+      "h2": "How does the assistant take a phone order?",
+      "md": "It takes an order request; your team confirms it. Write this in **Instructions for calls** (used instead of the Persona instructions on calls):\n\n> When a caller wants to order, collect: the recipient's name, the full delivery address and the recipient's phone, the delivery date, the occasion, the budget, any colours or flowers they like, and the card message. Spell back the recipient's name and read the card message back word for word. Never take card numbers or payment details. Never promise a delivery time: say a florist will call back within [30 minutes] during shop hours to confirm the order, the delivery window and payment. Then take a callback request.\n\nEach request becomes a task on your default board titled \"Callback request\" with the caller's name, number and a summary of the order, so the designer who picks it up has everything on one card. Set **Longest call** generously on peak days: callers dictating a card message to their mother take their time."
+    },
+    {
+      "h2": "Why not promise a delivery time on the phone?",
+      "md": "Because a promise made on a recorded line is a promise you have to keep. In the United States, the FTC's business guide to its Mail, Internet, or Telephone Order Merchandise Rule says the rule applies to most goods a customer orders by mail, telephone, fax or online; a seller must have a reasonable basis for stating or implying that it can ship within a certain time, and if it cannot ship on time it must seek the customer's consent to the delay or cancel and promptly refund the order (FTC, read 10 December 2026). Check how this and similar rules apply to your shop's deliveries where you trade.\n\nIn practice: the assistant gives only the delivery windows you publish (\"morning, 9 to 1\"), the team confirms each order on the callback, and a van running late on a peak day calls the customer, not the other way round."
+    },
+    {
+      "h2": "Which calls go straight to a person?",
+      "md": "Add these to **Instructions for calls** as well, so the assistant transfers the call during team hours and takes a callback request outside them:\n\n- A funeral director placing an order, or anyone ordering flowers for a funeral in the next three days.\n- A complaint about flowers already delivered, or a corporate arrangement that did not arrive.\n- A recipient asking who sent anonymous flowers: the assistant never says who sent them, and a person decides what to share.\n- A change to an order that is already out for delivery.\n- Any caller who asks for a person.\n\nThe assistant also answers in the language the caller speaks, which helps with customers sending flowers from abroad to relatives in your town."
+    },
+    {
+      "h2": "Which questions and answers should the phone assistant know?",
+      "md": "Add these under **Learning Context → Questions and answers**, and upload your price guide under **Documents**. Replace the [brackets].\n\n1. **Q:** Can you deliver to a hospital? **A:** [Yes, to the main reception of [hospitals].] Some wards don't accept flowers, so please check with the ward first. [Intensive care units never accept them.]\n2. **Q:** Can you deliver to a funeral home or church? **A:** Yes. Give us the funeral home, the date and the time of the service; we deliver [at least an hour] before it starts.\n3. **Q:** Who sent my flowers? **A:** If the sender asked for the card to be anonymous, we keep it that way. I can pass a thank-you message to the florist, who will ask the sender whether they want to be named.\n4. **Q:** Can I collect instead of delivery? **A:** [Yes, from [time] on the day you choose. Collection is free.]\n5. **Q:** Can I add a gift? **A:** [Yes: chocolates, a candle or a vase, from [amount]. The florist will mention them when they call back.]\n6. **Q:** Do you take payment over the phone? **A:** Our florist takes payment when they call back to confirm your order, [by card over the phone or by a payment link by text or email].\n7. **Q:** Do you do weekly flowers for offices? **A:** [Yes, from [amount] a week, delivered on [Monday] mornings. The owner will call you to discuss.]\n\nFor messages rather than calls, see the [florist WhatsApp assistant](/industries/florists/whatsapp-assistant/)."
+    },
+    {
+      "h2": "How are the team's phone-order calls scored?",
+      "md": "Most florists take some orders themselves on the shop mobile. With the Android recorder, those calls reach Voice QA. Create a department \"Shop\" under **Voice QA → Departments → Add Department** with **Weighted Scoring**, and a category \"Phone orders\" with **What it covers**: \"A customer orders flowers or changes an order by phone\", scored **Only on calls it applies to**, with the rules in the table, type **Incoming**. A rule that does not apply is left out of the score, never counted as zero.\n\nThen use the template **Coaching after a low-scoring call** (Workflows → Templates → Use this template). When a call scores under 60, or fails the rule named in it, it makes a task to review the call with the staff member, due in 2 days, with the evaluation's conclusion, and tells the person who has the task. Change the rule name from \"Greeting\" to \"Reads back the card message\": a misspelt card is the mistake customers remember."
+    },
+    {
+      "h2": "Which numbers show the phone is covered?",
+      "md": "- **Callback tasks** created per day on **CRM → Tasks**, and how many are still open at noon on a peak day.\n- **Intents** on the assistant's **Analytics** page: orders, delivery areas, opening hours, order status.\n- **Satisfaction** and **sentiment** on the same Analytics page, week by week, especially after peak days.\n- **Average score** for Phone orders in Voice QA, per staff member on **Insights → Staff**.\n- **Rule results** for \"Reads back the card message\": the one rule worth watching every week."
+    },
+    {
+      "h2": "What does Valentine's Day look like on the phone? An example",
+      "md": "An illustration, not a real shop's data. A florist with three designers and two vans:\n\n- **7:30 to 10:00**: 64 calls. The assistant answers 30 about cut-offs, delivery areas and prices, and takes 27 order requests, each read back and left as a callback task. Seven callers ask for a person; four are put through, three leave a callback request while the team is on other calls.\n- **8:15**: a funeral director rings with an order for Friday. The assistant puts the call through to the owner at once.\n- **10:00 to 12:00**: two staff work through the callback tasks, confirming orders and taking payment. The Android recorder sends their calls to Voice QA.\n- **Evening**: one call failed \"Reads back the card message\"; the coaching workflow makes a review task for the owner, due Thursday."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for staff phone-order calls (Incoming, scored only on calls they apply to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Takes the full address",
+        "Staff member takes the recipient's name, full address and phone, and spells back the name",
+        "20"
+      ],
+      [
+        "Confirms the delivery date and window",
+        "Staff member states the delivery date and the published window, without promising an exact time",
+        "15"
+      ],
+      [
+        "Reads back the card message",
+        "Staff member reads the card message back word for word and confirms how it is signed",
+        "20"
+      ],
+      [
+        "Explains substitutions",
+        "Staff member says what happens if a flower is not available on the day",
+        "10"
+      ],
+      [
+        "States the total",
+        "Staff member states the total including delivery before taking payment",
+        "20"
+      ],
+      [
+        "Follows the payment procedure",
+        "Staff member takes payment only through the shop's payment process and confirms how the receipt is sent",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Does the assistant take card payments on the call?",
+      "a": "No. It takes the order details and a callback request; your team calls back to confirm the order and take payment through your own process."
+    },
+    {
+      "q": "Can it put a funeral director straight through to us?",
+      "a": "Yes, during your team hours. Outside them it takes the order as a callback request with the service date and time."
+    },
+    {
+      "q": "Which phone numbers can we use?",
+      "a": "Numbers connected through Twilio or your own SIP trunk. Telephony → Number Routing sends each number to the assistant you choose."
+    },
+    {
+      "q": "Will regular customers be greeted by name?",
+      "a": "Yes, with Greet returning callers by name turned on, when their number is saved in your Contacts."
+    },
+    {
+      "q": "Can it tell a caller whether yesterday's order was delivered?",
+      "a": "On the phone it takes a callback request so the team can check. On chat channels, an assistant action can look the order up in your shop system."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/industries/florists/whatsapp-assistant/",
+    "/blog/twilio-ai-voice-agent/",
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/templates/assistant-starter/florist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule",
+      "title": "Business Guide to the FTC's Mail, Internet, or Telephone Order Merchandise Rule - Federal Trade Commission",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/crm-tasks-board.png",
+    "media/screens/voiceqa-call-evaluation.png"
+  ],
+  "facts_from_code": [
+    "FEAT; FE locales/en/telephony.json routing.*: Twilio or SIP, Telephony → Number Routing",
+    "FE locales/en/agents-voice.json page.enableLabel Answer voice calls; sound.* Voice, Greeting, Greet returning callers by name (number saved in Contacts), answers in the language the caller speaks",
+    "FE locales/en/agents-voice.json answering.* (Always / On a schedule; Play a message, then take a callback request)",
+    "FE locales/en/agents-voice.json handoff.* (Transfer the call to your team, Team number, Only during team hours, Also take callback requests: outside team hours a task in your CRM)",
+    "FE locales/en/agents-voice.json callSettings.* (Instructions for calls instead of Persona, Longest call)",
+    "API apps/backoffice-api/src/modules/voice/voice.service.ts createCallbackTask: 'Callback request' task on default board with phone, name, request summary",
+    "BRIEF 0: on phone calls the outcome is a callback request/task; actions confirmed for chat channels",
+    "FE locales/en/agents-context.json: Questions and answers, Documents",
+    "FE locales/en/voiceqa-departments.json rules.*, category.* (What it covers, Only on calls it applies to), Add Department Weighted Scoring; BRIEF 0 call source Android recorder",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score < 60 or failed 'Greeting' rule, review task due in 2 days with conclusion, notify",
+    "FEAT: Analytics intents, sentiment; FE locales/en/voiceqa-departments.json nav.* Insights (Rule results, Staff)"
+  ],
+  "updated": "2026-12-10"
+}

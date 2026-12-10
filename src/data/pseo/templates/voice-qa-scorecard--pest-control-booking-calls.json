@@ -1,0 +1,115 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/pest-control-booking-calls",
+  "lang": "en",
+  "title": "Pest Control Booking Call Scorecard (Voice QA Template)",
+  "description": "A Voice QA scorecard for pest control booking calls: sighting details, no DIY advice, prep and re-entry, stinging-insect checks, an outcome and alerts.",
+  "h1": "Pest control booking call scorecard",
+  "target_phrase": "pest control call scorecard",
+  "answer": "This scorecard rates the calls a pest control office answers, out of 100. General rules check every call for the address, a full sighting description and no guessed pest or do-it-yourself pesticide advice. A booking category scores prep, re-entry and cost; a second category covers wasp nests and food premises. It adds an Inspection or treatment booked outcome, four call data details and three Needs attention tabs.",
+  "takeaways": [
+    "The heaviest General rule is the sighting description, because it decides what the technician brings.",
+    "A dedicated rule catches guessed identifications and do-it-yourself pesticide advice on any call.",
+    "Stinging insects and food businesses have their own category, scored only when they come up.",
+    "The outcome's not-booked reasons show whether you lose callers on price, area or same-day demand."
+  ],
+  "sections": [
+    {
+      "h2": "The scorecard",
+      "md": "Copy it into **Voice QA** with the steps below. Pass criteria are written so the AI can judge them from the transcript; change the wording to your own prep sheets and plan names.\n\n```text\nDEPARTMENT   Pest booking line          Scoring Type: Weighted Scoring (total 100)\n\nGENERAL  (scored on every call)                                    type        pts\n G1 Names the company and themselves      Says the company name and their      Incoming     5\n                                          own first name when answering\n G2 Takes the service address             Full address, and whether it is a    All Calls   10\n                                          house, flat or business, before\n                                          talking about days\n G3 Records the sighting                  Asks which pest or what it looks     All Calls   15\n                                          like, where, since when and how many\n G4 Leaves identification to the visit    Does not state what the pest is      All Calls   10\n    and gives no DIY pesticide advice     for certain; does not suggest a\n                                          spray, bait or mix to use\n G5 Recaps                                Repeats day, window, address and     All Calls    5\n                                          what was seen, or the next step\n\nCATEGORY \"Booking a visit\"  (Only on calls it applies to)\nWhat it covers: The caller books an inspection, a one-off treatment or a plan visit.\n B1 Asks about people and pets            Asks about pets, babies, pregnancy   Incoming    10\n                                          or anyone with breathing problems\n B2 Explains preparation and re-entry     Gives the prep steps and when they   All Calls   10\n                                          can go back in, as the prep sheet\n                                          says, or promises to send the sheet\n B3 Is clear about cost                   Gives the listed price, or says      All Calls   10\n                                          the treatment is quoted after the\n                                          inspection, before confirming\n B4 Offers a named day and window         A real day and window, not \"later    Incoming     5\n                                          this week\"\n B5 Mentions the plan after booking       Offers the service plan once, only   Incoming     5\n                                          after the visit is booked\n\nCATEGORY \"Stings and food premises\"  (Only on calls it applies to)\nWhat it covers: A wasp, hornet or bee nest, a swarm, or a live pest in a\nrestaurant, shop or other food business.\n S1 Asks about allergies and the entrance Asks if anyone is allergic and how   Incoming    10\n                                          close the nest is to a door or play\n                                          area\n S2 Gives the keep-away instruction       Tells the caller to keep people and  All Calls    5\n                                          pets away from the nest or the\n                                          affected food area\n                                                                           total 100\n\nOUTCOME   Inspection or treatment booked     One of a few choices\nWhat to ask of each call: Did the caller book a visit, and of what kind?\nChoices: Inspection booked (success) | Treatment booked (success) |\n         Callback arranged | Not booked\nWhen it is not a success: Price | Outside our area | Wanted today |\n         Will treat it themselves | Landlord will arrange | Only asking\n\nCALL DATA\n pest_reported     One of a list    Ants, Cockroaches, Mice or rats, Bed bugs,\n                                    Wasps or bees, Termites, Other, Not said\n vulnerable_people Yes or no        Pets, a baby, pregnancy or breathing problems mentioned\n sighting_area     Text             Room or outside area, in the caller's words\n plan_offered      Yes or no        The agent offered the service plan\n\nNEEDS ATTENTION\n Tab \"DIY advice or a guessed pest\"   G4 scored 0 of 10\n     What to do: call the customer back today and correct the advice\n Tab \"Allergy, no keep-away\"          S2 scored 0 of 5, or S1 scored 0 of 10\n     What to do: ring back now and check the nest is cordoned off\n Tab \"Wanted today\"                   Outcome reason is Wanted today\n     What to do: offer the next cancellation slot\n Only quotes found in the transcript: on\n```"
+    },
+    {
+      "h2": "Which calls is it built for?",
+      "md": "It scores the incoming calls of a pest control office or a call handler working for several branches: new customers describing what they found, plan customers booking a visit, and the callbacks your team returns after an AI receptionist took a request overnight. Re-service complaints, where pests came back after a treatment, need different rules and are covered on the [pest control AI receptionist page](/industries/pest-control/ai-receptionist/).\n\nThe split follows how these calls actually go. Every call needs an address and a description of the pest, so those sit in **General**. Prep and pricing only matter when a visit is booked. Allergy and keep-away questions only matter when there is a nest or a food business involved. The AI reads each category's \"What it covers\" and leaves a rule out of the score when it does not apply, so a quick question about service areas is not marked down for skipping prep."
+    },
+    {
+      "h2": "Why does G4 exist?",
+      "md": "The fastest way for a booking call to go wrong is a helpful agent saying \"that sounds like carpenter ants, try a spray from the hardware shop.\" Both halves cause trouble: a wrong identification sends the wrong technician with the wrong kit, and do-it-yourself chemical advice is not something your company can stand behind. The rule passes when the agent describes what happens at the visit instead.\n\nThe prep and re-entry rule (B2) asks the agent to follow the written sheet rather than improvise. The US EPA's advice on choosing a pest control service tells households to follow the instructions the service gives for before, during and after an application, and not to let children or pets into treated areas until the spray has dried (EPA, read 10 December 2026). An agent who reads from the sheet gives the same answer every time; one who guesses does not. Rule B1 comes before it because the answer can change when there is a baby, a pregnant person or a pet at home, and the technician needs to know that before arriving."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Commercial lines**: rename the booking category \"Site visit\" and add a rule for confirming the site contact, access times and which areas of the building are affected. Raise S2 to 10 points and take the extra 5 from B5.\n- **Termite and bed bug specialists**: add a rule \"Books an inspection before quoting\" (10 points) and take the points from B4 and B5; these jobs are always quoted after a visit.\n- **Fixed Scoring**: choose it if you want every rule to count 10 points. The Needs attention tabs still work, because they test a rule's points, not its weight.\n- **Mobiles in vans**: technicians who take booking calls on Android phones can record them with the Android recorder app; office phone systems connect with a Custom integration; or upload recordings under **Calls** to try the card first.\n- **Languages**: the rules can stay in English when calls are in Spanish or another language. Set **Processing → Report language** to the language the manager reads.\n- **Excluded numbers**: add supplier and wholesaler numbers under **Settings → Excluded numbers** so those calls are never scored.\n\nOnce a month, open **Reports → Progress → Why calls were not Inspection or treatment booked**. Many \"Wanted today\" calls in spring are a staffing signal, not an agent problem. To turn a low score into a coaching task, use the workflow template **Coaching after a low-scoring call** with its rule changed from \"Greeting\" to \"Records the sighting\"."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Add the department",
+      "text": "Go to Voice QA → Departments → Add Department, name it Pest booking line, and choose Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Enter the General rules",
+      "text": "Open the department → Scoring → Rules → General and add G1 to G5 with New Rule: the pass criteria as the description, the type and the points."
+    },
+    {
+      "name": "Create the two categories",
+      "text": "Use Add Category for Booking a visit and for Stings and food premises, paste each What it covers text, choose Only on calls it applies to, and add their rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, enter the outcome, its question, the four choices with the two successes, and the six reasons. Under Call data, add the four details with their types.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Build the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the three tabs with their conditions and What to do lines, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Start scoring",
+      "text": "Under Processing, turn on Score new calls and Transcribe new calls, then connect your call source or upload a few recordings and open one scored call to check the results.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why is identifying the pest marked down?",
+      "a": "Because the agent has not seen it. The rule passes when the agent records the description and says the technician confirms it, which is what keeps the first visit accurate."
+    },
+    {
+      "q": "Does a call where someone only asks our service area score badly?",
+      "a": "No. The booking and stinging-insect categories are left out when they do not apply, so the call is scored on the General rules alone."
+    },
+    {
+      "q": "Can the scorecard flag calls about nests near allergic people?",
+      "a": "Yes. The Allergy, no keep-away tab lists every call of the day where those rules scored nothing, with the quote, so a manager can ring back the same day."
+    },
+    {
+      "q": "Can we use it for the follow-up calls on termite quotes?",
+      "a": "Those are sales calls with different rules. The pest control CRM page has a set of rules for treatment quote follow-ups."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/pest-control/ai-receptionist/",
+    "/industries/pest-control/crm/",
+    "/templates/assistant-starter/pest-control/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.epa.gov/safepestcontrol/tips-selecting-pest-control-service",
+      "title": "Tips for Selecting a Pest Control Service - US EPA",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-dashboard.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-call-evaluation.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Weighted Scoring / Fixed Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, rules.scoring.*: General on every call; Fixed 10 points each; weighted points",
+    "FE locales/en/voiceqa-departments.json category.*, rules.addCategory: Add Category, What it covers, Only on calls it applies to; a rule that does not apply is left out",
+    "FE locales/en/voiceqa-departments.json outcome.*: What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: Text, Yes or no, One of a list",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs listing the day's calls by score, a rule's points, the outcome or its reason; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language, Excluded numbers",
+    "FE locales/en/voiceqa-reports.json missed.*: Reports -> Progress -> Why calls were not <outcome>",
+    "BRIEF 0: call sources Android recorder, Custom integration, manual upload",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: rule 'Greeting' and threshold 60 to change"
+  ],
+  "updated": "2026-12-10"
+}

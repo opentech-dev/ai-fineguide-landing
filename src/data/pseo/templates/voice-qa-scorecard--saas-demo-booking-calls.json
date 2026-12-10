@@ -1,0 +1,114 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/saas-demo-booking-calls",
+  "lang": "en",
+  "title": "SaaS Demo Booking Call Scorecard (Voice QA Template)",
+  "description": "A Voice QA scorecard for SDRs who call demo requests and trial sign-ups: discovery first, published prices only, the right attendees and a dated next step.",
+  "h1": "SaaS demo booking call scorecard",
+  "target_phrase": "saas demo booking call scorecard",
+  "answer": "This scorecard rates SDR calls to demo requests and trial sign-ups out of 100. Every call is checked for naming the request, learning the job to be done, staying within published prices and ending with a dated step. Qualifying and booking rules apply only where they fit. A Demo booked outcome, four call data details and three Needs attention tabs show which demos are ready.",
+  "takeaways": [
+    "Discovery is the heaviest rule, because a demo about the buyer's problem is the one that converts.",
+    "A trial check-in counts as a success, so small teams are not forced into demos.",
+    "Lost-call reasons such as Missing feature are product signals, read in their own tab.",
+    "Seats, current tool and decision date are captured on every call as call data.",
+    "A workflow can open the deal and the AE's prep task from each booked call."
+  ],
+  "sections": [
+    {
+      "h2": "The SaaS demo booking scorecard",
+      "md": "Paste it into Voice QA as the steps below describe. Swap the [brackets] for your own use cases; every number is a starting point that sums to 100.\n\n```yaml\ndepartment: Demo booking\nscoring_type: Weighted Scoring        # rules carry their own points; total 100\nreport_language: English\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Names the request that led to the call\n        passes: Mentions what the person did (demo form, trial sign-up, pricing page chat, webinar) and when\n        type: All Calls\n        points: 5\n      - rule: Learns the job to be done\n        passes: Asks what problem the person wants the software to solve and what happens today without it\n        type: All Calls\n        points: 15\n      - rule: Answers within what is published\n        passes: Quotes only list prices, plans and features that are on the website today; anything else goes to the account executive in writing\n        type: All Calls\n        points: 10\n      - rule: Ends with a dated next step\n        passes: The call ends with a booked demo, a trial check-in date, or a clear agreement that there is no fit\n        type: All Calls\n        points: 10\n\n  - name: Qualifying the account\n    scored: Only on calls it applies to\n    what_it_covers: The caller or the person called is evaluating the product for a team or company.\n    rules:\n      - rule: Sizes the team\n        passes: Asks how many people would use it, or the volume that drives price (seats, contacts, locations)\n        type: All Calls\n        points: 10\n      - rule: Finds out what they use now\n        passes: Asks which tool or process they use today and what they dislike about it\n        type: All Calls\n        points: 5\n      - rule: Maps the buying process\n        passes: Asks who else evaluates, who signs, and by when they want to decide\n        type: All Calls\n        points: 10\n\n  - name: Booking the demo\n    scored: Only on calls it applies to\n    what_it_covers: A demo or meeting with an account executive or solutions engineer is proposed.\n    rules:\n      - rule: Invites the right attendees\n        passes: Asks who should join from their side and gets each attendee's email for the invite\n        type: All Calls\n        points: 10\n      - rule: Sets an agenda from the discovery\n        passes: Tells the person which two or three use cases the demo will cover, taken from what they said\n        type: All Calls\n        points: 10\n      - rule: Sends the invite on the call\n        passes: Sends or confirms the calendar invite while still on the call, and checks it arrived\n        type: All Calls\n        points: 10\n      - rule: Flags technical asks\n        passes: Notes security, integration or data questions for the solutions engineer instead of guessing\n        type: All Calls\n        points: 5\n\noutcome:\n  name: Demo booked\n  what_to_ask_of_each_call: Was a demo with our team booked on this call?\n  answer: One of a few choices\n  choices: [Demo booked, Trial check-in booked, Follow-up call agreed, Not a fit, No next step]\n  counts_as_success: [Demo booked, Trial check-in booked]\n  when_it_is_not_a_success: [Too small for our product, Missing feature, Budget not set, Evaluating later, Chose another tool, Student or researcher, Could not reach decision maker]\n\ncall_data:\n  - name: seats\n    type: Number\n    what_to_look_for: How many people would use the product, as the person said it. Empty when not said.\n  - name: current_tool\n    type: Text\n    what_to_look_for: The product or process they use today, such as spreadsheets or a named competitor.\n  - name: main_use_case\n    type: One of a list\n    values: [your three to six use cases, Other]\n  - name: decision_by\n    type: Text\n    what_to_look_for: The date or month by which they want to decide.\n\nneeds_attention_tabs:\n  - name: Booked blind\n    list_a_call_when: Demo booked is the outcome and \"Learns the job to be done\" scored 0 of 15\n    # What to do: the SDR sends the AE three discovery questions to ask in the first five minutes of the demo.\n  - name: Off-list promise\n    list_a_call_when: \"Answers within what is published\" scored 0 of 10\n    # What to do: the AE corrects the price or feature claim in writing before the demo.\n  - name: Missing feature\n    list_a_call_when: The outcome reason is Missing feature\n    # What to do: product manager reads the quotes weekly.\n```"
+    },
+    {
+      "h2": "Who is it for?",
+      "md": "Sales development reps at a software company who phone people who raised a hand: filled in the demo form, started a free trial, booked a pricing call from the website, or attended a webinar. These are warm calls. The person already knows the product exists; what decides the deal is whether the demo that follows is about their problem.\n\nSo the heaviest single rule is **Learns the job to be done** at 15 points. A demo booked without it is a generic tour, and generic tours are where trials stall. The **Booked blind** tab lists every booked demo where that rule failed, so the account executive can fix the gap before the meeting instead of after it. Quick calls with a student who wanted a discount still score fairly: qualification and booking rules are left out when a category does not apply, never counted as zero."
+    },
+    {
+      "h2": "Why is a trial check-in counted as a success?",
+      "md": "Not every good call should end in a demo. A three-person team on a self-serve plan wants to try the product, not sit through 45 minutes with an account executive. Booking a check-in call for day five of the trial keeps that lead moving without spending an AE's diary on it. Counting it as a success stops reps from forcing every caller into a demo to hit a target.\n\nThe reasons list does the opposite job. **Too small for our product**, **Missing feature** and **Chose another tool** are product and pricing signals, not rep mistakes. **Reports → Progress** shows **Why calls were not Demo booked** by reason over time, and the **Missing feature** tab hands the exact quotes to product management. The seats and current_tool details add context: a month where most lost calls name the same competitor says more than any win-loss survey."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Use cases**: replace the main_use_case values with your real ones, like \"Support inbox\", \"Field service scheduling\" or \"Payroll for multiple entities\". Keep five or fewer so the report stays readable.\n- **Pricing**: if you do not publish prices, rewrite **Answers within what is published** as \"Does not quote prices; says the AE will share pricing after the demo\".\n- **Inbound and outbound**: the rules use All Calls, so one department scores both the rep's callback to a form fill and an inbound call to the sales line. Split them into two departments if you want separate reports.\n- **Enterprise deals**: add a rule \"Asks about security review or procurement steps\" to **Qualifying the account** and take its points from **Finds out what they use now**.\n- **Report language**: calls can be in one language and the report in another; set **Report language** under Processing."
+    },
+    {
+      "h2": "How do scored calls feed the pipeline?",
+      "md": "Each scored call carries its outcome and the four call data values, and a workflow can act on them. A simple one: **On call evaluated** → **If / else** on the call's Outcome being Demo booked → **Create deal** linked to the contact, with your deal type for new business → **Create task** \"Prepare demo\" for the AE, with the seats, current_tool and decision_by values in the task's Notes. The no branch can **Add or remove tags** on the contact, for example \"not-a-fit\", so marketing stops nurturing people who were never buyers.\n\nOn the contact's page, each call shows its Voice QA score, so the AE opening the deal sees how discovery went before the demo. Managers use coaching reviews with **Well done** and **To improve** notes, and reps read them under **My calls**."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "Go to Voice QA → Departments → Add Department, call it Demo booking and choose Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Write the General rules",
+      "text": "Under Scoring → Rules → General, add the four rules with New Rule. Put the pass text in each rule's description so the AI judges against it."
+    },
+    {
+      "name": "Add the two conditional categories",
+      "text": "With Add Category, create Qualifying the account and Booking the demo, paste their What it covers lines, choose Only on calls it applies to, and add the seven rules."
+    },
+    {
+      "name": "Define Demo booked and the call data",
+      "text": "In Scoring → Outcome, choose One of a few choices, enter the five answers, tick Demo booked and Trial check-in booked as success, and add the reasons. In Call data, add seats, current_tool, main_use_case and decision_by.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Add the Needs attention tabs",
+      "text": "Create Booked blind, Off-list promise and Missing feature in Scoring → Needs attention, each with its What to do line."
+    },
+    {
+      "name": "Turn on processing and test",
+      "text": "Switch on Score new calls and Transcribe new calls, list internal test numbers under Excluded numbers, then upload a week of SDR calls and compare the scores with your own judgement.",
+      "screen": "media/screens/voiceqa-calls-list.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a short call with someone who is not a fit score low?",
+      "a": "No. If the person is not evaluating for a team, the qualification and booking categories are left out, and a polite call that ends with Not a fit can still score 100 on the General rules."
+    },
+    {
+      "q": "Can reps game the score by booking every caller?",
+      "a": "Booking does not raise the score. A demo booked without discovery fails the heaviest rule and lands in the Booked blind tab for the manager."
+    },
+    {
+      "q": "We sell to several regions. Can calls in Spanish or German be scored with English rules?",
+      "a": "Yes. The rules can stay in English while calls are in other languages, and reports can be written in 30 languages through the Report language setting."
+    },
+    {
+      "q": "Can marketing see why leads were not a fit?",
+      "a": "Yes. Reports → Progress groups unsuccessful calls by your reasons, and the call data values can be read call by call or acted on by a workflow."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/saas-support/crm/",
+    "/templates/assistant-starter/saas-company/",
+    "/templates/voice-qa-scorecard/b2b-inbound-sales/",
+    "/blog/call-center-qa-checklist/",
+    "/templates/call-script/trial-to-paid-conversion/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/voiceqa-dashboard.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-calls-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.*: Add Department, Department Name, Scoring Type Weighted Scoring / Fixed Scoring",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*: General scored on every call; Add Category with What it covers; On every call / Only on calls it applies to; a rule that does not apply is left out, never zero; FE voiceqa.json rulesEditor.*: rule types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.scoring.*: Fixed (each rule 10 points) or Weighted (own points); call score out of 100",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, name, What to ask of each call, Yes or No / One of a few choices, Counts as a success, When it is not a success reasons; FE voiceqa-reports.json missed.*: Why calls were not <outcome>",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; Text, Number, Yes or no, One of a list, Several from a list; What to look for",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs listing the day's calls by score, a rule's points, the outcome or its reason; What to do line; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language (30 languages); Excluded numbers never scored",
+    "FEAT: each call gets transcript, sentiment, Pass / Partial / Fail per rule (N/A when it does not apply), quotes, conclusion, suggestions; each CRM contact's calls show their Voice QA score",
+    "FE locales/en/voiceqa-reports.json: Progress (Over time, What moved, How calls ended, Why calls were not ...), Rules (Strongest / Weakest rules); FE voiceqa.json review.*, nav.myCalls: Well done / To improve / Managers only, My calls",
+    "API modules/workflow/schema/workflow-data.ts VOICE_CALL_EVALUATED roots call + evaluation; callRecord fields outcome, outcomeSuccess (Counted as a success), outcomeReason (Why not), values (the department's variables); FE locales/en/workflows-elements.json triggers.callEvaluated, If / else, Create task, Notify",
+    "FE locales/en/workflows-elements.json steps: Create deal, Create task (Notes, Assign to, Due), Add or remove tags"
+  ],
+  "updated": "2026-12-10"
+}

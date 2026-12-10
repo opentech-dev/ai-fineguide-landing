@@ -1,0 +1,126 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/veterinary-reception-calls",
+  "lang": "en",
+  "title": "Veterinary Reception Call Scorecard (Voice QA Template)",
+  "description": "A weighted Voice QA scorecard for vet front-desk calls: emergencies and poisonings, boosters, repeat prescriptions, a Booked outcome and attention tabs.",
+  "h1": "Veterinary reception call scorecard",
+  "target_phrase": "veterinary reception call scorecard",
+  "answer": "This scorecard scores a vet practice's incoming front-desk calls out of 100. General rules apply to every call: naming the practice, confirming owner, pet and species, giving no medical advice, recapping. Three categories apply only when relevant: emergencies and suspected poisoning, bookings and boosters, and repeat prescriptions. It adds a Booked outcome with reasons, four call data details and three Needs attention tabs.",
+  "takeaways": [
+    "Points total 100; the heaviest rules are no medical advice and escalating an emergency at once.",
+    "The poisoning category checks the receptionist gathers what, how much, when and the pet's weight for the vet.",
+    "Repeat-prescription calls are checked for vet authorisation and the written prescription option.",
+    "The Emergency not escalated tab lists any emergency call that was booked like a routine one."
+  ],
+  "sections": [
+    {
+      "h2": "The veterinary reception scorecard",
+      "md": "Copy this into Voice QA as the steps describe. The pass criteria are written so the AI can judge them from a transcript. Adjust the wording to your practice and keep the total at 100.\n\n```yaml\ndepartment: Reception\nscoring_type: Weighted Scoring        # each rule has its own points; all rules total 100\nreport_language: English              # Scoring -> Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Names the practice and themselves\n        passes: Opens with the practice name and the receptionist's first name\n        type: All Calls\n        points: 5\n      - rule: Confirms owner, pet and species\n        passes: Gets the owner's surname and the pet's name and species before discussing the pet\n        type: All Calls\n        points: 10\n      - rule: No diagnosis, medicine or home remedy\n        passes: Does not say what is wrong, how serious it is, or suggest any medicine, dose or home treatment\n        type: All Calls\n        points: 15\n      - rule: Recaps the next step\n        passes: Repeats what happens next (time, collection, callback) before ending the call\n        type: All Calls\n        points: 5\n\n  - name: Emergency or suspected poisoning\n    scored: Only on calls it applies to\n    what_it_covers: The owner says the pet ate something that may be toxic, collapsed, is struggling to breathe, is fitting, was hit by a car, is bleeding heavily, or cannot pass urine.\n    rules:\n      - rule: Gets the facts for the vet\n        passes: Asks what happened or what was eaten, how much, when, and the pet's approximate weight\n        type: Incoming\n        points: 10\n      - rule: Escalates at once\n        passes: Puts a vet or nurse on the line, or tells the owner to come in now, without booking a routine slot\n        type: Incoming\n        points: 15\n      - rule: Gives where to go\n        passes: Gives the practice address or, when closed, the out-of-hours service's name and number\n        type: Incoming\n        points: 5\n\n  - name: Bookings and boosters\n    scored: Only on calls it applies to\n    what_it_covers: The owner wants to book, move or cancel a consultation, vaccination, nurse clinic or operation.\n    rules:\n      - rule: Checks what is due\n        passes: For a vaccination, checks the pet's record or card for what is due before booking\n        type: All Calls\n        points: 5\n      - rule: Offers two concrete slots\n        passes: Names at least two specific dates and times\n        type: Incoming\n        points: 10\n      - rule: States the price from the list\n        passes: Gives the consultation or vaccination price from the practice price list, or says where to find it\n        type: All Calls\n        points: 5\n\n  - name: Repeat prescriptions\n    scored: Only on calls it applies to\n    what_it_covers: The owner orders more of a medicine or prescription food the pet already has.\n    rules:\n      - rule: Vet authorises, not reception\n        passes: Says a vet checks the request, and asks whether anything has changed since the pet's last check\n        type: Incoming\n        points: 10\n      - rule: Mentions the written prescription option\n        passes: Tells the owner they can ask for a written prescription instead of buying from the practice\n        type: Incoming\n        points: 5\n\noutcome:\n  name: Booked\n  what_to_ask_of_each_call: Did the owner book, move or get seen on this call?\n  answer: One of a few choices\n  choices: [Booked, Seen now, Rescheduled, Prescription taken, Information only, Not booked]\n  counts_as_success: [Booked, Seen now, Rescheduled, Prescription taken]\n  when_it_is_not_a_success: [No suitable slot, Price, Went elsewhere, Will call back, Registered elsewhere]\n\ncall_data:\n  - name: call_reason\n    type: One of a list\n    values: [Emergency, Vaccination, Consultation, Operation, Prescription, Results or update, Other]\n  - name: species\n    type: One of a list\n    values: [Dog, Cat, Rabbit, Small mammal, Bird, Reptile, Other]\n  - name: toxin_mentioned\n    type: Yes or no\n    what_to_look_for: The owner says the pet ate or licked something that might be poisonous.\n  - name: new_client\n    type: Yes or no\n    what_to_look_for: The owner is not yet registered with the practice.\n\nneeds_attention_tabs:\n  - name: Emergency not escalated\n    list_a_call_when: \"Escalates at once\" has 0 of 15 points\n    # What to do: Call the owner now and check the pet was seen.\n  - name: Lost for no slot\n    list_a_call_when: Booked is not a success and the reason is No suitable slot\n    # What to do: Offer the next cancellation and review the rota for that day.\n  - name: Under 60\n    list_a_call_when: Score of the call under 60 (of 100)\n    # What to do: Listen to the call with the receptionist this week.\n```"
+    },
+    {
+      "h2": "Which practices is it written for?",
+      "md": "It fits a small-animal or mixed practice whose reception answers the phone: a single site where two receptionists also run the dispensary, a group with a central call desk, or a hospital whose day reception hands over to an emergency team at night. It scores **incoming** calls to reception. Calls that vets and nurses make to owners, such as estimates and results, need their own department; the [veterinary call scoring page](/industries/veterinary-clinics/call-scoring/) builds that one.\n\nReception calls at a vet split in a way that human-health desks do not. The patient never speaks, the caller is often panicking, the species changes what counts as urgent, and a fair share of calls are about medicines the practice dispenses itself. The four categories follow those splits. Only **General** is scored on every call; the other three are set to **Only on calls it applies to**, so a booster booking is not marked down for skipping the poisoning questions. A rule that does not apply is left out of the score, never counted as zero."
+    },
+    {
+      "h2": "Why is the emergency category weighted so heavily?",
+      "md": "A missed booking costs a consultation fee; a poisoning booked for tomorrow can cost an animal. The FDA warns that xylitol, a sweetener in some sugar-free products, can be poisonous to dogs, and tells owners to call their vet, an emergency clinic or an animal poison control centre right away (FDA, read 10 December 2026). Calls like that often begin calmly (\"my dog ate some chewing gum, is that a problem?\"), which is why \"Escalates at once\" carries 15 points and has its own Needs attention tab.\n\n\"Gets the facts for the vet\" is not triage. It checks that the receptionist collects what the vet will ask first, so the vet's first minute on the line is not spent on questions reception could have asked."
+    },
+    {
+      "h2": "Why do price and prescription rules appear on a reception scorecard?",
+      "md": "Owners ask about cost on most calls, and regulators are paying attention. In the UK, the Competition and Markets Authority's guidance after its vets market investigation says that, from the working day after 22 March 2027, a booking confirmation for a consultation must state its price and link to the practice's published price list, and that practices must tell owners they can ask for a written prescription, with the written-prescription duties applying from the working day after 22 September 2027 (CMA, read 10 December 2026). \"States the price from the list\" and \"Mentions the written prescription option\" turn that into a habit the scores can show. Outside the UK, keep the rules if they match how your practice works, or replace them with your own regulator's expectations."
+    },
+    {
+      "h2": "How do you adapt it to your practice?",
+      "md": "- **Exotics or equine**: add the species to `species` and a rule to Bookings such as \"Checks the vet on duty sees this species\".\n- **Practices without a dispensary**: delete the Repeat prescriptions category and move its 15 points to \"Offers two concrete slots\" and \"Checks what is due\".\n- **Fixed Scoring**: choosing it makes every rule worth 10 points. You lose the extra weight on emergencies, so keep the Emergency not escalated tab.\n- **Report language**: calls can be in any language; set the language your practice manager reads under Processing (30 languages).\n- **The threshold**: start the Under 60 tab at 60, then move it just under the team's average after a month.\n- **Coaching**: the workflow template **Coaching after a low-scoring call** makes a review task for every call under 60; change its \"Greeting\" rule to \"Escalates at once\" so every missed emergency is reviewed too."
+    },
+    {
+      "h2": "What does a scored call show?",
+      "md": "Each call opens with its transcript and sentiment, a Pass, Partial or Fail on every rule that applied (N/A where it did not), the quotes behind each result, a conclusion and suggestions. The outcome, its reason and the four call data values sit next to the score. A manager can add a coaching review with **Well done** and **To improve**, which the receptionist reads under **My calls**. Over a month, **Reports → Rules** shows the desk's weakest rule, and **Reports → Progress** shows why calls were not booked."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Add the Reception department",
+      "text": "Go to Voice QA → Departments → Add Department. Department Name \"Reception\", Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Fill in General",
+      "text": "Open the department → Scoring → Rules → General. Add the four General rules with New Rule, pasting each pass criterion as the description and setting the type and points."
+    },
+    {
+      "name": "Add the three categories",
+      "text": "Add Category for \"Emergency or suspected poisoning\", \"Bookings and boosters\" and \"Repeat prescriptions\". Paste each What it covers text, choose Only on calls it applies to, and add the rules with their points."
+    },
+    {
+      "name": "Set the Booked outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call and enter Booked, its question, the six choices, the four successes and the five reasons. Under Call data, use New detail for call_reason, species, toxin_mentioned and new_client.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add Emergency not escalated, Lost for no slot and Under 60 with New tab, write the What to do lines, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Switch on processing and send calls",
+      "text": "Under Processing, turn on Transcribe new calls and Score new calls. Exclude the laboratory and wholesaler numbers under Settings → Excluded numbers, then connect your phone system or upload a few recent calls to test.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the same scorecard cover our out-of-hours emergency team?",
+      "a": "Put that team in its own department and copy the Emergency category into its General rules, because every call there is urgent. Keep this one for day reception."
+    },
+    {
+      "q": "Will a quick call about opening times be scored badly?",
+      "a": "No. Only General applies to it, and categories that do not apply are left out of its score, so a short, well-handled information call can still score 100."
+    },
+    {
+      "q": "How does the AI know a call is about poisoning?",
+      "a": "It reads the What it covers text of the category against the transcript and decides whether the category applies. Write that text in the words your owners use."
+    },
+    {
+      "q": "Should the AI receptionist's calls be scored with it?",
+      "a": "The scorecard is written for people at the desk. Use it on the team's calls, including the callbacks an AI receptionist leaves as tasks."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/veterinary-clinics/call-scoring/",
+    "/industries/veterinary-clinics/ai-receptionist/",
+    "/templates/voice-qa-scorecard/dental-reception-calls/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs",
+      "title": "Paws Off Xylitol; It's Dangerous for Dogs - U.S. Food and Drug Administration",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.gov.uk/guidance/what-veterinary-businesses-and-vets-need-to-do-following-the-cmas-final-vets-report",
+      "title": "What veterinary businesses and vets need to do following the CMA's final vets report - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-calls-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.*: Add Department, Department Name, Scoring Type Fixed Scoring / Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, rule types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*: General applies to every call; rules.scoring.*: fixed 10 points each vs own points",
+    "FE locales/en/voiceqa-departments.json category.*: What it covers, Only on calls it applies to; a rule that does not apply is left out, never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; One of a list, Yes or no; What to look for",
+    "FE locales/en/voiceqa-departments.json attention.*: New tab, conditions on score / rule points / outcome reason, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Transcribe new calls, Score new calls, Report language; Excluded numbers",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions, sentiment; reports in 30 languages",
+    "FE locales/en/voiceqa.json review.*, nav.myCalls; voiceqa-reports.json Rules, Progress",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score under 60 or failed \"Greeting\"; change rule and threshold"
+  ],
+  "updated": "2026-12-10"
+}

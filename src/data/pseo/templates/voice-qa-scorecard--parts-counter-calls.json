@@ -1,0 +1,124 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/parts-counter-calls",
+  "lang": "en",
+  "title": "Parts Counter Call Scorecard (Voice QA Template)",
+  "description": "A weighted scorecard for parts counter calls: vehicle check first, deciding questions, stock and run times, cores and warranty, and a Part ordered outcome.",
+  "h1": "Parts counter call scorecard",
+  "target_phrase": "parts counter call scorecard",
+  "answer": "This scorecard scores calls to an auto parts counter out of 100. Five General rules run on every call, with the most points on identifying the vehicle before naming a part. A fitment category applies when the caller wants a part, and a returns, cores and warranty category when they bring one back. It adds a Part ordered outcome, three call data details and three Needs attention tabs.",
+  "takeaways": [
+    "Identifying the vehicle and asking the deciding question carry 30 of the 100 points.",
+    "Category rules are scored only on calls they apply to, so short calls can still reach 100.",
+    "A warranty rule fails both false warnings and over-promises about the vehicle's warranty.",
+    "The Part ordered outcome shows why calls did not end in an order.",
+    "A Wrong-part risk tab lists calls with no vehicle check, the same day."
+  ],
+  "sections": [
+    {
+      "h2": "The scorecard",
+      "md": "Copy each part into Voice QA as the steps below show. The rule names and pass texts are written so the AI can judge them from a transcript.\n\n```yaml\ndepartment: Parts counter\nscoring_type: Weighted Scoring        # each rule has its own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Names the branch and self\n        passes: Gives the store or branch name and own first name in the first sentence\n        type: Incoming\n        points: 5\n      - rule: Identifies the vehicle before naming a part\n        passes: Gets the registration or VIN (or make, model, year and engine when neither exists) and reads it back before giving a part number\n        type: All Calls\n        points: 15\n      - rule: Reads back the part number\n        passes: Says the part number or the brand and description back to the caller before ordering or reserving\n        type: All Calls\n        points: 10\n      - rule: States stock and timing\n        passes: Says whether the part is in stock, at which branch, and when it is ready to collect or on which delivery run\n        type: All Calls\n        points: 10\n      - rule: Ends with the next step\n        passes: Says what happens next (reserved, on the 11:00 run, call back by 15:00) and who does it\n        type: All Calls\n        points: 5\n\n  - name: Fitment and ordering\n    scored: Only on calls it applies to\n    what_it_covers: The caller wants a part for a specific vehicle, or a price for one.\n    rules:\n      - rule: Asks the deciding question\n        passes: When the catalogue shows options, asks the detail that settles them (disc size, engine code, build date, drive type) instead of guessing\n        type: All Calls\n        points: 15\n      - rule: Mentions what is replaced with it\n        passes: Mentions once the parts normally fitted together (pads with discs, gasket with the pump) without pushing\n        type: Incoming\n        points: 5\n      - rule: Prices as listed\n        passes: Any price matches the price list or the caller's trade terms; no discount invented on the call\n        type: All Calls\n        points: 10\n\n  - name: Returns, cores and warranty\n    scored: Only on calls it applies to\n    what_it_covers: The caller is returning a part, asking about a core refund, or reporting that a part failed.\n    rules:\n      - rule: States return and core terms as written\n        passes: Gives the return period, condition and core refund rule exactly as the store's terms say\n        type: All Calls\n        points: 10\n      - rule: No false warranty statements\n        passes: Describes the part's own warranty as written on the receipt; never says a non-dealer part voids the vehicle's warranty\n        type: All Calls\n        points: 10\n      - rule: Records the failure facts\n        passes: On a failed part, asks when and by whom it was fitted, the mileage, and what happened\n        type: Incoming\n        points: 5\n\noutcome:\n  name: Part ordered\n  what_to_ask_of_each_call: Did the caller order, reserve or agree a special order for a part on this call?\n  answer: One of a few choices\n  choices: [Ordered for collection, Ordered for delivery, Special order placed, Price given only, Not ordered]\n  counts_as_success: [Ordered for collection, Ordered for delivery, Special order placed]\n  when_it_is_not_a_success:\n    - Price\n    - Not in stock\n    - Fitment not confirmed\n    - Caller checking elsewhere\n    - Delivery too late\n    - Information call only\n\ncall_data:\n  - name: vehicle_identified\n    type: One of a list\n    values: [Registration, VIN, Make and model only, Not identified]\n    what_to_look_for: How the vehicle was identified before a part was named.\n  - name: part_group\n    type: One of a list\n    values: [Brakes, Service and filters, Electrical, Steering and suspension, Engine and cooling, Body and lighting, Other]\n    what_to_look_for: The main kind of part the call was about.\n  - name: caller_kind\n    type: One of a list\n    values: [Garage or trade, Retail, Not clear]\n    what_to_look_for: Whether the caller is a business buying for a job or a member of the public.\n\nneeds_attention:\n  - tab: Wrong-part risk\n    list_a_call_when: Identifies the vehicle before naming a part scores 0 of 15\n    what_to_do: Listen, then check the order before it leaves the branch.\n  - tab: Lost on fitment\n    list_a_call_when: Part ordered is not a success and the reason is Fitment not confirmed\n    what_to_do: Call back with the deciding question answered from the catalogue.\n  - tab: Low score\n    list_a_call_when: Score of the call is below 50 out of 100\n    what_to_do: Review with the counter hand this week.\n  only_quotes_found_in_the_transcript: on\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It is written for the people who answer the phone at a parts counter or motor factor: counter staff taking calls from garages between walk-in customers, a trade desk that phones out quotes, and a branch manager who wants one standard across branches. Five General rules run on every call, so a quick \"what time do you close?\" call is scored on those alone and can still reach 100. The two categories apply only when the AI, reading their \"What it covers\" text, decides the call is about ordering a part or about a return, a core or a failed part.\n\nPoints go where counter calls go wrong. Fifteen points ride on identifying the vehicle before naming a part, and another fifteen on asking the deciding question when the catalogue shows options: a wrong part costs a delivery run, a return, a garage's ramp time and often the customer. Greeting and closing rules carry five each because most counter staff pass them already."
+    },
+    {
+      "h2": "Why is there a rule about the vehicle's warranty?",
+      "md": "Because a caller who asks \"will fitting your part void my warranty?\" is about to buy or walk away, and a wrong answer in either direction causes trouble. In the United States, the Federal Trade Commission's consumer guide says a car's warranty stays in effect when aftermarket or recycled parts are used, and that the manufacturer or dealer must prove an aftermarket or recycled part caused the damage before denying coverage for it (FTC, read 10 December 2026).\n\nThe rule \"No false warranty statements\" fails a call in which a counter hand says the opposite, and it also fails the over-promise \"you're fully covered whatever happens\": the FTC page adds that a defective or badly fitted part can still lead to a refused claim for the damage it caused. Outside the US, rewrite the pass text for your own country's rules and keep the principle: describe the part's warranty as written, and do not guess about the vehicle maker's."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Trade-only motor factor**: drop \"Mentions what is replaced with it\" and give its 5 points to \"States stock and timing\", since garages know what they need and care most about the run.\n- **Call-outs by the trade desk**: set \"Names the branch and self\" to **All Calls** and add \"Explains why we are calling\" to General, taking 5 points from \"Ends with the next step\".\n- **Paint and number plates**: if the counter mixes paint or makes plates, add a category \"Counter services\" with a rule on taking the paint code, or on asking for the documents your plate supplier rules require.\n- **Fixed Scoring**: choose it only if you want every rule worth 10. The wrong-part tab still catches the costly calls.\n- **Threshold**: start the Low score tab at 50 and raise it once the team's average settles.\n- **Languages**: rules can stay in English while calls are in other languages; choose the **Report language** under **Processing**."
+    },
+    {
+      "h2": "What do you get after a few weeks of scoring?",
+      "md": "Every call shows its transcript, sentiment, a Pass, Partial or Fail on each rule that applied (N/A where a category did not), quotes, a conclusion and suggestions, plus the outcome, its reason and the three call data values.\n\n**Reports → Progress → Why calls were not Part ordered** shows whether lost calls are mostly stock, price or fitment problems, which point at the buying team, the price list or catalogue training respectively. Split by `caller_kind`, it tells you whether the trade or the retail line is losing them. **Reports → Overview → Staff by rule** shows who skips the vehicle check. A manager's coaching review, with **Well done**, **To improve** and **Managers only** notes, reaches the counter hand under **My calls**.\n\nTo make a task from each wrong-part risk, start from the workflow template **Coaching after a low-scoring call** and change its rule from \"Greeting\" to \"Identifies the vehicle before naming a part\"."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "Go to Voice QA → Departments → Add Department. Name it Parts counter and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the General rules",
+      "text": "Open the department → Scoring → Rules → General and add the five rules with New Rule, using each pass text as the description, its type and its points."
+    },
+    {
+      "name": "Add the two categories",
+      "text": "Use Add Category twice. Paste each What it covers text, choose Only on calls it applies to, and add the rules with their types and points. Check that all rules total 100."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, name it Part ordered, paste the question, choose One of a few choices, tick the three successes and add the six reasons. Under Call data, add the three details with New detail.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Build the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add a New tab for the vehicle rule's points, one for the Fitment not confirmed reason and one for the score, each with its What to do line. Turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Connect calls and start scoring",
+      "text": "Under Processing, turn on Score new calls and Transcribe new calls. Add supplier and courier numbers to Excluded numbers. Bring calls in with a Custom integration from a phone system with an HTTP API, the Android recorder, or upload recordings under Calls.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why does a call about opening hours still score 100?",
+      "a": "The two categories are scored only on calls they apply to, and a rule that does not apply is left out of the score rather than counted as zero. A short information call is scored on the General rules alone."
+    },
+    {
+      "q": "Our counter staff already know the parts. Why score the vehicle check?",
+      "a": "Because the expensive mistakes come from experienced people working fast. The rule passes as soon as the registration or VIN is taken and read back, which takes seconds."
+    },
+    {
+      "q": "Can the trade and retail lines share one department?",
+      "a": "Yes. The caller_kind detail separates them in reports. Use two departments only if the two teams have different rules."
+    },
+    {
+      "q": "Can workflows act on a lost sale?",
+      "a": "Yes. Call data and the outcome are on each call, and the On call evaluated trigger lets a workflow create a callback task when the reason is Fitment not confirmed."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/auto-parts/website-chatbot/",
+    "/industries/auto-parts/whatsapp-assistant/",
+    "/templates/assistant-starter/auto-parts-store/",
+    "/templates/voice-qa-scorecard/auto-service-advisor-calls/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://consumer.ftc.gov/articles/auto-warranties-and-auto-service-contracts",
+      "title": "Auto Warranties and Auto Service Contracts - Federal Trade Commission consumer advice",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Scoring Type Fixed Scoring / Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Add Category; What it covers; Only on calls it applies to; a rule that does not apply is left out, never zero",
+    "FE locales/en/voiceqa-departments.json rules.scoring.*: Weighted own points; call score out of 100",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, Name, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail, Name, Type One of a list, Values, What to look for; workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: New tab; conditions on score, a rule's points, outcome or reason; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language, Excluded numbers",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions, sentiment; reports in 30 languages",
+    "FE locales/en/voiceqa-reports.json: Progress Why calls were not <outcome>; Overview Staff by rule",
+    "FE locales/en/voiceqa.json review.*, nav.myCalls: Well done, To improve, Managers only; My calls",
+    "BRIEF 0 / FE voiceqa-integration.json: call sources Android recorder, Custom integration (HTTP API), upload",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score < 60 or failed rule 'Greeting', changeable",
+    "FE locales/en/workflows-elements.json triggers.callEvaluated.label: On call evaluated"
+  ],
+  "updated": "2026-12-10"
+}

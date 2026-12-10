@@ -1,0 +1,124 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/furniture-store",
+  "lang": "en",
+  "title": "Furniture Store AI Assistant Template: Persona, 20 Q&As",
+  "description": "A furniture store assistant starter: persona rules for measurements and made-to-order, 20 answers, five session variables and the handoff reasons.",
+  "h1": "Furniture store assistant starter",
+  "target_phrase": "furniture store ai assistant template",
+  "answer": "This starter sets up an AI assistant for a furniture store: a persona that gives measurements from your product data, uses packed sizes for doorway questions, states made-to-order lead times as ranges and the cancellation terms before an order; 20 answers on deposits, delivery, warranty, fabrics and showrooms; five session variables; and handoff reasons for damage, failed deliveries and custom requests.",
+  "takeaways": [
+    "Persona rules for measurements, packed sizes and made-to-order terms.",
+    "20 copy-ready answers with [bracketed] placeholders for your own terms.",
+    "Five session variables that carry the product, custom request and postcode into the CRM.",
+    "Handoff reasons for damage, failed deliveries, discounts and custom sizes."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each line into the matching field on **Assistant Persona**, and replace everything in [brackets].\n\n```text\nASSISTANT PERSONA\nName:            Elsa\nCompany:         [Store name]\nRole:            a sales and customer-service role (not General, so the\n                 personality settings below apply)\nWelcome message: Hi, I'm Elsa from [Store name]. I can help with sizes and\n                 materials, lead times, delivery and assembly, and your order.\n                 What are you looking at?\nManner of speaking:  warm and precise\nPersuasiveness:      low (help people choose; furniture is a considered buy)\nVerbosity:           medium (measurements need full sentences)\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You speak for [Store name], a furniture store with showrooms in [towns],\n  delivering to [area]. Answer only from what you have learned.\n- Measurements: give them from the product data in cm with inches in brackets.\n  Always give the packed size of the largest box when someone asks whether a\n  piece will fit through a door, hall or stairs. If the margin is under 5 cm,\n  or the stairs turn, offer a check by the delivery team instead of a yes.\n- Lead times: give the range for the chosen fabric or finish and what can\n  change it. Never promise a date for made-to-order pieces.\n- Made-to-order items (custom fabric, size or finish): before anyone orders,\n  say they are made for them and quote our cancellation terms for them.\n- Orders already placed: ask for the order number and the delivery postcode\n  before you look anything up.\n- Never agree discounts, price matches, free delivery or changes to an order.\n  Pass them to the team.\n- Damage, marks, missing parts, faults, or a piece that did not fit on the\n  day: ask for the order number and photos, then hand over.\n- Never comment on other retailers' products or prices.\n```"
+    },
+    {
+      "h2": "The 20 questions and answers",
+      "md": "Add each pair under **Learning Context → Questions and answers** (Add a question → Question, Answer). The assistant gives the exact answer whenever a customer asks the same thing in their own words.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context → Questions and answers)\n\n1.  Q: How long does a made-to-order sofa take?\n    A: [8–10] weeks from order for most fabrics, [12–14] for leather. We\n       confirm the week when it leaves the workshop.\n2.  Q: Why does a stock sofa arrive faster?\n    A: Stock pieces are in our warehouse and deliver in [5–10] working days.\n       Made-to-order pieces are built after you order.\n3.  Q: Do I pay everything up front?\n    A: [Stock items: in full at order. Made-to-order: a [30%] deposit, the\n       rest before delivery is booked.]\n4.  Q: Can I cancel a made-to-order piece?\n    A: [Within [48 hours] of ordering, in full. After that the piece is\n       being made for you and the deposit is kept.] Faulty items are always\n       put right.\n5.  Q: Can I return a stock item I don't like?\n    A: [Within [14] days of delivery, unused and in its packaging. We collect\n       it for [a fee]; the refund follows within [14] days of collection.]\n6.  Q: How much is delivery?\n    A: [Two-person delivery to the room of your choice: [amount] within\n       [area]. Over [amount], free.]\n7.  Q: Can I collect from the warehouse?\n    A: [Yes, from [address], [days and hours], with your order number. Bring\n       a vehicle that fits the packed sizes on the product page.]\n8.  Q: Can I change the fabric after ordering?\n    A: Tell me your order number and the fabric. The team confirms within\n       [1] working day whether the workshop can still change it.\n9.  Q: What warranty do I get?\n    A: [Frames [10] years, springs and mechanisms [5] years, fabrics and\n       cushions [2] years from delivery.] This is in addition to your legal\n       rights.\n10. Q: Do you offer finance?\n    A: [Yes, on orders over [amount], through [provider], subject to status.\n       Choose it at checkout or ask in a showroom.]\n11. Q: Can I see the fabrics in person?\n    A: All our fabrics are on the swatch wall in every showroom, and you can\n       order up to [5] swatches online.\n12. Q: Can I book a showroom appointment?\n    A: Yes. Appointments with a design adviser last [45] minutes. Leave your\n       name and phone and the team calls you to book.\n13. Q: Do you make custom sizes?\n    A: [On [named ranges], yes, in steps of [10] cm. Tell me the piece and the\n       size and the team sends a quote.]\n14. Q: Is the wood sustainably sourced?\n    A: The product page lists the timber and any certification for that\n       product. [Our oak ranges are [certification]-certified.]\n15. Q: Will the fabric fade in a sunny room?\n    A: Each fabric's lightfastness is on its swatch card. [Linen and velvet\n       fade fastest; performance fabrics least.]\n16. Q: Is it suitable for pets?\n    A: [Our performance fabrics resist scratches and are cleaned with water.\n       Loose weaves and velvet catch claws.]\n17. Q: Can you deliver to an upstairs flat in a building with a lift?\n    A: [Yes. Tell us the lift's internal size so we can check the packed\n       sizes fit.]\n18. Q: When will I get my delivery date?\n    A: For stock items, at order. For made-to-order, we call or message you\n       when the piece leaves the workshop to book a day.\n19. Q: Do you sell mattresses with a trial?\n    A: [Our mattresses have a [100]-night trial. If it's not right, we\n       exchange it once.]\n20. Q: Can I buy a gift card?\n    A: [Yes, from [amount], used in showrooms and online.]\n```"
+    },
+    {
+      "h2": "Session variables and handoff reasons",
+      "md": "Create the variables under **Session Variables** and paste the reasons into **Human Handoff**.\n\n```text\nSESSION VARIABLES (lowercase_with_underscores; filled once a conversation ends)\n\norder_number      Text            The order number the customer gives. Empty when none.\nproduct_interest  Text            The product and range the customer asks about.\n                                  What to look for: name and size, e.g. \"Hale 3-seater\".\ncustom_request    Text            Any size, fabric or finish we do not list, in their words.\ndelivery_postcode Text            The postcode the piece would be delivered to.\nstage             One of a list   Browsing, Ready to order, Ordered, After delivery\n+ presets: Name, Phone, Email, Summary, Intent, Human Escalated\n\nHUMAN HANDOFF → Your own reasons\nHand over when the customer reports damage, marks, missing parts or a fault;\nsays a piece did not fit through the door on delivery day; wants to cancel or\nchange a made-to-order item; asks for a size, fabric or finish we do not list;\nasks for a discount, a price match or a delivery outside our area; says the\ndelivery is later than the week we confirmed; or is upset.\n\nMessage when handing over to a person (WhatsApp, Messenger, Instagram, Telegram):\nThanks, I've passed this to our team with your details. They reply here\n[Monday to Saturday, 9:00–18:00].\n```"
+    },
+    {
+      "h2": "Who is this starter for?",
+      "md": "A furniture retailer with one or more showrooms and its own delivery, selling both stock pieces and made-to-order upholstery. It is built around three facts of the trade: customers buy by the centimetre, made-to-order pieces take weeks and cannot simply be sent back, and most problems surface on delivery day.\n\nThat is why the persona keeps **Persuasiveness** low and **Verbosity** at medium. Measurements and lead times need whole sentences, and nobody wants to be pushed into a ten-week order. The made-to-order line matters most. In the UK, the government's guidance on accepting returns lists personalised or custom-made items among those where a business only has to offer a refund if they are faulty, while customers who buy online, by mail or by phone can otherwise cancel within 14 days of receiving their item (GOV.UK, read 10 December 2026). Answers 4 and 5 should match your terms, checked against the law where you sell, and the persona makes the assistant say them before the order rather than after."
+    },
+    {
+      "h2": "How do you adapt it to your store?",
+      "md": "- **Product data first**: upload a dimension sheet under **Learning Context → Documents** (Excel or CSV) with width, depth, height, seat height, packed size of the largest box and which parts detach. Without it, the measurement instruction has nothing to answer from.\n- **Product pages**: add your range pages and delivery page under **Websites**; they are crawled with sub-pages and kept in sync.\n- **Order look-ups**: if your order system has an API, add an action under **Actions** (From a cURL command, Connect n8n or New action) with the order number and postcode as required inputs, so answer 18 can give the real date in the chat.\n- **Leads**: on **Features**, turn on **Collect leads**, **When the visitor shows interest**, with name, phone and `delivery_postcode` under **Fields a lead needs**. Answers 12 and 13 then end with a contact in your CRM.\n- **No made-to-order range**: delete answers 1, 4, 8 and 13, the `custom_request` variable and the made-to-order persona line.\n- **Several showrooms**: add one answer per showroom with its address and hours rather than one long answer."
+    },
+    {
+      "h2": "Which workflows use the variables?",
+      "md": "Session variables can become contact fields under **CRM → Settings → Custom fields**, so the product a customer asked about shows on their card when a design adviser calls.\n\nTwo workflows pay off quickly:\n\n- **Quote request from a chat** (Workflows → Templates → Use this template): it reads the `intent` your assistant collects and, when it contains \"quote\", creates a task due in 2 hours and emails the customer that the quote is coming. Add `custom_request` and `product_interest` to the task's Notes and assign it to your made-to-order lead.\n- A workflow of your own, **On collected info updated** → **If / else** `stage` is After delivery and Human Escalated is yes → **Create task** \"Aftercare: [order_number]\" on an Aftercare board, due tomorrow, **Link to contact**.\n\nTest both from **Tests** on a real conversation first; nothing is written by a test."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Fill in the persona",
+      "text": "Open Assistants → your assistant → Assistant Persona. Enter Name, Company, Role and Welcome message, set the personality as described, and paste the Custom instructions.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Upload the dimension sheet",
+      "text": "In Learning Context → Documents, upload your dimension sheet, then add your range and delivery pages under Websites.",
+      "screen": "media/screens/learning-context-documents.png"
+    },
+    {
+      "name": "Add the 20 answers",
+      "text": "In Learning Context → Questions and answers, use Add a question for each pair, with your terms, times and amounts in place of every bracket.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Create the variables and the handoff",
+      "text": "In Session Variables, add order_number, product_interest, custom_request, delivery_postcode and stage. In Human Handoff, turn on Hand chats to your team and paste Your own reasons and the handover message.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test with real questions",
+      "text": "Ask a doorway question with your own measurements, a lead-time question for a made-to-order fabric, and a damage report. Check the measurements and that the damage report hands over."
+    },
+    {
+      "name": "Publish",
+      "text": "Use Publish → On your website, and connect WhatsApp under Advanced → Connect Apps if customers message you there."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will the assistant promise a delivery week for a made-to-order sofa?",
+      "a": "No. The persona gives the lead time range and what changes it, and the store confirms the week when the piece leaves the workshop."
+    },
+    {
+      "q": "Can it agree a discount or a price match in a showroom-style chat?",
+      "a": "No. The persona passes discounts, price matches and order changes to your team, and the handoff reasons send them to a person."
+    },
+    {
+      "q": "Does this starter work on WhatsApp too?",
+      "a": "Yes. Connect WhatsApp under Advanced → Connect Apps and the same persona, answers and handoff reasons apply; the handover message is sent there when a chat passes to your team."
+    },
+    {
+      "q": "What if we only sell stock furniture?",
+      "a": "Delete the made-to-order answers, the custom_request variable and the made-to-order line in the persona; the rest works as written."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/industries/furniture-stores/website-chatbot/",
+    "/industries/furniture-stores/whatsapp-assistant/",
+    "/templates/assistant-starter/online-store/",
+    "/templates/workflow/quote-request-from-chat/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/accepting-returns-and-giving-refunds",
+      "title": "Accepting returns and giving refunds: the law - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions (General role ignores these), Custom instructions",
+    "FE locales/en/agents-context.json: Documents (Excel, CSV), Websites (crawled with sub-pages, kept in sync), Questions and answers, Add a question",
+    "FE locales/en/agents-variables.json: Text, One of a list; presets Name, Phone, Email, Summary, Intent, Human Escalated; lowercase_with_underscores; filled once a conversation ends",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person (WhatsApp, Messenger, Instagram, Telegram)",
+    "FE locales/en/agents-actions.json: From a cURL command, Connect n8n, New action, inputs Required; BRIEF 0: actions in chat channels",
+    "FE locales/en/agents-features.json leads.*: Collect leads, When the visitor shows interest, Fields a lead needs",
+    "FE locales/en/crm-settings.json customFields.sync.title: contact fields from what assistants collect",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: reads intent containing 'quote', task due in 2 hours, emails visitor",
+    "FE locales/en/workflows-elements.json: On collected info updated, If / else, Create task (Board, Due, Link to contact)",
+    "API templates stickyNotes: Tests write nothing",
+    "FE locales/en/agents.json publish.*; FE modules/agents/apps/types.ts: Publish On your website; Connect Apps WhatsApp"
+  ],
+  "updated": "2026-12-10"
+}

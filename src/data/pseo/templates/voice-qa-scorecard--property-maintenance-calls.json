@@ -1,0 +1,113 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/property-maintenance-calls",
+  "lang": "en",
+  "title": "Property Maintenance Call Scorecard for Repairs Lines",
+  "description": "A weighted Voice QA scorecard for repair reporting calls: danger screening first, who lives there, damp and mould, access, a reference and timescale.",
+  "h1": "Property maintenance call scorecard for repairs lines",
+  "target_phrase": "property maintenance call scorecard",
+  "answer": "This scorecard scores calls to a landlord's or property manager's repairs line out of 100. General rules check that danger is screened first, the household is asked about, the problem is pinned down, earlier reports are found, access is agreed and a reference and timescale are given. Emergency and damp rules apply only when they come up. An outcome, four call data details and three review tabs complete it.",
+  "takeaways": [
+    "Danger screening is the heaviest rule: 20 points, scored on every incoming call.",
+    "Asking who lives in the home decides priority, so it is scored on every call too.",
+    "Damp and mould calls have their own questions and an inspection step, not just ventilation tips.",
+    "A repeat damp report is listed the same day for a surveyor.",
+    "The outcome records the priority raised, so reports show how many jobs were emergencies."
+  ],
+  "sections": [
+    {
+      "h2": "The property maintenance call scorecard",
+      "md": "Copy it into Voice QA as the steps describe. General carries 70 points; Emergency and Damp and mould carry 15 each and are scored only on calls they apply to. Every rule is set to **Incoming**, because these are calls from tenants.\n\n```yaml\ndepartment: Repairs line\nscoring_type: Weighted Scoring        # rules carry their own points; total 100\nreport_language: English              # Processing → Report language\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Screens for danger first\n        passes: Early in the call the agent asks whether there is a smell of gas, water near electrics, no heating or water, a fire risk, or a door or window that will not lock\n        type: Incoming\n        points: 20\n      - rule: Asks who lives in the home\n        passes: The agent asks whether anyone in the home is elderly, very young, disabled, pregnant or unwell, so the job can be prioritised\n        type: Incoming\n        points: 10\n      - rule: Pins down the problem\n        passes: The agent records where in the home the problem is, what it looks like, how big it is and how long it has been there\n        type: Incoming\n        points: 10\n      - rule: Checks for earlier reports\n        passes: The agent asks whether the tenant has reported this before and, if so, notes the earlier reference or date\n        type: Incoming\n        points: 10\n      - rule: Arranges access\n        passes: The agent agrees when the contractor can get in, any access needs, pets, and a phone number for the day\n        type: Incoming\n        points: 10\n      - rule: Gives a reference and a timescale\n        passes: The agent gives a job reference and the timescale for the priority given, from the published repairs policy\n        type: Incoming\n        points: 10\n\n  - name: Emergency\n    scored: Only on calls it applies to\n    what_it_covers: Gas smell, carbon monoxide alarm, flooding, sparking or exposed wiring, no heating or water in cold weather for a vulnerable household, a home that cannot be secured.\n    rules:\n      - rule: Gives safety steps and emergency numbers\n        passes: For danger to life the agent tells the caller to call the emergency services first; for a gas smell, to call the gas emergency number and follow its advice; then any safe steps such as turning off water at the stopcock\n        type: Incoming\n        points: 10\n      - rule: Raises an emergency job during the call\n        passes: The agent raises the job at emergency priority and tells the caller when someone will attend\n        type: Incoming\n        points: 5\n\n  - name: Damp and mould\n    scored: Only on calls it applies to\n    what_it_covers: The caller reports damp, mould, condensation, leaks into walls or ceilings, or a musty smell.\n    rules:\n      - rule: Asks the damp and mould questions\n        passes: The agent asks which rooms, how much of the wall or ceiling, whether it is growing, whether anyone's health is affected, and asks for photos\n        type: Incoming\n        points: 10\n      - rule: Explains the inspection step\n        passes: The agent explains that someone will inspect and when, from the published policy, rather than only giving ventilation tips\n        type: Incoming\n        points: 5\n\noutcome:\n  name: Repair logged\n  what_to_ask_of_each_call: Was a repair job raised on this call, and at which priority?\n  answer: One of a few choices\n  choices: [Emergency job raised, Urgent job raised, Routine job raised, Not a repair, No job raised]\n  counts_as_success: [Emergency job raised, Urgent job raised, Routine job raised, Not a repair]\n  when_it_is_not_a_success: [Caller could not give details, Access not agreed, Sent to another team, Call dropped, Agent unsure of priority]\n\ncall_data:\n  - name: hazard_type\n    type: One of a list\n    values: [Gas or carbon monoxide, Water leak or flood, Electrics, Heating or hot water, Damp and mould, Security, Structure, Appliance, Other]\n    what_to_look_for: The main problem reported.\n  - name: vulnerable_household\n    type: Yes or no\n    what_to_look_for: The caller says someone in the home is elderly, a young child, disabled, pregnant or unwell.\n  - name: repeat_report\n    type: Yes or no\n    what_to_look_for: The caller says they have reported this problem before.\n  - name: access_window\n    type: Text\n    what_to_look_for: The days and times the caller said the contractor can get in.\n\nneeds_attention_tabs:\n  - name: Danger not screened\n    list_a_call_when: \"Screens for danger first\" has 0 of 20 points\n    # what to do: Call the tenant back today and ask the danger questions.\n  - name: Repeat damp and mould\n    list_a_call_when: hazard_type is Damp and mould and repeat_report is Yes\n    # what to do: Book an inspection with the surveyor this week and tell the tenant the date.\n  - name: Vulnerable household, no emergency job\n    list_a_call_when: vulnerable_household is Yes and Repair logged is Routine job raised or No job raised\n    # what to do: Supervisor checks the priority today.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It is for the people who take repair reports by phone: a housing association's repairs centre, a council housing team, a letting agent's maintenance desk, a block management company, or a facilities contractor answering for several landlords. The calls look routine (a dripping tap, a broken extractor fan) until one of them is a gas smell or a child's bedroom black with mould.\n\nThat is why the order of the rules matters. Danger comes first, before the agent hears the whole story, and the household question comes second because the same leak is a different priority in a home with a newborn. The rest make the job workable for the contractor: where exactly, how bad, since when, when they can get in. The [property management AI receptionist page](/industries/property-management/ai-receptionist/) covers the out-of-hours line an assistant can answer."
+    },
+    {
+      "h2": "Why do damp, mould and response times get their own rules?",
+      "md": "Because in England they now carry legal timescales for social landlords. The UK government's Awaab's Law guidance for tenants in social housing says landlords must investigate emergency hazards and take action to make the home safe within 24 hours, and investigate significant hazards within 10 working days, then make the home safe within 5 working days of the investigation finishing. It tells tenants to say what the problem is and who lives in the home, using the landlord's official contact methods such as phone, email or website; to call the National Gas Emergency Service on 0800 111 999 for gas leaks; and to call 999 first if there is a danger to life (GOV.UK, read 10 December 2026).\n\nThe General rule \"Asks who lives in the home\" and the Emergency rule on safety numbers come straight from that advice, and the call is often the moment the landlord becomes aware of the hazard. Landlords outside social housing, and other countries, follow their own rules; write the timescales from your published repairs policy into \"Gives a reference and a timescale\"."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Your priorities**: paste your repairs policy's priority names and timescales into the reference rule, so the AI checks the agent quoted them correctly.\n- **Your numbers**: write your country's emergency and gas numbers into the Emergency rule. Outside Great Britain, replace the gas line with your local one.\n- **Several landlords**: a contractor answering for several clients makes one department per client and copies the scorecard, changing the timescales.\n- **Out-of-hours calls**: if an assistant answers at night, keep this department for your staff's daytime calls and the callbacks they make.\n- **Workflow**: build **On call evaluated** → **If / else** `repeat_report` is yes and `hazard_type` is Damp and mould → **Create task** (Task \"Book damp inspection\", Due in 2 days, Board: Surveys, Priority: high) → **Notify** the surveyor lead. Try it from **Tests** first: a test writes nothing."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Repairs line department",
+      "text": "In Voice QA → Departments → Add Department, enter Department Name \"Repairs line\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the six General rules",
+      "text": "Open the department → Scoring → Rules → General and add each rule with its pass criteria, rule type Incoming and points, using your own priority names."
+    },
+    {
+      "name": "Add Emergency and Damp and mould",
+      "text": "Use Add Category for each, paste the What it covers text, choose Only on calls it applies to and add the rules with your emergency numbers."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, name it Repair logged and add the choices, successes and reasons. Under Call data, add the four details with New detail.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the review tabs",
+      "text": "Under Scoring → Needs attention, add the three tabs with their conditions and What to do lines, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Start scoring",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Connect your phone system through Custom integration, or upload a week of repair calls under Calls to check the scores.",
+      "screen": "media/screens/voiceqa-calls-list.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will a call about a broken cupboard lose points for skipping the gas questions?",
+      "a": "The danger screen is a General rule, so it is asked on every call, and it takes a few seconds. The Emergency category's own rules are scored only on calls with an emergency."
+    },
+    {
+      "q": "Can we see which tenants have reported damp more than once?",
+      "a": "Yes. The Repeat damp and mould tab lists every call where the caller said they had reported it before, with the quote, and the call shows on the tenant's contact with its score."
+    },
+    {
+      "q": "Our calls are answered by a contractor's call centre. Can they use this?",
+      "a": "Yes. The contractor makes one department per landlord with that landlord's priorities and timescales, and each landlord's results can be exported from Reports."
+    },
+    {
+      "q": "Does the AI decide the repair priority?",
+      "a": "No. Your agents decide it under your policy. The scorecard checks that they asked the questions the decision depends on and quoted the right timescale."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/property-management/ai-receptionist/",
+    "/industries/property-management/whatsapp-assistant/",
+    "/templates/assistant-starter/property-management/",
+    "/templates/voice-qa-scorecard/home-services-booking/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/awaabs-law-guidance-for-tenants-in-social-housing/awaabs-law-guidance-for-tenants-in-social-housing",
+      "title": "Awaab's Law: Guidance for tenants in social housing - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-calls-list.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*; voiceqa-departments.json list.add, add.form.scoringType.*: Add Department, Department Name, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*, rules.addCategory, category.*: General, Add Category, What it covers, Only on calls it applies to; rule type Incoming",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; One of a list, Yes or no, Text",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; FE locales/en/voiceqa-integration.json: Custom integration, upload",
+    "FEAT: each CRM contact's calls show their Voice QA score; FE locales/en/voiceqa-reports.json page.export: Calls CSV / Rule results CSV",
+    "FE locales/en/workflows-elements.json: On call evaluated, If / else, Create task (Task, Due, Board, Priority), Notify; API templates stickyNotes: Tests write nothing"
+  ],
+  "updated": "2026-12-10"
+}

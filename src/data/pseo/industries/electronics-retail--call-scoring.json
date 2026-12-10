@@ -1,0 +1,154 @@
+{
+  "set": "industries",
+  "slug": "electronics-retail/call-scoring",
+  "lang": "en",
+  "title": "Call Scoring for Electronics Retailers: Faults and Plans",
+  "description": "Call scoring for electronics retailers: one Voice QA department with categories for orders, faults, advice and protection plan offers, plus coaching.",
+  "h1": "Call scoring for electronics retailers",
+  "target_phrase": "call scoring for electronics retailers",
+  "answer": "Call scoring for an electronics retailer means every call on the customer line is scored against rules for its type: order and delivery calls on accuracy, fault calls on stating the caller's rights correctly, advice calls on specifications, and protection plan offers on fair disclosure. In FineGuide's Voice QA, one department with a General category and one category per call type does this, with outcomes, call data and morning lists.",
+  "takeaways": [
+    "One department, a General category and one category per call type, each scored only when it applies.",
+    "Protection plan offers are scored on what the plan adds, its excess, provider, length and a clear yes.",
+    "Needs attention tabs list calls where rights were misstated or a no was not respected.",
+    "Coaching after a low-scoring call can be pointed at the rights rule instead of the greeting.",
+    "Call reason, product category, model and plan offered are picked out of every call."
+  ],
+  "sections": [
+    {
+      "h2": "Which calls reach an electronics retailer's phone line?",
+      "md": "An electronics store's phone line mixes four kinds of call, each with its own way of going wrong. Typical openings:\n\n- \"Has my laptop shipped? I need it for Monday.\"\n- \"The delivery driver left the TV with a neighbour and the box is dented.\"\n- \"My tablet won't charge and it's 18 months old. Is that covered?\"\n- \"The store told me to contact the manufacturer. Is that right?\"\n- \"Is the washer-dryer in stock at your [Northgate] store?\"\n- \"Which of these two soundbars works with my TV's eARC port?\"\n- \"Will this graphics card fit in my case? It's a mid-tower.\"\n- \"I'm buying the fridge by phone. What does the three-year cover add?\"\n- \"I was sold a protection plan I didn't ask for. I want it cancelled.\"\n- \"Your repair centre has had my camera for four weeks.\"\n- \"Can the installer come Saturday instead?\"\n- \"I'd like a quote for 25 laptops for our office.\"\n\nOrder and delivery calls need accuracy. Fault calls need the caller's rights stated correctly. Advice calls need the specifications, not a guess. And protection plan calls need the sale made fairly. One department with a General category and one category per call type scores all of them on the same line, each only on the rules that fit."
+    },
+    {
+      "h2": "How do you set up Voice QA for an electronics phone team?",
+      "md": "In **Voice QA → Departments → Add Department**, name it \"Customer phone line\" and choose **Weighted Scoring**, so a rule worth 20 counts twice as much as one worth 10. Then open **Scoring → Rules**:\n\n- **General** (scored on every call): greets with the store name, confirms identity before discussing an order, owns the call to the end, gives a reference or next step. Keep it to four or five rules.\n- **Order and delivery**, \"Only on calls it applies to\", What it covers: \"The caller asks where an order is, or reports a late, missed or damaged delivery\". The full rule set is in the [order status call scorecard](/templates/voice-qa-scorecard/order-status-calls/).\n- **Faults and warranty**, \"Only on calls it applies to\", What it covers: \"The caller reports a fault or asks about a repair, replacement or refund for a faulty product\". See the [warranty claim call scorecard](/templates/voice-qa-scorecard/warranty-claim-calls/).\n- **Pre-sale advice**, \"Only on calls it applies to\", What it covers: \"The caller asks which product to buy or whether two products work together\". Rules: asks what the caller already owns, answers from the listed specifications, says when it needs checking.\n- **Protection plan offers**, \"Only on calls it applies to\", What it covers: \"The agent offers or the caller asks about a protection plan, extended warranty or service contract\". Rules in the table below.\n\nThe AI decides from \"What it covers\" whether a category applies; a rule that does not apply is left out of the call's score, never counted as zero. A delivery call is scored on General and Order and delivery only.\n\nCalls reach Voice QA from the Android recorder on store phones, from any phone system with an HTTP API through **Custom integration**, or by upload under **Calls**. Under **Settings → Excluded numbers**, add your suppliers' and couriers' numbers so trade calls are never scored."
+    },
+    {
+      "h2": "Why do protection plan calls get their own rules?",
+      "md": "A protection plan sold over the phone is where a customer is most likely to feel misled later, and where agents are tempted to blur what the plan adds. The US Federal Trade Commission's consumer advice on extended warranties and service contracts says such a contract is different from the warranties that may automatically come with a product, costs extra and might cover different issues than the manufacturer's warranty; it tells consumers to ask about deductibles and other hidden costs, who is offering the contract (not necessarily the manufacturer), its length, whether accidental damage is covered and how claims are made (FTC, read 10 December 2026).\n\nThose are the questions a fair offer answers before the customer is asked to decide, so they are the rules in the table: what it adds beyond the manufacturer's warranty, the excess, the provider, the length, the claims route, and a clear yes before it is added. The rule \"Respects a no\" catches the second and third attempt that customers complain about. Check the rules on selling such products in your own country, and write your plan's real terms into the pass criteria."
+    },
+    {
+      "h2": "Which outcome and call data suit electronics calls?",
+      "md": "Under **Scoring → Outcome**, turn on **Count an outcome on each call**: \"Resolved\", asked as \"Was the caller's request settled on this call?\", answered as **One of a few choices**: Resolved on the call, Repair or return booked, Passed to another team, Not resolved. The first two count as a success; reasons for the rest: Waiting for supplier, Needs manager, Missing information, Caller hung up.\n\nUnder **Call data**, add:\n\n- \"Call reason\" (One of a list): Order status, Delivery problem, Fault, Advice, Protection plan, Installation, Business order.\n- \"Product category\" (One of a list): TV and audio, Computing, Phones, Appliances, Cameras, Gaming, Accessories.\n- \"Model\" (Text): the model the caller names.\n- \"Plan offered\" (Yes or no).\n\n**Reports → By tag** and the call data together show, for example, whether appliance fault calls end unresolved more often than phone fault calls."
+    },
+    {
+      "h2": "What should the Needs attention page list each morning?",
+      "md": "Under **Scoring → Needs attention**, add tabs a team leader can work through before opening:\n\n- **Rights misstated**: \"States the caller's rights correctly\" (Faults and warranty) scored under its full points. What to do: \"Call the customer back today with the correct position and log it.\"\n- **Plan pressure**: \"Respects a no\" under its full points. What to do: \"Listen today; contact the customer if the plan was added.\"\n- **Not resolved**: Resolved is Not resolved. What to do: \"Owner calls back by noon.\"\n- **Low score**: call score under 60.\n\nTurn on **Only quotes found in the transcript**, so every line a manager reads is backed by what was actually said."
+    },
+    {
+      "h2": "Which answers should every agent give the same way?",
+      "md": "Scores improve fastest when the desk has one agreed answer for the questions that cause disputes. Write them down, coach to them, and load the same text into your chat assistant under **Learning Context → Questions and answers** so phone and chat agree. Replace the [brackets]:\n\n1. **Q:** Do I have to go to the manufacturer with a fault? **A:** [No. Your contract is with us. We arrange the repair, replacement or refund under your rights and our policy.]\n2. **Q:** How long does a repair take? **A:** [Most repairs take [10] working days from collection. We update you by email at each step.]\n3. **Q:** Can I cancel the protection plan? **A:** [Yes, within [45] days for a full refund, and afterwards for a part refund, under the plan terms.]\n4. **Q:** Will I get a loan device? **A:** [For laptops and phones covered by our plan, yes, while the repair lasts.]\n5. **Q:** The box was damaged on delivery. Should I refuse it? **A:** [Sign for it as damaged, photograph the box and the product, and call us the same day.]\n6. **Q:** Can I return an opened item? **A:** [Unopened items within [30] days. Opened items that work are accepted within [14] days, complete and with accessories.]\n7. **Q:** Do you price match? **A:** [On identical models from [named retailers], in stock, on the day of purchase.]"
+    },
+    {
+      "h2": "Which workflows act on a scored call?",
+      "md": "Two templates from **Workflows → Templates** fit an electronics phone team:\n\n- **Coaching after a low-scoring call** runs **On call evaluated** and, when a call scores under 60 or fails the \"Greeting\" rule, makes a task to review the call with the agent, due in 2 days, with the evaluation's conclusion, and notifies the person who has it. Change \"Greeting\" to \"States the caller's rights correctly\", and the account owner to your customer service manager.\n- **Call summary on the contact** runs **On call transcribed**: it writes a short summary on the caller's contact and, if the caller was promised a call back on a date, makes a callback task due that day. A repair caller told \"we'll ring you Thursday with the engineer's report\" gets a Thursday task without anyone typing it.\n\nRun both from **Tests** on a real call first; nothing is written by a test."
+    },
+    {
+      "h2": "Which numbers should a customer service manager read?",
+      "md": "- **Rule results by category**: **Reports → Rules** shows the strongest and weakest rules; for most electronics desks, rights on faults and plan disclosure are the ones to watch.\n- **Outcome trend**: **Reports → Progress → Over time** for the Resolved rate, and **Why calls were not Resolved** for the reasons.\n- **Agents needing help**: the Staff list's \"Scoring under 60\" and the coaching panel's **Work on these first**.\n- **Plan offers**: calls with Plan offered = yes against Protection plan offers scores.\n- **Call mix**: Call reason values per week. A rise in delivery problem calls after a courier change shows within days."
+    },
+    {
+      "h2": "What does a week of scored calls look like?",
+      "md": "An illustration, not data from a real store. An electronics retailer with a phone team of eight, one week in November:\n\n- **Monday**: 410 calls scored. Order and delivery calls are 46% of the week; Faults and warranty 21%; Protection plan offers apply to 38 calls.\n- **Tuesday 08:30**: Needs attention lists 6 calls under Rights misstated: in each, a caller with a tablet under two years old was told to contact the manufacturer. The team leader calls them back and the desk's answer 1 is re-read at the morning briefing.\n- **Wednesday**: Plan pressure lists 2 calls from one agent who offered the plan three times after a no. The coaching review records **To improve** notes; the agent reads them under **My calls**.\n- **Friday**: **Why calls were not Resolved** shows \"Waiting for supplier\" as the top reason, all on appliance faults. The manager raises it with the appliance supplier with the calls attached."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for the Protection plan offers category (Weighted, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Separates plan from legal rights",
+        "Agent says the plan is in addition to the customer's legal rights and the manufacturer's warranty",
+        "20"
+      ],
+      [
+        "Says what it adds",
+        "Agent names what the plan covers beyond the manufacturer's warranty, such as accidental damage or the years after it ends",
+        "20"
+      ],
+      [
+        "States the excess and the length",
+        "Agent gives any excess per claim and how long the cover lasts",
+        "15"
+      ],
+      [
+        "Names the provider and the claims route",
+        "Agent says who provides the plan and how a claim is made",
+        "10"
+      ],
+      [
+        "Asks for a clear yes",
+        "The plan is added only after the customer clearly agrees to it",
+        "20"
+      ],
+      [
+        "Respects a no",
+        "After the customer declines, the agent does not offer the plan again on the call",
+        "10"
+      ],
+      [
+        "Mentions cancellation",
+        "Agent says how and when the plan can be cancelled",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can one department score order, fault and plan calls differently?",
+      "a": "Yes. Put each call type in its own category scored only on calls it applies to; the AI reads What it covers and leaves out rules that do not apply, so a delivery call is never marked down on plan rules."
+    },
+    {
+      "q": "How does Voice QA know a protection plan was mentioned?",
+      "a": "From the transcript. The Protection plan offers category applies when the agent offers, or the caller asks about, a plan, extended warranty or service contract, and the quotes are shown with each rule result."
+    },
+    {
+      "q": "Can we keep calls from suppliers and couriers out of the scores?",
+      "a": "Yes. Add their numbers under Excluded numbers in the department's settings; calls from those numbers are never scored."
+    },
+    {
+      "q": "Which rule should trigger coaching for an electronics desk?",
+      "a": "Point the Coaching after a low-scoring call template at the rule about stating the caller's rights correctly, since a wrong answer there turns into a complaint, and keep the under-60 condition for everything else."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/order-status-calls/",
+    "/templates/voice-qa-scorecard/warranty-claim-calls/",
+    "/templates/voice-qa-scorecard/complaint-handling/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/industries/electronics-retail/website-chatbot/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://consumer.ftc.gov/articles/extended-warranties-and-service-contracts",
+      "title": "Extended Warranties and Service Contracts - FTC Consumer Advice",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-reports-coaching.png",
+    "media/screens/voiceqa-not-booked.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Weighted Scoring; voiceqa-departments.json rules.scoring.weighted.hint: one worth 20 counts twice as much as one worth 10",
+    "FE locales/en/voiceqa-departments.json rules.general.*: General applies to every call; category.*: What it covers, Only on calls it applies to; a rule that does not apply is left out, never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success reasons",
+    "FE locales/en/voiceqa-departments.json callData.*: One of a list, Text, Yes or no; workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: Needs attention tabs by score, rule points, outcome; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json excluded.*: Excluded numbers never scored",
+    "BRIEF 0: call sources Android recorder, Custom integration (any phone system with an HTTP API), manual upload",
+    "FE locales/en/voiceqa-reports.json: Rules (strongest/weakest), Progress (Over time, Why calls were not …), By tag; voiceqa.json coaching.* Work on these first; staff list Scoring under 60; review.kind.* To improve; nav.myCalls",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: On call evaluated, score under 60 or failed Greeting rule, review task due in 2 days with conclusion, notify",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, summary on the contact, callback task due on promised date",
+    "FE locales/en/agents-context.json: Questions and answers",
+    "API templates stickyNotes: Tests write nothing"
+  ],
+  "updated": "2026-12-10"
+}

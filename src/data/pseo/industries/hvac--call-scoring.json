@@ -1,0 +1,153 @@
+{
+  "set": "industries",
+  "slug": "hvac/call-scoring",
+  "lang": "en",
+  "title": "HVAC Call Scoring: Renewals, Refrigerant Talk, Coaching",
+  "description": "Score HVAC calls with Voice QA: departments for service and plan renewals, rules on refrigerant and value, renewal outcome and lead capture.",
+  "h1": "Call scoring for HVAC companies",
+  "target_phrase": "hvac call scoring",
+  "answer": "HVAC call scoring means every call your office makes or takes is transcribed and graded against your own rules, per department. For an HVAC contractor, set up separate departments for the service desk, maintenance plan renewals and comfort advisors; score renewal calls on value recaps and accurate refrigerant answers; record why members did not renew; and let a workflow turn replacement interest into a deal for an advisor.",
+  "takeaways": [
+    "One Voice QA department per call type: service desk, plan renewals, comfort advisors.",
+    "Renewal rules stress last year's value before price; equipment rules count only when the member raises a concern.",
+    "Refrigerant and certification rules follow the EPA's homeowner guidance: repair leaks, use Section 608 certified technicians.",
+    "Replacement interest captured as call data becomes a deal and an advisor task through an On call evaluated workflow."
+  ],
+  "sections": [
+    {
+      "h2": "Which calls at an HVAC company are worth scoring?",
+      "md": "An HVAC business lives on three kinds of phone call, and each fails in its own way:\n\n- **Inbound service calls.** A homeowner with no cooling or no heat. The call fails when nobody asks about the equipment, the visit window is vague, or the diagnostic fee comes as a surprise on the doorstep.\n- **Maintenance plan renewals.** The office rings members whose plan ends next month. These fail quietly: the agent reads a price, the member says \"I'll think about it\", and the plan lapses. Plan members are the customers most likely to buy their next system from you, so every lapse costs more than one tune-up.\n- **Replacement follow-ups.** A comfort advisor calls after an in-home visit about a new furnace, heat pump or condenser. These fail when the advisor talks only about price and never about the homeowner's comfort complaint.\n\nVoice QA scores each of these against your own rules, per department: transcript, sentiment, a Pass, Partial or Fail on every rule that applies (N/A where it does not), quotes from the call for each result, a conclusion and suggestions. This page sets it up for the renewal calls; the inbound service line has a ready-made [HVAC service call scorecard](/templates/voice-qa-scorecard/hvac-service-calls/)."
+    },
+    {
+      "h2": "How should the departments be split?",
+      "md": "One department per call type, because the rules, the outcome and the people differ. In **Voice QA → Departments → Add Department**, enter the Department Name and choose **Weighted Scoring** for each:\n\n| Department | Who takes the calls | Rule type |\n|---|---|---|\n| Service desk | Customer service reps on the main line | Incoming |\n| Plan renewals | One or two office staff, or a technician on light-duty days | Outgoing |\n| Comfort advisors | Replacement sales staff after an in-home visit | Outgoing |\n\nThen, in each department, open **Settings → Excluded numbers** and add your parts distributors, the equipment manufacturer's tech line and your own technicians' mobiles. Those numbers are never scored, so a 40-minute warranty call with a manufacturer does not drag down someone's average.\n\nCalls reach Voice QA from your phone system through a Custom integration (any phone system with an HTTP API), from Android phones through the Android recorder, which suits comfort advisors who call from the road, or by manual upload when you want to try a few calls first. Under **Processing**, switch on **Score new calls** and **Transcribe new calls**, and set the Report language to the one your managers read."
+    },
+    {
+      "h2": "What should a plan renewal call be scored on?",
+      "md": "The rules in the table are written for **Scoring → Rules** in the Plan renewals department. Put the first three rules in a custom category \"Renewal conversation\", set to **On every call**, because every call in this department is a renewal. Put the last four in a second category \"Equipment concerns\", set to **Only on calls it applies to**, with \"What it covers\" written as: the member mentions a fault, an old system, refrigerant, a high energy bill or a recent repair. The AI reads that description and decides for each call. When the member raises nothing, those rules are left out of the score instead of counting as zero, and a clean renewal can still reach 100.\n\nWeights add up to 100. The heaviest rule is the one that renews plans: stating what the member received last year before the price. A member who hears \"two tune-ups, one capacitor replaced under the plan, no overtime charge on the Sunday call\" is reminded what the plan did for them; a price on its own invites \"I'll think about it\"."
+    },
+    {
+      "h2": "What should agents say about refrigerant and technician certification?",
+      "md": "Owners of older systems often ask on renewal calls whether their unit is \"still legal\" or whether the tune-up will \"top it up\". The answers your staff give should match the regulator. The US EPA's homeowner page says homeowners can keep using air-conditioning equipment that runs on HCFC-22 (R-22) and are not required to replace it. The same page tells homeowners to choose a technician with the required EPA Section 608 certification, and to ask technicians to find and repair leaks rather than top off a leaking system (EPA, read 10 December 2026).\n\nThat gives two checkable rules. \"Explains leak repair\" passes when an agent, asked about adding refrigerant, says the technician looks for the leak and repairs it. \"Confirms certification\" passes when an agent, asked whether technicians are certified, confirms Section 608 certification. Check what applies in your own state and country before you write the pass criteria; this is not legal advice."
+    },
+    {
+      "h2": "How are the outcome, call data and Needs attention tabs set up?",
+      "md": "**Outcome** (Scoring → Outcome): name it \"Plan renewed\", with \"What to ask of each call\" as \"Did the member renew or upgrade their maintenance plan on this call?\". Choose **One of a few choices**: Renewed, Upgraded, Callback agreed, Cancelled. Mark Renewed and Upgraded as **Counts as a success**. Under **When it is not a success**, list the reasons: Price, Moving house, System replaced elsewhere, Unhappy with last visit, Did not see the value. **Reports → Progress → Why calls were not Plan renewed** then lists them in your own words.\n\n**Call data** (Scoring → Call data):\n\n- \"System age\" (Number): the age in years the member mentions, empty when not said.\n- \"Refrigerant mentioned\" (One of a list): R-22, Newer refrigerant, Not mentioned.\n- \"Replacement interest\" (Yes or no): the member asks about a new system, a price for replacement or financing.\n\n**Needs attention** (Scoring → Needs attention), each tab with a \"What to do\" line:\n\n- *Lapsed because of a visit*: the outcome reason is Unhappy with last visit. What to do: the service manager calls the member back within a day.\n- *Top-off promised*: \"Explains leak repair\" scored zero. What to do: correct it with the agent and call the member back with the right answer.\n- *Cancelled over price*: Plan renewed is not a success and the reason is Price. What to do: the office manager calls back with the plan's payment options or a smaller plan.\n\nTurn on **Only quotes found in the transcript**, so every tab shows the member's own words. Replacement interest, being call data, is picked up by the workflow below rather than a tab."
+    },
+    {
+      "h2": "Which workflow turns a renewal call into a replacement lead?",
+      "md": "A member who says \"the unit is 17 years old, what would a new one cost?\" is a sales lead hiding inside a service call. Catch it with a workflow in **Workflows → Yours → New workflow**:\n\n- **On call evaluated**, In these departments: Plan renewals. It starts once per call, after the call is scored.\n- → **If / else**: the call data \"Replacement interest\" is yes.\n- → yes: **Create deal** in your replacements pipeline, linked to the member's contact, with the system age in the deal details; **Create task** \"Call about a replacement\" for the comfort advisor, **Due** in 2 days, **Link to contact** and **Link to deal**; **Notify** the advisor.\n- → no: nothing.\n\nFor coaching, start from the template **Coaching after a low-scoring call** (Workflows → Templates → Use this template). It makes a review task when a call scores under 60 or fails one named rule. Change the rule from \"Greeting\" to \"States last year's value first\" and the task owner to your office manager. Test both under **Tests**: a test runs the steps on a real record without writing anything."
+    },
+    {
+      "h2": "Which numbers should the service manager watch?",
+      "md": "- **Renewal rate**: the share of calls with Renewed or Upgraded, on **Reports → Progress → How calls ended**.\n- **Why calls were not Plan renewed**: if \"Unhappy with last visit\" grows, the problem is in the field, not on the phone.\n- **Weakest rules** on **Reports → Rules**, per department.\n- **Staff by rule** on the **Reports → Overview** page: who skips the value recap, who handles refrigerant questions well.\n- **Scoring under 60** on the **Staff** list, to choose whose calls to review this week.\n- **Each member's history**: each CRM contact's calls show their Voice QA score, so the advisor who calls about a replacement sees how the renewal call went."
+    },
+    {
+      "h2": "What does a renewal week look like once calls are scored?",
+      "md": "An illustration, not a real company's figures. A residential HVAC firm with about 1,400 plan members, in early October:\n\n- **Monday**: two office staff make 120 renewal calls. Voice QA scores them overnight.\n- **Tuesday 8:30**: the Needs attention page shows three *Lapsed because of a visit* calls. All three name the same summer week, when a new technician missed the condensate drain on each tune-up. The service manager calls the members and books return visits.\n- **Tuesday**: the workflow has opened nine replacement deals from calls where members asked about new systems. Advisors call them by Thursday.\n- **Wednesday**: **Reports → Rules** shows \"States last year's value first\" as the weakest rule for one agent. The manager writes a coaching review with a **Well done** note on refrigerant answers and a **To improve** note on the recap; the agent reads it under **My calls**.\n- **Friday**: one call shows \"Top-off promised\". The agent corrects it with the member the same day."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for maintenance plan renewal calls (Outgoing, Weighted, 100 points)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the member and the address",
+        "Agent confirms they are speaking to the plan holder and which property the plan covers",
+        "10"
+      ],
+      [
+        "States last year's value first",
+        "Before the price, agent lists what the member received under the plan this year: visits, parts, priority calls",
+        "25"
+      ],
+      [
+        "Explains the renewal plainly",
+        "Agent states the renewal term, what is included and how payment works, without pressure or invented deadlines",
+        "15"
+      ],
+      [
+        "Asks about the equipment",
+        "When the member mentions a fault or an old system, agent asks its age and what is happening (equipment concerns category)",
+        "15"
+      ],
+      [
+        "Explains leak repair",
+        "When the member asks about adding refrigerant, agent says the technician finds and repairs the leak rather than topping off",
+        "15"
+      ],
+      [
+        "Confirms certification",
+        "When asked, agent confirms technicians hold EPA Section 608 certification",
+        "10"
+      ],
+      [
+        "Offers an advisor visit",
+        "When the member asks about replacing the system, agent offers a comfort advisor call or visit with a date",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can we score technicians' calls from their own phones?",
+      "a": "Yes. The Android recorder sends calls from a technician's or advisor's Android phone into Voice QA, where they are scored with the department's rules. Add numbers you never want scored under Excluded numbers."
+    },
+    {
+      "q": "Does a renewal call lose points when the member mentions no problem?",
+      "a": "No. Rules in a category scored only on calls it applies to are left out when the call does not touch them, so a short, clean renewal can score 100."
+    },
+    {
+      "q": "Can the score show up on the customer's record?",
+      "a": "Yes. Each CRM contact's calls show their Voice QA score, so anyone who calls the member next sees how the last call went."
+    },
+    {
+      "q": "Our reps speak Spanish with many customers. Does scoring still work?",
+      "a": "Yes. Rules can stay in English while calls are in another language, and reports can be written in 30 languages; set the report language under Processing."
+    },
+    {
+      "q": "How soon do we see results after turning it on?",
+      "a": "Each new call is transcribed and scored as it arrives once Score new calls and Transcribe new calls are switched on. Most managers read Reports weekly."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/hvac-service-calls/",
+    "/industries/hvac/ai-receptionist/",
+    "/templates/call-script/hvac-maintenance-reminder/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/blog/call-center-qa-checklist/",
+    "/best/call-center-qa-software/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.epa.gov/ods-phaseout/homeowners-and-consumers-frequently-asked-questions",
+      "title": "Homeowners and Consumers: Frequently Asked Questions (HCFC-22 phaseout) - US EPA",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-reports-coaching.png",
+    "media/screens/voiceqa-staff-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.*: Add Department, Department Name, Scoring Type Weighted Scoring; rulesEditor types Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json category.*: custom category On every call / Only on calls it applies to, What it covers, a rule that does not apply is left out never zero",
+    "FE locales/en/voiceqa-departments.json rules.scoring.*: Weighted, call score out of 100",
+    "FE locales/en/voiceqa-departments.json outcome.*: What to ask of each call, One of a few choices, Counts as a success, When it is not a success; voiceqa-reports.json missed.*: Why calls were not <outcome>",
+    "FE locales/en/voiceqa-departments.json callData.*: Number, One of a list, Yes or no; workflows act on call data",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.subjects.*: Needs attention tabs on score, a rule's points, the outcome or its reason; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language; Excluded numbers never scored",
+    "BRIEF section 0: call sources Android recorder, Custom integration (any phone system with an HTTP API), manual upload",
+    "FEAT: transcript, sentiment, Pass / Partial / Fail, N/A, quotes, conclusion, suggestions; reports in 30 languages; each CRM contact's calls show their Voice QA score",
+    "FE locales/en/voiceqa-reports.json: Overview (Staff by rule), Progress (How calls ended, Why calls were not), Rules (Strongest / Weakest rules); voiceqa.json Staff Scoring under 60, review Well done / To improve, nav My calls",
+    "FE locales/en/workflows-elements.json triggers.callEvaluated.* (On call evaluated, once per call), shared.departmentFilter In these departments, If / else, Create deal, Create task (Due, Link to contact, Link to deal), Notify",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score under 60 or failed 'Greeting', review task due in 2 days, notify",
+    "API templates stickyNotes: Tests run steps on a real record without writing anything"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,149 @@
+{
+  "set": "industries",
+  "slug": "self-storage/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Self Storage: Gate Codes, Move-Ins",
+  "description": "AI receptionist for self storage: answers each site's phone when the office is empty, logs move-ins and access issues, sends lien calls to the manager.",
+  "h1": "AI receptionist for self storage facilities",
+  "target_phrase": "ai receptionist for self storage",
+  "answer": "An AI receptionist for a self storage business answers each site's phone while the manager is in the yard, on a move-in or off duty. It answers sizes, prices, access hours and storage rules from your documents, takes move-in, move-out and gate problems as callback tasks, and puts callers about lien notices, break-ins or water in a unit through to the manager during team hours.",
+  "takeaways": [
+    "Each site's number rings its own assistant through Number Routing, so answers match that site.",
+    "Move-in, move-out and access requests become CRM callback tasks with the unit and the caller's words.",
+    "Lien notice, overdue and damage calls go to a person; the assistant never states balances or sale dates.",
+    "Instructions for calls forbid reading out gate codes or account details to any caller.",
+    "A scheduled workflow sweeps the callback tasks, so a lien or damage call is never left waiting in the general queue."
+  ],
+  "sections": [
+    {
+      "h2": "Who rings a self storage facility, and about what?",
+      "md": "A storage site is often run by one or two people who also show units, clean vacated ones, check locks and sell boxes. The phone rings while they are on the far side of the yard. The calls fall into four groups:\n\n**People who want storage:** \"Do you have a 10x10 free this weekend?\", \"How much is the smallest unit?\", \"Can I come and look at one this afternoon?\", \"Do you have outside parking for a van?\"\n\n**Tenants using the site:** \"The gate keypad isn't taking my code\", \"What time does the gate open on Sunday?\", \"Can you take a courier delivery for unit 214?\", \"My brother needs to get something out of my unit, can he?\"\n\n**Tenants leaving or changing:** \"I'm moving out on Friday, what do I need to do?\", \"Can I swap to a smaller unit?\"\n\n**Calls with money or risk in them:** \"I got a letter saying my things will be sold\", \"Why is there a second lock on my unit?\", \"There's water coming in under my unit door\", \"My lock has been cut.\"\n\nThe first three groups repeat all day and have standard answers. The fourth needs a person, quickly, and the receptionist must recognise it from the first sentence."
+    },
+    {
+      "h2": "Which calls must reach a person, and why are lien calls different?",
+      "md": "**Lien notices and overdue units.** A caller who mentions a letter about a sale, an auction, an overlock or a debt is talking about a legal process with deadlines. In Florida, for example, the self-storage law lets the owner deliver the lien notice in person, by email or by first-class mail with a certificate of mailing; the notice must include an itemised statement of the amount due, a demand for payment within a specified time of not less than 14 days after delivery, and a statement that unpaid property will be advertised and sold; and before any sale the tenant may pay the amount needed to satisfy the lien and reasonable expenses and get the property back (Florida Statutes 83.806, read 10 December 2026). Every day counts for that caller. Other states and countries have their own rules; check them for each site.\n\nSo the assistant never discusses amounts, dates or whether a sale will happen. It puts the call through to the manager, or, outside team hours, takes a callback request that your workflow keeps in front of the manager until it is returned.\n\n**Damage and security.** Water, fire, a cut lock or a break-in are transferred live at any hour if you have an on-call phone.\n\n**Account details.** Balances, payments taken by card, authorised users and gate codes are never given out on the phone by the assistant. Callers who ask are offered a callback from the manager, who can check who they are."
+    },
+    {
+      "h2": "How do you set up the phone line for one site or many?",
+      "md": "1. **Numbers.** Calls arrive over Twilio or your own SIP trunk. Under **Telephony → Number Routing**, send each site's number to the assistant you choose. Sites with different prices, hours or rules get their own assistant: build one, then **Clone this assistant** on the Persona page and change the site facts.\n2. **Answering hours.** **Always** on the **Voice** page: tenants call about gate codes at 6:00 and 21:00.\n3. **Transfer to a person.** Choose **Transfer the call to your team**, put the manager's mobile in **Team number** with its country code, set **When** to **Only during team hours**, and switch on **Also take callback requests**, so outside team hours the caller's request and number become a task in your CRM.\n4. **Greeting.** \"[Brand] Storage, [site name]. I can help with unit sizes, prices, access or moving in or out. If water is coming into your unit or your lock has been cut, say 'urgent'.\"\n5. **Greet returning callers by name**, once tenants' numbers are in Contacts.\n6. **Languages.** Add the languages your tenants speak; the assistant answers in the language the caller speaks.\n7. **Instructions for calls**, used instead of the Persona instructions on calls:\n\n> Never read out a gate code, a balance, a unit number or the names of authorised users, whoever the caller says they are. For a lien notice, an auction, an overlock, a debt or a payment problem, transfer the call; outside team hours, take a callback request and say the manager will call today or first thing tomorrow. For water, fire, a cut lock or a break-in, transfer the call. For a new rental, ask the size or what they are storing, the move-in date and a phone number, and take a callback request."
+    },
+    {
+      "h2": "Which answers should the storage phone line give?",
+      "md": "Add these under **Learning Context → Questions and answers**. Keep them short enough to say aloud:\n\n1. **Q:** Are you open on public holidays? **A:** The gate opens as usual. The office is [closed on public holidays].\n2. **Q:** My code doesn't work. **A:** Codes stop working [when a payment is missed or after access hours]. I'll ask the manager to call you back about your account.\n3. **Q:** Can I look at a unit before I rent? **A:** Yes, during office hours. Tell me when you'd like to come and the manager will confirm.\n4. **Q:** What do I need to bring on move-in day? **A:** Photo ID, a payment card and a lock. We sell locks at the office.\n5. **Q:** Can you sign for a delivery for me? **A:** [During office hours, for business customers who have the delivery service.]\n6. **Q:** Can I drive up to my unit? **A:** [Ground-floor units at [site] are drive-up. Upper floors have trolleys and a lift.]\n7. **Q:** How do I move out? **A:** Give [7 days'] notice, empty and sweep the unit, and remove your lock. I can take your notice now as a request.\n8. **Q:** Do you store cars? **A:** [Yes, in our outdoor parking at [site], with valid insurance and registration.]\n\nThe website chat's own set and the full starter are linked from the [self storage website chatbot](/industries/self-storage/website-chatbot/) page and the [self storage assistant starter](/templates/assistant-starter/self-storage/)."
+    },
+    {
+      "h2": "Which workflow keeps lien and damage callbacks in front of the manager?",
+      "md": "Callback tasks land in the first column of your default CRM board in the order calls arrive. Each title starts \"Callback request:\" followed by the tenant's name and number, and the description holds what they asked for, in the assistant's words. A lien call left behind a box order is the risk. During team hours the transfer deals with it on the call; for requests taken at night or while the manager is in the yard, a scheduled workflow goes through the board instead. Build it in **Workflows → Yours → New workflow**:\n\n```text\nWHEN  On a schedule\n      Times: 08:00, 11:00, 14:00, 17:00, 20:00, 22:00\n      Days:  Monday … Sunday\n1. Find records  \"Lien calls waiting\"       (step id: find_lien_calls)\n     Find: Tasks\n     Where: Title        contains   Callback request\n            Description  contains   lien\n            Status       is         Todo\n   ├─ Found records → For each\n   │      List to loop over: Matching tasks     Call each item: task\n   │      Notify  Tell: site manager, area manager\n   │              Subject:      Call back today: {{item.title}}\n   │              What it says: {{item.description}}\n   │              Links to:     A task — current item › Task ID\n   └─ No matches → nothing\n```\n\nFind records only returns tasks that pass all of its rules, so each lane is its own copy of this workflow, with its own word and its own people:\n\n- **\"auction\", \"overdue\", \"sale\":** the site manager and the area manager, as above.\n- **\"water\", \"break\", \"cut\":** the manager and the maintenance lead, with the tenant's number in the message.\n- **\"code\", \"gate\":** the site manager only, at 08:00 and 17:00.\n\nMatching ignores capitals and finds the word inside longer ones, so \"break\" also catches \"break-in\" and \"broken into\". New rental and move-out requests need no sweep: the manager works them from the board, adds the rental to the rentals pipeline as a deal once the unit is agreed, and books the move-out check.\n\nA lien or damage callback still in the first column is announced again at the next time, so it stays in front of the manager until someone moves it to In Progress. The 20:00 and 22:00 runs are there for damage reported after hours. Times use the workflow's own time zone (**More → Settings**); a run missed by more than five minutes is skipped. Press **Run test** in **Tests** against your real board: it lists the notifications it would send, and sends none."
+    },
+    {
+      "h2": "How are the manager's account calls scored?",
+      "md": "The calls where a manager talks to a tenant about an overdue unit or a lien notice are the ones most likely to end in a complaint, so score them. Upload or connect the manager's calls to a \"Store accounts\" department in **Voice QA** (Android recorder for a site mobile, a Custom integration for a phone system with an HTTP API, or manual upload), with **Weighted Scoring** and the rules in the table. Put them in a category scored **Only on calls it applies to**, whose \"What it covers\" describes a tenant discussing an overdue balance, a lien notice, an overlock or a sale. Add **Call data** `payment_agreed` (Yes or no) and `notice_received` (Yes or no). A **Needs attention** tab listing calls where \"Checks who is calling\" scored zero shows calls to review the same day."
+    },
+    {
+      "h2": "Which numbers tell you the phone line is working?",
+      "md": "- **Callback tasks per site per day** in **CRM → Tasks**, and how many are still open at the end of the day.\n- **Lien or overdue callbacks picked up the same day**: the tasks the lien sweep announced, and whether each left the first column before closing time.\n- **New rental deals from phone calls**: **New deals by source** on the **CRM Dashboard**.\n- **What callers ask** and their sentiment on the assistant's **Analytics** page; many gate-code calls after 18:00 may mean the access hours sign is unclear.\n- **Weakest rule** for the Store accounts department in **Voice QA → Reports → Rules**."
+    },
+    {
+      "h2": "What does a day on the phone look like? An example",
+      "md": "An illustration for one site with a single manager, not measured data:\n\n- **06:10**: a tradesman's code is refused. The assistant explains access hours and takes a callback request; the 08:00 sweep tells the manager, who calls straight away.\n- **09:45**: the manager is showing a unit. A caller asks for a 5x10 for Saturday; the assistant answers the price from the rate sheet and takes the request. After the viewing, the manager adds it as a deal.\n- **12:30**: a tenant says a letter warns that her unit will be sold. The assistant transfers the call to the manager's mobile; they agree a payment that afternoon.\n- **19:15**: water is reported under unit 118's door. Outside team hours, the request becomes a callback task; the 20:00 sweep tells the manager and the maintenance lead.\n- **Next day**: Voice QA scores the manager's call about the lien letter: every rule passed except the written recap."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for store manager calls about overdue units and lien notices (scored only on calls they apply to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Checks who is calling",
+        "Confirms the caller is the tenant or an authorised user before discussing the account",
+        "25"
+      ],
+      [
+        "States the position clearly",
+        "Gives the amount due and the key dates from the account, without guessing",
+        "20"
+      ],
+      [
+        "Explains how to resolve it",
+        "Explains how and where to pay and what happens once payment is made",
+        "20"
+      ],
+      [
+        "Stays calm and respectful",
+        "No threats, blame or raised voice, even when the tenant is upset",
+        "15"
+      ],
+      [
+        "Agrees a next step",
+        "Agrees a payment, a visit or a callback with a date",
+        "10"
+      ],
+      [
+        "Recaps in writing",
+        "Says a written summary of what was agreed will follow",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the assistant give a tenant their gate code?",
+      "a": "Set it up not to. The instructions for calls tell it never to read out codes, balances or unit numbers; the caller gets a callback from the manager instead."
+    },
+    {
+      "q": "What happens when someone calls about an auction notice?",
+      "a": "During team hours the call is transferred to the manager. Outside them it becomes a callback task, and a scheduled workflow tells the site and area managers at its next run, then again at each run until someone picks it up."
+    },
+    {
+      "q": "Can several sites share one assistant?",
+      "a": "They can, but sites with different prices and hours work better with their own assistant. Number Routing sends each site's number to the right one."
+    },
+    {
+      "q": "Can the assistant rent a unit on the phone?",
+      "a": "On calls it takes the size, date and number as a callback request. The manager confirms the unit and the move-in, and adds the rental as a deal."
+    },
+    {
+      "q": "Can callers speak Spanish or Polish?",
+      "a": "Add those languages on the Voice page. The assistant answers in the language the caller speaks."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/industries/self-storage/website-chatbot/",
+    "/templates/assistant-starter/self-storage/",
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/blog/twilio-ai-voice-agent/",
+    "/voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.flsenate.gov/Laws/Statutes/2024/83.806",
+      "title": "Florida Statutes 2024, section 83.806 Enforcement of lien - The Florida Senate",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/crm-tasks-board.png",
+    "media/screens/voiceqa-call-evaluation.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony.json routing.*: Number Routing sends each number to an assistant; FEAT: Twilio or SIP",
+    "FE locales/en/agents.json persona.copyDelete.clone.*: Clone this assistant",
+    "FE locales/en/agents-voice.json answering.* Always; handoff.* Transfer the call to your team, Team number with country code, When: Only during team hours, Also take callback requests (task in your CRM); sound.* Greeting, Languages (answers in the language the caller speaks), Greet returning callers by name; callSettings.* Instructions for calls instead of Persona instructions",
+    "CLIN: API modules/voice/voice.service.ts createCallbackTask: callback task on the default CRM board with phone and request",
+    "FE locales/en/agents-context.json: Questions and answers",
+    "API apps/backoffice-api/src/modules/voice/voice.service.ts:1831-1880 createCallbackTask: title 'Callback request: <caller name> (<phone>)' or 'Callback request (<phone>)', description with Phone, Name and Request:, on the default task board in its first column; API apps/backoffice-api/src/modules/crm/task-status/task-status.service.ts:7-11 (default columns Todo, In Progress, Done)",
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:645-647 (a scheduled run starts with nothing but the organization); FE locales/en/workflows-elements.json triggers.schedule.*, FE workflows-help.json manual.triggers.schedule.* (On a schedule: Times, Days, the workflow's own time zone, a slot missed by more than five minutes is skipped)",
+    "API prisma/schema.prisma model Task (@wf expose Title, Description, Deadline, Priority, Board, Status); API apps/backoffice-api/src/modules/workflow/workflow-crm.service.ts:1333-1337 (task status/board/assignee), :1410-1420 (named by name, case-insensitive), :1553-1595 (text columns: contains, case-insensitive); engine/context.ts CrmListFilter (every rule must hold); FE workflows-elements.json findMany.* (Find records: Find, Tasks, Where; never archived, at most 500)",
+    "FE locales/en/workflows-elements.json forEach.* (List to loop over, Call each item), notify.* (Tell, Subject, What it says, Links to); API apps/backoffice-api/src/modules/workflow/workflow-engine.service.ts:998-1020 (inside a loop over tasks the item is the task: {{item.title}}, {{item.description}}, Task ID); API engine/handlers/notify.handler.ts:1-23",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs the workflow without sending or notifying anything)",
+    "BRIEF section 0: Voice QA call sources Android recorder, Custom integration, manual upload",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*, attention.*: Weighted Scoring, Only on calls it applies to, Yes or no call data, Needs attention tabs",
+    "screen crm-dashboard.png: New deals by source; FEAT Analytics intents and sentiment; voiceqa-reports.json Rules"
+  ],
+  "updated": "2026-12-10"
+}

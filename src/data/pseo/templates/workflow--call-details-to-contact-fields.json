@@ -1,0 +1,118 @@
+{
+  "set": "templates",
+  "slug": "workflow/call-details-to-contact-fields",
+  "lang": "en",
+  "title": "Extract Call Details into CRM Fields: Workflow Recipe",
+  "description": "A FineGuide workflow recipe: when a call is transcribed, AI pulls budget, decision date and other facts from it and writes them into the contact's fields.",
+  "h1": "Put what callers say into the contact's CRM fields",
+  "target_phrase": "extract call data to crm fields",
+  "answer": "A recipe for Workflows → New workflow. When Voice QA has transcribed a call linked to a contact, an Extract step reads the transcript for the values you name, each typed: a budget as a number, a decision date as a date, a property type as one of your choices. Update contact then writes them into the contact's custom fields. Anything not mentioned leaves the field as it was.",
+  "takeaways": [
+    "Not a Templates card: you assemble it yourself from New workflow.",
+    "Typed values: a number is a number and a date is a date, so CRM filters and later rules work on them.",
+    "Values the model cannot find stay empty and never overwrite what the contact already holds.",
+    "Runs on transcription, so it works whether or not the department also scores calls."
+  ],
+  "sections": [
+    {
+      "h2": "What is the point of filling fields from calls?",
+      "md": "The facts that qualify a customer are said out loud on calls: *we have about eight thousand set aside*, *we decide after the board meeting on the 14th*, *we are with another provider until spring*. They end up in a salesperson's memory or in a notes box nobody can filter. With them in proper fields, you can sort contacts by budget, list everyone deciding this month, or build a campaign for people tied to a competitor.\n\nThis recipe writes those fields after every transcribed call. It suits sales teams in property, renovation, solar, insurance, recruitment and B2B services, anywhere a first call collects the same handful of facts each time."
+    },
+    {
+      "h2": "The recipe, with every setting",
+      "md": "The four values are an example; name the ones your team asks about. The step id *read_call* is how the Update contact rows refer to the Extract results.\n\n```text\nRecipe: fill the contact's fields from what was said on the call\nBuild it from: Workflows → New workflow   (you build it; the Templates tab has no card for it)\n\nBefore you start: CRM → Settings → Custom fields, on contacts:\n  Budget (number) · Decision date (date) · Current supplier (text) ·\n  Property type (dropdown: House, Flat, Office)\n\nWHEN  On call transcribed\n      In these departments: Sales\n      Also when somebody processes a call by hand: off\n\n1. If / else  \"Is the call linked to a contact?\"\n     Contact › Contact ID   is not empty\n   ├─ Yes\n   │    Extract  \"Read the facts from the call\"     (step id: read_call)\n   │      Which text: left alone = the call's transcript\n   │      Values to find\n   │        budget            Number   What to look for: the budget the caller\n   │                                    gives for the job, as a number\n   │        decision_date     Date     the date they say they will decide by\n   │        current_supplier  Text     the company they use today, if named\n   │        property_type     One of   Choices: House · Flat · Office\n   │                                    what kind of property the job is for\n   │\n   │    Update contact  \"Save them on the contact\"\n   │      Which contact: This contact\n   │      Set these fields\n   │        Budget            ← {{nodes.read_call.budget}}\n   │        Decision date     ← {{nodes.read_call.decision_date}}\n   │        Current supplier  ← {{nodes.read_call.current_supplier}}\n   │        Property type     ← {{nodes.read_call.property_type}}\n   └─ No → nothing\n```"
+    },
+    {
+      "h2": "How does Extract decide each value?",
+      "md": "Each row under **Values to find** has a name, a type and a sentence under **What to look for**. The model reads the call's transcript, which is what an AI step reads on a call run when **Which text** is left alone, and answers each value in the type you declared. *Number* comes back as a number, *Date* as a date, *One of* as one of the choices you listed or nothing.\n\nA value the model cannot find, or one that would not fit its type, is left empty rather than guessed. That matters for the next step. **Update contact** with *Set these fields* changes only fields whose value reads something, so an empty *budget* leaves the contact's existing budget alone. A second call that does mention the budget fills it in then."
+    },
+    {
+      "h2": "Why only calls linked to a contact, and which calls start it?",
+      "md": "**On call transcribed** starts once a call's transcript is stored, whether or not the call is also scored, once per call. It fires in departments where **Transcribe new calls** is on, and **In these departments** narrows it further, so support calls do not touch sales fields. With **Also when somebody processes a call by hand** off, re-processing old recordings leaves contacts alone.\n\nThe first **If / else** checks that the call belongs to a contact. A call imported from your phone system is matched to the caller's contact; a recording uploaded without a client has nobody to write on, and the run stops there before the AI step is used. **Which contact: This contact** in Update contact means that same caller."
+    },
+    {
+      "h2": "See the values before anything is written",
+      "md": "Open **Tests** and choose a transcribed sales call linked to a contact. **Run test** shows each value Extract found, with its type, and the fields Update contact would set, while the contact stays exactly as it is. If *decision_date* comes back empty on calls where a date was clearly said, sharpen its sentence, for example *the date or weekday they say they will decide, turned into a date*, and run the same call again. Then **Publish** and set the status to **Active**."
+    },
+    {
+      "h2": "Variations",
+      "md": "- **Already collecting Call data?** If the department lists these values under Scoring → Call data, Voice QA extracts them for every call. Drop the Extract step and map **{{call.values.budget}}** and the others straight into Update contact.\n- **Leave a trace on the timeline.** Add **Add a comment** on the contact after Update contact, listing the four values in one line, so the history shows what each call added.\n- **Flag hot leads.** Add an **If / else** after Update contact: *budget is at least 10000* and *decision_date is in the next 30 days*, then **Add or remove tags** *Hot*."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the contact fields",
+      "text": "In CRM → Settings → Custom fields, add the contact fields you want filled, with matching types, and tick Show on card for the ones salespeople should see first."
+    },
+    {
+      "name": "Start the workflow",
+      "text": "In Workflows press New workflow and choose On call transcribed. Pick the sales department under In these departments.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Check for a contact",
+      "text": "Add If / else with the rule Contact › Contact ID is not empty."
+    },
+    {
+      "name": "Add Extract",
+      "text": "Under Yes add Extract from the AI group. Add one row per value with its name, type and what to look for; give One of rows their choices.",
+      "screen": "media/screens/workflow-ai-extract-step.png"
+    },
+    {
+      "name": "Map into Update contact",
+      "text": "Add Update contact, keep This contact, and under Set these fields map each custom field to the matching Extract value.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Test, publish, activate",
+      "text": "Run a test on a transcribed call and read the values, then Publish and set the status to Active."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will a call where the budget was not mentioned erase the budget we had?",
+      "a": "No. Update contact skips a field whose value reads nothing, so an empty Extract value leaves the existing field untouched."
+    },
+    {
+      "q": "Does it need the call to be scored?",
+      "a": "No. On call transcribed starts when the transcript is stored. The department needs Transcribe new calls on; scoring can be on or off."
+    },
+    {
+      "q": "Can two departments fill different fields?",
+      "a": "Yes. Build one copy of the recipe per department, each with its own In these departments setting, its own Values to find and its own fields in Update contact."
+    },
+    {
+      "q": "How many values can one Extract step find?",
+      "a": "As many rows as you add. Keep each one specific: one clear sentence per value gives better answers than a long list of vague ones."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/crm/",
+    "/blog/what-is-speech-analytics/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/templates/workflow/orders-by-email/",
+    "/templates/workflow/deal-from-successful-call/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-ai-extract-step.png",
+    "media/screens/workflow-step-settings.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:733-737 (On call transcribed: the call with its transcript, and the contact), :198-231 (Call transcript, values)",
+    "API apps/backoffice-api/src/modules/voice-qa/services/voice-qa-call-events.service.ts:85-95, :126-134 (transcribed announced whether or not scored; once per call per trigger); FE workflows-help.json manual.triggers.voiceCallTranscribed.watch (only where automatic transcription is on; by hand only if the trigger says so)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/extract.handler.ts; FE locales/en/workflows-elements.json extract.* (Values to find, Name, Type Text/Number/Yes or no/Date/One of, What to look for, Choices; a value not found is left empty); ai.source.help (call transcript by default)",
+    "Extract outputs read as {{nodes.<id>.<name>}}: API apps/backoffice-api/src/modules/workflow/templates/call-summary-on-contact.template.ts:118, orders-by-email.template.ts:100",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/crm-entity.handler.ts:98-139 (Update contact on This contact = the run's contact); API apps/backoffice-api/src/modules/workflow/engine/handlers/crm-shared.ts:35-47 (a mapped value that reads empty is skipped)",
+    "API apps/backoffice-api/src/modules/workflow/schema/entity-schema.registry.ts:1-27, :220-260 (contact custom fields from CRM custom field definitions, typed); FE locales/en/crm-settings.json customFields.* (Show on card)",
+    "Call data values: API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:228 (call.values = the department's variables); FE locales/en/voiceqa-departments.json callData.*",
+    "API apps/backoffice-api/src/modules/workflow/schema/operators.ts:90-92 (number at least; date in the next N days)",
+    "Recipe built by hand from Workflows → New workflow; not one of the 12 templates in API apps/backoffice-api/src/modules/workflow/templates/index.ts (origin/main efc8eee2f)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json list.header.newWorkflow (New workflow), list.tabs (Yours / Templates); FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.palette.title (Add a step), canvas.insert.add, builder.publish.*; FE locales/en/workflows-builder-tools.json status.* (Draft / Active / Paused), more.settings (Description, time zone, steps per run)",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs on a real record, writes nothing, Change values, Save test, nothing sent or notified); API apps/backoffice-api/src/modules/workflow/engine/context.ts:266 (a test run does not wait), :718 (a test run lists an HTTP request and sends nothing)",
+    "FE locales/en/workflows-help.json sections.values.body.* (values inserted as {{ref}}, fallback {{ref ?? text}}, records followed three deep); API apps/backoffice-api/src/modules/workflow/engine/template.ts:5 ({{ref ?? fallback}})"
+  ],
+  "updated": "2026-12-10"
+}

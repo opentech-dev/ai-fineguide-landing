@@ -1,0 +1,120 @@
+{
+  "set": "templates",
+  "slug": "call-script/no-show-follow-up",
+  "lang": "en",
+  "title": "No-Show Follow-Up Call Script (AI Survey Campaign)",
+  "description": "A no-show follow-up call script run as an AI survey: a kind check-in, a yes or no to rebooking, the best time to come, and why the appointment was missed.",
+  "h1": "No-show follow-up call script",
+  "target_phrase": "no show follow up call script",
+  "answer": "This script calls people who missed an appointment, the next working day, as an AI survey campaign. The assistant names the business and number, asks consent, then asks whether they want a new time, when suits them, and what got in the way. It never mentions fees or the reason for the visit. Staff call back those who said yes, using the preferred time.",
+  "takeaways": [
+    "A survey campaign turns each no-show into a rebooking yes or no plus a preferred time.",
+    "The call never names the appointment, in case someone else answers.",
+    "Fees are left to a person on the callback, so the call stays friendly.",
+    "The reasons question shows whether reminders or confirmations need fixing.",
+    "Contacts missing the date field are still called, with the date left out."
+  ],
+  "sections": [
+    {
+      "h2": "The no-show follow-up call script",
+      "md": "Each block below matches a step of **Telephony → Call Campaigns → New campaign**. Fill in the [brackets] before saving.\n\n```text\nCAMPAIGN DETAILS\nName:           Missed appointments - [week of]\nCampaign type:  Survey (answers are extracted per call into a report)\nDescription:    People who did not turn up to an appointment yesterday and have not\n                rebooked. Goal: offer a new time, learn why it was missed.\n\nAI AGENT\nAssistant:      [your assistant with voice calls switched on]\nFirst message:  Hi {{firstName}}, this is the automated assistant at [Business name],\n                calling from [phone number]. We missed you on {{missed_date}} and wanted\n                to check in.\nPrompt:\n  You call people who missed an appointment at [Business name]. Be warm and brief.\n  - Never scold, mention a fee or say the appointment was wasted. If they ask about a\n    missed-appointment charge, say the team will explain it when they call back.\n  - Do not say what the appointment was for. Someone else may have answered.\n  - If the person is not {{firstName}}, ask them to pass on that [Business name]\n    called, give [phone number], and end the call without details.\n  - If they say they are unwell, in pain, or in danger, tell them to call\n    [emergency number] for an emergency, or the team on [phone number].\n  - If they want to stop these calls, confirm it and end the call.\n\nSURVEY QUESTIONS\nConsent (read exactly, required first, a refusal ends the call):\n  \"Could I ask two or three quick questions to help us find you a new time?\"\n\nQ1  Would you like us to find you a new appointment?\n    Answer type: They say yes or no\n    Follow-up on No: \"Is that because you no longer need it, or is something else\n                     in the way?\"\n    Required:    on\nQ2  When is it usually easiest for you to come in?\n    Answer type: One of the options you write\n    Options:     Weekday mornings / Weekday afternoons / Weekday evenings /\n                 Saturdays / Any time\n    Required:    off\nQ3  What got in the way this time?\n    Answer type: One of the options you write\n    Options:     Forgot / Work or family clash / Transport / Felt better /\n                 Worried about cost / Did not know it was booked / Other\n    Follow-up on Did not know it was booked:\n                 \"How do you prefer we remind you: a call, an email, or a message?\"\n    Required:    off\nQ4  Is there anything you want the team to know before they call you?\n    Answer type: Whatever they say\n    Required:    off\n(After the last question the assistant thanks them, says the team will call\n within one working day with times, and repeats [phone number].)\n\nPlaceholders: {{firstName}} (built in), {{missed_date}} (contact custom field)\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer - after 240 min\n                     Busy      - after 30 min\n                     Failed    - after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nChannel:                [Twilio or SIP line showing your main number]\nMaximum parallel calls: 2\n\nSCHEDULE\nCalling hours:  Mon-Fri 11:00-13:00 and 16:30-18:30\nTime zone:      [your local time zone]\n```"
+    },
+    {
+      "h2": "Why follow up a no-show with a survey campaign?",
+      "md": "A missed appointment usually leaves a gap in someone's diary and a person who meant to come. Most did not decide to skip: they forgot, a shift changed, the bus did not come, or they never noticed the booking. A call the next day that offers a new time recovers many of them, and the reason tells you whether reminders, opening hours or booking confirmations need fixing.\n\nA **Survey** campaign suits this because every answer lands in a column you can act on. Q1 gives the list of people to call back with times. Q2 tells the person making those calls which slots to offer first. Q3 is the management question: if \"Did not know it was booked\" keeps appearing, the booking confirmation is the problem, not the patient or client. The campaign works for clinics, physiotherapists, salons, driving instructors, tutors, legal or financial consultations, and service visits where nobody was home."
+    },
+    {
+      "h2": "What must an automated follow-up call say first?",
+      "md": "In the United States, the FCC's Declaratory Ruling of February 2024 (FCC 24-17, read 10 December 2026) confirmed that the TCPA's restrictions on \"artificial or prerecorded voice\" cover current AI technologies that generate human voices, so such calls need the prior express consent of the called party unless an emergency purpose or exemption applies. The ruling also points to the FCC rule that every artificial or prerecorded voice message must, at the beginning, state clearly the identity of the business responsible for the call.\n\nThe first message therefore names the business and its number before anything else. Whether the phone number a client gave when booking covers a reminder or follow-up call depends on your country and on what you told them at the time; check it before launching. The script is deliberately free of offers, so it stays a service call and not a sales call."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Health and care settings**: keep the rule that the call never says what the appointment was for. Add your own wording for patients who say they are too unwell to come, and route them to a clinician by a callback, not to the assistant.\n- **Fees**: if you charge for missed appointments, let a person explain it on the callback. A fee raised by an automated call turns a rebooking into a complaint.\n- **Same-day follow-up**: for appointments missed this morning, start the campaign at 14:00 and set **Max retry attempts** to 1.\n- **Missing dates**: a contact without missed_date is still called; the placeholder is left blank and the assistant is told it does not have that detail, so the first message still makes sense.\n- **Callbacks during the call**: if someone says \"call me in an hour\", the survey can be rescheduled at their request, up to 24 hours ahead and at most twice, and the next call carries on from the first unanswered question without asking consent again.\n- **Language**: set **Call languages** on the AI agent step for a group of clients who prefer another language."
+    },
+    {
+      "h2": "How does the front desk use the report?",
+      "md": "Open the survey report each morning. Q1 shows the share who want a new appointment; in **Comments**, filter Q1 by Yes to get the names, and read Q2 next to each to offer the right slot. The follow-ups on No separate people who no longer need the appointment from those with a problem you can solve. **Export** the report weekly and count Q3 answers: three weeks of \"Forgot\" is a case for a reminder call the day before, which a second campaign can run.\n\nThe outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) shows how many people you reached. A high **No answer** share at midday is a sign to move calling hours to early evening."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the survey campaign",
+      "text": "In Telephony → Call Campaigns → New campaign, name it Missed appointments with the week, and pick the Survey type."
+    },
+    {
+      "name": "Fill in the AI agent step",
+      "text": "Pick the assistant, paste the first message and the prompt, and insert {{firstName}} and {{missed_date}} with the contact field buttons."
+    },
+    {
+      "name": "Write consent and four questions",
+      "text": "Enter the consent sentence, then Q1 as They say yes or no with a follow-up on No, Q2 and Q3 as One of the options you write, Q3's follow-up on Did not know it was booked, and Q4 as Whatever they say.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    },
+    {
+      "name": "Add yesterday's no-shows",
+      "text": "In Segments, choose a segment of contacts tagged as no-shows, or import a CSV or XLSX with a missed_date column. Remove anyone who already rebooked.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the line",
+      "text": "Set Max retry attempts to 2 with the three delays, tick all three Do not retry on reasons, choose the outbound channel and 2 parallel calls, then save on Review."
+    },
+    {
+      "name": "Schedule and test",
+      "text": "On the campaign page, set calling hours and the time zone, place a test call to a colleague's phone, and launch once the call sounds right.",
+      "screen": "media/screens/campaign-report.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will the assistant rebook the appointment on the call?",
+      "a": "No. It records whether the person wants a new time and when suits them, and says the team will call within one working day. A person then books the slot in your own diary."
+    },
+    {
+      "q": "What if a family member answers?",
+      "a": "The prompt tells the assistant to leave only the business name and number, without saying what the appointment was for, and to end the call."
+    },
+    {
+      "q": "Should we call people who missed several appointments?",
+      "a": "Leave repeat no-shows out of this campaign and let a person call them. The reasons in Q3 from earlier campaigns help that conversation."
+    },
+    {
+      "q": "Can we run it every day?",
+      "a": "Yes. Duplicate the campaign each week, or add new no-shows to a running campaign's segment. Keep the same questions so the reasons can be compared over time."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/templates/call-script/clinic-appointment-confirmation/",
+    "/templates/call-script/service-appointment-confirmation/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/voice-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "title": "FCC Declaratory Ruling FCC 24-17 on AI technologies and the TCPA (CG Docket No. 23-362, released 8 February 2024)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-survey-answers.png",
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-report.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.outreach / survey / promotion: write the script yourself; answers extracted per call into a report; accepted / declined / callback conversion report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message replaces the assistant's greeting, Call languages override for this campaign only, Custom script / Pitch script replaces the assistant's prompt, Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; other tokens are contact custom-field codes",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (commit c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail",
+    "FE locales/en/telephony-campaigns-wizard.json editor.*, questions.*: consent Required first, read out exactly as written, a refusal ends the call; A number on a scale / They say yes or no / One of the options you write (options as words) / Whatever they say; Required; follow-up question asked on chosen answers",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: pick segments or Add all CRM contacts (contacts with a phone number); BRIEF 4.7 CSV/XLSX import; Telephony -> Segments",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed each with Retry after (min), Do not retry on: Person declined the call / Conversation finished / Person asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Channel (SIP / PBX / Twilio trunk, its caller ID), Maximum parallel calls 1-100",
+    "FE locales/en/telephony-campaigns.json schedule.*, checklist.*: start, last day, calling hours per weekday, time zone (Every contact is called on this clock, wherever they are); Test call places a real call with the campaign's exact configuration; Duplicate copies as a new draft",
+    "FE locales/en/telephony-campaigns.json outcomeChart.labels.*: Outcome breakdown Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped; contacts.columns.*: Status, Retries, Last call, Duration, Recording, Result; contacts.row.playRecording, openVoiceQa",
+    "FE locales/en/telephony-campaigns.json surveyReport.*, comments.*: per-question answers, Average for scales, Yes share, comments filtered by question and answer with Respondent column; report.exportLabel survey report export",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-survey-realtime.service.ts reschedule(): respondent asks to be called back in N minutes (up to 24 hours, at most 2 times); campaign-dispatcher.service.ts callbackSurveyScript: the callback carries on from the first unanswered question without asking consent again"
+  ],
+  "updated": "2026-12-10"
+}

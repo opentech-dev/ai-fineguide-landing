@@ -1,0 +1,121 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/outbound-appointment-setting",
+  "lang": "en",
+  "title": "Outbound Appointment Setting Scorecard (Voice QA Template)",
+  "description": "A weighted Voice QA scorecard for setters who book visits for closers: clear identity, stop requests honoured, every decider present, details read back.",
+  "h1": "Outbound appointment setting scorecard",
+  "target_phrase": "outbound appointment setting scorecard",
+  "answer": "This scorecard rates outbound appointment setting calls out of 100. General rules cover saying who is calling and why, checking the moment, stopping when asked and making only approved claims. A booking category checks fit, decision makers, read-back of date and place, and what the visit involves. An Appointment set outcome, four call data details and three Needs attention tabs complete it.",
+  "takeaways": [
+    "It scores how a booking was made, so appointments that are likely to be kept score highest.",
+    "Ignoring a request to stop calling has its own Needs attention tab.",
+    "Only a dated appointment with every decision maker counts as a success.",
+    "Objections are captured as call data, so script problems show up across the team.",
+    "A workflow can hand each booked call to the closer as a task the next morning."
+  ],
+  "sections": [
+    {
+      "h2": "The outbound appointment setting scorecard",
+      "md": "Copy it into Voice QA with the steps further down. Replace the [brackets] with your product, booking criteria and approved facts; the points add up to 100.\n\n```yaml\ndepartment: Appointment setting\nscoring_type: Weighted Scoring        # each rule carries its own points; the total is 100\nreport_language: English              # Processing -> Report language\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Says who is calling and why\n        passes: Within the first two sentences gives own name, the company and that the call is about booking a [consultation / visit] for [product or service]\n        type: Outgoing\n        points: 10\n      - rule: Asks if it is a good moment\n        passes: Asks whether the person can talk now, and offers a later time if not\n        type: Outgoing\n        points: 5\n      - rule: Stops calling when asked\n        passes: When the person asks not to be called again, confirms they will not be called and ends the call without another pitch\n        type: All Calls\n        points: 15\n      - rule: Sticks to approved claims\n        passes: Says nothing about savings, prices, grants, approvals or rates beyond these facts - [paste your approved facts]\n        type: All Calls\n        points: 10\n\n  - name: Booking the appointment\n    scored: Only on calls it applies to\n    what_it_covers: The person is open to an appointment or the setter proposes a date for one.\n    rules:\n      - rule: Checks fit before booking\n        passes: Confirms the booking criteria before offering a slot - [for example owns the home / is the account holder / has an active need]\n        type: Outgoing\n        points: 10\n      - rule: Gets every decision maker in the room\n        passes: Asks who else decides and books a time when all of them can attend\n        type: Outgoing\n        points: 10\n      - rule: Reads back date, time and place\n        passes: Repeats the day, the date, the arrival window or start time, and the full address or video link, and the person confirms\n        type: All Calls\n        points: 10\n      - rule: Explains what the appointment involves\n        passes: Says how long it takes, who will come, what to have ready, and whether there is any obligation\n        type: All Calls\n        points: 10\n      - rule: Says how it will be confirmed\n        passes: Says how the confirmation and reminder will arrive (email, letter, a reminder call)\n        type: Outgoing\n        points: 5\n\n  - name: Not now\n    scored: Only on calls it applies to\n    what_it_covers: The person says no, not now, or asks to be sent information instead of booking.\n    rules:\n      - rule: One question after a no, then close\n        passes: After a clear no, asks at most one question about timing or reason, then thanks the person and ends the call\n        type: Outgoing\n        points: 10\n      - rule: Pins down a callback\n        passes: When the person asks to be called later, agrees a day and a time of day, and repeats them\n        type: Outgoing\n        points: 5\n\noutcome:\n  name: Appointment set\n  what_to_ask_of_each_call: Did the person agree to a dated appointment with all decision makers present?\n  answer: One of a few choices\n  choices: [Appointment set, Callback agreed, Information requested, Not interested, Asked not to be called, Wrong person]\n  counts_as_success: [Appointment set]\n  when_it_is_not_a_success: [Not the decision maker, No current need, Bad timing, Already has a provider, Price worry, Asked not to be called, Wrong number]\n\ncall_data:\n  - name: appointment_when\n    type: Text\n    what_to_look_for: The date and time agreed for the appointment, as said on the call. Empty when none.\n  - name: all_deciders_present\n    type: Yes or no\n    what_to_look_for: Yes when the person confirmed every decision maker will attend.\n  - name: appointment_kind\n    type: One of a list\n    values: [At the customer's home, At our office, Video call, Not booked]\n  - name: objections\n    type: Several from a list\n    values: [Price, Timing, Partner not present, Already has a provider, Wants information first, Distrust of calls, None]\n\nneeds_attention_tabs:\n  - name: Stop request ignored\n    list_a_call_when: \"Stops calling when asked\" scored 0 of 15\n    # What to do: add the number to your do-not-call list today and listen to the call with the setter.\n  - name: Booked with gaps\n    list_a_call_when: Appointment set is the outcome and \"Reads back date, time and place\" scored 0 of 10\n    # What to do: call the customer back to confirm before the visit goes in the closer's diary.\n  - name: Unapproved claim\n    list_a_call_when: \"Sticks to approved claims\" scored 0 of 10\n    # What to do: correct the claim in writing before the appointment takes place.\n```"
+    },
+    {
+      "h2": "Which teams is it written for?",
+      "md": "Setters who phone leads and book a meeting for someone else to run: a home improvement surveyor, a solar or heat pump assessor, an insurance or financial adviser, a field sales rep. The setter's job ends when the appointment is in the diary, so a setter can look busy and productive while booking visits that never happen. The closer drives forty minutes, the partner who decides is not home, the address was wrong, or the person never really agreed.\n\nThe scorecard therefore judges the booking, not the count. **Gets every decision maker in the room**, **Reads back date, time and place** and **Explains what the appointment involves** together carry 30 points, because those three are what turn a booked slot into a kept one. The outcome **Appointment set** only counts as a success when the call produced a dated appointment, and the call data detail all_deciders_present lets you compare, setter by setter, how many bookings had everyone in the room."
+    },
+    {
+      "h2": "Why do the identity and stop rules weigh so much?",
+      "md": "Outbound sales calls are the most regulated calls a business makes. For teams calling consumers in the United States, the FTC's guide to the Telemarketing Sales Rule (read 10 December 2026) lists what a telemarketer must disclose promptly, before any sales pitch: the identity of the seller, that the purpose of the call is to sell goods or services, and the nature of those goods or services. The same guide says it is a violation to call any consumer who has asked not to be called again, that sellers must keep their own do-not-call lists, and that calls to a person's home are restricted outside 8 a.m. to 9 p.m. at the location called. It also notes that most calls between a telemarketer and a business are exempt.\n\n**Says who is calling and why** and **Stops calling when asked** follow those points, and the stop rule has its own Needs attention tab because one ignored request is worth more management time than ten weak calls. Other countries set their own rules for sales calls; check yours before you treat this scorecard as your standard. It is a coaching tool, not legal advice."
+    },
+    {
+      "h2": "How do you adapt it to your offer?",
+      "md": "- **Approved claims**: the rule is only as good as the facts you paste into it. List what setters may say, word for word: \"a free 45-minute survey\", \"no obligation to buy\", the incentive schemes you may name. Anything else counts as a claim.\n- **Booking criteria**: write your real fit test into **Checks fit before booking**, such as homeowner, roof facing south, more than 10 staff, or an existing policy up for renewal.\n- **Video appointments**: if most meetings are online, change \"arrival window\" to \"meeting link sent to [email]\" and set appointment_kind to video only.\n- **Warm leads only**: if setters only call people who asked for a callback, keep the General rules but lower **Asks if it is a good moment** to 0 and give the 5 points to the callback rule.\n- **Fixed Scoring**: every rule then counts 10. Keep all three Needs attention tabs, so the riskiest calls still surface each morning."
+    },
+    {
+      "h2": "What happens after a setter's call is scored?",
+      "md": "Each call shows its transcript, sentiment, Pass, Partial or Fail for every rule that applied (N/A for the rest), quotes, a conclusion and suggestions. **Reports → Progress** lists **Why calls were not Appointment set**, so a week where \"Partner not present\" jumps tells you to change the script, not the setter. **Reports → Rules** ranks the strongest and weakest rules across the team.\n\nTo hand each booking straight to the closer, build a workflow: **On call evaluated** → **If / else** (the call's Outcome is Appointment set) → **Create task** \"Confirm appointment and prepare\" for the closer, due the next working day, linked to the contact, with appointment_when in the Notes. A second branch can **Notify** the team lead when the outcome reason is Asked not to be called. For coaching, start from the **Coaching after a low-scoring call** template and swap its \"Greeting\" rule for \"Gets every decision maker in the room\"."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Add the Appointment setting department",
+      "text": "Open Voice QA → Departments → Add Department, name it Appointment setting and pick Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Enter the four General rules",
+      "text": "In the department, go to Scoring → Rules → General and add each rule with its pass criteria, its type (Outgoing or All Calls) and its points. Paste your approved facts into Sticks to approved claims."
+    },
+    {
+      "name": "Create Booking the appointment and Not now",
+      "text": "Use Add Category for each, paste the What it covers sentence, choose Only on calls it applies to and add the seven rules with their points."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, name it Appointment set, add the six choices, tick only Appointment set as a success and enter the seven reasons. Under Call data, add appointment_when, all_deciders_present, appointment_kind and objections.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Build the three Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add Stop request ignored, Booked with gaps and Unapproved claim with their conditions and What to do lines, and keep Only quotes found in the transcript on."
+    },
+    {
+      "name": "Send calls and check the first scores",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Connect your dialer through a Custom integration or upload a day of recorded calls, then read five scored calls before sharing scores with setters.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will setters who book fewer appointments get lower scores?",
+      "a": "No. The score judges how each call was handled. The Appointment set outcome counts bookings separately, so a manager sees a careful setter with fewer, better bookings next to a fast one whose visits fall through."
+    },
+    {
+      "q": "We only call business owners. Do the disclosure rules still matter?",
+      "a": "The FTC's guide says most business-to-business calls are exempt from the Telemarketing Sales Rule, but buyers still hang up on callers who hide why they are calling. Keep the identity rule and check your own country's rules."
+    },
+    {
+      "q": "How does the AI know whether every decision maker will attend?",
+      "a": "It reads the transcript for the setter's question and the person's answer. If the setter never asks, the rule fails and all_deciders_present stays empty, which is itself a coaching point."
+    },
+    {
+      "q": "Our dialer records every call. How do the recordings reach Voice QA?",
+      "a": "Through a Custom integration, which accepts calls from any phone system with an HTTP API. You can also upload recordings by hand or use the Android recorder for setters working from mobiles."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/b2b-inbound-sales/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/best/call-center-qa-software/",
+    "/templates/voice-qa-scorecard/saas-demo-booking-calls/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule",
+      "title": "Complying with the Telemarketing Sales Rule - Federal Trade Commission",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-dashboard.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-call-evaluation.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.*: Add Department, Department Name, Scoring Type Weighted Scoring / Fixed Scoring",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*: General scored on every call; Add Category with What it covers; On every call / Only on calls it applies to; a rule that does not apply is left out, never zero; FE voiceqa.json rulesEditor.*: rule types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.scoring.*: Fixed (each rule 10 points) or Weighted (own points); call score out of 100",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, name, What to ask of each call, Yes or No / One of a few choices, Counts as a success, When it is not a success reasons; FE voiceqa-reports.json missed.*: Why calls were not <outcome>",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; Text, Number, Yes or no, One of a list, Several from a list; What to look for",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs listing the day's calls by score, a rule's points, the outcome or its reason; What to do line; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language (30 languages); Excluded numbers never scored",
+    "FEAT: each call gets transcript, sentiment, Pass / Partial / Fail per rule (N/A when it does not apply), quotes, conclusion, suggestions; each CRM contact's calls show their Voice QA score",
+    "BRIEF section 0: call sources Android recorder, Custom integration (any phone system with an HTTP API), manual upload",
+    "FE locales/en/voiceqa-reports.json: Progress (Over time, What moved, How calls ended, Why calls were not ...), Rules (Strongest / Weakest rules); FE voiceqa.json review.*, nav.myCalls: Well done / To improve / Managers only, My calls",
+    "API modules/workflow/schema/workflow-data.ts VOICE_CALL_EVALUATED roots call + evaluation; callRecord fields outcome, outcomeSuccess (Counted as a success), outcomeReason (Why not), values (the department's variables); FE locales/en/workflows-elements.json triggers.callEvaluated, If / else, Create task, Notify",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: coaching task when score < 60 or the Greeting rule fails"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,174 @@
+{
+  "set": "industries",
+  "slug": "pest-control/crm",
+  "lang": "en",
+  "title": "CRM for Pest Control: Service Plans, Visits and Treatments",
+  "description": "A pest control CRM: quarterly plans billed on schedule, visit tasks that record products and areas treated, and quotes for termite and bed bug work.",
+  "h1": "CRM for pest control companies",
+  "target_phrase": "crm for pest control",
+  "answer": "A CRM for a pest control company runs on recurring service plans. Each plan customer gets a billing plan that invoices every month or every three months, each visit is a task that records the pest, the products used and the areas treated, and larger jobs such as termite or bed bug treatments move through a quote pipeline with lost reasons. Chat and call details land on the contact automatically.",
+  "takeaways": [
+    "Quarterly and monthly service plans become billing plans under CRM → Invoices, sent automatically or after approval.",
+    "Task types for services, inspections, re-services and bait station checks carry fields such as Products used and Areas treated.",
+    "Termite, bed bug and exclusion quotes run as deals with their own deal types and lost reasons.",
+    "Pest, property type and pets or children on site come from chats as session variables, then become contact fields.",
+    "The Quote request from a chat template gives every inspection request an owner within two hours."
+  ],
+  "sections": [
+    {
+      "h2": "What does a pest control office need its CRM to answer?",
+      "md": "Pest control is a route business with a long memory. The technician at the door needs to know what happened at this address last time; the office needs to know who is due, who has paid and which quotes are still open. Questions a CRM should answer in seconds:\n\n- Which plan customers are due their quarterly service in the next two weeks, and on which route day?\n- What product did we use in this kitchen in March, and where exactly did we put it?\n- How many rodent stations does the warehouse on [street] have, and which had activity at the last check?\n- Which homes have pets, small children or someone who asked for low-odour treatments?\n- Which termite customers are due their yearly inspection?\n- Which bed bug jobs had a first treatment but no follow-up inspection booked?\n- Which quotes for exclusion work went out more than a week ago without an answer?\n- Which restaurant accounts have an unpaid invoice from last month?\n\nFineGuide's CRM holds contacts and companies (a restaurant group with six sites is one company with six contacts or deals), deals on boards with your own stages, tasks with types and fields, invoices and billing plans, plus the chats and calls linked to each record."
+    },
+    {
+      "h2": "How do service plans and one-off treatments fit together?",
+      "md": "Most revenue in pest control comes from customers who pay for regular visits, while the biggest single tickets come from one-off treatments. Keep them apart.\n\n**Service plans are billing plans.** Open **CRM → Invoices → New billing plan**, pick the client (a contact or a company), name it (for example \"General pest, quarterly\"), add the lines it bills, and choose **How often**: **Every 3 months** for a residential plan, **Every month** for a restaurant or food warehouse, **Every year** for a termite renewal. Set **Starts on**, **Payment due** in days, and **Ends** (usually **Never**). Under **When it goes out**, choose **Send automatically** so each invoice goes out on its date from your connected mailbox, or **Ask before sending** so it waits as a draft and the responsible person gets a task to check and send it. Commercial accounts with purchase orders usually want the second. A plan can be paused when a customer is away for a season and resumed later; **Invoice now** makes this period's invoice off the schedule.\n\n**One-off treatments are deals.** Create a pipeline in **CRM → Deals**, for example:\n\n| Pipeline | Stages |\n|---|---|\n| Treatment quotes | Enquiry → Inspection booked → Quote sent → Accepted → Treated → Follow-up done |\n\nUnder **CRM → Settings → Deal types**, add a type per job with the fields it needs: *Termite treatment* (method: liquid soil treatment or bait system; linear feet; construction type), *Bed bug treatment* (rooms affected; prep sheet sent), *Exclusion work* (entry points found; materials), *Commercial contract* (number of sites; visit frequency). Each type asks for its own fields whenever a deal of that type is made."
+    },
+    {
+      "h2": "Which task types and fields does a technician need?",
+      "md": "Visits are tasks. Under **CRM → Settings → Task types**, create:\n\n- *Scheduled service*: Pest, Areas treated, Products used, Re-entry advice given.\n- *Inspection*: Pest reported, Signs found, Recommendation.\n- *Re-service*: Original visit date, What came back.\n- *Bait station check*: Stations checked, Stations with activity, Stations replaced.\n- *Termite yearly inspection*: Findings, Bait stations or treated zone checked.\n\nTick **Show on card** for Pest and Areas treated so the tasks board reads like a route sheet. Give each task the technician and the visit day as its deadline; tasks with a deadline sync both ways with Google Calendar, so a technician sees the day's stops on their phone.\n\nThe Products used field is not paperwork for its own sake. The US EPA's advice to households choosing a pest control service suggests asking for a copy of the company's licence and copies of the labels for all pesticides used, and says reliable applicators will show their credentials and provide label copies (EPA, read 10 December 2026). Keep the label PDFs in the contact's files and the product name on each visit task, and the office can answer \"what did you use last time?\" while the customer is still on the line. Check your own state or country's record-keeping rules for applicators; the CRM is where you keep what they ask for."
+    },
+    {
+      "h2": "Which details should arrive from chats and calls?",
+      "md": "Most new customers write first: a website chat at 22:00 about scratching in the loft, a WhatsApp message with a photo of an insect. Let the assistant collect what the office would otherwise phone back to ask. Under **Assistants → (your assistant) → Session Variables**, add:\n\n| Variable | Type | What to look for |\n|---|---|---|\n| pest_seen | One of a list | Ants, Cockroaches, Mice or rats, Bed bugs, Termites, Wasps or bees, Spiders, Not sure |\n| where_seen | Text | The room or outside area, in the customer's words |\n| property_type | One of a list | House, Apartment, Restaurant or food business, Office, Warehouse, Other |\n| pets_or_children | Yes or no | The customer mentions pets, babies or young children at the property |\n| wants_plan | Yes or no | The customer asks about regular visits or a service plan |\n\nVariables are filled once a conversation ends. Then go to **CRM → Settings → Custom fields** and use \"Create or refresh contact fields from what your assistants collect in a conversation\" (the **Sync assistant variables** button). They are listed with an **Assistant** badge, because they are kept in step with the assistant's variables and edited there. When **Lead collection** is on, the contact is found by email or phone, or created, the collected values are written on it, and the conversation is linked, with a follow-up task due in 24 hours when the visitor showed interest."
+    },
+    {
+      "h2": "Which workflow turns an inspection request into a booked visit?",
+      "md": "Use the ready-made template **Quote request from a chat** (**Workflows → Templates → Use this template**). When the assistant's collected info is updated and the visitor asked for a quote, it makes a task to prepare it, due in 2 hours, tells whoever prepares quotes, and emails the visitor that it is on its way when they left an email.\n\nBefore turning it on, read the template's notes and change three things:\n\n1. Its **If / else** checks whether the **intent** your assistant collects contains the word \"quote\". Pest control customers usually ask for an inspection, so add a rule that also matches \"inspection\", or write the Intent variable's instructions so such requests are described as a quote. If you collect `wants_plan` too, add a second **If / else** that names the task \"Offer a service plan\" when it is yes.\n2. The task goes to the account owner. Give it to the person who books inspections.\n3. Rewrite the email so it says what happens next: \"Thanks for writing to [Company]. We'll call you today to book an inspection. If you see [wasps near a door / a pest in a food area], call us on [number].\"\n\nRun it in **Tests** on a recent chat before you turn it on."
+    },
+    {
+      "h2": "Why do bed bug and termite jobs need follow-up tasks?",
+      "md": "Both are jobs where a single visit rarely ends the story. The EPA's page on hiring a professional for bed bugs tells households to prepare for multiple visits, as very few infestations are controlled with only one treatment, and says the professional should use integrated pest management, including monitoring for bugs missed during treatment. Its termite page advises inspecting periodically to help ensure termite colonies do not become established (both EPA, read 10 December 2026).\n\nIn the CRM that becomes two habits. When a bed bug deal moves to **Treated**, the technician creates an *Inspection* task for the follow-up visit before leaving the job, linked to the deal, so it shows on the deal page. Every termite customer has a *Termite yearly inspection* task with next year's date, and an annual billing plan that matches it. The tasks board filtered to those two types is your list of promises still to keep."
+    },
+    {
+      "h2": "How are follow-up calls on open quotes scored?",
+      "md": "Termite, bed bug and exclusion quotes are often decided on the follow-up call: the customer has two other quotes and a dozen questions about the method. If those calls are recorded (the Android recorder app, a Custom integration with your phone system, or uploads), score them in **Voice QA → Departments → (Sales) → Scoring → Rules**, Weighted, in a category \"Treatment quote follow-ups\" scored **Only on calls it applies to**, rule type Outgoing. The rules are in the table below.\n\nUnder **Scoring → Outcome**, add \"Treatment booked\" (One of a few choices: Booked, Second inspection, Thinking it over, Declined) with Booked as the success, and give the not-success reasons the same names as your CRM lost reasons. Then **Reports → Progress → Why calls were not Treatment booked** and the CRM dashboard's **Why deals were lost** speak the same language. Each contact's calls show their Voice QA score on the contact."
+    },
+    {
+      "h2": "Which lost reasons teach a pest control firm something?",
+      "md": "Under **CRM → Settings → Lost reasons**, list the reasons in the order you want them offered: *Chose another company*, *Treated it themselves*, *Problem stopped before the visit*, *Landlord or HOA handling it*, *Wanted no chemical treatment*, *Price of the full treatment*, *No answer after quote*. Archive a reason you stop using; it stays on old deals.\n\nRead them each quarter with **Lead sources** next to them. A spike in \"Treated it themselves\" for ant quotes in summer usually means the inspection was booked too late. Many \"Wanted no chemical treatment\" losses are a case for offering exclusion work or bait systems in the first quote."
+    },
+    {
+      "h2": "Which numbers should the owner watch?",
+      "md": "- **Invoices → Unpaid / Overdue / Paid, last 30 days**: plan revenue arriving, and which commercial accounts are late.\n- **Billing plans**: how many plans are active, paused or ended this month; an ended plan is a cancelled customer worth a call.\n- **Win rate** and **Avg. days to win** on the **CRM Dashboard** for the treatment quotes pipeline.\n- **Why deals were lost** and **New deals by source**: which marketing brings termite and bed bug work, not only ant calls.\n- **Deals needing attention**: quotes that have gone quiet.\n- **Open Inspection and Re-service tasks** per technician on **CRM → Tasks**: a growing re-service count on one route points at a prep or product problem."
+    },
+    {
+      "h2": "What could one week look like? An example",
+      "md": "An illustration, not a real company's figures. A firm with 900 plan customers and four technicians, late spring:\n\n- **Monday**: 41 billing plans invoice on the 1st; 38 go out automatically, three restaurant plans wait for approval and the office manager sends them after checking the purchase order numbers.\n- **Monday evening**: six inspection requests from website chats. The Quote request workflow gives the scheduler six tasks due in two hours; four mention pets, which shows on the contacts.\n- **Tuesday**: a termite inspection becomes a deal of type *Termite treatment* with the method and linear feet filled in. The quote goes out the same day.\n- **Wednesday**: a bed bug deal moves to Treated; the technician adds the follow-up inspection task for 14 days later before driving off.\n- **Thursday**: a customer calls asking what was sprayed in her kitchen in March. The office reads it from the visit task and emails the label copy from the contact's files.\n- **Friday**: two quotes are marked lost, one \"Treated it themselves\", one \"Chose another company\". Voice QA shows the second follow-up call never explained the bait system."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for treatment quote follow-up calls (Outgoing, Weighted, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "References the inspection",
+        "Agent recalls what the technician found and where, before talking price",
+        "15"
+      ],
+      [
+        "Explains the method in plain words",
+        "Agent explains how the treatment works (for example soil treatment or bait stations) and how many visits it takes",
+        "20"
+      ],
+      [
+        "Covers preparation and re-entry",
+        "Agent says what the customer must do before the visit and when they can go back in, from the prep sheet",
+        "20"
+      ],
+      [
+        "States what is included",
+        "Agent states the follow-up visits, monitoring or warranty that come with the quote",
+        "15"
+      ],
+      [
+        "Asks about other quotes or concerns",
+        "Agent asks what else the customer is weighing and answers it",
+        "15"
+      ],
+      [
+        "Proposes a date",
+        "Agent offers a treatment date or a second inspection",
+        "10"
+      ],
+      [
+        "Confirms next step",
+        "Agent repeats what happens next and when",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the CRM invoice our quarterly pest plans by itself?",
+      "a": "Yes. A billing plan under CRM → Invoices makes an invoice every month, every three months or every year from its start date and either sends it from your connected mailbox automatically or holds it as a draft for someone to approve."
+    },
+    {
+      "q": "Where do we record which product was used at each visit?",
+      "a": "Give your service task types a Products used field and fill it in at each visit. Keep the label PDFs in the contact's files so the office can send a copy when a customer asks."
+    },
+    {
+      "q": "Should every ant call be a deal?",
+      "a": "No. Routine visits and plan services are tasks. Keep deals for jobs you quote and can lose, such as termite, bed bug, exclusion or commercial contract work."
+    },
+    {
+      "q": "Can technicians see their route on their phones?",
+      "a": "Tasks with a deadline sync both ways with Google Calendar, so each technician sees the day's visits in their calendar, and moving one there moves the task."
+    },
+    {
+      "q": "Does it connect to our routing or accounting software?",
+      "a": "Through a workflow's HTTP request step to your software's API, or through n8n, managed by FineGuide or your own."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/pest-control/ai-receptionist/",
+    "/templates/assistant-starter/pest-control/",
+    "/templates/workflow/quote-request-from-chat/",
+    "/industries/home-services/crm/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/blog/what-is-an-ai-crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.epa.gov/safepestcontrol/tips-selecting-pest-control-service",
+      "title": "Tips for Selecting a Pest Control Service - US EPA",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.epa.gov/bedbugs/hiring-pest-management-professional-bed-bugs",
+      "title": "Hiring a Pest Management Professional for Bed Bugs - US EPA",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.epa.gov/safepestcontrol/termites-how-identify-and-control-them",
+      "title": "Termites: How to Identify and Control Them - US EPA",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-tasks-board.png",
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE apps/ai-workspace/src/locales/en/crm-invoices.json list.newPlan 'New billing plan'; plan.when.frequency Every week / Every month / Every 3 months / Every year; plan.when startsOn, ends Never, paymentDue; plan.how.approveTitle 'Ask before sending' (draft + task to the responsible person), autoTitle 'Send automatically'; plan.how.from connected mailbox; plan.actions pause / resume / Invoice now; list.stats Unpaid / Overdue / Paid, last 30 days (origin/main, commits b238bd24, fe64c620)",
+    "API apps/backoffice-api/src/modules/crm/invoice/invoice-schedule.sweep.ts, invoice-sender.service.ts: scheduled invoices made and sent (origin/main)",
+    "FE locales/en/crm.json nav.*: Contacts, Companies, Deals, Tasks, Invoices, Settings; FEAT: timelines, files, linked chats and calls",
+    "FE locales/en/crm-settings.json dealTypes.hint / typeFields.description: fields asked for whenever a deal or task of this type is made; taskTypes.hint; fieldForm.showOnCard",
+    "FE locales/en/crm-settings.json lostReasons.description, labels.archive (kept on records, no longer offered), leadSources",
+    "FEAT / CLIN: two-way Google Calendar sync of tasks with a deadline",
+    "FE locales/en/agents-variables.json: types Text, One of a list, Yes or no; filled once a conversation ends; preset Intent; FE locales/en/crm-settings.json customFields.sync.title / sync.button 'Sync assistant variables', fieldRow.assistantBadge",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked, follow-up task due in 24 hours when interest shown",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: On collected info updated, reads 'intent', task due in 2 hours to account owner, notify, email to visitor if email collected",
+    "FE locales/en/workflows-elements.json: If / else, Create task (Link to deal), HTTP request; builder tab Tests",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*; voiceqa-reports.json missed.*: Why calls were not <outcome>; FEAT each contact's calls show their Voice QA score",
+    "BRIEF 0: Voice QA call sources Android recorder, Custom integration, manual upload",
+    "Screen crm-dashboard.png: Win rate, Avg. days to win, Why deals were lost, New deals by source, Deals needing attention",
+    "FEAT: n8n managed or your own"
+  ],
+  "updated": "2026-12-10"
+}

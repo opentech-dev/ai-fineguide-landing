@@ -1,0 +1,119 @@
+{
+  "set": "templates",
+  "slug": "workflow/whatsapp-next-day-follow-up",
+  "lang": "en",
+  "title": "WhatsApp Follow-Up Message Automation: Next-Day Recipe",
+  "description": "A FineGuide workflow recipe: a day after a new contact first writes on WhatsApp, send an approved template; if WhatsApp refuses, the team gets a task.",
+  "h1": "A next-day WhatsApp follow-up for every new contact",
+  "target_phrase": "whatsapp follow-up message automation",
+  "answer": "Build this from Workflows → New workflow. When a WhatsApp chat creates a new contact, the run waits one day, then sends an approved WhatsApp template from your assistant's number with the person's first name in it. To is left empty, so it goes to the number they wrote from. If WhatsApp refuses the send, the failure lane creates a follow-up task with the reason.",
+  "takeaways": [
+    "A recipe you build yourself, separate from the cards on the Templates tab.",
+    "Narrowed to the WhatsApp channel on the trigger, so web chats never start it.",
+    "After 24 hours WhatsApp accepts only an approved template, which is exactly what this step sends.",
+    "A refusal does not end in silence: the failure lane hands the contact to a person."
+  ],
+  "sections": [
+    {
+      "h2": "When is a next-day WhatsApp message worth sending?",
+      "md": "Plenty of WhatsApp conversations end with *thanks, I'll think about it*. The assistant answered well, the contact is in your CRM, and then nothing happens. A short message the next day, by name, brings back a good share of those people, and it costs your team nothing because the workflow sends it.\n\nIt suits businesses where the first WhatsApp message is an enquiry and the sale happens later: furniture and appliance shops, driving schools, clinics selling treatments, tour operators, wedding suppliers. The message should be useful on its own, such as a slot, a brochure or a reminder of what they asked about, not just \"any news?\"."
+    },
+    {
+      "h2": "The recipe in full",
+      "md": "The template name and text are an example: the template itself is written and approved in WhatsApp Manager before the step can pick it.\n\n```text\nRecipe: a WhatsApp message the day after a new contact first writes\nBuild it from: Workflows → New workflow   (you assemble it; it is not a Templates card)\n\nBefore you start: a WhatsApp template approved in WhatsApp Manager, e.g.\n  name: next_day_hello     body: \"Hi {{1}}, thanks for your message yesterday.\n  Shall we keep a delivery slot for you this week? Just reply here.\"\n\nWHEN  On contact created from chat\n      Which assistant: the assistant with your WhatsApp number\n      On these channels: WhatsApp\n\n1. Wait  \"Give them a day\"\n     Wait: For a duration     How long: 1     Unit: Days\n\n2. Send WhatsApp template  \"Next-day hello\"\n     From:      the same assistant (an assistant with WhatsApp connected)\n     Template:  next_day_hello   (an approved template)\n     Value {{1}}: {{contact.firstName ?? there}}\n     To:        left empty = the run's contact: the WhatsApp number they\n                wrote from, else their phone number\n     If this step fails → Run other steps if it still fails\n       └─ If it fails\n            Create task  \"Follow up by hand\"\n              Task:  Message {{contact.name ?? this contact}} by hand\n              Notes: The WhatsApp template was not sent: {{nodes.next_day.error}}\n              Due:   In… 1 days from now\n              Type of task: Follow-up\n```"
+    },
+    {
+      "h2": "Why a template, and why a day later?",
+      "md": "WhatsApp lets a business write freely only within 24 hours of the person's last message. Outside that window it accepts only a template approved for your account. Waiting one day puts the message outside the window, which is why **Send WhatsApp template** is the step here and not a free-text reply. The **Template** field lists only the templates approved on the WhatsApp account of the assistant picked under **From**, and each numbered value in the template gets its own field, *Value {{1}}* here.\n\nThe **Wait** step pauses the run for one calendar day on the workflow's clock. A test run never waits, so testing is instant; a real run resumes the next day and reads the contact again, so a name corrected overnight is the one used."
+    },
+    {
+      "h2": "Who receives it, and who is refused?",
+      "md": "**To** is left empty on purpose. Empty means the contact this run is about: the WhatsApp number they wrote from, and if the contact has none recorded, their phone number with its country code. Because the trigger is narrowed to **On these channels: WhatsApp**, every contact reaching this step has just written to your number.\n\nThe decision to send is made where every WhatsApp message leaves the platform, and a workflow cannot get around it: a person who asked not to receive messages is refused, as is anyone who never wrote to the number and was not marked as agreeing. A refusal fails the step without retrying, since the answer would be the same a minute later. That is what the failure lane is for: **Run other steps if it still fails** opens a lane named *If it fails*, and the **Create task** in it puts the contact in front of a person with the reason in the notes. The step also sends at most once per run, so a retried run never writes twice."
+    },
+    {
+      "h2": "Testing without messaging anyone",
+      "md": "In **Tests**, pick a recent WhatsApp chat that created a contact and press **Run test**. The test skips the wait and lists the message it would send: the template, the value for {{1}}, and the number. Nothing is sent. Try **Change values** with an empty first name to see *there* filled in by the fallback. When it reads right, **Publish** and set the status to **Active**; the first real message goes out a day after the next new WhatsApp contact."
+    },
+    {
+      "h2": "Variations",
+      "md": "- **A different delay.** Change the wait to 3 days for a slower purchase, or use *Until a time of day* after the one-day wait so messages arrive at 10:00 rather than at the minute the chat happened.\n- **A picture or brochure.** Templates with an image, video or document header take a link to it in the step, which suits a catalogue page or a price list in PDF.\n- **Only for buyers.** Put an **If / else** in front of the wait with *Collected values › intent contains Purchase*, so people who only asked opening hours are left alone."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Get a template approved",
+      "text": "Write the follow-up in WhatsApp Manager with {{1}} for the first name and wait for approval. Your assistant must have WhatsApp connected in Advanced → Connect Apps.",
+      "screen": "media/screens/assistant-connect-apps.png"
+    },
+    {
+      "name": "Create the workflow",
+      "text": "Press New workflow in Workflows, choose On contact created from chat, pick the WhatsApp assistant under Which assistant and WhatsApp under On these channels.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Add the wait",
+      "text": "Add Wait from the Logic group, set Wait to For a duration, How long to 1 and Unit to Days.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Add the WhatsApp step",
+      "text": "Add Send WhatsApp template, pick the assistant under From, the approved template, and insert the contact's first name with a fallback into Value {{1}}. Leave To empty."
+    },
+    {
+      "name": "Add the failure lane",
+      "text": "Open If this step fails on the WhatsApp step, turn on Run other steps if it still fails and put a Create task in the If it fails lane with the reason in the notes.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Test and switch on",
+      "text": "Run a test on a recent WhatsApp chat, then press Publish and set the status to Active."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the assistant answer if the person replies to the template?",
+      "a": "Yes. The template starts or reopens the WhatsApp conversation, and a reply comes back to the same number, where your assistant answers it like any other message."
+    },
+    {
+      "q": "Can it send to people who chatted on the website?",
+      "a": "Only people who agreed to WhatsApp messages can receive a template. Keep the channel filter on WhatsApp for this recipe, and follow up website visitors by email or a call task instead."
+    },
+    {
+      "q": "What if the template uses more than one value?",
+      "a": "Each numbered value gets its own field, Value {{1}}, Value {{2}} and so on. Every value must read something, so give each a fallback."
+    },
+    {
+      "q": "Will someone get the message twice if the workflow is retried?",
+      "a": "No. The step sends once per run and reuses the same key on every try, so a run that is picked up again after a hiccup does not write a second time."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/blog/whatsapp-business-api-ai-assistant/",
+    "/blog/whatsapp-business-app-coexistence-ai/",
+    "/templates/workflow/new-contact-follow-up/",
+    "/templates/workflow/chat-buying-intent-to-deal/",
+    "/automations/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/assistant-connect-apps.png",
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/workflow-step-settings.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:707-720 (On contact created from chat: conversation + the new contact); FE modules/workflows/elements/defs/triggers.ts:285-304 (Which assistant, On these channels incl. WhatsApp); API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:756-758 (channel filter)",
+    "API apps/backoffice-api/src/modules/bot/session-variables/bot-session-variables.service.ts:428-436 (contact_created carries the chat channel)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/wait.handler.ts; FE locales/en/workflows-elements.json wait.* (For a duration, How long, Unit Days, Until a time of day); FE workflows-help.json manual.steps.wait.watch (records read afresh after a wait; a test run never waits)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/send-whatsapp-template.handler.ts:1-25 (template outside the 24 hours; consent decided in chat-api), :177-207 (To empty = run's contact; WhatsApp id they wrote from, else phone), :105-120 (refusals no_consent / opted_out not retried), :331-345 (headerMedia image/video/document link), :197-207 (requiredTemplates: values and to)",
+    "FE locales/en/workflows-elements.json sendWhatsapp.* (From, Template, To, help text); FE locales/en/workflows-widgets.json whatsappTemplate.* (approved templates only, Value {token}, header image/video/document); FE workflows-help.json manual.steps.sendWhatsappTemplate.* (24 hours, consent, error lane, sends once, a test sends nothing)",
+    "FE locales/en/workflows.json failure.* (If this step fails, Run other steps if it still fails); FE workflows-analysis.json retry.lane.error (If it fails), whyItFailed; error reference {{nodes.<id>.error}} as in API apps/backoffice-api/src/modules/workflow/templates/deal-won.template.ts",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/create-task.handler.ts; API apps/backoffice-api/src/modules/workflow/schema/relative-date.ts:64-76 (In… N days from now); record-type-keys.ts:32-39 (Follow-up task type)",
+    "Recipe built by hand from Workflows → New workflow; not one of the 12 templates in API apps/backoffice-api/src/modules/workflow/templates/index.ts (origin/main efc8eee2f)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json list.header.newWorkflow (New workflow), list.tabs (Yours / Templates); FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.palette.title (Add a step), canvas.insert.add, builder.publish.*; FE locales/en/workflows-builder-tools.json status.* (Draft / Active / Paused), more.settings (Description, time zone, steps per run)",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs on a real record, writes nothing, Change values, Save test, nothing sent or notified); API apps/backoffice-api/src/modules/workflow/engine/context.ts:266 (a test run does not wait), :718 (a test run lists an HTTP request and sends nothing)",
+    "FE locales/en/workflows-help.json sections.values.body.* (values inserted as {{ref}}, fallback {{ref ?? text}}, records followed three deep); API apps/backoffice-api/src/modules/workflow/engine/template.ts:5 ({{ref ?? fallback}})"
+  ],
+  "updated": "2026-12-10"
+}

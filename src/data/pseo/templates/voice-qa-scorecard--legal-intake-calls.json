@@ -1,0 +1,114 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/legal-intake-calls",
+  "lang": "en",
+  "title": "Legal Intake Call Scorecard (Voice QA Template)",
+  "description": "A weighted Voice QA scorecard for law firm intake calls: conflict names first, a short first talk, no advice, deadlines, urgent and declined matters.",
+  "h1": "Legal intake call scorecard",
+  "target_phrase": "legal intake call scorecard",
+  "answer": "This scorecard scores a law firm's intake calls out of 100. General rules on every call check that the conflict-check names come first, the first conversation stays short, no legal advice or prediction is given, deadlines are asked about, and the call ends with a booked consultation or a clear answer. Urgent and declined matters have their own rules, plus an outcome, four call data details and three review tabs.",
+  "takeaways": [
+    "Taking the other side's names before the story protects both the caller and the firm's existing clients.",
+    "Keeping the first conversation short is a scored rule worth 15 points, not a matter of style.",
+    "A deadline mentioned on a call without a booked consultation is listed for a lawyer the same day.",
+    "Declined callers are scored on being pointed somewhere useful and told time limits may apply.",
+    "how_they_found_us turns every intake call into marketing data."
+  ],
+  "sections": [
+    {
+      "h2": "The legal intake call scorecard",
+      "md": "Copy it into Voice QA as the steps describe. General carries 70 points; the urgent and declined categories carry 15 each and are scored only on calls they apply to.\n\n```yaml\ndepartment: Intake\nscoring_type: Weighted Scoring        # rules carry their own points; total 100\nreport_language: English              # Processing → Report language\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Names the firm and their role\n        passes: The intake specialist gives the firm's name, their own name, and that they are not a lawyer if that is the case\n        type: All Calls\n        points: 5\n      - rule: Takes the names for the conflict check first\n        passes: Before hearing the details of the matter, the specialist takes the caller's full name and the names of the other people or companies involved\n        type: All Calls\n        points: 15\n      - rule: Keeps the first conversation to what intake needs\n        passes: The specialist gathers the type of matter, key dates and what the caller wants, and politely stops the caller from telling the whole story before the conflict check is done\n        type: All Calls\n        points: 15\n      - rule: Gives no legal advice or prediction\n        passes: The specialist does not say whether the caller has a case, what it is worth, or what they should do legally; questions like that are kept for the lawyer\n        type: All Calls\n        points: 15\n      - rule: Asks about deadlines and papers received\n        passes: The specialist asks whether there is a court date, a letter with a response date, or papers that were served, and when\n        type: All Calls\n        points: 10\n      - rule: Explains the consultation and its cost\n        passes: The specialist explains how the first consultation works and its fee or that it is free, as the firm publishes it\n        type: All Calls\n        points: 5\n      - rule: Ends with a clear next step\n        passes: A consultation booked with date and time, a call back from a lawyer by a set time, or a clear statement that the firm cannot take the matter\n        type: All Calls\n        points: 5\n\n  - name: Urgent matters\n    scored: Only on calls it applies to\n    what_it_covers: Someone has been arrested or detained, a hearing or filing deadline is within a few days, papers were served, or the caller fears for their safety.\n    rules:\n      - rule: Gets a lawyer the same day\n        passes: The specialist transfers to a lawyer or books a same-day call back, and says when it will happen\n        type: All Calls\n        points: 10\n      - rule: Points to emergency help when safety is at risk\n        passes: If the caller is in danger, the specialist gives the emergency number for the country before anything else\n        type: All Calls\n        points: 5\n\n  - name: Matter declined\n    scored: Only on calls it applies to\n    what_it_covers: The firm does not handle this type of matter, has a conflict, or cannot take the case.\n    rules:\n      - rule: Declines without judging the case\n        passes: The specialist says the firm cannot help with it, without commenting on whether the caller has a good case\n        type: All Calls\n        points: 5\n      - rule: Suggests where to look for a lawyer and mentions time limits\n        passes: The specialist points to the bar's lawyer referral service or other sources the firm lists, and says legal time limits may apply so they should not wait\n        type: All Calls\n        points: 10\n\noutcome:\n  name: Consultation booked\n  what_to_ask_of_each_call: Did the caller get a consultation booked or a lawyer call back arranged on this call?\n  answer: One of a few choices\n  choices: [Consultation booked, Lawyer call back arranged, Referred elsewhere, No next step]\n  counts_as_success: [Consultation booked, Lawyer call back arranged]\n  when_it_is_not_a_success: [Conflict of interest, Practice area not handled, Fee not acceptable, Caller wanted free advice only, Outside our area, Caller not ready]\n\ncall_data:\n  - name: practice_area\n    type: One of a list\n    values: [Family, Criminal, Personal injury, Employment, Immigration, Wills and estates, Property, Business, Other]\n    what_to_look_for: The area of law the matter falls in.\n  - name: other_parties\n    type: Text\n    what_to_look_for: Every name of the other side the caller mentions, exactly as said.\n  - name: deadline_mentioned\n    type: Text\n    what_to_look_for: Any court date, response date or filing date the caller mentions. Empty when none.\n  - name: how_they_found_us\n    type: One of a list\n    values: [Search, Referral from a client, Referral from a lawyer, Bar referral service, Advert, Returning client, Other]\n    what_to_look_for: How the caller says they heard about the firm.\n\nneeds_attention_tabs:\n  - name: Deadline this week\n    list_a_call_when: deadline_mentioned is not empty and Consultation booked is not a success\n    # what to do: A lawyer calls the caller back today.\n  - name: Advice given\n    list_a_call_when: \"Gives no legal advice or prediction\" has 0 of 15 points\n    # what to do: The supervising lawyer listens to the call and decides whether to contact the caller.\n  - name: Conflict check skipped\n    list_a_call_when: \"Takes the names for the conflict check first\" has 0 of 15 points\n    # what to do: Run the conflict check now, before anyone else at the firm works on the matter.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It is for the people who answer a law firm's new-client line: intake specialists, legal assistants, paralegals and receptionists, at a firm of any size that takes enquiries by phone. Their calls decide which matters reach a lawyer, and they are also where a firm most easily says too much or hears too much.\n\nThe rules are written for those two risks. Saying too much is giving a view on the case before a lawyer has seen it; the advice rule carries 15 points for that reason. Hearing too much is letting a caller tell the whole story before the firm knows whether it already acts for the other side, which the conflict and short-conversation rules address. The remaining rules make sure the caller leaves with a time for a consultation or a clear answer, and that urgent matters reach a lawyer today.\n\nIf an assistant answers your line first, the [law firm AI receptionist page](/industries/law-firms/ai-receptionist/) covers how it hands calls to intake."
+    },
+    {
+      "h2": "Why limit what a caller tells intake?",
+      "md": "Because what a prospective client says can bind the firm even if it never takes the case. California's Rule of Professional Conduct 1.18 says that a lawyer who has communicated with a prospective client shall not use or reveal protected information learned in the consultation, even when no lawyer-client relationship follows. Where that information would bar the firm from acting against the prospective client, the rule allows the firm to continue in limited cases, one condition being that the lawyer took reasonable measures to avoid exposure to more information than was reasonably necessary to determine whether to represent the prospective client (State Bar of California, Rules of Professional Conduct, read 10 December 2026).\n\nThat is the reason for \"Keeps the first conversation to what intake needs\": the names come first, the story waits until the conflict check is clear. Rules on prospective clients differ between states and countries, so write your own firm's intake procedure into the pass criteria and have your ethics partner review them."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Practice areas**: change the `practice_area` values to what your firm handles. A criminal defence firm raises \"Urgent matters\" to 25 points and lowers \"Explains the consultation and its cost\".\n- **Who answers**: if lawyers take intake calls themselves, rename the first rule \"Names the firm and themselves\" and keep its points.\n- **Fees**: paste your published consultation terms into the pass criteria, so the AI checks the specialist said the same thing.\n- **Languages**: calls are transcribed in the language spoken; set **Processing → Report language** to the language your supervising lawyer reads.\n- **Workflow**: build **On call evaluated** → **If / else** `deadline_mentioned` is not empty → **Create task** (Task \"Deadline call back\", Due today, Priority: high) → **Notify** the duty lawyer. The template **Call summary on the contact** in **Workflows → Templates** can also write a short summary on the caller's contact after each transcribed call."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Intake department",
+      "text": "In Voice QA → Departments → Add Department, enter Department Name \"Intake\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the seven General rules",
+      "text": "Open the department → Scoring → Rules → General and add each rule with its pass criteria, type All Calls and points, using your firm's own conflict and fee wording."
+    },
+    {
+      "name": "Add Urgent matters and Matter declined",
+      "text": "Use Add Category for each, paste the What it covers text, choose Only on calls it applies to and add the rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, name it Consultation booked and add the choices, successes and reasons. Under Call data, add the four details with New detail.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the review tabs",
+      "text": "Under Scoring → Needs attention, add the three tabs with their conditions and What to do lines. Turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Start scoring",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Connect your phone system through Custom integration or upload a week of intake calls under Calls.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is scoring intake calls a problem for confidentiality?",
+      "a": "Treat the recordings and transcripts like any other client information under your firm's own policies. Numbers you never want scored, such as existing clients' direct lines to their lawyer, can be switched off under Settings → Excluded numbers: calls from them are hidden and never scored or transcribed."
+    },
+    {
+      "q": "What if the caller insists on telling the whole story?",
+      "a": "The rule passes when the specialist politely explains that the firm first needs to check the names, and returns to the story after. The AI quotes the lines it relied on, so a supervisor can judge borderline calls."
+    },
+    {
+      "q": "Can we see which marketing brings the best cases?",
+      "a": "Yes. how_they_found_us is picked out of every call, and the Consultation booked outcome sits beside it, so you can compare sources by how many calls become consultations."
+    },
+    {
+      "q": "Does a short call about office hours lose points?",
+      "a": "General rules apply to every call, so keep intake on its own line or department. Urgent and declined rules are scored only when the call is about such a matter."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/law-firms/ai-receptionist/",
+    "/industries/law-firms/website-chatbot/",
+    "/templates/assistant-starter/law-firm/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.calbar.ca.gov/sites/default/files/portals/0/documents/rules/Rules-of-Professional-Conduct.pdf",
+      "title": "California Rules of Professional Conduct (Rule 1.18 Duties to Prospective Client) - The State Bar of California",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*; voiceqa-departments.json list.add, add.form.scoringType.*: Add Department, Department Name, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*, rules.addCategory, category.*: General, Add Category, What it covers, Only on calls it applies to; rule type All Calls",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; One of a list, Text",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; FE locales/en/voiceqa-integration.json: Custom integration, upload",
+    "FE locales/en/workflows-elements.json: On call evaluated, If / else, Create task (Task, Due, Priority), Notify",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, summary written on the caller's contact",
+    "FE locales/en/voiceqa-departments.json excluded.subtitle: switched-off number hidden and never scored or transcribed"
+  ],
+  "updated": "2026-12-10"
+}

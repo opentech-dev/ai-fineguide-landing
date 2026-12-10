@@ -1,0 +1,113 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/fintech-support-calls",
+  "lang": "en",
+  "title": "Fintech Support Call Scorecard (Voice QA Template)",
+  "description": "A weighted Voice QA scorecard for fintech app support calls: in-app identity steps, no secrets, late transfers logged as errors, verification and limits.",
+  "h1": "Fintech support call scorecard",
+  "target_phrase": "fintech support call scorecard",
+  "answer": "This scorecard scores calls to a fintech app's support line out of 100. General rules check the app's own identity steps, that no secret is read out, that the agent gives the in-app path and that money decisions stay with the customer. Late payments, verification and limits have rules scored only when they come up. It adds an outcome, four call data details and four review tabs.",
+  "takeaways": [
+    "Identity checks that use the app itself (a code inside the app) are scored at 15 points on every call.",
+    "A caller saying money did not arrive is logged as an error notice with a reference, not just reassured.",
+    "Verification calls are scored on explaining what is missing, never on guessing why an account was reviewed.",
+    "Resolved on first contact shows how many calls end without a follow-up, and why.",
+    "App bug reports picked out of calls go to the product team in a Needs attention tab."
+  ],
+  "sections": [
+    {
+      "h2": "The fintech support call scorecard",
+      "md": "Copy it into Voice QA as the steps describe. The rules are worded so the AI can judge them from the transcript; points total 100.\n\n```yaml\ndepartment: App support line\nscoring_type: Weighted Scoring        # rules carry their own points; total 100\nreport_language: English              # Processing → Report language\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Says their name and the app's name\n        passes: The agent gives their first name and the company or app name in the opening\n        type: All Calls\n        points: 5\n      - rule: Checks who is calling with the app's own steps\n        passes: Before talking about any payment, card or verification, the agent completes the identity steps your procedure sets, such as a code sent inside the app\n        type: All Calls\n        points: 15\n      - rule: Keeps secrets out of the call\n        passes: The agent never asks the caller to read out a full card number, CVV, PIN, password, one-time code or recovery phrase\n        type: All Calls\n        points: 15\n      - rule: Gives the exact path in the app\n        passes: When the answer is something the customer can do themselves, the agent names the screen and the steps\n        type: All Calls\n        points: 5\n      - rule: Leaves money decisions to the customer\n        passes: The agent describes features and published fees, and does not say whether to buy, sell, hold, borrow or choose a product\n        type: All Calls\n        points: 10\n\n  - name: Money not arrived\n    scored: Only on calls it applies to\n    what_it_covers: The caller says a transfer, payout, refund or top-up is late, missing, pending or shows an unexpected amount.\n    rules:\n      - rule: Finds the payment before explaining\n        passes: The agent identifies the payment by date, amount and recipient before saying anything about its status\n        type: All Calls\n        points: 10\n      - rule: Logs a reported problem as an error notice\n        passes: When the caller says the money did not arrive by the date shown or the amount is wrong, the agent records it as a reported error under your procedure and gives a reference\n        type: All Calls\n        points: 10\n      - rule: Gives a realistic timeline\n        passes: The agent states the next step and when the caller will hear back, from your published process, without guessing\n        type: All Calls\n        points: 5\n\n  - name: Verification and account limits\n    scored: Only on calls it applies to\n    what_it_covers: The caller asks why verification is pending or failed, why documents are needed, or why a limit, restriction or block is on the account.\n    rules:\n      - rule: Explains what is needed, not why the account was reviewed\n        passes: The agent says which documents or steps are outstanding and how to complete them, and does not speculate about the reasons for a review\n        type: All Calls\n        points: 10\n      - rule: Promises no outcome\n        passes: The agent does not say the account will be approved or unblocked before the check is finished\n        type: All Calls\n        points: 10\n      - rule: Explains how the customer can reach their money\n        passes: When the account is restricted, the agent explains the published route for the customer to get their balance or what happens next\n        type: All Calls\n        points: 5\n\noutcome:\n  name: Resolved on first contact\n  what_to_ask_of_each_call: Did the caller's problem get solved on this call, without a promise of a later call or email?\n  answer: One of a few choices\n  choices: [Solved on the call, Reference given for follow-up, Sent to a specialist team, Not solved]\n  counts_as_success: [Solved on the call]\n  when_it_is_not_a_success: [Waiting for documents, Needs specialist team, Could not verify caller, App problem to fix, Caller ended the call]\n\ncall_data:\n  - name: issue_area\n    type: One of a list\n    values: [Transfer or payout, Card, Verification, Limits or restriction, Login or device, Fees, Instalments, Crypto, Other]\n    what_to_look_for: The main thing the caller rang about.\n  - name: app_platform\n    type: One of a list\n    values: [iPhone, Android, Web, Not said]\n    what_to_look_for: The device or browser the caller uses, if mentioned.\n  - name: error_reported\n    type: Yes or no\n    what_to_look_for: The caller says money did not arrive when the app said, or the amount was wrong.\n  - name: app_bug_suspected\n    type: Text\n    what_to_look_for: Any screen, button or message the caller says did not work, in their words. Empty when none.\n\nneeds_attention_tabs:\n  - name: Secret asked for\n    list_a_call_when: \"Keeps secrets out of the call\" has 0 of 15 points\n    # what to do: Listen today, coach the agent, check the account for misuse.\n  - name: Error not logged\n    list_a_call_when: error_reported is Yes and \"Logs a reported problem as an error notice\" has 0 of 10 points\n    # what to do: Open the error case and send the reference in the app.\n  - name: App bug reports\n    list_a_call_when: app_bug_suspected is not empty\n    # what to do: Copy the quote to the product team's board.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # what to do: Review with the agent this week.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It is for the phone team of an app-first financial product: an e-money account, a card programme, a payment or money transfer app, or an app with a crypto or instalment product. Those teams take fewer calls than a bank, but the calls are the ones the app could not solve, so most are about money that did not move, a verification that will not finish, or an account that is limited.\n\nThe General rules reflect how these companies work. Identity is usually checked through the app itself, for example a code pushed to the customer's phone, so the rule asks for your own steps rather than security questions. The \"exact path in the app\" rule rewards agents who teach the customer to solve it alone next time. The advice rule covers the crypto and borrowing questions that reach every fintech line. Scam and account takeover calls are better scored in a separate fraud department, as described on the [fintech support call scoring page](/industries/fintech-support/call-scoring/)."
+    },
+    {
+      "h2": "Why log a late transfer as an error notice?",
+      "md": "Because in some countries a phone call is enough to start a formal process. Under the US remittance transfer rules (Regulation E, 12 CFR 1005.33), an error includes the failure to make funds available to the recipient by the date of availability stated in the disclosure; the provider must act on any oral or written notice of error received no later than 180 days after that disclosed date, and must investigate and determine whether an error occurred within 90 days of the notice (CFPB, read 10 December 2026). There are exceptions, for example when the sender gave a wrong account number.\n\nAn agent who says \"it should arrive soon\" and hangs up has not logged the notice. The rule \"Logs a reported problem as an error notice\" checks that a reference was given, and the `error_reported` call data lets a Needs attention tab list every call where the customer raised it and nobody logged it. Rules differ by country and product: put your own procedure into the pass criteria and confirm it with your compliance team."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Your identity steps**: write the exact steps into \"Checks who is calling with the app's own steps\", for example \"sends a code in the app and the caller reads the first word of it\".\n- **Products**: add a category \"Instalment plans\" (Only on calls it applies to) for buy now pay later questions, with rules for explaining the payment schedule and any late fee from the published terms.\n- **Points**: keep the total at 100. If your line takes no transfer calls, move the Money not arrived points to Verification.\n- **Departments**: if business customers have their own line, copy the scorecard into a second department and change the Money not arrived category to payouts.\n- **Report language**: choose the language your QA lead reads; reports can be written in 30 languages, whatever the call's language.\n- **Workflow**: start from **Coaching after a low-scoring call** in **Workflows → Templates** and replace its \"Greeting\" check with \"Keeps secrets out of the call\"."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Add the department",
+      "text": "In Voice QA → Departments → Add Department, enter Department Name \"App support line\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the five General rules",
+      "text": "Open the department → Scoring → Rules → General and add each rule with its pass criteria, type All Calls and points, using your own identity steps."
+    },
+    {
+      "name": "Add the two categories",
+      "text": "Use Add Category for Money not arrived and for Verification and account limits, paste each What it covers text, choose Only on calls it applies to, then add their rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, name it Resolved on first contact and add the choices, the success and the reasons. Under Call data, add the four details with New detail.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the four tabs with their conditions and What to do lines, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Start scoring",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Connect your phone system through Custom integration or upload a few calls under Calls to check the scores.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Our agents check identity with a push notification. Will the AI understand that?",
+      "a": "Yes, if you describe it in the rule's pass criteria. The AI judges the call against what you write, such as \"sends a code in the app and the caller confirms it\", and quotes the lines it relied on."
+    },
+    {
+      "q": "Why is there no rule about scam reports?",
+      "a": "Scam and takeover calls need their own rules and outcome, so they fit better in a fraud department. This scorecard covers the everyday support line."
+    },
+    {
+      "q": "Can the product team see the bug reports?",
+      "a": "Yes. The App bug reports tab lists every call where a caller described a screen or button that did not work, with the quote. A workflow on the app_bug_suspected detail can also create a task on the product team's board."
+    },
+    {
+      "q": "Does a short call about fees lose points for skipping verification rules?",
+      "a": "No. Verification rules are in a category scored only on calls it applies to. A rule that does not apply is left out of the score, never counted as zero."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/fintech-support/call-scoring/",
+    "/templates/voice-qa-scorecard/bank-customer-service/",
+    "/templates/assistant-starter/fintech-app/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/33/",
+      "title": "§ 1005.33 Procedures for resolving errors (remittance transfers, Regulation E) - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*; voiceqa-departments.json list.add, add.form.scoringType.*: Add Department, Department Name, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*, rules.addCategory, category.*: General on every call, Add Category, What it covers, Only on calls it applies to; not applying left out, never zero; rule type All Calls",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; One of a list, Yes or no, Text; workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; FEAT: reports in 30 languages",
+    "FE locales/en/voiceqa-integration.json; BRIEF section 0: Custom integration, upload under Calls",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score < 60 or failed Greeting -> review task"
+  ],
+  "updated": "2026-12-10"
+}

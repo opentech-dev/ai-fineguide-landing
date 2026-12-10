@@ -1,0 +1,120 @@
+{
+  "set": "templates",
+  "slug": "workflow/deal-from-successful-call",
+  "lang": "en",
+  "title": "Create a Deal from a Sales Call Automatically: Recipe",
+  "description": "A FineGuide workflow recipe: when Voice QA scores a call whose outcome counts as a success, open a deal for the caller and a next-step task.",
+  "h1": "Open a deal automatically after a successful sales call",
+  "target_phrase": "create deal from sales call",
+  "answer": "A recipe you build in Workflows → New workflow. On call evaluated, it checks that the outcome counts as a success, the call has no deal yet, and the caller is a contact. Then it opens a deal named after the caller and their intent, with the call's conclusion as the description, and gives the contact's owner a task to send what was agreed. The call page shows the new deal.",
+  "takeaways": [
+    "Built from New workflow; it is not one of the cards on the Templates tab.",
+    "Your department's Outcome decides what success means, so the recipe follows your own definition.",
+    "The deal is recorded as the call's deal, and a call that already has one is left alone.",
+    "The follow-up task goes to the contact's owner, with your sales lead standing in when there is none."
+  ],
+  "sections": [
+    {
+      "h2": "Why open deals from scored calls?",
+      "md": "A salesperson finishes a good call, the customer agreed to a site visit, and the next call is already ringing. The deal that should now be on the board waits until the end of the day, or the end of the week. Pipeline reports then lag behind what actually happened on the phone.\n\nVoice QA already reads every call and judges its outcome against the question you set for the department. This recipe acts on that judgement: a successful call opens the deal by itself, with the caller as its contact and the call's conclusion as its description. It fits teams that sell by phone: installers booking surveys, B2B suppliers taking trial orders, schools booking campus visits, agencies booking discovery meetings."
+    },
+    {
+      "h2": "The recipe",
+      "md": "The outcome question is an example; the steps and labels are the builder's.\n\n```text\nRecipe: open a deal for every sales call that ended in success\nBuild it from: Workflows → New workflow   (made by hand, not a card on the Templates tab)\n\nNeeds in Voice QA → Departments → Sales → Scoring → Outcome:\n  an outcome such as \"Did they book a site visit?\"  Yes or No,\n  with Yes ticked as Counts as a success\n\nWHEN  On call evaluated\n      In these departments: Sales\n      Also when somebody processes a call by hand: off\n\n1. If / else  \"A success with nobody's deal on it yet?\"\n     If these rules are met   Match: all rules\n       Call › Counted as a success   is yes\n       Call › Deal                   is empty\n       Contact › Contact ID          is not empty\n   ├─ Yes\n   │    Create deal  \"Open the deal from the call\"\n   │      Name         ← {{contact.name}}: {{call.intent ?? phone enquiry}}\n   │      Intent       ← {{call.intent}}\n   │      Source       ← Phone, {{call.department.name}}\n   │      Description  ← {{evaluation.conclusion}}\n   │\n   │    Create task  \"Send what was agreed\"\n   │      Task:   Send {{contact.name}} what was agreed on the call\n   │      Notes:  Outcome: {{call.outcome}}, call on {{call.recordedAt}}\n   │              with {{call.agent.name}}. {{evaluation.conclusion}}\n   │      Or a person from the run: Contact › Owner\n   │      Assign to: your sales lead   (used when the contact has no owner)\n   │      Due:    In… 1 days from now\n   │      Type of task: Email\n   │      Link to deal: the deal the run is about (the one just opened)\n   └─ No → nothing\n```"
+    },
+    {
+      "h2": "What does \"counted as a success\" read?",
+      "md": "Each Voice QA department can have an **Outcome**: a name, what to ask of each call, and either *Yes or No* or *One of a few choices*. You tick which answers count as a success. When a call is scored, the run receives **Call › Outcome** (the answer), **Call › Counted as a success** (yes or no) and **Call › Why not** (the reason when it was not a success). With *One of a few choices*, for example *Visit booked*, *Quote sent*, *Not interested*, ticking the first two as successes makes this recipe open deals for both.\n\n**On call evaluated** starts once a call has been scored against your rules, once per call however often it is processed. **In these departments** keeps support calls out. Leaving **Also when somebody processes a call by hand** off means re-scoring an old call from last month opens nothing."
+    },
+    {
+      "h2": "Why check the deal and the contact first?",
+      "md": "**Call › Deal is empty** is the guard against doubles. A deal opened by this step is recorded on the call as the call's deal, so the call page shows it and any later workflow reading the call sees it. If a salesperson already opened a deal by hand and linked the call, the rule fails and nothing is created.\n\n**Contact ID is not empty** makes sure the deal has somebody to belong to. Calls from your phone system are usually matched to the caller's contact; an uploaded recording where nobody chose a client is not, and a deal with no contact is hard to work. When the rules pass, **Create deal** opens the deal for that contact, in the opening stage of your pipeline, with the contact's company if there is one."
+    },
+    {
+      "h2": "How to test it on calls you have already scored",
+      "md": "Open **Tests** and choose a scored call from the Sales department that counted as a success. **Run test** shows the deal it would open, with its name and description filled in, and the task with its assignee and due date. Use **Change values** to set *Counted as a success* to no and confirm the run stops at the If / else. No deal or task is created by a test. Save the successful case with **Save test**, then **Publish** and set the status to **Active**."
+    },
+    {
+      "h2": "Adapting the recipe",
+      "md": "- **Move it straight to a later stage.** Add **Move pipeline stage** after Create deal and choose *Visit booked*, so the card lands where the work actually is.\n- **Different task per answer.** With a *One of a few choices* outcome, replace the task with a **Split path** on **Call › Outcome**: *Visit booked* gets a Meeting task, *Quote sent* an Email task to send the quote.\n- **Read your Call data.** If the department collects a value such as *Budget* under Call data, put **{{call.values.budget}}** in the description so the salesperson sees it on the deal."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Define the outcome",
+      "text": "In Voice QA → Departments → your sales department → Scoring → Outcome, write the question, choose Yes or No or One of a few choices, and tick the answers that count as a success.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    },
+    {
+      "name": "New workflow on scored calls",
+      "text": "In Workflows press New workflow, pick On call evaluated and choose the sales department under In these departments.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Add the three rules",
+      "text": "Add If / else with Match all rules: Counted as a success is yes, Call › Deal is empty, Contact ID is not empty.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Open the deal and the task",
+      "text": "Under Yes add Create deal with Name, Intent, Source and Description, then Create task with the contact's owner as the person from the run and your sales lead under Assign to.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Test and activate",
+      "text": "Run a test on a successful scored call, then press Publish and set the status to Active.",
+      "screen": "media/screens/crm-deal-page.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does every call need to be scored for this to work?",
+      "a": "Yes, this trigger fires for scored calls. The department needs automatic scoring and at least one rule, which are settings on the department under Scoring."
+    },
+    {
+      "q": "Who becomes the owner of the new deal?",
+      "a": "The deal belongs to the caller's contact. The task goes to that contact's owner, read from the run, and to the teammate under Assign to when the contact has no owner."
+    },
+    {
+      "q": "Can it also work for outbound calls only?",
+      "a": "Yes. Add a fourth rule, Call › Direction is Outgoing, and only calls your team made will open deals."
+    },
+    {
+      "q": "What happens to calls that did not succeed?",
+      "a": "They take the empty No lane here. A separate recipe can give those calls a follow-up task with the reason, so both kinds are covered."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/crm/",
+    "/blog/what-is-speech-analytics/",
+    "/templates/workflow/unsuccessful-call-follow-up/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/templates/workflow/deal-won/",
+    "/call-center/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/workflow-step-settings.png",
+    "media/screens/crm-deal-page.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:198-231 (Call: direction, recordedAt, contact, deal, agent, department, intent, outcome, outcomeSuccess \"Counted as a success\", outcomeReason \"Why not\", values), :739-751 (On call evaluated: call, evaluation, contact), :249-291 (Evaluation conclusion)",
+    "API apps/backoffice-api/src/modules/voice-qa/services/voice-qa-call-events.service.ts:97-103, :151-200 (call evaluated published once per call with contactId and departmentId); API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:727-752 (In these departments; alsoManual off by default)",
+    "API apps/backoffice-api/src/modules/workflow/workflow-run-data.service.ts:168-275 (outcome judged by the department's outcome as it is now; outcomeSuccess; deal from crmLeadId)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/crm-entity.handler.ts:173-205 (a deal opened in a call run is linked to the contact and recorded as the call's deal); API apps/backoffice-api/src/modules/workflow/workflow-crm.service.ts:804-812 (pipeline, opening stage, contact's company)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/create-task.handler.ts:101-136 (person from the run wins, picked teammate stands in; deal = run's deal); API apps/backoffice-api/src/modules/workflow/schema/relative-date.ts:64-76; record-type-keys.ts:32-39 (Email, Meeting task types)",
+    "API apps/backoffice-api/src/modules/workflow/schema/operators.ts:91, :96-119 (optional entity: is empty / is not empty; yes/no: is yes / is no)",
+    "FE locales/en/workflows-elements.json triggers.callEvaluated.*, shared.departmentFilter.*, shared.alsoManual.*; FE workflows-help.json manual.triggers.voiceCallEvaluated.watch (needs automatic scoring and rules)",
+    "FE locales/en/voiceqa-departments.json outcome.* (Yes or No / One of a few choices, Counts as a success, When it is not a success); callData.*",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/move-pipeline.handler.ts (Move pipeline stage on the run's deal)",
+    "Recipe built by hand from Workflows → New workflow; not one of the 12 templates in API apps/backoffice-api/src/modules/workflow/templates/index.ts (origin/main efc8eee2f)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json list.header.newWorkflow (New workflow), list.tabs (Yours / Templates); FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.palette.title (Add a step), canvas.insert.add, builder.publish.*; FE locales/en/workflows-builder-tools.json status.* (Draft / Active / Paused), more.settings (Description, time zone, steps per run)",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs on a real record, writes nothing, Change values, Save test, nothing sent or notified); API apps/backoffice-api/src/modules/workflow/engine/context.ts:266 (a test run does not wait), :718 (a test run lists an HTTP request and sends nothing)",
+    "FE locales/en/workflows-help.json sections.values.body.* (values inserted as {{ref}}, fallback {{ref ?? text}}, records followed three deep); API apps/backoffice-api/src/modules/workflow/engine/template.ts:5 ({{ref ?? fallback}})"
+  ],
+  "updated": "2026-12-10"
+}

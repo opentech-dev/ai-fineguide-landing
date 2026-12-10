@@ -1,0 +1,125 @@
+{
+  "set": "templates",
+  "slug": "call-script/review-request",
+  "lang": "en",
+  "title": "Review Request Call Script (AI Survey Campaign)",
+  "description": "A review request call script run as an AI survey: every recent customer is asked for an honest review, with no incentives and no filtering by happiness.",
+  "h1": "Review request call script",
+  "target_phrase": "review request call script",
+  "answer": "This script asks recent customers for an honest public review by AI phone call, as a survey campaign. Every customer in the window is asked the same three questions: will they write a review, may the link go to their email, and what could be better. The assistant offers no reward and never suggests a rating. Staff email the link the same day to everyone who said yes.",
+  "takeaways": [
+    "Every recent customer is asked, not only the ones you expect to be happy.",
+    "The review question comes before any feedback question, so answers cannot filter who gets the link.",
+    "No discounts, gifts or prize draws, and no hints about what to write.",
+    "Problems raised on the call go to the team for a callback the next day.",
+    "The survey report gives the list of people to email the link to."
+  ],
+  "sections": [
+    {
+      "h2": "The review request call script",
+      "md": "Enter these blocks in the campaign wizard step by step; the [brackets] take your business name, review site and timing.\n\n```text\nCAMPAIGN DETAILS\nName:           Review requests - [fortnight]\nCampaign type:  Survey (answers extracted per call into a report)\nDescription:    Every customer whose order, job or visit finished 3-10 days ago.\n                Not filtered by how happy they seemed. Ask for an honest review.\n\nAI AGENT\nAssistant:      [your voice assistant]\nFirst message:  Hello {{firstName}}, this is the automated assistant from [Business],\n                calling from [main number] about your recent [order / visit / job].\nPrompt:\n  You ask customers of [Business] whether they will write an honest public review.\n  - Ask every customer the same questions in the same order, whatever their mood.\n  - Never offer a discount, gift, prize draw or anything else for a review. If they\n    ask \"what do I get?\", say nothing is offered: we just value honest feedback.\n  - Never suggest what to write, a star rating, or that the review should be\n    positive. If they ask what to say, answer: \"Whatever you honestly think.\"\n  - If they describe a problem, listen, repeat it back, and say the team will call\n    them about it by [time] tomorrow. Still offer the review link if they want it.\n  - If they ask not to be called again, confirm and end the call.\n\nSURVEY QUESTIONS\nConsent (read exactly; required; a refusal ends the call):\n  \"I have two short questions about leaving a review of us. Is now okay?\"\n\nQ1  Would you be willing to write a short, honest review of us on [review site]?\n    Whatever you thought is welcome.\n    Answer type: They say yes or no\n    Follow-up on No: \"No problem. Is there anything you'd like us to know?\"\n    Required:    on\nQ2  Can we send the review link to the email address we have for you, {{email}}?\n    Answer type: They say yes or no\n    Follow-up on No: \"Which email address should we use?\"\n    Required:    off\nQ3  Before you go, is there one thing we could have done better?\n    Answer type: Whatever they say\n    Required:    off\n\nPlaceholders: {{firstName}}, {{email}} (built in)\n\nRETRY LOGIC\nMax retry attempts:  1\nRetry on:            No answer - after 1440 min\n                     Busy      - after 30 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nMaximum parallel calls: 3\n\nSCHEDULE\nCalling hours:  Mon-Fri 12:00-14:00 and 17:00-19:30, Sat 10:00-12:00\nTime zone:      [your customers' time zone]\n```"
+    },
+    {
+      "h2": "Why ask every customer, not just the happy ones?",
+      "md": "Because a review page made only of delighted customers is not honest, and readers can tell. The US Federal Trade Commission's guide for marketers on soliciting online reviews (read 10 December 2026) puts it plainly: \"Don't ask for reviews only from customers you think will leave positive ones.\" A common shortcut does exactly that: ask for a satisfaction score first, then send the review link only to people who gave a high one.\n\nThis script avoids it in three ways. The segment is every customer who finished an order or visit in the window, not a filtered list. The review question comes first, before any question about how things went. And the link goes to everyone who says yes. The improvement question, Q3, is asked of everyone too, after the review question, so it cannot decide who gets the link."
+    },
+    {
+      "h2": "Can you offer anything in return for a review?",
+      "md": "This script offers nothing, which is the simplest position. The FTC's rule on consumer reviews and testimonials went into effect on 21 October 2024; its official questions and answers page says the rule does not prohibit giving incentives for reviews as long as there is no express or implied requirement that the reviews express a particular sentiment, and that failing to disclose incentives could be a violation of the FTC Act. The marketers' guide adds that if you offer an incentive, the review should disclose it.\n\nReview sites set their own rules too, and some do not allow incentives at all; read your platform's terms. Other countries regulate fake and incentivised reviews in their own ways, so check the rules where you trade. That is why the prompt forbids offers, star suggestions and hints about what to write: the assistant asks for an honest review and nothing else."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Review site**: name one site in Q1. Offering a choice of three on a phone call confuses people; send the others in the email if you want.\n- **Timing**: three to ten days after completion suits most services. For products that need use first, such as mattresses or software, wait three to four weeks.\n- **Trades and home services**: change the first message to name the job, for example \"the boiler service on Tuesday\", using a job_description custom field. A contact without the field is still called; the placeholder is blank and the assistant knows it lacks that detail.\n- **Complaints on the call**: the prompt hands problems to the team. If many calls surface problems, pause the campaign and fix those first.\n- **Mid-survey callbacks**: a customer who says \"call me in an hour\" can be called back at their request, up to 24 hours ahead and twice at most, and the survey resumes at the next question."
+    },
+    {
+      "h2": "How do you send the links and read the results?",
+      "md": "In the survey report, Q1 shows the share who agreed. In **Comments**, filter Q1 by Yes to see each respondent, then check Q2: a No there has a follow-up with the address to use. Send the review link the same day, while the call is fresh; a link that arrives a week later is usually ignored. **Export** the survey report if you send links from another email tool.\n\nRead Q3 and the follow-ups on Q1's No every week. They are the reviews you did not get, and they often name the same fix: a slow callback, a messy finish, a confusing invoice. The **Outcome breakdown** (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) tells you whether lunchtime or evening calls reach more people."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the survey",
+      "text": "In Telephony → Call Campaigns → New campaign, name it Review requests with the dates and choose Survey."
+    },
+    {
+      "name": "Set the agent and prompt",
+      "text": "Pick the assistant, paste the first message and the prompt, and insert {{firstName}}. Name your review site in the prompt and in Q1."
+    },
+    {
+      "name": "Add consent and three questions",
+      "text": "Write the consent sentence, then Q1 and Q2 as They say yes or no, each with a follow-up on No, and Q3 as Whatever they say.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    },
+    {
+      "name": "Add every recent customer",
+      "text": "In Segments, add a segment of all customers who finished in the window, without filtering by satisfaction score.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Retries and channel",
+      "text": "Set 1 retry, no answer after a day and busy after 30 minutes, tick the three Do not retry on reasons, and choose the outbound channel with 3 parallel calls."
+    },
+    {
+      "name": "Schedule, test, launch",
+      "text": "Set the calling hours and time zone, make a test call where you ask the assistant what you get for a review, and launch when it answers that nothing is offered.",
+      "screen": "media/screens/campaign-report.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Won't asking unhappy customers bring us bad reviews?",
+      "a": "Some, and those are often the most useful. Honest mixed reviews also make the positive ones believable. Problems raised on the call reach the team the next day, which can change how a customer feels."
+    },
+    {
+      "q": "Can the assistant post the review for the customer?",
+      "a": "No. The customer writes their own review in their own words, using the link you email them."
+    },
+    {
+      "q": "Can we thank reviewers with a discount afterwards?",
+      "a": "This script offers nothing. If you choose to, the FTC's guidance says the incentive must not depend on the review being positive and should be disclosed, and your review site may forbid it."
+    },
+    {
+      "q": "How many times should we ask the same customer?",
+      "a": "Once per order or visit, and not more than a few times a year. Remove anyone who already reviewed you from the next segment."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/templates/call-script/customer-satisfaction-survey/",
+    "/templates/call-script/referral-request/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/voice-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/soliciting-paying-online-reviews-guide-marketers",
+      "title": "Soliciting and Paying for Online Reviews: A Guide for Marketers - Federal Trade Commission",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers",
+      "title": "The Consumer Reviews and Testimonials Rule: Questions and Answers - Federal Trade Commission",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-survey-answers.png",
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-report.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.outreach / survey / promotion: write the script yourself; answers extracted per call into a report; accepted / declined / callback conversion report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message replaces the assistant's greeting, Call languages override for this campaign only, Custom script / Pitch script replaces the assistant's prompt, Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; other tokens are contact custom-field codes",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (commit c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail",
+    "FE locales/en/telephony-campaigns-wizard.json editor.*, questions.*: consent Required first, read out exactly as written, a refusal ends the call; A number on a scale / They say yes or no / One of the options you write (options as words) / Whatever they say; Required; follow-up question asked on chosen answers",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: pick segments or Add all CRM contacts (contacts with a phone number); BRIEF 4.7 CSV/XLSX import; Telephony -> Segments",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed each with Retry after (min), Do not retry on: Person declined the call / Conversation finished / Person asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Channel (SIP / PBX / Twilio trunk, its caller ID), Maximum parallel calls 1-100",
+    "FE locales/en/telephony-campaigns.json schedule.*, checklist.*: start, last day, calling hours per weekday, time zone (Every contact is called on this clock, wherever they are); Test call places a real call with the campaign's exact configuration; Duplicate copies as a new draft",
+    "FE locales/en/telephony-campaigns.json outcomeChart.labels.*: Outcome breakdown Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped; contacts.columns.*: Status, Retries, Last call, Duration, Recording, Result; contacts.row.playRecording, openVoiceQa",
+    "FE locales/en/telephony-campaigns.json surveyReport.*, comments.*: per-question answers, Average for scales, Yes share, comments filtered by question and answer with Respondent column; report.exportLabel survey report export",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-survey-realtime.service.ts reschedule(): respondent asks to be called back in N minutes (up to 24 hours, at most 2 times); campaign-dispatcher.service.ts callbackSurveyScript: the callback carries on from the first unanswered question without asking consent again"
+  ],
+  "updated": "2026-12-10"
+}

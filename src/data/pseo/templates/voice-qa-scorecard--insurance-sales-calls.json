@@ -1,0 +1,113 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/insurance-sales-calls",
+  "lang": "en",
+  "title": "Insurance Sales Call Scorecard for Life and Protection",
+  "description": "A weighted Voice QA scorecard for life and protection insurance sales calls: needs first, plain product terms, health answers, free look, replacements.",
+  "h1": "Insurance sales call scorecard for life and protection",
+  "target_phrase": "insurance sales call scorecard",
+  "answer": "This scorecard scores life and protection insurance sales calls out of 100. General rules check the licence introduction, a needs conversation before any product, plain product terms, the premium and whether it can change, why health answers must be complete, no pressure, and the free look period. Replacement rules apply only when the customer already has cover. An outcome, four call data details and four review tabs complete it.",
+  "takeaways": [
+    "Finding out what the cover is for carries the most points of any General rule: 15.",
+    "A replacement category is scored only when the customer already has a policy.",
+    "A call where someone suggests cancelling old cover first is listed the same day.",
+    "The free look rule makes agents say how long the customer has to return the policy.",
+    "The outcome counts a booked follow-up as a success, because protection sales often need a second call."
+  ],
+  "sections": [
+    {
+      "h2": "The insurance sales call scorecard",
+      "md": "Copy it into Voice QA as the steps describe. Points total 100; the replacement category's 30 points count only on calls where it applies.\n\n```yaml\ndepartment: Protection sales\nscoring_type: Weighted Scoring        # rules carry their own points; total 100\nreport_language: English              # Processing → Report language\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Introduces themselves as a licensed agent\n        passes: The agent gives their name, the agency or insurer, and that they are licensed to sell the product, as your licence allows\n        type: All Calls\n        points: 5\n      - rule: Finds out what the cover is for\n        passes: The agent asks who depends on the customer's income, the debts or costs to be covered and for how long, before naming a product\n        type: All Calls\n        points: 15\n      - rule: Explains the product in plain words\n        passes: The agent explains the type of policy (for example term or permanent), what it pays out on, and when it ends, from the product documents\n        type: All Calls\n        points: 10\n      - rule: States the premium and whether it can change\n        passes: The agent gives the premium, how often it is paid, and whether it is fixed or can rise, as the quote states\n        type: All Calls\n        points: 10\n      - rule: Explains why health and lifestyle answers must be complete\n        passes: Before the application questions, the agent explains that answers must be full and accurate and what the product documents say happens if they are not\n        type: All Calls\n        points: 10\n      - rule: No pressure and no invented deadlines\n        passes: The agent does not say a price or offer ends soon unless the quote says so, and accepts a request for time to think\n        type: All Calls\n        points: 10\n      - rule: Explains the free look period\n        passes: The agent states the period after delivery in which the policy can be returned for a full refund, as it applies to this policy and state\n        type: All Calls\n        points: 10\n\n  - name: Replacing existing cover\n    scored: Only on calls it applies to\n    what_it_covers: The customer already has a life, health or protection policy and the new policy would replace or reduce it.\n    rules:\n      - rule: Asks about the existing policy\n        passes: The agent asks what the current policy is, what it pays and what it costs, before recommending a change\n        type: All Calls\n        points: 10\n      - rule: Keeps the old cover in place until the new one starts\n        passes: The agent tells the customer not to cancel the existing policy until the new one is issued and in force\n        type: All Calls\n        points: 10\n      - rule: Explains what may be lost by switching\n        passes: The agent mentions benefits the customer may give up, such as a lower age-based premium or a feature of the old policy, and any replacement form your state requires\n        type: All Calls\n        points: 10\n\noutcome:\n  name: Application submitted\n  what_to_ask_of_each_call: Did the customer complete or submit an application on this call, or agree a booked time to finish it?\n  answer: One of a few choices\n  choices: [Application submitted, Follow-up booked, Quote sent only, Not proceeding]\n  counts_as_success: [Application submitted, Follow-up booked]\n  when_it_is_not_a_success: [Premium too high, Wants to compare, Partner not on the call, Health questions put them off, Already covered at work, Not reachable again]\n\ncall_data:\n  - name: product_line\n    type: One of a list\n    values: [Term life, Whole or universal life, Final expense, Critical illness, Income protection, Other]\n    what_to_look_for: The product the customer was quoted or applied for.\n  - name: cover_amount\n    type: Number\n    what_to_look_for: The amount of cover discussed, empty when none.\n  - name: replacing_policy\n    type: Yes or no\n    what_to_look_for: The new policy would replace or reduce cover the customer already has.\n  - name: told_to_cancel_early\n    type: Yes or no\n    what_to_look_for: Anyone on the call suggested cancelling an existing policy before the new one is in force.\n\nneeds_attention_tabs:\n  - name: Cancel-first advice\n    list_a_call_when: told_to_cancel_early is Yes\n    # what to do: Call the customer today and confirm their old cover stays until the new one starts.\n  - name: Free look not explained\n    list_a_call_when: \"Explains the free look period\" has 0 of 10 points and the outcome is Application submitted\n    # what to do: Send the free look notice with the policy documents and coach the agent.\n  - name: Pressure heard\n    list_a_call_when: \"No pressure and no invented deadlines\" has under 10 of 10 points\n    # what to do: Compliance listens to the call this week.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # what to do: Review with the agent before their next shift.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It is written for teams that sell life and protection policies by phone: an independent agency quoting several insurers, an insurer's direct sales team, a final expense call centre, or a broker's protection desk. Those calls are long, personal and often split over two conversations: one to understand the household and quote, one to complete the health questions.\n\nThe rules follow that shape. The needs rule comes first and carries the most points because a policy sold without knowing who depends on the income is the root of most later complaints. The health answers rule protects the customer at claim time. The pressure rule keeps \"this price is only good today\" off the line unless the quote really says so. Motor, home and other general insurance quote calls are covered on the [insurance call scoring page](/industries/insurance/call-scoring/), with a different set of rules."
+    },
+    {
+      "h2": "Why score the free look period and replacements?",
+      "md": "Because they are where customers lose money without noticing. The North Carolina Department of Insurance describes the free look as the period after policy delivery in which the applicant can return the policy for a full refund of premium, and sets a minimum 10-day free look on new policies and a minimum 20-day free look on replacement policies (NCDOI, read 10 December 2026). Other states and countries set their own periods and replacement rules; write the ones that apply to you into the pass criteria.\n\nThe replacement category adds what goes wrong when a customer switches: an old policy cancelled before the new one is issued, leaving a gap, or a cheaper age-based premium given up without being mentioned. The `told_to_cancel_early` detail and its Needs attention tab catch the first problem the day it happens, while the customer can still keep the old policy."
+    },
+    {
+      "h2": "How do you adapt it to your team?",
+      "md": "- **Licence wording**: write how your agents must introduce themselves into the first rule, for example with the licence number if your state requires it.\n- **Product lines**: change the `product_line` values to what you sell. A health insurance team adds an \"Explains the network and the deductible\" rule.\n- **Outbound calls**: for calls to people who asked for a quote online, add a General rule \"Refers to the request the customer made\" and set it to **Outgoing**.\n- **Several states**: make one department per state or region, each with its own free look and replacement wording.\n- **Points**: keep the total of General plus each category you use near 100; with Weighted scoring a rule worth 15 counts one and a half times as much as one worth 10.\n- **Follow-up**: build a workflow **On call evaluated** → **If / else** `told_to_cancel_early` is yes → **Create task** for the compliance lead, due today → **Notify**."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "In Voice QA → Departments → Add Department, enter Department Name \"Protection sales\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the General rules",
+      "text": "Open the department → Scoring → Rules → General. Add the seven rules with their pass criteria, type and points, using your own licence wording and free look period."
+    },
+    {
+      "name": "Add the replacement category",
+      "text": "Use Add Category, name it Replacing existing cover, paste the What it covers text, choose Only on calls it applies to and add its three rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, name it Application submitted and add the choices, the two successes and the reasons. Under Call data, add the four details.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the four tabs with their conditions and What to do lines, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Score calls",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls, then connect your dialler through Custom integration or upload recent calls under Calls.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the scorecard judge whether the product was right for the customer?",
+      "a": "It checks that the agent asked what the cover is for before recommending, and quotes what was said. Whether the advice was suitable stays with your licensed reviewers, who can read those quotes."
+    },
+    {
+      "q": "Our sales take two calls. How is the second call scored?",
+      "a": "Both calls are scored against the same department's rules. Rules that do not apply on a call, such as replacement rules, are left out of its score, and a booked follow-up counts as a success on the first call."
+    },
+    {
+      "q": "Can we see which agents skip the health questions explanation?",
+      "a": "Yes. Reports → Overview shows Staff by rule, one column per rule, and each agent's coaching panel lists the rules to work on first."
+    },
+    {
+      "q": "Can the same scorecard work for final expense calls?",
+      "a": "Yes. Keep the rules, add Final expense as a product line, and word the needs rule around funeral costs and who would pay them."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/insurance/call-scoring/",
+    "/templates/voice-qa-scorecard/insurance-claims-fnol/",
+    "/templates/voice-qa-scorecard/b2b-inbound-sales/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/best/call-center-qa-software/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ncdoi.gov/consumers/life-insurance/faqs-about-life-insurance",
+      "title": "FAQs About Life Insurance - North Carolina Department of Insurance",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*; voiceqa-departments.json list.add, add.form.scoringType.*: Add Department, Department Name, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.scoring.weighted.hint: points per rule; rules.general.*, rules.addCategory, category.*: General, Add Category, What it covers, Only on calls it applies to, rule types All Calls / Outgoing; not applying left out",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: One of a list, Number, Yes or no",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; FE locales/en/voiceqa-integration.json: Custom integration, upload",
+    "FE locales/en/voiceqa-reports.json: Overview Staff by rule; voiceqa.json coaching.focus.title Work on these first",
+    "FE locales/en/workflows-elements.json: On call evaluated, If / else, Create task, Notify"
+  ],
+  "updated": "2026-12-10"
+}

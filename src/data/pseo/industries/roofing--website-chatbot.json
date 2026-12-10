@@ -1,0 +1,141 @@
+{
+  "set": "industries",
+  "slug": "roofing/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Roofers: Storm Leads and Inspections",
+  "description": "A website chatbot for roofing companies: answers storm and trust questions, takes photos and addresses, and turns visitors into inspection requests.",
+  "h1": "Website chatbot for roofing companies",
+  "target_phrase": "website chatbot for roofing companies",
+  "answer": "A website chatbot for a roofing company answers homeowners day and night: whether hail or wind damaged their roof, how inspections and adjuster visits work, and whether you are licensed and insured. It collects the address, the cause, the roof age and photos, saves the lead to your CRM, hands active leaks to your team, and a workflow turns each inspection request into a call task due within two hours.",
+  "takeaways": [
+    "Answer the FTC's checklist questions (license, insurance, written estimates, contracts, payment) before visitors ask.",
+    "Collect leads when the visitor shows interest, with the property address as a required field and photos turned on.",
+    "Publish as a chat button, as a QR-code link on yard signs, and inside a storm landing page.",
+    "The Quote request from a chat template, changed to inspections, creates a call task due in two hours."
+  ],
+  "sections": [
+    {
+      "h2": "What do homeowners ask a roofer's website?",
+      "md": "Homeowners land on a roofing website in two moods. After a storm they are worried and suspicious: someone has already knocked on the door offering a \"free roof\", and they want to know whether the damage is real and whether you are a company they can trust. The rest of the year they are planning: an old roof, a quote for metal, a leak that comes back every spring. Questions a roofing website chat receives:\n\n- \"Hail hit our area last night. How do I know if my roof is damaged?\"\n- \"There are shingle pieces in the yard. Should I call my insurance first or you?\"\n- \"Is your inspection free, and do I have to be home?\"\n- \"Are you licensed and insured? Can I see proof?\"\n- \"A man knocked on my door and said I need a new roof. Is that you?\"\n- \"How long does a full replacement take, and do I need to move out?\"\n- \"Do you install metal roofs? How do they compare with shingles?\"\n- \"Can you just patch the leak over the bedroom instead of replacing everything?\"\n- \"Water is dripping into the attic right now. Can you tarp it today?\"\n- \"Will you deal with my insurance adjuster?\"\n- \"What warranty do you give on workmanship?\"\n- \"Do you replace gutters at the same time?\"\n\nA website chatbot answers these at 11 p.m., when a worried homeowner is reading reviews, and turns the visitor into an inspection request with an address."
+    },
+    {
+      "h2": "How should the chatbot answer the trust questions after a storm?",
+      "md": "Answer them before the homeowner has to ask twice. The US Federal Trade Commission's consumer page on home repair scams describes people who knock on the door or call offering to fix a leaky roof, and who may find homeowners after a flood, windstorm or other natural disaster. Its advice is to check that the company has a license and insurance, get three written estimates, not start work until a written contract has been reviewed and signed, and not pay by cash or wire transfer (FTC Consumer Advice, \"Home Repair Scams\", read 10 December 2026).\n\nA roofer with nothing to hide can turn that list into answers. Load them under **Learning Context → Questions and answers** (Add a question → Question, Answer), and add your license and insurance certificates and your warranty under **Documents**:\n\n1. **Q:** Are you licensed and insured? **A:** Yes. Our [state license number] and our certificate of insurance are [linked here / sent on request]. Ask the inspector to show them on site.\n2. **Q:** Should I get other estimates? **A:** Yes, comparing written estimates is sensible. Ours is written, itemised and valid for [30] days.\n3. **Q:** Do I pay anything up front? **A:** [Nothing until the contract is signed. Then [deposit terms], paid by card, check or bank transfer, never cash.]\n4. **Q:** Was the person who knocked on my door from your company? **A:** Our inspectors wear [uniform or badge] and carry ID. If you are unsure, tell me the name they gave and our office will confirm.\n5. **Q:** Will you talk to my insurance adjuster? **A:** We can attend the adjuster's inspection and show the damage we found, with photos. Your claim is between you and your insurer.\n6. **Q:** How long does a replacement take? **A:** Most homes are done in [one to two] days. You can stay at home; we protect the yard and run a magnet over the lawn for nails.\n7. **Q:** Can you repair instead of replacing? **A:** Often, yes. The inspector tells you which makes sense and why.\n8. **Q:** Do you install metal roofs? **A:** [Yes, standing seam and metal shingles.] The inspector brings samples.\n\nThe persona and more answers for the phone and chat are in the [roofing company assistant starter](/templates/assistant-starter/roofing-company/)."
+    },
+    {
+      "h2": "Which Features page settings fit a roofing site?",
+      "md": "On **Assistants → (your assistant) → Features**:\n\n- **Suggested questions**: \"Do I have storm damage?\", \"Book a free inspection\", \"Are you licensed and insured?\", \"Do you work with insurance?\". Visitors tap one instead of typing.\n- **What it answers**: **Only what it has learned**, with a **Reply to other questions** such as \"I can help with roofing questions and inspections. Ask me about our services or book a visit.\"\n- **Lead collection**: turn on **Collect leads**, set **When it asks** to **When the visitor shows interest**, and in **Fields a lead needs** tick name, phone and the property address. The lead is saved to your CRM: the contact is found by email, then by phone, or created, the collected values are written on it, and the chat is linked. When the chat showed interest, a follow-up task due in 24 hours is created.\n- **Visitors can send**: turn on **Images**. A photo of shingles in the gutter or a water stain on a ceiling helps the inspector plan.\n- **Calls and contact requests**: on, so a visitor can ask for a call; each request opens in your Inbox and is emailed to the team.\n- **Chat hours**: **Always**. Storm traffic peaks the evening and the morning after.\n\nOn the **Voice** page, **Show the Call button in the chat** lets a visitor talk to the assistant by voice instead of typing, which older homeowners often prefer.\n\nUnder **Publish**, add the chat **On your website** as a chat button, and also as **A link**: printed as a QR code on yard signs and door hangers, it opens the same assistant. **Inside a page** embeds it in a storm-response landing page."
+    },
+    {
+      "h2": "Which details should every chat collect, and when does a person take over?",
+      "md": "Under **Session Variables**:\n\n| Variable | Type | What to look for |\n|---|---|---|\n| property_address | Text | Street, town and ZIP or postcode of the roof |\n| damage_cause | One of a list | Hail, Wind, Fallen tree, Age and wear, Unknown |\n| leak_inside | Yes or no | Water is coming into the attic or the living space |\n| claim_filed | Yes or no | The homeowner says they have already opened an insurance claim |\n| roof_age | Number | The roof's age in years, if the homeowner knows it |\n| roof_material | One of a list | Asphalt shingle, Metal, Tile, Flat, Unknown |\n\nUnder **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**: water coming inside now and a tarp needed; a tree on the roof; a homeowner disputing an earlier job or invoice; commercial or flat roofs over a size you set; a request to speak to the owner. When it hands over, the visitor sees \"Connecting you to an operator…\", and the chat waits for your team in **Messages**."
+    },
+    {
+      "h2": "How are the team's calls to chat leads scored?",
+      "md": "A chat lead is warm for a day. The call that books the inspection is the moment it becomes a job or goes to the next roofer. Score those calls in **Voice QA → Departments → (Inspections) → Scoring → Rules**, **Weighted**, with the rules in the table in a custom category \"Inspection booking calls\", scored **Only on calls it applies to**, rule type Outgoing. Add an **Outcome** \"Inspection booked\" with **One of a few choices** (Booked, Call back later, Not interested) and reasons such as Already chose a roofer, Waiting for the adjuster, No damage seen.\n\nThe rule \"Uses what the chat collected\" carries the most weight: the homeowner already gave the address and the cause, and repeating the questions makes your company look like every door-knocker."
+    },
+    {
+      "h2": "Which workflow turns an inspection request into a task?",
+      "md": "Start from **Workflows → Templates → Quote request from a chat** (Use this template). Triggered **On collected info updated**, it checks the \"intent\" value your assistant collects; when it contains \"quote\", it creates a task due in 2 hours, notifies the person who has it, and emails the visitor that their request is on its way when they left an email.\n\nFor a roofer, change the rule from \"quote\" to \"inspection\", rename the task \"Book an inspection for [the contact]\", assign it to your inspection coordinator rather than the account owner, and rewrite the email: \"Thanks, we have your inspection request. We'll call within two hours to book a time.\" Run it under **Tests** on a recent chat before turning it on; nothing is written during a test.\n\nInspection requests then flow into the deals described on the [roofing CRM page](/industries/roofing/crm/)."
+    },
+    {
+      "h2": "Which numbers show the chatbot is bringing work?",
+      "md": "- **Inspection requests from chat** per week: leads saved by the assistant, and **New deals by source** on the **CRM Dashboard** with Website chat as a source.\n- **Top intents** on the assistant's **Analytics** page. After a storm, \"storm damage\" and \"insurance\" questions should lead; in quiet months, \"replacement quote\" and \"leak repair\".\n- **Satisfaction** and **sentiment** on the same page.\n- **Inspection booked** rate on the team's calls, in **Voice QA → Reports → Progress**."
+    },
+    {
+      "h2": "What does the morning after a storm look like with a chatbot? An example",
+      "md": "An illustration, not a real company's data. A roofing company after hail at 9 p.m.:\n\n- **21:30–00:30**: 48 chats. The assistant answers \"how do I know if I have damage?\" and \"are you licensed?\", and collects 31 addresses with the cause and roof age. Nine visitors send photos of hail-dented gutters.\n- **23:10**: a visitor writes that water is dripping into a child's bedroom. The chat is handed over; the on-call manager replies in Messages and books an emergency tarp for 7:00.\n- **7:30**: the coordinator opens 31 \"Book an inspection\" tasks from the workflow, sorted by area, and starts calling.\n- **10:00**: Voice QA has scored the first calls; one agent asked every homeowner for their address again. The manager reminds the team to read the chat first.\n- **The week after**: 22 inspections done from chat leads; 14 homes have damage worth a claim and move into the insurance pipeline."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for calls that book inspections from chat leads (Outgoing, Weighted)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Uses what the chat collected",
+        "Caller refers to the address, cause and photos from the chat instead of asking again",
+        "25"
+      ],
+      [
+        "Introduces the company clearly",
+        "Caller gives their name, the company name and why they are calling in the first sentence",
+        "10"
+      ],
+      [
+        "Explains the inspection",
+        "Caller says what the inspector checks, how long it takes and whether the homeowner must be home",
+        "15"
+      ],
+      [
+        "Offers proof of license and insurance",
+        "Caller offers to send or show the license and insurance certificate",
+        "15"
+      ],
+      [
+        "Avoids pressure",
+        "Caller makes no claim that the roof must be replaced and sets no false deadline",
+        "15"
+      ],
+      [
+        "Books a time",
+        "Caller books a date and window, or agrees a time to call back",
+        "20"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can homeowners send photos of the damage in the chat?",
+      "a": "Yes. Turn on Images under Visitors can send on the Features page, and visitors can add photos and screenshots to their messages."
+    },
+    {
+      "q": "Can we put the chat on yard signs?",
+      "a": "Yes. Under Publish, the chat is also available as a link, which works as a QR code, so a printed sign or door hanger opens the same assistant."
+    },
+    {
+      "q": "Will the chatbot tell people whether insurance will pay?",
+      "a": "It answers only from what you load. Most roofers explain how an inspection and an adjuster visit work, and leave coverage questions to the homeowner's insurer."
+    },
+    {
+      "q": "What happens when someone has a leak right now?",
+      "a": "Add it to your handoff reasons. The chat is passed to your team, who see it in Messages and can book an emergency tarp."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/roofing/crm/",
+    "/templates/assistant-starter/roofing-company/",
+    "/industries/solar-installers/website-chatbot/",
+    "/blog/add-ai-chatbot-to-your-website/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://consumer.ftc.gov/features/pass-it-on/home-repair-scams",
+      "title": "Home Repair Scams - FTC Consumer Advice",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-faq.png",
+    "media/screens/assistant-analytics.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json tabs.*, faq.*: Documents, Questions and answers, Add a question",
+    "FE locales/en/agents-features.json questions.* Suggested questions; scope.* Only what it has learned + Reply to other questions; leads.* Collect leads, When the visitor shows interest, Fields a lead needs; attachments.imagesLabel Images; requests.contactLabel Calls and contact requests (Inbox + emailed to team); hours.* Chat hours Always",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked, follow-up task due in 24 hours when interest shown",
+    "FE locales/en/agents-voice.json chatCall.label: Show the Call button in the chat, visitors talk to the assistant by voice",
+    "FE locales/en/agents.json publish.*: On your website, A link (works as a QR code), Inside a page",
+    "FE locales/en/agents-variables.json: Text, Number, Yes or no, One of a list; lowercase_with_underscores",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Connecting you to an operator..., chat waits in Messages",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*: Weighted, Only on calls it applies to, One of a few choices, reasons; voiceqa-reports.json Progress",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: On collected info updated, intent contains 'quote', task due in 2 hours, notify, email the visitor when they left an email, task goes to account owner by default",
+    "API templates stickyNotes: Tests run steps without writing anything",
+    "FEAT: Analytics intents, satisfaction, sentiment; FE screen crm-dashboard.png New deals by source"
+  ],
+  "updated": "2026-12-10"
+}

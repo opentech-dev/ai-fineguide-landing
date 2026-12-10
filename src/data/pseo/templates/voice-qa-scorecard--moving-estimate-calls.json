@@ -1,0 +1,124 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/moving-estimate-calls",
+  "lang": "en",
+  "title": "Moving Estimate Call Scorecard (Voice QA Template)",
+  "description": "A weighted scorecard for movers' estimate calls: room-by-room survey, access at both ends, binding or non-binding price, extra charges, booked outcome.",
+  "h1": "Moving estimate call scorecard",
+  "target_phrase": "moving estimate call scorecard",
+  "answer": "This scorecard scores a moving company's estimate calls out of 100: General rules on every call (date, both addresses, access, next step), survey rules only when the estimator walks through the home by phone or video, and price rules only when an estimate is given, including whether it is binding and which extra charges apply. It adds a Moved forward outcome, four call data details and three Needs attention tabs.",
+  "takeaways": [
+    "Weighted, 100 points; stating binding or non-binding is the heaviest single price rule.",
+    "Survey and price rules count only on calls they apply to, so a quick date check is not marked down.",
+    "The outcome counts a booked survey as a success, and records why other calls did not move forward.",
+    "Call data keeps the move type, estimate type, home size and special items for every call."
+  ],
+  "sections": [
+    {
+      "h2": "The moving estimate scorecard",
+      "md": "Copy this into Voice QA as the steps show. The pass criteria are written so the AI can judge them from the transcript; change the examples to the way your estimators work.\n\n```yaml\ndepartment: Estimates\nscoring_type: Weighted Scoring        # every rule has its own points; all rules add up to 100\nreport_language: English              # Processing -> Report language\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Introduces the company and themselves\n        passes: Gives the company name and their own name, and says what the call is for\n        type: All Calls\n        points: 5\n      - rule: Confirms the date and both addresses\n        passes: Repeats the move date (and whether it is fixed) and the collection and delivery addresses\n        type: All Calls\n        points: 10\n      - rule: Asks about access at both ends\n        passes: Asks about stairs, lifts, parking distance and anything that stops a truck reaching the door\n        type: All Calls\n        points: 10\n      - rule: Agrees the next step\n        passes: Ends with a dated next step - survey time, estimate sent by a time, or a decision date\n        type: All Calls\n        points: 5\n\n  - name: Survey walk-through\n    scored: Only on calls it applies to\n    what_it_covers: The estimator surveys the home by phone or video, listing what will be moved room by room.\n    rules:\n      - rule: Goes room by room\n        passes: Covers every room plus loft, garage, shed and garden, and asks about boxes per room\n        type: All Calls\n        points: 15\n      - rule: Asks what is not going\n        passes: Asks which items stay, are sold or go to the tip, so they are left off the inventory\n        type: All Calls\n        points: 5\n      - rule: Records special items and packing\n        passes: Asks about pianos, safes, artwork, very heavy or fragile items, and who packs what\n        type: All Calls\n        points: 10\n\n  - name: Presenting the estimate\n    scored: Only on calls it applies to\n    what_it_covers: The estimator gives or explains a price for the move.\n    rules:\n      - rule: States binding or non-binding\n        passes: Says clearly whether the estimate is binding or non-binding and what that means for the final bill\n        type: All Calls\n        points: 15\n      - rule: Explains what can change the price\n        passes: For a non-binding estimate, says the final charge depends on the actual weight or volume and services, and states the most that is due at delivery\n        type: All Calls\n        points: 10\n      - rule: Names extra charges up front\n        passes: Prices stairs, lifts, long carries, shuttles and storage on the estimate instead of leaving them for the day\n        type: All Calls\n        points: 10\n      - rule: Explains protection and damage steps\n        passes: Explains the liability options offered and how to report damage after delivery\n        type: All Calls\n        points: 5\n\noutcome:\n  name: Moved forward\n  what_to_ask_of_each_call: Did this call book the move or the survey?\n  answer: One of a few choices\n  choices: [Move booked, Survey booked, Estimate sent - deciding, Not booked]\n  counts_as_success: [Move booked, Survey booked]\n  when_it_is_not_a_success: [Price, Date not available, Chose another mover, Move postponed, Wanted a binding price]\n\ncall_data:\n  - name: move_type\n    type: One of a list\n    values: [Local, Long distance, Interstate, International, Office]\n  - name: estimate_type\n    type: One of a list\n    values: [Binding, Non-binding, Not discussed]\n  - name: home_size\n    type: One of a list\n    values: [Studio, 1 bedroom, 2 bedrooms, 3 bedrooms, 4 or more bedrooms]\n  - name: special_items\n    type: Text\n    what_to_look_for: Any piano, safe, artwork, hot tub or other item needing special handling.\n\nneeds_attention_tabs:\n  - name: Estimate type not stated\n    list_a_call_when: \"States binding or non-binding\" has 0 of 15 points\n    # next step: Call the customer today, state the estimate type and resend it in writing.\n  - name: Lost on price\n    list_a_call_when: Moved forward is not a success and the reason is Price\n    # next step: Check the inventory against the survey; offer packing-only changes or a different date.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # next step: Listen with the estimator this week and pick one rule to practise.\n```"
+    },
+    {
+      "h2": "Which calls is it for?",
+      "md": "It scores the calls where a moving company prices a move: the estimator's phone or video survey, the call where an estimate is explained, and the callback after an estimate was sent. Those calls decide two things at once: whether the customer books, and whether moving day goes as promised. A survey that skipped the loft, or an estimate that never mentioned the fourth-floor walk-up, becomes an argument at the door.\n\nThe rules are split so each call is judged on what it was. Every call needs the date, both addresses, the access questions and a next step, so those sit in **General**. Only a survey needs the room-by-room walk-through, and only a price discussion needs the price rules, so those two categories are scored **Only on calls it applies to**. The AI reads \"What it covers\" and decides; a rule that does not apply is left out of the score, never counted as zero."
+    },
+    {
+      "h2": "Why do the price rules carry so much weight?",
+      "md": "Because in the US the federal rules for interstate household goods moves are specific about estimates. Under 49 CFR 375.401, the mover must give a written estimate before the bill of lading and say whether it is binding or non-binding; it must determine charges for accessorial services such as elevators and long carries before preparing the bill of lading, and if it fails to ask about them, it must deliver the goods and bill those extra charges after 30 days. Under 49 CFR 375.405, a non-binding estimate must explain that final charges may exceed the estimate and must state clearly that the shipper will not be required to pay more than 110 percent of the non-binding estimate at the time of delivery (govinfo, 2024 edition, read 10 December 2026).\n\nThat is where \"States binding or non-binding\", \"Explains what can change the price\" and \"Names extra charges up front\" come from. They are coaching rules: the call is not the written estimate, but an estimator who says these things on the phone writes them on the estimate too. Local moves and moves in other countries have their own rules; rewrite the pass criteria for yours."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Local-only movers** who price by the hour: rewrite \"States binding or non-binding\" as \"States the hourly rate, minimum hours and what is included\", and keep its 15 points.\n- **In-home surveys only**: delete the Survey walk-through category and move its 30 points into Presenting the estimate and General.\n- **Office moves**: add a category \"Commercial\" with rules for IT disconnection, building access times and a named contact on the day.\n- **Fixed Scoring**: every rule worth 10 points, if you prefer equal weights; the Needs attention tabs still work.\n- **Language**: rules can stay in English while calls are in Spanish or Polish; set the **Report language** under Processing to the one your managers read. Reports can be written in 30 languages.\n- **Excluded numbers**: add your own crews' and suppliers' numbers under **Settings → Excluded numbers** so their calls are never scored."
+    },
+    {
+      "h2": "What do you do with the results?",
+      "md": "Each scored call shows the transcript, sentiment, Pass, Partial or Fail on every rule that applied (N/A where it did not), quotes from the call, a conclusion and suggestions, plus the outcome and the four call data values. The customer's calls also show their score on their CRM contact.\n\nAfter a month, **Reports → Rules** shows the weakest rule across the estimators, **Reports → Progress → Why calls were not Moved forward** shows lost reasons in your own words, and the **Staff** list shows who scores under 60. Write coaching with **Well done** and **To improve** notes; the estimator reads it under **My calls**. The workflow template **Coaching after a low-scoring call** can turn low scores into tasks: change its rule from \"Greeting\" to \"States binding or non-binding\"."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Estimates department",
+      "text": "Go to Voice QA → Departments → Add Department. Name it \"Estimates\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the four General rules",
+      "text": "Open the department → Scoring → Rules → General and add each rule with New Rule: name, pass criteria as the description, type All Calls and its points."
+    },
+    {
+      "name": "Add the two categories",
+      "text": "Use Add Category for Survey walk-through and Presenting the estimate, paste each What it covers text, choose Only on calls it applies to, then add their rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, enter Moved forward, the question, the four choices, the two successes and the five reasons. Under Call data, add move_type, estimate_type, home_size and special_items.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the three tabs with their conditions and What to do lines, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Bring in the calls",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Connect your phone system with a Custom integration, record estimators' mobiles with the Android recorder, or upload a few past estimate calls to try the rules.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a short call to confirm a survey time score 100?",
+      "a": "Yes. If no survey or price was discussed, only the four General rules apply, and a call that passes them scores 100."
+    },
+    {
+      "q": "We only do in-home surveys. Is the survey category useful?",
+      "a": "Score the calls before and after the visit with General and the price rules, and delete the survey category or keep it for the occasional video survey."
+    },
+    {
+      "q": "Does the scorecard check the written estimate?",
+      "a": "No, it scores what was said on the call. The rules make sure the estimator explains on the phone what the written estimate will say."
+    },
+    {
+      "q": "Can estimate calls from a mobile phone be scored?",
+      "a": "Yes. The Android recorder sends calls from a phone into Voice QA, where they are matched to the estimator and scored with the same rules."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/moving-companies/call-scoring/",
+    "/industries/moving-companies/website-chatbot/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/call-center-qa-checklist/",
+    "/blog/coach-call-center-agents-with-voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol5/xml/CFR-2024-title49-vol5-sec375-401.xml",
+      "title": "49 CFR 375.401 Must I estimate charges? (2024 edition) - govinfo",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol5/xml/CFR-2024-title49-vol5-sec375-405.xml",
+      "title": "49 CFR 375.405 How must I provide a non-binding estimate? (2024 edition) - govinfo",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Scoring Type Fixed Scoring / Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, rules.scoring.*: General on every call; Fixed 10 points each vs weighted",
+    "FE locales/en/voiceqa-departments.json category.settings.covers.*, category.scoring.*: Add Category, What it covers, Only on calls it applies to, not applying left out never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: One of a list, Text",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs with conditions, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, nav.settings.excludedNumbers: Score new calls, Transcribe new calls, Report language, Excluded numbers",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions; reports in 30 languages; each CRM contact's calls show their Voice QA score",
+    "FE locales/en/voiceqa-reports.json: Reports Rules, Progress, Why calls were not; Staff list Scoring under 60; voiceqa.json review.* Well done / To improve, nav.myCalls My calls",
+    "BRIEF section 0: call sources Android recorder, Custom integration, manual upload",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: rule \"Greeting\" and threshold 60 to change"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,143 @@
+{
+  "set": "industries",
+  "slug": "home-care/call-scoring",
+  "title": "Call Scoring for Home Care Agencies: Concerns, Enquiries",
+  "description": "Score a home care agency's calls in Voice QA: family concerns, new care enquiries and on-call nights, with safeguarding worries flagged the same day.",
+  "h1": "Call scoring for home care agencies",
+  "target_phrase": "call scoring for home care agencies",
+  "answer": "Call scoring for a home care agency means every recorded office call is checked against your own rules: did the coordinator ask whether the client is safe, log the concern precisely, escalate anything that sounds like abuse or neglect the same day, and agree a next step. FineGuide's Voice QA sets this up per department, with an outcome, call data and the day's risky calls in Needs attention.",
+  "takeaways": [
+    "Split the office into departments by call type: concerns and complaints, new care enquiries, on-call nights.",
+    "A concern call is scored on safety first: is the client safe now, and was a safeguarding worry escalated the same day?",
+    "Call data picks out the concern type and whether abuse or neglect was mentioned, so a workflow can act on it.",
+    "Needs attention lists each morning the calls where escalation was missed.",
+    "Coaching reviews go to each coordinator under My calls, marked Well done or To improve."
+  ],
+  "sections": [
+    {
+      "h2": "Which home care calls are worth scoring?",
+      "md": "A care office handles three kinds of call that carry real risk, and each deserves its own rules:\n\n- **Concerns and complaints from clients and families.** \"The carer only stayed ten minutes.\" \"Mum's tablets were still in the blister pack at teatime.\" \"Somebody new turned up and didn't know how to use the hoist.\" These calls decide whether a problem is caught early or becomes a formal complaint, and some of them are the first sign of neglect.\n- **New care enquiries.** A family member arranging care after a fall or a hospital stay. These calls decide whether the family books an assessment with you or with the agency down the road. The [home care intake call scorecard](/templates/voice-qa-scorecard/home-care-intake-calls/) covers them in detail.\n- **On-call calls at night and at weekends.** A coordinator alone with a phone, a missed visit and a carer who has rung in sick. Short calls, high stakes.\n\nThe NHS homecare page notes that all homecare agencies must register with the Care Quality Commission, which can provide an agency's latest inspection report, and names the CQC as a place to report concerns about care services in England (NHS, read 10 December 2026). Families who feel unheard on the phone take their concern further. Listening to every call, not a sample, is how an agency finds out first."
+    },
+    {
+      "h2": "How do you set up Voice QA departments for a care office?",
+      "md": "In **Voice QA → Departments → Add Department**, create one department per team that answers calls, for example \"Care office\", \"New business\" and \"On call\". Choose **Weighted Scoring**, so a safety rule can count more than a polite opening.\n\nInside each department, open **Scoring → Rules**:\n\n- Keep a few rules in **General**, scored **On every call**: introduces the agency and themselves, stays calm, confirms who they are speaking to before discussing a client.\n- Add a category \"Concerns and complaints\". In **What it covers**, write: \"A client, relative or professional reports a problem with a visit, a carer or the care given.\" Set it to **Only on calls it applies to**, with rule type **Incoming**. A rota question then is never marked down for skipping the complaint steps, because a rule that does not apply is left out of the score, never counted as zero.\n- Use the example rules in the table below for that category.\n\nUnder **Processing**, keep **Score new calls** and **Transcribe new calls** on, and pick the **Report language** your managers read. Add the numbers of your own carers' phones to **Excluded numbers** if you do not want rota chats scored. Calls arrive from the Android recorder on office phones, from your phone system through a Custom integration, or as uploaded recordings."
+    },
+    {
+      "h2": "What should the outcome and call data capture?",
+      "md": "**Outcome.** Under **Scoring → Outcome**, turn on **Count an outcome on each call**. Name it \"Next step agreed\", and for **What to ask of each call** write: \"Did the caller leave with a named next step: resolved on the call, a manager callback with a time, or a safeguarding referral started?\" Choose **One of a few choices**: Resolved on the call, Manager to call back, Safeguarding referral started, No next step. Tick the first three as **Counts as a success**. Under **When it is not a success**, add reasons: Caller hung up upset, Coordinator promised to \"look into it\" only, Needed the client's consent first.\n\n**Call data.** Under **Scoring → Call data**, add:\n\n- `concern_type` (One of a list: Late or missed visit, Visit cut short, Care task not done, Carer conduct, Medication prompt, Billing, Other)\n- `abuse_or_neglect_mentioned` (Yes or no). In **What to look for**: \"Yes when the caller describes possible harm, neglect, money being taken or someone being frightened of a carer, in any words.\"\n- `carer_named` (Text): the carer the caller names, if any.\n\nEach value shows on the call, and workflows can read it."
+    },
+    {
+      "h2": "How do you see the risky calls first each morning?",
+      "md": "Open **Scoring → Needs attention** and add tabs. Reports lists the day's calls for each tab in the order you set.\n\n- **\"Escalation missed\"**: list a call when the rule \"Escalates a possible safeguarding concern the same day\" scored 0. In **What to do**, write: \"Registered manager to call the family today and record the decision.\"\n- **\"No next step\"**: the outcome is not a success, grouped by its reason. What to do for \"Coordinator promised to look into it only\": \"Call back with a named person and a time.\"\n- **\"Low score\"**: calls scoring under 60.\n\nTurn on **Only quotes found in the transcript**, so every quote on a listed call is word for word from the recording. That matters when a manager later writes up what a family said."
+    },
+    {
+      "h2": "Which workflow acts on a call that mentions possible abuse?",
+      "md": "A scored call is only useful if someone acts on it. Build this in **Workflows → Yours → New workflow**:\n\n- Trigger: **On call evaluated** (In these departments: Care office, On call)\n- → **If / else**: `abuse_or_neglect_mentioned` is Yes\n  - Yes → **Create task** (Task: \"Safeguarding review\"; Notes: the call's conclusion and `carer_named`; Assign to: the registered manager; Due: today; Priority: High; Link to contact) → **Notify** the registered manager\n  - No → nothing\n\nFor coaching, start from **Workflows → Templates → Coaching after a low-scoring call → Use this template**. It opens a review task, due in two days, when a call scores under 60 or fails a chosen rule. Replace \"Greeting\" with \"Asks whether the client is safe now\". Run each in **Tests** on a scored call before you turn it on."
+    },
+    {
+      "h2": "Which reports should a registered manager read each week?",
+      "md": "- **Average score per department** and its trend: **Voice QA → Reports → Progress → Over time**.\n- **Weakest rules**: **Reports → Rules**. If \"Records date, time and carer\" is weakest, concerns cannot be investigated later.\n- **How concern calls ended**: the outcome split, and \"Why calls were not Next step agreed\".\n- **Coordinators who need support**: the Staff list and \"Scoring under 60\"; coaching suggestions under \"Work on these first\".\n- **Concern types**: the call data split shows whether late visits or care tasks not done are rising.\n- **Calls per client**: each CRM contact's calls show their Voice QA score, so a family that rang four times this month stands out."
+    },
+    {
+      "h2": "What does one week of scoring look like? An example",
+      "md": "An illustration for a 90-client agency with four coordinators, not measured data:\n\n- **Monday**: 212 calls scored over the weekend and Monday morning. 31 fall in \"Concerns and complaints\". The average is 74; the weakest rule is \"Records date, time and carer\".\n- **Tuesday**: \"Escalation missed\" lists one call: on Sunday night a son said his father's carer had borrowed money, and the on-call coordinator said she would mention it to the office. The registered manager calls the son that morning and follows the safeguarding procedure.\n- **Wednesday**: the concern_type split shows 9 \"Visit cut short\" calls, 6 of them on one round. The rota for that round is rebuilt with longer travel gaps.\n- **Thursday**: two coordinators get coaching reviews: one **Well done** for a calm call with a frightened client, one **To improve** for agreeing a visit change with a neighbour.\n- **Friday**: the outcome rate for concern calls rises from 68% to 81%, mostly because \"look into it\" promises now end with a name and a time."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for concern and complaint calls from clients and families (Incoming, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Lets the caller explain without interrupting",
+        "Listens to the whole concern before asking questions",
+        "10"
+      ],
+      [
+        "Asks whether the client is safe now",
+        "Checks the client's immediate safety and needs before anything else",
+        "20"
+      ],
+      [
+        "Records date, time and carer",
+        "Asks when it happened, which visit and which carer, and repeats it back",
+        "15"
+      ],
+      [
+        "Escalates a possible safeguarding concern the same day",
+        "When harm, neglect or money is mentioned, says a manager will act today and follows the agency's procedure",
+        "25"
+      ],
+      [
+        "Does not blame or defend the carer",
+        "Avoids excuses and judgements while the concern is looked into",
+        "10"
+      ],
+      [
+        "Agrees a named next step",
+        "Says who will call back and when, or what has been changed",
+        "20"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can coordinators see their own scores?",
+      "a": "Yes. Coaching reviews marked Well done or To improve are sent to the coordinator under My calls; notes marked Managers only stay with managers."
+    },
+    {
+      "q": "We only record calls on some phones. Is that enough?",
+      "a": "Start with those. Calls come from the Android recorder on work phones, from a phone system through a Custom integration, or as uploaded recordings, and each department scores whatever reaches it."
+    },
+    {
+      "q": "Will a rota question be marked down for missing the complaint steps?",
+      "a": "No. The concern rules sit in a category scored only on calls it applies to, so a call that is not a concern leaves them out of its score."
+    },
+    {
+      "q": "Can the AI spot a safeguarding worry the caller does not name as one?",
+      "a": "The call data detail abuse_or_neglect_mentioned is read from what was said, in the caller's own words, and its What to look for text tells the AI which situations count. A manager reads every call it flags."
+    },
+    {
+      "q": "Which language are the reports written in?",
+      "a": "The one you pick under Processing → Report language; reports can be written in 30 languages, whatever language the call was in."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/home-care-intake-calls/",
+    "/industries/home-care/ai-receptionist/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/templates/voice-qa-scorecard/complaint-handling/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/best/call-center-qa-software/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/homecare/",
+      "title": "Homecare - NHS",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-reports-coaching.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa-departments.json list.add, add.scoring.weighted: Add Department, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.scoring.*, category.settings.covers: General scored on every call; Only on calls it applies to; What it covers; a rule that does not apply is left out, never zero",
+    "FE locales/en/voiceqa.json rulesEditor: rule type All Calls / Incoming / Outgoing (BRIEF 4.6)",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; excluded.*: Excluded numbers never scored or transcribed",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: types Text / Yes or no / One of a list, What to look for; each value shows on the call, workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs by score, a rule's points, outcome or reason; What to do; Only quotes found in the transcript; group by reason",
+    "FE locales/en/workflows-elements.json triggers.callEvaluated, shared.departmentFilter (In these departments), condition, createTask.* (Task, Notes, Assign to, Due, Priority, Link to contact), notify",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: under 60 or failed \"Greeting\" -> review task due in 2 days",
+    "FE locales/en/voiceqa-reports.json: Progress Over time, Why calls were not ..., Rules strongest/weakest; voiceqa.json coaching Work on these first, Scoring under 60, review Well done / To improve / Managers only, My calls",
+    "FEAT: each CRM contact's calls show their Voice QA score; reports in 30 languages; BRIEF section 0 call sources"
+  ],
+  "updated": "2026-12-10",
+  "lang": "en"
+}

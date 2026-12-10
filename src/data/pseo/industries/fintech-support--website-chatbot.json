@@ -1,0 +1,157 @@
+{
+  "set": "industries",
+  "slug": "fintech-support/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Fintech Support: Transfers, KYC, Scams",
+  "description": "How a payments, money transfer or card app's web chat answers transfer, verification and fee questions, and rushes cancels and scams to a person.",
+  "h1": "Website chatbot for fintech support",
+  "target_phrase": "website chatbot for fintech support",
+  "answer": "A website chatbot for a fintech app answers the questions that flood support from your published help pages: why a transfer is pending, which documents verification accepts, fees and exchange rates, limits, supported countries. It never sees accounts and gives no investment or borrowing advice. A cancel request, a payment sent to the wrong person, a scam or a locked account goes straight to a person in Messages.",
+  "takeaways": [
+    "Load your help centre, fee page and transfer-time tables; set What it answers to Only what it has learned.",
+    "Time-critical messages (cancel a transfer, wrong recipient, scam) hand over at once through Your own reasons.",
+    "Publish the chat Inside a page on the help centre and as A link the app can open.",
+    "Business-account enquiries become leads with a follow-up task; the onboarding calls that follow get their own Voice QA rules.",
+    "Session Variables sort every chat by issue type so the payments operations team sees the patterns."
+  ],
+  "sections": [
+    {
+      "h2": "What do customers type into a fintech app's support chat?",
+      "md": "Customers of a payments app, an e-money account, a money transfer service, a buy now pay later provider or a crypto app write in when money does not move the way they expected. The questions repeat every day:\n\n- \"My transfer says pending. When will it arrive?\"\n- \"Why is my verification still under review? I uploaded my passport yesterday.\"\n- \"Which ID documents do you accept if I don't have a driving licence?\"\n- \"I sent money to the wrong account number. Can you get it back?\"\n- \"I just sent 400 to my cousin and want to cancel it.\"\n- \"How much does it cost to send euros to Poland, and what rate do I get?\"\n- \"What's the most I can send in a day, and how do I raise the limit?\"\n- \"My card was declined at the supermarket but I have money in the app.\"\n- \"Someone on a marketplace asked me to pay through your app and now they've gone quiet.\"\n- \"My account says restricted. What did I do?\"\n- \"When is my next instalment taken, and can I move the date?\"\n- \"Is it a good time to buy bitcoin?\"\n- \"How do I get a statement for my landlord?\"\n\nMost of these are answered by your help centre, if the customer could find the right article. Four of them cannot wait for a reply later in the day: the cancel request, the wrong recipient, the scam and the restricted account. One asks for an opinion on an investment, which a support chat does not give."
+    },
+    {
+      "h2": "What should the chat answer, and what must reach a person fast?",
+      "md": "**It answers from your published material.** Under **Learning Context**, add your help centre under **Websites** (it is crawled with its sub-pages and kept in sync, so a changed fee page reaches the chat without anyone retyping it) and your fee schedule, transfer-time table and list of supported countries under **Documents**. On the **Features** page set **What it answers** to **Only what it has learned**, and write a **Reply to other questions** such as: \"I can explain how our app works, our fees and transfer times. For anything about your own account, I'll pass you to the team.\"\n\n**It stays out of accounts and opinions.** The assistant is not connected to your ledger, so it cannot see a balance, a transfer or a verification file. Put the boundaries in **Assistant Persona → Custom instructions**:\n\n> Never ask for or accept a card number, PIN, password, one-time code, seed phrase or recovery words. If someone starts typing one, tell them to stop. Do not say whether to buy, sell or hold any asset, and do not say whether a loan or instalment plan suits someone. Describe the published features and offer a colleague.\n\n**It hands over the urgent cases first.** Under **Human Handoff**, turn on **Hand chats to your team**. **The visitor asks for a person** always hands over. In **Your own reasons**, write: \"The customer wants to cancel or recall a payment; says money went to the wrong person or account; thinks they were scammed or someone else used their account; says their account is restricted, frozen or closed; disputes a charge; wants to complain; cannot pay an instalment.\" These are checked against every message, the customer sees \"Connecting you to an operator…\", the assistant stops, and the chat waits in **Messages** for your team.\n\nSpeed matters for cancellations in particular. Under the US remittance transfer rules (Regulation E, 12 CFR 1005.34), a sender may cancel a remittance transfer if the provider receives the request, oral or written, no later than 30 minutes after the sender makes payment, unless the funds have already been picked up or deposited; the provider then refunds the full amount, including fees, within three business days (CFPB, read 10 December 2026). A cancel request that sits in a queue can lose that window. Check what the rules for your own country and product say, and keep cancel requests at the top of the handover list."
+    },
+    {
+      "h2": "Which Features settings fit a fintech help centre?",
+      "md": "On **Assistants → (your assistant) → Features**:\n\n- **Suggested questions**: \"Where is my transfer?\", \"How do I verify my identity?\", \"What are your fees?\", \"I think I've been scammed\". The fourth one tells customers the chat is a place to report it.\n- **Visitors can send**: keep **Images** and **Files** off. Identity documents belong in your app's verification flow, not in a chat transcript.\n- **Support requests**: turn on the **Support request button**. A request opens in the **Inbox** and becomes a task on the default board; teams that already work in Zendesk or Help Scout can choose **Send to Zendesk** or **Send to Help Scout**.\n- **Lead collection**: on, with **When it asks** set to **When the visitor shows interest**. A shop owner asking how to accept payments or open a business account leaves a name and phone; a customer asking about a pending transfer is not asked for anything.\n- **Chat hours**: **Always**. Payment problems happen on Saturday night, and urgent chats wait in Messages with the reason they were handed over.\n- **NPS Survey**: on, so each finished chat ends with a score you can read beside the transcript.\n\nPublish it twice from **Publish**: **Inside a page** on the help centre, so the chat sits beside the articles, and **A link** that your app's help screen opens. The same link works as a QR code on a printed card for merchants."
+    },
+    {
+      "h2": "Which questions and answers should a fintech support chat load?",
+      "md": "Exact answers go under **Learning Context → Questions and answers** (Add a question → Question, Answer). The assistant uses them when a customer asks one of these in their own words. Replace everything in [brackets]; the account-level set for your app is in the [fintech app assistant starter](/templates/assistant-starter/fintech-app/).\n\n1. **Q:** How long does a transfer take? **A:** [Instant transfers arrive within [minutes]. Bank transfers sent before [cut-off] on a business day arrive [same day]; card top-ups are instant.] The app shows the expected arrival time before you confirm.\n2. **Q:** Why does my transfer say \"under review\"? **A:** We check some payments before they are sent, which can take up to [timeframe]. You'll get a notification when it moves. If it is urgent, I can pass you to the team.\n3. **Q:** Which countries can I send money to? **A:** You can send to [list or link to the country page]. Each country page shows the currencies, the delivery methods and the usual arrival time.\n4. **Q:** What exchange rate and fee will I get? **A:** The app shows the rate, the fee and the exact amount your recipient gets before you confirm. Our current fees are on [fees page].\n5. **Q:** What are my sending limits? **A:** New accounts can send up to [amount] per [day/month]. You can raise this under [Settings → Limits] by [completing full verification].\n6. **Q:** Which documents do you accept to verify my identity? **A:** [Passport, national ID card or driving licence], plus [proof of address dated within [3] months] for [account types]. Upload them in the app under [Profile → Verification].\n7. **Q:** Can I cancel a transfer I just sent? **A:** If it hasn't been collected or paid out yet, we may be able to stop it. I'll pass you to the team straight away; please stay in this chat.\n8. **Q:** I sent money to the wrong account. **A:** Tell us as soon as possible. I'm passing you to a colleague now who will ask for the transfer details inside your account.\n\nAnswers 7 and 8 end in a handover, so they match the **Your own reasons** text above."
+    },
+    {
+      "h2": "What should each chat be sorted into?",
+      "md": "**Session Variables** are filled once a conversation ends, and workflows can act on them. Keep the presets **Summary**, **Intent** and **Human Escalated**, and add:\n\n- `issue_type` (One of a list): Transfer status, Verification, Fees and rates, Limits, Card, Cancel or recall, Wrong recipient, Scam report, Account restricted, Instalments, Business account, Other.\n- `payment_method` (One of a list): Bank transfer, Card, Cash pickup, Wallet, Crypto, Not mentioned.\n- `urgent_money_at_risk` (Yes or no): the customer says money is leaving or has left their account without their intent, or they want to stop a payment.\n- `business_lead` (Yes or no): the visitor asks about accepting payments or opening a business account.\n\nNames are lowercase with underscores so workflows can read them. A weekly look at `issue_type` tells the product team which help article is failing: a jump in Verification chats after an app release usually means a changed screen."
+    },
+    {
+      "h2": "How are the calls to business-account leads scored?",
+      "md": "Chats from merchants and small companies asking to accept payments end with a person from your onboarding team phoning them. Those calls are not support calls: they decide whether a business opens an account and whether it understands what it signed up for. Score them in **Voice QA → Departments**: add a department such as \"Merchant onboarding\" with **Weighted Scoring**, then under **Scoring → Rules** add a category \"Business account follow-up\" scored **Only on calls it applies to**, rule type **Outgoing**. The table holds example rules totalling 100.\n\nUnder **Scoring → Outcome**, count \"Application submitted\" (Yes or No) with reasons such as Business type not supported, Fees too high, Missing company documents, Already uses another provider, Not reachable. Under **Call data**, add `monthly_volume` (Number) and `business_type` (One of a list). This call type differs from the support and scam calls on the [fintech support call scoring page](/industries/fintech-support/call-scoring/)."
+    },
+    {
+      "h2": "Which workflow moves urgent chats and business leads?",
+      "md": "Start with the ready template **A task for each support request** under **Workflows → Templates**. When a customer presses the support button, it opens a task of your Ticket type on your default board, titled after the person and holding what they wrote. Before you press **Turn it on**, change its board to the one your payments operations team watches and give it a priority.\n\nThen build one workflow under **Workflows → Yours → New workflow** for the urgent cases:\n\n1. **On collected info updated** (Which assistant: your support assistant). It runs once per conversation, when the Session Variables are filled.\n2. **If / else**: `urgent_money_at_risk` is yes.\n3. Yes: **Create task** (Task \"Urgent: money at risk\", Due today, Board: Payments operations, Priority: high, Link to contact) → **Notify** the duty lead.\n4. No: **If / else** on `business_lead` is yes → **Create deal** in your merchant pipeline → **Create task** \"Call the business back\", due tomorrow, assigned to onboarding.\n\nRun it from **Tests** on a real conversation first: a test runs the steps without writing anything."
+    },
+    {
+      "h2": "Which numbers tell you the chat is working?",
+      "md": "- **Share of chats answered without a person**: Human Escalated across conversations, and the waiting list in **Messages → Conversations**.\n- **Where customers get stuck**: intents on the assistant's **Analytics** page and the `issue_type` counts.\n- **Answer quality**: average score, sentiment and the needs-improvement list on **Analytics**, plus the NPS score at the end of chats. A low-scoring chat about limits often means the limits page is out of date.\n- **Urgent cases**: open tasks on the Payments operations board in **CRM → Tasks**, checked against how long each chat waited in Messages.\n- **Business leads**: New deals by source and Win rate on the **CRM Dashboard**, and the \"Application submitted\" outcome in **Voice QA → Reports → Progress**."
+    },
+    {
+      "h2": "What does a day of fintech support chats look like?",
+      "md": "An illustration for a money transfer app serving three countries, not data from a real company:\n\n- **06:00–09:00**: 230 chats. 140 ask where a transfer is; the transfer-time answer and the \"under review\" answer cover most of them. 30 ask which documents verification accepts.\n- **08:40**: a customer writes \"cancel the transfer I just made\". The chat hands over at once; the duty agent stops it before payout.\n- **11:00**: three customers report a marketplace seller who took payment and vanished. Each is handed over; `urgent_money_at_risk` is yes and the workflow creates three tasks for the fraud desk.\n- **14:00**: a bakery owner asks about taking card payments. The chat collects a name and phone, a deal and a callback task appear for onboarding.\n- **17:30**: someone asks whether to buy a stablecoin. The assistant explains it cannot advise on investments, describes the app's published features and fees, and offers a colleague.\n- **Next morning**: Analytics shows a rise in Verification intents since yesterday's app update; product reviews the upload screen."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for calls to business-account leads from the chat (Outgoing, Weighted, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Introduces the company and the reason",
+        "Agent names the company and refers to the chat enquiry about a business account",
+        "10"
+      ],
+      [
+        "Confirms the business details",
+        "Agent asks the business type, the country of registration and how customers will pay",
+        "15"
+      ],
+      [
+        "Explains fees from the published price list",
+        "Any fee mentioned matches the published business pricing, with no invented discounts",
+        "20"
+      ],
+      [
+        "Lists the documents needed",
+        "Agent names the company documents and owner checks the application asks for",
+        "15"
+      ],
+      [
+        "Explains when money arrives",
+        "Agent states the published payout timing to the business's bank account",
+        "15"
+      ],
+      [
+        "Promises no approval",
+        "Agent does not say the account will be approved before the checks are done",
+        "15"
+      ],
+      [
+        "Agrees the next step",
+        "Application started, documents by a date, or a call on a set day",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot tell a customer where their own transfer is?",
+      "a": "It explains your published transfer times and what each status in the app means. Anything about a specific transfer is handed to your team in Messages, where a person checks the account."
+    },
+    {
+      "q": "What stops a customer pasting a card number or recovery phrase into the chat?",
+      "a": "Your custom instructions tell the assistant to ask them to stop and never share it. Keeping image and file uploads off keeps document photos out of the transcript."
+    },
+    {
+      "q": "Will it answer questions about crypto prices or which coin to buy?",
+      "a": "It describes what your app offers, the published fees and how buying and selling works, and offers a colleague for anything more. It does not say whether to buy, sell or hold."
+    },
+    {
+      "q": "Can support requests go to our existing help desk?",
+      "a": "Yes. The Support request button on the Features page opens each request in the Inbox with a task on your default board, or sends it to Zendesk or Help Scout."
+    },
+    {
+      "q": "Which languages does the chat handle?",
+      "a": "The chat interface comes in 24 languages and the assistant replies in the customer's language, which suits a money transfer app with senders in many countries."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/banks-lenders/website-chatbot/",
+    "/industries/fintech-support/call-scoring/",
+    "/templates/assistant-starter/fintech-app/",
+    "/templates/workflow/support-request-task/",
+    "/blog/human-handoff-ai-to-live-agent/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/34/",
+      "title": "§ 1005.34 Procedures for cancellation and refund of remittance transfers (Regulation E) - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/learning-context-websites.png",
+    "media/screens/messages-handover-website.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Websites crawled with sub-pages and kept in sync; Documents; Questions and answers (Add a question -> Question, Answer)",
+    "FE locales/en/agents-features.json: What it answers Only what it has learned + Reply to other questions; Suggested questions; Visitors can send Images / Files; Support request button (Inbox, task on default board, Send to Zendesk, Send to Help Scout); Lead collection When the visitor shows interest; Chat hours; NPS Survey",
+    "FE locales/en/agents.json persona.*: Custom instructions",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, The visitor asks for a person, Your own reasons checked against each message, Connecting you to an operator..., chat waits in Messages",
+    "FE locales/en/agents.json publish.*: Inside a page, A link (works as a QR code)",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; types One of a list, Yes or no; presets Summary, Intent, Human Escalated; lowercase_with_underscores; workflows act on them",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*, callData.*: Weighted Scoring, Only on calls it applies to, Outgoing, Yes or No outcome with reasons, Number / One of a list",
+    "API modules/workflow/templates/support-request-task.template.ts: A task for each support request, ready to turn on, Ticket type task on default board titled after the person",
+    "FE locales/en/workflows-elements.json: On collected info updated (once per conversation, Which assistant), If / else, Create task (Task, Due, Board, Priority, Link to contact), Notify, Create deal; API templates stickyNotes: Tests write nothing",
+    "FEAT; screen assistant-analytics.png: Analytics average score, sentiment, intents, needs-improvement; screen crm-dashboard.png: New deals by source, Win rate",
+    "FEAT; FE locales/en/agents-voice.json sound.languagesHint: chat interface in 24 languages, replies in visitor's language"
+  ],
+  "updated": "2026-12-10"
+}

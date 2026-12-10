@@ -1,0 +1,153 @@
+{
+  "set": "industries",
+  "slug": "physiotherapy-clinics/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Physiotherapy Clinics: Book More Visits",
+  "description": "A website chatbot for physio clinics: conditions, prices, insurers and classes answered, enquiries saved as leads and routed by type to the right person.",
+  "h1": "Website chatbot for physiotherapy clinics",
+  "target_phrase": "website chatbot for physiotherapy clinics",
+  "answer": "A website chatbot for a physiotherapy clinic answers the questions people research before booking: whether you treat their problem, what the first session involves, prices, insurers, Pilates and rehab classes. It saves serious enquiries as CRM leads, sorts them by type for the right person, and can check free slots in your booking system through an action. It never assesses symptoms or suggests exercises.",
+  "takeaways": [
+    "People compare clinics online before they ring: the chat answers condition, price and insurer questions on the spot.",
+    "Lead collection asks for contact details only when the visitor shows interest.",
+    "A session variable sorts each chat into assessment, class, rehab or insurer enquiries for a workflow to route.",
+    "The chat stays within what it has learned and sends symptom questions to a physiotherapist.",
+    "Follow-up calls on class enquiries are scored in Voice QA."
+  ],
+  "sections": [
+    {
+      "h2": "What do people type into a physio clinic's chat?",
+      "md": "A web chat catches people earlier than the phone does. They are reading your \"Conditions we treat\" page at 22:00 with a sore shoulder and want to know whether you are the right clinic before committing to a call. Typical first messages:\n\n- \"Do you treat plantar fasciitis?\"\n- \"Is the first appointment an assessment only, or do you treat on the day?\"\n- \"Are your physios registered? I want someone qualified.\"\n- \"Can I use my health insurance with you?\"\n- \"I'm on an NHS waiting list. Can I come to you meanwhile?\"\n- \"What's the difference between sports massage and physio?\"\n- \"Do you run clinical Pilates? Is it a course or drop-in?\"\n- \"My surgeon wants me to start rehab two weeks after my ACL operation. Can you do that?\"\n- \"Is there parking, and is the building step-free?\"\n- \"Can I book online?\"\n- \"I need a receipt for my insurer for last month's sessions.\"\n- \"What exercises should I do for my neck until I can see someone?\"\n\nMost of these are comparison questions. A clear, fast answer turns the visitor into a booking; a slow one sends them to the next tab. The last message is the one the chat must not answer itself."
+    },
+    {
+      "h2": "What does the chatbot answer, and what does it leave to physiotherapists?",
+      "md": "**It answers from your own material.** Add your website under **Learning Context → Websites** (crawled with its sub-pages and kept in sync) so condition pages, therapist bios and class timetables are covered. Upload the price list, insurer list and class terms under **Documents**.\n\n**It stays inside that material.** On **Features → What it answers**, choose **Only what it has learned** and write the **Reply to other questions**: \"I can help with appointments, prices, insurers and classes. I can't advise on symptoms or exercises; a physiotherapist will do that at your assessment. If you have sudden severe pain, numbness or weakness, call [emergency number].\" This keeps the model from offering general exercise advice out of what it knows.\n\n**It hands over when the question is clinical.** On **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**: the visitor asks what is wrong with them, asks for exercises or a treatment plan, describes worsening symptoms after a session, asks about their own notes, or complains. The visitor sees \"Connecting you to an operator…\", the assistant stops, and the chat waits in **Messages** for a physio between patients.\n\nPut the same limits in **Assistant Persona → Custom instructions**: never assess, never prescribe exercises, never say how long recovery takes."
+    },
+    {
+      "h2": "Which Features settings suit a physio clinic's website?",
+      "md": "On **Assistants → (your assistant) → Features**:\n\n- **Suggested questions**: \"What happens at the first appointment?\", \"Do you work with my insurer?\", \"When are the Pilates classes?\". They show under the welcome message and point people at what the chat answers best.\n- **Lead collection**: **Collect leads** on, **When it asks**: **When the visitor shows interest**. Someone asking about parking is left alone; someone asking about a first assessment next week is asked for a name and phone number. The lead is saved in your CRM and a follow-up task is created when the conversation shows interest.\n- **Support requests**: the **Support request button** handles receipts and insurer paperwork; each request opens in your **Inbox** and becomes a task on the default board.\n- **Calls and contact requests**: for visitors who would rather talk; each request opens in the Inbox and is emailed to the team.\n- **Show the Call button in the chat** (on the **Voice** page): visitors can talk to the assistant by voice from the chat, handy on a phone.\n\nThen **Publish**: **On your website** for a chat button on every page, or **Inside a page** to embed the chat in the \"Book an assessment\" page. **A link** prints as a QR code for leaflets in GP surgeries and gyms.\n\nFor booking, connect your clinic's booking system under **Actions** (from a cURL command, through n8n, or as a new action). When the system has an API, the assistant checks free assessment slots and books during the chat."
+    },
+    {
+      "h2": "Which questions and answers fit the web chat?",
+      "md": "Add these under **Learning Context → Questions and answers**; the assistant gives these answers when a visitor asks in their own words. Replace the [brackets].\n\n1. **Q:** Are your physiotherapists registered? **A:** Yes. All our physiotherapists are registered with the [Health and Care Professions Council], and [most are chartered members of the CSP]. You can check any of them on the [HCPC register] by name.\n2. **Q:** I'm waiting for NHS physio. Can I see you privately in the meantime? **A:** Yes. You can book a self-pay assessment with us at any time; you don't need a referral.\n3. **Q:** What's the difference between sports massage and physiotherapy? **A:** A physiotherapy appointment includes an assessment and a treatment plan for a specific problem. Sports massage is [hands-on soft tissue work by a massage therapist], without a diagnosis.\n4. **Q:** Is clinical Pilates a course or drop-in? **A:** [A 6-week course of weekly classes, maximum 6 people], after a one-to-one assessment with a physio.\n5. **Q:** Can I book online? **A:** Yes, [in this chat or at [booking link]]. Choose \"new patient assessment\" for your first visit.\n6. **Q:** How many sessions will I need? **A:** Your physio discusses this with you at the first assessment, once they have examined you.\n7. **Q:** Do you see children? **A:** [We see children from [age], with a parent or guardian present.]\n8. **Q:** Is the clinic accessible? **A:** [Step-free entrance, ground-floor treatment rooms, two parking spaces at the door.]\n\nThe registration answer matters in the UK: the NHS page on physiotherapy advises people choosing a private physiotherapist to check they are chartered and registered with the HCPC, and the HCPC says that anyone using the title \"physiotherapist\" or \"physical therapist\" must be on its register (NHS and HCPC, read 10 December 2026). The same NHS page says that in many areas people can reach NHS community musculoskeletal services without a GP referral, which is why question 2 comes up so often. Other countries register physiotherapists differently; name your own register. The wider set for every channel is in the [physiotherapy clinic assistant starter](/templates/assistant-starter/physiotherapy-clinic/)."
+    },
+    {
+      "h2": "How do chat enquiries reach the right person?",
+      "md": "Create a session variable under **Session Variables**: `enquiry_type`, **One of a list**: Assessment, Class, Post-surgery rehab, Insurer question, Other. It is filled when the conversation ends. Then in **Workflows → Yours → New workflow**:\n\n- Trigger **On collected info updated** (Which assistant: the website one). It starts once per conversation.\n- **Split path** on `enquiry_type`:\n  - \"Class\": **Create task** \"Call about Pilates course\", **Assign to** the class coordinator, **Due** in 1 day, **Link to contact**.\n  - \"Post-surgery rehab\": **Notify** the senior physio, who checks the surgeon's protocol before anyone books.\n  - \"Insurer question\": **Create task** on the admin board.\n\nAssessment enquiries already get the built-in follow-up task from lead collection, so they need no path. Run the workflow in **Tests** on a real conversation before switching it on."
+    },
+    {
+      "h2": "How do you score the calls back to class enquiries?",
+      "md": "Class enquiries become phone calls: the coordinator explains the course, checks the person has had (or books) a one-to-one assessment, and takes payment or a place. Score those calls in **Voice QA → Departments**, in a category \"Class enquiries\" with **Only on calls it applies to** and rule type **Outgoing**. Add an **Outcome** \"Place booked\" (Yes or No), with reasons Price, Times don't suit, Wants one-to-one instead, Not ready. The rules in the table total 100."
+    },
+    {
+      "h2": "Which numbers show the chat is working?",
+      "md": "- **Leads from chat** each week in **CRM → Contacts**, and how many reached a first assessment.\n- **What visitors ask about**: intents on the assistant's **Analytics** page show whether rehab or class demand is growing.\n- **Answer quality**: the average score and the needs-improvement list on **Analytics** show which questions lack an answer in the learning context.\n- **Handovers** waiting in **Messages**, and how long a physio takes to reply.\n- **Place booked** rate for class calls in Voice QA **Reports**."
+    },
+    {
+      "h2": "An illustrative week of chats",
+      "md": "Not data from a real clinic. A four-room practice, 120 chats in a week:\n\n- 54 chats ask about conditions, prices and insurers and end without a lead; 9 of those visitors come back within the week and book through the chat.\n- 31 become assessment leads; the follow-up tasks are cleared by reception within a day.\n- 14 are class enquiries; the coordinator calls all 14 and books 8 places. Voice QA shows \"Checks assessment status\" failing twice.\n- 6 post-surgery rehab enquiries reach the senior physio, who asks two of them for their surgeon's protocol before booking.\n- 4 chats ask for exercises or describe new symptoms and are handed to a physio in **Messages**."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for calls back to Pilates and class enquiries (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the chat",
+        "Mentions the person's question on the website",
+        "10"
+      ],
+      [
+        "Checks assessment status",
+        "Asks whether they have had a one-to-one assessment, and offers one if not",
+        "25"
+      ],
+      [
+        "Explains the course",
+        "Gives the number of weeks, class size, day and time from the timetable",
+        "20"
+      ],
+      [
+        "States price and terms",
+        "Gives the course price and the missed-class policy as written",
+        "15"
+      ],
+      [
+        "Asks about current problems without assessing",
+        "Notes any injury for the physio and gives no advice about it",
+        "15"
+      ],
+      [
+        "Books or agrees next step",
+        "Reserves a place, or says what will be sent and when",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot book a physio assessment?",
+      "a": "Yes. Connect your booking system as an assistant action, from a cURL command, through n8n or as a new action. When the system has an API, the assistant checks free slots and books during the chat."
+    },
+    {
+      "q": "What if a visitor asks for exercises for their back?",
+      "a": "The chat answers only from what it has learned and replies with your fixed message: a physiotherapist advises at the assessment. Your handoff reasons can also pass the chat to a physio in Messages."
+    },
+    {
+      "q": "Can people talk to the assistant instead of typing?",
+      "a": "Yes. Turn on Show the Call button in the chat on the Voice page, and visitors can speak to the assistant from the chat window."
+    },
+    {
+      "q": "Can we put the chat on printed leaflets?",
+      "a": "Publish it as A link and print it as a QR code. Scanning it opens the chat on the person's phone."
+    },
+    {
+      "q": "Our patients speak Polish and Arabic. Will the chat cope?",
+      "a": "Yes. It replies in the visitor's language, and the chat interface itself is available in 24 languages."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/clinics/",
+    "/templates/assistant-starter/physiotherapy-clinic/",
+    "/industries/physiotherapy-clinics/ai-receptionist/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/blog/add-ai-chatbot-to-your-website/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.nhs.uk/tests-and-treatments/physiotherapy/",
+      "title": "Physiotherapy - NHS",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.hcpc-uk.org/about-us/who-we-regulate/the-professions/",
+      "title": "Professions and protected titles - HCPC",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-websites.png",
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/workflow-builder-canvas.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json tabs.*: Websites crawled with sub-pages and kept in sync, Documents, Questions and answers",
+    "FE locales/en/agents-features.json scope.*: Only what it has learned, Reply to other questions",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, \"Connecting you to an operator…\", chat waits in Messages; persona.instructions Custom instructions",
+    "FE locales/en/agents-features.json questions.*, leads.* (Collect leads, When the visitor shows interest), requests.* (Support request button -> Inbox + task on default board; Calls and contact requests opens in Inbox and emailed to team)",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: lead saved on a contact, follow-up task when the conversation showed interest",
+    "FE locales/en/agents-voice.json chatCall.*: Show the Call button in the chat",
+    "FE locales/en/agents.json publish.*: On your website, Inside a page, A link (QR code)",
+    "FE modules/agents/actions/ActionsPage.tsx: From a cURL command, Connect n8n, New action; check and book slots in chat",
+    "FE locales/en/agents-variables.json: One of a list; filled once a conversation ends; workflows act on them",
+    "FE locales/en/workflows-elements.json triggers.infoCollected.* (once per conversation), split.*, createTask.*, notify.*; Tests",
+    "FE locales/en/voiceqa-departments.json category.*, outcome.* (Yes or No, reasons), rules Outgoing",
+    "FEAT: Analytics average score, needs-improvement; chat widget in 24 languages, replies in the visitor's language"
+  ],
+  "updated": "2026-12-10"
+}

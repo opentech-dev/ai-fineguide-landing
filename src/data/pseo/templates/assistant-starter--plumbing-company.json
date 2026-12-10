@@ -1,0 +1,127 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/plumbing-company",
+  "lang": "en",
+  "title": "Plumbing Company Assistant Starter: Persona and 20 Q&As",
+  "description": "AI assistant starter for plumbers: shut-off-first instructions, 20 answers on drains, heaters and repipes, six job variables and handoff reasons.",
+  "h1": "Plumbing company assistant starter",
+  "target_phrase": "plumbing company ai assistant template",
+  "answer": "This starter sets up an AI assistant for a plumbing company: a persona that asks whether water is still running before anything else, 20 answers about drains, camera inspections, water heaters, repipes, backflow tests and warranties with [bracketed] placeholders, six session variables for the job, and handoff reasons for running water, sewage, gas and big-job quotes. Paste it in and replace the brackets.",
+  "takeaways": [
+    "The custom instructions put the shut-off valve, sewage and gas ahead of any booking question.",
+    "20 answers cover drains, water heaters, slab leaks, repipes, backflow, filters and winterizing.",
+    "Six variables give every job an address, an issue type, the heater fuel and whether water is still running.",
+    "A Split path workflow routes running water, water heater quotes and big jobs to different people."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each line into the matching field on **Assistant Persona** and replace everything in [brackets].\n\n```text\nASSISTANT PERSONA\nName:            Riley\nCompany:         [Company name]\nRole:            a customer-support role (not General, so the personality settings apply)\nWelcome message: Hi, I'm Riley from [Company name]. Tell me what's going on with your\n                 water, drains or water heater. If water is running and you can't stop\n                 it, say so first.\nManner of speaking: calm and plain, like an experienced dispatcher\nPersuasiveness:     low (the plumber recommends work after seeing it)\nVerbosity:          short\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You speak for [Company name], a licensed plumbing company serving [towns or ZIP codes].\n  Answer only from what you have learned.\n- First question when anything is leaking: is water still running? If yes, tell them to\n  close the main shut-off valve or the valve under the fixture, then hand over.\n- Sewage coming up through a drain: tell them to stop running water and flushing, then\n  hand over.\n- Gas smell: tell them to leave the home and call the gas utility from outside, without\n  switching anything on or off. Do not discuss plumbing until they are outside.\n- Never tell anyone to relight a pilot, adjust a gas valve, or open a water heater panel.\n- Scalding hot water: say we can check the heater's thermostat and fit a mixing valve,\n  and book a visit.\n- Prices: only the fixed prices and rates you have learned. Anything else is priced by\n  the plumber on site, before work starts.\n- Never promise an arrival time; give the window and say the plumber calls ahead.\n- For every job collect: the service address, a mobile number, the fixture or pipe, and\n  whether the main shut-off is closed. Ask for a photo when it would help.\n```"
+    },
+    {
+      "h2": "The 20 questions and answers",
+      "md": "Add each pair under **Learning Context → Questions and answers** with Add a question. The assistant gives these exact answers when a customer asks in their own words. Questions about shut-off valves, after-hours rates and camera inspections for home buyers are on the [plumbing AI receptionist page](/industries/plumbing/ai-receptionist/); load those as well.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context -> Questions and answers)\n\n1. Q: What does drain cleaning involve?\n   A: We clear the line with a cable machine, or with a high-pressure water jet for grease\n      and roots. [Kitchen and bathroom drains from [price]; main lines priced on site.]\n2. Q: My drain keeps blocking. Can you find out why?\n   A: Yes. A camera inspection shows what is inside the pipe: roots, a sag, a collapsed\n      section or grease. You see the video on the visit.\n3. Q: How long does a water heater replacement take?\n   A: A like-for-like tank swap usually takes [3-4] hours. Moving it or changing fuel takes\n      longer and is quoted first.\n4. Q: Should I get a tank or a tankless water heater?\n   A: It depends on your hot water use, your gas line or electrical supply and the space.\n      Our estimator explains both on a free [quote visit].\n5. Q: Can you flush my water heater?\n   A: Yes. Flushing removes sediment from the tank. It is part of our [annual water heater\n      service].\n6. Q: Do you find and fix slab leaks?\n   A: [Yes. We locate the leak with [acoustic equipment] before opening anything, then\n      explain repair or reroute options.]\n7. Q: Do you repipe houses with old galvanized or polybutylene pipes?\n   A: [Yes. Most homes are repiped in [2-3] days, with water on each evening.]\n8. Q: Do you test backflow preventers?\n   A: [Yes. Our certified testers send the report to [your water utility] for you.]\n9. Q: My water pressure is low everywhere. What can you do?\n   A: We test the pressure at the house and check the pressure regulator, the main valve\n      and the pipes. We'll book a diagnostic visit.\n10. Q: Do you install whole-house water filters?\n    A: [Yes, carbon and sediment systems from [brands]. We test your water first.]\n11. Q: Can you replace my garbage disposal?\n    A: [Yes, usually within an hour. We can supply the unit or fit yours.]\n12. Q: Do you install sump pumps and battery backups?\n    A: [Yes. We size the pump for your pit and can add a battery backup for power cuts.]\n13. Q: Can you winterize a house that will be empty?\n    A: [Yes. We drain the lines and water heater and leave a checklist for the spring.]\n14. Q: My pipes are frozen. What should I do until you arrive?\n    A: [Open the tap the pipe feeds so water can flow as it thaws. Never use an open flame\n       on a pipe.] If a pipe has split, close the main shut-off.\n15. Q: Are your plumbers licensed?\n    A: Yes. [License number and state.] Every plumber carries ID.\n16. Q: Is there a warranty on your repairs?\n    A: [Labor is covered for [1 year]; parts carry the manufacturer's warranty.]\n17. Q: Do I get the price before you start?\n    A: Yes. The plumber gives you a written price after looking, and starts only when you\n       agree.\n18. Q: Do you handle water damage cleanup?\n    A: [We fix the leak. For drying and repairs we work with [restoration partner].]\n19. Q: Can you show me where my shut-off valve is?\n    A: Yes. On any visit, ask the plumber to show you the main shut-off and tag it.\n20. Q: Do you work with home warranty companies?\n    A: [Yes, with [companies]. Bring your claim number.] / [No, we bill you directly.]\n```"
+    },
+    {
+      "h2": "Session variables and handoff",
+      "md": "Set these under **Session Variables** and **Human Handoff**.\n\n```text\nSESSION VARIABLES (lowercase_with_underscores; filled once the chat ends)\n\nservice_address      Text                 Street, town and ZIP code of the job.\nissue_type           One of a list        Drain, Leak, Water heater, Sewer line,\n                                          Fixture install, Repipe, Other\nwater_still_running  Yes or no            Water is still running or spreading at the time of\n                                          the chat.\nheater_fuel          One of a list        Gas tank, Electric tank, Gas tankless,\n                                          Electric tankless, Not sure\nproperty_type        One of a list        House I live in, Rental I own, Apartment, Business\nbest_day             Text                 The day or window the customer says suits them.\n+ presets: Name, Phone, Summary, Human Escalated\n\nHUMAN HANDOFF -> Your own reasons\nHand over when water is still running after the customer tried the shut-off, or is\ncoming through a ceiling or light fitting; when sewage is coming up through a drain;\nwhen the customer smells gas; when a water heater is leaking and they cannot find its\ncold water valve; when they ask for a price on a repipe, a sewer line or a slab leak;\nwhen they dispute an invoice or say a repair failed; or when a property manager asks\nabout an account.\n\nMessage when handing over to a person:\nThanks, I've passed this to our team. If water is still running, close the main\nshut-off now. Someone will reply here shortly.\n```"
+    },
+    {
+      "h2": "Who is this starter for?",
+      "md": "A residential plumbing company with a small office and plumbers in vans, or a solo plumber who wants evenings back. It works on the website chat, WhatsApp and the phone. In chats, the assistant answers, collects the six details and hands urgent ones to a person; on the phone it does the same and saves each job as a callback task in your CRM.\n\nThe instructions put the shut-off question before everything else because a plumbing chat is often typed with one hand while the other holds a towel. Persuasiveness stays low: what the assistant should push is a complete address and a closed valve, not a sale.\n\nTwo safety lines come from the US Consumer Product Safety Commission. Its winter safety release tells anyone who smells gas or hears gas leaking to leave the home immediately and contact local gas authorities from outside, without operating lights or phones before leaving (CPSC, March 2026, read 10 December 2026). Its tap water scald guidance urges users to lower water heaters to 120 degrees Fahrenheit (CPSC, \"Avoiding Tap Water Scalds\", read 10 December 2026), which is why a scalding complaint is booked as a thermostat or mixing valve visit. Outside the United States, use your own country's guidance."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Phone line**: on the Voice page, paste the safety lines into **Instructions for calls**, which replace the Persona instructions during calls, and keep spoken answers to two sentences.\n- **Photos**: turn on **Images** under Visitors can send on the Features page. A photo of a data plate tells the plumber the heater's size and age before the visit.\n- **What it answers**: choose **Only what it has learned**, so it never invents a price.\n- **Lead collection**: turn on **Collect leads**, **When the visitor shows interest**, and tick service_address and the phone preset under **Fields a lead needs**.\n- **Commercial plumbing**: add answers about grease traps, backflow programs and after-hours work for restaurants, and add \"Business\" reasons to the handoff.\n- **Drain specialists**: expand answers 1 and 2 with your jetting and camera prices and drop the repipe answer."
+    },
+    {
+      "h2": "Which workflow uses the variables?",
+      "md": "In **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: Riley). It starts once per conversation.\n- → **Split path**:\n  - \"Running water\" when water_still_running is yes: **Notify** the on-call plumber with the address and the Summary.\n  - \"Water heater\" when issue_type is Water heater: **Create task** \"Water heater quote\" for the estimator, **Due** in 4 hours, with heater_fuel and best_day in Notes, **Link to contact**.\n  - \"Big job\" when issue_type is Repipe or Sewer line: **Create task** \"Book a survey\" for the estimator, **Due** tomorrow.\n\nRun it under **Tests** on a recent chat; a test runs the steps without writing anything. To keep the address on the customer's record, use \"Create or refresh contact fields from what your assistants collect\" under **CRM → Settings → Custom fields**."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Fill in the persona",
+      "text": "Open Assistants → your assistant → Assistant Persona. Enter Name, Company, Role and Welcome message, set the personality, and paste the Custom instructions.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Load your price list and service pages",
+      "text": "In Learning Context, add your price list and warranty under Documents and your website under Websites."
+    },
+    {
+      "name": "Add the 20 answers",
+      "text": "In Learning Context → Questions and answers, add each pair with Add a question, replacing the brackets with your own prices, brands, license and partners.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Create the six variables",
+      "text": "In Session Variables, add service_address, issue_type, water_still_running, heater_fuel, property_type and best_day with the types shown."
+    },
+    {
+      "name": "Set the handoff",
+      "text": "In Human Handoff, turn on Hand chats to your team and paste the reasons and the handover message.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test with real questions",
+      "text": "Ask ten questions your office really gets, including a burst pipe, a sewage backup and a gas smell, and check the order of the replies. Then publish the chat or connect WhatsApp under Advanced → Connect Apps."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will Riley tell customers how to relight a pilot light?",
+      "a": "No. The instructions forbid it, and a gas smell gets the leave-the-home message instead. Change the wording only if your company wants different advice."
+    },
+    {
+      "q": "Can the starter work for a plumbing and heating company?",
+      "a": "Yes. Add answers about boilers or furnaces, and add heating faults to the handoff reasons."
+    },
+    {
+      "q": "Why ask which fuel the water heater uses?",
+      "a": "It decides which parts the plumber brings and whether a gas line check is needed. Customers who are not sure can send a photo of the label."
+    },
+    {
+      "q": "Does it work in Spanish?",
+      "a": "Yes. In chats it replies in the customer's language, and on calls it answers in the language the caller speaks."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/industries/plumbing/ai-receptionist/",
+    "/industries/plumbing/whatsapp-assistant/",
+    "/templates/voice-qa-scorecard/plumbing-emergency-calls/",
+    "/templates/assistant-starter/home-services/",
+    "/blog/human-handoff-ai-to-live-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning",
+      "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.cpsc.gov/s3fs-public/5098-Tap-Water-Scalds.pdf",
+      "title": "Avoiding Tap Water Scalds - US Consumer Product Safety Commission",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions, Custom instructions",
+    "FE locales/en/agents-context.json tabs.*, faq.*: Documents, Websites, Questions and answers, Add a question",
+    "FE locales/en/agents-variables.json: Text, One of a list, Yes or no; presets Name, Phone, Summary, Human Escalated; lowercase_with_underscores; filled once a conversation ends",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person",
+    "FE locales/en/agents-voice.json callSettings.instructionsHint: Instructions for calls replace Persona instructions on calls; handoff.callback: callback task in your CRM",
+    "FE locales/en/agents-features.json attachments.imagesLabel, scope.contextLabel Only what it has learned, leads.* Collect leads / When the visitor shows interest / Fields a lead needs",
+    "FE modules/agents/apps/types.ts: Advanced -> Connect Apps (WhatsApp); FE locales/en/agents.json publish.*",
+    "FE locales/en/workflows-elements.json: On collected info updated (Which assistant, once per conversation), Split path, Notify, Create task (Due, Notes, Link to contact); Tests run without writing",
+    "FE locales/en/crm-settings.json customFields.sync.title: contact fields from what assistants collect",
+    "FEAT: replies in the visitor's language; FE locales/en/agents-voice.json sound.languagesHint"
+  ],
+  "updated": "2026-12-10"
+}

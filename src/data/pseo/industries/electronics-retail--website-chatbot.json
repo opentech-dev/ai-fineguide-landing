@@ -1,0 +1,160 @@
+{
+  "set": "industries",
+  "slug": "electronics-retail/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Electronics Retailers: Compatibility",
+  "description": "A website chatbot for electronics retailers: compatibility answers from your specs, store stock, warranty versus legal rights, and faults sent to repairs.",
+  "h1": "Website chatbot for electronics retailers",
+  "target_phrase": "website chatbot for electronics retailers",
+  "answer": "A website chatbot for an electronics retailer answers compatibility questions from your specification data (ports, wattage, plug type, mounts, network bands), checks store stock through an assistant action, and explains the difference between the manufacturer's warranty, your protection plan and the buyer's legal rights. Fault reports, opened returns and questions your data cannot answer go to your team.",
+  "takeaways": [
+    "Compatibility is answered only from your specification export, never from general knowledge.",
+    "Store stock and order status come from your own systems through assistant actions.",
+    "Warranty answers keep the manufacturer's warranty, your plan and legal rights apart.",
+    "Fault reports become tasks on a repairs board through A task for each support request.",
+    "Installation consultation calls are scored with an Installation booked outcome."
+  ],
+  "sections": [
+    {
+      "h2": "What do electronics shoppers ask before and after they buy?",
+      "md": "Electronics questions are about whether one device works with another, and what happens when it stops working. A chat on a consumer electronics store's website hears things like:\n\n- \"Will this 65 W USB-C charger charge my laptop at full speed?\"\n- \"Does this TV have HDMI 2.1 and 120 Hz for a PS5?\"\n- \"Is this the UK plug version or the EU one?\"\n- \"Will this SSD fit my laptop? It takes M.2 2280.\"\n- \"Does this lens fit my camera body, or do I need an adapter?\"\n- \"Is this phone unlocked, and does it support 5G on my network?\"\n- \"Is the washing machine 60 cm wide? It has to go under a worktop.\"\n- \"Is the [55-inch] in stock at the [Riverside] store today?\"\n- \"What does your protection plan add to the manufacturer's warranty?\"\n- \"My headphones stopped charging after 14 months. Can you help?\"\n- \"Will you take my old fridge away when you deliver the new one?\"\n- \"Is this a refurbished unit, and what does grade B mean?\"\n- \"Can your team wall-mount the TV and set up the soundbar?\"\n\nThree groups sit in that list. Compatibility and specifications need your product data, answered exactly. Faults and warranty questions need your policy and, often, a person. Stock in a given store is live data that changes by the hour."
+    },
+    {
+      "h2": "How does the chatbot answer compatibility questions without guessing?",
+      "md": "A wrong compatibility answer is a return, so the assistant answers from your specifications only. Under **Learning Context**, add your product pages under **Websites** (crawled with sub-pages and kept in sync) and a specification export under **Documents** as CSV or Excel: one row per product with the fields people ask about, such as ports and their versions, charging wattage and standard, plug type and region, drive form factor and interface, lens mount, supported network bands, and dimensions for appliances.\n\nOn **Features**, set **What it answers** to **Only what it has learned**, and add a line to **Assistant Persona → Custom instructions**:\n\n> Answer compatibility only from the specifications we list for both items. If the shopper's own device is not in our data, say which specification to check on it (for example the port version, the wattage or the mount) and offer to pass the question to our product team. Never say yes from general knowledge.\n\nStock in a particular store is different: it changes during the day, so it comes from your own stock system through an **assistant action**. Under **Actions**, add one **From a cURL command**, through **Connect n8n**, or as a **New action**, named for example `check_store_stock`, with **When to use it**: \"Checks how many of a product are in stock in one of our stores when the shopper asks whether they can buy or collect it there.\" Make the product code and the store required inputs and press **Test** before turning it on. The same pattern answers \"where is my order\" with the order number and postcode."
+    },
+    {
+      "h2": "How should the chat explain warranties and legal rights?",
+      "md": "Shoppers mix up three things: the manufacturer's warranty, your store's protection plan, and their legal rights. The chat should keep them apart and never talk a shopper out of the third.\n\nIn the EU, the Your Europe page on guarantees says buyers always have the right to a minimum 2-year guarantee from the moment they received the goods; if goods are faulty, the seller must repair or replace them at no cost, and if that is impossible or cannot be done in a reasonable time without significant inconvenience, the buyer is entitled to a full or partial refund. If a defect appears within a year of delivery, the buyer does not have to prove it existed at delivery. The same page says a commercial guarantee can give better protection but can never exclude or reduce the rights under the minimum 2-year guarantee (Your Europe, read 10 December 2026).\n\nSo load your plan terms as a document, and write the warranty answers from your own checked policy for each market. A useful **Custom instructions** line: \"When a shopper asks about a protection plan, describe what it adds from the plan terms, and say that it is in addition to their legal rights. Never suggest a fault is not covered because no plan was bought.\" Keep **Persuasiveness** low on the persona: the assistant explains, the shopper decides."
+    },
+    {
+      "h2": "Which chats go to a person?",
+      "md": "On **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**:\n\n> Hand over when the shopper reports a fault, a device that does not switch on, a cracked screen on arrival or missing accessories; asks to return an opened item; disputes a repair decision or a refurbished grade; reports a delivery or installation problem; asks for a business or bulk order; or asks a compatibility question our data does not answer.\n\nThe shopper sees \"Connecting you to an operator…\", the assistant stops, and the chat waits for your team in **Messages → Conversations**. Turn on **Images** and **Files** under **Visitors can send**, so a photo of the damaged screen or a PDF of the receipt arrives with the message.\n\nFor faults outside opening hours, the **Support request button** on **Features** lets the shopper leave their details and describe the problem; each request opens in your **Inbox** and becomes a task. If your repairs team already works in Zendesk or Help Scout, **Send to Zendesk** or **Send to Help Scout** files each request there as well."
+    },
+    {
+      "h2": "Which questions and answers should an electronics store load?",
+      "md": "Add these under **Learning Context → Questions and answers** (Add a question → Question, Answer), replacing the [brackets]. They cover the store-level questions; compatibility stays in the specification sheet.\n\n1. **Q:** Do you take my old appliance away? **A:** [Yes. When we deliver a new [fridge], we take the old one of the same type free of charge. Book it at checkout; it must be disconnected and emptied.]\n2. **Q:** Can I bring my old electricals to a store? **A:** [Yes, small items to any store's recycling point, and like-for-like items within [28] days of buying the new one.]\n3. **Q:** What do your refurbished grades mean? **A:** [Grade A: no visible marks. Grade B: light marks on the body, none on the screen. All refurbished units are tested and carry a [12]-month store warranty.]\n4. **Q:** Can your team install my TV? **A:** [Yes. Wall-mounting on brick or plasterboard with a bracket we supply or yours, cables tidied, and set-up of up to [2] devices. Book it at checkout or ask me.]\n5. **Q:** Can you set up my new laptop or move my data? **A:** [Our tech desk sets up laptops and copies files from your old device in store. Bring both devices and your passwords.]\n6. **Q:** Is this phone unlocked? **A:** The product page says \"Unlocked\" or names the network. Unlocked phones work with any network that supports the phone's bands, listed in the specifications.\n7. **Q:** Can I collect today? **A:** If the product page shows \"Collect today\" for your store, order before [16:00] and bring the confirmation email and ID.\n8. **Q:** What does the protection plan cover? **A:** [Accidental damage and breakdown after the manufacturer's warranty, for [3] years. It adds to your legal rights; it does not replace them.]\n\nIn the UK, the government's guidance on electrical waste says retailers must offer to take back waste of the same type as the item the customer buys, give customers at least 28 days to bring it back, offer the in-store service for free, and may charge to cover transport when collecting from customers' homes (GOV.UK, read 10 December 2026). Answers 1 and 2 should say what your store actually offers under the rules where you trade.\n\nThe persona, ordering and returns answers are in the [online store assistant starter](/templates/assistant-starter/online-store/)."
+    },
+    {
+      "h2": "Which workflow turns a fault report into a repair task?",
+      "md": "Turn on **Support request button** on **Features**, then go to **Workflows → Templates** and open **A task for each support request**. It runs **On support request** and opens a task of your Ticket type on your default board, titled after the person and holding what they wrote; while it is on, the assistant's own automatic task stands down, so there is one task, not two.\n\nMake it fit a repairs desk before you turn it on:\n\n- Set **Board** to a \"Repairs and returns\" board and **Assign to** your repairs lead.\n- Before the task, add a **Classify** step on what the shopper wrote, with lanes such as \"Dead on arrival\", \"Fault after use\", \"Missing accessory\" and \"Other\", and give each lane its own **Create task** with a fitting **Priority** (dead on arrival: High).\n- Add **Add or remove tags** on the contact: \"Repair open\".\n\nRun it from **Tests** on a real request; a test writes nothing."
+    },
+    {
+      "h2": "How should installation consultation calls on chat leads be scored?",
+      "md": "Shoppers who ask the chat about wall-mounting a TV or wiring a home cinema often ask for a call. Those calls are where the installation is scoped, and a badly scoped job means a second visit. Score them in **Voice QA → Departments**: add a department such as \"Home services\" with **Weighted Scoring**, then a category \"Installation consultations\" with \"What it covers\": \"A call about installing or setting up equipment the shopper bought or is about to buy\", scored **Only on calls it applies to**. The rules are in the table below.\n\nAdd the **Outcome** \"Installation booked\" (Yes or No) and **Call data** \"Old equipment to remove\" (Yes or no), so **Reports** show how many visits also need a take-back."
+    },
+    {
+      "h2": "Which numbers show the chatbot is working?",
+      "md": "- **Compatibility questions handled**: intents on the assistant's **Analytics** page; a cluster for one product means its specifications need another field.\n- **Handovers for unanswered compatibility questions**: chats in **Messages → Conversations** where the data had no answer. Each is a column to add to the specification export.\n- **Fault reports**: tasks on the Repairs and returns board in **CRM → Tasks**, by lane, and contacts tagged \"Repair open\".\n- **Installation calls**: the Installation booked rate and the weakest rule in **Voice QA → Reports → Rules**.\n- **Satisfaction**: the NPS Survey and the satisfaction figure on **Analytics**."
+    },
+    {
+      "h2": "What does a day look like for an electronics store's chatbot?",
+      "md": "An illustration, not data from a real store. An electronics retailer with three stores and a website, the Saturday before a console launch:\n\n- **08:00–12:00**: 64 chats. 22 ask which TVs support 120 Hz over HDMI 2.1; the assistant answers from the specification sheet and lists the matching models' ports. 9 ask whether a charger or cable suits their own device; 6 of those devices are not in the data, so the assistant names the specification to check, and 2 shoppers ask for a person.\n- **10:30**: 11 shoppers ask whether a console bundle is in stock at a named store; the stock action gives each the count.\n- **13:15**: a shopper sends a photo of a soundbar that will not power on, two days after delivery. The chat hands over; the Support request flow puts a High-priority dead-on-arrival task on the repairs board.\n- **15:00**: a shopper asks about wall-mounting a 75-inch TV on plasterboard and asks for a call. The installer phones at 16:00, checks the wall, the bracket and the sockets, and books Tuesday. Voice QA scores the call that evening."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for installation consultation calls from chat leads (scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the equipment",
+        "Installer names the exact model and size of what is being installed",
+        "10"
+      ],
+      [
+        "Checks the wall or space",
+        "Installer asks about the wall type, the mounting height or the cabinet, and any obstacles",
+        "20"
+      ],
+      [
+        "Checks power and connections",
+        "Installer asks where the sockets are and which devices must be connected",
+        "15"
+      ],
+      [
+        "Says what the visit includes",
+        "Installer lists what the installation covers and anything it does not, such as cable work inside walls",
+        "20"
+      ],
+      [
+        "Offers removal of old equipment",
+        "Installer asks whether old equipment should be taken away",
+        "10"
+      ],
+      [
+        "Books a date and window",
+        "Installer agrees a date and time window and who will be at home",
+        "20"
+      ],
+      [
+        "Confirms in writing",
+        "Installer says a confirmation follows by email or chat",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot say whether a cable or charger works with my device?",
+      "a": "Yes, when both items are in your specification data. When the shopper's own device is not, it names the specification to check, such as the port version or wattage, and offers to pass the question to your team."
+    },
+    {
+      "q": "Will the chat try to sell a protection plan?",
+      "a": "It describes what your plan adds, from the plan terms you load, and says the plan comes in addition to legal rights. With low persuasiveness on the persona it explains rather than pushes."
+    },
+    {
+      "q": "Can it check whether a product is in stock at one of our stores?",
+      "a": "Yes, through an assistant action that asks your stock system for the product code and the store, during the chat."
+    },
+    {
+      "q": "How do fault reports reach the repairs desk?",
+      "a": "Through the handoff reasons, which pass the chat to a person in Messages, or through the Support request button, which opens the request in your Inbox and, with the workflow template, puts a task on your repairs board."
+    },
+    {
+      "q": "Can shoppers attach a receipt or a photo of the fault?",
+      "a": "Yes. Turn on Images and Files under Visitors can send, and photos or PDFs arrive with the message for the person who picks the chat up."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/ecommerce/website-chatbot/",
+    "/templates/workflow/support-request-task/",
+    "/templates/voice-qa-scorecard/warranty-claim-calls/",
+    "/industries/electronics-retail/call-scoring/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/blog/train-a-chatbot-on-your-documents/"
+  ],
+  "sources": [
+    {
+      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/guarantees-returns/index_en.htm",
+      "title": "Guarantees on goods bought in the EU - Your Europe",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.gov.uk/electricalwaste-producer-supplier-responsibilities/take-back-waste-in-store",
+      "title": "Electrical waste: retailer and distributor responsibilities: Take back waste in store - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-documents.png",
+    "media/screens/assistant-actions.png",
+    "media/screens/workflow-templates.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Learning Context Websites (crawled with sub-pages, kept in sync), Documents (CSV, Excel), Questions and answers, Add a question",
+    "FE locales/en/agents-features.json scope.*: What it answers, Only what it has learned; attachments.*: Images, Files; requests.*: Support request button (opens in Inbox, task on default board), Send to Zendesk, Send to Help Scout; nps.*",
+    "FE locales/en/agents.json persona.*: Custom instructions, Persuasiveness",
+    "FE locales/en/agents-actions.json: Actions (look up an order, book a slot), From a cURL command, Connect n8n, New action, Name, When to use it, inputs, Test; BRIEF 0: actions confirmed for chat channels",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, 'Connecting you to an operator…', chat waits in Messages",
+    "API modules/workflow/templates/support-request-task.template.ts: On support request, task of Ticket type on default board titled after the person with what they wrote; the built-in task stands down while it is on; change board, priority, owner; Tests write nothing",
+    "FE locales/en/workflows-elements.json: Classify (sort the text into categories, each with its own lane), Create task (Board, Assign to, Priority), Add or remove tags",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.* (Yes or No), callData.* (Yes or no): Weighted, Only on calls it applies to",
+    "FEAT; screen assistant-analytics.png: Analytics intents, satisfaction"
+  ],
+  "updated": "2026-12-10"
+}

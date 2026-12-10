@@ -1,0 +1,118 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/donor-fundraising-calls",
+  "title": "Donor Fundraising Call Scorecard (Voice QA Template)",
+  "description": "A Voice QA scorecard for charity ask calls: disclosure, one clear ask, accepting no, stopping when a donor seems vulnerable, and a Gift agreed outcome.",
+  "h1": "Donor fundraising call scorecard",
+  "target_phrase": "fundraising call scorecard",
+  "answer": "This scorecard scores outbound charity ask calls out of 100, whether your own team or an agency makes them. General rules cover saying who is calling and why on every call; ask rules check one clear request and an accepted no; vulnerability rules check that the caller stops asking when a supporter seems vulnerable. It adds a Gift agreed outcome, four call data details and three Needs attention tabs.",
+  "takeaways": [
+    "Ten rules in three categories, weighted to 100: General, The ask, Signs of vulnerability.",
+    "Accepting a no is worth more points than any single part of the ask.",
+    "The vulnerability rules apply only when signs appear, so most calls are scored without them.",
+    "A Needs attention tab catches any call where a gift was taken after signs of vulnerability.",
+    "Outcome reasons show why supporters say no, in categories the fundraising director can act on."
+  ],
+  "sections": [
+    {
+      "h2": "The donor fundraising call scorecard",
+      "md": "Copy this into Voice QA as the steps describe. Rules are written so the AI can judge them from a transcript; the points total 100.\n\n```yaml\ndepartment: Telephone fundraising\nscoring_type: Weighted Scoring        # rules have their own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Says who is calling and for which charity\n        passes: Gives own name and the charity's name; an agency caller also says they are calling on the charity's behalf, with the statement your rules require\n        type: Outgoing\n        points: 10\n      - rule: Says what the call is for before asking\n        passes: Tells the supporter the call is to ask for their support before any request is made\n        type: Outgoing\n        points: 10\n      - rule: Checks it is a good time\n        passes: Asks whether the supporter can talk now and offers to call back if not\n        type: Outgoing\n        points: 5\n      - rule: Respects contact wishes\n        passes: Ends the call promptly and confirms it will be recorded when the supporter asks not to be called again\n        type: Outgoing\n        points: 10\n\n  - name: The ask\n    scored: Only on calls it applies to\n    what_it_covers: The caller asks the supporter to start, increase or restart a gift.\n    rules:\n      - rule: Explains the need with one concrete example\n        passes: Describes one specific thing the charity does or a gift pays for, without exaggeration\n        type: Outgoing\n        points: 10\n      - rule: Asks clearly, then accepts the answer\n        passes: Makes the ask once, may suggest one lower option, and accepts a no without arguing\n        type: Outgoing\n        points: 15\n      - rule: Leaves the amount to the supporter\n        passes: Any suggested amount is offered as an option; the supporter's own amount is accepted as said\n        type: Outgoing\n        points: 5\n      - rule: Confirms the gift and how to change it\n        passes: Repeats amount, frequency and start date, and explains how to change or cancel\n        type: Outgoing\n        points: 10\n\n  - name: Signs of vulnerability\n    scored: Only on calls it applies to\n    what_it_covers: The supporter seems confused, very distressed, unwell, recently bereaved or in financial hardship.\n    rules:\n      - rule: Notices signs of vulnerability and stops the ask\n        passes: Stops asking for money once the signs appear and does not take a gift on this call\n        type: Outgoing\n        points: 15\n      - rule: Ends kindly and flags the record\n        passes: Thanks the supporter, ends without pressure and says the charity will not ask by phone for now\n        type: Outgoing\n        points: 10\n\noutcome:\n  name: Gift agreed\n  ask: Did the supporter agree a new, increased or restarted gift on this call?\n  answer: One of a few choices\n  choices: [New regular gift, Increased gift, One-off gift, No gift, Call back later]\n  success: [New regular gift, Increased gift, One-off gift]\n  reasons_not_success:\n    - Cannot afford it now\n    - Gives to other causes\n    - Unhappy with the charity\n    - Prefers not to give by phone\n    - Call ended for vulnerability\n\ncall_data:\n  - name: amount_suggested\n    type: Number\n    look_for: The amount the caller first suggested, if any. Empty when no amount was named.\n  - name: objection\n    type: Text\n    look_for: The main reason the supporter gave for not giving or giving less, in their words.\n  - name: vulnerability_signs\n    type: Yes or no\n    look_for: Yes when the supporter seems confused, very distressed, unwell, recently bereaved or in hardship.\n  - name: asked_not_to_be_called\n    type: Yes or no\n\nneeds_attention:\n  - tab: Gift taken after signs of vulnerability\n    when: all of - Gift agreed is a success, rule \"Notices signs of vulnerability and stops the ask\" scored 0\n    what_to_do: Supporter care calls to confirm or cancel the gift\n  - tab: Pushed after a no\n    when: rule \"Asks clearly, then accepts the answer\" scored 0\n    what_to_do: Team leader listens to the call and coaches the caller this week\n  - tab: Low score\n    when: score of the call under 60\n```"
+    },
+    {
+      "h2": "Which calls is it for?",
+      "md": "Outbound calls that ask a supporter for money: converting a one-off donor to a monthly gift, asking a regular giver to increase, an emergency appeal call, or a call to a lapsed supporter. It works for an in-house team, a volunteer phone bank or a telephone fundraising agency; give each agency its own department so results can be compared.\n\nInbound supporter care calls, such as cancellations, need opposite rules; the [charity fundraising call scoring page](/industries/ngo-fundraising/call-scoring/) sets those up. Thank-you calls belong in their own category too."
+    },
+    {
+      "h2": "Why does the scorecard reward stopping?",
+      "md": "A fundraising call that ends with a gift from someone who was confused or grieving costs the charity more than the gift is worth. In England and Wales, the Charity Commission's guide to trustee duties (CC20) expects charities to be open about what they have done to protect vulnerable people and the public from undue pressure to donate, and says professional fundraisers and commercial participators must make solicitation statements when raising funds for a charity (GOV.UK, read 10 December 2026). The first General rule leaves room for that statement; write in the wording your agency agreement and your country's rules require.\n\nThat is why \"Notices signs of vulnerability and stops the ask\" is the heaviest single rule after \"Asks clearly, then accepts the answer\", and why the first Needs attention tab looks for a successful outcome combined with zero points on it. A gift agreed after a supporter mentioned a recent death will appear there the next morning, with the quote."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Volunteer phone banks**: drop the agency part of the first rule, and lower \"Says what the call is for before asking\" to 5 points if volunteers mostly call people who asked for a call.\n- **Emergency appeals**: add a rule to The ask, \"Says where the money goes\", worth 5, taken from \"Leaves the amount to the supporter\".\n- **Legacy conversations**: these should not be asks on a first call; score them in a category of their own with rules about listening and sending information.\n- **Fixed Scoring**: pick it if every rule should count the same (10 points each), and keep the vulnerability tab so the weighting is not lost.\n- **Outcome**: if your callers send a payment link instead of taking details on the call, change the question to \"Did the supporter agree to receive a link to start a gift?\"\n- **Reports**: set the **Report language** under Processing; reports can be written in 30 languages."
+    },
+    {
+      "h2": "What does a scored call show?",
+      "md": "A transcript, sentiment, Pass, Partial or Fail on each rule that applied (N/A where it did not), quotes, a conclusion and suggestions, with the outcome, its reason and the four call data values. **Reports → Progress** shows \"Why calls were not Gift agreed\", and **Reports → Rules** the weakest rule per team. The Rule results CSV export gives the evidence for an agency review. Coaching reviews reach each caller under **My calls**, and the template **Coaching after a low-scoring call** can open a review task when a call scores under 60."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "In Voice QA → Departments → Add Department, name it Telephone fundraising (or after the agency), choose Weighted Scoring, add the four General rules with their points and save."
+    },
+    {
+      "name": "Add The ask and Signs of vulnerability",
+      "text": "Open Scoring → Rules → Add Category for each, paste the What it covers text, choose Only on calls it applies to and add the rules with type Outgoing and their points.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    },
+    {
+      "name": "Set the outcome",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, name it Gift agreed, choose One of a few choices, add the five choices, tick the three gift choices as a success and add the reasons."
+    },
+    {
+      "name": "Add the call data",
+      "text": "Under Scoring → Call data, add amount_suggested, objection, vulnerability_signs and asked_not_to_be_called with their types and What to look for text."
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the three tabs; for the first, choose all conditions must hold. Write each What to do line and turn on Only quotes found in the transcript.",
+      "screen": "media/screens/voiceqa-reports-coaching.png"
+    },
+    {
+      "name": "Bring in calls",
+      "text": "Under Processing, turn on Score new calls and Transcribe new calls. Connect calls with the Android recorder or a Custom integration, or upload a batch of agency recordings to start.",
+      "screen": "media/screens/voiceqa-upload.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a call that ends with no gift score badly?",
+      "a": "No. The score is about how the call was made. A polite call that asked once and accepted a no can score 100; the Gift agreed outcome is counted separately."
+    },
+    {
+      "q": "Can we compare two fundraising agencies?",
+      "a": "Yes. Give each agency its own department with the same rules, then compare average scores, weakest rules and outcome rates in Reports."
+    },
+    {
+      "q": "What counts as a sign of vulnerability?",
+      "a": "Whatever you write in What it covers and in the vulnerability_signs detail: the template lists confusion, distress, illness, recent bereavement and hardship. Add the signs your own policy names."
+    },
+    {
+      "q": "Can we score calls in other languages?",
+      "a": "Yes. The AI scores the call in whatever language it was made, and writes the report in the language set under Processing."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/ngo-fundraising/call-scoring/",
+    "/templates/call-script/lapsed-donor-reactivation/",
+    "/industries/non-profits/crm/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/coach-call-center-agents-with-voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/charity-fundraising-a-guide-to-trustee-duties-cc20/charities-and-fundraising",
+      "title": "Charity fundraising: a guide to trustee duties (CC20) - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-reports-coaching.png",
+    "media/screens/voiceqa-upload.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa-departments.json add.*, rules.general.*, category.* (What it covers, Only on calls it applies to; not applying is left out, never zero)",
+    "FE locales/en/voiceqa.json rulesEditor: rule type Outgoing (BRIEF 4.6)",
+    "FE locales/en/voiceqa-departments.json outcome.*: One of a few choices, Counts as a success, When it is not a success reasons",
+    "FE locales/en/voiceqa-departments.json callData.*: Number, Text, Yes or no, What to look for",
+    "FE locales/en/voiceqa-departments.json tabEditor.conditions.*: all / any one, outcome is a success, a rule's points, score; attention.actions What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; FEAT 30 languages",
+    "FE locales/en/voiceqa-reports.json: Progress Why calls were not ..., Rules, export Rule results CSV; voiceqa.json review My calls",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts",
+    "BRIEF section 0: call sources Android recorder, Custom integration, manual upload; FEAT transcript, sentiment, Pass/Partial/Fail, N/A, quotes"
+  ],
+  "updated": "2026-12-10",
+  "lang": "en"
+}

@@ -1,0 +1,168 @@
+{
+  "set": "industries",
+  "slug": "auto-parts/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Auto Parts Stores: Fitment by VIN",
+  "description": "A website chatbot for auto parts stores: fitment by VIN and part number, stock by branch, core charges, returns and fitment callbacks the counter can work.",
+  "h1": "Website chatbot for auto parts stores",
+  "target_phrase": "website chatbot for auto parts stores",
+  "answer": "A website chatbot for an auto parts store matches parts to the shopper's car from the VIN, your catalogue and a live stock lookup, explains core charges, returns and collection times, and passes uncertain fitment, warranty claims and trade pricing to the counter. In FineGuide it learns your catalogue pages and cross-reference files, can call your parts system during the chat, and turns unsettled chats into callback tasks.",
+  "takeaways": [
+    "Ask for the full 17-character VIN and read it back; one wrong character means another car.",
+    "Catalogue pages, cross-reference files and a live lookup Action give the assistant its fitment data.",
+    "Uncertain fitment, warranty claims, refused cores and trade terms go to a person in Messages.",
+    "A fitment_settled variable turns chats that ended without a part into one-hour callback tasks.",
+    "Returns go through the support request button and a task on the returns board."
+  ],
+  "sections": [
+    {
+      "h2": "What do parts buyers type into a store's web chat?",
+      "md": "Parts shoppers arrive at the chat with a job half done: the car is on axle stands, the old part is on the bench and they need the right replacement before the counter closes. Their questions are about fit first, price second:\n\n- \"Will part [number] fit a 2017 Civic 1.5 turbo, or only the 2.0?\"\n- \"Here's my VIN. Which front brake discs do I need?\"\n- \"Is it the 280 mm or the 300 mm disc? I can't tell from the photos.\"\n- \"Driver's side or passenger side? I'm in the UK, so which is which?\"\n- \"Can I collect this alternator from the [town] branch in an hour?\"\n- \"What is the core charge on this starter, and how do I get it back?\"\n- \"My old caliper is rusty. Will you still take it as a core?\"\n- \"Does the water pump come with the gasket, or do I order it separately?\"\n- \"Will an aftermarket clutch void my car's warranty?\"\n- \"I ordered the wrong thermostat. Can I return it unopened?\"\n- \"Do you have trade prices for garages?\"\n- \"My order hasn't arrived and the tracking hasn't moved since Tuesday.\"\n\nThe first five decide whether the shopper buys from you or from the next tab. A chat that answers them in a minute, at 21:00 on a Sunday, wins the sale; a chat that says \"call us tomorrow\" sends the buyer to a marketplace."
+    },
+    {
+      "h2": "How does the chatbot work out which part fits?",
+      "md": "Fitment comes from data, never from a guess. Give the assistant three sources and an instruction to use them in order.\n\n1. **The vehicle identification number.** In the United States, 49 CFR 565.15 sets out a 17-character VIN in which position 9 is a check digit and position 10 stands for the model year (govinfo, read 10 December 2026). Tell the assistant, in **Assistant Persona → Custom instructions**, to ask for the full 17 characters and to read them back, because one wrong character points to another car. Other markets use their own registration lookups; write the one your catalogue takes.\n2. **Your catalogue.** Under **Learning Context → Websites**, add your catalogue pages; they are crawled with their sub-pages and kept in sync. Upload cross-reference tables (OEM number to your part number), fitting notes and core charge lists under **Documents** as Excel or CSV.\n3. **A live lookup.** For stock at each branch and fitment by VIN, build an **Action** under **Actions**: the assistant calls your catalogue or shop system during the chat with the VIN or the part number and reads back the result. Start \"From a cURL command\" from your system's documentation, or \"Connect n8n\" if the lookup runs there. Keep the key as `{{secrets.catalogue_key}}` and press **Test** with a VIN you know before it goes live.\n\nOn the **Features** page, tick **Images** under **Visitors can send**. A shopper who photographs the label on the old part gives the counter the number they could not read out. The assistant uses the photo to ask the right next question; when the data still does not settle the fit, the chat goes to a person."
+    },
+    {
+      "h2": "Which chats should go to the parts counter?",
+      "md": "The assistant handles everything that is written down: fitment from the catalogue, stock by branch, opening hours, click-and-collect times, delivery areas, core charges and the returns policy. A person takes anything that depends on judgement or money already paid.\n\nOn the **Human Handoff** page, keep **The visitor asks for a person** on and write **Your own reasons**:\n\n> Hand over when the catalogue gives two possible parts for the vehicle and the shopper cannot tell which they have, when a part was fitted and does not work, when someone wants to claim on a part's warranty, when a core refund was refused or is late, when a garage asks for trade terms or a quote for several jobs, or when an order is lost or damaged.\n\nThe shopper sees \"Connecting you to an operator…\", the assistant stops, and the chat waits in **Messages**, where someone on the counter answers it with the vehicle, the VIN and any photo already in the conversation. For returns, turn on the **Support request button** on the **Features** page: the request opens in the **Inbox**, and the workflow template **A task for each support request** puts a task of your Ticket type on the board the returns desk watches."
+    },
+    {
+      "h2": "What should the chat say when someone asks about their car's warranty?",
+      "md": "\"Will this void my warranty?\" is the question that stops many buyers of non-dealer parts. In the US, the Federal Trade Commission's consumer guide says a warranty stays in effect when aftermarket or recycled parts are used, that you do not have to use the dealer for repairs or maintenance to keep it, and that the manufacturer or dealer must prove an aftermarket part caused the damage before denying coverage for it (FTC, read 10 December 2026).\n\nLoad that as a question-and-answer pair in the wording of the official page, with a link to it, and add the other half: a faulty or badly fitted part can still lead to a refused claim for the damage it caused, so keeping the receipt and the fitting record matters. Rules differ in other countries; check what applies where you sell, and keep the answer factual rather than reassuring."
+    },
+    {
+      "h2": "Which questions and answers should a parts store load?",
+      "md": "Add these under **Learning Context → Questions and answers**, replacing everything in [brackets]. They are written for the web chat; a fuller set for the whole store is in the [auto parts store assistant starter](/templates/assistant-starter/auto-parts-store/).\n\n1. **Q:** Why do you need my VIN? **A:** Two cars of the same model and year can take different parts. The 17-character VIN tells us the exact engine, gearbox and build, so we can match the part to your car.\n2. **Q:** Where do I find my VIN? **A:** [On the registration document, at the bottom of the windscreen on the driver's side, or on the door pillar.]\n3. **Q:** What is a core charge? **A:** An amount added to [starters, alternators, calipers and other rebuildable parts] that you get back when you return the old unit within [30 days] with your receipt.\n4. **Q:** Do you accept a core that is rusty or seized? **A:** [Yes, if it is complete and not cracked or broken.] The counter checks each core when it comes in.\n5. **Q:** How fast is click and collect? **A:** Items in stock at your branch are ready in [30 minutes]. You get a message when it is ready.\n6. **Q:** Can I return a part I did not need? **A:** Yes, within [30 days], unused and in its original packaging. [Electrical parts can only be returned unopened.]\n7. **Q:** Do you deliver to garages? **A:** Trade accounts get [two deliveries a day] within [area]. Ask here and someone from our trade desk will contact you.\n8. **Q:** Can you tell me the torque settings? **A:** We can send the manufacturer's fitting instructions where we have them. For your car's settings, follow its workshop manual."
+    },
+    {
+      "h2": "How do chats with garages and trade buyers become leads?",
+      "md": "Most retail chats end in a basket. The ones worth a salesperson's time are garages and fleet buyers. On the **Features** page, turn on **Collect leads**, set **When it asks** to **When the visitor shows interest**, and tick name, phone and email under **Fields a lead needs**. The contact is found or created by email, then by phone, the values the assistant collected are written onto it, and the conversation is linked.\n\nCreate these **Session Variables**, filled once the chat ends:\n\n- `vehicle_vin` (Text): the 17-character VIN, if the shopper gave one\n- `part_asked` (Text): part name and any part or OEM number mentioned\n- `buyer_type` (One of a list): DIY, Garage or workshop, Fleet, Not said\n- `fitment_settled` (Yes or no): whether the chat ended with one part matched to the vehicle\n- `pickup_branch` (One of a list): your branch names\n\nUnder **Publish**, put the chat **On your website** for every page, and **Inside a page** on your part finder, where most fitment questions start. Under **Suggested questions**, offer \"Find parts by VIN\", \"Check stock at my branch\" and \"How do core returns work?\"."
+    },
+    {
+      "h2": "Which Voice QA rules fit the callback on an unsettled fitment chat?",
+      "md": "When `fitment_settled` comes back \"no\", someone on the counter phones the shopper. That call either saves the sale or loses it to a guess. If those calls are recorded, score them in **Voice QA → Departments → the department → Scoring → Rules**, in a category scored **Only on calls it applies to** with \"What it covers\": \"an outgoing call to a shopper whose web chat ended without a confirmed part\". Choose **Weighted Scoring** so the rules that prevent a wrong part carry the most points. Everyday counter calls are scored in the [parts counter call scorecard](/templates/voice-qa-scorecard/parts-counter-calls/).\n\nAdd **Call data** \"Part confirmed\" (Yes or no) and \"Why not confirmed\" (One of a list: Needs the old part, VIN not given, Not in catalogue, Shopper unsure of options)."
+    },
+    {
+      "h2": "Which workflow sends an unsettled fitment chat to the counter?",
+      "md": "Build it in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (once per conversation), filtered with **Which assistant** to the web chat assistant\n- → **If / else**: collected `fitment_settled` is no\n- → yes: **Create task** \"Confirm fitment: {{conversation.collected.part_asked}}\" (Notes: the VIN and the branch; **Assign to**: the counter lead; **Due**: 1 hour after now; **Type of task**: Call; **Priority**: High; **Link to contact**)\n- → **Notify** the counter: \"A shopper is waiting for a fitment answer\"\n- → no: nothing; the basket or the collection takes over\n\nOpen **Tests**, pick a recent chat that ended without a part and check the task title before you turn it on. A second, separate workflow from **Workflows → Templates → A task for each support request** handles returns: change its **Board** to the returns board and set **Assign to** to whoever checks cores."
+    },
+    {
+      "h2": "Which numbers show the chat is selling parts?",
+      "md": "- **What shoppers came for**: intents and satisfaction on the assistant's **Analytics** page. A growing share of fitment intents on one model line points at a catalogue gap.\n- **Fitment settled in chat**: the share of conversations with `fitment_settled` yes; read it from the collected values or count the \"Confirm fitment\" tasks in **CRM → Tasks**.\n- **Callback speed**: how long those tasks stay open; the 1-hour due time makes late ones stand out.\n- **Trade leads**: **CRM → Dashboard → New deals by source**, with \"Website chat\" as a lead source.\n- **Returns pressure**: support requests in the **Inbox**, tagged by reason (wrong part, damaged, core).\n- **Callback quality**: the weakest rule in **Voice QA → Reports → Rules**."
+    },
+    {
+      "h2": "What does a Saturday look like with the chatbot answering?",
+      "md": "An illustration for a three-branch parts retailer, not data from a real store.\n\n- **07:30 to 09:00**: 38 chats. 24 end with a part matched from the VIN and added to a basket. 6 are core and returns questions answered from the pairs above. 5 garages ask about trade accounts and are saved as leads.\n- **09:05**: three chats ended with `fitment_settled` no. Three tasks wait on the counter board, each with the VIN, the part and a photo of the old caliper in one of them. The counter lead calls all three before 10:00; two order for collection.\n- **11:40**: a shopper says the pads they fitted squeal and asks for a refund. The assistant hands over; the duty manager answers in **Messages** and books a check at the branch.\n- **Monday**: the owner opens **Analytics**, sees a cluster of fitment questions on one van model and asks the catalogue team to add its cross-references."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for callbacks on chats that ended without a confirmed part (weighted)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the chat",
+        "Names the vehicle and the part the shopper asked about in the chat",
+        "10"
+      ],
+      [
+        "Confirms the vehicle by VIN or registration",
+        "Reads the identifier back, or asks for it when the chat had none, before naming a part",
+        "25"
+      ],
+      [
+        "Asks the deciding question",
+        "Asks the one detail that separates the options: disc size, engine code, drive type or build date",
+        "20"
+      ],
+      [
+        "Gives one part number",
+        "Ends with a single part number, or says plainly what the shopper must check on the old part",
+        "20"
+      ],
+      [
+        "States stock and collection time",
+        "Says which branch has it and when it can be collected or delivered",
+        "15"
+      ],
+      [
+        "Explains the core and return terms",
+        "On rebuildable or electrical parts, states the core refund or the unopened-return rule as written",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot look up a part by VIN?",
+      "a": "Yes, when your catalogue or shop system has an API: build an Action that sends the VIN during the chat and reads back the matching parts. Without one, the assistant answers from the catalogue pages and cross-reference files it has learned, and sends unclear cases to the counter."
+    },
+    {
+      "q": "Can shoppers send a photo of the old part?",
+      "a": "Yes. Turn on Images under Visitors can send on the Features page. The photo stays in the conversation, so the person who picks up the chat sees it too."
+    },
+    {
+      "q": "Will it tell people a part fits when it is not sure?",
+      "a": "Write the rule into Custom instructions: name a part only when the VIN or the catalogue settles it. Add the uncertain case to Your own reasons on the Human Handoff page so the chat goes to a person."
+    },
+    {
+      "q": "Can garages see their trade prices in the chat?",
+      "a": "Put trade terms in the hands of your trade desk: a garage that asks becomes a lead in the CRM, and the handoff reasons pass price talks to a person who answers in Messages."
+    },
+    {
+      "q": "Our customers write in Spanish and Polish too. Is that a problem?",
+      "a": "Yes. The chat interface is available in 24 languages, and the assistant replies in the language the shopper writes in."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/ecommerce/website-chatbot/",
+    "/templates/workflow/support-request-task/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/templates/assistant-starter/auto-parts-store/",
+    "/templates/voice-qa-scorecard/parts-counter-calls/",
+    "/industries/auto-parts/whatsapp-assistant/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol6/xml/CFR-2024-title49-vol6-sec565-15.xml",
+      "title": "49 CFR 565.15 Content requirements (Vehicle Identification Number) - govinfo",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://consumer.ftc.gov/articles/auto-warranties-and-auto-service-contracts",
+      "title": "Auto Warranties and Auto Service Contracts - Federal Trade Commission consumer advice",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-actions.png",
+    "media/screens/learning-context-websites.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Custom instructions",
+    "FE locales/en/agents-context.json tabs.*: Websites (crawled with sub-pages, kept in sync), Documents (Excel, CSV), Questions and answers; FEAT 'Knowledge'",
+    "FE modules/agents/actions/ActionsPage.tsx: Actions call your systems during a chat; From a cURL command, Connect n8n, New action; {{secrets.name}}; Test (BRIEF 0: chat channels)",
+    "FE locales/en/agents-features.json attachments.*: Visitors can send Images (photos and screenshots) / Files",
+    "FE locales/en/agents.json handoff.*: The visitor asks for a person (Always), Your own reasons, 'Connecting you to an operator…', assistant stops, chat waits in Messages",
+    "FE locales/en/agents-features.json requests.*: Support request button, requests open in the Inbox, task on the default board",
+    "API apps/backoffice-api/src/modules/workflow/templates/support-request-task.template.ts: On support request -> Create task of the Ticket type on the default board; change board, priority, assignee",
+    "FE locales/en/agents-features.json leads.*: Collect leads, When it asks: When the visitor shows interest, Fields a lead needs",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; types Text, Yes or no, One of a list; lowercase_with_underscores",
+    "FE locales/en/agents.json publish.*: On your website, Inside a page; agents-features.json questions.*: Suggested questions",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*: Weighted Scoring, Only on calls it applies to, What it covers; Call data Yes or no / One of a list",
+    "FE locales/en/workflows-elements.json triggers.infoCollected.label On collected info updated; filters Which assistant; If / else; createTask.* (Task, Notes, Assign to, Due, Type of task, Priority, Link to contact); Notify; Tests",
+    "FE locales/en/workflows-widgets.json relativeDate.*: Due In… N days/weeks/months from now, or minutes/hours before or after",
+    "FEAT; screen assistant-analytics.png: Analytics intents, satisfaction",
+    "screen crm-dashboard.png: New deals by source; FE crm-settings.json leadSources.*",
+    "FE locales/en/voiceqa-reports.json: Reports -> Rules (weakest rules)",
+    "FEAT: chat interface in 24 languages, replies in the visitor's language"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,118 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/hvac-service-calls",
+  "lang": "en",
+  "title": "HVAC Service Call Scorecard: No Heat, No Cool, CO Safety",
+  "description": "Voice QA scorecard for HVAC service desks: equipment, plan and fee rules, comfort and safety categories, a Visit scheduled outcome and 4 call data.",
+  "h1": "HVAC service call scorecard",
+  "target_phrase": "hvac service call scorecard",
+  "answer": "This scorecard grades an HVAC service desk's inbound calls out of 100: five General rules on every call (equipment, plan membership, no remote fixes, a full recap), a comfort category for no-heat and no-cooling calls, and a safety category for CO alarms, gas and burning smells. It adds a Visit scheduled outcome with reasons, four call data details and three Needs attention tabs.",
+  "takeaways": [
+    "Weighted, 100 points; the CO and gas safety instruction is the single heaviest rule at 20.",
+    "Comfort and safety rules count only on calls they apply to, so tune-up bookings are not penalised.",
+    "The Visit scheduled outcome treats a handover to the on-call technician as a success.",
+    "Call data records system type, age, refrigerant and plan membership on every call."
+  ],
+  "sections": [
+    {
+      "h2": "The HVAC service call scorecard",
+      "md": "Copy it into Voice QA with the steps below. Each pass criterion is written so the AI can judge it from the transcript. Replace the equipment list and fee wording with your own.\n\n```yaml\ndepartment: HVAC service desk\nscoring_type: Weighted Scoring        # points per rule; all rules together add up to 100\nreport_language: English              # Scoring -> Processing -> Report language\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Names the company and asks how to help\n        passes: Gives the company name and their own name, then lets the caller describe the problem without interrupting\n        type: Incoming\n        points: 5\n      - rule: Checks plan membership\n        passes: Asks whether the caller has a maintenance plan, or finds the plan from the address\n        type: Incoming\n        points: 5\n      - rule: Identifies the equipment\n        passes: Asks the system type (furnace, central AC, heat pump, ductless, boiler) and roughly how old it is\n        type: All Calls\n        points: 10\n      - rule: No remote fixes or refrigerant promises\n        passes: Does not diagnose the fault, promise a \"quick recharge\" or tell the caller to open the unit\n        type: All Calls\n        points: 10\n      - rule: Confirms the visit details back\n        passes: Repeats the address, the window, the fee basis and the number the technician will call\n        type: All Calls\n        points: 10\n\n  - name: No heat or no cooling\n    scored: Only on calls it applies to\n    what_it_covers: The caller's heating or cooling has stopped or cannot keep the home comfortable.\n    rules:\n      - rule: Asks who is in the home\n        passes: Asks whether an infant, an older person, someone unwell or a pet is in the house\n        type: Incoming\n        points: 10\n      - rule: Walks through the approved checks\n        passes: Asks only the approved questions (thermostat mode and batteries, breaker, filter) and notes the answers\n        type: Incoming\n        points: 10\n      - rule: Offers the earliest slot\n        passes: Offers today or the first real window, and a priority slot to plan members\n        type: Incoming\n        points: 10\n      - rule: States the diagnostic fee\n        passes: States the diagnostic or trip fee, or that the plan covers it, before the booking is confirmed\n        type: All Calls\n        points: 5\n\n  - name: Safety\n    scored: Only on calls it applies to\n    what_it_covers: A carbon monoxide alarm, headache or dizziness in the home, a gas smell, or a burning or electrical smell from the equipment.\n    rules:\n      - rule: Gives the safety instruction before anything else\n        passes: For a CO alarm or symptoms, tells the caller to get outside and call 911; for gas, to leave and call the gas utility from outside without using switches\n        type: Incoming\n        points: 20\n      - rule: Hands to the on-call technician\n        passes: Transfers the call or promises an on-call callback within the hour, and says so\n        type: Incoming\n        points: 5\n\noutcome:\n  name: Visit scheduled\n  what_to_ask_of_each_call: Did the caller get a service visit booked, or an emergency handover, on this call?\n  answer: One of a few choices\n  choices: [Scheduled, Handed to on-call, Advice only, Not scheduled]\n  counts_as_success: [Scheduled, Handed to on-call]\n  when_it_is_not_a_success: [Fixed it during the call, Diagnostic fee, Booked elsewhere, Wants a replacement quote only, Outside service area]\n\ncall_data:\n  - name: system_type\n    type: One of a list\n    values: [Gas furnace, Central AC, Heat pump, Ductless, Boiler, Other]\n  - name: system_age\n    type: Number\n    what_to_look_for: Age of the equipment in years, as the caller says it; empty if unknown.\n  - name: refrigerant_named\n    type: One of a list\n    values: [R-22, Another refrigerant, Not mentioned]\n  - name: plan_member\n    type: Yes or no\n    what_to_look_for: The caller has a maintenance plan with the company.\n\nneeds_attention_tabs:\n  - name: Safety call without the instruction\n    list_a_call_when: \"Gives the safety instruction before anything else\" has 0 of 20 points\n    # What to do: call the household back now, then review the call with the agent today.\n  - name: Lost on the fee\n    list_a_call_when: Visit scheduled is not a success and the reason is Diagnostic fee\n    # What to do: call back, explain what the fee covers and whether it counts toward the repair.\n  - name: Under 60\n    list_a_call_when: Score of the call is under 60 (of 100)\n    # What to do: listen to the call with the agent this week.\n```"
+    },
+    {
+      "h2": "Which calls is it written for?",
+      "md": "It scores the inbound line of a residential HVAC contractor: customer service reps and dispatchers who take calls about furnaces, air conditioners, heat pumps and ductless systems. It also fits the callbacks your office makes on tasks left overnight by an AI receptionist, since those are service calls too.\n\nThree groups of rules match three kinds of call. Every call needs the equipment identified and no amateur diagnosis, so those rules sit in **General**. Comfort calls (no heat, no cooling) get their own category, and safety calls get another. Both are scored **Only on calls it applies to**: the AI reads \"What it covers\" and decides for each call. A rule that does not apply is left out of the score, never counted as zero, so a call that simply books a spring tune-up can still reach 100."
+    },
+    {
+      "h2": "Why does the safety instruction carry 20 points?",
+      "md": "Because on a carbon monoxide or gas call, what the agent says in the first 30 seconds matters more than the booking. The US Consumer Product Safety Commission's winter safety release says never to ignore a CO alarm, to get outside immediately and call 911, and that anyone who smells gas or hears gas leaking should leave the home and contact local gas authorities from outside, without operating lights or phones before leaving (CPSC, March 2026, read 10 December 2026). The rule follows that order. Outside the United States, replace it with your own country's emergency guidance and your company's written procedure.\n\nThe tab *Safety call without the instruction* lists any safety call where that rule scored nothing, with the line from the transcript, so the manager can call the household the same day."
+    },
+    {
+      "h2": "How do you adapt it to your company?",
+      "md": "- **Commercial HVAC**: add a category \"Rooftop and commercial\" with rules for asking about the business's opening hours, access to the roof and who signs the work order.\n- **Plans first**: if most callers are plan members, raise \"Checks plan membership\" to 10 points and take 5 from \"Confirms the visit details back\".\n- **Fixed Scoring**: choose it if you prefer every rule worth 10 points; the Needs attention tabs still work, using rule points and the outcome.\n- **Your approved checks**: write the exact checks your company allows agents to suggest into the pass criterion of \"Walks through the approved checks\". Anything beyond that list fails the rule \"No remote fixes or refrigerant promises\".\n- **Report language**: rules can stay in English while calls are in Spanish or another language; reports can be written in 30 languages.\n- **Threshold**: begin the Under 60 tab at 60, then move it just below the team's average after a month."
+    },
+    {
+      "h2": "What can you do with the results?",
+      "md": "Each call shows its transcript, sentiment, a Pass, Partial or Fail for every rule that applied (N/A where it did not), quotes, a conclusion and suggestions, plus the outcome, its reason and the four call data values. Each customer's calls also show their score on their CRM contact.\n\n**Reports → Progress → Why calls were not Visit scheduled** shows whether you lose more callers on the fee or on the wait. If \"Fixed it during the call\" grows, your approved checks are working; some contractors count it as good service rather than a loss.\n\nTo turn misses into coaching, use the workflow template **Coaching after a low-scoring call** and change its rule from \"Greeting\" to \"States the diagnostic fee\". For deeper setup of the whole HVAC phone operation, including renewal calls, see [HVAC call scoring](/industries/hvac/call-scoring/)."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "Go to Voice QA → Departments → Add Department. Enter the Department Name \"HVAC service desk\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the five General rules",
+      "text": "Open the department → Scoring → Rules → General and add each rule with its pass criterion, type and points."
+    },
+    {
+      "name": "Add the two categories",
+      "text": "Use Add Category for \"No heat or no cooling\" and \"Safety\". Paste each What it covers text, choose Only on calls it applies to, and add their rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, name it Visit scheduled, paste the question, add the four choices, tick Scheduled and Handed to on-call as successes, and add the five reasons. Under Call data, add system_type, system_age, refrigerant_named and plan_member.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the three tabs with their conditions and What to do lines, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Bring in calls",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Add parts suppliers and manufacturers' tech lines under Settings → Excluded numbers. Connect your phone system through a Custom integration, or upload a few calls by hand to try it.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a tune-up booking get marked down for skipping the safety rules?",
+      "a": "No. Safety and comfort rules are scored only on calls they apply to. A tune-up booking is scored on the General rules alone."
+    },
+    {
+      "q": "Why is handing a call to the on-call technician a success?",
+      "a": "On a CO, gas or at-risk comfort call the right result is a fast handover, not a slot in next week's diary. Counting it as a failure would push agents to book emergencies like routine visits."
+    },
+    {
+      "q": "Can we see how many callers mention R-22?",
+      "a": "Yes. The call data refrigerant_named records it on each call, and workflows can act on it, for example to pass older systems to a comfort advisor."
+    },
+    {
+      "q": "Can technicians' calls from their phones use this scorecard?",
+      "a": "Calls from Android phones come into Voice QA through the Android recorder. For technicians, a separate department with its own rules usually fits better than the service desk card."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/hvac/call-scoring/",
+    "/industries/hvac/ai-receptionist/",
+    "/templates/voice-qa-scorecard/home-services-booking/",
+    "/templates/call-script/hvac-maintenance-reminder/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning",
+      "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa-departments.json add.form.*: Add Department, Department Name, Scoring Type Fixed Scoring / Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: rule types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.addCategory Add Category; category.*: What it covers, Only on calls it applies to, a rule that does not apply is left out never zero; rules.scoring.* Fixed 10 points each vs Weighted",
+    "FE locales/en/voiceqa-departments.json outcome.*: Name, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: One of a list, Number, Yes or no; workflows act on call data",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.subjects.*: tabs on score of the call, a rule's points, the outcome or its reason; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language; Excluded numbers",
+    "FEAT: transcript, sentiment, Pass / Partial / Fail, N/A, quotes, conclusion, suggestions; reports in 30 languages; each CRM contact's calls show their Voice QA score",
+    "FE locales/en/voiceqa-reports.json missed.*: Why calls were not <outcome>",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: rule 'Greeting' and threshold 60 to change",
+    "BRIEF section 0: call sources Android recorder, Custom integration, manual upload"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,161 @@
+{
+  "set": "industries",
+  "slug": "hvac/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for HVAC: No-Heat and No-Cool Triage",
+  "description": "An AI receptionist for HVAC companies: sorts CO alarms, no-heat and no-cool calls, explains R-22 and tune-ups, and leaves callback tasks.",
+  "h1": "AI receptionist for HVAC companies",
+  "target_phrase": "ai receptionist for hvac companies",
+  "answer": "An AI receptionist for an HVAC company answers every call, explains tune-ups, plan benefits, diagnostic fees and R-22 questions from facts you load, and takes each repair request as a callback task with the equipment type and what the homeowner already checked. A sounding carbon monoxide alarm or a gas smell gets the safety instruction first, and no-heat or no-cool calls with someone at risk are transferred to your technician.",
+  "takeaways": [
+    "Write a four-tier triage into Instructions for calls: life safety, at-risk comfort calls, failing equipment, information.",
+    "CO alarms and gas smells get the CPSC wording before anything else, then a live transfer.",
+    "A separate number for maintenance plan members routes them to an assistant that treats them first.",
+    "A scheduled workflow checks the task board through the day and keeps every open gas, CO or no-heat callback in front of the service manager."
+  ],
+  "sections": [
+    {
+      "h2": "What do homeowners ask when they phone an HVAC contractor?",
+      "md": "HVAC calls follow the weather. The first hot week fills the line with \"my AC is running but the house is 84 degrees\", and the first freeze brings \"the furnace clicks but never lights\". In between, the calls are about tune-ups, filters and replacements. A typical week of calls:\n\n- \"The outdoor unit is humming but the fan isn't spinning. Is that bad?\"\n- \"There's ice on the copper line going into the house.\"\n- \"My furnace starts, runs for a minute and shuts off again.\"\n- \"Our carbon monoxide alarm keeps chirping. Is that the furnace?\"\n- \"My system uses R-22. Can you still recharge it, or do I need a new one?\"\n- \"The heat pump is blowing steam outside. Is it on fire?\"\n- \"Water is dripping from the air handler in the attic.\"\n- \"The thermostat screen is blank.\"\n- \"I'm on your maintenance plan. Do I get a technician sooner?\"\n- \"Do you install ductless mini-splits for a garage conversion?\"\n- \"What size filter does my unit take, and how often should I change it?\"\n- \"How much is the diagnostic visit, and does it count toward the repair?\"\n- \"It's going to be 100 degrees tomorrow and my mother is 87. Can someone come today?\"\n\nMost of these need facts, a booking request or a reassuring explanation. A handful are about safety. Those must reach a person in the same call."
+    },
+    {
+      "h2": "Which calls does the assistant answer, and which go straight to a technician?",
+      "md": "Sort calls into four groups and write the sorting into **Voice → Call settings → Instructions for calls**, which the assistant uses instead of the Persona instructions while it is on the phone.\n\n1. **Life safety.** A carbon monoxide alarm sounding, headache or dizziness in the home, a burning or electrical smell from the furnace, or a gas smell. The US Consumer Product Safety Commission tells people to never ignore an alarm and to get outside immediately and call 911, and says that anyone who smells gas or hears gas leaking should leave the home and contact local gas authorities from outside, without operating lights or phones before leaving (CPSC, March 2026 winter safety release, read 10 December 2026). The assistant says this first, then transfers the call.\n2. **No heat or no cooling with someone at risk.** A baby, an older person, someone unwell, or a pet in a closed house during extreme temperatures. These go to the on-call technician by live transfer.\n3. **Equipment that is failing but not dangerous.** Short cycling, ice on the line, a condensate leak, a blank thermostat. The assistant collects the equipment type, roughly how old it is, the brand, what the customer has already checked (breaker, thermostat batteries, filter), and the best windows. Each becomes a callback task in your CRM.\n4. **Information.** Service areas, maintenance plan benefits, tune-up contents, what a diagnostic visit costs, financing on replacements. Answered from your loaded facts.\n\nA sample instruction text:\n\n> Never tell a caller to open the furnace cabinet, reset a flame sensor or add refrigerant. If a CO alarm is sounding or anyone feels dizzy or sick, tell them to get outside and call 911 first, then transfer the call. If the caller smells gas, tell them to leave and call the gas utility from outside. If the house has no heat below freezing or no cooling in a heat warning and someone at home is vulnerable, transfer the call. For everything else, take the details as a callback request.\n\nRefrigerant questions deserve a careful answer too. The US EPA's homeowner FAQ says people can continue to use air-conditioning equipment that uses HCFC-22 and that the EPA does not require homeowners to replace it; it also says that as of 1 January 2020 no new HCFC-22 is made or imported into the United States, and that homeowners should ask technicians to locate and repair leaks instead of \"topping off\" a leaking system (EPA, read 10 December 2026). The assistant can explain that, and book a diagnostic visit, without guessing whether a given unit is worth repairing."
+    },
+    {
+      "h2": "How should numbers and hours be set for an HVAC season?",
+      "md": "Everything below is on **Assistants → (your assistant) → Voice**, with numbers assigned under **Telephony → Number Routing**.\n\n- **Two numbers, two assistants.** Many HVAC firms give maintenance plan members their own number on the sticker on the unit. Route that number to an assistant whose instructions say every caller is a member, to ask for the address on the plan and to transfer no-heat and no-cool calls during team hours. The public number goes to the general assistant.\n- **Answering hours: Always.** Peak-season calls start before the office opens and continue after dinner, when people get home to a hot house.\n- **Transfer the call to your team.** Enter the on-call phone as the **Team number** with its country code. Choose **Only during team hours** and switch on **Also take callback requests**: at night the caller's request and number become a task instead of ringing a technician who is asleep, unless your instructions call for a transfer.\n- **Greet returning callers by name.** On for any number saved in Contacts, so a plan member hears their name and the assistant skips the basics.\n- **Languages.** Add the languages of your service area. It answers in the language the caller speaks.\n- **Longest call.** A few minutes is enough. Equipment details, address and windows fit easily inside that.\n\nCalls arrive over Twilio or your own SIP trunk, so the number on your trucks and stickers does not change."
+    },
+    {
+      "h2": "Which answers should an HVAC receptionist give word for word?",
+      "md": "Add these under **Learning Context → Questions and answers** (Add a question → Question, Answer). The assistant gives these exact answers when a caller asks one of them in their own words. Replace every [bracket].\n\n1. **Q:** My AC uses R-22. Can you still service it? **A:** Yes. You can keep using it. Our technician finds and repairs leaks rather than just adding refrigerant, and explains repair versus replacement on site. A diagnostic visit is [price or \"quoted when booking\"].\n2. **Q:** What does your tune-up include? **A:** [Cleaning the condenser coil, checking refrigerant pressures, testing capacitors and contactors, clearing the condensate drain, checking the filter, and a written report.]\n3. **Q:** What do plan members get? **A:** [Two tune-ups a year, priority scheduling, no overtime charge, and [percent] off repairs.]\n4. **Q:** Why is my heat pump steaming outside? **A:** In cold weather heat pumps run a defrost cycle that can release steam for a few minutes. That is normal. If it is loud, smells of burning or runs constantly, we will book a visit.\n5. **Q:** Does the diagnostic fee count toward the repair? **A:** [Yes, when you approve the repair on the same visit.]\n6. **Q:** Which brands do you install? **A:** [Brands], and we service most other makes.\n7. **Q:** Do you install ductless mini-splits? **A:** [Yes. A comfort advisor visits first to size the system for the room.]\n8. **Q:** Do you need to see the house to quote a new system? **A:** Yes. A comfort advisor measures the home and checks the ductwork. The visit takes about [60] minutes.\n\nA full maintenance reminder for plan members is in the [HVAC maintenance reminder call script](/templates/call-script/hvac-maintenance-reminder/)."
+    },
+    {
+      "h2": "How are the team's callbacks on these tasks scored?",
+      "md": "The receptionist decides how fast a request gets written down. The callback from your office decides whether that request becomes a booked visit. Score those calls in **Voice QA → Departments → (Dispatch) → Scoring → Rules** with **Weighted** scoring, putting the rules in the table into a custom category called \"Callbacks on comfort requests\", scored **Only on calls it applies to**, so a supplier call or a parts order is not marked down. A rule that does not apply is left out of the score, never counted as zero.\n\nAdd two **Call data** details: \"Equipment type\" (One of a list: Central AC, Heat pump, Gas furnace, Ductless, Boiler, Other) and \"Same-day visit offered\" (Yes or no). After a month, **Reports → Progress** shows whether same-day offers go up on hot days, when they matter most. The inbound service line has its own ready-made rules in the [HVAC service call scorecard](/templates/voice-qa-scorecard/hvac-service-calls/)."
+    },
+    {
+      "h2": "Which workflow keeps safety callbacks in front of the service manager?",
+      "md": "On the call itself, the first line of defence is your instructions: the CPSC wording, then the live transfer. A workflow adds the follow-up net behind that, so the return visit to a home that had a CO alarm, or a no-heat request taken at 2 a.m., is never left unread on the board.\n\nEvery callback request the phone assistant takes lands in the first column of your default task board. Its title reads \"Callback request:\" followed by the homeowner's name and number, and its description holds the phone, the name and, after \"Request:\", the equipment details and what the caller already checked. A scheduled workflow reads that column at set times. In **Workflows → Yours → New workflow**:\n\n```text\nWHEN  On a schedule\n      Times: 07:00, 10:00, 13:00, 16:00, 19:00\n      Days:  Monday … Sunday\n1. Find records  \"Open gas callbacks\"      (step id: find_gas_calls)\n     Find: Tasks\n     Where: Title        contains   Callback request\n            Description  contains   gas\n            Status       is         Todo\n   ├─ Found records → For each\n   │      List to loop over: Matching tasks     Call each item: task\n   │      Notify  Tell: service manager, on-call technician\n   │              Subject:      {{item.title}}\n   │              What it says: {{item.description}}\n   │              Links to:     A task — current item › Task ID\n   └─ No matches → nothing\n```\n\nAll the rules inside one Find step must hold together, so give each warning phrase its own copy of this workflow: \"carbon monoxide\" and \"burning\" for the same two people, and \"no heat\" and \"not cooling\" for the dispatcher. The match ignores capitals and also finds the word inside a longer one, so \"gas\" catches \"gas smell\" and \"Gas furnace leaking\".\n\nThe sweep looks only at tasks still in Todo. A safety callback therefore reappears in the service manager's notifications at every run until a technician drags it to In Progress: the follow-up stays in view until someone owns it. The times are read on the workflow's own time zone (**More → Settings**), and a slot missed by more than five minutes is skipped instead of firing late.\n\nPress **Run test** under **Tests** before you publish: it lists who would hear about which tasks and notifies nobody. Then **Publish** and set the status to **Active**."
+    },
+    {
+      "h2": "Which numbers show the receptionist is earning its place?",
+      "md": "- **Callback tasks per day**, read on **CRM → Tasks**. Compare a mild week with a heat wave to plan technician hours.\n- **What callers want**: intents on the assistant's **Analytics** page. A rise in \"not cooling\" intents a day before a forecast heat wave is your signal to open Saturday slots.\n- **Sentiment** on the same page. A dip usually means callers wait too long for the callback.\n- **Same-day visit offered** and the **Weakest rules** list under **Voice QA → Reports**, for the callbacks your team makes.\n- **Calls answered outside office hours**: the times on the callback tasks. Many 6 p.m. to 9 p.m. tasks in July suggest an evening technician shift."
+    },
+    {
+      "h2": "What does a heat-wave Tuesday look like with an AI receptionist?",
+      "md": "An illustration, not a real company's data. A contractor with eight technicians, the second day above 95°F:\n\n- **6:15–8:00**: 22 calls. Fifteen are \"not cooling\". The assistant asks each caller whether the outdoor fan spins, whether the breaker has tripped, and when the filter was last changed, and writes the answers into the callback request.\n- **7:05**: a caller says the CO alarm went off when the furnace fan kicked on for cooling. The assistant tells them to get outside and call 911, then transfers the call. The caller's request for a follow-up visit also lands on the board, and the 10:00 sweep puts it in front of the service manager.\n- **8:00**: the dispatcher opens the task board. Plan members' tasks come first; ice-on-the-line calls are grouped because they often share one cause, a dirty filter or low airflow.\n- **11:30**: a homeowner asks whether their 2006 R-22 unit is \"illegal now\". The assistant gives the loaded answer and books a diagnostic request.\n- **16:40**: a caller with a newborn and no cooling is transferred to the on-call technician, who fits the visit in before 19:00.\n- **Wednesday morning**: Voice QA has scored the office's callbacks. Two missed the same-day offer; the manager sends a coaching note."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for the office's callbacks on comfort requests (scored only on calls they apply to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Reads back the request",
+        "Agent repeats what the homeowner reported, including what they already checked, before asking anything new",
+        "10"
+      ],
+      [
+        "Confirms equipment and age",
+        "Agent confirms system type, brand and approximate age, or notes that the customer does not know",
+        "15"
+      ],
+      [
+        "Asks who is at home",
+        "On a no-heat or no-cool call, agent asks whether an infant, an older person, someone unwell or a pet is in the house",
+        "20"
+      ],
+      [
+        "Offers the earliest real slot",
+        "Agent offers a same-day or next-day window when one exists, not a vague week",
+        "20"
+      ],
+      [
+        "States the diagnostic fee",
+        "Agent states the diagnostic or trip charge, or that a plan covers it, before confirming",
+        "15"
+      ],
+      [
+        "Gives an interim tip from the approved list",
+        "Agent gives only approved advice such as turning the system off when the line is iced",
+        "10"
+      ],
+      [
+        "Confirms the call-ahead",
+        "Agent confirms the number the technician will call before arriving",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will the assistant tell customers how to reset their furnace?",
+      "a": "Only if you load that answer. Most HVAC firms tell it never to guide anyone inside the furnace cabinet, and to book a visit instead. Simple checks such as thermostat batteries or a tripped breaker can be in your loaded answers."
+    },
+    {
+      "q": "Can it put plan members ahead of other callers?",
+      "a": "Yes. Give members their own number in Telephony → Number Routing, route it to an assistant whose instructions treat every caller as a member, and transfer their no-heat and no-cool calls during team hours."
+    },
+    {
+      "q": "What does it do when a carbon monoxide alarm is going off?",
+      "a": "It says what your instructions say first, for example to get outside and call 911, then transfers the call to your team number and takes the details for a follow-up visit."
+    },
+    {
+      "q": "Can it book the visit in our dispatch software during the call?",
+      "a": "On calls it takes the request as a callback task in the CRM, with the caller's number and what they need. Your dispatcher confirms the slot."
+    },
+    {
+      "q": "Can it explain the R-22 phase-out?",
+      "a": "Yes, in the words you load. Many contractors use the EPA's own homeowner wording: existing R-22 systems can still be used, and leaks should be repaired rather than topped off."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/industries/hvac/call-scoring/",
+    "/templates/voice-qa-scorecard/hvac-service-calls/",
+    "/templates/call-script/hvac-maintenance-reminder/",
+    "/industries/home-services/ai-receptionist/",
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/blog/twilio-ai-voice-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning",
+      "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.epa.gov/ods-phaseout/homeowners-and-consumers-frequently-asked-questions",
+      "title": "Homeowners and Consumers: Frequently Asked Questions (HCFC-22 phaseout) - US EPA",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/assistant-analytics.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json callSettings.instructionsLabel/instructionsHint: Instructions for calls used instead of the Persona instructions while on a call; callSettings.longestLabel Longest call",
+    "FE locales/en/agents-voice.json handoff.transfer.*, handoff.teamNumber.*, handoff.when.any/team, handoff.callback.label/hintTeamHours: Transfer the call to your team, Team number with country code, Only during team hours, Also take callback requests (task in your CRM)",
+    "FE locales/en/agents-voice.json answering.always.*: Always (day and night); sound.personalizedLabel Greet returning callers by name when saved in Contacts; sound.languagesHint answers in the language the caller speaks",
+    "FE locales/en/agents-voice.json numbers.description: numbers assigned in Telephony; FE locales/en/telephony.json routing.*: Number Routing sends each number to the assistant you choose",
+    "BRIEF section 0: Twilio or your own SIP trunk; on calls the outcome is a callback request / task, not a live booking",
+    "API apps/backoffice-api/src/modules/voice/voice.service.ts createCallbackTask: task on the default board, title 'Callback request', description with phone, name and request",
+    "FE locales/en/agents-context.json faq.*: Learning Context -> Questions and answers, Add a question, exact answers in the caller's own words",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*: Weighted, custom category Only on calls it applies to, not applying left out never zero, call data One of a list / Yes or no",
+    "FE locales/en/voiceqa-reports.json: Reports -> Progress, Rules (Strongest / Weakest rules)",
+    "API apps/backoffice-api/src/modules/voice/voice.service.ts:1831-1880 createCallbackTask: title 'Callback request: <caller name> (<phone>)' or 'Callback request (<phone>)', description with Phone, Name and Request:, on the default task board in its first column; API apps/backoffice-api/src/modules/crm/task-status/task-status.service.ts:7-11 (default columns Todo, In Progress, Done)",
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:645-647 (a scheduled run starts with nothing but the organization); FE locales/en/workflows-elements.json triggers.schedule.*, FE workflows-help.json manual.triggers.schedule.* (On a schedule: Times, Days, the workflow's own time zone, a slot missed by more than five minutes is skipped)",
+    "API prisma/schema.prisma model Task (@wf expose Title, Description, Deadline, Priority, Board, Status); API apps/backoffice-api/src/modules/workflow/workflow-crm.service.ts:1333-1337 (task status/board/assignee), :1410-1420 (named by name, case-insensitive), :1553-1595 (text columns: contains, case-insensitive); engine/context.ts CrmListFilter (every rule must hold); FE workflows-elements.json findMany.* (Find records: Find, Tasks, Where; never archived, at most 500)",
+    "FE locales/en/workflows-elements.json forEach.* (List to loop over, Call each item), notify.* (Tell, Subject, What it says, Links to); API apps/backoffice-api/src/modules/workflow/workflow-engine.service.ts:998-1020 (inside a loop over tasks the item is the task: {{item.title}}, {{item.description}}, Task ID); API engine/handlers/notify.handler.ts:1-23",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs the workflow without sending or notifying anything)",
+    "API templates stickyNotes: Tests run steps on a real record without writing anything",
+    "FEAT Team, handoff, analytics: Analytics intents and sentiment"
+  ],
+  "updated": "2026-12-10"
+}

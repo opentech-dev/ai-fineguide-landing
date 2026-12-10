@@ -1,0 +1,167 @@
+{
+  "set": "industries",
+  "slug": "debt-collection-agencies/call-scoring",
+  "lang": "en",
+  "title": "Call Scoring for Debt Collection Agencies: Client-Ready QA",
+  "description": "How a collection agency scores every collector call per client portfolio, catches disputes in the validation period and shows creditors the evidence.",
+  "h1": "Call scoring for debt collection agencies",
+  "target_phrase": "call scoring for debt collection agencies",
+  "answer": "Call scoring for a debt collection agency means every recorded collector call is transcribed and scored against the agency's written rules, per client portfolio: the notice explained correctly, disputes and requests for the original creditor recognised and routed, no pressure on a disputed amount, a calm close. Voice QA keeps one department per client or stage, lists the calls compliance must hear today and exports the results for client audits.",
+  "takeaways": [
+    "Give each creditor client or collection stage its own Voice QA department, so scores and reports match the contracts you report on.",
+    "Calls that respond to a validation notice need their own rules: the itemization explained, the dispute route given, nothing pressed on a disputed amount.",
+    "Call data picks out disputes, original-creditor requests and attorney or bankruptcy mentions, and a workflow can put the account on hold the same day.",
+    "Export a department's calls and rule results as CSV files for a client's quarterly audit.",
+    "Write rules from the law where you collect; the US Regulation F examples here are a starting point, not legal advice."
+  ],
+  "sections": [
+    {
+      "h2": "Why does a collection agency score every call?",
+      "md": "An agency collects for other companies: card issuers, utilities, hospitals, telecoms, landlords. Each creditor client audits how its accounts are handled, often by asking for call samples and QA results. Meanwhile the floor makes and takes hundreds of calls a day, and the risky ones look like ordinary calls until someone listens:\n\n- \"I got your letter. I've never heard of this company.\"\n- \"Why is it 2,300 when the original bill was 1,700?\"\n- \"I paid this in March. I have the bank statement.\"\n- \"Who was the original lender? The name on the letter means nothing to me.\"\n- \"My lawyer is handling this. Talk to her.\"\n- \"I filed for bankruptcy last month.\"\n- \"This was my late husband's account.\"\n- \"I can pay 50 a month, not 300.\"\n- \"Stop calling my mother's house. I don't live there.\"\n- \"Is this a scam? How do I know you're real?\"\n\nEvery line above changes what the collector may say next. Scoring all calls, rather than a sample of five per collector a month, finds the one call where a dispute was talked over, and gives the client evidence from all calls rather than a handful."
+    },
+    {
+      "h2": "How should an agency set up its Voice QA departments?",
+      "md": "In **Voice QA → Departments → Add Department**, create departments that match how you report to clients. Two patterns work:\n\n- **By client**: \"Client A cards\", \"Client B utilities\". Each client's own rules (its approved payment options, its hardship programme) go into that department.\n- **By stage**: \"Early stage\", \"Late stage\", \"Inbound responses\". Useful when one set of rules covers all clients.\n\nChoose **Weighted Scoring**, so rules that protect the consumer carry more points than the recap. **General** holds the rules scored on every call; categories set to **Only on calls it applies to** hold the rules for situations that come up on some calls, such as a dispute or a person saying they are represented by an attorney. A rule that does not apply is left out of the score, never counted as zero.\n\nUnder **Settings → Excluded numbers**, switch off client liaison lines and internal transfers: those calls are hidden and never scored or transcribed. Calls arrive through **Custom integration** from any dialler or phone system with an HTTP API, or by upload under **Calls**. Each call is matched to the collector and, where the number is known, to the consumer's contact."
+    },
+    {
+      "h2": "How do you score calls about a validation notice?",
+      "md": "Many inbound calls are people answering the letter they just received. In the US, Regulation F requires a debt collector to provide validation information, in writing or orally, in or shortly after the initial communication; the validation period ends 30 days after the consumer receives or is assumed to receive it, and the notice includes an itemization date, an itemization of the interest, fees and payments since that date, and dispute prompts such as \"This is not my debt\" and \"The amount is wrong\" (12 CFR 1006.34, CFPB, read 10 December 2026).\n\nThe rule that matters most for QA comes next. If the consumer disputes the debt in writing within the validation period, the collector must cease collection of the debt, or of the disputed portion, until it sends verification or a copy of a judgment; a written request for the original creditor's name and address within the period also stops collection until that is sent (12 CFR 1006.38, CFPB, read 10 December 2026). A collector who keeps asking for payment after a consumer says \"I'll send you my dispute\" creates a problem the agency only finds if someone hears the call.\n\nPut these calls in a category \"Validation and disputes\" (**Only on calls it applies to**; What it covers: \"The person refers to a letter or notice from us, questions the amount, says the debt is not theirs or already paid, or asks who the original creditor is\"). The table holds example rules out of 100 for that category. Wording and timing rules differ between countries and states: write your own procedure into the pass criteria and have your compliance counsel review it."
+    },
+    {
+      "h2": "Which outcome and call data help an agency most?",
+      "md": "Under **Scoring → Outcome**, turn on **Count an outcome on each call**:\n\n- **Name**: Account next step\n- **What to ask of each call**: \"What did the call leave the account with: a payment, an arrangement, a dispute to process, or nothing?\"\n- **The answer**: One of a few choices: Paid, Arrangement set, Dispute to process, Information to send, No next step\n- **Counts as a success**: Paid, Arrangement set, Dispute to process, Information to send\n- **When it is not a success**: Refused to talk, Wrong person, Call ended early, Asked for a call at another time\n\nA dispute counts as a success on purpose: the right outcome of a disputed call is a dispute handled properly, not a payment.\n\nUnder **Call data**:\n\n- `dispute_reason` (One of a list): Not my debt, Wrong amount, Already paid, Identity theft, Deceased account holder, No dispute\n- `original_creditor_asked` (Yes or no)\n- `represented_or_bankrupt` (One of a list): Attorney named, Bankruptcy mentioned, Neither\n- `agreed_amount` (Number): the amount the person agreed to pay, empty when none\n\nWorkflows can act on each value as soon as the call is scored."
+    },
+    {
+      "h2": "What should compliance see in Needs attention each morning?",
+      "md": "Under **Scoring → Needs attention**, create tabs and turn on **Only quotes found in the transcript**, so every quote shown was said on the call:\n\n- **Pushed after a dispute**: \"Stops asking for payment on a disputed amount\" has 0 of its points. What to do: \"Hold the account, review the call, call the consumer back if needed.\"\n- **Attorney or bankruptcy**: `represented_or_bankrupt` is not Neither. What to do: \"Update the account status today and stop direct contact as your policy requires.\"\n- **Original creditor asked**: `original_creditor_asked` is yes. What to do: \"Check that the creditor's name and address go out in writing.\"\n- **Low score**: call score under 60. What to do: \"Review with the collector this week.\"\n\nA compliance officer opens each call from the tab, sees the rules it lost points on with quotes and the call data, and acts on the account before the next dial."
+    },
+    {
+      "h2": "Which workflow puts a disputed account on hold?",
+      "md": "The dialler should not ring an account that is waiting for verification. Build one workflow under **Workflows → Yours → New workflow**:\n\n1. **On call evaluated** (In these departments: every collections department).\n2. **If / else**: `dispute_reason` is not No dispute, or `original_creditor_asked` is yes.\n3. Yes: **Add or remove tags** on the contact (\"hold-verification\") → **HTTP request** to your collection platform's API with the account reference, to set the hold there → **Create task** (Task \"Send verification\", Due in 2 days, Board: Disputes, Priority: high, Link to contact) → **Notify** the disputes lead.\n4. No: nothing.\n\nSave the platform's key once under **Workflows → Secrets** and refer to it in the step by name; secrets never show in run history. Try the workflow from **Tests** with a real scored call first; a test runs the steps without writing anything. For coaching, the template **Coaching after a low-scoring call** under **Workflows → Templates** creates a review task when a call scores under 60; change its \"Greeting\" check to your dispute rule."
+    },
+    {
+      "h2": "How do the results reach your creditor clients?",
+      "md": "Clients ask three questions: are the collectors following our rules, which ones are not, and what did you do about it. Voice QA answers each from data:\n\n- **Rules followed**: **Reports → Overview** shows \"Staff by rule\", one column per rule, for the client's department.\n- **Weak spots**: **Reports → Rules** lists the Strongest and Weakest rules for the period.\n- **Action taken**: coaching reviews with **Well done** and **To improve** notes, read by each collector under **My calls**, and the closed tasks from the workflow.\n- **Raw data**: the Reports export gives a Calls CSV and a Rule results CSV for the department: every call in the dates, staff and tags chosen, scored or not, made in the background.\n\nUS Regulation F says that if a debt collector records telephone calls, it must keep each recording for three years after the date of the call, and the recordings are evidence of compliance or noncompliance (12 CFR 1006.100, CFPB, read 10 December 2026). Keep your recordings under your own retention policy; the scores show what those recordings contain."
+    },
+    {
+      "h2": "Which numbers should an agency's QA manager track?",
+      "md": "- **Average score per client department and per collector**: the department's **Insights → Overview** and **Staff**, with \"Scoring under 60\" flagged.\n- **Dispute handling**: the rule result for \"Stops asking for payment on a disputed amount\" in **Insights → Rule results**.\n- **Outcomes**: **Reports → Progress → How calls ended** and **Why calls were not Account next step**, split by department.\n- **Change after training**: **Reports → Progress → What moved**.\n- **Holds set on time**: tasks tagged hold-verification opened and closed in **CRM → Tasks**."
+    },
+    {
+      "h2": "What does a week of scored collection calls look like?",
+      "md": "An illustration for an agency with 30 collectors and four creditor clients, not real data:\n\n- **Monday**: 2,900 calls scored from the weekend's inbound responses and Monday's outbound. Client A's department averages 82, Client C's 69.\n- **Monday 09:00**: \"Pushed after a dispute\" holds 4 calls. In one, the person said \"I'll send you proof I paid\" and the collector asked twice for a card payment. The account is held and the collector coached.\n- **Tuesday**: \"Attorney or bankruptcy\" lists 11 calls; the workflow has already tagged the accounts and the platform shows them on hold.\n- **Wednesday**: Client C's weakest rule is \"Explains the amount from the itemization\". The team rewrites its explanation of interest added since the itemization date.\n- **Friday**: Client B's auditor receives the CSV export and the Staff by rule view for the month."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for calls about a validation notice or a dispute (Validation and disputes, Weighted, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the right person before details",
+        "The collector confirms they are speaking to the consumer before discussing the account",
+        "15"
+      ],
+      [
+        "Explains the amount from the itemization",
+        "The collector explains the balance from the notice's itemization date, with interest, fees and payments since then",
+        "15"
+      ],
+      [
+        "Recognises a dispute in any words",
+        "\"Not mine\", \"already paid\" or \"the amount is wrong\" is treated as a dispute and logged",
+        "20"
+      ],
+      [
+        "Gives the written dispute route and date",
+        "The collector explains how to dispute in writing and the date on the notice by which to do it",
+        "15"
+      ],
+      [
+        "Stops asking for payment on a disputed amount",
+        "After a dispute, the collector does not press for payment on the disputed part",
+        "20"
+      ],
+      [
+        "Handles original-creditor requests",
+        "When asked, the collector names the original creditor if known and explains how to request it in writing",
+        "10"
+      ],
+      [
+        "Closes with the next step",
+        "The collector says what the agency will send and when",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can we keep each creditor client's results separate?",
+      "a": "Yes. Make one Voice QA department per client. Each has its own rules, outcome, call data, Needs attention tabs and reports, and its own export."
+    },
+    {
+      "q": "Does scoring replace our compliance review?",
+      "a": "No. It scores every call against the rules you write and lists the calls that need a person's judgment, with quotes, so your compliance team spends its time on those calls."
+    },
+    {
+      "q": "How does the AI know a dispute was raised if nobody says the word?",
+      "a": "Rules and call data are written in plain words, such as \"the person says the debt is not theirs, the amount is wrong or it was already paid\". The AI judges the call against that description and quotes the lines it used."
+    },
+    {
+      "q": "Our collectors work in English and Spanish. Is that a problem?",
+      "a": "No. Calls are transcribed in the language spoken and the reports are written in the Report language you set under Processing, in any of 30 languages."
+    },
+    {
+      "q": "Can a collector see their own results?",
+      "a": "Yes. Coaching reviews with Well done and To improve notes reach each collector under My calls; Managers only notes stay with managers."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/debt-collection-calls/",
+    "/industries/debt-collection-agencies/ai-receptionist/",
+    "/industries/banks-lenders/call-scoring/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/call-center-qa-checklist/",
+    "/best/call-center-qa-software/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1006/34/",
+      "title": "§ 1006.34 Notice for validation of debts (Regulation F) - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1006/38/",
+      "title": "§ 1006.38 Disputes and requests for original-creditor information (Regulation F) - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1006/100/",
+      "title": "§ 1006.100 Record retention (Regulation F) - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-dashboard.png",
+    "media/screens/voiceqa-reports-coaching.png",
+    "media/screens/voiceqa-calls-list-full.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*; voiceqa-departments.json list.add, add.form.scoringType.*: Add Department, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Only on calls it applies to; What it covers; not applying left out, never zero",
+    "FE locales/en/voiceqa-departments.json excluded.subtitle: switched-off number hidden and never scored or transcribed",
+    "FE locales/en/voiceqa-integration.json; FEAT: Custom integration (HTTP API), upload, matched to staff and caller; each CRM contact's calls show Voice QA score",
+    "FE locales/en/voiceqa-departments.json outcome.*, callData.*: Count an outcome on each call, One of a few choices, Counts as a success, When it is not a success; One of a list, Yes or no, Number",
+    "FE locales/en/voiceqa-departments.json attention.*: tabs, What to do, Only quotes found in the transcript",
+    "FE locales/en/workflows-elements.json: On call evaluated (In these departments), If / else, Add or remove tags, HTTP request, Create task, Notify; FE locales/en/workflows-list.json: Secrets; BRIEF 4.4: secrets never show in run history; API templates stickyNotes: Tests write nothing",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score < 60 or failed Greeting -> review task",
+    "FE locales/en/voiceqa-reports.json: Overview Staff by rule; Rules Strongest / Weakest; Progress How calls ended, What moved, Why calls were not; page.export, export.menu.*: Calls CSV / Rule results CSV for the department, made in the background; FE locales/en/workflows-secrets.json secrets.intro",
+    "FE locales/en/voiceqa.json review.kind.*, nav.myCalls: Well done, To improve, Managers only; My calls",
+    "FE locales/en/voiceqa-departments.json processing.*: Report language; FEAT: reports in 30 languages"
+  ],
+  "updated": "2026-12-10"
+}

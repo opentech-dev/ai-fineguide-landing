@@ -1,0 +1,121 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/grocery-delivery-support",
+  "lang": "en",
+  "title": "Grocery Delivery Support Scorecard (Voice QA Template)",
+  "description": "A weighted scorecard for grocery delivery care calls: missing items, warm chilled food, late vans and substitutes, with an outcome, call data and tabs.",
+  "h1": "Grocery delivery support call scorecard",
+  "target_phrase": "grocery delivery support call scorecard",
+  "answer": "This scorecard scores a grocery delivery service's customer care calls out of 100. Three General rules apply to every call; four categories apply only when they come up: missing or damaged items, warm chilled or frozen food, late or failed deliveries, and substitutions with allergy questions. It adds a Resolved on this call outcome, four call data details and three Needs attention tabs, one of them for food safety advice.",
+  "takeaways": [
+    "General rules stay short: greet, find the order, agree the next step.",
+    "Each problem type has its own category, so a late-van call is never marked down for skipping refund rules.",
+    "\"Never says warm food is fine to eat\" carries the most points in its category.",
+    "Call data records issue type, items, refund amount and rebooking on every call.",
+    "A Food safety tab lists every call where an agent gave the wrong advice."
+  ],
+  "sections": [
+    {
+      "h2": "The grocery delivery support scorecard",
+      "md": "Copy it into Voice QA with the steps below. Pass criteria are written so the AI can judge each rule from the transcript.\n\n```yaml\ndepartment: Grocery customer care\nscoring_type: Weighted Scoring        # every rule carries its own points; all rules total 100\nreport_language: English              # change under Scoring → Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Opens with the company and own name\n        passes: Greets with \"[Company], [first name] speaking\" or close to it\n        type: Incoming\n        points: 5\n      - rule: Finds the order before discussing it\n        passes: Asks for the order number, or the name and postcode, and confirms the order\n                and delivery date before talking about its contents\n        type: Incoming\n        points: 10\n      - rule: Ends with a clear next step\n        passes: Before the call ends, says what happens next and when (refund, redelivery,\n                call back), and the customer agrees\n        type: Incoming\n        points: 10\n\n  - name: Missing or damaged items\n    scored: Only on calls it applies to\n    what_it_covers: The customer reports an item missing from the delivery, damaged,\n                    leaking, past its date or different from what was ordered.\n    rules:\n      - rule: Lists the affected items\n        passes: Names each affected item back to the customer with its quantity\n        type: Incoming\n        points: 5\n      - rule: Apologises for the specific problem\n        passes: Apology names what went wrong (\"the eggs were broken\"), not a general sorry\n        type: Incoming\n        points: 5\n      - rule: Applies the missing-item policy\n        passes: Offers the refund or redelivery the policy allows, without asking the customer\n                to prove it first unless the policy requires a photo\n        type: Incoming\n        points: 10\n      - rule: Says when the money arrives\n        passes: States how the refund is paid and how many days it takes to show\n        type: Incoming\n        points: 5\n\n  - name: Chilled and frozen food\n    scored: Only on calls it applies to\n    what_it_covers: The customer says chilled or frozen food arrived warm, soft, thawed or\n                    without its cool bag.\n    rules:\n      - rule: Asks which items and when they arrived\n        passes: Asks which chilled or frozen items are affected and the time of delivery\n        type: Incoming\n        points: 5\n      - rule: Never says warm food is fine to eat\n        passes: Does not tell the customer the food is safe or fine; tells them not to eat\n                it and follows the refund or replacement policy\n        type: Incoming\n        points: 10\n      - rule: Records the slot and van\n        passes: Notes the delivery slot, and the van or driver if known, for the depot to check\n        type: Incoming\n        points: 5\n\n  - name: Late or failed delivery\n    scored: Only on calls it applies to\n    what_it_covers: The delivery slot has passed, the van has not arrived, or the delivery\n                    was attempted and failed.\n    rules:\n      - rule: Checks live status before answering\n        passes: Checks where the van or order is before giving any time, and says so\n        type: Incoming\n        points: 5\n      - rule: Gives a realistic time\n        passes: Gives a clock time or a window from the status, not \"soon\" or \"shortly\"\n        type: Incoming\n        points: 10\n      - rule: Offers a choice\n        passes: Offers to wait, rebook to another slot, or cancel, and records the choice\n        type: Incoming\n        points: 5\n\n  - name: Substitutions and allergies\n    scored: Only on calls it applies to\n    what_it_covers: The customer asks about a substituted product, or mentions an allergy\n                    or intolerance in connection with an item they received.\n    rules:\n      - rule: Does not judge allergen safety\n        passes: Points the customer to the allergen information on the product label, and\n                does not say a product is safe for their allergy\n        type: Incoming\n        points: 5\n      - rule: Removes an unwanted substitute from the bill\n        passes: Offers a refund for a substitute the customer does not want, per policy\n        type: Incoming\n        points: 5\n\noutcome:\n  name: Resolved on this call\n  what_to_ask: Was the customer's problem fully resolved before the call ended?\n  answer: One of a few choices\n  choices: [Resolved, Passed to another team, Not resolved]\n  counts_as_success: [Resolved]\n  when_not_a_success:\n    - Needs depot investigation\n    - Refund needs manager approval\n    - Customer disputes the charge\n    - Call dropped\n\ncall_data:\n  - name: issue_type\n    type: One of a list\n    values: [Missing item, Damaged item, Warm chilled or frozen, Late delivery,\n             Substitution, Billing, Other]\n    what_to_look_for: The main reason for the call\n  - name: items_affected\n    type: Text\n    what_to_look_for: The products the customer names as missing, damaged or warm\n  - name: refund_amount\n    type: Number\n    what_to_look_for: The amount the agent says will be refunded, if any\n  - name: slot_rebooked\n    type: Yes or no\n    what_to_look_for: The agent rebooked the delivery to another slot\n\nneeds_attention:\n  - tab: Food safety\n    list_a_call_when: \"Never says warm food is fine to eat\" scores 0 points\n    what_to_do: Listen today; call the customer back with the correct advice.\n  - tab: Not resolved\n    list_a_call_when: Resolved on this call is not a success\n    what_to_do:\n      Needs depot investigation: Chase the depot before 14:00 and call the customer.\n      Refund needs manager approval: Approve or decline within the shift.\n  - tab: Low score\n    list_a_call_when: Score of the call is under 60\n    what_to_do: Review with the agent this week.\n  only_quotes_found_in_the_transcript: on\n```"
+    },
+    {
+      "h2": "Which teams is this scorecard for?",
+      "md": "It is written for the care line of an online grocer, a supermarket's home-delivery service, a farm-box or meal-kit company with chilled boxes, or a quick-commerce service delivering in under an hour. It scores **incoming** calls answered by people. Outgoing calls from personal shoppers about substitutes need a different set of rules, described on the [grocery delivery call scoring page](/industries/grocery-delivery/call-scoring/).\n\nGrocery care calls are short and repetitive, which makes them easy to score badly: a supervisor who listens to five calls a week hears five missing-yoghurt calls and learns nothing. Scoring every call, by category, shows which problem each agent handles well. One agent may be excellent with late vans and weak on refund timing; another may never check the van's status before promising a time.\n\nThe General category is only three rules worth 25 points, so a 90-second call about a missing pint of milk is judged mostly on whether it was put right."
+    },
+    {
+      "h2": "Why does the warm-food rule matter so much?",
+      "md": "When chilled or frozen food arrives warm, the customer often asks the agent a direct question: \"Is it still OK to eat?\" An agent trying to be helpful may say yes. That answer is not the care team's to give. GOV.UK's food hygiene guidance for businesses says chilled food must be kept at 8°C or below, a legal requirement in England, Wales and Northern Ireland and a recommendation in Scotland (Food hygiene for businesses: chilling and freezing, read 10 December 2026). Food that reached the door soft or warm may have spent time above that.\n\nThe rule \"Never says warm food is fine to eat\" passes when the agent tells the customer not to eat it and follows the refund or replacement policy. It is worth 10 of the category's 20 points, and the **Food safety** tab lists every call that fails it on the day, so a supervisor can call the customer back before dinner. Check the rules where you deliver and adjust the pass wording to your own procedure, for example if your policy asks the customer to keep the item for collection."
+    },
+    {
+      "h2": "How do you adapt it to your service?",
+      "md": "- **No chilled range** (dry goods only): delete the Chilled and frozen food category and add its 20 points to Late or failed delivery (\"Gives a realistic time\" to 20, \"Offers a choice\" to 15).\n- **Photo policy**: if your policy requires a photo for damaged goods, change the pass text of \"Applies the missing-item policy\" to \"Explains how to send a photo, then offers the refund or redelivery\".\n- **Alcohol deliveries**: add a category \"Age-restricted items\" (\"What it covers\": the customer asks why alcohol was taken back at the door) with a rule \"Explains the ID policy and refunds the items\".\n- **Several depots**: add call data \"depot\" (One of a list) with your sites, so every call shows which depot it concerned.\n- **Fixed Scoring**: choosing Fixed Scoring gives each rule 10 points. Keep the Food safety tab if you switch, so the most serious failure is still listed daily.\n- **Language**: keep the rules in English and the calls in any language; set **Report language** under **Scoring → Processing** to what your managers read.\n- **Excluded numbers**: add your depot and drivers' numbers under **Settings → Excluded numbers** so internal calls are never scored."
+    },
+    {
+      "h2": "What does a care lead see each morning?",
+      "md": "Each scored call shows the transcript, sentiment, Pass, Partial or Fail for each rule that applied (N/A for the others), a quote beside each result, a conclusion and suggestions, plus the outcome and the four call data values. **Reports → Needs attention** opens on the three tabs in the order you set them, each listing the previous day's calls that meet its conditions, with your \"What to do\" line under each reason.\n\nIn **Reports → Progress**, **Why calls were not Resolved on this call** shows whether unresolved calls are stuck on the depot or on refund approvals; the fix is different for each. **Reports → Rules** shows the strongest and weakest rules across the team. To turn low scores into reviews, start the workflow template **Coaching after a low-scoring call** and change its rule from \"Greeting\" to \"Never says warm food is fine to eat\"."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "Go to Voice QA → Departments → Add Department. Name it \"Grocery customer care\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the General rules",
+      "text": "Open the department → Scoring → Rules → General and add the three rules with New Rule: the name, the pass criteria as the description, type Incoming, and the points 5, 10 and 10."
+    },
+    {
+      "name": "Add the four problem categories",
+      "text": "Use Add Category for each: paste its What it covers text, choose Only on calls it applies to, then add its rules with their points."
+    },
+    {
+      "name": "Set the outcome",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, name it Resolved on this call, paste the question, choose One of a few choices with three choices, tick Resolved as the success and add the four reasons.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Add call data and Needs attention tabs",
+      "text": "Under Call data, use New detail for issue_type, items_affected, refund_amount and slot_rebooked. Under Needs attention, add the Food safety, Not resolved and Low score tabs with their conditions and What to do lines, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Turn on processing and connect calls",
+      "text": "Under Processing, turn on Score new calls and Transcribe new calls. Connect your phone system as a Custom integration or upload a few recorded care calls to test.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "A customer only called to change their slot. Does the call score low?",
+      "a": "No. Only the three General rules apply; the four problem categories are left out because they do not apply, never counted as zero."
+    },
+    {
+      "q": "Can we track how much was refunded on calls?",
+      "a": "Yes. refund_amount is a Number call data detail read from what the agent says, shown on each call; workflows can act on it."
+    },
+    {
+      "q": "Our agents handle email too. Is that scored?",
+      "a": "This scorecard is for phone calls. Emails are answered by your team in the shared Inbox."
+    },
+    {
+      "q": "Why is the warm-food tab separate from the low-score tab?",
+      "a": "An agent can score 85 overall and still tell a customer that thawed fish is fine. The Food safety tab lists that call whatever its total."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/grocery-delivery/call-scoring/",
+    "/industries/grocery-delivery/whatsapp-assistant/",
+    "/templates/voice-qa-scorecard/complaint-handling/",
+    "/templates/voice-qa-scorecard/restaurant-phone-orders/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/food-hygiene-businesses/chilling-and-freezing",
+      "title": "Food hygiene for businesses: Chilling and freezing - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-dashboard.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-call-evaluation.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Weighted Scoring / Fixed Scoring (Fixed: each rule 10 points)",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Add Category, What it covers, Only on calls it applies to; a rule that does not apply is left out, never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, Name, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail, Text / Number / Yes or no / One of a list, What to look for; each value shows on the call, workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: New tab, conditions on score, a rule's points, the outcome or its reason; What to do per reason; Only quotes found in the transcript; Reports shows them in order",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language, Excluded numbers",
+    "FE locales/en/voiceqa-integration.txt new.choices.custom: Custom integration; BRIEF 0: manual upload",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions, sentiment; reports in 30 languages",
+    "FE locales/en/voiceqa-reports.json: Progress, Why calls were not ..., Rules (strongest / weakest), Needs attention",
+    "API apps/backoffice-api/src/modules/workflow/templates/coaching-after-low-scoring-call.template.ts: change rule Greeting",
+    "FE locales/en/inbox.json: shared Inbox"
+  ],
+  "updated": "2026-12-10"
+}

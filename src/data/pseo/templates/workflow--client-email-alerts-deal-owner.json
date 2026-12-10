@@ -1,0 +1,116 @@
+{
+  "set": "templates",
+  "slug": "workflow/client-email-alerts-deal-owner",
+  "lang": "en",
+  "title": "Notify the Deal Owner When a Client Emails: Recipe",
+  "description": "A FineGuide workflow recipe: when an email arrives from a contact with an open deal, tag the thread and notify each deal's owner with a link to the email.",
+  "h1": "Notify the deal owner when a client emails a shared mailbox",
+  "target_phrase": "notify deal owner when client emails",
+  "answer": "Built from Workflows → New workflow, this recipe starts On email received. Find records looks up the sender's open deals by their contact. If there are any, the Inbox thread is tagged Open deal and the owner of each deal gets a notification naming the deal and its stage; pressing it opens the email. Messages from people with no open deal are left to your usual Inbox routing.",
+  "takeaways": [
+    "A recipe made by hand in New workflow; it is not part of the Templates tab.",
+    "Works on shared mailboxes like info@ and support@, where salespeople do not usually look.",
+    "One query finds the open deals: the sender as the deal's contact, status Open.",
+    "It notifies and tags; who answers the thread is still decided in the Inbox."
+  ],
+  "sections": [
+    {
+      "h2": "What goes wrong without it?",
+      "md": "A client in the middle of a negotiation writes to *info@* instead of their salesperson: a question about delivery dates, a new decision-maker in copy, a hint that a competitor called. The message is answered politely by whoever watches the shared mailbox, and the salesperson hears about it a week later, if at all. In a deal worth real money, that week matters.\n\nThis recipe closes the gap. Any email that opens a thread in your Inbox is checked against the CRM, and if the sender has an open deal, its owner is told within moments. It suits B2B sales, agencies, property and wholesale, any team where clients write to a general address while a deal is open."
+    },
+    {
+      "h2": "The recipe",
+      "md": "Mailbox names are examples. **{{contact.id}}** is the contact the email thread is filed under.\n\n```text\nRecipe: tell the deal owner when a client with an open deal emails in\nBuild it from: Workflows → New workflow   (built by you, not a Templates card)\n\nWHEN  On email received\n      In these mailboxes: info@ and support@   (none picked = every mailbox)\n      Starts once per thread, on its first email\n\n1. Find records  \"Their open deals\"               (step id: open_deals)\n     Find: Deals\n     Where: Contact   is   {{contact.id}}\n            Status    is   Open\n   ├─ Found records\n   │    Update the thread  \"Mark the thread\"\n   │      Add tags: Open deal\n   │\n   │    For each  \"Each open deal\"\n   │      List to loop over: Matching deals      Call each item: deal\n   │      └─ For each item\n   │           Notify  \"Tell the deal's owner\"\n   │             And a person from the run: current item › Owner\n   │             Subject:      {{contact.name ?? A client}} wrote: {{thread.subject}}\n   │             What it says: They have an open deal with you, {{item.name}}\n   │                           ({{item.stage.name}}). The email came in to\n   │                           {{thread.mailbox.name}}.\n   │             Links to:     An email thread\n   │             That record's id: Email thread › Thread ID\n   └─ No matches → nothing (no contact, or no open deal)\n```"
+    },
+    {
+      "h2": "How does it know the sender has an open deal?",
+      "md": "**On email received** starts when an email opens a conversation in your Inbox, once per thread: a reply on the same thread starts nothing more, and auto-replies, bounces and mailing lists never reach it. The run starts with the thread (subject, mailbox, status, who has it) and the contact the thread is filed under.\n\n**Find records** then asks the CRM one question: *Find: Deals* where **Contact is** that contact's id and **Status is Open**. The database answers it in a single query, never returning archived deals. If the email came from somebody with no contact, the value is empty and the step goes down **No matches** rather than listing every deal you have, which is exactly the safe answer."
+    },
+    {
+      "h2": "What happens when deals are found?",
+      "md": "Two things. **Update the thread** adds the conversation tag *Open deal* to the email thread, so anybody looking at the Inbox sees at a glance that this sender is mid-deal. Conversation tags are the set the Inbox and chat share, and a tag that does not exist yet is created.\n\nThen **For each** goes through the open deals. Inside the loop the current item is one deal, and **Notify** tells *current item › Owner*: the subject names the client and the email's subject, the text names the deal and its stage, and **Links to: An email thread** makes the notification open the email itself. A client with two open deals owned by two people tells both; deals with no owner tell nobody and the run goes on."
+    },
+    {
+      "h2": "Testing on emails already in your Inbox",
+      "md": "Open **Tests** and pick a recent email thread from a client you know has an open deal. **Run test** shows the deals it found, the tag it would add, and each notification with its recipient, and does none of it. Pick a thread from a stranger too: it should end at No matches. Then **Publish** and set the status to **Active**."
+    },
+    {
+      "h2": "Adapting it",
+      "md": "- **Late-stage deals only.** Add a rule to Find records, *Stage is one of Proposal sent, Negotiation*, so early conversations stay with whoever answers the mailbox.\n- **Hand the thread over.** If each client has one owner, put **Update the thread** with *Or a person from the run: Contact › Owner* under Assign to, so the thread moves to the salesperson as well as notifying them.\n- **Leave a trace on the deal.** Inside the loop, add **Add a comment** with *On: The deal*, writing *Emailed {{thread.mailbox.name}} about \"{{thread.subject}}\"*, so the deal's timeline shows the contact."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the workflow",
+      "text": "In Workflows press New workflow and choose On email received. Pick the shared mailboxes under In these mailboxes.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Find the open deals",
+      "text": "Add Find records with Find: Deals and two rules: Contact is the contact's ID from the run, and Status is Open.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Tag the thread",
+      "text": "Under Found records add Update the thread with Open deal under Add tags.",
+      "screen": "media/screens/shared-inbox.png"
+    },
+    {
+      "name": "Notify each owner",
+      "text": "Add For each over the matching deals and, inside it, Notify with current item › Owner as the person from the run, linked to the email thread.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Test and turn on",
+      "text": "Run a test on a client's email thread and on a stranger's, then Publish and set the status to Active."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will the owner be told about every reply in a long thread?",
+      "a": "No. The trigger starts once per thread, on its first email. A new thread from the same client starts it again."
+    },
+    {
+      "q": "What if the sender is not in the CRM yet?",
+      "a": "Then the thread has no contact, Find records finds nothing, and the run ends at No matches. Your usual Inbox rules handle the email as before."
+    },
+    {
+      "q": "Does the salesperson need access to the shared mailbox?",
+      "a": "They need to be able to open the thread in the Inbox to read it from the notification. The notification itself reaches them in the app and by email."
+    },
+    {
+      "q": "How is this different from the Route a new email template?",
+      "a": "That template routes mail by a Key account tag on the company and sorts the rest by topic. This recipe looks at open deals and tells their owners, without changing who has the thread."
+    }
+  ],
+  "related": [
+    "/help-desk/",
+    "/crm/",
+    "/blog/omnichannel-team-inbox/",
+    "/templates/workflow/route-new-email/",
+    "/templates/workflow/escalate-unanswered-email/",
+    "/templates/workflow/deal-stage-alert/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/shared-inbox.png",
+    "media/screens/workflow-step-settings.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:752-768 (EMAIL_RECEIVED: the thread and the contact it is filed under), :152-191 (EmailThread: subject, mailbox, status, assignee, contact, company)",
+    "API apps/backoffice-api/src/modules/inbox/inbound-mail.service.ts:205-238 (email_received with threadId, inboxId, contactId); API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:760-764 (In these mailboxes); workflow-crm.service.ts:1410-1435 (stage by name, is one of), :365-381 (once per thread); FE workflows-help.json manual.triggers.emailReceived.watch (machine mail never reaches it)",
+    "API apps/backoffice-api/src/modules/workflow/workflow-crm.service.ts:1310-1330 (deal filters: contact link by id, status enum, owner, stage, tags), :1342-1345; API apps/backoffice-api/src/modules/workflow/engine/handlers/find-many.handler.ts (an empty rule value goes down No matches, never lists everything; never archived)",
+    "API apps/backoffice-api/src/modules/workflow/workflow-engine.service.ts:998-1020 (inside a loop over deals the item is the deal); API prisma/schema.prisma Deal @wf expose Name, Stage, Owner, Value",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/update-thread.handler.ts + FE locales/en/workflows-elements.json updateThread.* (Add tags: conversation tags the inbox and chat share, created when missing; Assign to / Or a person from the run)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/notify.handler.ts:15-17, :80-97 (links to a thread), :1-23 (a person who reads nobody is left out, run goes on); FE notify.linkKind.thread",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/add-comment.handler.ts:49-55 (On: The deal = the run's deal, which inside a loop over deals is the item)",
+    "API apps/backoffice-api/src/modules/workflow/templates/route-new-email.template.ts (key account by company tag, Classify into Billing/Support/Sales)",
+    "Recipe built by hand from Workflows → New workflow; not one of the 12 templates in API apps/backoffice-api/src/modules/workflow/templates/index.ts (origin/main efc8eee2f)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json list.header.newWorkflow (New workflow), list.tabs (Yours / Templates); FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.palette.title (Add a step), canvas.insert.add, builder.publish.*; FE locales/en/workflows-builder-tools.json status.* (Draft / Active / Paused), more.settings (Description, time zone, steps per run)",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs on a real record, writes nothing, Change values, Save test, nothing sent or notified); API apps/backoffice-api/src/modules/workflow/engine/context.ts:266 (a test run does not wait), :718 (a test run lists an HTTP request and sends nothing)",
+    "FE locales/en/workflows-help.json sections.values.body.* (values inserted as {{ref}}, fallback {{ref ?? text}}, records followed three deep); API apps/backoffice-api/src/modules/workflow/engine/template.ts:5 ({{ref ?? fallback}})"
+  ],
+  "updated": "2026-12-10"
+}

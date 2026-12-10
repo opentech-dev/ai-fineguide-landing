@@ -1,0 +1,118 @@
+{
+  "set": "templates",
+  "slug": "call-script/test-ride-follow-up",
+  "lang": "en",
+  "title": "Test Ride Follow-Up Call Script for Motorcycle Dealers",
+  "description": "An AI survey call script for riders after a test ride: how the bike felt and fitted, what holds them back, a salesperson callback request and an opt-out.",
+  "h1": "Test ride follow-up call script",
+  "target_phrase": "test ride follow-up call script",
+  "answer": "This script lets an AI voice assistant phone riders two to five days after a test ride. It names the dealership and its number first, asks the rider to score the ride, how the bike fitted them, what is holding them back and whether they want their salesperson to call, and offers to stop future calls. It runs as a survey campaign, so every answer is counted in the report.",
+  "takeaways": [
+    "A survey campaign turns each rider's answers into counts per bike and per reason.",
+    "Seat height and weight answers show which riders need a lower or lighter model.",
+    "Prices, payments and part-exchange values stay with the salesperson.",
+    "The opening names the dealership and its phone number, as US rules on artificial-voice calls expect.",
+    "Q4 yes answers become callbacks at the time the rider chose."
+  ],
+  "sections": [
+    {
+      "h2": "The follow-up script",
+      "md": "Copy each block into the campaign wizard as the steps show, and replace the [brackets].\n\n```text\nCAMPAIGN DETAILS\nName:           Test ride follow-up - week [number]\nCampaign type:  Survey (answers extracted per call into a report)\nDescription:    Riders who test rode a bike 2 to 5 days ago and have not bought.\n                Learn how the ride went and whether they want a salesperson to call.\n\nAI AGENT\nAssistant:      [your showroom assistant, voice calls on]\nFirst message:  Hello, this is the automated assistant from [Dealership name],\n                phone [dealership phone number]. Am I speaking with {{firstName}}?\nPrompt:\n  You call riders who test rode the {{test_ride_bike}} at [Dealership name] on\n  {{test_ride_date}} with {{salesperson}}. You are an automated assistant and say\n  so if asked.\n  - Thank them for coming in, in one sentence, before the first question.\n  - Never quote a price, a monthly payment, a part-exchange value or an offer.\n    If they ask, say {{salesperson}} will answer that when they call.\n  - Never say other riders are interested in the bike or that anything ends soon.\n  - If they mention a fall, damage or an injury on the ride, say the sales manager\n    will call them today, and ask no more questions about it.\n  - If the person is not {{firstName}}, ask them to have {{firstName}} call\n    [dealership phone number] and give no details of the ride.\n  - Finish by repeating the dealership's phone number.\n\nSURVEY QUESTIONS\nConsent question (required first; a refusal ends the call):\n  \"I'm calling about your test ride on {{test_ride_date}}. It takes about two\n   minutes. Is now a good time?\"\n\nQ1  How did the {{test_ride_bike}} feel overall, from 1 to 5, where 5 is great?\n    Answer type: A number on a scale, from 1 to 5\n    Required:    on\nQ2  How did the bike fit you, for seat height, reach to the bars and its weight\n    when you moved it around?\n    Answer type: One of the options you write\n    Options:     Fitted well / Seat too high / Too heavy to move around /\n                 Riding position uncomfortable / Not sure yet\n    Follow-up when they pick \"Seat too high\":\n                 \"Would you like to try a lowered version or a lower model?\"\n    Follow-up when they pick \"Too heavy to move around\":\n                 \"Would you like to try a lighter model?\"\n    Required:    on\nQ3  Is anything holding you back at the moment?\n    Answer type: One of the options you write\n    Options:     Nothing, still deciding / The cost / Waiting for a part-exchange\n                 figure / Licence or test first / Insurance / Comparing other bikes /\n                 Not buying this season\n    Follow-up when they pick \"Comparing other bikes\":\n                 \"Which bikes are you comparing it with?\"\n    Required:    off\nQ4  Would you like {{salesperson}} to call you about it?\n    Answer type: They say yes or no\n    Follow-up when they answer yes:  \"Which day and time suits you best?\"\n    Required:    on\nQ5  Would you like us to stop these automated follow-up calls?\n    Answer type: They say yes or no\n    Required:    on\n\nContact-field placeholders: {{firstName}} (built in), {{test_ride_bike}},\n{{test_ride_date}}, {{salesperson}} (contact custom fields)\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer  - after 240 min\n                     Busy       - after 30 min\n                     Failed     - after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nChannel:                 [your Twilio or SIP line]\nMaximum parallel calls:  [2]\n\nSCHEDULE\nCalling hours:  Mon-Fri 10:00-12:00 and 17:30-19:30, Sat 10:00-13:00,\n                the dealership's time zone\n```"
+    },
+    {
+      "h2": "Why call riders after a test ride, and why as a survey?",
+      "md": "A test ride is the moment a rider decides with their body, not the brochure: the seat is too tall, the bike is heavier than it looked, or it simply feels right. Two to five days later the impression is still fresh, and most riders have not yet bought elsewhere. A short call finds out which way they are leaning and whether they want to talk to a salesperson, without a salesperson spending the afternoon ringing round.\n\nThe campaign is a **Survey** because each answer is worth counting. The report shows the average ride score per model, how many riders found the seat too high or the bike too heavy, and what holds the rest back. When \"Seat too high\" keeps coming up on one model, the fix is a lowered demo bike, not a better sales pitch. When \"Waiting for a part-exchange figure\" is common, the used-bike buyer is slow.\n\nQ4 is the one that matters most for sales: every yes becomes a callback with the day and time the rider chose. A no still gets counted, and the rider is left alone."
+    },
+    {
+      "h2": "What does the law say about automated follow-up calls?",
+      "md": "In the United States, the FCC's Declaratory Ruling FCC 24-17 of February 2024 confirms that the Telephone Consumer Protection Act's restrictions on \"artificial or prerecorded voice\" cover current AI technologies that generate human voices, so such calls need the prior express consent of the person called unless an emergency purpose or an exemption applies. A footnote in the ruling adds that if these calls introduce an advertisement or contain telemarketing, the caller must have the prior express **written** consent of the called party. The ruling also quotes the FCC rule that an artificial or prerecorded voice message must, at the beginning, state clearly the identity of the business responsible for the call (FCC, read 10 December 2026).\n\nA follow-up that invites a rider back to buy can count as telemarketing. So this script:\n\n- is only for riders who gave their number on the test ride form and agreed in writing to be contacted about it by automated calls;\n- names the dealership and its phone number in the first message and repeats the number at the end;\n- keeps prices, payments and offers out of the call, leaving them to the salesperson the rider asks for;\n- asks in Q5 whether the rider wants these calls to stop.\n\nOther countries have their own rules on automated and marketing calls. Check yours before launching, and keep the consent wording on your test ride form."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Contact fields**: {{firstName}} is built in; test_ride_bike, test_ride_date and salesperson are contact custom fields. Import them with each week's list as CSV or XLSX. A contact missing one of them is still called: the placeholder is left blank and the assistant is told it does not have that detail, so fill them all to keep the first sentence specific.\n- **Demo days**: for riders who tried several bikes at an open day, set test_ride_bike to \"the bikes you tried\" and change Q1 to \"Which bike did you like most?\" as One of the options you write.\n- **Scooters and learners**: replace the \"Licence or test first\" option with \"Waiting for my CBT or test date\" and add a yes-or-no question on whether they would like details of your training partner.\n- **No callbacks wanted on Saturdays**: remove Saturday from the calling hours; riders answer best on weekday evenings.\n- **Languages**: override **Call languages** in the AI agent step for riders who speak another language; the assistant answers in the language the caller speaks.\n- **Opt-outs**: after each run, remove every rider who answered yes to Q5 from future lists."
+    },
+    {
+      "h2": "How do you use the report?",
+      "md": "The campaign report shows the outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) and the answers to each question. Read it in this order:\n\n1. **Q4 yes**: open those calls and give each salesperson their callbacks with the chosen times, today.\n2. **Q2 \"Seat too high\" or \"Too heavy\"** with a yes to the follow-up: invite them to try the lower or lighter model.\n3. **Q3 \"Waiting for a part-exchange figure\"**: chase the used-bike buyer.\n4. **Q1 averages by bike**: a demo bike that scores low across riders may need a service or different tyres.\n5. **Q5 yes**: mark those riders so they leave future lists.\n\n**Export** the report and keep it with the week's sales meeting notes."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start a survey campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. Name it after the week and choose the survey campaign type in Campaign details."
+    },
+    {
+      "name": "Pick the assistant and paste the opening",
+      "text": "In AI agent, choose the showroom assistant with voice calls on. Paste the First message and the Prompt, inserting each placeholder with Insert a contact field so it is recognised."
+    },
+    {
+      "name": "Write the consent and five questions",
+      "text": "In Survey questions, write the consent question first, then Q1 as A number on a scale from 1 to 5, Q2 and Q3 as One of the options you write with their follow-ups, and Q4 and Q5 as They say yes or no. Turn Required off for Q3."
+    },
+    {
+      "name": "Load this week's riders",
+      "text": "In Segments, import a CSV or XLSX of riders who test rode 2 to 5 days ago and have not bought, with phone, first name, bike, ride date and salesperson columns.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the outbound line",
+      "text": "In Retry logic, set Max retry attempts to 2 with the delays shown and tick all three Do not retry on reasons. In Outbound channel, choose your Twilio or SIP line and the Maximum parallel calls."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "Set the start date, the calling hours and the dealership's time zone. Place a test call to your own phone with a sample rider to hear the bike name and the date read out, then Launch.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the assistant book the salesperson's callback during the call?",
+      "a": "It asks whether the rider wants a call and, if so, which day and time suit; the answer appears in the report for that call. The salesperson then calls at that time."
+    },
+    {
+      "q": "What if the rider asks for a price or a deal?",
+      "a": "The prompt tells the assistant not to quote and to say the salesperson will answer that when they call, which keeps figures with a person."
+    },
+    {
+      "q": "Should we call riders who already bought?",
+      "a": "No. Take them out of the list before each run; a rider who bought should get a handover or welcome call instead, not a follow-up about deciding."
+    },
+    {
+      "q": "How soon after the ride should the call happen?",
+      "a": "Two to five days works for most dealers: the ride is fresh, and the rider has had time to think and compare. Set the list's date range when you export it."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/motorcycle-dealers/whatsapp-assistant/",
+    "/industries/motorcycle-dealers/crm/",
+    "/templates/assistant-starter/motorcycle-dealer/",
+    "/templates/call-script/open-quote-follow-up/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "title": "Implications of Artificial Intelligence Technologies on Protecting Consumers from Unwanted Robocalls and Robotexts, Declaratory Ruling FCC 24-17 - Federal Communications Commission",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-survey-answers.png",
+    "media/screens/campaign-report.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.survey: answers extracted per call into a report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message, Call languages override, Prompt replaces the assistant's prompt, questions asked in order after it, Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts: {{token}} syntax; built-in firstName; other tokens from contact custom fields",
+    "BRIEF-W2 A / API commit c23ff988b, campaign-dispatcher.service.ts dialOne: a contact missing a field is still called; placeholder blank, assistant told it lacks that detail",
+    "FE locales/en/telephony-campaigns-wizard.json editor.consent.*, editor.types.* (A number on a scale, They say yes or no, One of the options you write), editor.question.scaleFrom/scaleTo, editor.followUp.*, editor.question.required",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: segments, CSV/XLSX import",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed with Retry after (min), Do not retry on declined / finished / asked not to be contacted again; FE Step5Retry.tsx delay 0-1440 min",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Outbound channel, Maximum parallel calls; BRIEF 0: Twilio or your own SIP trunk",
+    "FE locales/en/telephony-campaigns.json; BRIEF 4.7: schedule with calling hours per weekday and one time zone, test calls before Launch, outcome breakdown, survey answers per question, Export",
+    "FE locales/en/agents-voice.json sound.languagesHint: It answers in the language the caller speaks"
+  ],
+  "updated": "2026-12-10"
+}

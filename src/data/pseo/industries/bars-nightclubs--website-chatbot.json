@@ -1,0 +1,151 @@
+{
+  "set": "industries",
+  "slug": "bars-nightclubs/website-chatbot",
+  "title": "Website Chatbot for Bars and Nightclubs: Entry, Events, Hire",
+  "description": "A website chatbot for bars and clubs: entry age, ID and dress code per night, ticket links, and party and venue hire enquiries turned into leads.",
+  "h1": "Website chatbot for bars and nightclubs",
+  "target_phrase": "website chatbot for bars",
+  "answer": "A website chatbot for a bar or club answers what people check before a night out: who is playing, whether tickets are left, the age limit and ID rules for that night, the dress code, and whether the venue is step-free. It also catches the enquiries that pay the bills in quiet months: office parties, birthdays and full venue hire, with date, headcount and budget collected for your events manager.",
+  "takeaways": [
+    "Entry rules are answered per night from your door policy, including which ID the door accepts.",
+    "Ticket questions are answered with the link to your ticket seller, never with a promise of space.",
+    "Party and venue hire enquiries are collected as leads with date, headcount and budget.",
+    "Complaints about the door are handed to a manager and followed up by the After a chat is resolved template.",
+    "Publish the chat on the website and as a QR code link on posters and flyers."
+  ],
+  "sections": [
+    {
+      "h2": "What do people ask a bar or club website before they come out?",
+      "md": "Website visitors are planning, not queuing. They arrive from a listing, an Instagram story or a search for \"bars open late near me\", and they want to know whether the night suits them before they spend on a taxi:\n\n- \"Who's on this Friday, and what time do they play?\"\n- \"Are advance tickets sold out? Will there be tickets on the door?\"\n- \"Is the student night 18+?\"\n- \"Can I get in with a digital driving licence on my phone?\"\n- \"Do you let in people wearing trainers or sportswear?\"\n- \"Is there step-free access and an accessible toilet?\"\n- \"Do you have a quiet area where we can talk?\"\n- \"Can we book the upstairs room for a leaving do on a Thursday?\"\n- \"How many people can you fit for a Christmas party, and do you do food?\"\n- \"Can under-18s come to a family party in the afternoon?\"\n- \"Do you have a happy hour on weekdays?\"\n- \"Is the line-up still going ahead? I heard the DJ cancelled.\"\n- \"I was refused entry last Saturday and nobody told me why.\"\n\nThe first half of the list decides whether a person turns up. The second half is where the money is outside peak nights: a 60-person office party in December or a Thursday room hire can be worth a whole weekend of door takings."
+    },
+    {
+      "h2": "How should the chat answer ID questions?",
+      "md": "With your written door policy for each night, word for word, because ID rules are changing. In England and Wales, the revised guidance under section 182 of the Licensing Act 2003 (updated 3 November 2026) says the mandatory age verification policy can be met either by a physical document bearing a photograph, date of birth and a holographic mark or ultraviolet feature, or by a digital form of identification that can be checked. For physical documents, the Home Office encourages premises to accept cards with the PASS hologram as their preferred proof of age. A digital ID must not be judged by looking at it: it must be verified by a digital verification service that is certified and listed on the DVS register. Premises are not required to accept digital ID, and the guidance says age estimation technology cannot be used to verify age for alcohol (GOV.UK, read 10 December 2026).\n\nSo the answer to \"can I use the ID on my phone?\" depends on what your venue has set up. Load it as one exact answer under **Learning Context → Questions and answers**, for example: \"[We accept a passport, a photocard driving licence or a PASS card. We do not accept digital ID or photos of ID.]\" or \"[We also accept digital ID through [app name] at the door.]\" Add a line to **Custom instructions** on the Persona page: \"Never say a guest will be let in. The door team decides on the night.\" Check the rules that apply to your country and your own licence before you write the answer."
+    },
+    {
+      "h2": "How do you set the chat up for a nightlife website?",
+      "md": "On the assistant's **Features** page:\n\n- **Suggested questions**: \"What's on this week?\", \"Entry age and ID\", \"Dress code\", \"Book a party or the venue\". Visitors tap instead of typing, which matters on a phone at 22:00.\n- **What it answers**: **Only what it has learned**, with a **Reply to other questions** such as \"I can help with our events, entry, tickets and parties. For anything else, message us on [WhatsApp number].\"\n- **Lead collection**: turn on **Collect leads** with **When it asks** set to **When the visitor shows interest**, so a person asking about entry is not asked for a phone number, but someone asking about a Christmas party is.\n- **Chat hours**: **Always**. People plan nights out late in the evening and on Sunday afternoons.\n\nUnder **Learning Context**, add your website under **Websites** so the events page is crawled with its sub-pages and kept in sync: when you add Saturday's line-up, the chat knows it. Upload the party and hire brochure under **Documents**.\n\nUnder **Publish**, choose **On your website** for the chat button, and **A link** for posters and flyers: the link works as a QR code, so someone reading a poster in the street can ask about the night from their phone."
+    },
+    {
+      "h2": "What goes to a manager instead of the chat?",
+      "md": "Under **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**:\n\n> Hand over when the visitor complains about being refused entry, about door staff, security or another guest; reports an injury, a spiked drink or something stolen at the venue; asks for a refund on a ticket bought from us; wants a quote for more than [80] guests or exclusive hire of the whole venue; or is a journalist, promoter or artist's agent.\n\nThe visitor sees \"Connecting you to an operator…\", the assistant stops, and the chat waits in **Messages** for whoever is on the rota. Spiked-drink and injury reports are in the list on purpose: they need a manager who can check the incident log, not an automated reply.\n\nWhen a manager has dealt with a complaint and marks the chat done, the **After a chat is resolved** template under **Workflows → Templates** can take over. It sorts each resolved chat into answered, needs follow-up or complaint; a complaint tags the contact \"Complaint\" and makes a task for the account owner, due today. Before you turn it on, change the task's owner to the general manager, who can pull the door log for that night."
+    },
+    {
+      "h2": "Which details should the chat collect from party and hire enquiries?",
+      "md": "Under **Session Variables**:\n\n| Variable | Type | What to look for |\n|---|---|---|\n| enquiry_type | One of a list | Office party, Birthday, Room hire, Exclusive hire, Other |\n| event_date | Text | The date or dates mentioned, including \"a Thursday in early December\" |\n| headcount | Number | Expected guests |\n| food_wanted | Yes or no | The visitor asks about food, a buffet or canapés |\n| budget | Text | Any budget per head or in total |\n\nWith **Collect leads** on and name, email and phone ticked under **Fields a lead needs**, the contact is found by email, then phone, or created; the values are written on it, the chat is linked, and a follow-up task due in 24 hours appears when the chat showed interest. Under **Settings → Custom fields** in the CRM, \"Create or refresh contact fields from what your assistants collect\" turns headcount and event_date into fields shown on the contact card."
+    },
+    {
+      "h2": "Which questions and answers should a bar or club load?",
+      "md": "Under **Learning Context → Questions and answers**, replacing the [brackets]:\n\n1. **Q:** Will there be tickets on the door? **A:** [When advance tickets sell out, we keep about [50] for the door from [23:00], first come first served.] Advance tickets: [ticket link].\n2. **Q:** What time do the DJs play? **A:** Set times go up on the event page by [Thursday 18:00]. Doors open at [22:00].\n3. **Q:** What happens if the line-up changes? **A:** We post any change on the event page. Refunds for advance tickets follow [the ticket seller's] terms: [link].\n4. **Q:** What's the dress code? **A:** [Smart casual. No sportswear, football shirts or flip-flops. Clean trainers are fine.]\n5. **Q:** Is the venue accessible? **A:** [Step-free entrance on [street], a lift to the first floor and an accessible toilet on each floor. Tell us before you come and we'll reserve space near the bar.]\n6. **Q:** Can under-18s come to a party here? **A:** [Under-18s are welcome at hired daytime events until [19:00] with an adult. The bar is not open to them.]\n7. **Q:** What does a Christmas party package include? **A:** [Packages from [20] guests include a reserved area, a drinks reception and food from our kitchen.] Tell me your date and numbers and our events manager will send the options.\n8. **Q:** Can we hire the whole venue? **A:** [Yes, Sunday to Wednesday, up to [400] guests standing.] I'll pass your details to the events manager.\n\nThe assistant answers these in the visitor's own language. The chat interface itself is available in 24 languages, which helps a venue in a tourist area."
+    },
+    {
+      "h2": "How should the follow-up calls on hire enquiries be scored?",
+      "md": "An office party enquiry is usually decided on the first phone call: the organiser is comparing three venues and books whoever answers their questions clearly. In **Voice QA → Departments**, create an \"Events\" department with **Weighted Scoring**. Under **Scoring → Rules**, add a category \"Hire enquiry calls\" scored **Only on calls it applies to**, with \"What it covers\": the events manager calls back someone who asked about a party, room hire or exclusive hire. The rules in the table are type **Outgoing**.\n\nAdd an **Outcome** \"Event booked\" (Yes or No) with reasons such as Date not available, Over budget, Venue too small, Needed food we don't offer, Chose another venue. Under **Call data**, a \"Headcount confirmed\" Number field records the final numbers from the call."
+    },
+    {
+      "h2": "Which numbers show the chat is earning its place?",
+      "md": "- **Hire enquiries per month**: the enquiry_type values, and **New deals by source** on the CRM Dashboard. Expect a peak from September to early December.\n- **Event booked** outcome and **Why calls were not Event booked** in **Voice QA → Reports**.\n- **Top intents** on the assistant's **Analytics** page. If \"ID\" leads every week, put your ID policy on the event pages too.\n- **Complaints after resolved chats**: contacts tagged \"Complaint\" in the CRM, and the tasks the template made.\n- **Satisfaction and sentiment** on the Analytics page, and the **NPS Survey** at the end of chats if you turn it on."
+    },
+    {
+      "h2": "What does an October week look like? An example",
+      "md": "An illustration, not a real venue's figures. A late bar with a 120-capacity upstairs room in a city centre:\n\n- **Monday to Sunday**: 410 chats. About 260 ask about events, entry and dress code and are answered from the events page and the door policy. 47 ask about ID on a phone; each gets the venue's exact answer.\n- **Tuesday 21:15**: an office manager asks about a Christmas party for 70 on a Thursday in December, with food. The chat collects the date, headcount and budget; the contact and a follow-up task are created. The events manager calls the next morning, and Voice QA scores the call.\n- **Saturday 15:30**: a visitor writes that her brother was refused entry the night before. The chat is handed over, the manager replies from **Messages** after checking the door log and marks it done; the After a chat is resolved template tags the contact and makes a task for the general manager.\n- **Sunday**: a QR code on the new poster brings 38 chats from people standing outside."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for hire enquiry calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Uses the enquiry details",
+        "Manager refers to the date, headcount and occasion from the chat instead of asking again",
+        "15"
+      ],
+      [
+        "Checks the date first",
+        "Manager says whether the date is free, or offers the nearest free dates",
+        "20"
+      ],
+      [
+        "Matches the space to the group",
+        "Manager suggests the area or room that fits the headcount, standing or seated",
+        "15"
+      ],
+      [
+        "Explains the package and deposit",
+        "Manager explains what the package includes, the deposit and when the balance is due",
+        "20"
+      ],
+      [
+        "Covers food and dietary needs",
+        "Manager asks about food and any dietary requirements in the group",
+        "10"
+      ],
+      [
+        "Agrees the next step",
+        "Manager says what will be sent and by when, or books a visit",
+        "20"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chat tell someone if a night is sold out?",
+      "a": "It answers from your events page, which the assistant keeps in sync, and from the door-ticket answer you load. For live ticket stock it links to your ticket seller."
+    },
+    {
+      "q": "Can the chatbot say whether we accept digital ID?",
+      "a": "It gives the exact answer you load about which ID your door accepts. It never says that a guest will be let in; your Custom instructions leave that to the door team."
+    },
+    {
+      "q": "Can it take bookings for office Christmas parties?",
+      "a": "It collects the date, headcount, food needs and budget, saves the lead in your CRM with a follow-up task, and your events manager confirms the booking."
+    },
+    {
+      "q": "Can we put the chat on our posters?",
+      "a": "Yes. Publish → A link gives a chat link that works as a QR code."
+    },
+    {
+      "q": "What happens with a complaint about our door staff?",
+      "a": "It is handed to a manager. Once the manager marks the chat done, the After a chat is resolved template can tag the contact and create a task for the general manager."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/bars-nightclubs/whatsapp-assistant/",
+    "/templates/assistant-starter/bar-nightclub/",
+    "/industries/event-venues/website-chatbot/",
+    "/templates/workflow/after-chat-resolved/",
+    "/blog/add-ai-chatbot-to-your-website/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/explanatory-memorandum-revised-guidance-issued-under-s-182-of-licensing-act-2003/revised-guidance-issued-under-section-182-of-the-licensing-act-2003-september-2026-accessible-version",
+      "title": "Revised guidance issued under section 182 of the Licensing Act 2003 (November 2026) - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-websites.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-features.json questions.*, scope.* (Only what it has learned, Reply to other questions), leads.* (Collect leads, When the visitor shows interest, Fields a lead needs), hours.* (Always)",
+    "FE locales/en/agents-context.json: Websites crawled with sub-pages and kept in sync, Documents, Questions and answers",
+    "FE locales/en/agents.json publish.*: On your website, A link (works as a QR code)",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Connecting you to an operator, chat waits in Messages",
+    "API apps/backoffice-api/src/modules/workflow/templates/after-chat-resolved.template.ts: On chat resolved, classify answered / needs follow-up / complaint; complaint tags the contact Complaint and makes a task for the account owner due today",
+    "FE locales/en/agents-variables.json: One of a list, Text, Number, Yes or no",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found by email then phone or created, values written, chat linked, follow-up task due in 24 hours",
+    "FE locales/en/crm-settings.json customFields.sync.title: Create or refresh contact fields from what your assistants collect",
+    "FEAT: replies in the visitor's language; chat widget interface in 24 languages",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*, callData.* (Number)",
+    "FEAT; screen assistant-analytics.png: intents, satisfaction, sentiment; FE locales/en/agents-features.json nps.*; screen crm-dashboard.png: New deals by source",
+    "FE locales/en/agents.json persona.*: Custom instructions"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

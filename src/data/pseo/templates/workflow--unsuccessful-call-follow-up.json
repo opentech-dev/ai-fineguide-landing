@@ -1,0 +1,119 @@
+{
+  "set": "templates",
+  "slug": "workflow/unsuccessful-call-follow-up",
+  "lang": "en",
+  "title": "Follow Up Calls That Did Not Convert: Workflow Recipe",
+  "description": "A FineGuide workflow recipe: each scored call whose outcome was not a success becomes a follow-up task named after the reason, and the caller is tagged.",
+  "h1": "Follow up every call that did not convert, by the reason it failed",
+  "target_phrase": "follow up lost sales calls automatically",
+  "answer": "Build this from Workflows → New workflow. On call evaluated, it looks at the call's outcome. When there is one and it did not count as a success, a Follow-up task due in two days goes to the contact's owner, titled with the reason Voice QA found, such as Price. A Split path then tags the contact with that reason, so later campaigns can reach everyone who hesitated over price.",
+  "takeaways": [
+    "A hand-built recipe from New workflow; you will not find it under Templates.",
+    "Uses the reasons you list under Outcome, \"When it is not a success\", word for word.",
+    "Calls with no outcome are left alone thanks to the \"is not empty\" rule.",
+    "Tags turn the reasons into lists you can call back, email or filter later."
+  ],
+  "sections": [
+    {
+      "h2": "What happens to the calls that did not convert?",
+      "md": "In most sales teams, nothing in particular. The caller said *it is a bit expensive* or *I need to ask my wife*, the call ended politely, and the contact sank into the list. Voice QA already notices these calls: when a department has an Outcome, each scored call gets an answer, a yes or no on whether it was a success, and, when it was not, a reason picked from your own list. Reports group them under *Why calls were not …*.\n\nThis recipe takes each of those calls one by one and puts a next step on somebody's list. It works for clinics that did not book a treatment, dealerships that did not book a test drive, B2B teams that did not get a meeting, and moving companies that did not win the survey."
+    },
+    {
+      "h2": "The recipe in full",
+      "md": "The outcome question and reasons are an example; use the ones in your department.\n\n```text\nRecipe: a follow-up task for every call that did not succeed, tagged by reason\nBuild it from: Workflows → New workflow   (your own build, not a Templates card)\n\nNeeds in Voice QA → Departments → Sales → Scoring → Outcome:\n  \"Did they book an appointment?\"  Yes or No   (Yes counts as a success)\n  When it is not a success, reasons: Price · Needs to ask partner ·\n                                     Chose a competitor · No suitable date\n\nWHEN  On call evaluated\n      In these departments: Sales\n\n1. If / else  \"Ended without success?\"\n     If these rules are met   Match: all rules\n       Call › Outcome                is not empty\n       Call › Counted as a success   is no\n   ├─ Yes\n   │    Create task  \"Follow up the call\"\n   │      Task:   Follow up {{contact.name ?? the caller}}: {{call.outcomeReason ?? no reason recorded}}\n   │      Notes:  Call on {{call.recordedAt}} with {{call.agent.name}}.\n   │              {{evaluation.conclusion}}\n   │      Or a person from the run: Contact › Owner\n   │      Assign to: your sales lead     Due: In… 2 days from now\n   │      Type of task: Follow-up\n   │\n   │    Split path  \"Tag the reason\"\n   │      ├─ Price        when  Call › Why not is Price\n   │      │                     and Contact › Contact ID is not empty\n   │      │    Add or remove tags   Add tags: Price objection    On: The contact\n   │      ├─ Partner      when  Call › Why not is Needs to ask partner\n   │      │                     and Contact › Contact ID is not empty\n   │      │    Add or remove tags   Add tags: Deciding with partner\n   │      └─ Competitor   when  Call › Why not is Chose a competitor\n   │                            and Contact › Contact ID is not empty\n   │           Add or remove tags   Add tags: Went elsewhere\n   └─ No → nothing (successful calls, and calls with no outcome)\n```"
+    },
+    {
+      "h2": "Why two rules before the task?",
+      "md": "A yes-or-no rule asked of an empty value answers *no*. A call scored in a department that has no outcome, or before the outcome existed, has nothing in **Call › Outcome** and would otherwise count as a failure. **Outcome is not empty** removes those calls, and **Counted as a success is no** keeps only the real misses. Both are needed, under *Match: all rules*.\n\nThe outcome is read the way the call page and Reports read it, so the task and the report always agree about which calls were misses."
+    },
+    {
+      "h2": "How do the task and the tags help the team?",
+      "md": "The task title carries the reason, so a salesperson scanning the board sees *Follow up Dan Ortiz: Price* and knows which conversation to prepare. The notes add who took the call and when, plus the conclusion from the evaluation. It goes to the contact's owner when they have one and to your sales lead otherwise, due two days later: soon enough to be remembered, late enough to have something new to say.\n\nThe **Split path** below it takes the first path whose rule holds. Each path also asks for a contact, because a tag needs a record to sit on. A reason with no path, *No suitable date* in the example, simply gets the task and no tag. The tags then work like any other: filter contacts by *Price objection* before a promotion, or reach them in a scheduled workflow with **Find records**, *With any of these tags*."
+    },
+    {
+      "h2": "Trying it before it touches anyone",
+      "md": "In **Tests**, choose a scored call from the department where the outcome was a no. **Run test** lists the task it would create, for whom and when, and the tag it would add. Then press **Change values** and pick another reason, or set *Counted as a success* to yes, and run again: the first should change the tag, the second should end at the If / else. A test creates nothing. **Publish** and set the status to **Active** when each case reads right."
+    },
+    {
+      "h2": "Variations worth trying",
+      "md": "- **Price calls get an offer.** On the Price path, add **Send email** with *Write a new email* to {{contact.email}}, describing a payment plan, behind an If / else that checks the email is not empty.\n- **Partner calls get a date.** On the Partner path, set the task due in 5 days and the type to Call, since the decision is usually made over a weekend.\n- **Lost to a competitor.** On that path, add a comment on the contact quoting the conclusion, so marketing can read why people chose elsewhere."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Set the outcome and reasons",
+      "text": "In Voice QA → Departments → your department → Scoring → Outcome, write the question, mark which answer counts as a success, and list the reasons under When it is not a success.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the workflow",
+      "text": "Press New workflow, choose On call evaluated and pick the department under In these departments.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Filter the misses",
+      "text": "Add If / else with Match all rules: Call › Outcome is not empty and Call › Counted as a success is no."
+    },
+    {
+      "name": "Add the task",
+      "text": "Under Yes add Create task with the reason in the title, the contact's owner as the person from the run, a fallback teammate, Follow-up type and a two-day due date.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Tag by reason",
+      "text": "Add Split path with one path per reason, each with the rule Call › Why not is the reason and Contact ID is not empty, and an Add or remove tags step on each.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Test and turn on",
+      "text": "Run tests with different reasons, then Publish and set the status to Active."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Where do the reasons come from?",
+      "a": "From your department's Outcome settings. You list the reasons once; Voice QA picks one for each call that was not a success, and the same list appears in Reports and in this recipe's rules."
+    },
+    {
+      "q": "Does this overlap with the coaching template?",
+      "a": "They look at different things. Coaching after a low-scoring call reviews how the agent handled the call. This recipe follows up the customer, whatever the agent's score."
+    },
+    {
+      "q": "What if one call has no contact?",
+      "a": "It still gets the task, titled with \"the caller\" and the reason. The Split path's contact rule keeps the tag step from running without a record to tag."
+    },
+    {
+      "q": "Can a manager see how many calls failed on price each week?",
+      "a": "Yes, in Voice QA Reports under Why calls were not booked, or whatever your outcome is called. The tags give the same view in the CRM contact list."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/blog/call-center-qa-checklist/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/templates/workflow/deal-from-successful-call/",
+    "/crm/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-step-settings.png",
+    "media/screens/workflow-builder-canvas.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:198-231 (Call outcome, outcomeSuccess \"Counted as a success\", outcomeReason \"Why not\": empty on a success; choices from the department's outcome), :739-751",
+    "API apps/backoffice-api/src/modules/workflow/workflow-run-data.service.ts:223-262 (outcome judged by the department's outcome as it is now, the way the call page and Reports read it)",
+    "API apps/backoffice-api/src/modules/workflow/schema/compare.ts:43-46 (is no on an empty value reads true, hence the Outcome is not empty rule); API apps/backoffice-api/src/modules/workflow/schema/operators.ts:96-119 (optional values offer is empty / is not empty)",
+    "API apps/backoffice-api/src/modules/workflow/workflow-engine.service.ts:2064-2116 (Split path: first match; no match ends the lane); API apps/backoffice-api/src/modules/workflow/engine/handlers/add-tags.handler.ts:32-52 (no contact stops for review, hence the contact rule)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/create-task.handler.ts:101-136 (person from the run wins, picked teammate stands in)",
+    "FE locales/en/voiceqa-departments.json outcome.* (Counts as a success, When it is not a success reasons); FE locales/en/voiceqa-reports.json missed.* (Why calls were not <outcome>); screen voiceqa-not-booked.png",
+    "FE locales/en/workflows-elements.json triggers.callEvaluated.*, split.*, addTags.*, sendEmail.*; API apps/backoffice-api/src/modules/workflow/templates/coaching-after-low-scoring-call.template.ts (score < 60 or failed Greeting; reviews the agent)",
+    "Recipe built by hand from Workflows → New workflow; not one of the 12 templates in API apps/backoffice-api/src/modules/workflow/templates/index.ts (origin/main efc8eee2f)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json list.header.newWorkflow (New workflow), list.tabs (Yours / Templates); FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.palette.title (Add a step), canvas.insert.add, builder.publish.*; FE locales/en/workflows-builder-tools.json status.* (Draft / Active / Paused), more.settings (Description, time zone, steps per run)",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs on a real record, writes nothing, Change values, Save test, nothing sent or notified); API apps/backoffice-api/src/modules/workflow/engine/context.ts:266 (a test run does not wait), :718 (a test run lists an HTTP request and sends nothing)",
+    "FE locales/en/workflows-help.json sections.values.body.* (values inserted as {{ref}}, fallback {{ref ?? text}}, records followed three deep); API apps/backoffice-api/src/modules/workflow/engine/template.ts:5 ({{ref ?? fallback}})"
+  ],
+  "updated": "2026-12-10"
+}

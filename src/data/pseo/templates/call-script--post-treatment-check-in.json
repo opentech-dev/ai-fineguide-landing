@@ -1,0 +1,123 @@
+{
+  "set": "templates",
+  "slug": "call-script/post-treatment-check-in",
+  "lang": "en",
+  "title": "Post-Treatment Check-In Call Script for Physio Clinics",
+  "description": "An AI survey call two days after a first physio session: pain score, better or worse, home exercises, next booking, with red-flag and worse-pain routes.",
+  "h1": "Post-treatment check-in call script",
+  "target_phrase": "post-treatment check-in call script",
+  "answer": "This script runs a short AI survey call two to three days after a patient's first physiotherapy session, when they have not booked a follow-up. After consent, it asks four questions: pain from 0 to 10, better or worse, home exercises, and whether to book the next session. Anyone who feels worse gets a same-day physio callback; red-flag symptoms get the emergency number. It gives no clinical advice.",
+  "takeaways": [
+    "Survey campaign: consent first, then four questions whose answers are extracted into a report.",
+    "A \"Worse\" answer triggers a follow-up question and the promise of a same-day physio callback.",
+    "Red-flag wording sends the patient to emergency care and ends the questions.",
+    "Q4 turns the call into a rebooking request with the days and times that suit the patient."
+  ],
+  "sections": [
+    {
+      "h2": "The check-in campaign",
+      "md": "Copy the blocks into the campaign wizard as the steps show, and replace every [bracket].\n\n```text\nCAMPAIGN DETAILS\nName:           First-session check-in - week [number]\nCampaign type:  Survey (answers extracted per call into a report)\nDescription:    Patients two to three days after their first physiotherapy session who\n                have not booked a follow-up. Goal: hear how they are, catch anyone who\n                feels worse, and offer the next session.\n\nAI AGENT\nAssistant:      [your clinic's voice assistant]\nFirst message:  Hello {{firstName}}, this is the automated assistant from [Clinic name].\n                You saw {{physio}} on {{first_session}}, and I'm calling to see how you're getting on.\n\nConsent question (required first; a refusal ends the call):\n  \"Could I ask you four quick questions about how you've been since your session?\n   It takes about two minutes, and you can stop at any time.\"\n\nCustom script (rules around the questions):\n- Say you are the clinic's automated assistant in the first sentence.\n- Never give advice about pain, exercises, ice, heat, medicines or how long recovery takes.\n  Say the physiotherapist will go through that with them.\n- If they describe numbness or weakness in both legs, loss of feeling around the genitals\n  or bottom, bladder or bowel changes, a limb that looks out of shape, or skin that is\n  cold, blue or grey, tell them to call [emergency number] now. Ask nothing more.\n- If they say they feel worse, say a physiotherapist will call them back today, and give\n  the clinic number [number].\n- If they ask not to be called again, confirm it and end the call.\n- Close by thanking them and repeating the clinic number.\n\nSURVEY QUESTIONS (asked in order)\nQ1  Compared with before your session, how is your pain now, from 0 (no pain) to 10\n    (worst pain you can imagine)?\n    Answer type: A number on a scale (0 to 10)          Required: on\nQ2  Since the session, do you feel better, about the same, or worse?\n    Answer type: One of the options you write\n    Options: Better / About the same / Worse\n    Follow-up when they pick \"Worse\":\n      \"I'll ask a physiotherapist to call you today. What has changed since the session?\"\nQ3  Have you been able to do the home exercises your physio gave you?\n    Answer type: One of the options you write\n    Options: Yes, most days / Some days / Not yet / I wasn't given any\n    Follow-up when they pick \"Not yet\":\n      \"Was anything unclear or difficult about them?\"\nQ4  Would you like us to book your next session?\n    Answer type: They say yes or no                      Required: on\n    Follow-up when they answer \"Yes\":\n      \"Which days and times usually suit you?\"\n\nContact-field placeholders: {{firstName}} (contact), {{physio}} and {{first_session}}\n(custom contact fields). A contact missing one is still called: the placeholder is left\nblank and the assistant is told it does not have that detail.\n\nRETRY LOGIC\nMax retry attempts:  1\nRetry on:            No answer - retry after 240 min\n                     Busy      - retry after 15 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nSCHEDULE\nCalling hours:  Mon-Fri 11:00-13:00 and 17:30-19:30 (clinic time zone)\nMaximum parallel calls: 2\n```"
+    },
+    {
+      "h2": "Why call after the first session?",
+      "md": "The first few days after a first physiotherapy session decide whether a patient comes back. Some feel sore and wonder whether treatment made things worse. Some never started the home exercises because they forgot how one of them went. Some felt better and decided they were done, although the physio planned three more sessions. None of them ring the clinic; they simply do not book.\n\nA two-minute call catches all three groups. The answers arrive as data, not notes: an average pain score, the share who feel worse, how many have not started their exercises, and a list of patients who want the next session. The physio sees the \"Worse\" answers the same day; reception books the \"Yes\" answers from the report.\n\nIt works for musculoskeletal physio, sports injury clinics, chiropractors and osteopaths. Change the questions for post-operative rehab, where the surgeon's protocol sets what the physio asks about."
+    },
+    {
+      "h2": "How does the script stay away from clinical advice?",
+      "md": "Patients will ask the assistant things like \"is it normal to be this sore?\" or \"should I keep doing the exercises if it hurts?\". Those are clinical questions about one person, and the custom script tells the assistant to pass every one of them to the physiotherapist.\n\nThe red-flag line follows NHS guidance for England. The NHS back pain page tells people to call 999 or go to A&E if back pain comes with numbness or weakness in both legs, loss of feeling around the genitals or anus, or bladder or bowel changes; the sprains and strains page does the same when an injured part has changed shape, is numb or tingling, or the skin looks blue or grey or feels cold, and sends people to NHS 111 when pain gets worse or they cannot put weight on it (NHS, read 10 December 2026). The script gives emergencies the emergency number and turns every other \"worse\" answer into a same-day physiotherapist call. Have your clinical lead check the wording and put in your own country's numbers."
+    },
+    {
+      "h2": "Which calling rules should you check?",
+      "md": "Rules for automated calls differ between countries and between kinds of call. A check-in about a patient's own treatment is usually treated differently from a marketing call, but how depends on where you are. One US example: in the FCC's rule at 47 CFR 64.1200(a)(2), the prior express written consent required for autodialled or prerecorded telemarketing calls to mobile numbers does not apply to a call that delivers a \"health care\" message made by or on behalf of a covered entity as the HIPAA Privacy Rule defines it (govinfo.gov, 2025 edition, read 10 December 2026). Whether your clinic is such an entity, and whether a given call is a health care message, is a question for your adviser.\n\nWhatever the country, the script names the clinic and the automated assistant first, asks consent before any question, and stops for good when the patient asks. Q4 offers the next session only because the patient's own physio planned it; do not add offers for other services to this campaign."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Timing**: two to three days after the first session suits most clinics. For post-operative patients, call the day after their first rehab session instead.\n- **Fields**: {{firstName}} comes from the contact; {{physio}} and {{first_session}} must exist as custom contact fields. Import them with the segment from your booking system each week.\n- **Segment**: include only patients with no follow-up booked. A patient who already booked should not get a call asking whether they want to book.\n- **Required questions**: Q1 and Q4 are required. Leave Q2 and Q3 optional so a patient short on time still gives the two answers that matter most.\n- **Retries**: one retry is enough for a courtesy call. Set **Max retry attempts** to 0 if you also send a message.\n- **Discharge check-in**: copy the campaign for patients discharged a month ago, replacing Q4 with \"Has the problem come back?\" (They say yes or no)."
+    },
+    {
+      "h2": "How do you use the results?",
+      "md": "The survey report shows each question's answers across the campaign: the average pain score from Q1, the share of Better, About the same and Worse from Q2, the exercise answers from Q3, and the yes percentage for Q4. The outcome breakdown counts Completed, No answer, Busy, Rejected, Not interested, Failed and Skipped. Export the report and give reception the Q4 \"Yes\" list with the times each patient gave. Give the physios the Q2 \"Worse\" list; their calls back are worth scoring in Voice QA like any other clinical call."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start a survey campaign",
+      "text": "Telephony → Call Campaigns → New campaign. Name it, describe the goal, and choose Campaign type: Survey."
+    },
+    {
+      "name": "Set the voice assistant and first message",
+      "text": "In AI agent, pick the clinic's voice assistant, paste the First message, and paste the custom script rules. Insert {{physio}} and {{first_session}} with Insert a contact field."
+    },
+    {
+      "name": "Write the consent and four questions",
+      "text": "In Survey questions, paste the consent wording first, then add Q1 to Q4 with their answer types, options, Required switches and follow-ups.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    },
+    {
+      "name": "Add this week's patients",
+      "text": "In Segments, import a CSV or XLSX of patients seen for a first session two to three days ago with no follow-up booked, with physio and first_session columns.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Retries, channel, schedule, launch",
+      "text": "In Retry logic, set Max retry attempts to 1 and tick all three Do not retry on reasons. Choose the outbound channel and Maximum parallel calls 2, save, set calling hours on the campaign page, place two test calls, then Launch.",
+      "screen": "media/screens/campaign-report-full.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does the assistant say if a patient asks whether their soreness is normal?",
+      "a": "It does not answer the clinical question. It says the physiotherapist will talk it through, and a \"Worse\" answer leads to a same-day physio callback."
+    },
+    {
+      "q": "Why a survey campaign rather than an outreach call?",
+      "a": "A survey asks for consent first and extracts each answer into a report, so the clinic gets an average pain score and ready lists of patients to call or book instead of call notes."
+    },
+    {
+      "q": "Can the check-in book the next session itself?",
+      "a": "It asks whether the patient wants one and which days and times suit them. Reception books the slot from the exported report."
+    },
+    {
+      "q": "What if the patient's physio field is empty?",
+      "a": "The call still goes out. The assistant is told it does not have that detail and speaks about \"your session\" without naming anyone."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/industries/physiotherapy-clinics/ai-receptionist/",
+    "/industries/physiotherapy-clinics/website-chatbot/",
+    "/templates/assistant-starter/physiotherapy-clinic/",
+    "/templates/call-script/patient-satisfaction-survey/",
+    "/blog/ai-outbound-call-campaigns/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.nhs.uk/conditions/back-pain/",
+      "title": "Back pain - NHS",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "title": "Sprains and strains - NHS",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title47-vol3/xml/CFR-2025-title47-vol3-sec64-1200.xml",
+      "title": "47 CFR 64.1200 Delivery restrictions (2025 edition) - govinfo.gov",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-outcome-chart.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.survey: Ask a set of questions; answers are extracted per call into a report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.firstMessage.*, step2.intro.*, step2.script.* (Custom script for non-promotion types), Insert a contact field",
+    "FE locales/en/telephony-campaigns-wizard.json editor.consent.*: consent required first, a refusal ends the call; editor.types.*: A number on a scale, They say yes or no, One of the options you write, Whatever they say; Required; editor.followUp.* (Ask it when they pick / answer)",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts: built-in merge fields and custom contact fields; unknownFieldsNote (c23ff988b): missing field still called, assistant told it lacks the detail",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts, Retry on, Do not retry on (declined, finished, asked not to be contacted again)",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*, step6.*: segments with CSV/XLSX import, Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json: schedule calling hours per weekday, test calls, outcome breakdown, survey answers per question, Export"
+  ],
+  "updated": "2026-12-10"
+}

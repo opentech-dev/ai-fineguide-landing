@@ -1,0 +1,163 @@
+{
+  "set": "industries",
+  "slug": "grocery-delivery/whatsapp-assistant",
+  "lang": "en",
+  "title": "WhatsApp Assistant for Grocery Delivery: Slots, Substitutes",
+  "description": "A WhatsApp assistant for grocery delivery: slot and cut-off questions, order checks, substitution notices by template, and missing items handed to staff.",
+  "h1": "WhatsApp assistant for grocery delivery",
+  "target_phrase": "whatsapp assistant for grocery delivery",
+  "answer": "A WhatsApp assistant for a grocery delivery service answers the messages that arrive between ordering and the doorstep: which slots are left, whether an item can still be added, what was substituted, when the van comes. It checks orders and slots in your own system through an assistant action, sends substitution notices as approved WhatsApp templates, and hands missing items, refunds and spoiled chilled goods to your care team.",
+  "takeaways": [
+    "Customers keep writing to the number they already have; the WhatsApp Business app keeps working on your phone.",
+    "Slot and order checks run in your own system through an assistant action, during the chat.",
+    "A workflow posts substitutions from the picking system and sends them as a WhatsApp template before the van leaves.",
+    "Missing items, refunds, warm chilled goods and age-check problems go to a person with a handover message.",
+    "Allergen questions about a substitute are answered from the product information you load, then passed to staff."
+  ],
+  "sections": [
+    {
+      "h2": "What do grocery delivery customers ask on WhatsApp?",
+      "md": "A grocery order lives for a day or two: it is placed, edited until cut-off, picked, substituted, loaded and delivered in a one- or two-hour slot. Every one of those stages produces a WhatsApp message, and most arrive at the same two peaks: the evening before, when people finish their basket, and the hour before the slot.\n\n- \"Is there still a slot tomorrow between 18:00 and 20:00 for postcode [area]?\"\n- \"I forgot milk. Can I add it to order [number]?\"\n- \"What time is the cut-off for changing tomorrow's order?\"\n- \"You replaced my oat milk with soya. My son can't have soya.\"\n- \"The driver is 40 minutes late. Is he still coming?\"\n- \"Two bags were missing: no eggs, no chicken.\"\n- \"The ice cream arrived soft and the fish was warm.\"\n- \"Is there a minimum order for free delivery?\"\n- \"The driver took the wine back because I didn't have ID. Do I get a refund?\"\n- \"Can you leave the bags in the porch if I'm not in?\"\n- \"Do you take the plastic bags back?\"\n- \"Can I pay with a meal voucher card?\"\n- \"Can I book the same slot every Friday?\"\n\nRoughly half of these have a fixed answer: cut-off times, minimum order, delivery area, bag returns, payment methods. A quarter need a look at the order or the slot calendar. The rest (missing items, spoiled chilled goods, refunds, a rejected age check) need a person who can open the order and move money."
+    },
+    {
+      "h2": "How does the assistant check slots and orders on WhatsApp?",
+      "md": "Connect the number in **Assistants → (your assistant) → Advanced → Connect Apps → WhatsApp**. A grocery shop that started with one phone in the office usually runs the **WhatsApp Business app**; the assistant answers on that number and the app keeps working on the phone, so the duty manager can still reply from it. When connecting, bring in the **chats from the last six months**, so regular customers' past questions are there from the first day.\n\nFacts that do not change by the hour go in **Learning Context**: your delivery area as a CSV of postcodes under **Documents**, the help pages of your shop under **Websites**, and short fixed replies under **Questions and answers**.\n\nLive questions need your own system. Under **Actions**, add one action per question your shop's platform can answer through its API, built **From a cURL command** or with **Connect n8n**:\n\n- *Free slots*: inputs postcode and date; returns the slots still open. Its \"When to use it\" line: \"Checks open delivery slots when a customer asks for a date or a time window.\"\n- *Order status*: inputs order number and the phone number on the order; returns the stage (being edited, picked, out for delivery) and the slot.\n- *Can the order still change*: returns the cut-off time for that order.\n\nKeep API keys as `{{secrets.name}}` and use **Test** on each action with a real order before turning it on. In **Custom instructions** on **Assistant Persona**, add: \"Before giving any order details, ask for the order number and check that the customer's WhatsApp number matches the phone on the order. Never promise a refund or a redelivery: hand those to the team.\""
+    },
+    {
+      "h2": "What should it say about substitutions and allergens?",
+      "md": "Substitutions are the most sensitive message a grocer sends, because a replacement product can carry different allergens from the one ordered. Oat milk swapped for soya milk, a gluten-free loaf swapped for a standard one, a nut-free cereal bar swapped for one that is not.\n\nThe UK Food Standards Agency's technical guidance on allergen labelling says that when prepacked food is sold at a distance, for example through a website, the same level of allergen information has to be available as in a shop, before the purchase is concluded and at the moment of delivery, and that a phone line giving allergen information must not cost extra (paragraph 72; Food Standards Agency technical guidance on GOV.UK, read 10 December 2026). Check what applies in your country; the EU rules this guidance grew from use the same two moments.\n\nSet the assistant up so it supports that, never replaces it:\n\n- Upload a product information export with each product's allergens under **Documents** and replace it when your range changes.\n- In **Custom instructions**: \"When a customer asks about a product's allergens, quote the allergens our product information lists for it and tell them to check the label on the pack at delivery. Never say a product is safe or suitable. If the customer mentions an allergy or intolerance in connection with a substitute, hand the chat over.\"\n- Give customers a way out: the substitution notice (below) says they can refuse any substitute at the door."
+    },
+    {
+      "h2": "Which messages go to the care team?",
+      "md": "On **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**:\n\n> Hand over when a customer reports missing, damaged or wrong items; chilled or frozen food that arrived warm or soft; a substitute they cannot eat because of an allergy or intolerance; alcohol or other age-restricted items taken back at the door; a charge they do not recognise or a refund that has not arrived; a driver problem; or when they are upset.\n\nIn the UK, GOV.UK's page on alcohol and young people lists selling alcohol to someone under 18 as against the law (read 10 December 2026), so many grocers ask for ID at the door and take the bottles back when nobody can show it. The assistant can explain your own policy from your Q&A; what happens to the money is a person's job.\n\nWrite the **Message when handing over to a person**, sent once on WhatsApp: \"Thanks, I've passed this to our customer care team with your order number. Please keep any items you're unhappy with until we reply; we answer within [1 hour] between [8:00 and 21:00].\" The chat waits in **Messages → Conversations**; the agent who answers sees the whole thread and replies to the same WhatsApp chat. Use **Messages → Settings → Canned Responses** for the replies your team writes many times a day, such as the refund wording for a missing item.\n\nFor messages that arrive overnight, set **Features → Chat hours** to **Only during set hours** and write the **Message outside working hours**: \"Our care team is back at [8:00]. I can still check slots, cut-off times and your order's status now.\""
+    },
+    {
+      "h2": "Which questions and answers should a grocer load?",
+      "md": "Add these under **Learning Context → Questions and answers**. Keep each one to a single fact; customers read them on a phone between other things. Replace everything in [brackets].\n\n1. **Q:** When is the cut-off for changing my order? **A:** You can add, remove or change items until [22:00 the evening before] your slot. After that the order is being picked.\n2. **Q:** Is there a minimum order? **A:** The minimum basket is [amount]. Delivery is free above [amount].\n3. **Q:** Do you deliver to my area? **A:** Send me your postcode and I'll check it against our delivery area.\n4. **Q:** Can I refuse a substitute? **A:** Yes. Hand it back to the driver at the door and it comes off your bill. Substitutes are listed in the message we send before delivery.\n5. **Q:** Can the driver leave my shopping outside? **A:** [Only ambient items, and only if you ticked \"safe place\" when ordering. Chilled, frozen and age-restricted items are never left unattended.]\n6. **Q:** Why do you ask for ID with alcohol? **A:** We do not sell alcohol to anyone under 18. Our drivers ask for photo ID from anyone who looks under [25]. Without it the alcohol goes back to the store and comes off your bill.\n7. **Q:** Do you take bags back? **A:** [Hand your bags to the driver at your next delivery; we reuse or recycle them.]\n8. **Q:** Can I book the same slot every week? **A:** [Yes, with a delivery pass you can reserve a weekly slot. Set it up under My account → Regular slot.]\n9. **Q:** Which payment methods do you take? **A:** [Bank cards, Apple Pay, Google Pay and [meal voucher cards]. Cash is not accepted at the door.]\n\nA full persona and answer set for a food business is in the [restaurant assistant starter](/templates/assistant-starter/restaurant/); for the scorecard your care team's calls can use, see the [grocery delivery support scorecard](/templates/voice-qa-scorecard/grocery-delivery-support/)."
+    },
+    {
+      "h2": "Which workflow sends substitution notices before the van leaves?",
+      "md": "Telling a customer about substitutions before the doorstep cuts refusals, complaints and wasted stock. Most picking systems can call a web address when an order is picked. Build the workflow in **Workflows → Yours → New workflow**:\n\n- **On a post to this workflow**, with **What the post carries**: order_number (Text, Required), phone (Text, Required), substitutions (Text), missing (Text), slot (Text).\n- → **If / else**: substitutions is not empty, or missing is not empty.\n  - Yes → **Find contact** (Look up by: Phone, the posted phone) → **Send WhatsApp template** (From: the assistant with WhatsApp connected; Template: your approved \"order_changes\" template with order number, substitutions, missing items and slot; To: the posted phone with its country code).\n  - No → nothing is sent.\n\nThe template ends with: \"You can refuse any substitute at the door. Reply here with questions.\" A reply comes back to the assistant, and your handoff reasons route allergy concerns to a person.\n\nPoint the picking system at the workflow's own address, then open **Tests** with yesterday's real data: a test runs every step without sending or writing anything. Watch two things for the first fortnight: the WhatsApp card's quality rating, which falls when customers block messages, and the daily limit it shows for how many customers you can start a conversation with in 24 hours, which matters on busy days."
+    },
+    {
+      "h2": "How should drivers' doorstep calls be scored?",
+      "md": "Drivers phone customers when a gate code fails, a flat number is missing or nobody answers the door. Those calls decide whether chilled goods are handed over or go back to the depot. If drivers use company Android phones, the **Android recorder** call source sends their calls to **Voice QA**.\n\nIn **Voice QA → Departments**, add a \"Delivery drivers\" department with **Weighted Scoring**. Under **Scoring → Rules**, create a category \"Doorstep calls\" with \"What it covers\": \"A driver calls a customer about finding the address, access or a missed delivery\", scored **Only on calls it applies to**, with the rules in the table set to **Outgoing**. Add an **Outcome** \"Delivered on this visit\" (Yes or No; Yes counts as a success) with reasons for when it is not a success: \"Customer not home\", \"Address not found\", \"Refused items\", \"Age check failed\". **Reports → Progress** then shows which reason sends most vans back."
+    },
+    {
+      "h2": "Which numbers show the assistant is working?",
+      "md": "- **Questions answered without a person**: intents on the assistant's **Analytics** page (slots, cut-off, order status) against the chats handed over in **Messages → Conversations**.\n- **Substitution notices sent**: the workflow's **Runs** tab, one run per picked order with changes.\n- **Refusals at the door**: your own refund data, compared before and after the notices started.\n- **Care team speed**: how long handed-over chats wait in **Messages**; set **When a customer waits for a reply** on Human Handoff to match your promise.\n- **Number health**: the quality rating on the WhatsApp card.\n- **Driver calls**: the \"Delivered on this visit\" outcome and its reasons in **Voice QA → Reports**."
+    },
+    {
+      "h2": "What does a delivery day look like? An example",
+      "md": "An illustration, not data from a real grocer. A regional grocery delivery service with one depot and eight vans, a Thursday:\n\n- **21:00–22:00 Wednesday**: 31 messages before cut-off. The assistant checks 12 free-slot requests through the slot action, confirms the cut-off to 9 customers and tells 4 that they can add items in their account until 22:00.\n- **06:30–09:00**: the picking system posts 140 picked orders; 37 have substitutions or missing items and get the WhatsApp template. Six customers reply. Four just say thanks; the assistant answers two questions about a substitute's allergens from the product information, tells each customer to check the pack, and hands both chats to the care team.\n- **11:40**: a customer writes that the frozen peas and ice cream arrived soft. The assistant hands the chat over; the handover message asks her to keep the items. An agent refunds both from **Messages** and tags the contact.\n- **17:20**: a driver cannot find a new-build address and calls the customer; Voice QA scores the call and records Delivered on this visit: Yes.\n- **19:00**: one customer asks why the wine was taken back. The assistant explains the ID policy and passes the refund question to the team."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for drivers' doorstep calls to customers (scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Says who is calling and why",
+        "Driver gives the shop's name and says they are outside or nearby with the order",
+        "10"
+      ],
+      [
+        "Confirms the order",
+        "Driver checks the customer's name or order number before discussing the delivery",
+        "10"
+      ],
+      [
+        "Describes where they are",
+        "Driver says exactly where the van is (street, entrance, landmark) instead of only \"I'm here\"",
+        "15"
+      ],
+      [
+        "Asks a clear question",
+        "Driver asks one specific thing: the gate code, the flat number, which door",
+        "20"
+      ],
+      [
+        "Protects chilled goods",
+        "When the customer is not home, driver does not offer to leave chilled, frozen or age-restricted items",
+        "20"
+      ],
+      [
+        "Agrees the next step",
+        "Call ends with a clear plan: wait five minutes, a neighbour, or rebooking through customer care",
+        "15"
+      ],
+      [
+        "Stays polite",
+        "No blame or raised voice, even after a long search",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the assistant tell a customer which slots are left?",
+      "a": "Yes, when your shop's platform has an API. An assistant action checks open slots for a postcode and a date during the WhatsApp chat and replies with what is free."
+    },
+    {
+      "q": "Can customers still add items on WhatsApp?",
+      "a": "The assistant tells them the cut-off for their order and how to change it in their account. If you want changes made from the chat, build an action that adds an item through your platform's API, or hand those chats to the team."
+    },
+    {
+      "q": "How do customers hear about substitutions before delivery?",
+      "a": "Your picking system posts each picked order to a workflow, which sends an approved WhatsApp template listing the substitutes and missing items. Replies come back to the assistant."
+    },
+    {
+      "q": "Will the assistant refund missing items?",
+      "a": "No. Missing, damaged or warm items are handed to your care team, who see the whole chat in Messages and answer in the same WhatsApp thread."
+    },
+    {
+      "q": "Do we need a new number for this?",
+      "a": "No. The assistant can answer on your WhatsApp Business app number, and the app keeps working on your phone."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/industries/ecommerce/whatsapp-assistant/",
+    "/integrations/whatsapp-business-app/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/templates/voice-qa-scorecard/grocery-delivery-support/",
+    "/industries/grocery-delivery/call-scoring/",
+    "/blog/human-handoff-ai-to-live-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+      "title": "Food allergen labelling and information requirements technical guidance - Food Standards Agency (GOV.UK)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.gov.uk/alcohol-young-people-law",
+      "title": "Alcohol and young people - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-connect-apps.png",
+    "media/screens/assistant-actions.png",
+    "media/screens/workflow-step-settings.png"
+  ],
+  "facts_from_code": [
+    "FE modules/agents/apps/types.ts: Advanced -> Connect Apps, WhatsApp card",
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp: answers on the WhatsApp Business app number, app keeps working on the phone; whatsapp.sync.*: chats from the last six months; whatsapp.chips.qualityMedium/limitTitle: quality rating, customers a day you can start a conversation with in 24 hours",
+    "FE locales/en/agents-context.json: Documents (CSV), Websites, Questions and answers",
+    "FE modules/agents/actions/ActionsPage.tsx; FE locales/en/agents-actions.json: From a cURL command, Connect n8n, When to use it, {{secrets.name}}, Test; BRIEF 0: actions confirmed for chat channels",
+    "FE locales/en/agents.json persona.*: Custom instructions on Assistant Persona",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person (sent once on WhatsApp), chat waits in Messages, When a customer waits for a reply",
+    "FE locales/en/messages-settings.json tabs.*: Canned Responses; FEAT: reply goes to the original channel",
+    "FE locales/en/agents-features.json hours.*: Only during set hours, Message outside working hours (WhatsApp, once each time you are closed)",
+    "FE locales/en/workflows-elements.json: On a post to this workflow (What the post carries: Text, Required), If / else, Find contact (Look up by Phone), Send WhatsApp template (From, Template, To with country code); workflows-list Runs tab; API templates stickyNotes: Tests run without writing anything",
+    "BRIEF 0: Voice QA call source Android recorder",
+    "FE locales/en/voiceqa-departments.json rules.*, category.* (What it covers, Only on calls it applies to), outcome.* (Yes or No, Counts as a success, When it is not a success); voiceqa.json add.form.scoringType Weighted Scoring; voiceqa-reports.json missed.*",
+    "FEAT; screen assistant-analytics.png: Analytics intents"
+  ],
+  "updated": "2026-12-10"
+}

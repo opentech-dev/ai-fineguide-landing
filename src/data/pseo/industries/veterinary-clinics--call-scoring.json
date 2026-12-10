@@ -1,0 +1,149 @@
+{
+  "set": "industries",
+  "slug": "veterinary-clinics/call-scoring",
+  "lang": "en",
+  "title": "Call Scoring for Veterinary Clinics: Estimates and Results",
+  "description": "Score the calls vets and nurses make to owners: treatment estimates, test results and discharge advice, with an outcome that shows why owners decline.",
+  "h1": "Call scoring for veterinary clinics",
+  "target_phrase": "call scoring for veterinary clinics",
+  "answer": "Call scoring for a veterinary clinic means every recorded call is transcribed and scored out of 100 against your own rules. The calls that matter most are the ones vets and nurses make: treatment estimates, test results, discharge instructions. Voice QA scores them per department, records whether the owner went ahead and why not, and lists the calls a clinical lead should hear today.",
+  "takeaways": [
+    "Run two departments: reception for incoming calls, clinical callbacks for vets and nurses phoning owners.",
+    "Estimate calls are scored on cost range, options, and the owner's decision being their own.",
+    "An outcome with reasons (\"Cost\", \"Wants a second opinion\") shows why treatment plans stall.",
+    "Vets who ring owners from a mobile can feed calls in through the Android recorder.",
+    "A workflow turns every plan declined for cost into a task for the practice manager."
+  ],
+  "sections": [
+    {
+      "h2": "Which calls in a vet practice are worth scoring?",
+      "md": "A front desk takes most of the calls, but the calls with the most at stake are made by clinicians. A vet ringing after an X-ray to explain that the dog needs surgery, a nurse reading out blood results, a vet discussing whether an old cat should have a dental under anaesthetic: these calls decide what treatment an animal gets and what the owner pays. Nobody listens to them today unless there is a complaint.\n\nSplit the work into two Voice QA departments, each with its own rules:\n\n- **Reception**: incoming bookings, prescription orders, emergencies. Use the ready-made [veterinary reception call scorecard](/templates/voice-qa-scorecard/veterinary-reception-calls/).\n- **Clinical callbacks**: calls from vets and nurses to owners. This page builds that department.\n\nInside the clinical department, three call types repeat: **estimate and consent calls** (a recommended procedure and its cost), **results calls** (lab work, imaging, histology), and **discharge and post-op calls** (how the animal did, what to watch, when to come back). Each gets its own category scored **Only on calls it applies to**, so a two-minute results call is not marked down for skipping the cost conversation."
+    },
+    {
+      "h2": "What should an estimate call get right?",
+      "md": "An owner hearing that their pet needs surgery is worried and usually unprepared for the cost. A good call explains the problem in plain words, gives the recommended option and any reasonable alternatives, gives a cost range and what could change it, and leaves the decision with the owner, with time to think if they need it.\n\nRules on this are tightening in the UK. The Competition and Markets Authority's guidance after its vets market investigation says that, from the working day after 22 September 2027, practices must give a written estimate before the owner decides whether to proceed when a treatment pathway is reasonably likely to cost 500 pounds or more including VAT, with exceptions when a delay would harm the pet's welfare or the owner says they do not want one. The same guidance says that, from the working day after 22 March 2027, a booking confirmation for a consultation must state its price and link to the practice's published price list (CMA, read 10 December 2026). Practices elsewhere should check their own regulator; the habit of stating costs early on the phone is worth scoring anywhere.\n\nThe rules in the table turn that into something the AI can judge from a transcript. \"Says a written estimate follows\" is phrased so it passes whether the estimate is emailed, handed over or sent through your practice system."
+    },
+    {
+      "h2": "How do you set up the clinical callbacks department?",
+      "md": "1. **Voice QA → Departments → Add Department**: Department Name \"Clinical callbacks\", Scoring Type **Weighted Scoring**.\n2. Under **Scoring → Rules**, keep **General** short: identifies themselves and the practice, confirms the owner and the pet, checks the owner understood, and agrees a next step. These are scored on every call.\n3. Add three categories, each set to **Only on calls it applies to**: \"Estimate and consent\", \"Results\", \"Discharge and post-op\". In each \"What it covers\", describe the call in one sentence; the AI reads it to decide whether the category applies.\n4. Under **Outcome**, turn on **Count an outcome on each call**: name \"Owner decided\", What to ask of each call \"Did the owner decide on the recommended treatment on this call?\", **One of a few choices**: Agreed the plan, Agreed part of it, Declined, Will call back, Not applicable. Tick the first two as **Counts as a success**. Under **When it is not a success**, add the reasons: Cost, Wants a second opinion, Insurance unclear, Pet's age or condition, Needs to talk to family.\n5. Under **Call data**, add four details: `species` (One of a list: Dog, Cat, Rabbit, Other), `estimate_range_given` (Yes or no), `insured` (Yes or no), `procedure` (Text: the treatment discussed).\n6. Under **Needs attention**, add a tab \"Declined for cost\" (outcome reason Cost), with the **What to do** line \"Practice manager calls with staged or payment options\", and a tab \"Estimate rule failed\" (the cost rule scored 0).\n7. Under **Processing**, turn on **Transcribe new calls** and **Score new calls**, and pick the **Report language** your clinical director reads."
+    },
+    {
+      "h2": "Where do the calls come from?",
+      "md": "Vets often call owners from a mobile between consultations, not from the desk phone. Three call sources cover that:\n\n- **Android recorder**: the app on the vet's or nurse's Android phone records calls made on that phone and uploads them, with nothing to configure.\n- **Custom integration**: any phone system with an HTTP API can send its recordings.\n- **Manual upload** under **Calls**, for a handful of calls while you trial the rules.\n\nUnder **Settings → Excluded numbers**, list the laboratory, the referral hospital and the wholesaler, so those calls are never scored. Add each vet and nurse under **Staff** so their scores and coaching reviews are kept apart."
+    },
+    {
+      "h2": "What should the results and discharge categories check?",
+      "md": "**Results calls.** The owner hears whether the result is normal, what it means in plain words, and what happens next (a recheck date, a change of plan, a referral). Rules: \"States the result before the explanation\", \"Explains in plain words, no unexplained terms\", \"Gives the next step with a date\". A results call should never end with \"we'll be in touch\" and no date.\n\n**Discharge and post-op calls.** The nurse confirms how the animal did, what the owner should watch for, the medicines as already prescribed by the vet, the recheck appointment, and who to ring out of hours. Rules: \"Repeats the prescribed medicine schedule exactly as written\", \"Lists the warning signs the vet wrote down\", \"Gives the out-of-hours number\". The wording matters: the rule checks that the nurse reads what the vet prescribed, not that the nurse gives new advice."
+    },
+    {
+      "h2": "Which workflow acts on plans declined for cost?",
+      "md": "Cost is the most common reason a recommended treatment does not happen, and many owners would go ahead with a staged plan or a payment option. In **Workflows → Yours → New workflow**:\n\n- Trigger **On call evaluated**, with **In these departments**: Clinical callbacks.\n- **If / else**: the call's outcome **Why not** is \"Cost\".\n- Yes: **Create task** \"Discuss options with the owner\", **Assign to** the practice manager, **Due** in 1 day, **Link to contact** the owner, with the evaluation's conclusion in **Notes**.\n- Then **Notify** the vet who made the call, so the clinical and the money conversation stay joined.\n\nFor coaching, start from **Coaching after a low-scoring call** (Workflows → Templates → Use this template): change its \"Greeting\" rule to \"Gives a cost range\" and keep the threshold of 60, or set your own."
+    },
+    {
+      "h2": "Which numbers does a clinical director watch?",
+      "md": "- **Owner decided rate** by vet and over time: **Voice QA → Reports → Progress**, with **Why calls were not \"Owner decided\"** for the reasons.\n- **Weakest rules** per category: **Reports → Rules**. If \"Gives a cost range\" is weakest across the team, the fix is a price sheet, not one person's coaching.\n- **Staff scoring under 60** on the **Staff** list.\n- **Declined for cost** tab in **Needs attention** each morning.\n- **Estimate range given**: the share of estimate calls where the call data reads Yes."
+    },
+    {
+      "h2": "An example week in a mixed practice",
+      "md": "An illustration, not data from a real clinic. A practice with five vets and four nurses records 140 clinical callback calls in a week:\n\n- 38 are estimate calls. 29 end with the plan agreed or partly agreed. Of the 9 declined, 5 give cost as the reason; the workflow creates 5 tasks and the practice manager books 3 of those owners in for a staged plan.\n- 61 are results calls. Reports show \"Gives the next step with a date\" failing on a third of them; most are from one vet who ends calls with \"we'll keep an eye on it\". The clinical director reviews two calls with her and writes a coaching review under **Well done** and **To improve**.\n- 41 are discharge calls. One nurse lists warning signs that were not in the vet's notes; the call lands in Needs attention and is reviewed the same day."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for estimate and consent calls (category scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Explains the problem in plain words",
+        "Says what was found and why treatment is recommended, without unexplained medical terms",
+        "15"
+      ],
+      [
+        "Offers options",
+        "Gives the recommended plan and at least one alternative, including doing less where reasonable",
+        "15"
+      ],
+      [
+        "Gives a cost range",
+        "States a cost range for the recommended plan and what could raise it",
+        "25"
+      ],
+      [
+        "Says a written estimate follows",
+        "Tells the owner they will receive the estimate in writing before deciding",
+        "15"
+      ],
+      [
+        "Checks insurance",
+        "Asks whether the pet is insured and explains who contacts the insurer",
+        "10"
+      ],
+      [
+        "Leaves the decision with the owner",
+        "Offers time to think, no pressure or guilt about cost",
+        "15"
+      ],
+      [
+        "Confirms the next step",
+        "States the booking date, fasting or drop-off instructions as written, or when the vet will call again",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Is it fair to score vets on phone calls?",
+      "a": "Score what the practice already expects of every clinician: plain words, a cost range, a clear next step. Rules that do not apply to a call are left out of its score, so a short results call is judged only on the results rules and General."
+    },
+    {
+      "q": "Does the AI judge the clinical decision?",
+      "a": "No. The rules check how the call was handled: whether options and costs were explained and a next step agreed. The treatment itself stays the vet's decision."
+    },
+    {
+      "q": "Our vets call owners from their own mobiles. Can those calls be scored?",
+      "a": "Yes. The Android recorder app records calls made on the phone and uploads them to Voice QA. Set it up once per phone."
+    },
+    {
+      "q": "Can reports be written in another language than the calls?",
+      "a": "Yes. Set the Report language under Processing; reports can be written in 30 languages whatever language the call was in."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/veterinary-reception-calls/",
+    "/industries/veterinary-clinics/ai-receptionist/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/industries/clinics/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/guidance/what-veterinary-businesses-and-vets-need-to-do-following-the-cmas-final-vets-report",
+      "title": "What veterinary businesses and vets need to do following the CMA's final vets report - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-staff-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.*: Add Department, Department Name, Scoring Type Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*: General applies to every call; category.*: What it covers, Only on calls it applies to, not applying left out of the score",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success reasons",
+    "FE locales/en/voiceqa-departments.json callData.*: Text, Yes or no, One of a list",
+    "FE locales/en/voiceqa-departments.json attention.*: tabs by outcome reason or a rule's points, What to do line per reason",
+    "FE locales/en/voiceqa-departments.json processing.*: Transcribe new calls, Score new calls, Report language; excluded.*: Excluded numbers never scored",
+    "BRIEF section 0 / FE locales/en/voiceqa-integration.json: call sources Android recorder, Custom integration (HTTP API), manual upload",
+    "FE locales/en/workflows-elements.json triggers.callEvaluated.*; filters In these departments; condition.*, createTask.* (Assign to, Due, Link to contact, Notes), notify.*",
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts callRecord: outcome, outcomeReason (\"Why not\"), contact readable by a workflow",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score under 60 or failed \"Greeting\", change rule and threshold",
+    "FE locales/en/voiceqa-reports.json: Progress, Why calls were not ..., Rules strongest/weakest; Staff scoring under 60; voiceqa.json review.* Well done / To improve",
+    "FEAT: reports in 30 languages"
+  ],
+  "updated": "2026-12-10"
+}

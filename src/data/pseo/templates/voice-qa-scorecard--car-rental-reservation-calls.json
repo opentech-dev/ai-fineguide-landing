@@ -1,0 +1,112 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/car-rental-reservation-calls",
+  "lang": "en",
+  "title": "Car Rental Reservation Call Scorecard (Voice QA Template)",
+  "description": "A weighted Voice QA scorecard for car rental reservation calls: driver checks, car group, what the price includes, deposit and card, fuel, recap.",
+  "h1": "Car rental reservation call scorecard",
+  "target_phrase": "car rental reservation call scorecard",
+  "answer": "This scorecard scores calls to a car rental reservations desk out of 100. General rules check the trip details before the price, driver age and licence, car group rather than model, what the price includes, the deposit and card rules, the fuel policy and a full recap. Cover, extras and special trips have rules scored only when they come up.",
+  "takeaways": [
+    "The deposit and card rule carries 15 points: it is the surprise that most often spoils a pickup.",
+    "What the price includes is scored on every call, with the charges that are not included.",
+    "Cover questions are scored on explaining the terms, never on promising a case is covered.",
+    "A Reservation made outcome with reasons shows how many callers you lose on deposits and cards.",
+    "Cross-border and one-way trips get their own rules for fees and documents."
+  ],
+  "sections": [
+    {
+      "h2": "The car rental reservation call scorecard",
+      "md": "Copy it into Voice QA as the steps describe. General carries 70 points; the two categories carry 15 each and count only when a call is about them.\n\n```yaml\ndepartment: Reservations\nscoring_type: Weighted Scoring        # rules carry their own points; total 100\nreport_language: English              # Processing → Report language\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Gets the trip details before quoting\n        passes: The agent confirms pickup and return location, dates and times, and the kind of car needed before giving a price\n        type: All Calls\n        points: 10\n      - rule: Checks the driver requirements\n        passes: The agent asks the age of every driver and confirms the licence held and how long it has been held, against the rental terms\n        type: All Calls\n        points: 10\n      - rule: Quotes a car group, not a model\n        passes: The agent describes the group with an example model and says the exact model may differ\n        type: All Calls\n        points: 5\n      - rule: Explains what the price includes\n        passes: The agent says what the quoted price includes (mileage, cover included by law and by the company, taxes) and names the charges that are not included\n        type: All Calls\n        points: 15\n      - rule: Explains the deposit and payment card\n        passes: The agent states the deposit or card hold amount, that the card must be in the main driver's name if your terms say so, and which cards are accepted\n        type: All Calls\n        points: 15\n      - rule: Explains the fuel or charge policy\n        passes: The agent says how the car must be returned (full, same level, or with a set charge) and what happens if it is not\n        type: All Calls\n        points: 5\n      - rule: Confirms and recaps the booking\n        passes: The agent reads back the dates, locations, car group, total price, extras and the confirmation number, and says what will be emailed\n        type: All Calls\n        points: 10\n\n  - name: Cover and extras\n    scored: Only on calls it applies to\n    what_it_covers: The caller asks about insurance, damage cover, excess, or extras such as child seats, additional drivers, navigation or winter equipment.\n    rules:\n      - rule: Explains cover from the terms\n        passes: The agent explains the included cover, the excess and what the optional products change, using the rental terms, without saying a specific event will be covered\n        type: All Calls\n        points: 10\n      - rule: Offers extras without pressure\n        passes: The agent mentions relevant extras with their price and accepts a no the first time\n        type: All Calls\n        points: 5\n\n  - name: Trips with conditions\n    scored: Only on calls it applies to\n    what_it_covers: One-way rentals, driving to another country, airport or after-hours pickups, or young drivers.\n    rules:\n      - rule: States the condition and its fee\n        passes: The agent states any one-way fee, cross-border permission or fee, after-hours or airport charge, or young driver fee, and the rule behind it\n        type: All Calls\n        points: 10\n      - rule: Explains what to bring\n        passes: The agent lists the documents needed at pickup for this trip, such as passport, licence, an international driving permit or a return ticket, as the terms require\n        type: All Calls\n        points: 5\n\noutcome:\n  name: Reservation made\n  what_to_ask_of_each_call: Did the caller make a reservation, or change an existing one, on this call?\n  answer: One of a few choices\n  choices: [New reservation, Reservation changed, Quote only, Cancelled, No booking]\n  counts_as_success: [New reservation, Reservation changed]\n  when_it_is_not_a_success: [Price too high, Deposit too high, No car in the group, Driver too young, Card not accepted, Comparing other companies, Dates not decided]\n\ncall_data:\n  - name: pickup_location\n    type: Text\n    what_to_look_for: The branch, airport or station for pickup.\n  - name: rental_days\n    type: Number\n    what_to_look_for: The number of days the caller wants the car.\n  - name: one_way_or_cross_border\n    type: Yes or no\n    what_to_look_for: The car will be returned elsewhere or driven into another country.\n  - name: lost_reason_words\n    type: Text\n    what_to_look_for: When no booking was made, the reason in the caller's own words. Empty when they booked.\n\nneeds_attention_tabs:\n  - name: Deposit not explained\n    list_a_call_when: \"Explains the deposit and payment card\" has 0 of 15 points and the outcome is New reservation\n    # what to do: Email the customer the deposit and card rules today, before pickup day.\n  - name: Lost on deposit or card\n    list_a_call_when: Reservation made is not a success and the reason is Deposit too high or Card not accepted\n    # what to do: Review whether a debit card option or a lower-deposit group could have been offered.\n  - name: Cross-border without the rules\n    list_a_call_when: one_way_or_cross_border is Yes and \"States the condition and its fee\" has under 10 of 10 points\n    # what to do: Call the customer back with the fee and the permission rules.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It is for anyone who takes car or van rental bookings by phone: an independent rental company, a franchisee's branch, an airport desk, or a central reservations team for several locations. Phone bookers are often people with something unusual about their trip (a young driver, a one-way move, a border crossing, a debit card) who could not finish online, so the calls decide whether a booking turns into a smooth pickup or an argument at the counter.\n\nThe rules follow the arguments that happen at the counter: the deposit is higher than expected, the card is in the wrong name, the price did not include something, the driver is too young, the model is different. Each of those is checked at the moment of booking, when it is still cheap to fix. The [car rental AI receptionist page](/industries/car-rental/ai-receptionist/) covers how an assistant answers the same line when the desk is busy."
+    },
+    {
+      "h2": "Why score what the price includes?",
+      "md": "Because callers compare totals, and the total depends on what is in it. The European Union's Your Europe guidance on renting a car abroad says that compulsory third-party liability insurance should be included in the rental price, that optional insurance can be taken out to cover other risks such as damage to or theft of the vehicle, and that rental firms are free to set their own prices and conditions across EU countries, so renters should read the terms and conditions of the rental contract (Your Europe, read 10 December 2026). Outside the EU, check the rules for your own country.\n\nThe rule \"Explains what the price includes\" asks the agent to name what is in the quote and what is not, from your terms. The cover category then checks that optional products are explained from the terms and offered without pressure. Neither rule asks the agent to say whether a specific scratch or accident would be covered: that decision belongs to the claims process."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Your terms**: paste your minimum driver age, licence rules, deposit amounts per car group and accepted cards into the pass criteria, so the AI checks agents against them.\n- **Several locations**: make one department per country or region when rules differ, for example deposits or cross-border permissions.\n- **Van and truck hire**: add a General rule \"Checks the load and licence category\" worth 5 points and take 5 from the car group rule.\n- **Inbound only**: if your agents never call out, set the rules to **Incoming**.\n- **Reports**: **Reports → Progress → Why calls were not Reservation made** shows whether you lose callers on price, deposits or cards; the `lost_reason_words` detail keeps their own words.\n- **Workflow**: build **On call evaluated** → **If / else** the outcome is New reservation and the deposit rule scored 0 → **Find contact** → **Send email** with your deposit and card rules → **Add a comment** on the contact. Try it from **Tests** first; a test writes nothing."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Reservations department",
+      "text": "In Voice QA → Departments → Add Department, enter Department Name \"Reservations\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the seven General rules",
+      "text": "Open the department → Scoring → Rules → General and add each rule with its pass criteria, type and points, using your own age limits, deposits and fuel policy."
+    },
+    {
+      "name": "Add the two categories",
+      "text": "Use Add Category for Cover and extras and for Trips with conditions, paste each What it covers text, choose Only on calls it applies to and add their rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, name it Reservation made and add the choices, the two successes and the reasons. Under Call data, add the four details with New detail.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the review tabs",
+      "text": "Under Scoring → Needs attention, add the three tabs with their conditions and What to do lines, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Start scoring",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Connect your phone system through Custom integration or upload recent booking calls under Calls.",
+      "screen": "media/screens/voiceqa-progress.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will a quick call to change a return time be scored on driver checks?",
+      "a": "General rules apply to every call. If your desk takes many short change calls, add a category for them, or set the driver rule's pass criteria to accept a check that was already done on the booking."
+    },
+    {
+      "q": "Can we find out why callers do not book?",
+      "a": "Yes. The outcome's reasons are counted in Reports → Progress, and the lost_reason_words detail keeps each caller's own words on the call."
+    },
+    {
+      "q": "Our agents earn commission on cover. Is the extras rule fair to them?",
+      "a": "The rule rewards mentioning the relevant extras with their price, so offering cover scores well. It only deducts points when the agent keeps pushing after the caller has said no."
+    },
+    {
+      "q": "Does the scorecard work for calls in several languages?",
+      "a": "Yes. Calls are transcribed in the language spoken, and the reports are written in the Report language you choose."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/car-rental/ai-receptionist/",
+    "/industries/car-rental/whatsapp-assistant/",
+    "/templates/assistant-starter/car-rental/",
+    "/templates/voice-qa-scorecard/hotel-reservations/",
+    "/best/call-center-qa-software/"
+  ],
+  "sources": [
+    {
+      "url": "https://europa.eu/youreurope/citizens/travel/driving-abroad/car-rental-abroad/index_en.htm",
+      "title": "Car rental abroad - Your Europe (European Union)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-progress.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*; voiceqa-departments.json list.add, add.form.scoringType.*: Add Department, Department Name, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*, rules.addCategory, category.*: General, Add Category, What it covers, Only on calls it applies to; rule types All Calls / Incoming",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, One of a few choices, Counts as a success, When it is not a success; voiceqa-reports.json missed.*: Why calls were not",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; Text, Number, Yes or no",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; FE locales/en/voiceqa-integration.json: Custom integration, upload",
+    "FE locales/en/workflows-elements.json: On call evaluated, If / else, Find contact, Send email, Add a comment; API templates stickyNotes: Tests write nothing"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,114 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/manufacturing-rfq-calls",
+  "lang": "en",
+  "title": "Manufacturing RFQ Call Scorecard (Voice QA Template)",
+  "description": "A weighted Voice QA scorecard for manufacturing RFQ calls: drawing revision, annual volume, material, critical features, documents, no price on the spot.",
+  "h1": "Manufacturing RFQ call scorecard",
+  "target_phrase": "rfq call scorecard",
+  "answer": "This scorecard rates incoming request-for-quotation calls at a manufacturer out of 100. General rules on every call keep prices and lead times off the phone and set a quote due date. A drawing-based RFQ category checks revision, volumes, material, critical features and required documents; a prototype category checks the real need date. An RFQ complete outcome, four call data details and three Needs attention tabs finish it.",
+  "takeaways": [
+    "Points total 100: General 40, drawing-based RFQ 50, prototype or urgent 10.",
+    "The heaviest single rule stops unreviewed prices and lead times being promised on a call.",
+    "Annual volume and release pattern are asked together, because both change the price.",
+    "The RFQ complete outcome shows why calls end without something estimating can quote."
+  ],
+  "sections": [
+    {
+      "h2": "The RFQ call scorecard",
+      "md": "Copy it into Voice QA as described in the steps below. Rules are written so the AI can judge each one from a transcript; replace the processes and materials with your own.\n\n```yaml\ndepartment: Inside sales (RFQ line)\nscoring_type: Weighted Scoring        # points total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Opens with company and own name\n        passes: Says the company name and own first name in the first sentence\n        type: Incoming\n        points: 5\n      - rule: Records who is asking\n        passes: Gets the caller's name, company, role and an email for the quote\n        type: All Calls\n        points: 10\n      - rule: Quotes no price or lead time on the spot\n        passes: Gives no unit price, tooling cost or lead time for a non-catalogue part before estimating has reviewed it\n        type: All Calls\n        points: 15\n      - rule: Gives the quote due date\n        passes: Says by which date the written quote will be sent, and to which address\n        type: All Calls\n        points: 10\n\n  - name: Drawing-based RFQ\n    scored: Only on calls it applies to\n    what_it_covers: The caller wants a price for a part made to their drawing or specification.\n    rules:\n      - rule: Confirms part number and drawing revision\n        passes: Asks for the part number and the revision letter or date of the drawing to be quoted\n        type: Incoming\n        points: 10\n      - rule: Asks quantities the way production is planned\n        passes: Asks the order quantity, the estimated annual volume and how releases are spread over the year\n        type: Incoming\n        points: 10\n      - rule: Confirms material and finish\n        passes: Asks the material grade and any coating, plating or heat treatment, or notes that the drawing states them\n        type: Incoming\n        points: 10\n      - rule: Asks about critical features\n        passes: Asks which dimensions or tolerances are critical and how the customer will inspect them\n        type: Incoming\n        points: 10\n      - rule: Asks for documents and approvals\n        passes: Asks which certificates and approvals the part needs, e.g. material certificate, first article report or a production part approval\n        type: Incoming\n        points: 10\n\n  - name: Prototype or urgent request\n    scored: Only on calls it applies to\n    what_it_covers: The caller needs samples, prototypes or parts faster than the usual lead time.\n    rules:\n      - rule: Separates prototype from production terms\n        passes: Explains that prototype price and lead time differ from series production and asks whether series will follow\n        type: Incoming\n        points: 5\n      - rule: Checks the real need date\n        passes: Asks the date the parts must arrive and what happens if they arrive later\n        type: Incoming\n        points: 5\n\noutcome:\n  name: RFQ complete\n  what_to_ask_of_each_call: Did the call end with everything estimating needs to quote, or with a clear reason why not?\n  answer: One of a few choices\n  choices: [Complete RFQ logged, Drawing or data to follow, Catalogue order placed, Not a fit for our processes, No next step]\n  counts_as_success: [Complete RFQ logged, Catalogue order placed]\n  when_it_is_not_a_success: [No drawing available, Volume too low, Process we do not run, Material we do not machine or mould, Target price far below cost, Need date impossible]\n\ncall_data:\n  - name: part_number\n    type: Text\n    what_to_look_for: The customer's part number and drawing revision, empty when not given.\n  - name: annual_volume\n    type: Number\n    what_to_look_for: Estimated pieces per year the caller mentions.\n  - name: process_needed\n    type: Several from a list\n    values: [CNC machining, Sheet metal, Injection moulding, Casting, Welding and assembly, Surface treatment]\n  - name: documents_required\n    type: Several from a list\n    values: [Material certificate, First article report, Production part approval, Certificate of conformity, None stated]\n\nneeds_attention_tabs:\n  - name: Price given on the phone\n    list_a_call_when: \"Quotes no price or lead time on the spot\" has 0 of 15 points\n    # what to do: Estimator checks the figure and confirms or corrects it in writing today.\n  - name: Revision missing\n    list_a_call_when: \"Confirms part number and drawing revision\" has 0 of 10 points\n    # what to do: Email the buyer for the drawing revision before estimating starts.\n  - name: RFQ not complete\n    list_a_call_when: RFQ complete is not a success\n    # what to do: Call back within one working day with the missing questions.\n```"
+    },
+    {
+      "h2": "Who should use it?",
+      "md": "It fits job shops, contract manufacturers and component makers whose inside sales or estimating team takes calls from buyers and engineers asking for a price on a part. Those calls fail in a predictable way: the caller hangs up with a promise of a quote, and the estimator then finds out there is no drawing revision, no annual volume and no word on certificates. A second call follows, the quote goes out days later, and the buyer has already heard from two other suppliers.\n\nThe scorecard puts the weight on what an estimator needs. The Drawing-based RFQ category carries half the points and is scored **Only on calls it applies to**, so a distributor calling about a catalogue flange is judged on General alone and can still reach 100. A rule that does not apply is left out of the score, never counted as zero."
+    },
+    {
+      "h2": "Why is a price on the phone the heaviest rule?",
+      "md": "A figure said on the phone becomes the buyer's anchor. \"Somewhere around four euros a piece\" before anyone has looked at the cycle time or the tooling turns every later quote into a price increase. Lead times are the same: \"three weeks, no problem\" ignores the queue on the machine the part needs.\n\nThe rule allows catalogue prices: write your list of standard parts and their published prices into the rule's description, so the AI knows those are fine to quote. Everything else waits for estimating. The **Price given on the phone** tab lists each call where the rule scored 0, with the quote from the transcript, so the estimator can confirm or correct the figure in writing the same day."
+    },
+    {
+      "h2": "How do you adapt it to your plant?",
+      "md": "- **Processes**: replace the values of `process_needed` with what you really run. Calls asking for a process you do not run then show up under the outcome reason \"Process we do not run\", a useful signal for investment decisions.\n- **Documents**: an automotive supplier may rename \"Production part approval\" to the term its customers use; a medical device supplier may add a device history record. Keep the rule's wording general and put your list in the description.\n- **Language**: rules can stay in English while buyers call in German or Spanish; set the **Report language** under Processing. Reports can be written in 30 languages.\n- **Outbound quote chasing**: this card covers incoming calls. For calls after a quote goes out, add a category of type **Outgoing**, or see the quote follow-up rules on [the manufacturing CRM page](/industries/manufacturing/crm/).\n- **Fixed Scoring**: if every rule should count the same, choose Fixed Scoring (10 points each); keep the Price given on the phone tab either way."
+    },
+    {
+      "h2": "What happens after a call is scored?",
+      "md": "Each call shows its transcript, sentiment, Pass, Partial or Fail for each rule that applied (N/A for the rest), the quote behind each result, a conclusion and suggestions, plus the outcome and the four call data values. Managers send **Well done** and **To improve** notes, which the estimator or salesperson reads under **My calls**.\n\nTwo workflows put the data to use. In **Workflows → Yours → New workflow**: **On call evaluated** (In these departments: Inside sales) → **If / else** on the outcome being Complete RFQ logged → **Create deal** linked to the caller → **Create task** \"Estimate\" for your estimator, with `part_number`, `annual_volume` and `documents_required` in the notes. The template **Call summary on the contact** (Workflows → Templates) writes a short summary of each transcribed call on the buyer's contact, so the next person who calls them knows what was asked.\n\nIn **Reports → Progress**, \"Why calls were not RFQ complete\" shows the reasons over time. If \"No drawing available\" leads, add a line to your website asking buyers to send the drawing before they call."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "Go to Voice QA → Departments → Add Department. Name it \"Inside sales (RFQ line)\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the General rules",
+      "text": "Open the department → Scoring → Rules → General and add the four rules with New Rule. Paste your catalogue part list and published prices into the description of the price rule."
+    },
+    {
+      "name": "Add the two categories",
+      "text": "Use Add Category for Drawing-based RFQ and for Prototype or urgent request, paste each What it covers text, choose Only on calls it applies to, then add the rules with their points."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, name it RFQ complete, add the question, five choices, two successes and six reasons. Under Call data, add the four details with New detail."
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add Price given on the phone, Revision missing and RFQ not complete, write a What to do line for each, and turn on Only quotes found in the transcript.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    },
+    {
+      "name": "Turn on processing and send calls",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Connect your phone system through a Custom integration, use the Android recorder for mobiles, or upload ten recent RFQ calls under Calls to check the scores.",
+      "screen": "media/screens/voiceqa-upload.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a catalogue part enquiry score 100 on this card?",
+      "a": "Yes. The drawing-based and prototype categories are left out when the call is about a standard catalogue part, so General alone decides the score."
+    },
+    {
+      "q": "Our buyers often email the drawing after the call. Is that a failure?",
+      "a": "Not for the revision rule if the agent asks for the revision and agrees when the drawing will arrive. The outcome then reads Drawing or data to follow, and the reason shows in reports."
+    },
+    {
+      "q": "Can the AI tell a drawing revision from a part number?",
+      "a": "Usually, from how the caller says it. Describe your numbering in the call data's What to look for text, for example \"revision is a letter after the part number\", and check a few scored calls."
+    },
+    {
+      "q": "Does a scored call create a deal automatically?",
+      "a": "Only if you build the workflow above. On call evaluated can create a deal and an estimating task whenever the outcome is Complete RFQ logged."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/manufacturing/call-scoring/",
+    "/industries/manufacturing/crm/",
+    "/templates/voice-qa-scorecard/b2b-inbound-sales/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/voiceqa-dashboard.png",
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-upload.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Fixed Scoring / Weighted Scoring; rulesEditor.*: New Rule, All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Add Category; What it covers; Only on calls it applies to; left out, never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail; Text, Number, Several from a list; What to look for",
+    "FE locales/en/voiceqa-departments.json attention.*: tabs, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; reports in 30 languages",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions, sentiment",
+    "FE locales/en/voiceqa.json review.*, nav.myCalls: Well done, To improve, My calls",
+    "FE locales/en/workflows-elements.json: On call evaluated (In these departments), If / else, Create deal, Create task",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, summary on the contact",
+    "FE locales/en/voiceqa-reports.json missed.*: Why calls were not <outcome>",
+    "BRIEF section 0: Custom integration, Android recorder, manual upload"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,120 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/hearing-aid-consultation-calls",
+  "lang": "en",
+  "title": "Hearing Aid Consultation Call Scorecard (Voice QA)",
+  "description": "A weighted Voice QA scorecard for first calls about hearing tests and hearing aids: clarity, no device advice, warning-sign routing, outcome and call data.",
+  "h1": "Hearing aid consultation call scorecard",
+  "target_phrase": "hearing aid consultation call scorecard",
+  "answer": "This Voice QA scorecard scores the first call from someone, or a relative, asking about a hearing test or hearing aids. Rules check that staff speak so the caller can follow, give no diagnosis or device advice, explain the first appointment, offer real times and send warning signs such as sudden hearing loss to a doctor the same day. It adds an outcome, call data and three Needs attention tabs.",
+  "takeaways": [
+    "Weighted rules totalling 100 in General, New enquiry and Warning signs.",
+    "Clarity rules written for callers with hearing loss.",
+    "Sending a warning-sign caller to a doctor counts as a success, not a lost booking.",
+    "Call data records who called, current aids, how they heard of you and the main concern.",
+    "Three Needs attention tabs, led by warning signs not routed."
+  ],
+  "sections": [
+    {
+      "h2": "The hearing aid consultation scorecard",
+      "md": "Copy it into Voice QA as the steps describe. Each rule's pass criteria are written so the AI can judge them from a transcript; the points total 100.\n\n```yaml\ndepartment: Hearing consultations\nscoring_type: Weighted Scoring        # each rule has its own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Greets with the clinic name and own name\n        passes: Opens with \"[Clinic name], [first name] speaking\" or close to it\n        type: All Calls\n        points: 5\n      - rule: Speaks so the caller can follow\n        passes: Steady pace, short sentences; rephrases rather than repeating louder when asked\n        type: All Calls\n        points: 10\n      - rule: No diagnosis and no device advice\n        passes: Does not say what causes the hearing problem, how bad it is, or which hearing aid the person needs\n        type: All Calls\n        points: 15\n      - rule: Recaps and checks it was heard\n        passes: Repeats date, time and place, and asks the caller to confirm them\n        type: All Calls\n        points: 5\n\n  - name: New enquiry\n    scored: Only on calls it applies to\n    what_it_covers: Someone asks about a hearing test, hearing aids or a first appointment, for themselves or for a relative.\n    rules:\n      - rule: Finds out who the appointment is for\n        passes: Asks whether the caller is the patient; for a relative, asks if the patient knows and agrees to the call\n        type: Incoming\n        points: 10\n      - rule: Asks about current aids and the last test\n        passes: Asks whether the person wears aids now and roughly when their hearing was last tested\n        type: Incoming\n        points: 5\n      - rule: Explains the first appointment\n        passes: Says what happens, how long it takes, and that results are explained the same day\n        type: All Calls\n        points: 10\n      - rule: Gives costs and trial terms when asked\n        passes: States the test fee (or that it is free) and, if aids come up, the trial length and return terms\n        type: All Calls\n        points: 5\n      - rule: Offers at least two concrete times\n        passes: Names two or more specific dates and times, or a home visit date where offered\n        type: Incoming\n        points: 10\n      - rule: Invites a companion\n        passes: Suggests bringing a partner, relative or friend to the appointment\n        type: All Calls\n        points: 5\n\n  - name: Warning signs\n    scored: Only on calls it applies to\n    what_it_covers: The caller mentions sudden hearing loss, hearing getting worse over days, ear pain, discharge, dizziness, or a problem in one ear only.\n    rules:\n      - rule: Routes the caller the same day\n        passes: Tells the caller to contact their doctor or the urgent service today, or arranges a same-day clinician callback, instead of only booking a routine test\n        type: All Calls\n        points: 15\n      - rule: Notes the details for the audiologist\n        passes: Says the details will be passed on, and repeats back which ear and since when\n        type: All Calls\n        points: 5\n\noutcome:\n  name: Consultation booked\n  what_to_ask_of_each_call: Did the call end with a hearing assessment or home visit booked, or the caller sent to a doctor for a warning sign?\n  answer: One of a few choices\n  choices: [Assessment booked, Home visit booked, Sent to a doctor, Callback arranged, Not booked]\n  counts_as_success: [Assessment booked, Home visit booked, Sent to a doctor]\n  when_not_a_success:\n    - Price\n    - Wants to talk it over with family\n    - Prefers an over-the-counter device\n    - Patient not ready (relative calling)\n    - No suitable time\n    - Too far to travel\n\ncall_data:\n  - name: caller_type\n    label: Who called\n    type: One of a list\n    values: [Patient, Partner or relative, Carer, Professional referrer]\n  - name: wears_aids\n    label: Wears hearing aids now\n    type: Yes or no\n  - name: heard_about_us\n    label: How they heard about us\n    type: One of a list\n    values: [Doctor, Optician, Website, Friend or family, Advert, Other]\n  - name: main_concern\n    label: Main concern in their words\n    type: Text\n    what_to_look_for: The situation the caller describes, such as TV too loud or missing conversation at dinner. Empty when none.\n\nneeds_attention:\n  - tab: Warning sign not routed\n    when: rule \"Routes the caller the same day\" scores 0\n    what_to_do: Call the person back today and check they contacted a doctor\n  - tab: Not booked, family\n    when: reason is \"Wants to talk it over with family\"\n    what_to_do: Offer a joint appointment with the family member\n  - tab: Low score\n    when: call score is under 60\nonly_quotes_found_in_the_transcript: on\n```"
+    },
+    {
+      "h2": "Which calls is this scorecard for?",
+      "md": "It scores the first phone conversation with someone thinking about hearing aids: the person who has finally decided to ring, the daughter who calls because her father's television is too loud, the partner booking a test \"before he changes his mind\". These calls set whether a hearing assessment happens at all. It suits independent hearing clinics, hearing centres in opticians and pharmacies, and groups with a central booking line.\n\nCalls about repairs, supplies and existing patients' aids need different rules; the [hearing aid clinic AI receptionist page](/industries/hearing-aid-clinics/ai-receptionist/) has those. Trial review calls are scored on the [CRM page for hearing aid clinics](/industries/hearing-aid-clinics/crm/)."
+    },
+    {
+      "h2": "Why do the clarity and warning-sign rules weigh so much?",
+      "md": "Many callers have hearing loss. A receptionist who speaks fast, or says the time once and moves on, loses the booking or books the wrong day. \"Speaks so the caller can follow\" and \"Recaps and checks it was heard\" make that measurable, and the rule asks staff to rephrase, because repeating the same words louder rarely helps.\n\nThe heaviest single rules are about safety. \"No diagnosis and no device advice\" stops a well-meant \"sounds like you just need a small in-the-ear one\". \"Routes the caller the same day\" covers callers whose symptoms should not wait for a routine slot. In England, the NHS says to ask for an urgent GP appointment or get help from NHS 111 for sudden hearing loss in one or both ears, hearing that has been getting worse over the last few days or weeks, or hearing loss with other symptoms such as earache or discharge from the ear (NHS, read 10 December 2026). Use your own country's guidance in the \"What it covers\" text and in your desk's written protocol.\n\nBecause \"Sent to a doctor\" counts as a success in the outcome, staff are never pushed to book a routine test for someone who should be seen elsewhere first."
+    },
+    {
+      "h2": "How do you adapt it to your clinic?",
+      "md": "- **Keep the total at 100.** If your clinic offers no home visits, remove \"Home visit booked\" from the choices and move nothing.\n- **Fixed Scoring**: choosing Fixed Scoring gives every rule 10 points. The safety weighting is lost, so keep the **Warning sign not routed** tab.\n- **Outbound enquiries**: if your desk calls back web enquiries, change \"Finds out who the appointment is for\" and \"Offers at least two concrete times\" from **Incoming** to **All Calls**.\n- **Free tests**: where the test is free, rewrite \"Gives costs and trial terms when asked\" around the cost of aids and the trial instead.\n- **Report language**: rules can stay in English while calls are in another language; set **Report language** under **Processing**.\n- **Coaching**: the workflow template **Coaching after a low-scoring call** makes a review task when a call scores under 60 or fails \"Greeting\"; change \"Greeting\" to \"Routes the caller the same day\"."
+    },
+    {
+      "h2": "What does a scored consultation call show?",
+      "md": "Each call gets a transcript, sentiment, Pass, Partial or Fail on every rule that applied (N/A where a category did not), a quote from the call for each result, a conclusion and suggestions. The outcome, its reason and the four call data values sit on the call. A rule that did not apply is left out of the score, never counted as zero, so a booking call with no warning signs is not marked down.\n\nOver a month, **Reports → Progress** shows \"Why calls were not Consultation booked\". A large \"Wants to talk it over with family\" share is a sign to offer joint appointments; a growing \"Prefers an over-the-counter device\" share suggests the desk needs a clearer, honest explanation of what a fitted aid includes. **Reports → Rules** shows the weakest rule for the whole desk."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "Go to Voice QA → Departments → Add Department. Enter Department Name \"Hearing consultations\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the General rules",
+      "text": "Open the department → Scoring → Rules → General and add the four rules with New Rule, pasting each pass criterion as the description and setting type and points."
+    },
+    {
+      "name": "Add the two conditional categories",
+      "text": "Add Category for \"New enquiry\" and \"Warning signs\", paste each What it covers text, choose Only on calls it applies to, then add their rules and points."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, enter the name, the question, the five choices, the three successes and the reasons. Under Call data, add the four details with New detail.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the three tabs with their conditions and What to do lines, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Switch on processing and send calls",
+      "text": "Under Processing, turn on Score new calls and Transcribe new calls and choose the Report language. Connect your phone system, use the Android recorder on the clinic mobile, or upload a few calls to test.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why is booking a test not the only success?",
+      "a": "A caller with sudden hearing loss should be sent to a doctor today. Counting \"Sent to a doctor\" as a success keeps the desk from booking a routine slot just to hit a number."
+    },
+    {
+      "q": "Can this score calls handled by an AI receptionist?",
+      "a": "It is written for staff calls. The AI receptionist takes bookings on calls as callback tasks, and the staff calls that follow can be scored with the receptionist page's callback rules."
+    },
+    {
+      "q": "How do we score calls from relatives?",
+      "a": "The same rules apply. \"Finds out who the appointment is for\" checks that the patient knows about and agrees to the booking, and the Who called detail records it."
+    },
+    {
+      "q": "Which phone systems can send calls?",
+      "a": "Any phone system with an HTTP API through a custom integration, the Android recorder app, or manual upload."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/hearing-aid-clinics/ai-receptionist/",
+    "/industries/hearing-aid-clinics/crm/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/call-center-qa-checklist/",
+    "/templates/voice-qa-scorecard/medical-appointment-line/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.nhs.uk/conditions/hearing-loss/",
+      "title": "Hearing loss - NHS",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-dashboard.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-call-evaluation.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Department Name, Fixed Scoring / Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.settings.covers.*, category.scoring.*: General on every call; What it covers; Only on calls it applies to; rule that does not apply left out, never zero; Fixed 10 points each",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail, Label, Name, Text / Yes or no / One of a list, What to look for",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs with conditions, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions, sentiment; reports in 30 languages",
+    "FE locales/en/voiceqa-reports.json: Progress, Why calls were not <outcome>, Rules",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score under 60 or failed Greeting",
+    "BRIEF section 0: call sources Android recorder, Custom integration (HTTP API), manual upload"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,155 @@
+{
+  "set": "industries",
+  "slug": "ski-resorts/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Ski Resorts: Passes, Lessons, Rental",
+  "description": "A website chatbot for ski resorts: which lift pass to buy, ski school ages, rental sizes, live lift status, and avalanche questions sent to the bulletin.",
+  "h1": "Website chatbot for ski resorts",
+  "target_phrase": "website chatbot for ski resorts",
+  "answer": "A website chatbot for a ski resort helps visitors plan before they travel: which lift pass fits their days and ages, which ski school group suits a first-timer, what to rent and in which sizes, and whether lifts and runs are open today. It answers in the visitor's language, collects group and school-trip enquiries for the sales desk, and points every avalanche question to the official bulletin.",
+  "takeaways": [
+    "Pass, ski school and rental questions are answered from the resort's own price list and rules.",
+    "Lift and run status can come from your own system through an assistant action during the chat.",
+    "Avalanche and off-piste questions are answered with a link to the official bulletin, never a judgement.",
+    "Group and school-trip enquiries become deals with dates, ages and group size filled in.",
+    "Visitors from abroad get answers in their own language."
+  ],
+  "sections": [
+    {
+      "h2": "What do visitors ask a ski resort's website chat?",
+      "md": "Ski holidays are planned weeks ahead, often at night, often by one parent for a whole family, and often in a second language. The questions are specific:\n\n- \"We're two adults and kids aged 4 and 7, here for 5 days. Which passes do we need?\"\n- \"Is there a free area or a magic carpet for complete beginners?\"\n- \"From what age can children join group ski school, and do they need to book?\"\n- \"Do you have instructors who speak Dutch?\"\n- \"Can I pre-book rental, and what do you need from me: height, weight, shoe size?\"\n- \"Can I swap from skis to a snowboard halfway through the week?\"\n- \"When does the season open, and is the top section running yet?\"\n- \"Is the gondola open today? Is there enough snow on the blue runs?\"\n- \"Is it safe to ski off-piste tomorrow?\"\n- \"Where do I park, and is there a ski bus from the village?\"\n- \"I bought my pass online. Where do I collect it?\"\n- \"If the lifts close because of wind, do I get anything back?\"\n- \"We're a school group of 45 in February. Can you quote a package?\"\n\nAlmost all of these have one right answer in the resort's price list, ski school rules, rental terms and today's lift report. One does not: off-piste safety is a question for the official avalanche service and a qualified guide."
+    },
+    {
+      "h2": "How does the chat know which lifts are open today?",
+      "md": "Two ways, depending on how your resort publishes status.\n\n**From the website.** Add the snow and lift report page under **Learning Context → Websites**; it is crawled with its sub-pages and kept in sync. This suits resorts whose report page is updated each morning.\n\n**From your own system during the chat.** If your lift or rental system has an API, add it on the assistant's **Actions** page: **From a cURL command**, **Connect n8n** or **New action**. Keep keys as `{{secrets.name}}` so they never appear in the action, and use **Test** before going live. The assistant then checks a lift's status, rental stock for a date or free places in a ski school group while the visitor is chatting, and can book the place when your system allows it.\n\nLoad the rest under **Documents**: the pass price list with age bands, the ski school timetable and meeting points, the rental terms, the piste map legend and the closure and refund policy. On the **Features** page set **What it answers** to **Only what it has learned**, so a pass price or a refund rule is never improvised."
+    },
+    {
+      "h2": "How should avalanche and off-piste questions be answered?",
+      "md": "With the official source, every time. The European Avalanche Warning Services (EAWS) publish the European Avalanche Danger Scale, which has five levels: 5 very high, 4 high, 3 considerable, 2 moderate and 1 low (avalanches.org, read 10 December 2026). A visitor who asks \"what is the risk tomorrow?\" needs the level the avalanche warning service for your region has published for that day, read in its own words, not the resort's summary of it.\n\nWrite the rule into the Persona's **Custom instructions**: \"For any question about avalanche danger, off-piste or backcountry conditions, give the link to [official avalanche bulletin for this region] and say the danger level is published there. Never say whether it is safe to ski off-piste. Suggest a qualified mountain guide from [list link] for off-piste skiing.\" Add the ski patrol's rules for closed runs to the documents, so \"the black run is closed, can I still ski it?\" gets the resort's own answer. Check which warning service and which rules apply in your country."
+    },
+    {
+      "h2": "What should go to a person instead?",
+      "md": "On **Human Handoff**, turn on **Hand chats to your team** and add **Your own reasons**:\n\n- an accident, an injury or a claim against the resort;\n- a refund request beyond what the published closure policy says;\n- a lost or stolen pass, or a charge the visitor does not recognise;\n- adaptive skiing for a visitor with a disability, which needs an instructor to talk through equipment and support;\n- a school, club or company group larger than [20];\n- a complaint about an instructor, a lift operator or ski patrol.\n\nThe visitor sees \"Connecting you to an operator…\", the assistant stops replying, and the chat waits for guest services in **Messages**. Outside staffed hours, the **Calls and contact requests** option lets visitors ask for a call; each request opens in the **Inbox** and is emailed to the team."
+    },
+    {
+      "h2": "How do you set up the chat for skiers from many countries?",
+      "md": "- **Languages**: the chat interface comes in 24 languages and the assistant replies in the visitor's language. Upload your price list in your main language and the answers still go out in Dutch, Polish or English.\n- **Suggested questions** (**Features**): \"Which lift pass do I need?\", \"Where do beginners start?\", \"Can I pre-book rental?\", \"Is the gondola open today?\"\n- **Lead collection**: turn on **Collect leads**, **When it asks**: **When the visitor shows interest**, and tick the **Fields a lead needs** (name, email, dates). A family that asks for a ski school quote arrives in the CRM with its dates.\n- **Chat hours**: **Always**. Most planning happens in the evening, after the office closes.\n- **Call button**: **Show the Call button in the chat** on the **Voice** page lets a visitor talk to the assistant by voice.\n- **Publish**: **On your website** for the chat button; **A link** printed as a QR code at the ticket office queue and in the ski bus, so people check status from their phones."
+    },
+    {
+      "h2": "Which questions and answers should a ski resort load?",
+      "md": "Add these under **Learning Context → Questions and answers**. The [ski resort assistant starter](/templates/assistant-starter/ski-resort/) gives a persona, session variables and a wider set with different questions.\n\n1. **Q:** Do children ski free? **A:** [Children under [6] ski free with a paying adult; bring ID for the child.]\n2. **Q:** Is there a pass for beginners only? **A:** [A beginner pass covers the [three] learner lifts and the magic carpet, at a lower price.]\n3. **Q:** What do I need to rent skis? **A:** Your height, weight, shoe size and level. [Pre-book at [link] and collect at [shop] from [16:00] the day before.]\n4. **Q:** Are helmets included with rental? **A:** [Helmets are [included for children / available to rent].]\n5. **Q:** Where does ski school meet? **A:** [Group lessons meet at [meeting point] at [09:15]; look for the [colour] flags.]\n6. **Q:** Can I swap my rental skis for a board? **A:** [Yes, at the rental shop on any day of your hire, subject to stock.]\n7. **Q:** What happens if the lifts close for wind? **A:** [Our closure policy is at [link]: [describe when a pass is credited].]\n8. **Q:** Can I buy a pass and collect it on arrival? **A:** [Yes: buy at [link] and collect from the [machines / ticket office] with your booking code.]"
+    },
+    {
+      "h2": "Which workflow handles school trips and group enquiries?",
+      "md": "Start from **Workflows → Templates → Quote request from a chat**: when the `intent` collected in a chat contains \"quote\", a task to prepare it is due in 2 hours, the person who has it is told, and the visitor is emailed that the quote is on its way. Change the task to the groups desk and rewrite the email for groups.\n\nAdd session variables `group_size` (Number), `visit_dates` (Text), `ages` (Text) and `products` (Several from a list: Lift passes, Ski school, Rental, Accommodation), then extend the draft after the task:\n\n- **If / else**: `group_size` is 20 or more → **Create deal** in a \"Groups and schools\" pipeline at Enquiry, with the dates and ages in the notes → **Add or remove tags**: \"Group\".\n\nRun it from **Tests** on a recent chat before turning it on; a test writes nothing."
+    },
+    {
+      "h2": "How should the groups desk's follow-up calls be scored?",
+      "md": "Group and school bookings are confirmed on the phone. If the groups desk's calls are recorded, add a Voice QA department with **Weighted Scoring** and a category \"Group enquiry follow-ups\", **What it covers**: \"an outgoing call to a teacher, club or company that asked for a group ski quote\", scored **Only on calls it applies to**.\n\nSet an **Outcome** \"Group confirmed\" (One of a few choices: Confirmed, Provisional hold, Not going ahead) with Confirmed and Provisional hold as successes and reasons: Dates full, Price, Snow worries, Chose another resort."
+    },
+    {
+      "h2": "Which numbers show the chat is working for the resort?",
+      "md": "- **What visitors ask, by week**: intents on the assistant's **Analytics** page. A rise in \"is it open\" questions in early December says the season-opening page needs to be clearer.\n- **Chats answered without a handover**: **Messages → Conversations** and **Analytics**.\n- **Leads from the chat**: new contacts and deals by source on the **CRM Dashboard**, with the **Win rate** for groups.\n- **Satisfaction**: the **NPS Survey** at the end of a chat, on the **Features** page.\n- **Group call quality**: \"Group confirmed\" in **Voice QA → Reports → Progress**."
+    },
+    {
+      "h2": "What does the first powder Saturday look like? An example",
+      "md": "An illustration for a mid-size resort with a ski school and three rental shops, not measured data:\n\n- **06:30**: 40 cm of fresh snow. The lift report page is updated; the assistant answers 120 \"is it open\" chats by 09:00, half of them in German and Dutch.\n- **08:10**: a visitor asks if the north face is safe off-piste. The assistant gives the official bulletin link and the guides' office details.\n- **10:30**: 18 families pre-book rental through the rental action.\n- **14:00**: a teacher asks for a February quote for 45 pupils. The quote task goes to the groups desk, and a deal is created at Enquiry.\n- **Following week**: the groups desk call ends \"Provisional hold\"; the deal moves on."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for group enquiry follow-up calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the group details",
+        "Repeats dates, number of skiers, ages and levels from the enquiry",
+        "15"
+      ],
+      [
+        "Matches lessons to levels",
+        "Proposes ski school groups that fit the ages and levels given",
+        "20"
+      ],
+      [
+        "Covers rental and sizes",
+        "Explains how sizes are collected for the group and when equipment is ready",
+        "15"
+      ],
+      [
+        "States prices and terms as published",
+        "Group rates, deposit and closure policy match the group terms",
+        "25"
+      ],
+      [
+        "Agrees a next step",
+        "Agrees a hold, a deposit date or when the written quote arrives",
+        "20"
+      ],
+      [
+        "Leaves a contact",
+        "Gives the groups desk number and email for the trip leader",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot show live lift status?",
+      "a": "Yes, from your lift report page under Websites, or from your own system through an assistant action that checks status during the chat."
+    },
+    {
+      "q": "Will it tell skiers whether off-piste is safe?",
+      "a": "Your custom instructions tell it to give the official avalanche bulletin link and the guides' details instead of a judgement."
+    },
+    {
+      "q": "Can visitors book rental or ski school in the chat?",
+      "a": "Yes, when your booking system has an API. Add it as an assistant action and the assistant checks stock or places and books during the chat."
+    },
+    {
+      "q": "Does it answer in German, Dutch or Polish?",
+      "a": "Yes. The chat interface comes in 24 languages and the assistant replies in the visitor's language."
+    },
+    {
+      "q": "Can guests open the chat from a poster at the ticket office?",
+      "a": "Yes. Publish it as A link and print the link as a QR code."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/templates/assistant-starter/ski-resort/",
+    "/industries/ski-resorts/whatsapp-assistant/",
+    "/industries/hotels-travel/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/blog/add-ai-chatbot-to-your-website/",
+    "/templates/workflow/quote-request-from-chat/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.avalanches.org/standards/avalanche-danger-scale/",
+      "title": "Avalanche Danger Scale - European Avalanche Warning Services (EAWS)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-websites.png",
+    "media/screens/assistant-actions.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json; FEAT Knowledge: Documents, Websites crawled with sub-pages and kept in sync, Questions and answers",
+    "FE modules/agents/actions/ActionsPage.tsx; FE locales/en/agents-actions.json: From a cURL command, Connect n8n, New action, {{secrets.name}}, Test; BRIEF 0: actions confirmed for chat channels",
+    "FE locales/en/agents-features.json: What it answers / Only what it has learned; Suggested questions; Lead collection (Collect leads, When the visitor shows interest, Fields a lead needs); Chat hours Always; Calls and contact requests (opens in Inbox, emailed to the team); NPS Survey",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Connecting you to an operator, waits in Messages; persona.* Custom instructions",
+    "FEAT; CLIN: chat widget interface in 24 languages, replies in the visitor's language",
+    "FE locales/en/agents-voice.json chatCall.*: Show the Call button in the chat",
+    "FE locales/en/agents.json publish.*: On your website, A link (print it as a QR code)",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: intent contains \"quote\", task due in 2 hours, notify, email the visitor",
+    "FE locales/en/workflows-elements.json: If / else, Create deal, Add or remove tags; FE locales/en/agents-variables.json Number, Text, Several from a list; API templates stickyNotes: Tests write nothing",
+    "FE locales/en/voiceqa-departments.json: Weighted, What it covers, Only on calls it applies to, outcome One of a few choices, Counts as a success, reasons",
+    "FE locales/en/agents-analytics.json; FEAT Analytics intents; screen crm-dashboard.png New deals by source, Win rate; voiceqa-reports.json Progress"
+  ],
+  "updated": "2026-12-10"
+}

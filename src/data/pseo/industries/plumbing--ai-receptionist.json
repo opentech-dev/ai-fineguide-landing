@@ -1,0 +1,158 @@
+{
+  "set": "industries",
+  "slug": "plumbing/ai-receptionist",
+  "lang": "en",
+  "title": "AI Receptionist for Plumbers: Leaks, Backups, Night Calls",
+  "description": "An AI receptionist for plumbing companies: shut-off advice first, gas and scald safety, transfers for active leaks, callback tasks for every job.",
+  "h1": "AI receptionist for plumbing companies",
+  "target_phrase": "ai receptionist for plumbers",
+  "answer": "An AI receptionist for a plumbing company answers every call, asks first whether water is still running, tells the caller to close the main shut-off, and transfers active leaks and sewage backups to the on-call plumber. Routine calls about drains, water heaters, camera inspections and after-hours rates are answered from your facts, and each job is saved as a callback task with the address and the fixture involved.",
+  "takeaways": [
+    "The first question on every call: is water still running, and can you close the main shut-off?",
+    "Active leaks, sewage backups and no-water calls in a freeze are transferred to the on-call plumber.",
+    "Gas smells and scalding water get the CPSC's safety wording before any booking.",
+    "A scheduled workflow keeps urgent callback requests in front of the on-call plumber at every run until one of the team picks them up."
+  ],
+  "sections": [
+    {
+      "h2": "What do people ask when they call a plumber?",
+      "md": "A plumbing line mixes panic and routine more sharply than almost any other trade. The same hour can bring a sewage backup in a basement and a question about the price of a new faucet. Calls a plumbing office hears every week:\n\n- \"Water is spraying from under the sink and I can't find the shut-off.\"\n- \"Every drain downstairs is gurgling and the toilet is backing up into the shower.\"\n- \"The water heater is leaking from the bottom. Is it going to burst?\"\n- \"There's a smell of gas near the water heater closet.\"\n- \"Our pipes froze overnight. Nothing comes out of the kitchen tap.\"\n- \"The water bill doubled and we can hear water running somewhere in the wall.\"\n- \"Can you snake a kitchen drain today, and how much is it?\"\n- \"Do you do camera inspections of the sewer line before we buy a house?\"\n- \"We want to switch to a tankless water heater. Do you install those?\"\n- \"The hot water is scalding. Can you turn the heater down?\"\n- \"I'm a property manager with twelve units. Do you have account pricing?\"\n- \"Do you charge more at night or on Sundays?\"\n\nMost of these are about price, availability and booking. A few involve water that is still running, sewage, gas or scalding water, where the first minute of the call matters more than any booking."
+    },
+    {
+      "h2": "Which calls does the assistant handle, and which go to the on-call plumber?",
+      "md": "**It answers and books** from the facts you load: areas served, working hours, the after-hours rate, whether drain cleaning has a fixed price, camera inspections, water heater brands and types, property manager accounts. For every job it collects the address, the fixture or pipe involved, whether water is still flowing, how old the water heater is if that is the problem, and access notes. Each job request becomes a callback task in your CRM with the caller's number.\n\n**Active water and sewage go to a person.** On the **Voice** page, choose **Transfer the call to your team**, enter the on-call plumber's mobile as the **Team number** with its country code, and set **When** to **Any time the assistant answers** if someone is on call around the clock. Your instructions decide which calls are transferred: water that cannot be stopped, sewage coming up through a drain, a leaking water heater with water spreading, or no water at all in freezing weather.\n\n**Gas comes before plumbing.** Many plumbers service gas water heaters and gas lines, so callers report gas smells to them. The US Consumer Product Safety Commission advises anyone who smells gas or hears gas leaking to leave the home immediately and contact local gas authorities from outside, without operating electronics such as lights or phones before leaving (CPSC, March 2026 winter safety release, read 10 December 2026). Load that wording, or your own country's, as the first thing the assistant says on a gas call.\n\n**Scalding water is a safety question too.** The CPSC's tap water scald guidance urges users to lower their water heaters to 120 degrees Fahrenheit and says most adults suffer third-degree burns after two seconds in 150-degree water (CPSC, \"Avoiding Tap Water Scalds\", read 10 December 2026). The assistant can say that and book a visit to check the thermostat or a mixing valve, rather than talking the caller through adjusting a gas water heater.\n\nPut the rules in **Voice → Call settings → Instructions for calls**, used instead of the Persona instructions on calls. An example:\n\n> First ask whether water is still running. If it is, ask whether they know where the main shut-off valve is and tell them to close it, then transfer the call. If sewage is coming up through a drain, tell them to stop using water in the house, then transfer. If they smell gas, tell them to leave and call the gas utility from outside. Never quote a price for a repair you have not been given, and never promise an arrival time."
+    },
+    {
+      "h2": "How should a plumbing company set up its phone line?",
+      "md": "On **Assistants → (your assistant) → Voice**:\n\n1. **Answer voice calls**: on, with your numbers assigned in **Telephony → Number Routing**. A firm that serves landlords and restaurants often gives commercial accounts their own number, routed to an assistant that asks for the property or the account name first.\n2. **Greeting**: put the urgent question first. For example: \"Thanks for calling [Company]. Is water running right now that you can't stop? If not, tell me what's going on.\"\n3. **Answering hours**: **Always**, or **On a schedule** with **Outside these hours** set to **Forward to another number** for a firm whose on-call plumber prefers every night call to ring through.\n4. **Also take callback requests**: on, so a caller who is not transferred still leaves a task with their request and number.\n5. **Languages**: add the languages your customers speak; it answers in the language the caller speaks.\n\nCalls come in over Twilio or your own SIP trunk, so the number painted on your vans stays the same."
+    },
+    {
+      "h2": "Which plumbing answers should be loaded word for word?",
+      "md": "Add these under **Learning Context → Questions and answers** (Add a question → Question, Answer). The assistant gives these exact answers when a caller asks one in their own words. Replace each [bracket].\n\n1. **Q:** Where is my main water shut-off usually? **A:** In most homes it is [where the water line enters the house: a basement wall, a utility closet, or a box near the street]. Turn it clockwise until it stops.\n2. **Q:** My water heater is leaking. What should I do now? **A:** Turn off the cold water valve on top of the heater. For an electric heater, switch off its breaker; for a gas heater, set the control to off. Then we will send someone.\n3. **Q:** Do you snake drains at a fixed price? **A:** [Yes. A standard drain clearing from an accessible cleanout is [price]. Main lines are quoted on site.]\n4. **Q:** Do you do sewer camera inspections for home buyers? **A:** [Yes. We record the line and send the video and a short report within [24] hours.]\n5. **Q:** Do you install tankless water heaters? **A:** [Yes. We check your gas line size or electrical supply first, because tankless units often need more of either.]\n6. **Q:** Is there an extra charge after hours? **A:** [Visits between [18:00] and [7:00], and on Sundays and holidays, are charged at [rate].]\n7. **Q:** Do you work for property managers? **A:** [Yes. We keep an account per property, accept work orders by phone or email, and send invoices to the manager.]\n8. **Q:** Will you pull the permit for a water heater replacement? **A:** [Yes, where [city or county] requires one. It is included in the quote.]\n\nThe persona, 20 more answers and the details to collect are in the [plumbing company assistant starter](/templates/assistant-starter/plumbing-company/)."
+    },
+    {
+      "h2": "How are the callbacks on drain and water heater requests scored?",
+      "md": "Most callback tasks from the receptionist are not emergencies: blocked drains, a water heater on its last legs, a running toilet. The office's callback decides whether that request becomes a booked job or a call to a competitor. In **Voice QA → Departments → (Office) → Scoring → Rules**, choose **Weighted** scoring and add the rules in the table to a custom category \"Callbacks on job requests\", scored **Only on calls it applies to**. A rule that does not apply is left out of the score, never scored as zero.\n\nAdd an **Outcome** \"Job booked\" (One of a few choices: Booked, Quote visit booked, Not booked), with reasons such as Price, Fixed it themselves, Chose another plumber, No slot soon enough. Emergency calls on the same line are better scored with their own rules: the [plumbing emergency call scorecard](/templates/voice-qa-scorecard/plumbing-emergency-calls/) has them."
+    },
+    {
+      "h2": "Which workflow keeps an urgent request in front of the on-call plumber?",
+      "md": "Water that will not stop and sewage coming up a drain are put through to the on-call plumber during the call; that transfer is the first line of defence. The workflow covers what is left on the board afterwards: the frozen-pipe call taken as a request at 5 a.m., or a backup reported while the on-call phone was busy.\n\nCallback tasks from calls land in the first column of the default board with Medium priority. The title is \"Callback request:\" with the caller's name and number, and the description lists the phone and name, then the job after \"Request:\": the address, the fixture or pipe, and whether water is still flowing. In **Workflows → Yours → New workflow**, set up a sweep that reads that column:\n\n```text\nWHEN  On a schedule\n      Times: 06:00, 08:00, 10:00, 12:00, 14:00, 16:00, 18:00, 20:00\n      Days:  Monday … Sunday\n1. Find records  \"Urgent jobs on the board\"   (step id: find_urgent_jobs)\n     Find: Tasks\n     Where: Title        contains   Callback request\n            Description  contains   sewage\n            Status       is         Todo\n   ├─ Found records → For each\n   │      List to loop over: Matching tasks     Call each item: task\n   │      Notify  Tell: on-call plumber\n   │              Subject:      Dispatch: {{item.title}}\n   │              What it says: {{item.description}}\n   │              Links to:     A task — current item › Task ID\n   └─ No matches → nothing\n```\n\nA task has to satisfy every rule in the Find step to be picked, so \"no water\", \"backing up\" and \"still running\" each get their own copy of the workflow. Upper and lower case are treated alike, and the phrase may sit anywhere in the description.\n\nThe notification opens the task. The on-call plumber drags it to In Progress, raises its priority to Critical and gives it a deadline; until then the same job is announced again at the next run, two hours later, so nobody can sleep through it. When the plumber has connected their Google Calendar, CRM tasks with a deadline sync to it as events, both ways, so the job can sit on their phone calendar as well as in the app.\n\nTimes follow the workflow's own time zone, set under **More → Settings**, and a run missed by more than five minutes is skipped. Press **Run test** under **Tests** on today's board: it lists who would be told about which jobs, without notifying anyone."
+    },
+    {
+      "h2": "Which numbers tell a plumbing owner the line is working?",
+      "md": "- **Calls transferred at night** versus callback tasks, from the task times on **CRM → Tasks**: if most night calls are transfers, your instructions may be too cautious; if almost none are, read a few to check nothing urgent waited.\n- **Job booked rate** on callbacks, in **Voice QA → Reports → Progress**, with **Why calls were not Job booked** beside it.\n- **Top intents** on the assistant's **Analytics** page: a spike in \"frozen pipe\" or \"no water\" intents after a cold night tells you to move a second plumber onto emergency work.\n- **Satisfaction and sentiment** on the same page, for calls the assistant handled alone."
+    },
+    {
+      "h2": "What does a freezing Saturday look like with an AI receptionist?",
+      "md": "An illustration, not a real firm's figures. A plumbing company with five plumbers and one on call, after the first hard frost:\n\n- **5:40**: a caller has water spraying from a split pipe in the garage. The assistant tells them to close the main shut-off, then transfers the call to the on-call plumber.\n- **6:30–9:00**: 14 calls about frozen pipes with no water. The assistant takes each as a callback request with the address and which taps are affected, and the 08:00 sweep sends the open no-water requests to the on-call plumber. Three callers are told to stop using water after sewage starts backing up in a basement drain; those calls are transferred.\n- **9:15**: a caller smells gas in the water heater closet. The assistant tells them to leave and call the gas utility from outside, then takes a callback request for a visit once the utility has made it safe.\n- **11:00**: a property manager asks for a camera inspection at a rental. The loaded answer explains the report, and the request becomes a task.\n- **Monday**: Voice QA has scored the office's callbacks. Two did not state the weekend rate before booking; the office manager reviews them with the team."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for office callbacks on drain, water heater and fixture requests",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the fixture and the symptom",
+        "Agent names the drain, fixture or heater and what it is doing, as the customer described it",
+        "15"
+      ],
+      [
+        "Checks whether it got worse",
+        "Agent asks whether water is now running, spreading or backing up since the request was left",
+        "15"
+      ],
+      [
+        "Asks the water heater basics",
+        "On a water heater call, agent asks gas or electric, tank or tankless, and roughly how old",
+        "15"
+      ],
+      [
+        "States the price basis",
+        "Agent gives the fixed price, the visit charge or the after-hours rate that applies before booking",
+        "20"
+      ],
+      [
+        "Books a named window",
+        "Agent offers a day and a window, or a quote visit, instead of 'later this week'",
+        "20"
+      ],
+      [
+        "Mentions the cleanout or access",
+        "Agent asks where the cleanout, crawlspace or heater is and how to reach it",
+        "10"
+      ],
+      [
+        "Closes with the call-ahead",
+        "Agent confirms the plumber will call before arriving and on which number",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will it tell callers how to find their shut-off valve?",
+      "a": "Yes, in the words you load. Most plumbers describe where the main valve usually is in local homes and how to close it, then transfer the call when water is still running."
+    },
+    {
+      "q": "Can it quote a price for a blocked drain?",
+      "a": "Only the prices you load, such as a fixed drain-clearing price or an after-hours rate. Anything else becomes a callback task for the office to quote."
+    },
+    {
+      "q": "What happens to calls the on-call plumber does not answer?",
+      "a": "Turn on Also take callback requests on the Voice page: the caller's request and number are saved as a task in your CRM, so nothing is lost."
+    },
+    {
+      "q": "Can landlords and tenants both call about the same property?",
+      "a": "Yes. The assistant takes each call as its own callback request. Give property managers their own number in Number Routing if you want those calls handled separately."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/templates/assistant-starter/plumbing-company/",
+    "/templates/voice-qa-scorecard/plumbing-emergency-calls/",
+    "/industries/plumbing/whatsapp-assistant/",
+    "/industries/home-services/crm/",
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/blog/connect-ai-voice-agent-sip-pbx/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning",
+      "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.cpsc.gov/s3fs-public/5098-Tap-Water-Scalds.pdf",
+      "title": "Avoiding Tap Water Scalds - US Consumer Product Safety Commission",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json page.enableLabel Answer voice calls; numbers.description assigned in Telephony; FE locales/en/telephony.json routing.*: Number Routing",
+    "FE locales/en/agents-voice.json sound.greetingLabel Greeting; sound.languagesHint answers in the language the caller speaks",
+    "FE locales/en/agents-voice.json answering.*: Always / On a schedule; Outside these hours: Forward to another number",
+    "FE locales/en/agents-voice.json handoff.*: Transfer the call to your team, Team number with country code, When: Any time the assistant answers, Also take callback requests (task in your CRM)",
+    "FE locales/en/agents-voice.json callSettings.instructionsHint: Instructions for calls used instead of Persona instructions on calls",
+    "BRIEF section 0: Twilio or your own SIP trunk; phone outcome is a callback request / task",
+    "API apps/backoffice-api/src/modules/voice/voice.service.ts createCallbackTask: callback task on the default board, priority P2 (Medium), with phone, name and request",
+    "FE locales/en/agents-context.json faq.*: Questions and answers, Add a question",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*: Weighted, Only on calls it applies to, left out never zero, One of a few choices, reasons; voiceqa-reports.json Progress, Why calls were not",
+    "API apps/backoffice-api/src/modules/voice/voice.service.ts:1831-1880 createCallbackTask: title 'Callback request: <caller name> (<phone>)' or 'Callback request (<phone>)', description with Phone, Name and Request:, on the default task board in its first column; API apps/backoffice-api/src/modules/crm/task-status/task-status.service.ts:7-11 (default columns Todo, In Progress, Done)",
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:645-647 (a scheduled run starts with nothing but the organization); FE locales/en/workflows-elements.json triggers.schedule.*, FE workflows-help.json manual.triggers.schedule.* (On a schedule: Times, Days, the workflow's own time zone, a slot missed by more than five minutes is skipped)",
+    "API prisma/schema.prisma model Task (@wf expose Title, Description, Deadline, Priority, Board, Status); API apps/backoffice-api/src/modules/workflow/workflow-crm.service.ts:1333-1337 (task status/board/assignee), :1410-1420 (named by name, case-insensitive), :1553-1595 (text columns: contains, case-insensitive); engine/context.ts CrmListFilter (every rule must hold); FE workflows-elements.json findMany.* (Find records: Find, Tasks, Where; never archived, at most 500)",
+    "FE locales/en/workflows-elements.json forEach.* (List to loop over, Call each item), notify.* (Tell, Subject, What it says, Links to); API apps/backoffice-api/src/modules/workflow/workflow-engine.service.ts:998-1020 (inside a loop over tasks the item is the task: {{item.title}}, {{item.description}}, Task ID); API engine/handlers/notify.handler.ts:1-23",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs the workflow without sending or notifying anything)",
+    "FEAT / CLIN CalendarPage: two-way Google Calendar sync of tasks with a deadline",
+    "API templates stickyNotes: Tests run steps on a real record without writing anything",
+    "FEAT: Analytics intents, satisfaction and sentiment"
+  ],
+  "updated": "2026-12-10"
+}

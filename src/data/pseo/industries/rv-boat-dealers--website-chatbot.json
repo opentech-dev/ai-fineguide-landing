@@ -1,0 +1,165 @@
+{
+  "set": "industries",
+  "slug": "rv-boat-dealers/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for RV and Boat Dealers: Specs, Trade-Ins",
+  "description": "A website chatbot for RV and boat dealers: specs from your listings, HIN and VIN for trade-ins, sea trials, winterizing and finance passed to people.",
+  "h1": "Website chatbot for RV and boat dealers",
+  "target_phrase": "website chatbot for rv and boat dealers",
+  "answer": "A website chatbot for an RV or boat dealer answers spec and availability questions from your listings and brochures, takes down trade-ins with the hull identification number or VIN, engine hours and photos, and collects winterizing and storage requests. Trade-in values, payment and loan questions, deposits and sea-trial bookings go to the right person, and a workflow turns each chat into a dated finance or appraisal task.",
+  "takeaways": [
+    "Spec sheets, listings and an optional inventory Action give the assistant its facts.",
+    "Towing answers stay with the trailer's published weights and the shopper's own vehicle manual.",
+    "Trade-ins are taken down with the 12-character HIN or the VIN, hours and photos.",
+    "Trade-in values, payments, deposits and sea trials go to people under Your own reasons.",
+    "A workflow turns finance and trade-in chats into tasks and tags winterizing demand."
+  ],
+  "sections": [
+    {
+      "h2": "What do RV and boat shoppers ask a dealer's web chat?",
+      "md": "An RV or a boat is a long, careful purchase, and shoppers do their research in the evenings, often months before they buy. The questions are detailed and technical:\n\n- \"What's the dry weight and hitch weight of the 26-foot trailer on your lot?\"\n- \"Can my half-ton pickup tow it?\"\n- \"How many hours are on the outboard of the used center console?\"\n- \"Is the trailer included with the boat, and when were its bearings done?\"\n- \"Does the motorhome's generator run, and how many hours does it show?\"\n- \"Do all three slide-outs work? Any signs of water damage?\"\n- \"Can I take the boat out on a sea trial before I decide?\"\n- \"What would you give me for my 2015 bowrider? Here's the hull number.\"\n- \"What would my monthly payment be over 15 years?\"\n- \"Do you winterize and shrink-wrap, and how early should I book?\"\n- \"Do you deliver to the marina or the campground?\"\n- \"Will you be at the boat show in [month], and can I see this model there?\"\n\nA dealership can answer most of these from its listings and spec sheets. The chat's job is to give those answers at 22:00 and send the rest, with the details already collected, to the right person in the morning."
+    },
+    {
+      "h2": "How does the chatbot learn your units and their specs?",
+      "md": "- **Learning Context → Websites**: your new and used inventory pages, crawled with their sub-pages and kept in sync, so a sold unit stops appearing in answers after the next sync.\n- **Learning Context → Documents**: manufacturer spec sheets and brochures as PDF (length, beam, draft, dry weight, hitch weight, tank sizes, sleeping places), your service menu with winterizing and spring commissioning packages, and an inventory export as Excel or CSV with engine hours, generator hours and stock numbers.\n- **Actions**, if your dealer management or inventory system has an API: the assistant calls it during the chat with the stock number and reads back whether the unit is still available and where it sits (main lot, overflow lot or marina).\n\nTowing questions need a firm rule. In **Assistant Persona → Custom instructions**, write: \"Give a unit's weights only from its spec sheet. Never say whether a shopper's vehicle can tow it; tell them to compare the trailer's weights with the tow ratings in their vehicle's manual, and offer a call with our sales team.\" That keeps a fact-based answer without the dealership guessing about someone else's truck."
+    },
+    {
+      "h2": "Which chats go to sales, finance or the service desk?",
+      "md": "The assistant gives facts; people make offers. On the **Human Handoff** page, keep **The visitor asks for a person** on and write **Your own reasons**:\n\n> Hand over when the shopper wants a trade-in value, asks what their own payment or rate would be or about a loan application, wants to hold a unit or pay a deposit, wants to book a sea trial or a walkthrough for a set day, reports a problem with a unit they bought from us, or asks about water damage, accident history or repairs not described on the unit's page.\n\nFinancing questions are the most common of these. The assistant can describe the lenders you work with and what a shopper needs to apply, as your finance page states; the figures come from your finance manager. A handed-over chat waits in **Messages**, where the right person picks it up with the unit, the trade-in and the photos in view.\n\nFor service, turn on **Calls and contact requests** on the **Features** page: a shopper who wants to book winterizing can ask for a call, and the request opens in the **Inbox** and is emailed to the service team."
+    },
+    {
+      "h2": "How should the chat take down a boat trade-in?",
+      "md": "A trade-in figure needs the right boat. In the United States, 33 CFR 181.25 sets a hull identification number (HIN) of 12 characters: the first three identify the manufacturer, the next five are the serial number, the ninth and tenth give the month and year of certification or manufacture, and the last two give the model year. Under 33 CFR 181.29, the primary HIN is fixed to the starboard outboard side of the transom, near the top, on boats with transoms (govinfo, read 10 December 2026).\n\nSo the chat asks for the 12-character HIN and where to find it, plus engine make, horsepower and hours, and a few photos. Turn on **Images** under **Visitors can send** on the **Features** page. For RVs, ask for the 17-character VIN, the mileage on a motorhome, and the generator hours. The assistant does not value the unit; it collects what the appraiser needs and hands over. Other countries use other identifiers, such as the craft identification number in Europe; ask for the one your buyers have."
+    },
+    {
+      "h2": "Which questions and answers should an RV or boat dealer load?",
+      "md": "Add these under **Learning Context → Questions and answers** and replace the [brackets].\n\n1. **Q:** Can I take the boat on a sea trial? **A:** Yes, [after a refundable deposit of a set amount / by appointment], at [marina or ramp], weather permitting. Leave your details and our sales team agrees a time.\n2. **Q:** Is the trailer included? **A:** [Boats listed \"with trailer\" include it; the listing says its make and year.] Ask about any unit and I'll check its page.\n3. **Q:** What does your pre-delivery inspection cover? **A:** [Engine and systems run-up, a water test, appliance checks, a walkthrough of every system on handover day.]\n4. **Q:** How long is the walkthrough at handover? **A:** About [two hours for an RV and an hour on the water for a boat]. Bring everyone who will use it.\n5. **Q:** When should I book winterizing? **A:** Bookings open [in August]; slots fill by [mid-October]. The package includes [engine and water system winterizing, fuel stabilizer and shrink-wrap].\n6. **Q:** Do you store units over the winter? **A:** [Indoor and outdoor storage from November to April; boats are shrink-wrapped for outdoor storage.]\n7. **Q:** Do you deliver? **A:** [We deliver within a set distance and launch at local marinas; ask for the fee for your location.]\n8. **Q:** Can I order a model you do not have on the lot? **A:** Yes, for [brands we carry]. Factory orders usually take [several months]; a salesperson confirms the build slot."
+    },
+    {
+      "h2": "Where should the chat sit, and when should it ask for details?",
+      "md": "Under **Publish**, use all three forms. **On your website** puts the chat button on every inventory page. **A link**, printed as a QR code on your boat show or RV show stand, lets visitors ask about a model while your team is busy with other buyers. **Inside a page** embeds it in your \"Value my trade\" or service booking page.\n\nOn the **Features** page, turn on **Collect leads** with **When it asks** set to **When the visitor shows interest**, so someone reading about hull lengths is not asked for a phone number, but someone asking for a sea trial is. Useful **Session Variables**:\n\n- `unit_type` (One of a list): Travel trailer, Fifth wheel, Motorhome, Campervan, Outboard boat, Inboard or sterndrive boat, Pontoon, Personal watercraft\n- `unit_of_interest` (Text): stock number, make, model and year\n- `trade_in` (Text): HIN or VIN, make, model, year, engine or generator hours\n- `finance_wanted` (Yes or no)\n- `service_needed` (Several from a list): Winterizing, Shrink-wrap, Storage, Spring commissioning, Repair\n\nWith **Suggested questions** such as \"Book a sea trial\", \"Value my trade-in\" and \"Winterizing prices\", the first tap tells you what the shopper came for."
+    },
+    {
+      "h2": "Which workflow routes finance and trade-in chats?",
+      "md": "Build it in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (filter **Which assistant**: the website assistant)\n- → **If / else**: collected `finance_wanted` is yes → **Create task** \"Finance call: {{conversation.collected.unit_of_interest}}\" (Assign to: the finance manager; Due: 2 hours after now; Type of task: Call; Link to contact)\n- → **If / else**: collected `trade_in` is not empty → **Create task** \"Prepare appraisal from chat details\" (Assign to: the used-unit buyer; Due: 1 day from now) → **Notify** the buyer\n- → **If / else**: collected `service_needed` contains Winterizing → **Add or remove tags**: \"Winterizing 2026\" on the contact\n\nThe template **Follow up a new contact** on **Workflows → Templates** is ready to turn on as well: it opens a follow-up task, due tomorrow, for each new contact with a phone number. Run both in **Tests** on last week's chats first."
+    },
+    {
+      "h2": "Which Voice QA rules fit the call that books a sea trial or walkthrough?",
+      "md": "After the chat, someone phones to book the viewing. If those calls are recorded, score them in **Voice QA → Departments → the department → Scoring → Rules**, in a category scored **Only on calls it applies to** with \"What it covers\": \"an outgoing call to a web chat lead to book a sea trial, a viewing or a walkthrough\". Use **Weighted Scoring**, and add **Call data** \"Viewing booked\" (Yes or no)."
+    },
+    {
+      "h2": "Which numbers show the chat is bringing buyers in?",
+      "md": "- **What shoppers asked**: intents and sentiment on the assistant's **Analytics** page. Many towing questions on one trailer model means its listing needs weights up front.\n- **Leads by unit type**: contacts with `unit_type` filled, and **New deals by source** on **CRM → Dashboard**.\n- **Finance and appraisal tasks**: how many the workflow created in **CRM → Tasks**, and how fast they were closed.\n- **Winterizing demand**: contacts tagged \"Winterizing 2026\" by the end of September, against the slots you have.\n- **Viewing booked**: the call data in **Voice QA → Reports**, with the weakest rule under **Reports → Rules**."
+    },
+    {
+      "h2": "What does an autumn week look like with the chatbot on?",
+      "md": "An illustration for a dealer selling travel trailers and fishing boats, not data from a real one.\n\n- **Monday night**: 29 chats. 17 are spec and availability questions answered from the listings. Five shoppers ask about towing and get the trailer's weights with the advice to check their vehicle's manual. Four want winterizing and are tagged; three ask for trade-in values and give a HIN and engine hours.\n- **Tuesday 09:00**: the used-unit buyer has three appraisal tasks with the details and photos; the finance manager has two finance calls due by 11:00.\n- **Wednesday**: one shopper at a regional boat show scans the stand's QR code, asks about the 21-foot model's fuel capacity and books a sea trial for Saturday.\n- **Friday**: the service manager counts the \"Winterizing 2026\" tags and opens two extra shrink-wrap days."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for calls booking a sea trial or walkthrough from a web chat lead (weighted)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the chat",
+        "Names the unit by stock number or model and the question the shopper asked",
+        "10"
+      ],
+      [
+        "Confirms the unit is available and where",
+        "Checks the unit is still for sale and says whether it is on the lot, the overflow lot or in the water",
+        "20"
+      ],
+      [
+        "Books a dated viewing",
+        "Agrees a day and time for the sea trial, viewing or walkthrough, with the weather plan for a boat",
+        "25"
+      ],
+      [
+        "Collects the trade-in identifiers",
+        "Asks for HIN or VIN, year, and engine or generator hours if a trade-in was mentioned",
+        "15"
+      ],
+      [
+        "Leaves finance figures to the finance manager",
+        "Gives no personal rate or payment; offers a call with the finance manager",
+        "15"
+      ],
+      [
+        "Says what to bring",
+        "Tells the shopper what to bring or wear and who should come",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will the chatbot tell a shopper whether their truck can tow a trailer?",
+      "a": "Write it so it does not: it gives the trailer's weights from the spec sheet and asks the shopper to compare them with the tow ratings in their vehicle's manual, then offers a call with sales."
+    },
+    {
+      "q": "Can shoppers send photos of the boat they want to trade in?",
+      "a": "Yes. Turn on Images under Visitors can send on the Features page. The photos stay with the chat for the appraiser who picks it up."
+    },
+    {
+      "q": "Can we use the chat at boat and RV shows?",
+      "a": "Yes. Under Publish, A link gives you an address you can print as a QR code on the stand, so visitors can ask questions while your team is with other buyers."
+    },
+    {
+      "q": "How do winterizing requests reach the service team?",
+      "a": "Turn on Calls and contact requests: each request opens in the Inbox and is emailed to the team. A workflow can also tag the contact so you can count the demand."
+    },
+    {
+      "q": "Can the chatbot check if a unit has sold today?",
+      "a": "Yes, when your inventory system has an API: an Action reads the unit's status during the chat. Otherwise it answers from your inventory pages, which are kept in sync."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/rv-boat-dealers/crm/",
+    "/industries/car-dealerships/website-chatbot/",
+    "/templates/workflow/new-contact-follow-up/",
+    "/blog/add-ai-chatbot-to-your-website/",
+    "/blog/human-handoff-ai-to-live-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title33-vol2/xml/CFR-2024-title33-vol2-sec181-25.xml",
+      "title": "33 CFR 181.25 Hull identification number format - govinfo",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title33-vol2/xml/CFR-2024-title33-vol2-sec181-29.xml",
+      "title": "33 CFR 181.29 Hull identification number display - govinfo",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-documents.png",
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/assistant-actions.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json tabs.*: Websites (crawled with sub-pages, kept in sync), Documents (PDF, Excel, CSV), Questions and answers; FEAT 'Knowledge'",
+    "FE modules/agents/actions/ActionsPage.tsx: Actions call your systems during a chat (BRIEF 0: chat channels)",
+    "FE locales/en/agents.json persona.*: Custom instructions",
+    "FE locales/en/agents.json handoff.*: The visitor asks for a person, Your own reasons, chat waits in Messages",
+    "FE locales/en/agents-features.json requests.contactLabel/contactHint: Calls and contact requests open in the Inbox and are emailed to your team",
+    "FE locales/en/agents-features.json attachments.*: Visitors can send Images",
+    "FE locales/en/agents.json publish.*: On your website, A link (QR code), Inside a page",
+    "FE locales/en/agents-features.json leads.*: Collect leads, When it asks: When the visitor shows interest; questions.*: Suggested questions",
+    "FE locales/en/agents-variables.json: Text, Yes or no, One of a list, Several from a list; lowercase_with_underscores",
+    "FE locales/en/workflows-elements.json triggers.infoCollected.label On collected info updated, filter Which assistant; If / else; createTask.*; Notify; Add or remove tags; Tests",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: {{conversation.collected.<name>}} syntax for collected values, op contains",
+    "FE apps/ai-workspace/src/modules/workflows/elements/condition.ts: operator is not empty",
+    "FE locales/en/workflows-widgets.json relativeDate.*: Due N hours after now / N days from now",
+    "API modules/workflow/templates/new-contact-follow-up.template.ts: ready to turn on; contact created with a phone number -> follow-up task due tomorrow",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*",
+    "FEAT; screen assistant-analytics.png: intents, sentiment; screen crm-dashboard.png New deals by source; voiceqa-reports.json Rules"
+  ],
+  "updated": "2026-12-10"
+}

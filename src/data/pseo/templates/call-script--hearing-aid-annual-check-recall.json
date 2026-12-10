@@ -1,0 +1,118 @@
+{
+  "set": "templates",
+  "slug": "call-script/hearing-aid-annual-check-recall",
+  "lang": "en",
+  "title": "Hearing Aid Annual Check Recall Call Script (AI Calls)",
+  "description": "AI call script recalling hearing aid wearers for their yearly check: slow, clear wording, relatives, repairs, warning signs, retries, promotion variant.",
+  "h1": "Hearing aid annual check recall call script",
+  "target_phrase": "hearing aid annual check recall script",
+  "answer": "This call script lets an AI voice assistant phone hearing aid wearers who are due their yearly check. It names the clinic and says it is automated in the first sentence, speaks slowly and says every time twice, lets a relative arrange the visit, logs repairs, sends warning signs to a doctor, takes preferred days for the front desk, and never calls again anyone who asks it not to.",
+  "takeaways": [
+    "Outreach campaign with a first message and script using {{firstName}}, {{last_check}}, {{aid_model}} and {{audiologist}}.",
+    "Written for listeners with hearing loss: short sentences, pauses, every day and time said twice.",
+    "A relative who handles appointments can arrange the check.",
+    "Warning signs go to a doctor and the team; the script never sells new aids.",
+    "Two retries a day apart; never retried after a decline or a request not to be called."
+  ],
+  "sections": [
+    {
+      "h2": "The annual hearing check recall script",
+      "md": "Copy each block into the campaign wizard as the steps show, and replace every [bracket].\n\n```text\nCAMPAIGN DETAILS\nName:           Annual hearing check – [month]\nCampaign type:  Outreach (write the call script yourself)\nDescription:    Patients whose last annual check was 11+ months ago. Goal: book the\n                annual check, or log a repair or warning sign for the team.\n\nAI AGENT\nAI assistant:   [your clinic's voice assistant, with a clear, calm voice]\nCall languages: [leave as the assistant's, or set per campaign]\nFirst message:  Hello {{firstName}}. This is the automated assistant from [Clinic name],\n                calling about your yearly hearing aid check. Is it all right to talk\n                for a minute?\n\nCustom script:\nYou are calling {{firstName}} {{lastName}} for [Clinic name], a hearing clinic in [town].\nTheir last annual check was on {{last_check}}. They wear {{aid_model}} hearing aids,\nfitted by {{audiologist}}.\n\nHow to speak: slowly, one short sentence at a time. Pause after each question. If they\nask you to repeat, say it again in different, simpler words. Say every day and time\ntwice.\n\n1. Say who you are, that you are the clinic's automated assistant, and that the call\n   is about their yearly hearing aid check.\n2. If it is not a good time, ask when to call back, thank them and end the call.\n3. If someone else answers, ask whether {{firstName}} can come to the phone. If they\n   help {{firstName}} with appointments, you may arrange the check with them.\n4. Explain the check: a hearing test, a clean and check of the aids, and adjustments\n   if needed. It takes about [45] minutes. [It is included in their aftercare.]\n5. Ask how the aids are working. If they are not working at all, or lost or broken,\n   say you will pass a repair request to the team, who will call back.\n6. If they mention a sudden change in hearing, ear pain, fluid from the ear, or\n   dizziness, say: \"Please contact your doctor about that today. I'll also ask the\n   clinic team to call you.\" Do not ask more about it.\n7. Ask which days and times suit them: morning or afternoon, and which weekdays.\n   Ask whether someone will come with them.\n8. Repeat the days they chose, twice, and say the clinic will call or write to confirm\n   the exact time [today].\n9. Never recommend new hearing aids, never say their hearing has changed, and never\n   discuss prices beyond \"[aftercare details at link or by phone]\".\n10. If they say they no longer use the clinic or don't want these calls, thank them,\n    confirm you will not call again, and end the call.\n11. Close: repeat what was agreed and the clinic's number, [number], slowly.\n\nContact-field placeholders used: {{firstName}}, {{lastName}} (built in);\n{{last_check}}, {{aid_model}}, {{audiologist}} (contact custom fields).\nWhen a contact has no value for one, the call still goes out and the assistant is told\nit does not have that detail.\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer – retry after 1440 min (same time next day)\n                     Busy      – retry after 30 min\n                     Failed    – retry after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nMaximum parallel calls: 2 (so the front desk can confirm bookings the same day)\n\nSCHEDULE\nCalling hours:  Mon–Fri 10:00–12:00 and 14:00–16:30 (clinic time zone)\n```"
+    },
+    {
+      "h2": "When should a clinic run this campaign?",
+      "md": "Hearing aid wearers are usually asked to come back once a year: a fresh hearing test, a deep clean, new tubing or domes, and an adjustment if their hearing has moved. Many forget. Letters go unopened and a reminder message is easy to ignore, while a phone call reaches them, provided the voice is slow and clear.\n\nRun it monthly on the patients whose last check was eleven or more months ago, or in a quiet month to fill the diary. It also finds the patients who stopped wearing their aids, whose aids broke and were put in a drawer, and those who moved away, which is worth knowing for the patient list.\n\nThe script never sells. It books an aftercare visit, logs repairs and passes warning signs to people. Upgrades are a conversation for the audiologist in the room."
+    },
+    {
+      "h2": "Why is the script written for listeners with hearing loss?",
+      "md": "Everyone this campaign calls wears hearing aids, and many find phone calls hard. So the script tells the assistant to speak slowly, use short sentences, pause after questions, rephrase rather than repeat, and say every day and time twice. Step 3 lets a partner or adult child who handles appointments arrange the check, which is often how the booking actually happens.\n\nBefore launch, place test calls to a colleague who wears aids, with the phone on their usual ear. Choose the assistant's voice on its **Voice** page; test calls use the campaign's exact assistant, first message, script and outbound number."
+    },
+    {
+      "h2": "Which calling rules apply to recall calls?",
+      "md": "Automated calls are regulated by country, and a recall call can be treated as a health care message, a service reminder or marketing. In the US, 47 CFR 64.1200 is one example of what to check (govinfo.gov, read 10 December 2026):\n\n- an artificial or prerecorded voice message must state clearly, at the beginning, the identity of the business responsible for the call, and state a telephone number of that business during or after the message;\n- telephone solicitations to residential subscribers may not be made before 8 a.m. or after 9 p.m. at the called party's local time;\n- the rule has a separate paragraph for calls that deliver a \"health care\" message made by or on behalf of a covered entity, with its own conditions.\n\nThe first message names the clinic and says the caller is the automated assistant; step 11 gives the clinic's number; the schedule calls only in daytime hours. Whether you need the patient's prior consent depends on your country and the call's content; check with your adviser, and only call patients your records allow you to call. **Do not retry on** \"Person asked not to be contacted again\" stops further attempts; remove those patients from the segment too."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Contact fields**: {{last_check}}, {{aid_model}} and {{audiologist}} must exist as contact custom fields. Import them with the segment (CSV or XLSX) from your clinic system's patient list.\n- **Who to call**: a segment of patients with aids from your clinic, last check 11+ months ago, and no open repair. Leave out anyone who returned their aids during the trial.\n- **Retries**: a full day between no-answer retries suits people who are out at appointments in the morning. Drop to 1 retry for patients you also wrote to this month.\n- **Languages**: set **Call languages** on the campaign to call a group of patients in their own language.\n- **Counting results**: to see accepted, declined and callback as a conversion report, run the promotion variant below instead of outreach."
+    },
+    {
+      "h2": "The promotion variant",
+      "md": "```text\nPROMOTION VARIANT (Campaign type: Promotion) – counts accepted / declined / callback\n\nOffer:         An annual hearing check with a clean and re-tune of your aids,\n               [included in your aftercare], booked this month.\nFirst message: Hello {{firstName}}. This is the automated assistant from [Clinic name].\n               Is it all right to talk for a minute about your yearly hearing aid check?\nPitch script:  Steps 1–11 above, with step 4 ending: \"Would you like me to pass your\n               preferred days to the team to book it?\"\n```"
+    },
+    {
+      "h2": "How do you read the results?",
+      "md": "The campaign report shows each call's outcome: Completed, No answer, Busy, Rejected, Not interested, Failed and Skipped, with **Export** for the list. The front desk works through the completed calls the same day, booking the days each patient chose. Repairs and warning signs mentioned in step 5 and 6 should reach the team that afternoon; give the report to the person who handles repairs as well as the one who books checks. Patients who said they moved or no longer want calls come off the recall list in your clinic system."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start an outreach campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. In Campaign details, enter the name and description and choose Campaign type: Outreach."
+    },
+    {
+      "name": "Paste the first message and script",
+      "text": "In AI agent, pick the clinic's voice assistant, paste the First message and Custom script, and insert the contact fields with the field buttons so each placeholder is recognised."
+    },
+    {
+      "name": "Choose the patients",
+      "text": "In Segments, import a CSV or XLSX of patients due their check with last_check, aid_model and audiologist columns, or pick a segment from Telephony → Segments.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the channel",
+      "text": "In Retry logic, set Max retry attempts to 2 with the three Retry on delays, and tick all three Do not retry on reasons. In Outbound channel, choose your Twilio or SIP channel and Maximum parallel calls 2. Check everything on Review."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "Set the start date, last day, calling hours per weekday and the time zone. Place test calls to a colleague who wears hearing aids, then Launch.",
+      "screen": "media/screens/campaign-report.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will patients with hearing loss manage an AI call?",
+      "a": "The script makes the assistant speak slowly, pause after questions, rephrase when asked and say every day and time twice. Test it with a colleague who wears aids before launching."
+    },
+    {
+      "q": "What if a relative answers the phone?",
+      "a": "Step 3 asks for the patient and, if the relative handles their appointments, arranges the check with them."
+    },
+    {
+      "q": "Does the script try to sell new hearing aids?",
+      "a": "No. Step 9 rules out recommending aids or commenting on hearing; upgrades are for the audiologist at the appointment."
+    },
+    {
+      "q": "What happens when a patient's aid model is missing from their record?",
+      "a": "The call still goes out. The assistant is told it does not have that detail and works without it."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/hearing-aid-clinics/crm/",
+    "/industries/hearing-aid-clinics/ai-receptionist/",
+    "/templates/assistant-starter/hearing-aid-clinic/",
+    "/voice-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title47-vol3/xml/CFR-2024-title47-vol3-sec64-1200.xml",
+      "title": "47 CFR 64.1200 Delivery restrictions - govinfo.gov",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-report.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.*: Campaign details, Campaign type outreach / survey / promotion",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant, First message, Call languages, Offer, Custom script / Pitch script",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS (firstName, lastName, name, email, phone) and custom-field codes; unknownFieldsNote (c23ff988b): a contact missing a field is still called, the assistant is told it does not have that detail",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0–10, Retry on no answer / busy / failed with Retry after (min), Do not retry on: Person declined the call, Conversation finished, Person asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*, step6.*: segments, CSV/XLSX import; Outbound channel, Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json: Schedule (start, last day, calling hours per weekday, one time zone), test calls, Launch, Outcome breakdown, Export; testCallForm.intro: test call uses the campaign's exact assistant, first message, script and outbound number",
+    "FE locales/en/agents-voice.json sound.*: Voice chosen on the assistant's Voice page"
+  ],
+  "updated": "2026-12-10"
+}

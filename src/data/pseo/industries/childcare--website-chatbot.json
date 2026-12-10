@@ -1,0 +1,152 @@
+{
+  "set": "industries",
+  "slug": "childcare/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Childcare: Places, Waiting Lists, Visits",
+  "description": "A website chatbot for nurseries and childcare centres: answers places, fees and funded hours from your own policies, books visits and keeps a waiting list.",
+  "h1": "Website chatbot for nurseries and childcare centres",
+  "target_phrase": "website chatbot for childcare",
+  "answer": "A website chatbot for a nursery answers parents in the evening, when they compare settings: ages taken, places for their start date, sessions, fees, how funded hours work at your setting, meals and settling in. It records the child's age, start date and days needed, books a visit or adds the family to the waiting list, and hands one child's health, needs or safety to the manager.",
+  "takeaways": [
+    "Ages, sessions, fees and funded-hours rules come only from your own fee sheet and policies.",
+    "Variables record the child's age, the start date, the days needed and whether the family uses funded hours.",
+    "Visit requests become tasks for the manager; families with no place yet are tagged for the waiting list.",
+    "Allergies, medical and additional needs, safeguarding worries and complaints go to a person at once.",
+    "The manager's calls to chat enquiries are scored with a Visit booked outcome."
+  ],
+  "sections": [
+    {
+      "h2": "What do parents ask a nursery's website chat?",
+      "md": "Parents look for childcare months before they need it, usually late in the evening and often on a phone. They write short, practical questions:\n\n- \"Do you have a place for a 10-month-old from September, three days a week?\"\n- \"How long is the waiting list?\"\n- \"Do you take the 30 free hours? How does it work with your fees?\"\n- \"What are your opening hours? I finish work at 18:00.\"\n- \"Are meals included, and can you cater for a dairy-free diet?\"\n- \"Do I have to provide nappies?\"\n- \"Can we come and look around before deciding?\"\n- \"How does settling in work?\"\n- \"Do you close for two weeks in August?\"\n- \"What happens if my child is ill? Do I still pay?\"\n- \"Can we do mornings only?\"\n- \"My son has a speech delay. Can you support him?\"\n\nMost of these have an answer that is already written in your fee sheet, parent handbook and policies. A few are about one child's health or needs, and those deserve a conversation with the manager, not a chat reply."
+    },
+    {
+      "h2": "What does the chat answer, and what goes to the manager?",
+      "md": "**Answered from your documents**: age range, rooms, opening hours, sessions, fees, funded-hours rules at your setting, what is included and what costs extra, closure dates, settling-in, the sickness policy as written, how the waiting list works and how to book a visit. Upload the fee sheet, parent handbook and policies under **Learning Context → Documents**, and add your website under **Websites**.\n\nOn the **Features** page, set **What it answers** to **Only what it has learned**, with a **Reply to other questions** such as: \"I can help with places, sessions, fees and visits. For anything else, leave your email and our manager will reply.\" Add to **Custom instructions**: \"Never give medical, dietary or development advice. Never say whether a specific child can attend while unwell; quote the sickness policy and suggest the parent calls the nursery.\"\n\n**Handed to the manager**: on **Human Handoff**, turn on **Hand chats to your team** and add **Your own reasons**:\n\n- an allergy, medical condition or medication the child needs;\n- additional needs, a disability or a development concern;\n- any worry about a child's safety or wellbeing;\n- a complaint, or a question about an invoice already sent;\n- a question about a child who already attends.\n\nThe parent sees \"Connecting you to an operator…\", and the chat waits in **Messages** for the manager. If a message describes an emergency, the Custom instructions should tell the assistant to tell the parent to call [emergency number] now, before handing over."
+    },
+    {
+      "h2": "How should the chat explain government-funded hours?",
+      "md": "Carefully, with your setting's own rules next to the official ones. In England, GOV.UK says working parents may be able to get 30 hours of free childcare a week for 38 weeks of the year, for a child aged 9 months to 4 years, and that the hours can sometimes be stretched over more weeks if you take fewer hours, depending on the provider. Parents who are approved receive an 11-digit code to give to their childcare provider, and must sign in to their childcare account every 3 months to confirm their details are up to date. Providers may ask parents to pay for extras such as meals, nappies, hours beyond the free ones and additional activities like trips, should agree to alternatives such as bringing your own food or nappies, and a parent can still get the free childcare without paying for extras (GOV.UK, Free childcare for working parents, read 10 December 2026).\n\nLoad those facts as a Questions and answers pair, then a second pair with your own practice: whether you stretch hours, which extras you charge, and when you need the code. The chat then answers the two questions parents actually mean: \"Do you take it?\" and \"What will I still pay?\". Outside England, write the pairs from your own government's scheme."
+    },
+    {
+      "h2": "Which Features settings suit a nursery website?",
+      "md": "- **Suggested questions**: \"Check for a place\", \"Funded hours\", \"Fees and sessions\", \"Book a visit\".\n- **Lead collection**: **Collect leads**, **When it asks: When the visitor shows interest**. Under **Fields a lead needs**, tick email or phone, and the child's age and start date, so every enquiry the manager sees is usable.\n- **Calls and contact requests**: a parent can ask for a call; each request opens in the **Inbox** and is emailed to your team.\n- **Initial Contact Form**: leave it off. Parents comparing settings at 22:00 leave if asked for details before a first answer.\n- **Chat hours**: **Always**; most searching happens outside opening hours.\n- **Publish**: **On your website** on every page, and **A link** as a QR code on leaflets for baby groups and clinics."
+    },
+    {
+      "h2": "Which session variables should a nursery collect?",
+      "md": "Create them on **Session Variables**; they are filled once a conversation ends.\n\n| Name | Type | What to look for |\n|---|---|---|\n| child_age_months | Number | The child's age in months, worked out from what the parent says |\n| start_date | Text | When the parent wants childcare to start |\n| days_needed | Several from a list | Monday, Tuesday, Wednesday, Thursday, Friday |\n| session_type | One of a list | Full days, Mornings, Afternoons, Not sure |\n| uses_funded_hours | Yes or no | The parent plans to use government-funded hours |\n| wants_visit | Yes or no | The parent asks to look around |\n\nAdd the presets **Name**, **Email**, **Phone** and **Summary**, then in **CRM → Settings → Custom fields** create contact fields from what your assistants collect. When a lead is collected, the contact is found or created by email and then phone, the values are written on it and the chat is linked."
+    },
+    {
+      "h2": "Which workflow books visits and keeps the waiting list?",
+      "md": "In **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: the nursery assistant; On these channels: web).\n- → **If / else**: `wants_visit` is Yes → **Create task** (Task: \"Book a visit: {name}, child {child_age_months} months\"; Notes: start date, days, session type, funded hours and the chat summary; Assign to: the manager; Due: tomorrow; Type of task: Call; Link to contact) → **Notify** the manager.\n- → else: **Add or remove tags**: add \"Waiting list\" and a tag for the start term, for example \"Sept intake\".\n\nWhen a place comes up, **Find records** (Find: Contacts; With any of these tags: Waiting list, Sept intake) inside a workflow **On a schedule** gives the manager a list to call. Try each workflow from **Tests** on a real chat; a test writes nothing."
+    },
+    {
+      "h2": "How should the manager's calls to chat enquiries be scored?",
+      "md": "The call that follows a chat decides whether a family visits. If those calls are recorded, score them in **Voice QA → Departments → the department → Scoring → Rules**: a category \"Calls to new enquiries\", \"What it covers\": \"an outgoing call to a parent who asked about a place in the website chat\", **Only on calls it applies to**, **Weighted Scoring**.\n\nAdd an **Outcome** \"Visit booked\" (Yes or No) with reasons when it is not a success: No place for start date, Days not available, Fees, Chose another setting, Not reachable. **Reports → Progress** then shows why families did not visit, and a run of \"Days not available\" for Fridays tells you where demand is."
+    },
+    {
+      "h2": "Which numbers show the chat is filling places?",
+      "md": "- **What parents ask**: Client Intents on the assistant's **Analytics** page. Funded-hours questions rise before each term.\n- **Answer quality**: average score and needs-improvement in **Analytics**, and the chat transcripts the manager reads in **Messages**.\n- **Waiting list size by term**: the tags in **CRM → Contacts**.\n- **Visit requests**: open call tasks in **CRM → Tasks**.\n- **Visits booked from calls**: the Visit booked outcome in **Voice QA → Reports → Progress**."
+    },
+    {
+      "h2": "What does a week of enquiries look like? An example",
+      "md": "An illustration for a 60-place day nursery, not real data:\n\n- **Sunday 21:00-23:30**: 14 chats. Eight ask about funded hours and what extras cost; the chat quotes the official rules and your extras policy. Five ask about places for September.\n- **Sunday 22:10**: a parent explains her daughter has a nut allergy and asks how meals are handled. That is a handoff reason; the chat waits in **Messages**, and the manager replies on Monday morning with the cook's allergy procedure.\n- **Monday 08:30**: the manager has six visit tasks with the child's age, days and start date on each, and nine families tagged \"Waiting list\" and \"Sept intake\".\n- **Friday**: of six calls to chat enquiries, four booked a visit; the two others wanted Fridays only, which are full."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for the manager's calls to chat enquiries (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Uses what the chat collected",
+        "Mentions the child's age, start date and days from the chat",
+        "10"
+      ],
+      [
+        "Checks the place honestly",
+        "Says clearly whether the room has a place for those days and date, or explains the waiting list",
+        "20"
+      ],
+      [
+        "Explains fees and funded hours as written",
+        "Fees, extras and funded-hours practice match the fee sheet",
+        "20"
+      ],
+      [
+        "Asks about the child",
+        "Asks about routines, settling and anything the family wants staff to know",
+        "15"
+      ],
+      [
+        "Offers a visit with a date",
+        "Proposes a specific day and time to look around",
+        "25"
+      ],
+      [
+        "Confirms in writing",
+        "Says the visit details will be emailed",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will the chat tell parents whether their child can come in when ill?",
+      "a": "No. It quotes your sickness policy as written and suggests the parent calls the nursery; Custom instructions stop it from judging a particular child's symptoms."
+    },
+    {
+      "q": "Can parents see live availability for each room?",
+      "a": "Yes, in the chat, when your nursery management system has an API connected as an assistant action. Otherwise the chat collects the days and start date, and the manager confirms."
+    },
+    {
+      "q": "Do parents have to give their details before asking a question?",
+      "a": "No. With lead collection set to ask when the visitor shows interest, parents get answers first and are asked for details when they want a visit or a place."
+    },
+    {
+      "q": "Can the chat answer in Polish, Urdu or Romanian?",
+      "a": "Yes. The chat interface is available in 24 languages and the assistant replies in the language the parent writes in."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/education/",
+    "/industries/childcare/ai-receptionist/",
+    "/templates/assistant-starter/childcare-center/",
+    "/blog/add-ai-chatbot-to-your-website/",
+    "/blog/human-handoff-ai-to-live-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/free-childcare-if-working",
+      "title": "Free childcare for working parents: Overview - GOV.UK",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.gov.uk/free-childcare-if-working/what-youll-get",
+      "title": "Free childcare for working parents: What you'll get - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-documents.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Documents, Websites, Questions and answers",
+    "FE locales/en/agents-features.json scope.* (Only what it has learned, Reply to other questions), questions.*, leads.* (Collect leads, When the visitor shows interest, Fields a lead needs), requests.contact* (Inbox, emailed), contactForm.* (Initial Contact Form), hours.* Always",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Connecting you to an operator, waits in Messages",
+    "FE locales/en/agents.json publish.*: On your website, A link (QR code)",
+    "FE locales/en/agents-variables.json: Number, Text, Several from a list, One of a list, Yes or no; presets Name, Email, Phone, Summary",
+    "FE locales/en/crm-settings.json customFields.sync.title",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact by email then phone, values written, conversation linked",
+    "FE locales/en/workflows-elements.json: On collected info updated, If / else, Create task, Notify, Add or remove tags, On a schedule, findMany.* (Find: Contacts; With any of these tags)",
+    "FE modules/agents/actions/ActionsPage.tsx: actions in chat",
+    "FE locales/en/voiceqa-departments.json category.*, outcome.*; voiceqa-reports.json Progress",
+    "FEAT: chat interface in 24 languages, replies in visitor's language; screen assistant-analytics.png intents, average score, needs improvement",
+    "API templates stickyNotes: Tests write nothing"
+  ],
+  "updated": "2026-12-10"
+}

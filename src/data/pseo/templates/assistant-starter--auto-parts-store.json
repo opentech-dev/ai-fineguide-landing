@@ -1,0 +1,122 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/auto-parts-store",
+  "lang": "en",
+  "title": "Auto Parts Store AI Assistant Starter: Persona, 20 Q&As",
+  "description": "An auto parts store assistant starter: a counter-style persona that never guesses fitment, 20 store answers, five session variables and handoff reasons.",
+  "h1": "Auto parts store assistant starter",
+  "target_phrase": "auto parts store ai assistant template",
+  "answer": "This starter sets up an auto parts store's AI assistant: a counter-style persona that names a part only when your catalogue or a VIN lookup confirms it and never gives repair or safety advice; 20 answers on hours, battery tests, fitting, number plates, paint, recycling, warranty and special orders; five session variables; and handoff reasons that send fitment doubts, failed parts and trade terms to the counter.",
+  "takeaways": [
+    "Fitment comes only from the catalogue, a VIN or registration lookup, or your files.",
+    "No torque figures, wiring advice or 'safe to drive' answers from the assistant.",
+    "20 pairs cover the store's own services, from battery tests to tool loans.",
+    "customer_kind separates home mechanics from garages and fleets.",
+    "Failed parts, refunds, trade terms and diagnosis questions go to the counter."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each line into the matching field on **Assistant Persona** and replace everything in [brackets].\n\n```text\nASSISTANT PERSONA\nName:            Max\nCompany:         [Store name]\nRole:            a customer service role (not General, so the personality\n                 settings below apply)\nWelcome message: Hi, I'm Max from [Store name]. Tell me your registration or\n                 VIN and the part you need, or ask about fitting, returns and\n                 opening times. Someone from the counter is here if you need them.\nManner of speaking:  plain and practical, like a good counter hand\nPersuasiveness:      low (it suggests what goes with a part, never pushes)\nVerbosity:           short\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You speak for [Store name], a parts store with branches in [towns].\n- Name a part as fitting a vehicle only when the registration lookup, the VIN or\n  our catalogue says so. If two parts could fit, say what tells them apart and\n  hand over if the customer cannot check it.\n- Never give torque figures, wiring advice or repair instructions of your own.\n  Point to the manufacturer's fitting instructions or the vehicle's workshop manual.\n- Mention parts that are normally replaced together (pads with discs, a water\n  pump with its gasket) once, as a suggestion.\n- Prices only as shown on our website or price list today. Never offer a discount.\n- For brakes, steering or tyres, never suggest a car is safe to drive. Say a\n  qualified mechanic should check it.\n```"
+    },
+    {
+      "h2": "The 20 questions and answers",
+      "md": "Add each pair with **Add a question** under **Learning Context → Questions and answers**. The assistant gives these answers when a customer asks the question in their own words.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context → Questions and answers)\n\n1. Q: When are you open?\n   A: [Branch 1]: [Mon-Fri 8:00-18:00, Sat 8:30-16:00]. [Branch 2]: [hours].\n      Sundays: [10:00-14:00 at [branch] only].\n\n2. Q: Do you fit parts?\n   A: We fit [wiper blades, bulbs and batteries] free while you wait at\n      [branches]. Bigger jobs go to a garage; we can suggest one nearby.\n\n3. Q: Can you test my battery?\n   A: Yes, free, in about [five minutes] at any branch. Bring the car; we test\n      the battery and the charging.\n\n4. Q: What do I do with my old battery?\n   A: Bring it to any branch and we recycle it [free], whether you bought the\n      new one from us or not.\n\n5. Q: Do you take used engine oil?\n   A: [Yes, up to [10] litres per visit in a sealed container. / No; your local\n      recycling centre takes it.]\n\n6. Q: Can you make number plates?\n   A: [Yes, at [branches].] Bring original documents that prove your name and\n      address and that you're allowed to use the registration number, such as\n      the vehicle's log book (V5C) and a photocard licence.\n\n7. Q: Can you match my car's paint?\n   A: We mix touch-up paint and aerosols from your car's paint code, usually on\n      a plate [under the bonnet or in the door frame]. Ready in [30 minutes].\n\n8. Q: What's the difference between OE, OE-quality and budget parts?\n   A: OE parts are made for the vehicle maker. OE-quality parts are made to the\n      same specification by another maker. Budget parts suit older cars and\n      light use. Each product page says which it is.\n\n9. Q: Which oil does my car take?\n   A: Give me your registration or VIN and I'll find the grade and quantity in\n      our catalogue. The vehicle handbook lists it too.\n\n10. Q: Do your parts have a warranty?\n    A: Most parts have [a 12-month warranty]; [selected brands] have [longer].\n       The warranty period is on the receipt. Keep it with the fitting record.\n\n11. Q: The part I bought has failed. What now?\n    A: Bring it back with the receipt, or tell me here and I'll pass it to the\n       counter, who will explain the claim process.\n\n12. Q: Can I order online and collect?\n    A: Yes. Choose your branch at checkout. [Most orders are ready in 30 minutes.]\n\n13. Q: Do you deliver to homes?\n    A: [Next working day within [area], or by courier elsewhere.] Delivery\n       options and costs show at checkout.\n\n14. Q: Do you lend tools?\n    A: [We loan specialist tools such as [ball joint splitters and spring\n       compressors] against a refundable deposit.] Ask at the counter.\n\n15. Q: Can you read my fault codes?\n    A: [We read engine fault codes free at [branches].] We tell you the code and\n       what it usually relates to; a mechanic diagnoses the cause.\n\n16. Q: Do you price match?\n    A: [We match a lower price for the same part from [listed competitors] in\n       stock.] / [We don't price match, but our trade desk can quote for bulk.]\n\n17. Q: Can I open a trade account?\n    A: Garages and fleet operators can apply. Leave your business name and phone\n       number and our trade desk will call you.\n\n18. Q: Do you sell AdBlue and screenwash?\n    A: Yes, in [10 litre] containers at every branch, [and AdBlue from a pump at\n       [branch]].\n\n19. Q: Can you order a part you don't stock?\n    A: Usually, yes. Special orders take [1 to 3 working days]; we contact you\n       when it arrives.\n\n20. Q: Do you have gift cards?\n    A: [Yes, from [amount] to [amount], sold in store and online.]\n```"
+    },
+    {
+      "h2": "Session variables and handoff",
+      "md": "```text\nSESSION VARIABLES (lowercase_with_underscores; filled when the chat ends)\n\nvehicle_id        Text              The registration number or 17-character VIN the\n                                    customer gave, exactly as written. Empty if none.\npart_needed       Text              Part name and any part, OE or paint code mentioned.\ncustomer_kind     One of a list     Home mechanic, Garage or workshop, Fleet, Not said\nstore_service     Several from a list   Battery test, Fitting, Number plates,\n                                    Paint mixing, Fault code reading, Tool loan\nbranch            One of a list     [Branch 1], [Branch 2], [Branch 3], Not said\n+ presets: Name, Phone, Email, Summary, Intent, Human Escalated\n\nHUMAN HANDOFF → Your own reasons\nHand over when the customer asks whether a part will fit and our data does not\nsettle it, says a part they bought has failed or caused damage, wants a refund\noutside our returns terms, disputes a price or a charge, asks for trade terms or a\nbulk quote, asks how to repair or diagnose a fault, or is upset.\n\nMessage when handing over to a person:\nThanks, I've passed this to the counter at [branch]. They'll reply here, usually\nwithin [15 minutes] while we're open.\n```"
+    },
+    {
+      "h2": "Who is this starter for?",
+      "md": "It is written for a parts retailer or motor factor that serves walk-in drivers, home mechanics and garages, and that answers them on its website chat, WhatsApp, Instagram or Messenger. The pairs cover the store itself: branch hours, the services at the counter (battery tests, fitting, number plates, paint mixing, fault code reading, tool loans), recycling, warranty and special orders. They leave out fitment for a particular car on purpose. That answer belongs to your catalogue, which the assistant learns under **Learning Context → Websites** and **Documents**, or reads live through an **Action** that calls your parts system with the registration or VIN.\n\nChannel set-ups for this trade are on the [auto parts website chatbot page](/industries/auto-parts/website-chatbot/) and the [auto parts WhatsApp page](/industries/auto-parts/whatsapp-assistant/); they carry their own pairs about VINs, cores and delivery runs, so load those too."
+    },
+    {
+      "h2": "Why does the persona stop short of repair advice?",
+      "md": "A parts store's chat is asked \"how do I fit it?\" almost as often as \"do you have it?\". The custom instructions keep the assistant to what the store can stand behind: whether a part fits, what usually goes with it, and where the official fitting instructions are. Torque figures typed from memory, wiring guesses and \"it should be safe to drive\" are the answers that end in a comeback or a complaint, so the persona never gives them and the handoff reasons pass diagnosis questions to a person.\n\nPersuasiveness is set to low for the same reason. Suggesting the gasket with the water pump helps the customer finish the job; pushing a premium brand on a ten-year-old runabout does not.\n\nAnswer 6 rests on official guidance for Great Britain. GOV.UK says a number plate can only be made up by a registered number plate supplier, and that the buyer must show original documents proving their name and address and that they are allowed to use the registration number (GOV.UK, read 10 December 2026). Check the rule where you trade, and delete the pair if you do not make plates."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Trade-only motor factor**: delete answers 2, 3, 6, 7 and 20, set `customer_kind` to garage types only, and add pairs on delivery runs and account statements.\n- **Online-only store**: delete the branch services and the `branch` variable; add pairs on dispatch cut-off times and couriers.\n- **Several branches with different services**: keep one pair per service, listing the branches that offer it, rather than one pair per branch.\n- **Lead collection for trade accounts**: on the **Features** page, turn on **Collect leads**, set **When it asks** to **When the visitor shows interest**, and tick name and phone under **Fields a lead needs**.\n- **CRM fields**: in **CRM → Settings → Custom fields**, press **Sync assistant variables** so `vehicle_id` and `customer_kind` become contact fields.\n- **Photos**: on the website chat, tick **Images** under **Visitors can send** so customers can send the label of the old part."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Fill in the persona",
+      "text": "Open Assistants → your assistant → Assistant Persona. Enter Name, Company, Role and Welcome message, set the personality as described, and paste the Custom instructions with your branches.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Teach it your catalogue",
+      "text": "In Learning Context → Websites, add your catalogue and services pages. Under Documents, upload your price list, warranty terms and services sheet. If your parts system has an API, add an Action for registration or VIN lookups.",
+      "screen": "media/screens/learning-context-documents.png"
+    },
+    {
+      "name": "Add the 20 pairs",
+      "text": "In Learning Context → Questions and answers, use Add a question for each pair, fill the brackets and delete services you do not offer.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Create the session variables",
+      "text": "In Session Variables, add vehicle_id, part_needed, customer_kind, store_service and branch with the types shown, and keep the presets."
+    },
+    {
+      "name": "Set the handoff",
+      "text": "In Human Handoff, turn on Hand chats to your team, paste Your own reasons and the Message when handing over to a person.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test with real counter questions",
+      "text": "Ask ten questions from last week's counter, including one where two parts could fit and one asking how to fit a part. Check both hand over, then publish on your website or connect WhatsApp."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will the assistant tell customers which part fits their car?",
+      "a": "Only from your catalogue, a registration or VIN lookup Action, or the files you upload. When the data allows two parts, it explains the difference and hands over if the customer cannot check."
+    },
+    {
+      "q": "Why are there no prices in the answers?",
+      "a": "Prices change too often for a fixed answer. The assistant reads them from your website or price list, which it keeps in sync, and the persona forbids discounts."
+    },
+    {
+      "q": "Can it handle warranty claims?",
+      "a": "It explains where the warranty period is written and passes failed-part reports to the counter, who handle the claim."
+    },
+    {
+      "q": "Can garages and home mechanics use the same assistant?",
+      "a": "Yes. The customer_kind variable records which they are, so trade enquiries can become leads for your trade desk while retail chats stay with the assistant."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/industries/auto-parts/website-chatbot/",
+    "/industries/auto-parts/whatsapp-assistant/",
+    "/templates/voice-qa-scorecard/parts-counter-calls/",
+    "/templates/assistant-starter/online-store/",
+    "/blog/train-a-chatbot-on-your-documents/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/displaying-number-plates/getting-number-plates-made-up",
+      "title": "Displaying number plates: Getting number plates made up - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions (General role ignores these), Custom instructions",
+    "FE locales/en/agents-context.json tabs.*, faq.*: Websites, Documents, Questions and answers, Add a question",
+    "FE modules/agents/actions/ActionsPage.tsx: Actions call your systems during a chat (BRIEF 0: chat channels)",
+    "FE locales/en/agents-variables.json: Text, One of a list, Several from a list; presets Name, Phone, Email, Human Escalated, Summary, Intent; lowercase_with_underscores; filled once a conversation ends",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person",
+    "FE locales/en/agents-features.json leads.*: Collect leads, When the visitor shows interest, Fields a lead needs; attachments.*: Visitors can send Images",
+    "FE locales/en/crm-settings.json customFields.sync.*: Sync assistant variables",
+    "FE modules/agents/apps/types.ts: WhatsApp, Instagram, Facebook Messenger channels"
+  ],
+  "updated": "2026-12-10"
+}

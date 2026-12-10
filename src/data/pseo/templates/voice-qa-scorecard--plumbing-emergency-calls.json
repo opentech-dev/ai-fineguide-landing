@@ -1,0 +1,122 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/plumbing-emergency-calls",
+  "lang": "en",
+  "title": "Plumbing Emergency Call Scorecard: Shut-off, Sewage, Gas",
+  "description": "A Voice QA scorecard for plumbing emergency lines: address, rate and arrival rules, plus active water, sewage and gas categories and three alert tabs.",
+  "h1": "Plumbing emergency call scorecard",
+  "target_phrase": "plumbing emergency call scorecard",
+  "answer": "This scorecard grades calls on a plumbing company's emergency line out of 100. Five General rules cover the address, a callback number, the emergency rate and an honest arrival time; separate categories for active water, sewage backups and gas apply only when the call is about them. A Plumber dispatched outcome records why jobs were not sent, and three Needs attention tabs flag missed shut-off and gas instructions.",
+  "takeaways": [
+    "Weighted to 100: the shut-off instruction and the gas instruction carry 15 points each.",
+    "Active water, sewage and gas rules count only on calls about them.",
+    "Resolved by phone counts as a success: closing the shut-off is often the right result at 2 a.m.",
+    "Call data records the emergency type, whether the water stopped, who called and any damage."
+  ],
+  "sections": [
+    {
+      "h2": "The plumbing emergency call scorecard",
+      "md": "Copy this into Voice QA as shown in the steps. Pass criteria are written for the AI to judge from the transcript; swap the examples for your own rates and procedures.\n\n```yaml\ndepartment: Plumbing emergency line\nscoring_type: Weighted Scoring        # rules carry their own points; together 100\nreport_language: English              # Scoring -> Processing -> Report language\n\ncategories:\n  - name: General                     # every call on the emergency line\n    rules:\n      - rule: Picks up with the company and the question\n        passes: Says the company name and asks what is happening now, within the first sentence or two\n        type: Incoming\n        points: 5\n      - rule: Gets the property address early\n        passes: Takes the full address and a cross street or landmark before discussing anything else\n        type: Incoming\n        points: 10\n      - rule: Takes a number for the plumber\n        passes: Confirms a mobile the plumber can call on the way, which may differ from the number calling\n        type: Incoming\n        points: 5\n      - rule: States the emergency rate before dispatch\n        passes: States the after-hours or emergency charge, or how it is worked out, before the plumber is sent\n        type: All Calls\n        points: 10\n      - rule: Gives a realistic arrival estimate\n        passes: Gives a time range the company can keep, or says when the plumber will call with one\n        type: All Calls\n        points: 10\n\n  - name: Active water\n    scored: Only on calls it applies to\n    what_it_covers: Water is leaking, spraying or spreading inside the property, or a pipe has burst or frozen.\n    rules:\n      - rule: Gives the shut-off instruction\n        passes: Tells the caller to close the main shut-off valve (or the fixture's own valve), helps them find it, and checks whether the water has stopped\n        type: Incoming\n        points: 15\n      - rule: Warns about water and electricity\n        passes: Asks whether water is near outlets, appliances, the electrical panel or a ceiling light, and if so tells the caller to keep clear\n        type: Incoming\n        points: 10\n\n  - name: Sewage backup\n    scored: Only on calls it applies to\n    what_it_covers: Sewage or waste water is coming up through a floor drain, shower, bath or toilet.\n    rules:\n      - rule: Stops further use\n        passes: Tells the caller to stop running water, flushing and using appliances that drain until the line is cleared\n        type: Incoming\n        points: 10\n      - rule: Keeps people away\n        passes: Advises keeping children and pets away from the affected area\n        type: Incoming\n        points: 5\n\n  - name: Gas\n    scored: Only on calls it applies to\n    what_it_covers: The caller smells gas or hears gas leaking, usually near a water heater, boiler or gas line.\n    rules:\n      - rule: Sends them outside first\n        passes: Tells the caller to leave the home now and call the gas utility or emergency services from outside, without switching lights or appliances on or off\n        type: Incoming\n        points: 15\n      - rule: Waits for the all-clear\n        passes: Explains the plumber comes once the utility has made the property safe, and takes the details for that visit\n        type: Incoming\n        points: 5\n\noutcome:\n  name: Plumber dispatched\n  what_to_ask_of_each_call: Was a plumber sent tonight, or a first-thing visit booked, on this call?\n  answer: One of a few choices\n  choices: [Sent now, First thing tomorrow, Resolved by phone, Not dispatched]\n  counts_as_success: [Sent now, First thing tomorrow, Resolved by phone]\n  when_it_is_not_a_success: [Emergency rate, Water off and can wait, Needs landlord approval, Outside service area, Calling another plumber]\n\ncall_data:\n  - name: emergency_type\n    type: One of a list\n    values: [Burst or leaking pipe, Frozen pipe, Water heater leak, Sewage backup, No water, Gas smell, Other]\n  - name: water_stopped_on_call\n    type: Yes or no\n    what_to_look_for: By the end of the call the caller says the water has stopped.\n  - name: caller_role\n    type: One of a list\n    values: [Owner, Tenant, Landlord, Property manager, Business]\n  - name: damage_reported\n    type: Yes or no\n    what_to_look_for: The caller mentions a wet ceiling, floor, wall or belongings.\n\nneeds_attention_tabs:\n  - name: No shut-off instruction\n    list_a_call_when: \"Gives the shut-off instruction\" has 0 of 15 points\n    # What to do: call the household back now and check the water is off.\n  - name: Waiting on a landlord\n    list_a_call_when: Plumber dispatched is not a success and the reason is Needs landlord approval\n    # What to do: call the landlord or property manager first thing and ask for approval.\n  - name: Gas call handled as plumbing\n    list_a_call_when: \"Sends them outside first\" has 0 of 15 points\n    # What to do: the manager calls the household today and reviews the call with the agent.\n```"
+    },
+    {
+      "h2": "Who should use it?",
+      "md": "It is written for whoever answers a plumbing company's emergency or after-hours line: the on-call plumber, a dispatcher, a partner answering from home, or an answering team you train. Emergency calls are short and stressful, and the order of what is said matters more than the politeness score of a normal booking call. The card rewards that order: address, then the instruction that stops the damage, then the rate and the arrival time.\n\nFour kinds of emergency get four sets of rules. General rules apply to every call on the line. Active water, sewage and gas each sit in a category scored **Only on calls it applies to**, so a burst-pipe call is never marked down for skipping the gas rules. The AI decides from \"What it covers\"; a rule that does not apply is left out of the score, never counted as zero. A routine booking that reaches the emergency line by mistake is scored on the General rules only."
+    },
+    {
+      "h2": "Why does the rate come before the dispatch?",
+      "md": "Because a surprise at the door at 2 a.m. turns a rescued kitchen into a complaint. \"States the emergency rate before dispatch\" passes when the caller hears the charge, or how it is worked out, before the plumber is sent. It costs a few calls: some people decide the leak can wait until morning once the water is off. Those calls show up as \"Water off and can wait\" in the outcome reasons, which is a good result for both sides, and the first-thing visit still counts as a success."
+    },
+    {
+      "h2": "Why does a gas call have its own category?",
+      "md": "Plumbers fit and repair gas water heaters and gas lines, so householders ring them when they smell gas. On that call the plumbing comes second. The US Consumer Product Safety Commission's March 2026 winter safety release says that anyone who smells gas or hears gas leaking should leave the home immediately and contact local gas authorities from outside, and should not operate electronics such as lights or phones before leaving (CPSC, read 10 December 2026). \"Sends them outside first\" follows that wording. Outside the United States, use the instruction of your own country's gas emergency service. The tab *Gas call handled as plumbing* lists any gas call where that rule scored zero, with the quote, so it is followed up the same day."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **No gas work**: keep the Gas category anyway. Callers will still ring you about gas smells.\n- **Commercial clients**: add a category \"Business premises\" with rules for asking about opening hours, who has keys and whether the business must close.\n- **Tenants and landlords**: if many callers are tenants, add a General rule \"Asks who approves the work\" for 5 points and take 5 from \"Takes a number for the plumber\".\n- **Fixed Scoring**: choose it to make each rule worth 10 points; the Needs attention tabs still work.\n- **Language**: rules can stay in English while calls are in another language; reports can be written in 30 languages.\n- **Coaching**: use the workflow template **Coaching after a low-scoring call** and change its rule from \"Greeting\" to \"Gives the shut-off instruction\", and the task owner to your service manager."
+    },
+    {
+      "h2": "What does a scored emergency call show?",
+      "md": "Each call shows the transcript, sentiment, a Pass, Partial or Fail for every rule that applied (N/A for the rest), quotes, a conclusion and suggestions, plus the outcome, its reason and the four call data values. Each customer's calls show their score on their CRM contact.\n\nAcross a month, **Reports → Rules** shows the weakest rule on the line, and **Reports → Progress → Why calls were not Plumber dispatched** shows whether the rate, landlord approvals or the service area cost you the most jobs. For what the AI receptionist should say before a call ever reaches a person, see the [plumbing AI receptionist](/industries/plumbing/ai-receptionist/)."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "In Voice QA → Departments → Add Department, name it \"Plumbing emergency line\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Enter the General rules",
+      "text": "Open the department → Scoring → Rules → General and add the five rules with their pass criteria, types and points."
+    },
+    {
+      "name": "Add Active water, Sewage backup and Gas",
+      "text": "Use Add Category three times, paste each What it covers text, choose Only on calls it applies to, and add the rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, name it Plumber dispatched, add the question, the four choices, the three successes and the five reasons. Under Call data, add emergency_type, water_stopped_on_call, caller_role and damage_reported.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the three tabs",
+      "text": "Under Scoring → Needs attention, add the tabs with their conditions and What to do lines, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Bring in calls",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Record the on-call mobile with the Android recorder, connect your phone system with a Custom integration, or upload a few calls to test.",
+      "screen": "media/screens/voiceqa-calls-list.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a frozen-pipe call lose points for skipping the sewage rules?",
+      "a": "No. Each emergency category is scored only on calls it applies to, so a frozen pipe is scored on General and Active water only."
+    },
+    {
+      "q": "Why is \"Resolved by phone\" a success?",
+      "a": "When the caller closes the shut-off and the damage stops, a visit can often wait until normal hours. That is a good result for the customer and for the on-call plumber."
+    },
+    {
+      "q": "Can we score the on-call plumber's mobile?",
+      "a": "Yes. The Android recorder sends calls from an Android phone into Voice QA, where they are scored with this department's rules."
+    },
+    {
+      "q": "Can we see how many emergency calls come from tenants?",
+      "a": "Yes. The caller_role call data records it on every call, so you can see how often a landlord's approval is part of the job."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/plumbing/ai-receptionist/",
+    "/industries/plumbing/whatsapp-assistant/",
+    "/templates/assistant-starter/plumbing-company/",
+    "/templates/voice-qa-scorecard/home-services-booking/",
+    "/blog/coach-call-center-agents-with-voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cpsc.gov/Newsroom/News-Releases/2026/CPSC-Issues-Winter-Weather-Safety-Tips-to-Prevent-Fires-and-Carbon-Monoxide-Poisoning",
+      "title": "CPSC Issues Winter Weather Safety Tips to Prevent Fires and Carbon Monoxide Poisoning",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-calls-list.png",
+    "media/screens/voiceqa-not-booked.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa-departments.json add.form.*: Add Department, Department Name, Scoring Type Weighted Scoring / Fixed Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.addCategory, category.*: What it covers, Only on calls it applies to, not applying left out never zero; rules.scoring.* Fixed 10 points each",
+    "FE locales/en/voiceqa-departments.json outcome.*: Name, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: One of a list, Yes or no",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.subjects.*: tabs on a rule's points, the outcome or its reason; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language",
+    "FEAT: transcript, sentiment, Pass / Partial / Fail, N/A, quotes, conclusion, suggestions; reports in 30 languages; each CRM contact's calls show their Voice QA score",
+    "FE locales/en/voiceqa-reports.json: Reports -> Rules, Progress, Why calls were not <outcome>",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: rule 'Greeting' to change",
+    "BRIEF section 0: call sources Android recorder, Custom integration, manual upload"
+  ],
+  "updated": "2026-12-10"
+}

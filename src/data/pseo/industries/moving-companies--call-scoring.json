@@ -1,0 +1,145 @@
+{
+  "set": "industries",
+  "slug": "moving-companies/call-scoring",
+  "lang": "en",
+  "title": "Call Scoring for Moving Companies: Sales, Dispatch, Claims",
+  "description": "Call scoring for movers: Voice QA departments for estimates, move coordination and claims, with delay-call rules, call data and a summary per contact.",
+  "h1": "Call scoring for moving companies",
+  "target_phrase": "call scoring for moving companies",
+  "answer": "Call scoring for a moving company means every phone call is transcribed and scored against your own rules, one department at a time: estimators on survey and price calls, coordinators on scheduling, delay and delivery-window calls, and the claims desk on damage reports. Managers see which rules each person misses, why calls did not book, and which customers to call back today.",
+  "takeaways": [
+    "Three departments, three rule sets: estimates, move coordination and claims.",
+    "Delay and delivery-window calls are scored for giving a new date, a reason and a written follow-up.",
+    "Call data captures the new pickup or delivery window from the conversation itself.",
+    "A workflow writes a summary of each coordination call on the customer's contact.",
+    "Needs attention lists today's calls where a customer was left without a new date."
+  ],
+  "sections": [
+    {
+      "h2": "Which calls at a moving company are worth scoring?",
+      "md": "A move is sold on one call and lived through on a dozen. The calls that decide whether a customer books, pays and reviews you well:\n\n- **Estimate calls**: the phone or video survey and the call that explains the price.\n- **Pre-move calls**: confirming the date, the arrival window, parking and what to pack.\n- **Change and delay calls**: a crew running late, a truck held up, a delivery window that moves because the customer's completion slipped.\n- **Delivery-day calls**: the driver's \"we're 30 minutes away\", or the customer ringing to ask where the truck is.\n- **Damage and claims calls**: a broken mirror, a scratched table, a missing box.\n- **Payment calls**: the balance due at delivery and the final bill.\n\nMost moving companies listen to a handful of these by chance. Voice QA scores every one against written rules, so the manager sees the patterns: the coordinator who never gives a new time, the estimator who forgets the stairs."
+    },
+    {
+      "h2": "How should the departments be set up?",
+      "md": "Under **Voice QA → Departments → Add Department**, create one department per team, each with **Weighted Scoring**:\n\n| Department | Calls | Rule type |\n|---|---|---|\n| Estimates | Surveys by phone or video, price explanations, estimate follow-ups | All Calls |\n| Move coordination | Confirmations, changes, delays, delivery windows, arrival calls | All Calls |\n| Claims | Damage and loss reports, claim updates | Incoming |\n\nThe rules for estimate calls are ready in the [moving estimate call scorecard](/templates/voice-qa-scorecard/moving-estimate-calls/). The rest of this page sets up move coordination, where most complaints start, and outlines claims.\n\nCalls arrive from your phone system through a **Custom integration** (any phone system with an HTTP API), from crew leaders' Android phones through the **Android recorder**, or by manual upload. Put your own depots' and subcontractors' numbers under **Settings → Excluded numbers** so internal calls are never scored, and switch on **Score new calls** and **Transcribe new calls** under **Processing**."
+    },
+    {
+      "h2": "What makes a good delay or change call?",
+      "md": "A delay call is where a moving company most often loses a customer's trust. The rules in the table score what the customer needs to hear: why, the new date or window, what happens to their goods meanwhile, and a written follow-up.\n\nUS federal rules for interstate household goods moves set the same bar. Under 49 CFR 375.605, when a mover cannot pick up or deliver on the dates or during the periods in the bill of lading, it must notify the individual shipper as soon as the delay becomes apparent, at its own expense, by one of six methods including telephone; it must advise the shipper of the dates or periods it expects to pick up or deliver, considering the shipper's needs; and it must make written records of the date, time and manner of the notification and of the amended dates, keeping them in the shipment file for one year (govinfo, 2024 edition, read 10 December 2026).\n\nVoice QA does not replace your shipment file, but it helps you see that the calls happen and say what they should. Each scored call keeps its date, time, transcript and the quotes behind each rule result. Check the rules that apply to your own moves and country.\n\nPut the delay rules in a category scored **Only on calls it applies to**, with \"What it covers\": \"The coordinator tells the customer that a pickup or delivery will not happen on the agreed date or in the agreed window, or agrees a new one.\" Confirmation calls and arrival calls are then not marked down for rules that do not fit them."
+    },
+    {
+      "h2": "Which call data and outcome should coordination record?",
+      "md": "Under **Scoring → Call data**, add what you want to read across calls without listening:\n\n- `call_reason` (One of a list: Confirmation, Customer change, Our delay, Delivery window, Arrival update, Payment)\n- `delay_cause` (One of a list: Truck or crew, Traffic or weather, Earlier job overran, Customer's keys or completion, Other)\n- `new_window` (Text): the new date or time window agreed, in the coordinator's words\n- `customer_upset` (Yes or no)\n\nUnder **Scoring → Outcome**, ask \"Did the customer leave the call with a confirmed date or window?\" as **Yes or No**, Yes counting as a success, with reasons when it is not: No date available yet, Customer refused the new date, Call cut off, Passed to a manager. **Reports → Progress** then shows how often customers were left without a date, and why.\n\nAdd two **Needs attention** tabs: \"No new date given\" (the outcome is not a success) with What to do \"Call the customer back today with a date or a time to expect one\", and \"Upset customer, low score\" (score under 60) for the operations manager."
+    },
+    {
+      "h2": "How should damage and claims calls be scored?",
+      "md": "Claims calls need a different tone and a different checklist. In the Claims department, keep the rules few and heavy: listens and acknowledges before explaining the process (20), records the item, the damage and when it was noticed (20), explains how to make a written claim and what to send, such as photos and the inventory number (25), gives a date for the next contact (20), and never admits or denies liability on the first call (15). Add `claim_item` (Text) and `photos_promised` (Yes or no) as call data. Set the outcome to \"Claim started\" (Yes or No) with reasons such as Customer wants to escalate, Item not on the inventory and Reported after the deadline in our terms."
+    },
+    {
+      "h2": "Which workflows act on scored calls?",
+      "md": "**Call summary on the contact.** In **Workflows → Templates**, choose **Call summary on the contact** and **Use this template**. When a call is transcribed, it writes a short summary on the caller's contact, and if the caller was promised a call back on a date, it makes a callback task due that day. A call with no contact is left alone. Filter it to the Move coordination department, and adjust what the summary asks for: the reason for the call, the new date or window, and what was promised. The contact's timeline then shows every change to the move in one place.\n\n**Coaching after a low-scoring call.** The template **Coaching after a low-scoring call** acts when a call scores under 60 or fails its \"Greeting\" rule. For coordination, change the rule to \"Gives a new date or window\", so every call that left a customer without a date becomes a coaching task.\n\nBoth have **Tests**: run them on yesterday's calls first; a test writes nothing."
+    },
+    {
+      "h2": "Which reports should a moving company's manager read?",
+      "md": "- **Reports → Progress**: average score per department over time, **What moved**, **How calls ended**, and **Why calls were not** confirmed, in your own reasons.\n- **Reports → Rules**: the strongest and weakest rules; for coordinators, often the written follow-up.\n- **Reports → By tag**: if you tag calls by depot or season, compare peak-season weeks with quiet ones.\n- **Staff**: who is scoring under 60, and the coaching list \"Work on these first\".\n- **Needs attention**: today's calls with no new date and upset customers.\n- On each CRM contact, the customer's calls and their Voice QA scores, next to the deal."
+    },
+    {
+      "h2": "What does a week of scored calls show? An example",
+      "md": "An illustration for a mover running eight crews in summer, not real data:\n\n- **Monday**: 140 calls scored across three departments. Move coordination averages 71; the weakest rule is \"Confirms in writing\".\n- **Tuesday**: a truck breaks down. Coordinators make 11 delay calls. Needs attention lists two where no new window was agreed; the operations manager calls both customers back before noon.\n- **Wednesday**: the Claims department shows \"Explains how to claim\" passing on every call, but `photos_promised` is No on half; the claims lead adds a sentence to the call guide.\n- **Thursday**: the summary workflow has written a note on each customer whose date moved, so the estimator selling them storage-in-transit sees the history.\n- **Friday**: coaching reviews go out under **My calls**, each with one **Well done** and one **To improve**."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for move coordination delay and change calls (scored only on calls they apply to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Calls as soon as the delay is known",
+        "Says when the problem was found and does not wait for the customer to chase",
+        "15"
+      ],
+      [
+        "Explains the reason plainly",
+        "Gives a short, honest reason without blaming the customer or the crew",
+        "10"
+      ],
+      [
+        "Gives a new date or window",
+        "Offers a specific new date or time window, or a time when one will be confirmed",
+        "25"
+      ],
+      [
+        "Considers the customer's needs",
+        "Asks about key collection, completion times, children, pets or work before fixing the new time",
+        "20"
+      ],
+      [
+        "Explains what happens to the goods",
+        "Says where the goods are and how they are kept until delivery",
+        "15"
+      ],
+      [
+        "Confirms in writing",
+        "Says the new date or window will be sent in writing today",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can we score calls our crew leaders make from their mobiles?",
+      "a": "Yes. The Android recorder sends calls from a phone into Voice QA, where they are matched to the person and scored with their department's rules."
+    },
+    {
+      "q": "Does a confirmation call get marked down for missing delay rules?",
+      "a": "No. The delay rules sit in a category scored only on calls it applies to, so a plain confirmation is scored on the general rules alone."
+    },
+    {
+      "q": "Can we see the agreed new delivery date without listening?",
+      "a": "Yes. A Text call data item captures the new date or window in the coordinator's words, and the summary workflow writes it on the contact."
+    },
+    {
+      "q": "How many departments should a small mover start with?",
+      "a": "Two: Estimates and Move coordination. Add Claims once damage calls are frequent enough to coach."
+    },
+    {
+      "q": "Can reports be read in Spanish?",
+      "a": "Yes. Each department's Report language is set under Processing, and reports can be written in 30 languages."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/moving-estimate-calls/",
+    "/industries/moving-companies/crm/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/best/call-center-qa-software/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol5/xml/CFR-2024-title49-vol5-sec375-605.xml",
+      "title": "49 CFR 375.605 How must I notify an individual shipper of any service delays? (2024 edition) - govinfo",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-dashboard.png",
+    "media/screens/voiceqa-progress.png",
+    "media/screens/voiceqa-staff-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*, add.form.scoringType.*: Departments, Add Department, Weighted Scoring; rulesEditor.* types All Calls / Incoming",
+    "BRIEF section 0: call sources Android recorder, Custom integration (phone system with an HTTP API), manual upload",
+    "FE locales/en/voiceqa-departments.json nav.settings.excludedNumbers, processing.*: Excluded numbers, Score new calls, Transcribe new calls, Report language",
+    "FE locales/en/voiceqa-departments.json category.*: What it covers, Only on calls it applies to",
+    "FE locales/en/voiceqa-departments.json callData.*: One of a list, Text, Yes or no; outcome.*: Yes or No, Counts as a success, When it is not a success; attention.*, tabEditor.* What to do",
+    "FE locales/en/voiceqa-reports.json: Progress (What moved, How calls ended, Why calls were not), Rules (strongest/weakest), By tag, Needs attention; voiceqa.json coaching Work on these first, Staff scoring under 60, review Well done / To improve, My calls",
+    "FEAT: each scored call keeps transcript, rule outcomes with quotes; each CRM contact's calls show their Voice QA score; reports in 30 languages",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed (departments filter), summary on the contact, callback task due on the promised date, call with no contact left alone",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score < 60 or failed Greeting rule; Tests write nothing"
+  ],
+  "updated": "2026-12-10"
+}

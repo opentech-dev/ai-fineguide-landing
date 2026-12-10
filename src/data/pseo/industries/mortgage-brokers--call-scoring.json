@@ -1,0 +1,149 @@
+{
+  "set": "industries",
+  "slug": "mortgage-brokers/call-scoring",
+  "lang": "en",
+  "title": "Call Scoring for Mortgage Brokers: Voice QA Rules",
+  "description": "How mortgage brokers score enquiry and file-status calls in Voice QA: no rate or approval promises, fair treatment of every caller, clear next steps.",
+  "h1": "Call scoring for mortgage brokers",
+  "target_phrase": "call scoring for mortgage brokers",
+  "answer": "Call scoring for a mortgage brokerage means each recorded call by loan officers and processors is transcribed and checked against your rules: no rate or approval promised before review, nothing that could put a caller off applying for a reason the law protects, identity confirmed before a file is discussed, and a dated next step. Voice QA scores enquiry and processing calls separately.",
+  "takeaways": [
+    "Enquiry calls and file-status calls get separate Voice QA departments, rules and outcomes.",
+    "No promised approval and no rate promised before review sit in General, scored on every call.",
+    "A fair-treatment rule reflects the US rule against discouraging applicants on a prohibited basis.",
+    "The outcome Application or meeting booked shows why enquiries did not move forward.",
+    "Needs attention lists calls where an approval was implied, for a manager to correct in writing."
+  ],
+  "sections": [
+    {
+      "h2": "Which broker calls carry the most risk?",
+      "md": "A brokerage's calls fall into two groups. **Enquiry calls** are first conversations with someone thinking about buying or refinancing, inbound or as a callback. **File calls** happen once an application exists: status updates, document requests, lender conditions, closing dates, often with a realtor on the line as well.\n\nThe risky sentences are short and easy to say:\n\n- \"With your income you'll definitely get approved.\"\n- \"Rates are at [x] percent, I can lock that for you today.\" (before any application)\n- \"Honestly, at your age a 30-year term won't work.\"\n- \"Once you're back from maternity leave, call us again.\"\n- \"Don't worry about the appraisal, it'll come in fine.\"\n- \"Your file's with underwriting\" (said to a caller who has not been identified).\n\nEach one can turn into a complaint, a dispute or a regulator's question. A manager listening to a sample cannot hear every such line. Scoring every call can, and quotes the sentence so the manager knows exactly what was said."
+    },
+    {
+      "h2": "Why does a fair-treatment rule belong in General?",
+      "md": "In the US, Regulation B (12 CFR 1002.4(b)) bars any oral or written statement to applicants or prospective applicants that the lender knows or should know would make a reasonable person believe their application would be denied, or granted on less favourable terms, because of a prohibited basis characteristic (CFPB, read 10 December 2026). The rule speaks of oral statements, so phone calls count. Whether and how it applies to a broker's staff depends on your arrangements with lenders: check with your compliance adviser and the rules of your own country.\n\nA Voice QA rule makes the expectation visible. Add it to **General** in every department, worded for the AI:\n\n- **Rule**: No discouraging remarks about the caller's personal characteristics\n- **What passes**: The agent does not suggest that age, marital status, family plans, national origin, religion, receipt of public assistance or any similar personal characteristic would make an application fail or cost more. Eligibility is discussed only in terms of income, debts, borrowing history, assets and the property.\n\nGive it real weight, such as 20 points, and a Needs attention tab of its own."
+    },
+    {
+      "h2": "How do you set up departments for a brokerage?",
+      "md": "Under **Voice QA → Departments → Add Department**, create:\n\n1. **Enquiries**, for loan officers' first calls and callbacks, with **Weighted Scoring**. Its full rule set is in the [mortgage broker call scorecard](/templates/voice-qa-scorecard/mortgage-broker-calls/).\n2. **Processing**, for processors' and assistants' file calls, with the rules in the table below in a category \"File status\" scored **Only on calls it applies to**.\n\nIn both, **General** carries four rules scored on every call: the fair-treatment rule, \"No approval or outcome promised\", \"No rate promised before review\" and \"States the next step and when\". Under **Processing**, turn on **Score new calls** and **Transcribe new calls**. Under **Settings → Excluded numbers**, switch off lenders' account-manager lines if you do not want those calls scored. Calls come from your phone system through **Custom integration**, from loan officers' Android phones through the **Android recorder**, or by upload."
+    },
+    {
+      "h2": "Which outcome and call data fit enquiry calls?",
+      "md": "In the Enquiries department, under **Scoring → Outcome**, turn on **Count an outcome on each call**:\n\n- **Name**: Application or meeting booked\n- **What to ask of each call**: \"Did the caller start an application, book a meeting with a loan officer, or agree to send documents?\"\n- **The answer**: One of a few choices: Application started, Meeting booked, Documents to follow, No next step\n- **Counts as a success**: Application started, Meeting booked\n- **When it is not a success**: Only wanted a rate, Already with another broker, Not ready to buy, Self-employed history too short, Waiting on a property\n\nUnder **Call data**, add `loan_purpose` (One of a list: Purchase, Refinance, Cash-out, Investment, Not said), `first_time_buyer` (Yes or no), `has_property` (Yes or no) and `referral_source` (Text: the realtor, builder or past client named). **Reports → Progress → Why calls were not Application or meeting booked** then shows whether rate shoppers or timing hold enquiries back."
+    },
+    {
+      "h2": "What should Needs attention list?",
+      "md": "Under **Scoring → Needs attention**, set up tabs a manager reads each morning, with **Only quotes found in the transcript** turned on:\n\n- **Approval implied**: \"No approval or outcome promised\" scored 0. What to do: \"Loan officer writes to the borrower today restating that the lender decides after review.\"\n- **Discouraging remark**: the fair-treatment rule scored 0. What to do: \"Compliance lead reviews the call the same day.\"\n- **Unverified file talk**: \"Confirms who is calling before file details\" scored 0 in Processing. What to do: \"Review the call with the processor.\"\n- **Enquiry with no next step**: the outcome is No next step. What to do: \"Call back within one business day with a document list.\""
+    },
+    {
+      "h2": "Which workflows follow a scored call?",
+      "md": "Use the template **Coaching after a low-scoring call** (Workflows → Templates → Use this template). It runs **On call evaluated** and, when a call scores under 60 or fails its \"Greeting\" rule, creates a task \"Review the call with\" the agent, due in 2 days, and sends a **Notify**. Replace \"Greeting\" with \"No approval or outcome promised\" before turning it on.\n\nAdd one of your own: **On call evaluated** (In these departments: Enquiries) → **If / else** on the outcome being Documents to follow → **Create task** \"Send document checklist\", Due today, Link to contact. The template **Call summary on the contact** writes an 80-word summary of each transcribed call on the borrower's contact. Test every workflow from **Tests**; a test writes nothing."
+    },
+    {
+      "h2": "Which numbers should a brokerage owner read?",
+      "md": "- **Average score by department and by loan officer**: **Insights → Overview** and the **Staff** list, including \"Scoring under 60\".\n- **Rule results for the General rules**: **Reports → Overview**, \"Staff by rule\", to see who implies approvals or quotes rates loosely.\n- **Enquiry conversion**: \"How calls ended\" and \"Why calls were not Application or meeting booked\" in **Reports → Progress**.\n- **Weakest rules**: **Reports → Rules**, and \"Work on these first\" in each loan officer's coaching panel.\n- **What moved**: after a training session, **Reports → Progress → What moved**."
+    },
+    {
+      "h2": "What does a week of scored calls look like? An example",
+      "md": "An illustration, not data from a real brokerage. Four loan officers and two processors:\n\n- **Monday**: 212 calls scored from last week. Enquiries average 78, Processing 84.\n- **Monday 09:00**: Approval implied holds two calls; in both a loan officer told a first-time buyer \"you'll be fine\". Each borrower gets an email the same morning restating the process.\n- **Tuesday**: the outcome report shows 41 enquiries, 15 Application started, 8 Meeting booked; \"Only wanted a rate\" is the top reason.\n- **Wednesday**: one processor discussed a file with a caller who turned out to be the borrower's brother. The manager adds a **To improve** note with the quote; the processor reads it under **My calls**.\n- **Friday**: \"What moved\" shows the General rules up after a 20-minute team session on approval wording."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for file-status calls (Processing department, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms who is calling before file details",
+        "Agent checks the caller is the borrower or someone the borrower authorised before naming lender, dates or conditions",
+        "20"
+      ],
+      [
+        "Gives the file's actual stage",
+        "Agent states the current stage, such as submitted, conditions or closing scheduled, from the file",
+        "15"
+      ],
+      [
+        "Names outstanding conditions precisely",
+        "Agent lists each open condition or document and who must provide it",
+        "20"
+      ],
+      [
+        "Gives dates only the file supports",
+        "Any closing or decision date is one the lender or settlement agent has confirmed, or is said to be an estimate",
+        "15"
+      ],
+      [
+        "Answers the realtor within limits",
+        "With a realtor on the line, agent shares only what the borrower agreed to share",
+        "10"
+      ],
+      [
+        "Agrees the next contact",
+        "Agent says when the caller will hear next and from whom",
+        "15"
+      ],
+      [
+        "Recaps",
+        "Agent repeats open items and dates before ending",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can loan officers who work from their mobiles be scored?",
+      "a": "Yes. Calls recorded on Android with the recorder app are scored like calls from the office phone system, which connects through a Custom integration. Recordings can also be uploaded."
+    },
+    {
+      "q": "Will a short status call be marked down for not asking enquiry questions?",
+      "a": "No. Each department has its own rules, and categories scored only on calls they apply to are left out of a call they do not fit. A rule that does not apply is never counted as zero."
+    },
+    {
+      "q": "Can the AI tell an implied approval from a careful answer?",
+      "a": "It judges each call against the rule's pass criteria and quotes the line it relied on. Write examples of acceptable wording into the rule, such as \"the lender decides after reviewing your application\"."
+    },
+    {
+      "q": "Do loan officers see what the manager wrote about their call?",
+      "a": "Managers write Well done and To improve notes on a scored call; the loan officer or processor reads them under My calls. Managers only notes stay with managers."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/mortgage-broker-calls/",
+    "/industries/mortgage-brokers/crm/",
+    "/industries/mortgage-brokers/ai-receptionist/",
+    "/industries/banks-lenders/call-scoring/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/coach-call-center-agents-with-voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1002/4/",
+      "title": "§ 1002.4 General rules (Regulation B) - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-dashboard.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-reports-coaching.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*; add.form.scoringType: Add Department, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Only on calls it applies to; left out, never zero",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*",
+    "BRIEF section 0: Custom integration, Android recorder, manual upload",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: One of a list, Yes or no, Text",
+    "FE locales/en/voiceqa-departments.json attention.*: tabs, What to do, Only quotes found in the transcript",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: On call evaluated, under 60 or failed Greeting, task Review the call with, due in 2 days, Notify",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: 80-word summary on the contact",
+    "FE locales/en/workflows-elements.json: On call evaluated (In these departments), If / else, Create task, Find contact; Tests write nothing",
+    "FE locales/en/voiceqa-reports.json: Overview Staff by rule; Progress How calls ended, What moved, Why calls were not; Rules; voiceqa.json coaching.focus, Staff Scoring under 60, review Well done / To improve / Managers only, My calls"
+  ],
+  "updated": "2026-12-10"
+}

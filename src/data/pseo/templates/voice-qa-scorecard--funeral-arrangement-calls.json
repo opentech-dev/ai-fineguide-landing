@@ -1,0 +1,118 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/funeral-arrangement-calls",
+  "lang": "en",
+  "title": "Funeral Arrangement Call Scorecard (Voice QA Template)",
+  "description": "Voice QA scorecard for funeral home calls: first calls, price enquiries and follow-ups, a Next step outcome, four call data details and four tabs.",
+  "h1": "Funeral arrangement call scorecard",
+  "target_phrase": "funeral arrangement call scorecard",
+  "answer": "This scorecard scores a funeral home's calls out of 100. Four General rules apply to every call: name, sympathy first, plain words and a number to call. First-call rules, price-enquiry rules and follow-up rules are scored only on calls they fit. It adds a Next step agreed outcome with reasons, four call data details including the embalming answer, and four Needs attention tabs.",
+  "takeaways": [
+    "Sympathy before practical questions is a General rule, scored on every call.",
+    "Price rules check that prices come from the lists, before asking who is calling.",
+    "The embalming rule catches calls where silence was treated as permission.",
+    "A Next step agreed outcome shows why families did not book a meeting."
+  ],
+  "sections": [
+    {
+      "h2": "The funeral arrangement scorecard",
+      "md": "Copy this into Voice QA as described in the steps. Rule names and pass criteria are written so the AI can judge them from a transcript; points total 100.\n\n```yaml\ndepartment: Arrangements\nscoring_type: Weighted Scoring        # each rule has its own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Answers with the home's name and own name\n        passes: Opens with \"[Funeral home name], [first name] speaking\" or close to it\n        type: Incoming\n        points: 5\n      - rule: Offers sympathy before practical questions\n        passes: Says they are sorry, or similar, before asking for any details\n        type: All Calls\n        points: 10\n      - rule: Uses plain, consistent words\n        passes: Refers to the person by name or as \"the person who died\"; no jargon such as\n                \"remains\" or \"disposition\" without explaining it\n        type: All Calls\n        points: 5\n      - rule: Leaves a way to reach the home\n        passes: Gives or confirms a number the family can call at any hour\n        type: All Calls\n        points: 5\n\n  - name: First call\n    scored: Only on calls it applies to\n    what_it_covers: The caller reports a death, or calls for a hospital, hospice, care home\n                    or coroner to arrange for the person to be brought into our care.\n    rules:\n      - rule: Takes the essentials\n        passes: Gets the name of the person who died, where they are, the caller's name,\n                relationship and phone number, and whether a doctor or nurse has been\n        type: Incoming\n        points: 15\n      - rule: Says when the team will arrive\n        passes: Gives an arrival time or window and what will happen when the team arrives\n        type: Incoming\n        points: 10\n      - rule: Asks about a plan already made\n        passes: Asks whether the person had a funeral plan or wishes written down\n        type: Incoming\n        points: 5\n      - rule: Handles embalming permission correctly\n        passes: Does not treat silence as permission; either asks clearly and records the\n                answer, or says it will be discussed at the arrangement meeting\n        type: Incoming\n        points: 10\n\n  - name: Price enquiry\n    scored: Only on calls it applies to\n    what_it_covers: The caller asks what a funeral, cremation, burial, casket or other\n                    item or service costs.\n    rules:\n      - rule: Answers from the price lists\n        passes: Gives prices from the General Price List or casket and container lists,\n                item by item, before or without asking for the caller's details\n        type: Incoming\n        points: 10\n      - rule: Offers the price list\n        passes: Offers to send the General Price List or says where to find it\n        type: Incoming\n        points: 5\n      - rule: No pressure\n        passes: Does not push a package, an upgrade or a deadline the caller did not raise\n        type: All Calls\n        points: 5\n\n  - name: Arrangement follow-up\n    scored: Only on calls it applies to\n    what_it_covers: A call with a family who has already met us, about the service,\n                    paperwork, timings or changes.\n    rules:\n      - rule: Confirms dates and places\n        passes: Repeats the date, time and place of each part (viewing, service, committal)\n        type: All Calls\n        points: 10\n      - rule: Says who does what next\n        passes: States what the home will do, what the family needs to bring or decide, and by when\n        type: All Calls\n        points: 5\n\noutcome:\n  name: Next step agreed\n  question: Did the call end with a clear next step for the family and the home?\n  answer: One of a few choices\n  choices: [Brought into our care, Arrangement meeting booked, Information sent, No next step]\n  counts_as_success: [Brought into our care, Arrangement meeting booked, Information sent]\n  when_not_a_success: [Comparing prices, Family not ready to decide, Chose another home,\n                       Needs to talk to family first]\n\ncall_data:\n  - name: place_of_death        type: One of a list   values: Home, Hospital, Hospice, Care home, Other\n  - name: choice_discussed      type: One of a list   values: Burial, Cremation, Not yet\n  - name: price_list_offered    type: Yes or no\n  - name: embalming_answer      type: One of a list   values: Given, Declined, To discuss, Not raised\n\nneeds_attention:\n  - tab: Low score              condition: call score under 60\n  - tab: Sympathy missed        condition: \"Offers sympathy before practical questions\" scored 0\n  - tab: Embalming unclear      condition: embalming_answer is Not raised on a First call\n  - tab: No next step           condition: outcome is No next step\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It is written for the people who answer a funeral home's phone: directors on call at night, arrangers in the office, and the administrator who handles price enquiries. It covers the three calls that shape a family's experience. The **first call**, when a death is reported, sets the tone for everything after. The **price enquiry** is often a family's first contact, made while they compare homes. The **follow-up** is where a misheard time or a forgotten document turns into a hard day.\n\nSympathy, the home's name, plain words and a number to ring belong on every call, which is why they sit in **General**. Each of the other three groups is set to **Only on calls it applies to**, and the AI judges from its \"What it covers\" text whether a call belongs there. Rules that do not fit a call drop out of that call's total rather than scoring zero: a two-minute price call keeps its full marks without any talk of arrival times."
+    },
+    {
+      "h2": "Why do the price and embalming rules carry weight?",
+      "md": "Because those are the two places where a call can go wrong in a way that matters beyond the call. In the United States, the FTC's guide to complying with the Funeral Rule says that callers who ask about prices must be given accurate information from the General Price List, Casket Price List and Outer Burial Container Price List, that you cannot require callers to give their names, addresses or phone numbers first, and that you must get express permission to embalm, which cannot be implied (FTC, read 10 December 2026). \"Answers from the price lists\" and \"Handles embalming permission correctly\" check exactly those habits on every call they apply to.\n\nOutside the United States, rewrite both rules to your own country's requirements and your home's written policy. The call data detail `embalming_answer` makes the result easy to count: a rising number of \"Not raised\" on first calls is a training topic for the next team meeting."
+    },
+    {
+      "h2": "How do you adapt it to your funeral home?",
+      "md": "- **Points**: keep the total at 100. A home that arranges mostly direct cremations might move 5 points from \"Asks about a plan already made\" to a new price rule \"Explains what direct cremation includes\".\n- **Faith and customs**: add a General rule \"Asks about faith or customs when timing depends on it\" for communities that need a burial within a day or two.\n- **Removals by a partner company**: if another firm collects at night, change \"Says when the team will arrive\" to \"Says who will arrive and when\".\n- **Exclude numbers**: add the crematorium, cemeteries, florists and clergy you call daily under **Settings → Excluded numbers**, so supplier calls are never scored.\n- **Equal weights**: Fixed Scoring gives each rule 10 points. Sympathy and the price rules then count no more than the greeting, so lean on their Needs attention tabs to keep them visible.\n- **Families who speak other languages**: write the rules once, in English. Calls in Spanish or Polish are judged against the same rules, and **Processing → Report language** (30 to choose from) sets the language the reports are written in."
+    },
+    {
+      "h2": "What does a scored call show, and who sees it?",
+      "md": "Open any call and you find the transcript, its sentiment and, rule by rule, Pass, Partial, Fail or N/A, each backed by a quote from what was said, then a conclusion and suggestions. The Next step answer, its reason and the four call data details sit on the same page. The lead director can leave a coaching review in two parts, **Well done** and **To improve**, keep a remark **Managers only**, and each director finds their reviews under **My calls**.\n\nUnder **Reports → Progress**, \"How calls ended\" and \"Why calls were not Next step agreed\" show the trend: more families \"Comparing prices\" this quarter is worth a look at your price list wording. For review tasks without anyone watching the dashboard, take the template **Coaching after a low-scoring call** from Workflows → Templates and swap its \"Greeting\" rule for \"Offers sympathy before practical questions\"."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the Arrangements department",
+      "text": "Go to Voice QA → Departments → Add Department. Enter Department Name \"Arrangements\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the General rules",
+      "text": "Open the department → Scoring → Rules → General. Add the four General rules with their pass criteria, type and points."
+    },
+    {
+      "name": "Add the three categories",
+      "text": "Add the categories First call, Price enquiry and Arrangement follow-up. Paste each What it covers text, choose Only on calls it applies to, then add their rules and points."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call: name Next step agreed, the question, One of a few choices with the four choices, three of them counted as a success, and the four reasons under When it is not a success. Under Call data, add the four details.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the four tabs with their conditions and a What to do line for each, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Bring in calls and process them",
+      "text": "Connect calls with the Android recorder, a Custom integration for any phone system with an HTTP API, or upload recordings. Under Processing, turn on Score new calls and Transcribe new calls and choose the Report language.",
+      "screen": "media/screens/voiceqa-upload.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is it right to score calls with grieving families at all?",
+      "a": "The scores are for the team, not about the family. They show where a director forgot to offer sympathy first or left a family without a number, so the next family gets a better call."
+    },
+    {
+      "q": "Will a two-minute price call be marked down for missing first-call rules?",
+      "a": "No. First-call rules are scored only on calls they apply to; on a price call they are left out of the score."
+    },
+    {
+      "q": "Can night calls taken on a director's mobile be scored?",
+      "a": "Yes, when the mobile runs the Android recorder, or when the recordings are uploaded or sent by a custom integration."
+    },
+    {
+      "q": "What should the What to do line say for the Sympathy missed tab?",
+      "a": "Something practical, such as \"Listen to the first minute with the director this week\". Each Needs attention reason carries its own What to do line."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/funeral-homes/ai-receptionist/",
+    "/templates/assistant-starter/funeral-home/",
+    "/blog/call-center-qa-checklist/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/templates/workflow/coaching-after-low-scoring-call/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/complying-funeral-rule",
+      "title": "Complying with the Funeral Rule - Federal Trade Commission",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-dashboard.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-call-evaluation.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa-departments.json rules.* (General scored on every call), category.* (What it covers, On every call / Only on calls it applies to); rule left out when it does not apply, never zero",
+    "FE locales/en/voiceqa.json rulesEditor.*: rule type All Calls / Incoming / Outgoing; Fixed (10 points each) or Weighted; Add Department, Department Name, Scoring Type",
+    "FE locales/en/voiceqa-departments.json outcome.* (Count an outcome on each call, Name, What to ask of each call, Yes or No / One of a few choices, Counts as a success, When it is not a success)",
+    "FE locales/en/voiceqa-departments.json callData.* (Text, Number, Yes or no, One of a list, Several from a list)",
+    "FE locales/en/voiceqa-departments.json attention.* (Needs attention tabs, What to do, Only quotes found in the transcript)",
+    "FE locales/en/voiceqa-departments.json processing.* (Score new calls, Transcribe new calls, Report language, 30 languages); excluded.* Excluded numbers",
+    "FEAT: transcript, sentiment, Pass / Partial / Fail / N/A, quotes, conclusion, suggestions; FE locales/en/voiceqa.json review.* Well done / To improve / Managers only, My calls",
+    "FE locales/en/voiceqa-reports.json: Progress, How calls ended, Why calls were not <outcome>",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score < 60 or failed 'Greeting' rule",
+    "BRIEF 0: call sources Android recorder, Custom integration (any phone system with an HTTP API), manual upload"
+  ],
+  "updated": "2026-12-10"
+}

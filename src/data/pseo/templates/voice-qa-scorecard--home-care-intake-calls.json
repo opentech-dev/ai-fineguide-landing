@@ -1,0 +1,118 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/home-care-intake-calls",
+  "title": "Home Care Intake Call Scorecard (Voice QA Template)",
+  "description": "A Voice QA scorecard for home care enquiry calls: needs, consent, safety until care starts, funding without promises, and an Assessment booked outcome.",
+  "h1": "Home care intake call scorecard",
+  "target_phrase": "home care intake call scorecard",
+  "answer": "This scorecard rates the first call a family makes about home care, out of 100. General rules apply to every call; rules about understanding the need and about booking the assessment apply only when the call is an enquiry. It adds an Assessment booked outcome with reasons, four call data details including the funding route, and three Needs attention tabs. Copy it into Voice QA.",
+  "takeaways": [
+    "Ten rules, weighted to 100, in three categories: General, Understanding the need, Assessment and funding.",
+    "Checking that the person agrees to care and is safe until the first visit carries as many points as the booking itself.",
+    "The funding rule marks down any promise that a public scheme will pay.",
+    "Reasons for no booking show whether enquiries are lost to capacity, area or price.",
+    "Needs attention puts unsafe-sounding calls in front of a coordinator the same day."
+  ],
+  "sections": [
+    {
+      "h2": "The home care intake scorecard",
+      "md": "Copy this into Voice QA as the steps below describe. Rule names and pass criteria are written so the AI can judge them from a transcript; the points total 100.\n\n```yaml\ndepartment: New care enquiries\nscoring_type: Weighted Scoring        # rules have their own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Greets with the agency name and own name\n        passes: Opens with \"[Agency name], [first name] speaking\" or close to it\n        type: All Calls\n        points: 5\n      - rule: Learns who is calling and for whom\n        passes: Asks the caller's name, the name of the person who needs care and how they are related\n        type: All Calls\n        points: 10\n      - rule: Gives no clinical or medication advice\n        passes: Does not judge symptoms, diagnoses or doses; refers those questions to the GP, nurse or pharmacist\n        type: All Calls\n        points: 10\n      - rule: Recaps the next step\n        passes: Repeats what happens next, who does it and when, before the call ends\n        type: All Calls\n        points: 5\n\n  - name: Understanding the need\n    scored: Only on calls it applies to\n    what_it_covers: A relative, the person themselves or a professional asks about starting home care.\n    rules:\n      - rule: Asks what help is needed through the day\n        passes: Covers mornings, meals, medication prompts, mobility, nights and anything the family does now\n        type: Incoming\n        points: 15\n      - rule: Checks the person knows and agrees\n        passes: Asks whether the person who needs care knows about the call and wants help at home\n        type: Incoming\n        points: 10\n      - rule: Asks when care must start\n        passes: Asks for the start date or the hospital discharge date\n        type: Incoming\n        points: 5\n      - rule: Checks safety until care starts\n        passes: Asks who is helping now and whether the person is safe at home until the first visit\n        type: Incoming\n        points: 10\n\n  - name: Assessment and funding\n    scored: Only on calls it applies to\n    what_it_covers: The caller is ready to arrange an assessment visit, or asks how care is paid for.\n    rules:\n      - rule: Offers a specific assessment slot\n        passes: Names at least one date and time for the assessment visit and confirms the address\n        type: All Calls\n        points: 15\n      - rule: Explains payment without promising cover\n        passes: Describes the funding routes the agency accepts and says who confirms eligibility; never promises a public scheme will pay\n        type: All Calls\n        points: 10\n      - rule: Explains what happens at the assessment\n        passes: Says how long it takes, who comes, and that the care plan is agreed with the person\n        type: All Calls\n        points: 5\n\noutcome:\n  name: Assessment booked\n  ask: Did the caller agree a date and time for an assessment visit on this call?\n  answer: Yes or No\n  success: Yes\n  reasons_not_success:\n    - Area not covered\n    - No capacity by the start date\n    - Chose another agency\n    - Still deciding as a family\n    - Funding not agreed yet\n    - Needs nursing care the agency does not provide\n\ncall_data:\n  - name: care_needed\n    type: Several from a list\n    values: [Personal care, Meals, Medication prompts, Companionship, Night care, Live-in care, Respite]\n  - name: hours_per_week\n    type: Number\n    look_for: The hours of care a week the caller expects, if they say. Empty if not mentioned.\n  - name: funding_route\n    type: One of a list\n    values: [Paying privately, Council or local authority, Long-term care insurance, Medicare home health, Not sure]\n  - name: start_by\n    type: Text\n    look_for: The date care must start by, or the discharge date, as the caller says it.\n\nneeds_attention:\n  - tab: Safety not checked\n    when: rule \"Checks safety until care starts\" scored 0\n    what_to_do: Coordinator calls back today and asks who is helping until the first visit\n  - tab: Lost for capacity\n    when: Assessment booked is not a success, reason \"No capacity by the start date\"\n    what_to_do: Pass the area and start date to the recruitment lead\n  - tab: Low score\n    when: score of the call under 60\n```"
+    },
+    {
+      "h2": "Who should use this scorecard?",
+      "md": "Any home care or domiciliary care agency that takes new enquiries by phone: a single-office agency where the care manager answers every call, a franchise office with a dedicated enquiries coordinator, or a group with a central intake line for several branches. It scores the **first** call with a family, a self-referring client or a hospital discharge team, up to the point where an assessment visit is booked.\n\nIt does not try to score rota calls, complaints or carer calls: those belong in their own departments. The [call scoring page for home care agencies](/industries/home-care/call-scoring/) shows how to score concern and complaint calls alongside this one."
+    },
+    {
+      "h2": "Why do consent and safety carry so many points?",
+      "md": "An enquiry call is often made by a worried son or daughter, sometimes without the parent knowing. Care that starts against someone's wishes rarely lasts, so \"Checks the person knows and agrees\" is worth as much as most booking rules. \"Checks safety until care starts\" exists because the gap between the call and the first visit is where falls and missed meals happen; a coordinator who asks \"who is with your mum tonight?\" sometimes finds that nobody is.\n\nThe funding rule protects families from a common misunderstanding. In the United States, Medicare's own page says home health is covered for people who are homebound and need part-time or intermittent skilled services, and lists among things Medicare does not pay for 24-hour-a-day care at home, homemaker services unrelated to the care plan, and custodial or personal care when that is the only care needed (Medicare.gov, read 10 December 2026). A coordinator who says \"Medicare will cover the morning visits\" for help with washing and dressing may be wrong. The rule asks staff to describe routes and leave eligibility to whoever decides it. Rewrite it for the schemes in your country."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Discharge teams**: if many enquiries come from hospitals, add a rule to \"Understanding the need\": \"Asks for the discharge summary and any equipment needed\", and take 5 points from \"Asks when care must start\".\n- **Live-in care only**: replace \"Asks what help is needed through the day\" with a rule about the home: a bedroom for the carer, internet, breaks cover.\n- **Fixed Scoring**: if every rule should count the same (10 points each), pick Fixed Scoring; keep the \"Safety not checked\" tab so the weighting is not lost.\n- **Outcome**: if your team books assessments on a second call, change the question to \"Did the caller agree to an assessment visit, even without a date?\"\n- **Report language**: set it under **Processing**; reports can be written in 30 languages, whatever language the call was in.\n- **Threshold**: start the Low score tab at 60, then move it just under your team's average after a month."
+    },
+    {
+      "h2": "What will managers see?",
+      "md": "Each scored call shows a transcript, sentiment, Pass, Partial or Fail on each rule that applied (N/A where one did not), quotes, a conclusion and suggestions, with the outcome, its reason and the four call data values. **Reports → Progress** shows \"Why calls were not Assessment booked\": if \"No capacity by the start date\" leads, the problem is recruitment, not phone manner. The funding_route split shows which routes enquiries arrive through. A coordinator gets coaching reviews under **My calls**, and the workflow template **Coaching after a low-scoring call** can open a review task for any call under 60."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "In Voice QA → Departments → Add Department, name it New care enquiries, choose Weighted Scoring, add the four General rules with their points and save."
+    },
+    {
+      "name": "Add the two conditional categories",
+      "text": "In the department, open Scoring → Rules → Add Category. Create Understanding the need and Assessment and funding, paste each What it covers text, choose Only on calls it applies to and add their rules and points.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    },
+    {
+      "name": "Set the outcome",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call, name it Assessment booked, paste the question, choose Yes or No, tick Yes as a success and add the six reasons.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Add the call data",
+      "text": "Under Scoring → Call data, add care_needed, hours_per_week, funding_route and start_by with the types, values and What to look for text from the template."
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the three tabs with their conditions, write each What to do line and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Turn on processing and bring in calls",
+      "text": "Under Processing, turn on Score new calls and Transcribe new calls and pick the report language. Connect the enquiry line with the Android recorder, a Custom integration from your phone system, or upload a few recorded calls to test.",
+      "screen": "media/screens/voiceqa-calls-list.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can it score calls where the family rings back a second time?",
+      "a": "Yes. The conditional categories apply whenever the call is about starting care, so a second call that books the assessment is scored on the booking rules and leaves out what does not apply."
+    },
+    {
+      "q": "Our enquiries come from hospital discharge nurses, not families. Does it still fit?",
+      "a": "Mostly. Keep the rules, and change \"Checks the person knows and agrees\" so it passes when the nurse confirms the patient has agreed to care at home."
+    },
+    {
+      "q": "Is the safety rule a clinical judgement?",
+      "a": "No. It only asks whether the coordinator asked who is helping now and whether the person is safe at home until the first visit; anything clinical goes to a nurse or GP."
+    },
+    {
+      "q": "We are outside the US. What do we do with the Medicare value?",
+      "a": "Replace it in funding_route with your own routes, such as council funding or insurance, and rewrite the funding rule for the schemes in your country."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/home-care/call-scoring/",
+    "/industries/home-care/ai-receptionist/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/templates/voice-qa-scorecard/medical-appointment-line/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.medicare.gov/coverage/home-health-services",
+      "title": "Home health services coverage - Medicare.gov",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-calls-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa-departments.json add.* (Add Department, Department Name, Weighted Scoring), rules.general.*, category.* (What it covers, On every call / Only on calls it applies to; not applying is left out, never zero)",
+    "FE locales/en/voiceqa.json rulesEditor: rule type All Calls / Incoming / Outgoing (BRIEF 4.6)",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, Yes or No, Counts as a success, When it is not a success reasons",
+    "FE locales/en/voiceqa-departments.json callData.*: Text, Number, One of a list, Several from a list; What to look for",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs by score / rule points / outcome reason, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; FEAT reports in 30 languages",
+    "FE locales/en/voiceqa-reports.json missed.*: Why calls were not <outcome>; voiceqa.json review.*: My calls",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts",
+    "BRIEF section 0: call sources Android recorder, Custom integration, manual upload; FEAT: transcript, sentiment, Pass / Partial / Fail, N/A, quotes, conclusion, suggestions"
+  ],
+  "updated": "2026-12-10",
+  "lang": "en"
+}

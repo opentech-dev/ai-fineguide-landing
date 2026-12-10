@@ -1,0 +1,121 @@
+{
+  "set": "templates",
+  "slug": "call-script/referral-request",
+  "lang": "en",
+  "title": "Referral Request Call Script (AI Promotion Campaign)",
+  "description": "A referral request call script for AI promotion campaigns: thank a happy customer, explain the reward, email their link, and never take a friend's number.",
+  "h1": "Referral request call script",
+  "target_phrase": "referral request call script",
+  "answer": "This script asks satisfied customers for referrals by AI phone call, run as a promotion campaign. The assistant names the company, thanks the customer, explains both rewards and the condition, and offers to email their personal referral link. It asks once, accepts a no, and never takes a friend's phone number. The conversion report counts who accepted, so links go out the same evening.",
+  "takeaways": [
+    "The referral programme is the Offer, so each call is counted as accepted, declined or call back.",
+    "Only customers who rated you highly and agreed to automated calls are on the list.",
+    "A friend's number is never taken; the customer shares the link instead.",
+    "Reward wording is fixed in the script, so the assistant never improvises terms.",
+    "Negative sentiment in the report means the segment needs tightening."
+  ],
+  "sections": [
+    {
+      "h2": "The referral request call script",
+      "md": "Paste each part into the campaign wizard in the order shown and replace the [brackets] with your programme's terms.\n\n```text\nCAMPAIGN DETAILS\nName:           Referral asks - [quarter]\nCampaign type:  Promotion (each call's outcome - accepted / declined / callback -\n                goes into a conversion report)\nDescription:    Customers who agreed to automated calls, have been with us 3+ months\n                and rated us highly. Ask them to pass on their referral link.\n\nAI AGENT\nAssistant:      [your voice assistant]\nFirst message:  Hi {{firstName}}, this is the automated assistant from [Company] on\n                [main number]. You've been with us since {{customer_since}}, and I'm\n                calling with a quick thank-you and a referral offer. Is now okay?\n\nOffer:\n  Pass on your personal referral link. When someone you refer [becomes a customer /\n  completes their first order], you get [reward] and they get [reward]. We email the\n  link today; nothing to sign up for on this call.\n\nPitch script:\nYou call {{firstName}}, a [Company] customer since {{customer_since}}, about our\nreferral programme. You are an automated assistant and say so in your first sentence.\n\n1. If it is a bad time, ask whether to call back and when, then end the call.\n2. Thank them for being a customer. One sentence.\n3. Explain the offer in two sentences: what the friend gets, what they get, and the\n   condition ([first order / first month paid]). Use only these words for the rewards:\n   [exact reward wording]. Never add a deadline that is not in the offer.\n4. Ask: \"Would you like me to have your referral link emailed to you today?\"\n   - Yes: confirm the email we hold, {{email}}. If they want another address, repeat\n     it back letter by letter.\n   - Maybe: say the link will come by email anyway only if they want it; ask which.\n   - No: thank them and move to step 7. Do not ask again.\n5. If they offer a friend's name or phone number, thank them and say we do not call\n   people on someone else's behalf: the link is the way, so their friend decides.\n   Do not repeat or note the friend's number.\n6. If they ask how the reward is paid or when, answer from: [reward terms]. Anything\n   else, a colleague will email the answer.\n7. If they mention a problem with our service, stop the referral talk. Ask what\n   happened and say the customer team will call by [time] tomorrow.\n8. If they ask not to be called again, confirm it and end the call.\n9. Close by repeating what happens next and [main number].\n\nPlaceholders: {{firstName}}, {{email}} (built in); {{customer_since}} (contact custom field)\n\nRETRY LOGIC\nMax retry attempts:  1\nRetry on:            No answer - after 2880 min\n                     Busy      - after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nMaximum parallel calls: 3\n\nSCHEDULE\nCalling hours:  Tue-Thu 11:00-13:00 and 17:00-19:00\nTime zone:      [one zone per campaign]\n```"
+    },
+    {
+      "h2": "Who should get a referral call?",
+      "md": "People who already like you. A referral ask lands well with a customer who has been with you a few months, has had at least one good experience, and has no open problem. Good ways to build that list:\n\n- customers who answered 9 or 10 to a recommendation question in an earlier survey campaign;\n- customers tagged after a resolved support case that ended well;\n- repeat buyers, or contracts renewed at least once.\n\nLeave out anyone with an open complaint, an unpaid invoice or a recent cancellation request. Build the list in **Telephony → Segments**, and create customer_since as a contact custom field first. A contact without it is still called: the field is left blank and the assistant is told it does not have that date, so the first message still reads naturally.\n\nWhy a **Promotion** campaign? Because the referral programme is the offer. The **Offer** text tells the post-call analysis what accepting means here: agreeing to receive the link. Every reached call is then sorted into accepted, declined or call back, which is the number a referral programme lives on."
+    },
+    {
+      "h2": "Why does the assistant never take a friend's number?",
+      "md": "Because consent belongs to the person being called. In the United States, the FCC's Declaratory Ruling of February 2024 (FCC 24-17, read 10 December 2026) confirms that calls using AI technologies that generate human voices fall under the TCPA and require the prior express consent of the called party, absent an emergency purpose or exemption. In the United Kingdom, regulation 19 of the Privacy and Electronic Communications Regulations allows recorded matter for direct marketing by an automated calling system only where the subscriber has previously consented to such calls (legislation.gov.uk, read 10 December 2026).\n\nA friend's number handed over by your customer carries none of that. Step 5 makes the link the only route: your customer shares it, the friend chooses to use it. The same logic applies to your own list: only customers who agreed to automated calls belong in the segment. Check the rules of each country you call; this is not legal advice."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Rewards**: paste the exact reward wording into step 3 and the terms into step 6. Vague rewards (\"something nice\") produce callbacks, not acceptances.\n- **Business customers**: change the offer to an introduction: \"Would you be happy for us to mention your name when we contact [type of company]?\" A yes then needs a person's follow-up, so set **Maximum parallel calls** to 2.\n- **No email on file**: when {{email}} is empty the assistant asks for an address and repeats it back. Plan time to check those entries.\n- **Shorter version**: drop step 6 if your terms fit in one sentence of step 3.\n- **Languages**: run one campaign per language with **Call languages** set on the AI agent step."
+    },
+    {
+      "h2": "What happens after the calls?",
+      "md": "The promotion report shows the **Accept rate** as Accepted, Call back and Declined out of the people reached, a **Sentiment** split, an **Outcome funnel** from contacts to reached to accepted, and an **Outcomes** table with notes for each call and a link to **Open contact in CRM**. Each evening, send the referral links to everyone in Accepted, by email from your usual tool. Read the **Call back** notes: they are usually people who wanted the terms in writing first.\n\nTwo checks after the first week. If sentiment is mostly negative, your segment includes unhappy customers; tighten it. If many accept and few links are ever used, the reward is too small or the friend's side of the offer is unclear."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create a promotion campaign",
+      "text": "In Telephony → Call Campaigns → New campaign, enter Referral asks and the quarter, and choose Promotion."
+    },
+    {
+      "name": "Describe the offer",
+      "text": "On the AI agent step, paste the first message, the Offer text with your real rewards and condition, and the pitch script. Insert {{firstName}}, {{email}} and {{customer_since}} with the field buttons."
+    },
+    {
+      "name": "Add happy, consenting customers",
+      "text": "In Segments, pick the segment you built from high survey scores or repeat purchases, limited to contacts who agreed to automated calls.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Keep retries light",
+      "text": "Set Max retry attempts to 1, retry no answer after two days and busy after an hour, and tick all three Do not retry on reasons. Choose the outbound channel and 3 parallel calls."
+    },
+    {
+      "name": "Test the pitch",
+      "text": "Set calling hours and the time zone on the campaign page, then place a test call and try saying no, maybe and giving a friend's number to hear each branch."
+    },
+    {
+      "name": "Launch and send links nightly",
+      "text": "Launch, then use the promotion report each evening to send links to accepted customers and read the call back notes.",
+      "screen": "media/screens/campaign-report-full.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a phone call too pushy for a referral ask?",
+      "a": "It is only pushy if it repeats itself. The script asks once, accepts a no, and stops at once if the customer raises a problem."
+    },
+    {
+      "q": "Why is the link sent by email and not read out on the call?",
+      "a": "A link is hard to remember from a call, and an email gives the customer something to forward. It also gives them the written terms."
+    },
+    {
+      "q": "Can customers refer a friend by giving us the friend's details?",
+      "a": "The script declines, because the friend has not agreed to be called. The friend uses your customer's link instead, which keeps the choice with them."
+    },
+    {
+      "q": "How often can we ask the same customer?",
+      "a": "Once or twice a year is plenty. Duplicate the campaign each quarter with a fresh segment so nobody gets the call twice in a row."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/templates/call-script/b2b-nps-survey/",
+    "/templates/call-script/seasonal-offer-promotion/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/templates/call-script/review-request/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "title": "FCC Declaratory Ruling FCC 24-17 on AI technologies and the TCPA (CG Docket No. 23-362, released 8 February 2024)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/19",
+      "title": "Privacy and Electronic Communications (EC Directive) Regulations 2003, regulation 19 (use of automated calling systems)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-report-full.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.outreach / survey / promotion: write the script yourself; answers extracted per call into a report; accepted / declined / callback conversion report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message replaces the assistant's greeting, Call languages override for this campaign only, Custom script / Pitch script replaces the assistant's prompt, Insert a contact field",
+    "FE locales/en/telephony-campaigns-wizard.json step2.offer.*: Offer, a short summary of the deal used to classify each call as accepted / declined / callback and to label the report",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; other tokens are contact custom-field codes",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (commit c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: pick segments or Add all CRM contacts (contacts with a phone number); BRIEF 4.7 CSV/XLSX import; Telephony -> Segments",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed each with Retry after (min), Do not retry on: Person declined the call / Conversation finished / Person asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Channel (SIP / PBX / Twilio trunk, its caller ID), Maximum parallel calls 1-100",
+    "FE locales/en/telephony-campaigns.json schedule.*, checklist.*: start, last day, calling hours per weekday, time zone (Every contact is called on this clock, wherever they are); Test call places a real call with the campaign's exact configuration; Duplicate copies as a new draft",
+    "FE locales/en/telephony-campaigns.json promotionReport.*: Accept rate (Accepted / Call back / Declined of reached), Sentiment, Outcome funnel, Outcomes table with Notes and Open contact in CRM; API campaign-promotion.util.ts PROMOTION_DISPOSITIONS accepted / declined / callback"
+  ],
+  "updated": "2026-12-10"
+}

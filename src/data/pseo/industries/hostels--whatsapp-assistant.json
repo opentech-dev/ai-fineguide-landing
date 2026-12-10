@@ -1,0 +1,148 @@
+{
+  "set": "industries",
+  "slug": "hostels/whatsapp-assistant",
+  "title": "WhatsApp Assistant for Hostels: Arrivals and In-Stay Help",
+  "description": "A WhatsApp assistant for hostels answers arrival, locker, kitchen and tour questions in each guest's language and hands bed and safety issues to staff.",
+  "h1": "WhatsApp assistant for hostels",
+  "target_phrase": "whatsapp assistant for hostels",
+  "answer": "A WhatsApp assistant for a hostel answers guests on the number they already message, in their own language: directions from the station, luggage drop, late arrival, lockers, kitchen and quiet hours, laundry, tours and extending a stay. Bed and locker problems, theft, feeling unsafe, alarms and medical issues go to reception or the night desk in Messages, and a workflow sends arrival-day templates and flags late arrivals.",
+  "takeaways": [
+    "The assistant answers on your WhatsApp Business app number while reception keeps using the app.",
+    "Guests get the same answers in their own language, including the fire procedure.",
+    "Bed, locker, safety and medical messages go to Reception or the Night desk departments in Messages.",
+    "An arrival-day template goes out each morning, and arrivals after midnight become tasks for the night desk."
+  ],
+  "sections": [
+    {
+      "h2": "What do hostel guests send on WhatsApp?",
+      "md": "Once a traveller has booked, WhatsApp becomes the hostel's front desk in their pocket. The messages follow the trip:\n\n**On arrival day:**\n- \"I'm at the central station. Which exit, and is it walkable with a big backpack?\"\n- \"Bus is late, I'll be there at 1 a.m. Is that OK?\"\n- \"Can I drop my bag at 9 and check in later?\"\n\n**During the stay:**\n- \"My locker won't open with the code I set.\"\n- \"There's someone sleeping in my bed, number 14 in room 3.\"\n- \"Is the pub crawl tonight? How do I sign up?\"\n- \"Can I use the kitchen after 23:00?\"\n- \"Can I stay two more nights in the same bed?\"\n- \"The fire alarm is going off, is it a drill?\"\n- \"Where can I wash clothes?\"\n\n**After leaving:**\n- \"I think I left my charger in the locker.\"\n- \"Can I get an invoice with my company name?\"\n\nReception staff answer these between check-ins, while a tour group waits for keys. The assistant answers the fixed ones and hands the rest to the right person."
+    },
+    {
+      "h2": "Can the assistant answer on the hostel's existing number?",
+      "md": "Yes. Connect WhatsApp under **Advanced → Connect Apps**. The assistant can answer on your **WhatsApp Business app** number, and the app keeps working on the reception phone, so staff keep reading and replying from it. While connecting, bring in your chats from the last six months and your contacts, so returning travellers and group leaders keep their history. The WhatsApp card shows the number's status from Meta: display name approval, quality rating and the daily limit of customers you can start a conversation with.\n\nTravellers write in many languages; the assistant replies in the language each guest writes in, from the same set of answers."
+    },
+    {
+      "h2": "What does the assistant answer, and what goes to reception or the night desk?",
+      "md": "**It answers from the house rules and the city guide**: directions from the station and airport, check-in and check-out times, luggage storage, kitchen and quiet hours, laundry, tours and events, breakfast, Wi-Fi, and how to extend a stay. Load them under **Learning Context → Documents**, and add exact answers under **Questions and answers** (below).\n\n**It hands over what needs a person.** In **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**:\n\n> Hand over when a guest reports a problem with their bed, locker, room or bathroom; says someone is in their bed or in their locker; reports theft, harassment, a fight, or feeling unsafe; mentions a fire alarm, smoke or a medical problem; asks to change room or dates; asks about a charge; or reports lost property.\n\nWrite the **Message when handing over to a person**, sent once on WhatsApp: \"Thanks, I've passed this to reception. Someone will reply here in a few minutes. If there is a fire or a medical emergency, call [emergency number] now.\" Put the same emergency line in the persona's **Custom instructions**, so the assistant gives it before anything else when a message mentions smoke, an alarm or an injury.\n\nIn Messages settings, create **Departments** for Reception and the Night desk, each with its own team and **Working Hours**, and **Canned Responses** such as \"I've reset your locker. Set a new code when you close it.\" A guest's chat that reaches the night desk at 3 a.m. is answered from **Messages → Conversations** and the reply goes back to WhatsApp."
+    },
+    {
+      "h2": "How do fire procedures reach guests who don't read English?",
+      "md": "Fire notices in dorms are written for everyone, but many hostel guests read English as a second or third language. In England and Wales, the government's fire safety guide for sleeping accommodation, which lists youth hostels among the premises it covers, says the information and instructions you give must be in a form that can be used and understood, taking account of people with disabilities, people with learning difficulties and those who do not use English as their first language (GOV.UK, Fire safety risk assessment: sleeping accommodation, read 10 December 2026).\n\nYour fire action notices, alarms and staff stay the official instruction. The assistant adds a second way in: load your fire procedure as a pair (\"What do I do if the fire alarm goes off?\" → leave by the nearest exit, do not stop for belongings, go to the assembly point at [place], do not go back in until staff say so), and a guest who asks in Spanish or Korean gets that answer in their language. Any message about smoke or an alarm also goes to a person under your own reasons. Check the fire safety rules that apply in your own country."
+    },
+    {
+      "h2": "How do arrival-day messages work?",
+      "md": "Messages the hostel starts go out as Meta-approved templates, sent with the **Send WhatsApp template** step (From, Template, To). A morning workflow, built under **Workflows → Yours → New workflow**:\n\n- **On a schedule**: every day at 10:00\n- → **Find records**: contacts tagged \"Arrives today\", added by reception or by your booking system through n8n or an **HTTP request**\n- → **For each** contact\n- → **Send WhatsApp template**: From the hostel number, Template \"arrival_today\" (\"Hi [name], see you today! We're [5 minutes] from [station], exit [B]. Check-in from [14:00]; bags can be left from [8:00]. Reply with your arrival time.\"), To the contact's phone\n- → **Add or remove tags**: remove \"Arrives today\", add \"Arrival message sent\"\n\nGuests who reply \"landing at 00:40\" are answered from the late-arrival pair. To warn the night desk, add a session variable `arrival_after_midnight` (Yes or no) and a second workflow: **On collected info updated** → **If / else** `arrival_after_midnight` is Yes → **Create task** \"Late arrival tonight: [name]\" for the night desk, due today → **Notify** the night manager."
+    },
+    {
+      "h2": "Which in-stay questions and answers should a hostel load?",
+      "md": "Add these under **Learning Context → Questions and answers** with your details in the [brackets]. Booking, dorm and age-limit answers for every channel are in the [hostel assistant starter](/templates/assistant-starter/hostel/).\n\n1. **Q:** How do I get to you from the station? **A:** Take exit [B], turn [left] on [street]; we're [400 m] on the right, the door with the [green sign]. Ring the bell if the door is locked.\n2. **Q:** My locker won't open. **A:** Try the code again slowly, then press [the reset button]. If it still won't open, tell me your room and bed number and reception will come and open it.\n3. **Q:** Can I use the kitchen late? **A:** The kitchen is open [7:00-23:00]. After that it is closed so dorms near it stay quiet.\n4. **Q:** When are quiet hours? **A:** [23:00-7:00] in dorms and corridors. Please pack and unpack in the luggage area if you leave early.\n5. **Q:** How do I join tonight's tour? **A:** Sign up at reception or reply with your name and bed number before [18:00]. It leaves the lobby at [20:30].\n6. **Q:** Can I stay longer? **A:** Tell me how many nights. Reception will check whether your bed or another one is free and reply here.\n7. **Q:** What do I do if the fire alarm goes off? **A:** Leave by the nearest exit, don't stop for your things, go to the assembly point at [place] and wait for staff. Never use the lift.\n8. **Q:** Where can I do laundry? **A:** Washers and dryers are in [the basement], [7:00-22:00]. Tokens and detergent at reception."
+    },
+    {
+      "h2": "How should late-arrival calls be scored?",
+      "md": "When a guest is due after midnight and has not replied, the evening receptionist may phone to confirm. If those calls are recorded, score them in **Voice QA → Departments → the department → Scoring → Rules**: a category \"Late arrival calls\", **Only on calls it applies to**, \"What it covers\": \"an outgoing call to a guest arriving after reception closes or after midnight\", rule type **Outgoing**, **Weighted Scoring** (rules in the table).\n\nAdd an **Outcome** \"Arrival confirmed\" (Yes or No) with reasons: Not reachable, Cancelled, Changed dates, Wrong number. **Needs attention** can list calls where \"Checks identity before access details\" scored 0 points, with a What to do line: \"Speak to the receptionist today and change the code."
+    },
+    {
+      "h2": "Which numbers should a hostel watch on WhatsApp?",
+      "md": "- **What guests ask about**: intents on the assistant's **Analytics** page; repeated \"locker\" chats point at a faulty lock bank.\n- **Share of chats handed to reception and the night desk**: **Messages → Conversations**.\n- **Arrival messages sent and late arrivals flagged**: each workflow's **Runs** tab, and late-arrival tasks in **CRM → Tasks**.\n- **Number quality and daily limit**: the WhatsApp card in **Connect Apps**.\n- **Late-arrival calls**: \"Arrival confirmed\" and the Needs attention tab in **Voice QA**."
+    },
+    {
+      "h2": "What does a festival Friday look like? An example",
+      "md": "An illustration for a 220-bed hostel during a city festival, not measured data:\n\n- **10:00**: the arrival workflow sends 64 template messages. By 14:00, 41 guests have replied with arrival times; seven say after midnight, and the night desk gets seven late-arrival tasks.\n- **15:30**: a guest writes in Portuguese that his locker will not open. The assistant gives the reset steps in Portuguese; it still fails, so the chat is handed to reception, who open it in five minutes.\n- **19:00**: 30 chats about the pub crawl, the kitchen and quiet hours, all answered from the pairs.\n- **23:15**: the receptionist rings the two late guests who have not replied; one has cancelled, the other confirms 1:30.\n- **03:10**: a guest reports someone in her bed. The night desk takes the chat in Messages and moves her to a free bed."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for late-arrival calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Names the hostel and the booking",
+        "Says the hostel name and the booking dates before anything else",
+        "10"
+      ],
+      [
+        "Checks identity before access details",
+        "Confirms the guest's name and booking before giving any door or self check-in details",
+        "25"
+      ],
+      [
+        "Confirms the arrival time",
+        "Asks for the expected arrival time and repeats it back",
+        "15"
+      ],
+      [
+        "Explains the way in",
+        "Explains how to get in after hours: the door, the bell or key box, and where to find the bed",
+        "20"
+      ],
+      [
+        "Gives the house rules for late arrivals",
+        "Mentions quiet hours in the dorm and where to leave luggage until morning",
+        "15"
+      ],
+      [
+        "Gives a number for problems",
+        "Gives the night desk or emergency number for problems on arrival",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can reception keep replying from the hostel phone?",
+      "a": "Yes. The WhatsApp Business app keeps working on the phone, and chats the assistant hands over wait in Messages for whoever is on shift."
+    },
+    {
+      "q": "Will the assistant send door or locker codes?",
+      "a": "Only what you load. Most hostels keep codes with staff: the assistant gives the steps, and reception sends the code after checking who is asking."
+    },
+    {
+      "q": "Can it tell the night desk who is arriving late?",
+      "a": "Yes. A session variable records an arrival after midnight, and a workflow creates a task for the night desk and notifies the night manager."
+    },
+    {
+      "q": "What happens when a guest mentions smoke or an alarm?",
+      "a": "Your Custom instructions give the emergency number first, and the matching handoff reason passes the chat to the person on duty at once."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/industries/hotels-travel/",
+    "/templates/assistant-starter/hostel/",
+    "/industries/hostels/website-chatbot/",
+    "/industries/hotels/whatsapp-assistant/",
+    "/blog/whatsapp-business-app-coexistence-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/fire-safety-risk-assessment-sleeping-accommodation/fire-safety-risk-assessment-sleeping-accommodation-accessible",
+      "title": "Fire safety risk assessment: sleeping accommodation - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-connect-apps.png",
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/workflow-step-settings.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp: answers on the WhatsApp Business app number while the app keeps working on your phone",
+    "FE locales/en/agents-apps.json whatsapp.sync.*: chats from the last six months and contacts brought in",
+    "FE locales/en/agents-apps.json whatsapp.chips.*: Name approved, Quality high/medium/low, customers a day limit",
+    "FEAT: chat widget interface in 24 languages; replies in the visitor's language",
+    "FE locales/en/agents-context.json: Documents (PDF, Word, Excel, CSV...), Websites (crawled with sub-pages, kept in sync), Questions and answers (exact answers in their own words; Add a question), Web search",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, The visitor asks for a person (Always), Your own reasons (checked against each message), Message when handing over to a person (sent once on WhatsApp, Messenger, Instagram, Telegram), Connecting you to an operator, waits in Messages, back after 20 minutes by default, Answer outside business hours",
+    "FE locales/en/messages-settings.json tabs.*: Team, Departments, Routing, Tags, Notifications, Working Hours, Canned Responses; FEAT: Messages Conversations one list, internal notes with @-mentions, Resolve, reply goes to original channel",
+    "FE locales/en/workflows-elements.json sendWhatsapp.* (From, Template, To); API modules/workflow/engine/handlers/send-whatsapp-template.handler.ts",
+    "FE locales/en/workflows-elements.json + FE modules/workflows/elements/defs/triggers.ts: triggers On collected info updated, On a schedule, On chat resolved, On contact created from chat; steps If / else, For each, Wait, Find records, Create task (Task, Notes, Assign to, Due, Type of task, Link to contact), Add or remove tags, Notify, Update the thread, Send WhatsApp template, Send email; Tests run without writing; Runs tab",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; types Text, Number, Yes or no, One of a list, Several from a list; presets Name, Phone, Email, Summary; lowercase_with_underscores",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*: General on every call; custom category Only on calls it applies to (What it covers); Weighted Scoring; outcome.* Yes or No / One of a few choices, Counts as a success, When it is not a success; voiceqa-reports.json Why calls were not <outcome>",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: Needs attention tabs by score, rule points, outcome or reason; What to do; Only quotes found in the transcript",
+    "FEAT: assistant Analytics sessions analysed, average score, satisfaction, sentiment, intents, needs-improvement; screen assistant-analytics.png"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

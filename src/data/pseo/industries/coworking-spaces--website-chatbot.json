@@ -1,0 +1,154 @@
+{
+  "set": "industries",
+  "slug": "coworking-spaces/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Coworking Spaces: Tours, Desks, Rooms",
+  "description": "A website chatbot for coworking spaces: answers desk, day pass and virtual office questions, books tours as CRM leads and checks meeting rooms in the chat.",
+  "h1": "Website chatbot for coworking spaces",
+  "target_phrase": "website chatbot for coworking spaces",
+  "answer": "A website chatbot for a coworking space answers the questions people ask before they visit: desk types, day passes, access hours, meeting rooms, mail handling and registered addresses. It asks for team size and start date when a visitor shows interest and saves the tour request in your CRM with a follow-up task. Contract terms, discounts and address questions for a particular company go to the community team.",
+  "takeaways": [
+    "Lead collection asks for team size, desk type and start date only when a visitor shows interest.",
+    "An assistant action can check meeting room availability in your booking system during the chat.",
+    "Virtual office and registered address questions are answered from your terms; company-specific cases go to a person.",
+    "A QR code on meeting room doors opens the same chat for members and their guests.",
+    "Voice QA scores the community team's tour follow-up calls, so chat leads are not lost on the phone."
+  ],
+  "sections": [
+    {
+      "h2": "What do people ask a coworking space's website chat?",
+      "md": "Visitors to a coworking website are usually comparing three or four spaces in one evening. A freelancer wants a desk from Monday; a founder needs room for six people next quarter; a remote employee only needs a room for Thursday's client meeting. Their questions are short and practical:\n\n- \"How much is a day pass, and can I just turn up?\"\n- \"What's the difference between a hot desk and a dedicated desk?\"\n- \"Do you have a room for four people this Thursday afternoon?\"\n- \"Can I get 24/7 access, or only during staffed hours?\"\n- \"Is there a phone booth for video calls?\"\n- \"Can I use your address for my company's registered office?\"\n- \"Will you sign for parcels and scan my post?\"\n- \"We're a team of eight. Do you have a lockable office, and what's the minimum term?\"\n- \"Can I bring guests, and do they pay?\"\n- \"Is there parking or a bike store?\"\n- \"Are dogs allowed?\"\n- \"Can I come for a tour on Saturday?\"\n\nMost of these have one right answer that sits in your membership terms or on your pricing page. A chatbot that gives that answer at 22:00, when the founder is building a shortlist, keeps you on it."
+    },
+    {
+      "h2": "Which answers come from the chat, and which go to the community team?",
+      "md": "**From the chat:** membership types and what each includes, opening and access hours, day pass rules, meeting room sizes and equipment, guest policy, printing, kitchen and coffee, parking, pets, how mail handling works, and how to book a tour. Upload the membership terms and house rules under **Learning Context → Documents** and add the pricing and locations pages under **Websites**, which are crawled with their sub-pages and kept in sync, so a price change on the site reaches the chat.\n\n**To a person:** discounts and custom terms for larger teams, contract changes, notice disputes, complaints about noise or other members, access card problems for a current member, and anything about whether a particular company can use your address. Write these into **Human Handoff → Your own reasons**. The visitor sees \"Connecting you to an operator…\", the assistant stops, and the chat waits for the community manager in **Messages**.\n\nRegistered addresses deserve care. In the UK, section 86 of the Companies Act 2006 says a company must ensure that its registered office is at all times at an appropriate address: one where a document delivered by hand or by post would be expected to come to the attention of a person acting for the company, and where delivery can be recorded by obtaining an acknowledgement of delivery (legislation.gov.uk, read 10 December 2026). So the chat should explain how your virtual office service receives, signs for and passes on post, from your own terms, and leave the question \"does this work for my company?\" to your team. Other countries have their own rules; check the ones where your spaces are."
+    },
+    {
+      "h2": "How does the chat turn a visitor into a booked tour?",
+      "md": "Open **Assistants → (your assistant) → Features**. Under **Lead collection**, turn on **Collect leads** and set **When it asks** to **When the visitor shows interest**. Someone asking about the Wi-Fi is not asked for an email; someone asking about a desk for six people is. Create these **Session Variables** first, then tick them under **Fields a lead needs**:\n\n- `membership_type` (One of a list: Day pass, Hot desk, Dedicated desk, Team office, Virtual office, Meeting room only)\n- `team_size` (Number)\n- `start_date` (Text)\n- `tour_requested` (Yes or no)\n- `preferred_location` (One of a list, if you run more than one site)\n- plus the presets Name, Email and Phone\n\nWhen a lead is saved, the contact is found by email, then by phone, or created; the collected values are written on it; the conversation is linked; and a follow-up task due in 24 hours is created when the chat showed interest. Under **CRM → Settings → Custom fields**, \"Create or refresh contact fields from what your assistants collect\" turns those variables into fields on the contact, so whoever shows the space knows the team size before the visitor arrives.\n\n**Meeting rooms in the chat.** If your room booking system has an API, an **assistant action** can check a room's free slots while the visitor is chatting. Create it under **Actions** with **From a cURL command** or **New action**, keep the API key as `{{secrets.name}}`, and write **When to use it** as \"Checks which meeting rooms are free when the visitor asks for a room on a date and time.\" Use **Test** before you switch it on."
+    },
+    {
+      "h2": "Which questions and answers should a coworking chat load?",
+      "md": "Add these under **Learning Context → Questions and answers**, replacing the [brackets]. Each is an exact answer the assistant gives when a visitor asks in their own words.\n\n1. **Q:** Can I try the space before I join? **A:** Yes. Book a free [half-day] trial with your tour, or buy a day pass at reception.\n2. **Q:** Is the desk mine every day? **A:** A dedicated desk is yours, with a lockable pedestal. A hot desk means any free desk in the open area.\n3. **Q:** Can my guests use the Wi-Fi? **A:** Yes, on the guest network. Members can bring [two] guests a day for free; guests sign in at reception.\n4. **Q:** Do meeting room hours roll over? **A:** [Unused hours expire at the end of each month.] Extra hours are charged at the member rate.\n5. **Q:** What's the notice period? **A:** [One calendar month] for desks, [as in your agreement] for team offices. Tell us in writing.\n6. **Q:** Can parcels be delivered here? **A:** Yes. Reception signs for parcels during staffed hours and sends you a notice when they arrive.\n7. **Q:** Is there somewhere to take calls? **A:** [Four] phone booths, first come first served, plus bookable rooms for longer calls.\n8. **Q:** Do you have showers? **A:** [Yes, two showers and lockers on the ground floor.]\n\nThe full persona, 20 starter answers and variables are in the [coworking space assistant starter](/templates/assistant-starter/coworking-space/)."
+    },
+    {
+      "h2": "Where should the chat appear?",
+      "md": "**Publish** offers three ways, and a coworking space uses all of them:\n\n- **On your website**: the chat button on every page, opening with **Suggested questions** such as \"Book a tour\", \"Day pass prices\" and \"Meeting rooms\".\n- **A link**: one address that also works as a QR code. Put it on meeting room doors, the reception desk and the kitchen noticeboard, so members and guests ask the same assistant how to book a room, connect a laptop to the screen or reach the community team.\n- **Inside a page**: the chat embedded at a set width and height on the pricing page, where most decisions are made.\n\nSet **Chat hours** to **Always**: people compare workspaces in the evening and at weekends. If you also answer on WhatsApp or Instagram, write a **Message outside working hours** for those channels. Turn on **Show the Call button in the chat** on the **Voice** page for visitors who would rather talk, and **Calls and contact requests** on **Features**: each request opens in your Inbox and is emailed to your team."
+    },
+    {
+      "h2": "Which workflow turns a tour request into a confirmed visit?",
+      "md": "Build it in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: your website assistant; On these channels: Website widget)\n- → **If / else**: `tour_requested` is Yes\n- → **Create task** \"Confirm the tour with [Name]\", **Due** in 2 hours, **Assign to** the community manager of `preferred_location`, **Link to contact**, with team size, membership type and start date in **Notes**\n- → **If / else**: `team_size` is more than 5 → **Create deal** in your team office pipeline and **Notify** the sales lead\n- → else **Add or remove tags**: add \"Desk lead\"\n\nFor members who have used the chat to raise a problem, start from the template **After a chat is resolved** (**Workflows → Templates → Use this template**). It sorts each finished chat into answered, needs follow-up or complaint, tags complaints and makes a task due today. Change its account owner to your community manager. Run both in **Tests** on recent chats first; a test writes nothing."
+    },
+    {
+      "h2": "How should tour follow-up calls be scored?",
+      "md": "A chat lead becomes a member on the phone. Score the community team's calls to people who asked for a tour in **Voice QA → Departments → Add Department** (\"Community sales\", **Weighted Scoring**), with the rules in the table under **Scoring → Rules**, type **Outgoing**. Under **Scoring → Outcome**, ask \"Was a tour or trial day booked?\" with **One of a few choices** (Tour booked, Trial day booked, Joined without a tour, Not booked), and list reasons for calls that are not a success: Price, Location, Start date too far away, Chose another space, No reply. **Reports → Progress** then shows why calls did not end in a tour."
+    },
+    {
+      "h2": "Which numbers show the chat is filling desks?",
+      "md": "- **New deals by source** on the **CRM Dashboard**: how many team office deals start in the website chat.\n- **Win rate** and **Why deals were lost**: if \"Chose another space\" leads, compare your tour follow-up times.\n- **Overdue \"Confirm the tour\" tasks** in **CRM → Tasks**: each one is a visitor who heard nothing.\n- **Intents** on the assistant's **Analytics** page: a rise in meeting room questions may justify an online room booking page.\n- **Conversations marked as needing improvement** on **Analytics**: the answers to add next.\n- **Tour outcome** for the Community sales department in **Voice QA → Reports → Progress**."
+    },
+    {
+      "h2": "What does a Tuesday of chats look like? An example",
+      "md": "An illustration for a two-site space with 180 desks, not measured data:\n\n- **07:40**: a freelancer asks whether day passes can be bought on arrival. The assistant answers from the house rules; she comes in at 9:00.\n- **12:15**: a member scans the QR code on a meeting room door to ask how to share a laptop screen and gets the step-by-step answer from the room guide.\n- **16:30**: a startup founder asks about a lockable office for seven from next month. The chat collects team size, start date and a tour request; the workflow creates a deal and a task due by 18:30, and the community manager phones that afternoon.\n- **21:05**: a visitor asks whether a company can register at the address. The assistant explains how post is handled and hands the chat over; the community manager replies from **Messages** the next morning.\n- **Wednesday 9:00**: Voice QA has scored yesterday's tour calls. One call missed the start date, so the manager sees it under Needs attention."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for tour follow-up calls on chat leads (type Outgoing)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Uses what the chat collected",
+        "Mentions the team size and membership type the visitor gave in the chat instead of asking again",
+        "15"
+      ],
+      [
+        "Asks how the team works",
+        "Asks about days in the office, calls and meetings, storage and growth over the next year",
+        "20"
+      ],
+      [
+        "Matches a space to the need",
+        "Recommends one membership or office and says why it fits",
+        "15"
+      ],
+      [
+        "Offers a tour time",
+        "Offers two concrete times for a tour or a trial day",
+        "20"
+      ],
+      [
+        "Explains terms plainly",
+        "States the minimum term, notice period and what the price includes",
+        "15"
+      ],
+      [
+        "Confirms in writing",
+        "Says a confirmation with the address, time and who to ask for will follow",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot book a meeting room for a visitor?",
+      "a": "It can check free slots through an assistant action that calls your room booking system during the chat. How the booking is then completed depends on what your system's API allows."
+    },
+    {
+      "q": "Will it quote team office prices?",
+      "a": "It gives the prices published on your pages and in your documents. Discounts and custom terms for larger teams are a handoff reason, so the community manager answers them."
+    },
+    {
+      "q": "Can members use the same assistant as prospects?",
+      "a": "Yes. Print the chat's link as a QR code in the building, load the house rules and room guides, and members get answers about rooms, printing and guests from the same assistant."
+    },
+    {
+      "q": "Can international remote workers chat in their own language?",
+      "a": "Yes. The chat interface is available in 24 languages and the assistant replies in the visitor's language, which helps spaces popular with international remote workers."
+    },
+    {
+      "q": "Where do tour requests go?",
+      "a": "Into your CRM as a contact with the collected details, a linked chat and a follow-up task, and a workflow can add a two-hour confirmation task and a deal for larger teams."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/coworking-spaces/crm/",
+    "/templates/assistant-starter/coworking-space/",
+    "/templates/workflow/after-chat-resolved/",
+    "/blog/add-ai-chatbot-to-your-website/",
+    "/blog/ai-assistant-actions-call-your-systems/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/86",
+      "title": "Companies Act 2006, section 86: Duty to ensure registered office at appropriate address - legislation.gov.uk",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-websites.png",
+    "media/screens/assistant-actions.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-features.json questions.title Suggested questions; leads.* Collect leads, When it asks (When the visitor shows interest), Fields a lead needs; hours.* Chat hours Always, Message outside working hours (WhatsApp, Messenger, Instagram, Telegram); requests.contactLabel Calls and contact requests (opens in Inbox, emailed to team)",
+    "FE locales/en/agents-context.json: Documents, Websites crawled with sub-pages and kept in sync, Questions and answers",
+    "FE locales/en/agents.json handoff.*: Your own reasons; Connecting you to an operator; chat waits in Messages",
+    "FE locales/en/agents-variables.json: types Text, Number, Yes or no, One of a list; presets Name, Email, Phone",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked, follow-up task due in 24 hours when interest shown",
+    "FE locales/en/crm-settings.json customFields.sync.title: Create or refresh contact fields from what your assistants collect",
+    "FE modules/agents/actions/ActionsPage.tsx; FE locales/en/agents-actions.json form.what.whenToUse When to use it; From a cURL command, New action, secrets {{secrets.name}}, Test (chat channels)",
+    "FE locales/en/agents.json publish.*: On your website, A link (QR code), Inside a page (width/height)",
+    "FE locales/en/agents-voice.json chatCall.*: Show the Call button in the chat",
+    "FE locales/en/workflows-elements.json: On collected info updated, Which assistant, On these channels (Website widget), If / else, Create task (Due, Assign to, Link to contact, Notes), Create deal, Notify, Add or remove tags",
+    "API modules/workflow/templates/after-chat-resolved.template.ts: classify answered / needs follow-up / complaint, Complaint tag + task due today, account owner to change; Tests write nothing",
+    "FE locales/en/voiceqa-departments.json rules.*, outcome.*: Weighted Scoring, Outgoing, Outcome One of a few choices with reasons; voiceqa-reports.json missed.*: Reports Progress",
+    "screen crm-dashboard.png: New deals by source, Win rate, Why deals were lost; FEAT Analytics intents and needs-improvement",
+    "FEAT: chat widget interface in 24 languages, replies in the visitor's language"
+  ],
+  "updated": "2026-12-10"
+}

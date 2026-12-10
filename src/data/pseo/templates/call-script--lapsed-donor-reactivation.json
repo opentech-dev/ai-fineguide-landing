@@ -1,0 +1,127 @@
+{
+  "set": "templates",
+  "slug": "call-script/lapsed-donor-reactivation",
+  "title": "Lapsed Donor Reactivation Call Script (AI Campaign)",
+  "description": "An AI call script that thanks lapsed supporters, asks once whether they would restart a gift, takes no card details and stops at signs of vulnerability.",
+  "h1": "Lapsed donor reactivation call script",
+  "target_phrase": "lapsed donor reactivation call script",
+  "answer": "This script runs a call campaign to supporters who stopped giving one to three years ago and agreed to phone contact. The assistant says it is the charity's automated assistant and why it is calling, thanks them, shares one update, asks once whether they would restart a monthly gift of their own amount, takes no card details, and stops at once if the supporter seems vulnerable.",
+  "takeaways": [
+    "A promotion campaign: each call ends accepted, declined or callback, and the report counts them.",
+    "The assistant asks once, lets the supporter choose the amount and never takes payment details.",
+    "Any sign of confusion, distress, bereavement or hardship ends the ask immediately.",
+    "Only supporters who agreed to phone contact belong on the list.",
+    "One retry, two days later, and never after a no or a request not to be called."
+  ],
+  "sections": [
+    {
+      "h2": "The lapsed donor call script",
+      "md": "Copy each block into the matching step of the campaign wizard and replace the [brackets].\n\n```text\nCAMPAIGN DETAILS\nName:           Lapsed supporters - [season]\nCampaign type:  Promotion (pitch an offer; each call's outcome becomes a conversion report)\nDescription:    Supporters whose last gift was 13 to 36 months ago and who agreed to\n                phone contact. Goal: invite them back, on their own terms.\n\nAI AGENT\nAssistant:      [a voice-enabled assistant for the charity]\nFirst message:  Hello {{firstName}}, this is the automated assistant calling for\n                [Charity name]. You supported us in the past, and I'm calling to thank you\n                and to ask whether you'd consider supporting us again. Is now an okay time?\n\nOffer:          Restart support with a monthly gift of any amount the supporter chooses,\n                set up through a link the supporter care team sends the same day.\n                No card or bank details are taken on this call.\n\nPitch script:\nYou are calling {{firstName}} for [Charity name], a [one-line description of the\ncharity]. Their last gift was in {{last_gift_year}} and supported {{programme}}.\n\n1. In your first sentence, say you are the charity's automated assistant and that the\n   call is to thank them and to ask for their support. Then ask if it is a good time.\n   If not, ask when to call back, thank them and end the call.\n2. Thank them for their past support. Give one update: [one sentence on what\n   {{programme}} achieved this year, from the annual report].\n3. Ask once: \"Would you consider restarting a monthly gift, at whatever amount\n   suits you?\" Never suggest a specific amount unless they ask for an example;\n   then say others often give [amount], and that any amount helps.\n4. If yes: ask how much and on which day of the month, repeat it back, and say the\n   supporter care team will send a link to set it up by [email or post] today.\n   Never take card or bank details. Never ask for a one-off gift on top.\n5. If no: thank them warmly. Ask whether they would still like to hear about the\n   charity's work by [email or post], and confirm what they choose. Do not ask again.\n6. If they seem confused, very upset, unwell, mention a recent bereavement or say\n   money is difficult: stop asking at once. Thank them, say the charity will not ask\n   them for gifts by phone, and end the call.\n7. If they ask not to be called again, confirm it will be recorded and end the call.\n8. If they have a complaint or question you cannot answer, say supporter care will\n   call them back, and give [supporter care number].\n9. Never say what a gift will do for their taxes. Never criticise another charity.\n10. Close by repeating what was agreed and [supporter care number].\n\nContact-field placeholders: {{firstName}}, {{last_gift_year}}, {{programme}}\n(last_gift_year and programme are contact custom fields. A contact without one is\nstill called: the placeholder is left blank and the assistant is told it does not\nhave that detail, so write step 2 to make sense without it.)\n\nRETRY LOGIC\nMax retry attempts:  1\nRetry on:            No answer  - retry after 2880 min (two days later)\n                     Busy       - retry after 120 min\nDo not retry on:     Person declined the call\n                     Conversation finished - no need to redial\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nChannel:                 [your Twilio or SIP channel, showing the charity's number]\nMaximum parallel calls:  2\n\nSCHEDULE\nCalling hours:  Tue-Thu 17:30-20:00, Sat 10:30-12:30\nTime zone:      [one time zone; every contact is called on this clock]\n```"
+    },
+    {
+      "h2": "Who belongs on the call list?",
+      "md": "Lapsed supporters are people who gave regularly or more than once, then stopped. A sensible first list: last gift between 13 and 36 months ago, a phone number, and a record that they agreed to be contacted by phone. Leave out:\n\n- supporters who cancelled giving \"money is tight\", a bereavement or illness as the reason;\n- anyone with an open complaint;\n- anyone who asked not to be called, or carries a tag such as \"No phone asks\";\n- supporters who lapsed because they now give in another way, such as payroll giving or a gift in their will.\n\nBuild the list in **Telephony → Segments** from CRM contacts filtered by tag, or import a CSV or XLSX with last_gift_year and programme columns. Create those two as contact custom fields first, in **CRM → Settings → Custom fields**."
+    },
+    {
+      "h2": "Which calling rules apply to an AI fundraising call?",
+      "md": "An automated call that asks for money is treated as a marketing call in many countries. Check your own rules with an adviser before launching. Three official sources:\n\n- **United States, FCC.** Its February 2024 Declaratory Ruling recognises calls that use voices created by artificial intelligence as \"artificial\" under the Telephone Consumer Protection Act, and the FCC's release notes that telemarketers must obtain prior express written consent from consumers before robocalling them (FCC, read 10 December 2026).\n- **United States, FTC.** The Telemarketing Sales Rule guide says charities calling for themselves are not covered, but telefunders calling on a charity's behalf must disclose the charity's identity and that the purpose of the call is to solicit a charitable contribution, and may not call before 8 a.m. or after 9 p.m. (FTC, read 10 December 2026).\n- **United Kingdom, PECR regulation 19.** Recorded matter for direct marketing may be sent by an automated calling or communication system only where the subscriber has previously told the caller that they consent to such calls (legislation.gov.uk, read 10 December 2026).\n\nThat is why the first message says the call is from an automated assistant and asks for support, why the list holds only people who agreed to phone contact, and why the calling hours end at 20:00."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **One update, not a brochure**: step 2 should be a single true sentence, such as how many families a programme helped this year. Take it from your annual report.\n- **Emergency appeals**: change the offer to a one-off gift for the appeal and keep step 3's \"ask once\" rule.\n- **No regular giving**: if you do not run monthly gifts, offer a link to give once, or an invitation to an event.\n- **Languages**: in the AI agent step, **Call languages** can be overridden for this campaign only.\n- **Time zones**: one campaign calls everyone on one clock; split the list by region if supporters are spread out.\n- **Smaller tests**: start with a segment of 100 supporters, listen to the first calls, then widen it. Use **Duplicate** on the campaign page to rerun next season."
+    },
+    {
+      "h2": "How do you read the results?",
+      "md": "The conversion report counts calls as accepted, declined or callback. Read the accepted calls each evening and send the set-up links the script promised that day. The outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) tells you whether your calling hours reach people; a high No answer share on Saturdays means moving the slot. **Export** the results for your supporter database, and record every \"asked not to be called\" against the contact the same day. To check how the calls sounded, listen to a sample against the [donor fundraising call scorecard](/templates/voice-qa-scorecard/donor-fundraising-calls/)."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the promotion campaign",
+      "text": "In Telephony → Call Campaigns → New campaign, enter the name and description and choose the Promotion campaign type."
+    },
+    {
+      "name": "Set up the AI agent",
+      "text": "Pick a voice-enabled assistant, paste the First message, write the Offer, and paste the Pitch script, inserting {{firstName}}, {{last_gift_year}} and {{programme}} with the contact field buttons."
+    },
+    {
+      "name": "Add the supporters",
+      "text": "In Segments, pick the lapsed-supporter segment or import a CSV or XLSX of supporters who agreed to phone contact.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the channel",
+      "text": "In Retry logic, set Max retry attempts to 1, the No answer and Busy delays, and all three Do not retry on reasons. In Outbound channel, pick the channel and 2 parallel calls, then save on Review."
+    },
+    {
+      "name": "Schedule and test",
+      "text": "On the campaign page, set the start, last day, calling hours per weekday and the time zone. Place test calls to two colleagues: one says yes, one mentions a recent bereavement; check that the ask stops.",
+      "screen": "media/screens/campaign-report.png"
+    },
+    {
+      "name": "Launch and follow up daily",
+      "text": "Launch, then read the accepted, declined and callback counts each evening and send the promised links the same day.",
+      "screen": "media/screens/campaign-outcome-chart.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will supporters know they are speaking to an automated assistant?",
+      "a": "Yes. The first message and step 1 say so in the first sentence, together with the charity's name and the reason for the call."
+    },
+    {
+      "q": "Why does the assistant not take the gift on the call?",
+      "a": "So no card or bank details are spoken to an automated call. The supporter care team sends a link the same day, and the supporter sets up the gift themselves."
+    },
+    {
+      "q": "What happens if a supporter mentions that their partner has died?",
+      "a": "Step 6 tells the assistant to stop asking at once, thank them, say the charity will not ask for gifts by phone, and end the call."
+    },
+    {
+      "q": "What if a supporter has no programme recorded?",
+      "a": "They are still called. The placeholder is left blank and the assistant is told it does not have that detail, so write the update sentence to work without it."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/templates/voice-qa-scorecard/donor-fundraising-calls/",
+    "/industries/ngo-fundraising/call-scoring/",
+    "/industries/non-profits/crm/",
+    "/templates/call-script/gym-member-win-back/",
+    "/blog/ai-outbound-call-campaigns/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/DOC-400393A1.txt",
+      "title": "FCC news release on AI voices in robocalls under the TCPA (8 February 2024)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule",
+      "title": "Complying with the Telemarketing Sales Rule - FTC",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/19",
+      "title": "The Privacy and Electronic Communications (EC Directive) Regulations 2003, regulation 19",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-report.png",
+    "media/screens/campaign-outcome-chart.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.promotion: Pitch an offer; each call's outcome (accepted / declined / callback) becomes a conversion report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message, Call languages override, Offer, Pitch script, insert a contact field",
+    "BRIEF-W2 A / API commit c23ff988b telephony unknownFieldsNote: contacts missing a field are still called, placeholder left blank, assistant told it lacks the detail",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: segments, Add all CRM contacts; telephony-segments.json: tag filter, CSV upload; BRIEF 4.7 CSV/XLSX import",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*, step6.*: Max retry attempts, Retry on with delays, Do not retry on three reasons; Channel, Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json: schedule start, last day, calling hours per weekday, one time zone; test calls; Launch; Duplicate",
+    "BRIEF 4.7: report outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped), Export; conversion report",
+    "FE locales/en/crm-settings.json customFields.*: contact custom fields"
+  ],
+  "updated": "2026-12-10",
+  "lang": "en"
+}

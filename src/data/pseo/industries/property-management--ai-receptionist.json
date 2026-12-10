@@ -12,7 +12,7 @@
     "Routine repairs become CRM tasks with the unit, the fault, since when, and whether the team may enter.",
     "Rent, renewal and vacancy questions are answered from your own policies; balances and disputes go to a person.",
     "A maintenance line and a leasing line can ring different assistants through Number Routing.",
-    "A workflow sorts each repair task by urgency so emergencies are never left for the morning list."
+    "A scheduled workflow passes emergency repair tasks to the on-call manager through the night, so they are not left for the morning list."
   ],
   "sections": [
     {
@@ -41,7 +41,7 @@
     },
     {
       "h2": "Which workflow sorts repair tasks by urgency?",
-      "md": "In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A task; Fire when the record is created)\n- → **Classify** (Which text: the task's notes; Categories: Emergency, Urgent repair, Routine repair, Rent or lease, Viewing). Each category is its own lane, and anything unclear goes to Other.\n- → Emergency: **Notify** the on-call manager and the maintenance lead with the address and the fault. This catches emergencies left as callbacks, for example when the caller hung up before the transfer.\n- → Urgent repair: **Create task** \"Book contractor\", Priority High, Due today, Assign to the maintenance coordinator\n- → Routine repair: **Extract** the unit number (Text) and access permission (Yes or no) → **Create task** \"Schedule repair\", Due in 3 days, with both values in the Notes\n- → Rent or lease: **Create task** for the accounts or leasing team\n- → Viewing: **Notify** the leasing agent\n\nOpen **Tests** and run it on last week's tasks first. A test runs the steps on a real record without writing anything."
+      "md": "Repair calls the assistant could not put through become callback tasks titled \"Callback request\" with the tenant's name and number. The description holds the unit, the fault and the permission to enter, in the assistant's words. They wait in the first column of your default board. Scheduled workflows go through that column and tell the right person, one fault word per workflow. In **Workflows → Yours → New workflow**:\n\n```text\nWHEN  On a schedule\n      Times: 18:00, 20:00, 22:00, 00:00, 02:00, 04:00, 06:00, 08:00\n      Days:  leave empty for every day\n\n1. Find records  \"Water emergencies\"   (step id: find_water)\n     Find: Tasks\n     Where: Title        contains   Callback request\n            Description  contains   water\n            Status       is         Todo   (your board's first column)\n   ├─ Found records → For each\n   │      List to loop over: Matching tasks    Call each item: task\n   │      Notify  Tell:         the on-call manager\n   │              Subject:      Emergency repair: {{item.title}}\n   │              What it says: {{item.description}}\n   │              Links to:     A task, That record's id: current item › Task ID\n   └─ No matches → nothing\n```\n\nThis catches emergencies left as callbacks, for example when the caller hung up before the transfer. Copy it for \"gas\", \"fire\" and \"no heat\" to the on-call manager, and for \"boiler\" or \"lock\" to the maintenance coordinator. Viewing requests can go the same way to the leasing agent with \"viewing\", and rent or lease questions to the accounts team with \"rent\". Routine repairs need no workflow: the coordinator sets their priority and due date on the board each morning. An emergency still in the first column two hours later is sent again, so it stays in front of the on-call manager until they move it to In Progress. Set the time zone under **More → Settings**.\n\nOpen **Tests** and run each one first. It looks at the tasks on your board now and lists who it would tell, without writing anything or notifying anyone."
     },
     {
       "h2": "Which numbers tell you the line is working?",
@@ -49,7 +49,7 @@
     },
     {
       "h2": "What does one night and morning look like? An illustration",
-      "md": "An example for a company managing 600 units across 14 buildings, not measured data:\n\n- **19:30**: a tenant reports a dripping kitchen tap. The assistant takes the unit, the fault and permission to enter; a callback task is created and the workflow files it as a routine repair.\n- **22:10**: an applicant asks whether a two-bedroom flat allows cats. The leasing assistant answers from the listing and takes a viewing request for Thursday evening.\n- **23:40**: a caller says there is a strong smell of gas in the stairwell. The assistant reads the gas safety wording, then transfers the call to the on-call phone. The on-call manager confirms the tenant has called the gas emergency line and sends a contractor.\n- **02:15**: water is coming through a bathroom ceiling. Transferred at once; the on-call manager calls the plumber and the tenant upstairs.\n- **08:30**: the maintenance coordinator opens **CRM → Tasks**: nine routine repairs with access details, two urgent ones already due today, one noise complaint for the housing officer. Voice QA has scored both emergency calls by mid-morning."
+      "md": "An example for a company managing 600 units across 14 buildings, not measured data:\n\n- **19:30**: a tenant reports a dripping kitchen tap. The assistant takes the unit, the fault and permission to enter; a callback task is created and waits on the board as a routine repair.\n- **22:10**: an applicant asks whether a two-bedroom flat allows cats. The leasing assistant answers from the listing and takes a viewing request for Thursday evening.\n- **23:40**: a caller says there is a strong smell of gas in the stairwell. The assistant reads the gas safety wording, then transfers the call to the on-call phone. The on-call manager confirms the tenant has called the gas emergency line and sends a contractor.\n- **02:15**: water is coming through a bathroom ceiling. Transferred at once; the on-call manager calls the plumber and the tenant upstairs.\n- **08:30**: the maintenance coordinator opens **CRM → Tasks**: nine routine repairs with access details, two urgent ones to book first, one noise complaint for the housing officer. Voice QA has scored both emergency calls by mid-morning."
     }
   ],
   "table": {
@@ -99,7 +99,7 @@
     },
     {
       "q": "Can the assistant send a contractor itself?",
-      "a": "On calls it records the fault, the unit and access details as a callback task, and a workflow notifies the right person. Your coordinator or on-call manager sends the contractor."
+      "a": "On calls it records the fault, the unit and access details as a callback task, and a scheduled workflow passes emergency faults to the right person. Your coordinator or on-call manager sends the contractor."
     },
     {
       "q": "Will it discuss a tenant's arrears?",
@@ -149,7 +149,11 @@
     "FE locales/en/agents-voice.json answering.*: Always / On a schedule; Play a message, then take a callback request",
     "FE locales/en/agents-voice.json sound.*: Greeting, Languages (answers in the language the caller speaks), Greet returning callers by name when number saved in Contacts",
     "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*, callData.*, attention.*: Weighted, Only on calls it applies to, Outcome One of a few choices with successes, call data One of a list, Needs attention tabs with What to do",
-    "FE locales/en/workflows-elements.json triggers.recordChanged.* (A task; Fire when the record is created), classify.* (Which text, Categories as lanes, Other), extract.* (Text, Yes or no), createTask.* (Priority High, Due, Assign to, Notes), notify; API templates stickyNotes: Tests write nothing",
+    "API apps/backoffice-api/src/modules/voice/voice.service.ts:1831-1880 createCallbackTask (title \"Callback request: <caller name> (<phone>)\", or \"Callback request (<phone>)\" with no name; Description: Phone, Name and \"Request:\" in the assistant's words; default task board, first column)",
+    "FE locales/en/workflows-elements.json triggers.schedule.* (On a schedule, Times, Days, the workflow's own clock); FE workflows-help.json manual.triggers.schedule.* (time zone in More -> Settings, a slot missed by more than five minutes is skipped); API workflow/schema/workflow-data.ts:645-647 (a scheduled run starts with nothing but the organization)",
+    "API prisma/schema.prisma model Task (@wf expose Title, Description, Deadline, Priority, Board, Status); API workflow/workflow-crm.service.ts:1333-1337 (task status/board/assignee), :1410-1420 (status named by name, case-insensitive), :1553-1595 (text columns: contains, case-insensitive); engine/context.ts CrmListFilter (rules AND-combined); FE workflows-elements.json findMany.* (Find: Tasks, Where, Found records / No matches); find-many.handler.ts (never archived, at most 500)",
+    "FE workflows-elements.json forEach.* (List to loop over: Matching tasks, Call each item), notify.* (Tell, Subject, What it says, Links to: A task, That record's id); API workflow-engine.service.ts:998-1020 (inside the loop the item is the task: {{item.title}}, {{item.description}}); engine/handlers/notify.handler.ts:1-23",
+    "FE workflows-help.json sections.testing.body.* (Tests runs on real records, writes nothing, nothing sent or notified)",
     "FE locales/en/voiceqa-reports.json: Reports Progress (Why calls were not), Rules; FEAT Analytics intents and sentiment"
   ],
   "updated": "2026-12-10"

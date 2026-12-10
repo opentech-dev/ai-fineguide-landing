@@ -1,0 +1,141 @@
+{
+  "set": "industries",
+  "slug": "golf-courses/crm",
+  "lang": "en",
+  "title": "CRM for Golf Clubs: Societies, Golf Days, Members",
+  "description": "A CRM for golf clubs: society and corporate golf day pipelines, membership enquiries and waiting lists, handicap fields, and a yearly society rebooking.",
+  "h1": "CRM for golf clubs",
+  "target_phrase": "crm for golf clubs",
+  "answer": "A CRM for a golf club follows the income that the tee sheet does not: society days, corporate golf days, membership enquiries and lesson packages. In FineGuide each runs as a deal with its own fields, societies and companies keep their history from year to year, chats and calls fill in group size and handicaps, and a workflow reminds the office to offer every society its date for next season.",
+  "takeaways": [
+    "Societies and corporate days run in one pipeline with two deal types and their own fields.",
+    "Each society is a company record, so its history stays when the organiser changes.",
+    "Handicap Index, home club and membership category sit on the contact.",
+    "A tag-driven workflow gives the office a rebooking task for every society played this season.",
+    "Golf day enquiry calls are scored with a Date held outcome."
+  ],
+  "sections": [
+    {
+      "h2": "What does a golf club manager need that the tee sheet does not show?",
+      "md": "The booking system knows who teed off at 08:40. It does not know that the society booked for June has come every year since 2019, that its organiser retired, or that the accountancy firm asking about a golf day also wants a clinic for non-golfers. The questions a club manager or golf office asks:\n\n- \"Which societies played last season and have not booked this year?\"\n- \"Who is the new organiser for the Wednesday Swingers society?\"\n- \"How many corporate days are confirmed for the summer, and how many are still at proposal?\"\n- \"Which enquiries for five-day membership are waiting for a committee decision?\"\n- \"How long is the waiting list for full membership, and who is next?\"\n- \"Which applicants played their introductory round but never sent the form?\"\n- \"Why did the three golf days we lost go elsewhere: date, price or the course?\"\n- \"Which members bought a lesson package and have sessions left?\"\n- \"What handicap limit did we agree with the society that plays our open format?\"\n\nA CRM answers these when every group, company and prospective member is a record with deals, tasks, chats and calls attached."
+    },
+    {
+      "h2": "How should a golf club set up pipelines and deal types?",
+      "md": "**Pipelines** (**CRM → Deals**):\n\n- **Golf days and societies**: Enquiry, Date offered, Proposal sent, Deposit paid (won), Lost.\n- **Membership**: Enquiry, Introductory round, Application received, Waiting list, Joined (won), Lost.\n\n**Deal types** (**CRM → Settings → Deal types**), each with its own fields:\n\n- **Society day**: date, number of players, format (Stableford, Texas scramble, medal), handicap limit, tee-time block, catering choice.\n- **Corporate golf day**: number of golfers and non-golfers, clinic with the professional, prizes and branding, invoice contact.\n- **Membership**: category (full, five-day, intermediate, junior, country), proposer and seconder, joining date.\n- **Lesson package**: professional, number of lessons, lessons used.\n\n**Lost reasons**: Date not available, Price per head, Course condition, Chose another course, Waiting list too long, No reply. **Won reasons**: Returning society, Recommendation, Course quality, Package price, Professional. **Lead sources**: Phone, Website chat, WhatsApp, Society directory, Corporate referral, Open competition.\n\nCreate each society and each corporate client as a **company**. The organiser is a contact on it. When the organiser hands over to someone else, add the new contact to the same company and the past days, deposits and preferences stay where the next person can see them."
+    },
+    {
+      "h2": "Which golfer details belong on the contact?",
+      "md": "Add contact custom fields in **CRM → Settings → Custom fields**: \"Handicap Index\" (Number), \"Home club\" (Text), \"Membership category\" (Dropdown) and \"Society organiser\" (Checkbox).\n\nHandicaps change, so the field is a snapshot. Under the Rules of Handicapping published by The R&A, a Handicap Index is calculated from the average of the lowest 8 of the most recent 20 Score Differentials, and the maximum Handicap Index a player can obtain is 54.0. The same rule notes that committees in charge of a competition have the discretion to set a maximum Handicap Index limit for entry (randa.org, Rule 5, read 10 December 2026).\n\nThat last point is why a **Society day** deal carries its own \"handicap limit\" field: a society may agree an entry limit for its day, and the office can check it against the players' details before the tee sheet is finalised. Check the handicap rules your national golf body applies.\n\nFrom chats, add session variables `group_size` (Number), `preferred_month` (Text), `handicap_index` (Number) and `enquiry_kind` (One of a list: Society day, Corporate day, Membership, Lessons, Visitor round), then press **Sync assistant variables** in **CRM → Settings → Custom fields**. A society organiser who writes in the website chat arrives with group size and month already on the contact."
+    },
+    {
+      "h2": "Which workflows keep societies coming back?",
+      "md": "Start from real templates in **Workflows → Templates**:\n\n- **Quote request from a chat**: when the `intent` collected in a chat contains \"quote\", a task to prepare it is due in 2 hours, the person who has it is told, and the visitor is emailed that the quote is on its way. For golf days, assign the task to the golf office manager and rewrite the email: \"Thanks for asking about a golf day at [Club name]. We'll send dates and a package price shortly.\"\n- **Deal won**: when a deal becomes WON, three tasks and a welcome email. For a society, rename the tasks \"Block the tee times\", \"Ask for final numbers and catering\" and \"Send the scorecards and starting sheet\", change the company tag to \"Society\", and remove the billing request or point it at your accounts system.\n\nBuilt from scratch, the yearly rebooking. When a society deal is won, tag the deal \"Rebook\". Then:\n\n- **On a schedule** (Times: 08:00; Days: Monday).\n- → **Find records** (Find: Deals; With any of these tags: Rebook) → **For each**\n- → **Create task** (Task: \"Offer next season's date\"; Assign to: the golf office manager; Due: in 7 days; Link to deal) → **Add or remove tags**: remove \"Rebook\".\n\nTurn it on after the season's last society day and every society gets one task. Test it first from **Tests**; a test writes nothing."
+    },
+    {
+      "h2": "How should golf day enquiry calls be scored?",
+      "md": "A corporate golf day is a high-value sale, decided on one or two calls with the golf office. If those calls are recorded, set up a Voice QA department \"Golf office\" with **Weighted Scoring**. Under **Scoring → Rules**, add a category \"Golf day enquiries\", **What it covers**: \"a call with a company or society organiser about a group day, its date, package and price\", scored **Only on calls it applies to**.\n\nAdd an **Outcome** \"Date held\" (One of a few choices: Deposit agreed, Date held for a week, Proposal to send, Not going ahead) with the first two counted as a success, and reasons: Date taken, Price per head, Course condition, Chose another venue. **Call data**: \"Golfers\" (Number), \"Non-golfers\" (Number) and \"Extras asked for\" (Several from a list: Clinic, Prizes, Branding, Dinner, Halfway house). A **Needs attention** tab for calls where the outcome is Proposal to send gives the manager each morning's proposals to write."
+    },
+    {
+      "h2": "Which numbers should a golf club watch?",
+      "md": "On **CRM → Dashboard**:\n\n- **Won revenue**: deposits and fees from society and corporate days, by month.\n- **Open pipeline** and **Weighted forecast**: summer golf days still at Date offered or Proposal sent.\n- **Win rate** and **Avg. days to win**: a golf day that takes three weeks to confirm often goes to the course that answered in two days.\n- **New deals by source**: phone, website chat or society directories.\n- **Why deals were lost**: \"Date not available\" on Saturdays argues for a weekday society rate.\n\nAlso count deals at **Waiting list** in the Membership pipeline, and the share of last season's societies with a new won deal by the end of January."
+    },
+    {
+      "h2": "What does an October week look like in the CRM? An example",
+      "md": "An illustration for an 18-hole club running 60 society days a year, not real data:\n\n- **Monday 08:00**: the rebooking workflow creates 58 tasks, one per society deal tagged \"Rebook\".\n- **Tuesday**: the office manager offers dates to 20 societies by phone; 11 take next year's date. Each becomes a won deal under the same company, with \"Returning society\" as the won reason.\n- **Wednesday**: an engineering firm asks in the website chat for a golf day for 40 staff, half of them non-golfers. The quote workflow gives the manager a task due in 2 hours; the follow-up call ends \"Date held for a week\".\n- **Friday**: three membership enquiries from the chat are at Introductory round; the professional plays with them on Saturday.\n- **Month end**: the dashboard shows 34 society days for next season already won and two corporate days lost to \"Price per head\"."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for golf day enquiry calls (scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Finds out who is playing",
+        "Asks the number of golfers and non-golfers and their rough playing level",
+        "15"
+      ],
+      [
+        "Offers dates that work",
+        "Offers specific dates and tee-time blocks that suit the group size",
+        "20"
+      ],
+      [
+        "Builds the package",
+        "Covers catering, prizes, a clinic or branding the organiser wants, from the package list",
+        "20"
+      ],
+      [
+        "States the price per head as published",
+        "Price per head, deposit and cancellation terms match the club's golf day terms",
+        "20"
+      ],
+      [
+        "Agrees a hold or deposit",
+        "Holds a date with a clear expiry or agrees how the deposit is paid",
+        "20"
+      ],
+      [
+        "Confirms in writing",
+        "Says when the proposal or confirmation will be sent and by whom",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Should a golf society be a contact or a company?",
+      "a": "A company, with its organiser as a contact. Past days, deposits and preferences stay on the company when a new organiser takes over."
+    },
+    {
+      "q": "Can we store each golfer's Handicap Index?",
+      "a": "Yes, as a Number custom field on the contact, filled by hand or from a chat through a session variable you sync to contact fields."
+    },
+    {
+      "q": "Does the CRM replace our tee sheet?",
+      "a": "No, it works beside it. The tee sheet runs the times; the CRM keeps societies, golf days, membership enquiries, tasks, chats and calls."
+    },
+    {
+      "q": "How do we see societies that have not rebooked?",
+      "a": "Tag each won society deal \"Rebook\" and run the rebooking workflow after the season; each society gets a task, and the won deals for next season show who has booked."
+    },
+    {
+      "q": "Can the golf office see bookings in their calendar?",
+      "a": "Tasks with a deadline sync both ways with Google Calendar, so hold expiries and rebooking calls appear in the office calendar."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/golf-courses/ai-receptionist/",
+    "/templates/assistant-starter/golf-club/",
+    "/templates/workflow/quote-request-from-chat/",
+    "/templates/workflow/deal-won/",
+    "/industries/event-venues/crm/",
+    "/blog/what-is-an-ai-crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.randa.org/en/roh/the-rules-of-handicapping/rule-5",
+      "title": "Rules of Handicapping, Rule 5: Handicap Index Calculation - The R&A",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-page.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm-pipelines.json: several pipelines with their own stages; won/lost",
+    "FE locales/en/crm-settings.json dealTypes.hint, typeFields.*: fields asked only on that deal type; lostReasons.*, wonReasons.*, leadSources.*; customFields.*; FE locales/en/crm.json labels.customFieldType.*: Text, Number, Date, Checkbox, Dropdown, Multi-select; customFields.sync.button Sync assistant variables",
+    "FE locales/en/crm.json nav.*: Dashboard, Contacts, Companies, Deals, Tasks; FEAT: Google Calendar two-way sync of tasks with a deadline",
+    "FE locales/en/agents-variables.json: Number, Text, One of a list; lowercase_with_underscores",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: intent contains \"quote\", task due in 2 hours, notify, email the visitor when an email was left",
+    "API modules/workflow/templates/deal-won.template.ts: on WON, three tasks, company tagged Customer, welcome email, billing HTTP request",
+    "FE locales/en/workflows-elements.json: On a schedule (Times, Days), Find records (Find: Deals; With any of these tags), For each, Create task (Task, Assign to, Due, Link to deal), Add or remove tags (tag the contact, the deal, or their company); API templates stickyNotes: Tests write nothing",
+    "FE locales/en/voiceqa-departments.json: Weighted, category What it covers, Only on calls it applies to, outcome.* One of a few choices, Counts as a success, reasons; callData.* Number, Several from a list; attention.* tabs by outcome",
+    "screen crm-dashboard.png: Won revenue, Open pipeline, Weighted forecast, Win rate, Avg. days to win, New deals by source, Why deals were lost"
+  ],
+  "updated": "2026-12-10"
+}

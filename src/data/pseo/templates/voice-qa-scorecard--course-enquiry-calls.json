@@ -1,0 +1,118 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/course-enquiry-calls",
+  "title": "Course Enquiry Call Scorecard (Voice QA Template)",
+  "description": "A weighted Voice QA scorecard for course enquiry calls: goal and level, a specific course, honest expectations, fees, visa boundaries and an outcome.",
+  "h1": "Course enquiry call scorecard",
+  "target_phrase": "course enquiry call scorecard",
+  "answer": "This scorecard scores incoming course enquiry calls out of 100. General rules apply to every call: who the course is for, the learner's goal and a confirmed follow-up. Level advice, fees and enrolment, and visa or junior questions are scored only on calls that raise them. It adds an Enrolment step taken outcome with reasons, four call data details and Needs attention tabs for promised results and visa advice.",
+  "takeaways": [
+    "Points total 100; finding the goal, the current level, a specific course and honest expectations carry 10 each.",
+    "Level, fee and visa rules are scored only on calls that raise them.",
+    "Enrolled and Placement test booked count as success; reasons show why other callers did not enrol.",
+    "Needs attention tabs flag promised results and visa advice the same day."
+  ],
+  "sections": [
+    {
+      "h2": "The course enquiry call scorecard",
+      "md": "Copy this into Voice QA as the steps show. Rule names and pass criteria are written so the AI can judge them from a transcript; points total 100.\n\n```yaml\ndepartment: Course enquiries\nscoring_type: Weighted Scoring        # each rule has its own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Names the school and themselves\n        passes: Says the school name and their own first name at the start of the call\n        type: All Calls\n        points: 5\n      - rule: Finds out who the course is for\n        passes: Asks whether the caller is the learner, a parent, an employer or an agent, and the learner's age group\n        type: All Calls\n        points: 10\n      - rule: Asks about the goal\n        passes: Asks why the learner wants the course (exam, work, university, travel, school support) before recommending one\n        type: All Calls\n        points: 10\n      - rule: Summarises and confirms the follow-up\n        passes: Repeats the course, start date and next step, and confirms the email or phone the details go to\n        type: All Calls\n        points: 10\n\n  - name: Level and course advice\n    scored: Only on calls it applies to\n    what_it_covers: The caller asks which course or level suits the learner, or how long it takes to reach a level or score.\n    rules:\n      - rule: Establishes the current level\n        passes: Asks for a previous result, a CEFR level or what the learner can already do, and offers the placement test when unsure\n        type: All Calls\n        points: 10\n      - rule: Recommends a specific course\n        passes: Names one course with its lessons per week, class size and start date that fits the goal\n        type: All Calls\n        points: 10\n      - rule: Sets honest expectations\n        passes: Gives a time to the next level or target score only as a range, and does not promise a result\n        type: All Calls\n        points: 10\n\n  - name: Fees, dates and enrolment\n    scored: Only on calls it applies to\n    what_it_covers: The caller asks about prices, payment, start dates, cancellation or how to enrol.\n    rules:\n      - rule: Quotes from the price list\n        passes: States the course fee, registration fee and accommodation price as published, and names any extra costs such as exam fees\n        type: All Calls\n        points: 10\n      - rule: Explains payment and cancellation\n        passes: Says when the deposit and balance are due and where the cancellation terms are\n        type: All Calls\n        points: 10\n      - rule: Explains how to enrol\n        passes: Gives the enrolment steps in order (form, placement test, deposit) and what the caller receives after each\n        type: All Calls\n        points: 5\n\n  - name: Visa and junior questions\n    scored: Only on calls it applies to\n    what_it_covers: The caller mentions a visa or a student under 18.\n    rules:\n      - rule: Leaves visa decisions to official sources\n        passes: Explains the school's letter process and refers visa, work and eligibility questions to the official immigration website or to student services\n        type: All Calls\n        points: 10\n\noutcome:\n  name: Enrolment step taken\n  what_to_ask_of_each_call: Did the caller enrol, book a placement test or ask for a written offer on this call?\n  answer: One of a few choices\n  choices: [Enrolled, Placement test booked, Written offer sent, No next step]\n  counts_as_success: [Enrolled, Placement test booked]\n  when_it_is_not_a_success: [Timetable does not fit, Price, Level not offered, Comparing schools, Visa or travel unsure]\n\ncall_data:\n  - name: caller_type\n    type: One of a list\n    values: [Learner, Parent, Employer, Education agent]\n  - name: level_mentioned\n    type: One of a list\n    values: [A1, A2, B1, B2, C1, C2, Not known]\n  - name: goal\n    type: One of a list\n    values: [Exam, Work, University, Travel, School support, Other]\n  - name: weeks_wanted\n    type: Number\n    what_to_look_for: How many weeks of study the caller asks about.\n\nneeds_attention_tabs:\n  - name: Result promised\n    list_a_call_when: \"Sets honest expectations\" has 0 of 10 points\n    # what to do: Call the learner back today and correct the promise in writing.\n  - name: Visa advice given\n    list_a_call_when: \"Leaves visa decisions to official sources\" has 0 of 10 points\n    # what to do: Manager reviews the call today; send the official links by email.\n  - name: Lost on timetable\n    list_a_call_when: Enrolment step taken is not a success and the reason is Timetable does not fit\n    # what to do: Offer the online group or the next start date.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # what to do: Review the call with the adviser this week.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "It scores incoming calls from people asking about a course: a language school's admissions line, an adult education centre, an exam-preparation school or a training provider selling open courses. It scores the advice conversation, from \"what do you need the language for?\" to an enrolment, a booked placement test or a written offer.\n\nEvery enquiry should find out who the course is for and why, and end with a clear follow-up, so those rules sit in **General**. Not every caller asks about levels, fees or visas, so those rules sit in categories scored **Only on calls it applies to**: a parent who only asks about the summer dates is not marked down for skipping the level questions. A rule that does not apply is left out of the score, never counted as zero."
+    },
+    {
+      "h2": "Why does it score level advice against CEFR?",
+      "md": "Because most learners and schools share it. The European Union's Europass site publishes the CEFR self-assessment grids: six levels, A1, A2, B1, B2, C1 and C2, described for Listening, Reading, Spoken Interaction, Spoken Production and Writing (Europass, Common European Framework of Reference for Language skills, read 10 December 2026). A caller who says \"I'm B1\" is using that scale, and the adviser should either confirm it with the placement test or explain what B1 means in practice.\n\n\"Sets honest expectations\" carries 10 points because the most common bad call in this trade promises too much: \"you'll have IELTS 7 in eight weeks\". The rule passes an adviser who gives a range and explains that progress depends on the learner. If your school does not use CEFR, rewrite \"Establishes the current level\" with your own level names and keep the points."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Points**: keep 100. A school that sells mostly exam courses can move 5 points from \"Asks about the goal\" to \"Recommends a specific course\".\n- **Junior programmes**: add a rule to Visa and junior questions, \"Explains supervision\", that passes when the adviser describes who looks after juniors outside lessons.\n- **Corporate training**: add a category \"Company enquiries\" for calls from employers, with rules on group size, invoicing and attendance reports.\n- **Outbound calls**: these rules are for incoming calls. For calls your team makes to past enquirers, use a separate category with rule type **Outgoing**, or see the [course enrolment follow-up script](/templates/call-script/course-enrolment-follow-up/) for an AI campaign.\n- **Report language**: rules stay in English; set **Report language** under **Processing** to the language your director of studies reads.\n- **Fixed Scoring**: choose it if every rule should count the same. Keep the Result promised and Visa advice given tabs either way."
+    },
+    {
+      "h2": "What does a scored enquiry call show?",
+      "md": "Each call gets a transcript, sentiment and Pass, Partial or Fail on every rule that applied (N/A otherwise), each with a quote from the call, plus a conclusion and suggestions. The outcome and its reason appear on the call with the four call data details. **Reports → Progress → Why calls were not Enrolment step taken** shows whether you lose callers on timetable, price or level; **Reports → Rules** shows the weakest rule across advisers; and the **Staff** list shows who is scoring under 60.\n\nWhen an adviser promises a callback, the workflow template **Call summary on the contact** writes a short summary of each transcribed call on the contact and creates a task for the day the callback was promised. Each CRM contact's calls also show their Voice QA score."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "Go to Voice QA → Departments → Add Department. Enter Department Name \"Course enquiries\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the General rules",
+      "text": "Open the department → Scoring → Rules → General and add the four rules with their pass criteria, type All Calls and points."
+    },
+    {
+      "name": "Add the three categories",
+      "text": "Use Add Category for Level and course advice, Fees, dates and enrolment, and Visa and junior questions. Paste each What it covers text, choose Only on calls it applies to, and add the rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, enter Enrolment step taken, the question, One of a few choices with the four choices, the two successes and the five reasons. Under Call data, add caller_type, level_mentioned, goal and weeks_wanted.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the four tabs with their conditions and What to do lines, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Start scoring",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Upload a few recorded enquiry calls first to check the results, then connect your phone system.",
+      "screen": "media/screens/voiceqa-upload.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a short call about summer dates score badly?",
+      "a": "No. The level, fee and visa categories apply only when the caller raises those topics, so a short dates call is scored on the General rules."
+    },
+    {
+      "q": "Why is visa advice a Needs attention tab and not just a rule?",
+      "a": "Because one wrong answer about a visa can cost a student their place. The tab puts every such call in front of a manager the same day."
+    },
+    {
+      "q": "Can we score calls in Spanish or Japanese?",
+      "a": "Yes. Calls are transcribed and scored in the language spoken; set the report language to the one your managers read."
+    },
+    {
+      "q": "How do our calls get into Voice QA?",
+      "a": "From your phone system through Custom integration, from advisers' mobiles with the Android recorder app, or by uploading recordings."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/education/",
+    "/industries/language-schools/website-chatbot/",
+    "/templates/assistant-starter/language-school/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://europass.europa.eu/en/common-european-framework-reference-language-skills",
+      "title": "Common European Framework of Reference for Language skills - Europass",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-upload.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Fixed / Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: rule types All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*: General on every call; custom category Only on calls it applies to (What it covers); Weighted Scoring; outcome.* Yes or No / One of a few choices, Counts as a success, When it is not a success; voiceqa-reports.json Why calls were not <outcome>",
+    "FE locales/en/voiceqa-departments.json callData.*: New detail, Text / Number / Yes or no / One of a list / Several from a list",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: Needs attention tabs by score, rule points, outcome or reason; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language, Excluded numbers",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions, sentiment; each CRM contact's calls show their Voice QA score",
+    "FE locales/en/voiceqa-reports.json: Progress, Rules; voiceqa-staff: Scoring under 60",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, summary on the contact, callback task",
+    "FE locales/en/voiceqa-integration.json: call sources Android recorder, Custom integration, manual upload"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

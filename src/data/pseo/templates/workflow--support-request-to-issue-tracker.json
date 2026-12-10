@@ -1,0 +1,115 @@
+{
+  "set": "templates",
+  "slug": "workflow/support-request-to-issue-tracker",
+  "lang": "en",
+  "title": "Send Chat Support Requests to Your Tracker: Recipe",
+  "description": "A FineGuide workflow recipe: each support request raised in the chat is posted to your issue tracker by HTTP request, with retries and a fallback task.",
+  "h1": "Send each chat support request to your issue tracker",
+  "target_phrase": "support request webhook automation",
+  "answer": "Build it in Workflows → New workflow on the trigger On support request. An HTTP request step posts the request's subject, the visitor's message, their name and email, and the Inbox thread id to your tracker's API, using a token saved under Secrets. It retries up to three times. On success a comment lands on the contact; if the tracker still refuses, a Ticket task goes to your support lead.",
+  "takeaways": [
+    "Assembled by you from New workflow, not chosen from the Templates tab.",
+    "Works with any system that accepts an HTTP request: an internal tool, a developer board, a service desk.",
+    "The API token sits in Secrets and never appears in run history.",
+    "A tracker that is down is retried; one that still refuses becomes a task for a person."
+  ],
+  "sections": [
+    {
+      "h2": "Who needs support requests copied to another system?",
+      "md": "When a visitor presses the support request button in your assistant's chat, the request opens in your FineGuide Inbox. Many teams answer it right there. Others track work somewhere else: a developer board where bugs live, an internal service desk, the tool a field team works from. For those teams the request has to exist in that system too, or it is forgotten when the chat is closed.\n\nZendesk and Help Scout have their own switches under Features → Support requests. This recipe is for every other system with an API, and it copies the request the moment it is raised, without anybody retyping it."
+    },
+    {
+      "h2": "The recipe",
+      "md": "Field names in the body are an example; use the ones your tracker's API documentation asks for.\n\n```text\nRecipe: send each chat support request to your issue tracker\nBuild it from: Workflows → New workflow   (your own build; the Templates tab does not list it)\n\nBefore you start: Workflows → Secrets → save the tracker's API token as\n  tracker_token, Sent only to: tracker.example.com\n\nWHEN  On support request\n      (a visitor pressed the support request button in your assistant's chat)\n\n1. HTTP request  \"Open an issue in the tracker\"\n     Method:  POST\n     Address: https://tracker.example.com/api/issues\n     Headers: Authorization   Bearer {{secrets.tracker_token}}\n     Body (sent as JSON):\n       title            Text  Chat request: {{thread.subject}}\n       description      Text  {{thread.lastMessage}}\n       requester_name   Text  {{contact.name ?? Website visitor}}\n       requester_email  Text  {{contact.email}}\n       inbox_thread     Text  {{thread.id}}\n     If this step fails: Try it up to 3 times, waiting 10 seconds\n                         before the second try\n                         Run other steps if it still fails: on\n   ├─ Then\n   │    Add a comment  \"Note it on the contact\"\n   │      On: The contact\n   │      Comment: Support request \"{{thread.subject}}\" sent to the issue\n   │               tracker (answered {{nodes.open_issue.status}}).\n   └─ If it fails\n        Create task  \"Copy it over by hand\"\n          Task:  Add \"{{thread.subject}}\" to the tracker by hand\n          Notes: The tracker did not take it: {{nodes.open_issue.error}}\n                 {{thread.lastMessage}}\n          Type of task: Ticket       Assign to: your support lead\n          Due:   Before or after…  1 hours after now\n```"
+    },
+    {
+      "h2": "What does the request carry?",
+      "md": "A support request opens an Inbox thread, so the run is about that thread. **{{thread.subject}}** is what the request is about, **{{thread.lastMessage}}** is what the visitor wrote, and **{{thread.id}}** lets anyone in the tracker find the conversation again. The **Contact** the request is filed under gives the name and email. The trigger starts once per request.\n\nThe **Body** is built as a tree of fields and sent as JSON. Each row is Text here, so a value that turns out empty, such as a visitor who gave no email, still leaves a valid request. A Number row would go out without quotes, which is why the builder flags a number that might be empty and offers a fallback."
+    },
+    {
+      "h2": "How do the token and the failure handling work?",
+      "md": "The token is never typed into the step. It is saved once under **Secrets**, the button beside Help on the Workflows page, with the addresses it may be sent to, and referred to as `{{secrets.tracker_token}}`. The value is added as the request leaves, only for a listed address, and run history shows the name, not the key.\n\nUnder **If this step fails**, the step is tried up to three times, waiting 10 seconds before the second try and twice as long before each one after. Only failures that may pass are retried: a timeout, a 429 or a 5xx. A 400 means the tracker refused what was sent, and asking again would be refused the same way. A redirect is not followed. Once the tries run out, the run takes the *If it fails* lane, where **{{nodes.open_issue.error}}** holds the reason, and the Ticket task puts it in front of your support lead within the hour. On success the *Then* lane writes a short comment on the contact, so whoever opens them sees the request went out."
+    },
+    {
+      "h2": "Testing against the real tracker safely",
+      "md": "Open **Tests**, pick a recent support request and press **Run test**. Nothing is posted: the result lists the call it would make, with the address, the header names and the body, and the secret shown by its name. That is the moment to compare the body with your tracker's documentation. A missing secret, or an address the secret is not saved for, fails the test exactly as it would fail a real run. **Save test** keeps the case. Then **Publish** and turn the workflow **Active**, raise one request from your own chat widget, and check that the issue appears."
+    },
+    {
+      "h2": "Adapting it",
+      "md": "- **Bugs only.** Put **Classify** before the request with the categories *Bug* and *Question*. Only the Bug lane posts to the developer board; Questions stay in the Inbox.\n- **Carry the account.** Add a body row *company* with **{{thread.company.name}}**, so B2B requests arrive in the tracker under the right customer.\n- **Through n8n.** Point the Address at an n8n webhook instead of the tracker and let n8n fan the request out to several systems."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Save the token",
+      "text": "On the Workflows page press Secrets, save the tracker's API token under a name such as tracker_token and put the tracker's host under Sent only to.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Start from the support trigger",
+      "text": "Press New workflow and choose On support request as the trigger."
+    },
+    {
+      "name": "Add the HTTP request",
+      "text": "From the Advanced group add HTTP request. Set Method POST, the Address, an Authorization header with the secret, and build the Body from the thread and contact values.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Set tries and the failure lane",
+      "text": "Under If this step fails set 3 tries with a 10-second wait and turn on Run other steps if it still fails. Add Create task in the If it fails lane and Add a comment in the Then lane.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Test, then go live",
+      "text": "Run a test on a recent request and read the call it would make. Publish, set the status to Active, and raise a test request from your own chat.",
+      "screen": "media/screens/shared-inbox.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the request still appear in the FineGuide Inbox?",
+      "a": "Yes. The support request opens its Inbox thread as always; the workflow sends a copy to the tracker and leaves the thread where it is."
+    },
+    {
+      "q": "Can I use the tracker's reply, such as the new issue number?",
+      "a": "The step keeps the status code and the response body, and later steps can read them. The comment in this recipe shows the status; insert the response there if your tracker answers with a short issue number."
+    },
+    {
+      "q": "Which HTTP methods are available?",
+      "a": "GET, POST, PUT, PATCH and DELETE. Creating an issue is usually a POST; updating an existing one is usually PUT or PATCH."
+    },
+    {
+      "q": "What if somebody gets hold of the token?",
+      "a": "Save a new value under the same name in Secrets and confirm Replace. Every workflow that refers to that name starts sending the new value, with no step to edit."
+    }
+  ],
+  "related": [
+    "/help-desk/",
+    "/automations/",
+    "/business-automation/",
+    "/blog/zendesk-freshdesk-alternative-ai-help-desk/",
+    "/templates/workflow/support-request-task/",
+    "/templates/workflow/deal-won/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-step-settings.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/shared-inbox.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:776-792 (TICKET_CREATED: the thread the request opened, with subject and lastMessage, and the contact); :152-191 (EmailThread fields)",
+    "API apps/backoffice-api/src/modules/ticket/ticket-created.event.ts:17-41 (ticket_created with threadId and contactId; once per request); API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:47-90",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/http-request.handler.ts:1-34 (secrets by name, only to a host they were saved for, never in run history; a test lists the request and sends nothing), :45 (GET POST PUT PATCH DELETE), :150-159 (outputs status, ok, body, truncated), :340-372 (timeout/429/5xx retried, 4xx not, redirect not followed)",
+    "FE locales/en/workflows-elements.json http.* (HTTP request: Method, Address, Headers, Body, Status code, Response); FE workflows-help.json manual.steps.webhook.watch (body as a tree or Text; Number without quotes; secrets; inside-platform address refused) and sections.values.body.secrets (Secrets beside Help, allowed addresses)",
+    "FE locales/en/workflows.json failure.* (If this step fails; Try it up to N times; each wait twice the one before; Run other steps if it still fails); FE workflows-analysis.json retry.lane (If it fails / Then); FE locales/en/workflows-secrets.json secrets.form.* (Sent only to, Replace: any workflow using the name sends the new value); API apps/backoffice-api/src/modules/workflow/engine/retry.ts; error lane pattern in API apps/backoffice-api/src/modules/workflow/templates/deal-won.template.ts",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/add-comment.handler.ts:44-82; API apps/backoffice-api/src/modules/workflow/engine/handlers/create-task.handler.ts; record-type-keys.ts:32-39 (Ticket task type)",
+    "BRIEF 4.2 / FE locales/en/agents-features.json: Support request button opens in the Inbox; Send to Zendesk, Send to Help Scout",
+    "Recipe built by hand from Workflows → New workflow; not one of the 12 templates in API apps/backoffice-api/src/modules/workflow/templates/index.ts (origin/main efc8eee2f)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json list.header.newWorkflow (New workflow), list.tabs (Yours / Templates); FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.palette.title (Add a step), canvas.insert.add, builder.publish.*; FE locales/en/workflows-builder-tools.json status.* (Draft / Active / Paused), more.settings (Description, time zone, steps per run)",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs on a real record, writes nothing, Change values, Save test, nothing sent or notified); API apps/backoffice-api/src/modules/workflow/engine/context.ts:266 (a test run does not wait), :718 (a test run lists an HTTP request and sends nothing)",
+    "FE locales/en/workflows-help.json sections.values.body.* (values inserted as {{ref}}, fallback {{ref ?? text}}, records followed three deep); API apps/backoffice-api/src/modules/workflow/engine/template.ts:5 ({{ref ?? fallback}})"
+  ],
+  "updated": "2026-12-10"
+}

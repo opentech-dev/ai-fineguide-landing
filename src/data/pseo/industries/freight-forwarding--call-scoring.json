@@ -1,0 +1,152 @@
+{
+  "set": "industries",
+  "slug": "freight-forwarding/call-scoring",
+  "lang": "en",
+  "title": "Call Scoring for Freight Forwarders: Bookings and Customs",
+  "description": "Voice QA for freight forwarders: departments per desk, export booking rules, document call data, a booking outcome, Needs attention tabs and workflows.",
+  "h1": "Call scoring for freight forwarders",
+  "target_phrase": "call scoring for freight forwarders",
+  "answer": "Call scoring for a freight forwarder checks the calls where shipments are won or delayed: bookings, document chasers, customs and arrival calls. In FineGuide's Voice QA each desk is a department with weighted rules, booking rules apply only to booking calls, call data records which documents are missing, an outcome tracks confirmed bookings, and workflows turn missing papers and low scores into tasks.",
+  "takeaways": [
+    "One department per desk: bookings and documents, customs, sales.",
+    "Booking rules sit in a category scored only on calls it applies to, so short calls are not punished.",
+    "Call data lists missing documents and whether the cut-off is at risk; workflows act on it.",
+    "An outcome, Booking confirmed, charts why bookings stall.",
+    "Exclude carrier and haulier lines so scores reflect customer calls."
+  ],
+  "sections": [
+    {
+      "h2": "Which freight forwarding calls are worth scoring?",
+      "md": "Almost every expensive mistake in forwarding starts on a phone call: a cut-off that nobody repeated, a commercial invoice that was \"on its way\", a shipper who assumed you were filing the export declaration. Score the calls where those things are agreed:\n\n- **Booking calls** at the operations desk: confirming cargo, cut-off times, collection, documents and who clears customs.\n- **Documentation chasers**: calls to shippers whose papers are missing before a vessel or flight closes.\n- **Customs desk calls**: importers asking why goods are held, what a commodity code means for them, or what an entry costs.\n- **Arrival calls** to consignees: when the goods land, what is due, and how delivery is booked.\n- **Quote calls** at the sales desk. These have their own scorecard: the [freight quote call scorecard](/templates/voice-qa-scorecard/freight-quote-calls/) lists the rules.\n\nCalls between your staff and the shipping lines' or airlines' booking desks are a different kind of call. Leave them out (see below), so scores reflect how you treat customers."
+    },
+    {
+      "h2": "How should departments and categories be set up?",
+      "md": "Create one department per desk under **Voice QA → Departments → Add Department**: \"Bookings and documents\", \"Customs desk\" and \"Sales desk\". Choose **Weighted Scoring** for each: a rule worth 20 counts twice as much as one worth 10, and the call score is out of 100.\n\nInside \"Bookings and documents\", open **Scoring → Rules** and use categories:\n\n- **General**: scored on every call. Introduces self and company, confirms the booking or reference number, recaps the next step.\n- **Export bookings**, set to **Only on calls it applies to**, with **What it covers**: \"A call that books or changes an export shipment: cargo, collection, cut-off, documents.\" The AI reads that description to decide whether the category applies.\n- **Import arrivals**, also **Only on calls it applies to**: \"A call with a consignee about goods arriving: arrival date, charges due, delivery booking.\"\n\nA rule that does not apply to a call is left out of its score, never counted as zero, so a short import call is not punished for missing export rules. Each rule can also be limited by type: **All Calls**, **Incoming** or **Outgoing**; documentation chasers are outgoing, most booking calls are incoming."
+    },
+    {
+      "h2": "What should the bookings desk be scored on?",
+      "md": "The rules in the table below belong in the Export bookings category. Most are about paperwork, because paperwork is what holds goods.\n\nFor exports from Great Britain, GOV.UK's step-by-step guide to exporting says a business needs an EORI number starting with GB, that the completed invoice and any licences or certificates must travel with the goods, that the invoice should show the price the goods are sold for (or their market value when they are not being sold) with any freight or export insurance included in that price listed separately, and that the exporter can hire someone to deal with customs and transport or do it themselves (GOV.UK, read 10 December 2026). Each of those is a question your booking agent should settle on the call, not discover the day before the cut-off. Other countries' customs authorities publish their own lists; adapt the rules to the lanes you run.\n\nThe rule \"Settles who files the export declaration\" carries the most weight on purpose: when nobody files, goods miss the sailing."
+    },
+    {
+      "h2": "Which call data and outcome tell you more than the score?",
+      "md": "A score says how well the call was handled. **Call data** says what was learned on it, and workflows can act on it. Under **Scoring → Call data**, add:\n\n- \"Documents missing\" (Several from a list: Commercial invoice, Packing list, Export licence, Certificate of origin, EORI number, Dangerous goods declaration)\n- \"Customs declaration by\" (One of a list: Us, The shipper's broker, Not discussed)\n- \"Cut-off at risk\" (Yes or no)\n- \"Mode\" (One of a list: Sea FCL, Sea LCL, Air, Road)\n\nUnder **Scoring → Outcome**, turn on **Count an outcome on each call**. Name it \"Booking confirmed\", write in **What to ask of each call**: \"Was the booking confirmed with everything needed to ship?\", choose **One of a few choices** (Confirmed, Waiting for documents, Cancelled) and mark Confirmed under **Counts as a success**. Under **When it is not a success**, add reasons the AI picks from what was said: Missing documents, Cargo not ready, No space, Price changed, Shipper unreachable. **Reports → Progress** then shows \"Why calls were not Booking confirmed\" as a chart, week by week."
+    },
+    {
+      "h2": "How do Needs attention tabs fit a forwarding day?",
+      "md": "**Scoring → Needs attention** builds the list a supervisor reads each morning. Each tab lists the day's calls that meet its conditions: the score, a rule's points, the outcome or its reason. Three tabs that suit a bookings desk:\n\n- **\"Cut-off at risk\"**: calls where the call data \"Cut-off at risk\" is Yes. **What to do**: \"Call the shipper before noon and confirm the cargo will make the cut-off.\"\n- **\"Customs left open\"**: calls where \"Settles who files the export declaration\" scored 0 of its points. **What to do**: \"Confirm in writing who files and send the shipper the checklist.\"\n- **\"Waiting for documents\"**: calls where the outcome is Waiting for documents. **What to do**: \"Chase the missing papers listed on the call.\"\n\nTurn on **Only quotes found in the transcript**, so each call in the list shows only quotes found word for word in the call. A supervisor can then see, in the agent's own words, what was promised."
+    },
+    {
+      "h2": "How do the calls get into Voice QA?",
+      "md": "Three ways: the **Android recorder** app on desk or mobile phones, a **Custom integration** with any phone system that has an HTTP API, or **manual upload** of recordings. In the department's **Processing** tab, turn on **Score new calls** and **Transcribe new calls**, and set the **Report language**: reports come in 30 languages, which helps a forwarder whose branch managers work in different languages.\n\nUnder **Settings → Excluded numbers**, add the booking desks of the shipping lines and airlines you call, your hauliers' dispatch lines and internal extensions. Calls to and from those numbers are never scored. Under **Settings → Integrations**, **Other webhooks** posts each scored call as JSON to an address you choose, if your transport management system should keep a copy."
+    },
+    {
+      "h2": "Which workflows act on the scores?",
+      "md": "**Coaching.** Start from **Workflows → Templates → Coaching after a low-scoring call** and choose **Use this template**. As shipped, when a call scores under 60 or fails the \"Greeting\" rule, it makes a task to review the call with the agent, due in 2 days, with the evaluation's conclusion, and tells the person who has it. Change \"Greeting\" to \"Settles who files the export declaration\" and the account owner to your operations manager.\n\n**Document chasing.** In **Workflows → Yours → New workflow**: trigger **On call evaluated** (In these departments: Bookings and documents) → **If / else**: \"Documents missing\" is not empty → **Create task** \"Chase documents: {booking reference}\", due today, Link to contact, Notes listing the missing papers → **Notify** the agent on the call.\n\n**A record on the shipper.** The **Call summary on the contact** template writes a short summary of each transcribed call on the caller's contact and makes a callback task when a date was promised. Sales then sees \"invoice still missing, shipper promised it Friday\" before quoting the next lane. Run each from **Tests** on a real call first; a test writes nothing."
+    },
+    {
+      "h2": "What does a week look like for an operations manager?",
+      "md": "An illustration, not data from a real company. A forwarder with six people on the bookings desk:\n\n- **Monday**: the Needs attention list shows four calls with \"Cut-off at risk\". Two shippers confirm by phone; one booking moves to the next sailing before the line charges for it.\n- **Tuesday**: the document-chasing workflow has made nine tasks overnight. Seven are closed by noon, most for a missing packing list.\n- **Wednesday**: **Reports → Rules** shows \"Settles who files the export declaration\" as the weakest rule for one agent. The coaching task from the template is already on the manager's list; they review two calls together, using the quotes on each call.\n- **Thursday**: \"Why calls were not Booking confirmed\" shows \"Cargo not ready\" rising on one lane. Sales is told before the next quote.\n- **Friday**: the manager sends each agent a review from the call page with \"Well done\" and \"To improve\" notes; agents read them under **My calls**. Notes marked \"Managers only\" stay with managers."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for export booking calls (category Export bookings, only on calls it applies to; Weighted)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms cargo details",
+        "Agent confirms pieces, weight, dimensions or container type and whether anything is dangerous",
+        "15"
+      ],
+      [
+        "States the cut-off and collection time",
+        "Agent gives the document and cargo cut-off for the sailing or flight, and the collection slot",
+        "15"
+      ],
+      [
+        "Settles who files the export declaration",
+        "Agent and shipper agree who makes the export declaration: the forwarder, the shipper's broker or the shipper",
+        "25"
+      ],
+      [
+        "Checks the invoice and its value",
+        "Agent asks whether the commercial invoice is ready, shows the sale price or market value, and lists freight and insurance separately",
+        "15"
+      ],
+      [
+        "Asks about licences and certificates",
+        "Agent asks whether the goods need an export licence, a certificate or proof of origin",
+        "10"
+      ],
+      [
+        "Confirms the exporter's customs number",
+        "Agent asks for the exporter's EORI or equivalent number when it is not on file",
+        "10"
+      ],
+      [
+        "Recaps what happens next",
+        "Agent recaps the booking, the documents still owed and when each is due",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can we score calls with overseas agents too?",
+      "a": "Yes, in a department of their own with rules that fit agent calls. If you would rather not score them, add the agents' numbers under Excluded numbers."
+    },
+    {
+      "q": "Does every rule count on a short status call?",
+      "a": "No. Put booking and import rules in categories set to Only on calls it applies to. A rule that does not apply is left out of the score, not counted as zero."
+    },
+    {
+      "q": "Our phone system is old. How do recordings get in?",
+      "a": "Use the Android recorder on the phones your team calls from, upload recordings by hand, or connect any phone system that has an HTTP API through a custom integration."
+    },
+    {
+      "q": "Can a missing document on a call create a task automatically?",
+      "a": "Yes. Add Documents missing as call data, then a workflow on On call evaluated creates a task whenever it is not empty."
+    },
+    {
+      "q": "Can managers see which agent needs help first?",
+      "a": "Reports shows Staff by rule and a coaching list called Work on these first, and the Staff list shows who is scoring under 60."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/freight-forwarding/crm/",
+    "/templates/voice-qa-scorecard/freight-quote-calls/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/export-goods",
+      "title": "Export goods from the UK: step by step (GOV.UK)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-progress.png",
+    "media/screens/voiceqa-reports-coaching.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*, add.form.*: Departments, Add Department, Weighted Scoring; rulesEditor.types.*: All Calls, Incoming, Outgoing",
+    "FE locales/en/voiceqa-departments.json rules.scoring.weighted.hint; category.general.scoring.*; category.settings.covers.label (What it covers; AI reads it); category.scoring.relevant.label (Only on calls it applies to)",
+    "FE locales/en/voiceqa-departments.json callData.* (Text, Number, Yes or no, One of a list, Several from a list); outcome.* (Count an outcome on each call, What to ask of each call, Yes or No, One of a few choices, Counts as a success, When it is not a success)",
+    "FE locales/en/voiceqa-departments.json attention.* (tabs list the day's calls by score, rule points, outcome or reason; What to do; Only quotes found in the transcript)",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*, integrations.* (Score new calls, Transcribe new calls, Report language, Excluded numbers never scored, Other webhooks posts each call as JSON); FEAT reports in 30 languages",
+    "BRIEF section 0: call sources Android recorder, Custom integration (HTTP API), manual upload",
+    "FE locales/en/voiceqa-reports.json: Progress, Why calls were not <outcome>, Rules strongest/weakest, Staff by rule; voiceqa.json coaching.* Work on these first, Scoring under 60, review Well done / To improve / Managers only, My calls",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score < 60 or failed Greeting, task due in 2 days, notify",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts",
+    "FE locales/en/workflows-elements.json: On call evaluated, In these departments, If / else, Create task, Notify; Tests write nothing"
+  ],
+  "updated": "2026-12-10"
+}

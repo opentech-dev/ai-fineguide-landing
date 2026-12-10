@@ -1,0 +1,152 @@
+{
+  "set": "industries",
+  "slug": "churches/whatsapp-assistant",
+  "title": "WhatsApp Assistant for Churches: Members, Rotas, Pastoral",
+  "description": "A WhatsApp assistant for a church office: notices, rotas, hall bookings and youth reminders answered, while prayer and pastoral messages go to people.",
+  "h1": "WhatsApp assistant for churches",
+  "target_phrase": "whatsapp assistant for churches",
+  "answer": "A WhatsApp assistant for a church answers members on the office number it already uses: this week's notices, service changes, rotas, hall bookings, youth and children's groups. The WhatsApp Business app keeps working on the office phone. Prayer requests reach the prayer team, pastoral conversations go to a minister and never return to the bot, and anyone in danger is given the emergency number first.",
+  "takeaways": [
+    "Members already message the church on WhatsApp; the assistant answers on the same number while the office phone keeps working.",
+    "Chats from the last six months can be brought in when you connect, so the history is not lost.",
+    "Pastoral chats are handed over and set never to go back to the assistant.",
+    "Prayer requests reach the prayer team only when the person agrees to share them.",
+    "A workflow sends opted-in parents a WhatsApp reminder before youth night."
+  ],
+  "sections": [
+    {
+      "h2": "What do members send a church on WhatsApp?",
+      "md": "Where the website hears from strangers, WhatsApp hears from the congregation. Messages arrive at all hours and assume the office knows who they are:\n\n- \"Is the 8 o'clock still on this Sunday with the snow?\"\n- \"I'm on the reading rota this week but I'm away. Who can swap?\"\n- \"Can I bring my nephew to youth night on Friday?\"\n- \"What time is choir practice now it's moved?\"\n- \"Is the food bank collecting nappies this week?\"\n- \"Please add my mum to the prayer list. She's in hospital.\"\n- \"Where's this week's newsletter?\"\n- \"Can the Scouts have the small hall on Tuesday evenings next term?\"\n- \"When do confirmation classes start, and is there a form?\"\n- \"I left my glasses in the back pew on Sunday.\"\n- \"Could the minister visit Dad? He's on Ward 4.\"\n- \"I'm really struggling and don't know who to talk to.\"\n\nThe first half are notices and logistics. The prayer list and the hospital visit need a person who cares, and the last message needs one immediately."
+    },
+    {
+      "h2": "How do you connect the church's WhatsApp number?",
+      "md": "Open **Assistants → (your assistant) → Advanced → Connect Apps → WhatsApp** and choose **My WhatsApp Business app number**. The assistant answers on the same number, and the app keeps working on the office phone, so the administrator can still reply to anyone herself. When connecting, choose to share chats and contacts: chats from the last six months and your contacts are brought in, so the assistant's conversations sit beside the history.\n\nThe number shows its status from Meta: whether the display name is approved, the quality rating and how many people a day you can start a conversation with. Members who block or report messages lower the quality, which is one more reason to send reminders only to people who asked for them.\n\nLoad your notices: add the website under **Learning Context → Websites**, upload the weekly newsletter, the rota and the hall hire terms under **Documents** each week, and put fixed answers under **Questions and answers**, such as lost property (\"We keep items in the vestry for [4] weeks; collect after any service\") and confirmation classes."
+    },
+    {
+      "h2": "How should pastoral conversations be handed over?",
+      "md": "On **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**:\n\n> Hand over when someone mentions illness, a hospital stay, a death, a family or marriage crisis, feeling unable to cope, harm to a child or adult, or asks for a visit, a minister, confession or prayer with someone.\n\nWrite a **Message when handing over to a person**, sent once on WhatsApp: \"Thank you for telling us. I've passed this to [the minister / the pastoral team], who will reply here personally.\"\n\nThen go to **When the assistant answers again**. By default, a chat a person took over goes back to the assistant after 20 minutes of silence. For a church, set it to **Never**: a grieving member who replies an hour later should reach the minister, not the bot. The chat waits in **Messages → Conversations**, where the minister replies from the original WhatsApp thread, and internal notes with @mentions let the office brief the pastoral team without the member seeing.\n\nFor danger, add to **Custom instructions**: \"If anyone says they are going to harm themselves or are in danger, give [emergency number] and [crisis line] in the first sentence.\" In England, the NHS page on urgent mental health help says to call 999 or go to A&E if someone's life is at risk, for example after serious self-injury or an overdose, and to call 111 and select the mental health option for urgent help (NHS, read 10 December 2026)."
+    },
+    {
+      "h2": "Where do safeguarding duties fit?",
+      "md": "Many churches are registered charities, and their WhatsApp number is one more way people come into contact with them. The Charity Commission's guidance says protecting people and safeguarding should be a governance priority for all charities, and that trustees must take reasonable steps to protect from harm people who come into contact with the charity, whether online or in person (GOV.UK, read 10 December 2026).\n\nIn practice: add your safeguarding lead to the team in **Messages** settings, so they can join any chat where harm is disclosed, never let the assistant ask follow-up questions about a disclosure, and keep youth group reminders to parents and guardians rather than to children's own numbers. Check what your denomination and your country's rules expect."
+    },
+    {
+      "h2": "Which workflows suit a church WhatsApp line?",
+      "md": "**Youth night reminder.** Ask parents in the chat whether they want reminders, and tag those who say yes \"Youth parents\". Then, in **Workflows → Yours → New workflow**:\n\n- **On a schedule** (Days: Friday; Times: 15:00)\n- → **Find records** (Find: contacts; With any of these tags: Youth parents)\n- → **For each** contact → **Send WhatsApp template** (From: the church assistant; Template: your approved \"youth night tonight\" template; To: left empty, so it goes to that contact's WhatsApp number)\n\n**Prayer requests with consent.** Add the Session Variables `prayer_request` (Text) and `share_with_prayer_team` (Yes or no; What to look for: \"Yes only when the person agrees that the prayer team may know\"). Then:\n\n- **On collected info updated** (Which assistant: this one; On these channels: WhatsApp)\n- → **If / else**: share_with_prayer_team is Yes → **Notify** the prayer team lead with the request\n\nRun each from **Tests** before turning it on; a test writes nothing."
+    },
+    {
+      "h2": "How should pastoral visit callbacks be scored?",
+      "md": "When a member asks for a hospital or home visit, someone from the pastoral team rings back to arrange it. If those calls are recorded, score them in **Voice QA → Departments → (Pastoral team) → Scoring → Rules** with **Weighted Scoring**: a category \"Visit arrangements\", **What it covers**: \"A call to arrange a visit to someone in hospital, at home or in a care home\", rule type **Outgoing**, **Only on calls it applies to**, with the rules in the table below.\n\nAdd an **Outcome** \"Visit arranged\" (Yes or No) with reasons such as Person did not want a visit, Hospital visiting rules, Family will call back. Keep the department small and its scores with managers: these calls are about care, and the rules exist to make sure nobody is forgotten, not to rank ministers."
+    },
+    {
+      "h2": "Which numbers matter for the church office?",
+      "md": "- **Messages answered without the office**: chats the assistant finished, against chats that reached **Messages**.\n- **Handovers by reason**: how many pastoral, prayer and safeguarding handovers came in, and how long until someone replied.\n- **What members ask**: intents on the **Analytics** page; a spike in \"service times\" usually means a notice did not go out.\n- **Number health**: the quality rating on the WhatsApp card under **Connect Apps**.\n- **Visits arranged**: the outcome rate in **Voice QA → Reports → Progress**."
+    },
+    {
+      "h2": "What does a snowy Sunday look like? An example",
+      "md": "An illustration for a parish with a part-time administrator, not measured data:\n\n- **Saturday 19:00**: the vicar decides to cancel the 8 o'clock and keep the 10:30. The administrator adds a question and answer under **Questions and answers**: only the 10:30 service is on.\n- **Sunday 06:30–09:00**: 47 WhatsApp messages ask whether services are on. The assistant answers each with that exact wording.\n- **08:15**: a member writes that her husband fell on the ice and is in hospital and asks for prayer and a visit. The chat is handed over, she receives the handover message, and the minister replies after the 10:30 service from **Messages**. The chat never returns to the assistant.\n- **Sunday afternoon**: three people ask to swap reader and coffee rotas; the assistant points them to the rota page and the rota coordinator's contact.\n- **Monday**: the pastoral team rings the member to arrange the hospital visit; the call is scored the next morning and the outcome is Visit arranged."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for pastoral team calls arranging a hospital or home visit (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the message gently",
+        "Mentions the WhatsApp message and asks how the person is, before any arrangements",
+        "15"
+      ],
+      [
+        "Checks the person wants a visit",
+        "Confirms that the person being visited, not only the relative, would like it",
+        "20"
+      ],
+      [
+        "Gets the practical details right",
+        "Hospital and ward, or address, and the visiting times, repeated back",
+        "20"
+      ],
+      [
+        "Agrees a day and who will come",
+        "Names the visitor and a day or time",
+        "20"
+      ],
+      [
+        "Keeps the conversation confidential",
+        "Asks who else may be told, and does not share details beyond that",
+        "15"
+      ],
+      [
+        "Offers other support",
+        "Mentions the prayer list, communion at home or help for the family, without pressing",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will members notice the office phone is now partly automated?",
+      "a": "They write to the same number as before. The assistant answers notices and logistics, and the administrator can still reply from the WhatsApp Business app on the office phone at any time."
+    },
+    {
+      "q": "Can the assistant comfort someone who is grieving?",
+      "a": "It hands the conversation over. Grief, illness and crisis are in Your own reasons, the handover message tells the person someone will reply, and setting the return to Never keeps the assistant out of that chat."
+    },
+    {
+      "q": "Can we send notices to the whole congregation on WhatsApp?",
+      "a": "The Send WhatsApp template step sends an approved template to the contacts a workflow finds. Send only to people who asked for it, by tag, and keep an eye on the quality rating."
+    },
+    {
+      "q": "What happens to our old WhatsApp chats when we connect?",
+      "a": "When connecting the WhatsApp Business app number you can share chats from the last six months and your contacts, and they are brought in."
+    },
+    {
+      "q": "Do prayer requests go to everyone?",
+      "a": "Only when the person agrees. The share_with_prayer_team variable records that, and the workflow notifies the prayer team lead only when it is Yes."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/industries/churches/website-chatbot/",
+    "/industries/non-profits/website-chatbot/",
+    "/blog/whatsapp-business-app-coexistence-ai/",
+    "/blog/human-handoff-ai-to-live-agent/",
+    "/messages/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+      "title": "Where to get urgent help for mental health - NHS",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.gov.uk/guidance/safeguarding-duties-for-charity-trustees",
+      "title": "Safeguarding and protecting people for charities and trustees - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-connect-apps.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-apps.json whatsapp.options.businessApp.*, connectedNow.businessApp: answers on the WhatsApp Business app number, app keeps working on your phone, chats from the last six months can be brought in",
+    "FE locales/en/agents-apps.json whatsapp.sync.*: chats and contacts brought in; whatsapp.chips.*: name approved, quality rating, daily limit (customers a day)",
+    "FE modules/agents/apps/types.ts: Advanced -> Connect Apps WhatsApp card",
+    "FE locales/en/agents-context.json: Websites, Documents, Questions and answers",
+    "FE locales/en/agents.json handoff.*: Your own reasons, Message when handing over to a person (sent once on WhatsApp), resume after 20 minutes by default, Never option, chat waits in Messages",
+    "FEAT; FE messages: Conversations, reply goes to original channel, internal notes with @mentions; messages-settings tabs Team, Departments, Routing",
+    "FE locales/en/agents.json persona.instructions: Custom instructions",
+    "FE locales/en/workflows-elements.json triggers.schedule (Days, Times), findMany (Find, With any of these tags), forEach, sendWhatsapp (From, Template, To: left empty = the contact this run is about), triggers.infoCollected + shared.channelFilter, condition, notify",
+    "API modules/workflow/engine/handlers/send-whatsapp-template.handler.ts",
+    "FE locales/en/agents-variables.json: Text, Yes or no, What to look for",
+    "FE locales/en/voiceqa-departments.json: Weighted Scoring, What it covers, Only on calls it applies to, Outcome with reasons",
+    "FEAT: Analytics intents"
+  ],
+  "updated": "2026-12-10",
+  "lang": "en"
+}

@@ -37,7 +37,7 @@
     },
     {
       "h2": "Which workflow sends pickup details on WhatsApp?",
-      "md": "Many rental firms keep each booking as a deal in **CRM → Deals**, with stages such as Quote, Confirmed, On rent and Returned. A workflow can then message the renter at the right moment. In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A deal; Which field: the deal's stage; Only when it becomes: Confirmed)\n- → **Send WhatsApp template** (From: the assistant with WhatsApp connected; Template: your approved \"pickup_details\" with the desk address, opening hours and the documents to bring; To: left empty, so it goes to the deal's contact)\n- → **Create task** \"Prepare car for [contact name]\", due the day before pickup, Board: Fleet, Link to deal\n- → **Wait** until the pickup day, 08:00 → **Send WhatsApp template** \"pickup_today\" with the desk phone\n\nA second workflow on the stage becoming **Returned** can **Wait** [7] days and then send a template saying the deposit hold has been released, which answers the most common post-rental message before it is asked. Run both from **Tests** on a real deal first; a test runs the steps without writing anything."
+      "md": "Many rental firms keep each booking as a deal in **CRM → Deals**, with stages such as Quote, Confirmed, On rent and Returned. A workflow can then message the renter at the right moment. In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A deal; Which field: stage; Only when it becomes: left empty)\n- → **If / else**: Deal › Stage › Name is Confirmed, so only a confirmed booking goes on\n- → yes: **Send WhatsApp template** (From: the assistant with WhatsApp connected; Template: your approved \"pickup_details\" with the desk address, opening hours and the documents to bring; To: left empty, so it goes to the deal's contact)\n- → **Create task** \"Prepare car for [contact name]\", due the day before pickup, Board: Fleet, Link to deal\n- → **Wait** until the pickup day, 08:00 → **Send WhatsApp template** \"pickup_today\" with the desk phone\n\nA second workflow with the same trigger and an **If / else** on Deal › Stage › Name is **Returned** can **Wait** [7] days and then send a template saying the deposit hold has been released, which answers the most common post-rental message before it is asked. Run both from **Tests** on a real deal first; a test runs the steps without writing anything."
     },
     {
       "h2": "How should quote calls for long rentals be scored?",
@@ -149,10 +149,11 @@
     "FE modules/agents/apps/types.ts: Advanced -> Connect Apps",
     "FE locales/en/agents-actions.json: inputs, When to use it, Test; BRIEF 0: actions confirmed for chat channels",
     "FE locales/en/crm.json nav.*: Deals; FEAT: deals board with your stages",
-    "FE locales/en/workflows-elements.json: On a record changing (A deal, Which field, Only when it becomes), Send WhatsApp template (From, Template, To empty = the run's contact; in deals the deal's contact), Create task (Due, Board, Link to deal), Wait (Until, Time of day)",
+    "FE locales/en/workflows-elements.json: On a record changing (A deal, Which field: stage, Only when it becomes left empty), If / else (Deal › Stage › Name), Send WhatsApp template (From, Template, To empty = the run's contact; in deals the deal's contact), Create task (Due, Board, Link to deal), Wait (Until, Time of day)",
     "API templates stickyNotes: Tests run without writing anything",
     "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*, outcome.*; voiceqa-reports.json missed.*",
-    "screen crm-dashboard.png: Win rate, New deals by source; FEAT: Analytics intents"
+    "screen crm-dashboard.png: Win rate, New deals by source; FEAT: Analytics intents",
+    "Stage checked by name (Confirmed, Returned): a stage move is announced with the stage's stored id (API apps/backoffice-api/src/modules/crm/events/record-changed.ts:36-71) and Only when it becomes compares that stored value (API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:701-722), so the box is left empty and the first step is If / else Deal › Stage › Name is <stage>: API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:680-702 (the run's deal as the CRM holds it now), :135-145 (named records: id and name); API prisma/schema.prisma Deal @wf expose Stage; FE locales/en/workflows-elements.json condition.* (If / else)"
   ],
   "updated": "2026-12-10"
 }

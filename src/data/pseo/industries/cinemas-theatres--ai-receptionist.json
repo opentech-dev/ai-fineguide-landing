@@ -1,0 +1,150 @@
+{
+  "set": "industries",
+  "slug": "cinemas-theatres/ai-receptionist",
+  "title": "AI Receptionist for Theatres and Cinemas: Box Office Calls",
+  "description": "An AI receptionist for theatre and cinema box office lines: show times, running times and access questions answered, calls put through or called back.",
+  "h1": "AI receptionist for theatres and cinemas",
+  "target_phrase": "ai receptionist for theatres",
+  "answer": "An AI receptionist for a theatre or cinema picks up the box office line when every agent is busy or the office is closed. It answers what time the show starts and ends, whether there is parking, how latecomers are seated and which performances are signed or captioned. Bookings, access seating and refunds are put through to the box office during its hours, or taken as callback tasks.",
+  "takeaways": [
+    "The assistant answers the box office number at any hour and gives listings, running times and house rules.",
+    "Calls that need a seat map or a payment go to the box office's team number during team hours.",
+    "Outside team hours, the caller's request and number become a callback task in the CRM.",
+    "Number Routing sends the main line and the group sales line to different assistants.",
+    "Box office staff calls can be scored in Voice QA, with the Call summary on the contact template writing each call on the caller's record."
+  ],
+  "sections": [
+    {
+      "h2": "Who calls a box office, and what do they want?",
+      "md": "Phone callers to a theatre or cinema skew older than online bookers, and many call because the website did not answer something or because they need help. A box office line on a busy week hears:\n\n- \"What time does tonight's show finish? I'm collecting my daughter.\"\n- \"Is the matinee on Saturday sold out?\"\n- \"I've booked online but I can't print the tickets. What do I do?\"\n- \"I'm a wheelchair user. Can I book a space and a seat for my husband next to it?\"\n- \"Which performance has the sign language interpreter?\"\n- \"We're stuck on the motorway. Will we still be let in?\"\n- \"Is there a car park, and how late is it open?\"\n- \"I left my glasses in screen 2 last night.\"\n- \"Do you have a hearing loop in the circle?\"\n- \"I'm a member. Have the priority booking dates for the new season come out?\"\n- \"Can I pay over the phone? I don't use the internet.\"\n- \"The show was cancelled last week. When will I get my money back?\"\n\nThe first half has a fixed answer. The second half needs a person with the booking system open, and a box office with two people on the counter before a show cannot pick up every ring."
+    },
+    {
+      "h2": "How do you set up the phone line?",
+      "md": "On the assistant's **Voice** page, turn on **Answer voice calls**. Under **Phone numbers**, the numbers that ring this assistant are assigned in **Telephony → Number Routing**, where each number goes to the assistant you choose. A venue usually maps two numbers:\n\n- the **main box office number** to a box office assistant that answers listings and house rules;\n- the **group sales number** to a second assistant with group terms, school matinees and hire information. Build it with **Clone this assistant** on the Persona page and change its knowledge.\n\nSet the rest of the Voice page like this:\n\n- **Greeting**: \"Thank you for calling the [Venue] box office. I can tell you about shows, times and visiting. How can I help?\"\n- **Greet returning callers by name**: on. Members and regulars whose number is saved in Contacts hear their name.\n- **Languages**: add the languages your audiences speak; it answers in the language the caller speaks.\n- **Answering hours**: **Always**, so a 22:30 call about tomorrow's matinee is answered.\n- **Instructions for calls**: a short version of the persona rules for the phone, used instead of the Persona instructions on calls: \"Keep answers short. Read times as times, not lists. Never take card details. For bookings, access seating and refunds, offer to put the caller through or take a callback request.\"\n- **Longest call**: a limit such as 10 minutes, so a forgotten line does not stay open."
+    },
+    {
+      "h2": "When does a call go to the box office team?",
+      "md": "Under **Transfer to a person**, choose **Transfer the call to your team** and enter the box office's **Team number** with its country code. Set **When** to **Only during team hours** and set the team hours to your box office opening times. Turn on **Also take callback requests**: outside team hours, the assistant takes the caller's request and number instead, as a task in your CRM.\n\nWrite the hand-over rules into **Instructions for calls**:\n\n> Offer to put the caller through, or take a callback request, when they want to book or pay, book a wheelchair space or companion seat, change or refund tickets, report a cancelled performance, report lost property with a description, or when they find it hard to hear or follow you.\n\nThe last line matters for a venue. A caller who struggles with an automated voice should reach a person, not a third repetition.\n\nAccess bookings must be as easy by phone as any other booking. In the United States, the Department of Justice's ADA guidance on ticket sales says accessible seats must be sold during the same hours, through the same methods of purchase and during the same stages of sales as other seats; a buyer of an accessible seat may buy up to three companion seats in the same row, next to the accessible seat; and venues cannot require proof of disability to buy tickets for accessible seats (ADA.gov, read 10 December 2026). So word your phone instructions to send access bookings to the same people, at the same times, as any booking, and never ask the caller to prove a disability. Check the rules where your venue is."
+    },
+    {
+      "h2": "What do callers hear outside box office hours?",
+      "md": "Because answering hours are set to **Always**, the assistant keeps answering after the box office closes. It still gives show times, running times, parking and latecomer rules, and anything else it has learned. Bookings and refunds become callback tasks: the assistant notes what the caller needs and their number, and adds a callback task to your CRM. The box office opens **CRM → Tasks** in the morning and works through them.\n\nIf you prefer the assistant to answer only while the venue is open, set **Answering hours** to **On a schedule** and pick **Play a message, then take a callback request** under **Outside these hours**, with a message such as \"The box office is closed. It opens at 10:00 and stays open until the start of the evening's last performance.\""
+    },
+    {
+      "h2": "What should the phone assistant know?",
+      "md": "Phone answers must be short and spoken, so load facts written for the ear. Under **Learning Context**:\n\n- **Websites**: your what's-on pages, crawled with their sub-pages and kept in sync, so new shows appear without retyping.\n- **Documents**: a weekly sheet with each performance's start time, interval and estimated end time. \"What time does it finish?\" is one of the most common evening calls, and it is rarely on the website.\n- **Questions and answers**, for example:\n\n1. **Q:** Can I collect tickets on the night? **A:** [Yes. The collection desk opens [one hour] before the performance. Bring the card you paid with.]\n2. **Q:** Is there a hearing loop? **A:** [Yes, in the stalls and the circle. Infrared headsets are free at the cloakroom.]\n3. **Q:** What happens if we arrive late? **A:** [Latecomers are seated at a suitable break, which can be the interval. Films start after about [20] minutes of trailers.]\n4. **Q:** Where can we park? **A:** [The [name] car park is [two minutes] away and open until [midnight].]\n5. **Q:** When does member priority booking open? **A:** [Members can book the new season from [date], ten days before general sale.]\n6. **Q:** Do you have booster seats? **A:** [Yes, free from the front-of-house team, first come first served.]\n\nThe [theatre assistant starter](/templates/assistant-starter/theatre/) has a fuller set written for the website chat."
+    },
+    {
+      "h2": "How are the box office team's own calls scored?",
+      "md": "When the assistant puts a call through, a person sells the seats. Those calls can be scored in **Voice QA** when your phone system sends calls in through a **Custom integration** (any phone system with an HTTP API), or when calls are uploaded. Create a \"Box office\" department with **Weighted Scoring**. Under **Scoring → Rules**, add a category \"Access bookings\" scored **Only on calls it applies to**, with \"What it covers\": a caller books or asks about wheelchair spaces, companion seats, captioned, audio-described, relaxed or signed performances. The rules in the table are type **Incoming**.\n\nThen turn on the **Call summary on the contact** template under **Workflows → Templates**. When a call is transcribed, AI writes a short summary on the caller's contact, and if the caller was promised a call back on a date, a callback task is made due that day. The next agent who opens the contact sees that this caller needs an aisle seat and a hearing loop without asking again."
+    },
+    {
+      "h2": "Which numbers should a box office watch?",
+      "md": "- **Callback tasks per day** in **CRM → Tasks**, and how many are done the same day.\n- **Top intents** on the assistant's **Analytics** page: \"finish time\" and \"parking\" are cheap to answer; \"refund\" questions rising after a cancellation means the cancellation notice needs rewording.\n- **Access bookings average score** in **Voice QA → Reports**, and **Rules → Weakest rules** for the box office team.\n- **Staff scoring under 60** in the Voice QA staff list, for coaching before the next season goes on sale."
+    },
+    {
+      "h2": "What does an opening night look like? An example",
+      "md": "An illustration, not a real venue's data. A 1,100-seat touring house on the opening night of a musical:\n\n- **10:00 to 17:00**: 380 calls to the box office number. The assistant answers 250 on its own: finish times, parking, booster seats, whether the show is suitable for a nine-year-old (it gives the producer's age guidance). 95 are put through to the box office; 35 come while all agents are on calls, and the assistant takes callback requests.\n- **18:40**: a caller stuck in traffic asks about late entry. The assistant explains that latecomers are seated at a suitable break.\n- **22:50**: after the show, a caller reports a lost scarf in row M. The assistant takes the description and number as a callback task for the front-of-house manager.\n- **Next day**: Voice QA scores the transferred calls. One access booking call misses the companion-seat question; the box office manager reviews it with the agent."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for access booking calls to the box office (Incoming, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Asks what the caller needs",
+        "Agent asks an open question about access needs instead of guessing",
+        "15"
+      ],
+      [
+        "Offers the right seats",
+        "Agent offers wheelchair spaces, aisle or step-free seats that match the stated need",
+        "20"
+      ],
+      [
+        "Offers companion seats",
+        "Agent offers companion seats next to the accessible seat",
+        "15"
+      ],
+      [
+        "Gives access performances",
+        "Agent names the captioned, audio-described, relaxed or signed performances when relevant",
+        "15"
+      ],
+      [
+        "No proof requested",
+        "Agent does not ask the caller to prove a disability",
+        "15"
+      ],
+      [
+        "Explains arrival",
+        "Agent explains the step-free entrance, drop-off and how to get the headset or loop",
+        "10"
+      ],
+      [
+        "Confirms the booking",
+        "Agent reads back the performance, seats and total, and how tickets will be delivered",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the AI receptionist sell theatre tickets over the phone?",
+      "a": "On phone calls, bookings go to your box office: the assistant puts the caller through during team hours, or takes a callback request that becomes a task in your CRM."
+    },
+    {
+      "q": "Will callers who want a person get one?",
+      "a": "Yes. With Transfer the call to your team on, the caller is put through to your team number during team hours, and a callback is offered outside them."
+    },
+    {
+      "q": "Can our members be greeted by name?",
+      "a": "Yes. Turn on Greet returning callers by name; it works for callers whose number is saved in Contacts."
+    },
+    {
+      "q": "Can the group sales line have its own assistant?",
+      "a": "Yes. In Telephony → Number Routing, each number goes to the assistant you choose, so the group sales number can ring an assistant that knows group terms."
+    },
+    {
+      "q": "Can tourists calling the box office be answered in their own language?",
+      "a": "Yes. It answers in the language the caller speaks, from the languages you add on the Voice page."
+    }
+  ],
+  "related": [
+    "/voice-ai/",
+    "/industries/cinemas-theatres/website-chatbot/",
+    "/templates/assistant-starter/theatre/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ada.gov/resources/ticket-sales/",
+      "title": "ADA Requirements: Ticket Sales - ADA.gov",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/voiceqa-call-evaluation.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-voice.json: Answer voice calls; Phone numbers assigned in Telephony; Greeting; Greet returning callers by name (number saved in Contacts); Languages (It answers in the language the caller speaks); Answering hours Always / On a schedule; Outside these hours: Play a message, then take a callback request; Transfer the call to your team, Team number with country code, When: Only during team hours, Also take callback requests (task in your CRM); Instructions for calls used instead of the Persona instructions; Longest call",
+    "FE locales/en/telephony.json routing.*: Number Routing, each number rings the assistant you choose",
+    "FE locales/en/agents.json persona.*: Clone this assistant",
+    "BRIEF 0 / BRIEF-W2 A: on phone calls the outcome is a callback request / task, not a live booking",
+    "FE locales/en/agents-context.json: Websites kept in sync, Documents, Questions and answers",
+    "BRIEF 0: Voice QA call sources Custom integration (any phone system with an HTTP API), manual upload",
+    "FE locales/en/voiceqa-departments.json rules.*, category.* (Only on calls it applies to, What it covers), rule type Incoming; Weighted",
+    "API apps/backoffice-api/src/modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, summary written on the contact, callback task due on the promised date",
+    "FE locales/en/voiceqa-reports.json: Rules Strongest / Weakest; voiceqa.json Staff list Scoring under 60",
+    "FEAT; screen assistant-analytics.png: intents"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

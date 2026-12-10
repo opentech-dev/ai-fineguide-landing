@@ -1,0 +1,116 @@
+{
+  "set": "templates",
+  "slug": "workflow/renewal-date-reminder",
+  "lang": "en",
+  "title": "Contract Renewal Reminder Automation: Workflow Recipe",
+  "description": "A FineGuide workflow recipe: every morning, find contacts whose renewal date is 30 days away, give each owner a call task and email the customer.",
+  "h1": "Start every contract renewal 30 days before the date",
+  "target_phrase": "contract renewal reminder automation",
+  "answer": "Build it from Workflows → New workflow. Every morning at 09:00 it finds the contacts whose Renewal date custom field falls exactly 30 days ahead. For each one, the contact's owner gets a Call task due within a week, and a customer with an email address gets a short heads-up naming the date and who will call. Your account lead receives one message with the day's count.",
+  "takeaways": [
+    "Built by hand from New workflow; it is not among the Templates cards.",
+    "Reads a Date custom field on contacts, so it works for any renewal: contracts, memberships, policies, service plans.",
+    "\"Is on In… 30 days from now\" matches one calendar day, so each customer comes up once.",
+    "Inside the loop, the current item is the contact, so the task and the email are about that person."
+  ],
+  "sections": [
+    {
+      "h2": "Why give renewals a 30-day head start?",
+      "md": "A renewal noticed on the day it is due is a renewal at risk. The customer has already had the reminder from their bank, started to look around, or simply let it lapse. A month gives the account manager time to check how the customer uses the service, prepare an offer and have a real conversation.\n\nThis recipe makes that month automatic, as long as the date is on the contact. It fits insurance brokers, gyms and clubs, software sold on annual plans, maintenance contracts for boilers and lifts, coworking memberships, and any business that writes renewal dates into its CRM."
+    },
+    {
+      "h2": "The recipe",
+      "md": "The field name and the 30 days are examples; the labels are the builder's.\n\n```text\nRecipe: start every renewal 30 days before its date\nBuild it from: Workflows → New workflow   (a recipe you build; the Templates tab does not offer it)\n\nBefore you start: CRM → Settings → Custom fields → a contact field\n  \"Renewal date\" (date). Its code, e.g. renewal_date, is how steps read it.\n\nWHEN  On a schedule\n      Times: 09:00\n      Days:  (none picked = every day)\n\n1. Find records  \"Renewals 30 days out\"            (step id: renewals_due)\n     Find: Contacts\n     Where: Renewal date   is on   In… 30 days from now\n   ├─ Found records\n   │    For each  \"Each renewing customer\"\n   │      Take at most this many records: 100      Call each item: contact\n   │      ├─ For each item\n   │      │    Create task  \"Plan the renewal\"\n   │      │      Task:   Renewal on {{item.renewal_date}}: {{item.name}}\n   │      │      Notes:  Check how they use the service, prepare the offer,\n   │      │              and call before the renewal date.\n   │      │      Or a person from the run: current item › Owner\n   │      │      Assign to: your account manager   (when the contact has no owner)\n   │      │      Due:    In… 7 days from now       Type of task: Call\n   │      │      Link to contact: this contact (the current item)\n   │      │\n   │      │    If / else  \"Do we have their email?\"\n   │      │      current item › Email   is not empty\n   │      │      ├─ Yes\n   │      │      │    Send email  \"Tell them it is coming\"\n   │      │      │      Which:   Write a new email\n   │      │      │      To:      {{item.email}}\n   │      │      │      Subject: Your renewal is coming up\n   │      │      │      What it says:\n   │      │      │        Hi {{item.firstName ?? there}}, your plan renews on\n   │      │      │        {{item.renewal_date}}. {{item.owner.name ?? Your account manager}}\n   │      │      │        will call you this week to go through the options.\n   │      │      │        Just reply to this email with any questions.\n   │      │      └─ No → nothing\n   │      └─ After the loop\n   │           Notify  \"Tell the account lead\"\n   │             Tell: your account lead\n   │             What it says: {{nodes.renewals_due.count}} renewals are 30 days\n   │                           away today. Each owner has a call task.\n   └─ No matches → nothing\n```"
+    },
+    {
+      "h2": "How does it find exactly the right contacts each day?",
+      "md": "A scheduled run starts with only your organization, so **Find records** does the looking. *Find: Contacts* lists your contact fields, custom ones included, and a date field takes a date input in its rule. **is on**, with *In… 30 days from now*, names one calendar day on the workflow's clock: on 1 March it finds renewals dated 31 March, on 2 March those dated 1 April. Because the trigger runs every day and each day looks at a different date, each contact comes up once, a month ahead.\n\nThe search is one query and never returns archived contacts. A contact with no renewal date never matches. If a whole batch shares one date, the loop takes up to 100 of them; a longer list stops the run before the loop starts, so raise *Take at most this many records* (up to 500) if you renew in big batches."
+    },
+    {
+      "h2": "What happens for each customer?",
+      "md": "Inside **For each**, the current item is the contact, and the steps act on it. **Create task** reads *current item › Owner* as the assignee and falls back to your account manager when the contact has no owner. It is a **Call** due in seven days, linked to the contact, so it shows on their page.\n\nThe **If / else** checks the contact's email before **Send email** writes a new email to that address. The email goes out through your Inbox, filed on a thread under the contact, so a reply lands where your team can answer it. The step sends once per run, even if the run is retried. After the last contact, the **After the loop** lane sends the account lead the count, once."
+    },
+    {
+      "h2": "Trying it with today's real data",
+      "md": "A schedule has nothing to choose in **Tests**, so press **Run test** and it runs on your contacts as of now. The result lists each contact it found, the task it would create for whom, and the email it would send, with the date and names filled in. Nothing is created or sent. If nobody renews in exactly 30 days, set one test contact's renewal date to that day, run again, then put it back. Set the time zone under **More → Settings**, **Publish**, and switch the workflow to **Active**."
+    },
+    {
+      "h2": "Variations",
+      "md": "- **A second touch at 7 days.** Copy the workflow, change the rule to *In… 7 days from now*, and make the task a High-priority Call: *Renewal next week, not yet confirmed*.\n- **Companies instead of people.** Put the Renewal date on companies, set *Find: Companies*, and assign the task to *current item › Owner* of the company.\n- **Only active customers.** Add *With any of these tags: Customer*, so lapsed contacts with an old date are left out."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Add the date field",
+      "text": "In CRM → Settings → Custom fields, add a date field on contacts called Renewal date and fill it for your customers, by hand or by import.",
+      "screen": "media/screens/crm-contacts-list.png"
+    },
+    {
+      "name": "Schedule the workflow",
+      "text": "Press New workflow, choose On a schedule and add 09:00 under Times. Leave Days empty for every day.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Find the renewals",
+      "text": "Add Find records with Find: Contacts and the rule Renewal date is on, In… 30 days from now.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Task and email per contact",
+      "text": "Under Found records add For each, then Create task with current item › Owner and a 7-day Call, and an If / else on the email with Send email under Yes.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Count, test, activate",
+      "text": "Add Notify in After the loop with the count, run a test, then Publish and set the status to Active."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does the renewal date have to be a date field?",
+      "a": "Yes. A date field is what lets the rule say \"is on In… 30 days from now\". A date typed into a text field cannot be compared that way."
+    },
+    {
+      "q": "Will a customer get the email again the next day?",
+      "a": "No. Each morning looks at a different calendar day, so a contact matches only on the day that is exactly 30 days before their renewal."
+    },
+    {
+      "q": "What happens after the renewal date passes?",
+      "a": "Update the contact's Renewal date to the next one when they renew, and the recipe picks them up again 30 days before that date."
+    },
+    {
+      "q": "Where do the customers' replies go?",
+      "a": "To your Inbox. The email is sent like any other new email a workflow writes, filed on a thread under the contact, and a reply arrives on that thread for your team to answer."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/automations/",
+    "/business-automation/",
+    "/templates/workflow/weekly-overdue-tasks-digest/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/templates/workflow/deal-won/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/crm-contacts-list.png",
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/workflow-step-settings.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:645-647 (SCHEDULE starts with nothing but the organization); FE locales/en/workflows-elements.json triggers.schedule.* (Times, Days: leave empty for every day)",
+    "API apps/backoffice-api/src/modules/workflow/schema/entity-schema.registry.ts:220-260 (contact custom fields, typed, readable and filterable); FE apps/ai-workspace/src/modules/workflows/elements/widgets/advanced.tsx:355-440 (a date field in a Find records rule takes the date input: In… / On a date / Before or after…)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/find-many.handler.ts (date input resolved, time zone passed for \"is on\"); API apps/backoffice-api/src/modules/workflow/schema/list-conditions.ts:58-97 (custom DATE: matches the day in the workflow time zone); API apps/backoffice-api/src/modules/workflow/schema/relative-date.ts:64-76 (In… N days from now)",
+    "API apps/backoffice-api/src/modules/workflow/engine/context.ts:531 (CRM_LIST_MAX 500); FE forEach.limit.help (a longer list stops the run before the loop starts; up to 500)",
+    "API apps/backoffice-api/src/modules/workflow/workflow-engine.service.ts:998-1020 (inside a loop over contacts the current item is the run's contact); API apps/backoffice-api/src/modules/workflow/engine/handlers/create-task.handler.ts:83-121 (task linked to that contact; person from the run with fallback)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/send-email.handler.ts:1-20 (through the Inbox, filed on a thread; sends once per step), :120-135 (new email carries the contact)",
+    "API prisma/schema.prisma Contact @wf expose: First name, Full name, Email, Owner (Agent), Tags; Company Owner; FE findMany.tags.label (With any of these tags)",
+    "FE locales/en/crm-settings.json customFields.* (CRM → Settings → Custom fields)",
+    "Recipe built by hand from Workflows → New workflow; not one of the 12 templates in API apps/backoffice-api/src/modules/workflow/templates/index.ts (origin/main efc8eee2f)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json list.header.newWorkflow (New workflow), list.tabs (Yours / Templates); FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.palette.title (Add a step), canvas.insert.add, builder.publish.*; FE locales/en/workflows-builder-tools.json status.* (Draft / Active / Paused), more.settings (Description, time zone, steps per run)",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs on a real record, writes nothing, Change values, Save test, nothing sent or notified); API apps/backoffice-api/src/modules/workflow/engine/context.ts:266 (a test run does not wait), :718 (a test run lists an HTTP request and sends nothing)",
+    "FE locales/en/workflows-help.json sections.values.body.* (values inserted as {{ref}}, fallback {{ref ?? text}}, records followed three deep); API apps/backoffice-api/src/modules/workflow/engine/template.ts:5 ({{ref ?? fallback}})"
+  ],
+  "updated": "2026-12-10"
+}

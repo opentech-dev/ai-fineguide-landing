@@ -1,0 +1,126 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/physiotherapy-clinic",
+  "lang": "en",
+  "title": "Physiotherapy Clinic Assistant Starter: Persona, 20 FAQs",
+  "description": "Ready text for a physio clinic's AI assistant: persona with red-flag and no-exercise rules, 20 patient Q&A pairs, five session variables, handoff text.",
+  "h1": "Physiotherapy clinic assistant starter",
+  "target_phrase": "physiotherapy clinic ai assistant template",
+  "answer": "This starter sets up a physiotherapy clinic's AI assistant in an afternoon: a persona that never assesses injuries or suggests exercises and sends red-flag symptoms to the emergency number first, 20 patient questions and answers on prices, services, sessions and paperwork, five session variables (body area, funding, surgery, new patient, preferred times) and handoff reasons that pass progress and symptom questions to a physio.",
+  "takeaways": [
+    "Persona limits written for physio: no assessment, no exercises, no healing times.",
+    "Red-flag wording for back pain and injuries sends people to emergency care before anything else.",
+    "20 Q&A pairs on prices, services, home visits, blocks of sessions, receipts and reports.",
+    "Five session variables that a workflow can use to route rehab and insurer enquiries."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each line into the matching field on **Assistant Persona** and replace every [bracket].\n\n```text\nASSISTANT PERSONA\nName:            Theo\nCompany:         [Clinic name]\nRole:            pick the support-style role from the list\n                 (not General, so the personality settings below apply)\nWelcome message: Hi, I'm Theo, [Clinic name]'s assistant. I can help you book,\n                 explain prices and insurance, and tell you what to expect at your\n                 first session. I can't assess injuries or suggest exercises; your\n                 physiotherapist does that when they see you.\nManner of speaking:  friendly and encouraging, everyday words\nPersuasiveness:      low (people book when they are ready)\nVerbosity:           short; offer more only when asked\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You speak for [Clinic name], a physiotherapy clinic at [sites]. Use only what you have learned.\n- Never assess a problem, never say what an injury might be or how long it takes to heal,\n  and never suggest an exercise, stretch, brace, ice, heat or medicine.\n- If someone has back pain with numbness or weakness in both legs, loss of feeling around\n  the genitals or bottom, or bladder or bowel changes; or after a fall or accident heard\n  a crack, sees the limb at an odd angle, or it is numb, cold or blue: tell them to call\n  [emergency number] or go to the emergency department now. Say this before anything else.\n- Prices, insurers and sessions: answer from the price list; never say whether a policy covers them.\n- Ask for the area of the body and the funding (self-pay, insurer, employer) before suggesting\n  an appointment type.\n```"
+    },
+    {
+      "h2": "The 20 questions and answers",
+      "md": "Add each pair under **Learning Context → Questions and answers**. The assistant uses these answers when a patient asks the question in their own words.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context -> Questions and answers)\n\n1.  Q: When are you open?\n    A: [Site A: Monday to Friday 7:30-20:00, Saturday 8:00-13:00.\n       Site B: Tuesday and Thursday 9:00-18:00.]\n\n2.  Q: How much does physio cost?\n    A: An initial assessment is [price] for [45] minutes; follow-ups are [price] for\n       [30] minutes. All prices are at [link].\n\n3.  Q: What do you treat?\n    A: [Back and neck pain, sports injuries, joint pain, arthritis, post-operative\n       rehab, headaches linked to the neck, and work-related strains.]\n\n4.  Q: I'm a runner with a niggle. Do you see sports injuries?\n    A: Yes. [Our physios [names] work with runners and team sports.] Book an initial\n       assessment and bring your usual running shoes.\n\n5.  Q: Do you do home visits?\n    A: [Yes, within [area], for people who can't travel to the clinic.] Home visits are\n       [price] and booked by phone.\n\n6.  Q: Can I have a video appointment?\n    A: [Yes, for follow-ups and some first assessments.] The physio decides with you\n       whether video suits your problem.\n\n7.  Q: Do you offer acupuncture or dry needling?\n    A: [Yes.] It is used by trained physiotherapists as part of treatment, after an\n       assessment, when they think it will help.\n\n8.  Q: Do you have a pelvic health physiotherapist?\n    A: [Yes, [name] sees women and men for pelvic health on [days].] First appointments\n       are [60] minutes.\n\n9.  Q: Do you treat people after a stroke or with MS?\n    A: [Yes, our neurological physiotherapist works on [days], in clinic or at home.]\n\n10. Q: Can I bring my scan or X-ray report?\n    A: Yes, please do. Bring the written report, and the images if you have them.\n\n11. Q: Do you sell blocks of sessions?\n    A: [Yes: [5] follow-ups for [price], valid for [6] months.] Unused sessions are\n       [not refundable / refundable minus a fee].\n\n12. Q: How do I pay, and can I get a receipt for my insurer?\n    A: By [card] at each visit. Receipts are emailed after payment and show the\n       physio's registration number for your claim.\n\n13. Q: Will I get exercises to do at home?\n    A: Most people do. Your physio sets a home programme after assessing you, [and sends\n       it to your phone].\n\n14. Q: What happens at a follow-up session?\n    A: The physio checks your progress, treats you and updates your home programme.\n\n15. Q: Can someone come into the session with me?\n    A: Yes, a friend or relative is welcome. You can also ask for a chaperone.\n\n16. Q: Are sessions one-to-one?\n    A: Yes, all appointments are one-to-one with your physiotherapist. [Classes are\n       separate.]\n\n17. Q: What if I'm running late?\n    A: Please call [number]. We'll see you for the time left, as the next patient is booked\n       after you.\n\n18. Q: Do you work with employers?\n    A: [Yes, we provide physio for [employers / occupational health providers].] Ask your\n       HR team for the referral form.\n\n19. Q: Can you write a report for my solicitor or insurer?\n    A: [Yes.] Ask for it in writing at [email]. Reports are [price] and take about\n       [10] working days.\n\n20. Q: How do I check my physio is registered?\n    A: [In the UK,] search the HCPC register by profession and surname or registration\n       number. Our physiotherapists' numbers are [listed on our team page].\n```"
+    },
+    {
+      "h2": "Session variables and handoff reasons",
+      "md": "```text\nSESSION VARIABLES (lowercase_with_underscores; workflows read them by name)\n\nbody_area         One of a list        Back, Neck, Shoulder, Knee, Hip, Ankle or foot,\n                                       Elbow or wrist, Pelvic health, Neurological, Other\nfunding           One of a list        Self-pay, Insurer, Employer, Not sure\npost_surgery      Yes or no            The person had, or is about to have, an operation\n                                       on the area they mention.\nnew_patient       Yes or no            They have not been treated at the clinic before.\npreferred_times   Several from a list  Early morning, Daytime, Evening, Saturday\n+ presets: Name, Phone, Email, Summary, Intent\n\nHUMAN HANDOFF -> Your own reasons\nHand the chat to the team when the person asks what their problem is, how long it will\ntake to heal, or which exercises to do; says their pain or symptoms got worse after a\nsession; asks about their own notes or progress; wants a report or letter; is unhappy\nwith treatment or a bill; or sounds distressed.\n\nMessage when handing over to a person:\nThanks, I've passed this to our physiotherapy team, who will reply here between\nappointments. If you have sudden numbness, weakness or loss of bladder or bowel control,\ncall [emergency number] now.\n```"
+    },
+    {
+      "h2": "Who is this starter for?",
+      "md": "It fits a private musculoskeletal clinic with one to ten physiotherapists, a sports injury clinic, or a multi-site practice that also runs home visits, pelvic health or neurological rehab. It works on the website chat, on WhatsApp, Instagram and Messenger, and on the phone line. Every service, price and timetable is a bracket, so remove what you do not offer.\n\nThe pairs cover the questions patients ask before and between sessions: what you treat, what it costs, how sessions run, home and video options, specialist services, blocks of sessions, receipts and reports. They avoid the questions only a physiotherapist can answer. Pair 13, for example, confirms that patients get a home programme without giving one, and pair 7 says needling happens after an assessment, when the physio thinks it will help.\n\nThe emergency lines in the persona come from NHS pages for England: the back pain page tells people to call 999 or go to A&E with numbness or weakness in both legs, loss of feeling around the genitals or anus, or bladder or bowel changes, and the sprains and strains page does the same for a crack heard at the time of injury, a limb at an odd angle, or numbness and pins and needles (NHS, read 10 December 2026). Have your senior physio check the list and use your country's emergency number."
+    },
+    {
+      "h2": "Why is there a question about checking registration?",
+      "md": "People choosing a private physiotherapist often ask whether the clinic's staff are qualified, and in the UK the answer can be checked in a minute. The HCPC says that to check someone on its register you need their profession and either their surname or their registration number, and physiotherapists' numbers start with PH (HCPC, read 10 December 2026). Pair 20 tells patients how, and pair 12 puts the number on receipts, which insurers often ask for. In other countries, name your own regulator's register."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Load your material first**: your website under **Learning Context → Websites**, and the price list, insurer list and class timetable under **Documents**.\n- **Stay inside what it learned**: on **Features**, choose **Only what it has learned** and write a **Reply to other questions** that points symptom questions to the assessment.\n- **Phone line**: copy the red-flag lines into **Voice → Instructions for calls**, which replace the Persona instructions on calls, and turn on **Take a callback request** so booking requests arrive as tasks.\n- **Booking in chats**: connect your booking system as an assistant action; when it has an API, the assistant checks free slots and books.\n- **Use the variables**: in **Workflows → New workflow**, **On collected info updated** → **If / else** `post_surgery` is Yes → **Notify** the senior physio, who checks the surgeon's protocol before a session is booked. Try it in **Tests** first.\n- **Sports clubs**: add pairs for pitch-side cover or club discounts, and an option \"Club member\" to `funding`."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Write the persona",
+      "text": "Assistants → your assistant → Assistant Persona. Fill in Name, Company, Role and Welcome message, choose the three personality settings, and paste the Custom instructions with your emergency number.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Load the clinic's website and price list",
+      "text": "Learning Context → Websites for your site, Documents for the price list, insurer list and class timetable.",
+      "screen": "media/screens/learning-context-websites.png"
+    },
+    {
+      "name": "Add the 20 pairs",
+      "text": "Learning Context → Questions and answers → Add a question for each pair, with your clinic's facts in place of the brackets.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Create the variables and the handoff",
+      "text": "Add body_area, funding, post_surgery, new_patient and preferred_times under Session Variables. On Human Handoff, switch on Hand chats to your team and paste Your own reasons and the handover message.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test, then publish",
+      "text": "Ask fifteen real patient questions, including one asking for exercises and one describing numbness in both legs. Then Publish on your website or connect WhatsApp under Advanced → Connect Apps."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the assistant give patients their home exercises?",
+      "a": "No. Exercises are set by the physiotherapist after an assessment. The assistant says so, and questions about exercises or progress are handed to the team."
+    },
+    {
+      "q": "Why ask about body area and funding before booking?",
+      "a": "They decide the appointment type: a pelvic health or neurological session is longer and with a specific physio, and an insurer patient needs an authorisation number before the first visit."
+    },
+    {
+      "q": "Can we use it for our Pilates classes too?",
+      "a": "Yes. Add class pairs and timetables to the learning context, and an option such as Class enquiry to a session variable so a workflow can route those chats."
+    },
+    {
+      "q": "Does it work on the phone as well as the chat?",
+      "a": "Yes. The same assistant answers calls once voice is on. Put the emergency lines into Instructions for calls and keep phone answers shorter."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/industries/physiotherapy-clinics/website-chatbot/",
+    "/industries/physiotherapy-clinics/ai-receptionist/",
+    "/templates/assistant-starter/medical-clinic/",
+    "/templates/call-script/post-treatment-check-in/",
+    "/blog/train-a-chatbot-on-your-documents/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.nhs.uk/conditions/back-pain/",
+      "title": "Back pain - NHS",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.nhs.uk/conditions/sprains-and-strains/",
+      "title": "Sprains and strains - NHS",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.hcpc-uk.org/check-the-register/how-to-check/",
+      "title": "How to check and find a health and care professional - HCPC",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-documents.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions, Custom instructions",
+    "FE locales/en/agents-context.json tabs.*, faq.*: Websites, Documents, Questions and answers, Add a question",
+    "FE locales/en/agents-variables.json: One of a list, Yes or no, Several from a list; presets Name, Phone, Email, Summary, Intent",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person",
+    "FE locales/en/agents-features.json scope.*: Only what it has learned, Reply to other questions",
+    "FE locales/en/agents-voice.json callSettings.instructionsHint, handoff.callbackOnly.*: Instructions for calls; Take a callback request",
+    "FE modules/agents/actions/ActionsPage.tsx: actions check slots and book during a chat",
+    "FE locales/en/workflows-elements.json triggers.infoCollected.*, condition.*, notify.*; Tests",
+    "FE locales/en/agents.json publish.*; FE modules/agents/apps/types.ts: Publish, Connect Apps (WhatsApp, Instagram, Facebook)"
+  ],
+  "updated": "2026-12-10"
+}

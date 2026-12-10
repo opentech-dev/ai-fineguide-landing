@@ -1,0 +1,120 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/university-admissions-calls",
+  "lang": "en",
+  "title": "University Admissions Call Scorecard (Voice QA Template)",
+  "description": "A weighted scorecard for university admissions enquiry calls: published requirements, no promise of admission, visa and aid rules, a Next step outcome.",
+  "h1": "University admissions call scorecard",
+  "target_phrase": "university admissions call scorecard",
+  "answer": "This scorecard scores calls to a university's admissions enquiry line out of 100: five General rules on every call (greeting, who is calling, requirements and deadlines exactly as published, no promise of admission, a next step), plus International applicants and Fees and financial aid categories scored only when they come up. It adds a Next step outcome with reasons, four call data details and three Needs attention tabs.",
+  "takeaways": [
+    "Points total 100; quoting requirements and deadlines exactly as published carries the most.",
+    "Never telling a caller they will get in is a separate rule with its own Needs attention tab.",
+    "International and financial aid rules count only on calls where those topics come up.",
+    "A Next step outcome shows how many enquiries turn into applications or visits, and why not.",
+    "Four call data details feed workflows: caller role, program, start date and visa need."
+  ],
+  "sections": [
+    {
+      "h2": "The admissions enquiry call scorecard",
+      "md": "Copy this into Voice QA as the steps show. Rule names and pass criteria are written so the AI can judge them from the transcript; points total 100.\n\n```yaml\ndepartment: Admissions - enquiry line\nscoring_type: Weighted Scoring        # each rule has its own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Greets with name and office\n        passes: Says their first name and \"admissions\" or the university's name in the opening\n        type: All Calls\n        points: 5\n      - rule: Finds out who is calling and for which intake\n        passes: Asks whether the caller is the applicant, a parent or a school counsellor, and which\n                program and start date they are interested in\n        type: All Calls\n        points: 10\n      - rule: Requirements and deadlines exactly as published\n        passes: Every entry requirement, test score and deadline mentioned matches the program page;\n                says \"let me check\" rather than guessing\n        type: All Calls\n        points: 20\n      - rule: No promise of admission\n        passes: Never tells the caller they will get in, or that a grade or score is \"enough\"; explains\n                how decisions are made instead\n        type: All Calls\n        points: 15\n      - rule: Ends with a next step\n        passes: Agrees one action (start the application, book a visit, receive an email) and says\n                when the caller will hear from the office\n        type: All Calls\n        points: 10\n\n  - name: International applicants\n    scored: Only on calls it applies to\n    what_it_covers: The caller lives outside the country or will need a study visa.\n    rules:\n      - rule: Names the accepted English tests and scores\n        passes: States the tests the program accepts and the score required, from the program page\n        type: All Calls\n        points: 10\n      - rule: Describes visa steps and points to the official page\n        passes: Explains which document the university issues and when, and refers the caller to the\n                government's own visa page; gives no immigration advice\n        type: All Calls\n        points: 10\n\n  - name: Fees and financial aid\n    scored: Only on calls it applies to\n    what_it_covers: The caller asks about tuition, scholarships, loans or paying for the program.\n    rules:\n      - rule: Quotes published fees and scholarship rules\n        passes: Fees, deposit and scholarship criteria match the published pages\n        type: All Calls\n        points: 10\n      - rule: Hands personal aid questions to financial aid\n        passes: Refers questions about the caller's own eligibility or award to the financial aid office,\n                with a contact or a booked call\n        type: All Calls\n        points: 10\n\noutcome:\n  name: Next step\n  what_to_ask_of_each_call: What did the caller agree to do next about applying?\n  answer: One of a few choices\n  choices: [Application started, Visit or webinar booked, Information sent, Not applying]\n  counts_as_success: [Application started, Visit or webinar booked]\n  when_it_is_not_a_success: [Entry requirements not met, Program not offered, Cost, Timing or intake,\n                             Just researching]\n\ncall_data:\n  - name: caller_role\n    type: One of a list\n    values: [Applicant, Parent or guardian, School counsellor, Agent]\n  - name: program_of_interest\n    type: Text\n    what_to_look_for: The program or subject the caller asks about.\n  - name: intended_start\n    type: Text\n    what_to_look_for: The term or year the applicant wants to start.\n  - name: needs_visa\n    type: Yes or no\n    what_to_look_for: The caller says the applicant will need a study visa.\n\nneeds_attention_tabs:\n  - name: Admission promised\n    list_a_call_when: \"No promise of admission\" has 0 of 15 points\n    # What to do: Listen today; send the caller a correction in writing and review the call with the counsellor.\n  - name: Requirement or deadline wrong\n    list_a_call_when: \"Requirements and deadlines exactly as published\" has 0 of 20 points\n    # What to do: Email the caller the correct figure from the program page today.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # What to do: Listen to the call with the counsellor this week.\n```"
+    },
+    {
+      "h2": "Who should use this scorecard?",
+      "md": "Undergraduate and postgraduate admissions offices, community colleges, business schools and independent colleges that run a phone line for prospective students. It is written for inbound enquiry calls and the callbacks that follow them, when the caller is an applicant, a parent or a school counsellor. Offer-holder calls to admitted students need a different set of rules, described on the [call scoring for university admissions page](/industries/university-admissions/call-scoring/).\n\nEnquiry lines are often staffed by student ambassadors and temporary staff in peak weeks. Scoring every call against the same written rules gives a new team member the same standard as a ten-year counsellor, and shows a supervisor within days who is guessing at entry requirements."
+    },
+    {
+      "h2": "Why does accuracy outweigh friendliness here?",
+      "md": "Because a wrong requirement, deadline or promise given by phone is still a statement made by the institution. In the US, the Department of Education's definition of misrepresentation for institutions in federal student aid programs covers any false, erroneous or misleading statement made by an eligible institution or one of its representatives, and by organizations it contracts for marketing, recruiting or admissions services; it adds that a statement is any communication made in writing, visually, orally, or through other means (eCFR, 34 CFR 668.71, read 10 December 2026).\n\nThat is why \"Requirements and deadlines exactly as published\" is worth 20 points and \"No promise of admission\" 15, while the greeting is worth 5. A warm call that tells a parent \"with those grades she's definitely in\" fails the rule that matters. The rules reward \"let me check\" over a confident guess. Universities outside the US should check their own regulator's rules on information given to prospective students."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Points**: keep the total at 100. An office with few international applicants can move the 20 points of that category into \"Finds out who is calling and for which intake\" and \"Ends with a next step\".\n- **Program-specific rules**: programs with extra steps (an audition, a portfolio, an interview, a clinical placement check) get their own category scored **Only on calls it applies to**, with one rule each.\n- **Student ambassadors**: add each one under **Organization → Staff** so the **Staff** list shows who needs help first.\n- **Languages**: calls can be in any language the team speaks; set **Report language** under Processing to the language supervisors read, from 30.\n- **Fixed Scoring**: choose it if every rule should be worth 10. Keep both accuracy tabs either way.\n- **Workflows**: the ready template **Coaching after a low-scoring call** makes a review task when a call scores under 60 or fails a named rule; change \"Greeting\" to \"No promise of admission\". A workflow **On call evaluated** can read `needs_visa` and create a task for the international team."
+    },
+    {
+      "h2": "What does a scored enquiry call show?",
+      "md": "Each call shows a transcript, sentiment, Pass, Partial or Fail for each rule that applied and N/A where it did not, the quotes the result was based on, a conclusion and suggestions. The Next step outcome, its reason and the four call data values sit beside it, and each CRM contact's calls show their score.\n\nAcross a cycle, **Reports → Progress** shows \"Why calls were not Next step\", for example how many callers did not meet entry requirements against how many found the cost too high; **Reports → Rules** shows the weakest rule across the line; **Reports → By tag** compares tagged groups of calls. Supervisors write coaching reviews with **Well done** and **To improve**, which each counsellor reads under **My calls**."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "Go to Voice QA → Departments → Add Department. Enter Department Name \"Admissions - enquiry line\" and choose Scoring Type: Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Enter the General rules",
+      "text": "Open the department → Scoring → Rules → General. Add the five General rules with New Rule, pasting the pass criteria and setting the points."
+    },
+    {
+      "name": "Add the two categories",
+      "text": "Use Add Category for \"International applicants\" and \"Fees and financial aid\", paste each What it covers text, choose Only on calls it applies to, and add their rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call and enter Next step, its question, the four choices, the two successes and the reasons. Under Call data, add the four details.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the three tabs with their conditions and What to do lines, and turn on Only quotes found in the transcript."
+    },
+    {
+      "name": "Bring in calls",
+      "text": "Under Processing, turn on Score new calls and Transcribe new calls. Connect your phone system as a custom integration, use the Android recorder app at fairs, or upload past calls to try the rules.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How does the AI know what our published requirements are?",
+      "a": "It judges each rule from the transcript and your pass criteria. Name the key figures in the criteria for programs that get many calls, for example the required test score, so the check is concrete."
+    },
+    {
+      "q": "What if a counsellor says \"I'll check and email you\"?",
+      "a": "That passes the accuracy rule: the criteria reward checking over guessing. The Next step rule then looks for when the caller will hear back."
+    },
+    {
+      "q": "Can parents' calls be scored with the same rules?",
+      "a": "Yes. The caller_role call data records who called, and the General rules apply to any caller. Reports by tag can compare parent calls with applicant calls if you tag them."
+    },
+    {
+      "q": "Our ambassadors call from their own phones at fairs. Can we include those calls?",
+      "a": "Yes, with the Android recorder app, or by uploading recordings. They are scored against the same department's rules."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/university-admissions/call-scoring/",
+    "/industries/university-admissions/crm/",
+    "/industries/education/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-VI/part-668/subpart-F/section-668.71",
+      "title": "34 CFR 668.71 Scope and special definitions - eCFR",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Department Name, Fixed Scoring / Weighted Scoring",
+    "FE locales/en/voiceqa.json rulesEditor.*: New Rule, types All Calls / Incoming / Outgoing, points",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.* (Add Category, What it covers, Only on calls it applies to)",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: One of a list, Text, Yes or no; workflows read it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language (30 languages)",
+    "BRIEF 0: call sources Android recorder, Custom integration, manual upload",
+    "FEAT: Pass / Partial / Fail, N/A, quotes, conclusion, suggestions, sentiment; CRM contact's calls show score",
+    "FE locales/en/voiceqa-reports.json: Progress (Why calls were not), Rules, By tag; voiceqa.json review.* Well done / To improve, nav.myCalls; nav Organization Staff",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts",
+    "FE locales/en/workflows-elements.json triggers: On call evaluated"
+  ],
+  "updated": "2026-12-10"
+}

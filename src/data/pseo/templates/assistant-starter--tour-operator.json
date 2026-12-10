@@ -36,7 +36,7 @@
     },
     {
       "h2": "Which workflow puts the variables to work?",
-      "md": "A first workflow, built in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: this one)\n- → **If / else**: booking_stage is Ready to book\n- → yes: **Create task** \"Call about [tour_interest], [departure_month]\", due in 2 hours, for the sales team, with travellers and solo_traveller in the Notes → **Notify** the sales lead\n- → no: **If / else**: change_type is Cancellation or Name change → **Create task** for reservations, due today\n\nTest it under **Tests** on a real chat: nothing is written by a test. When a booking becomes a deal, a second workflow on **On a record changing** can send a **Send WhatsApp template** message when the departure is confirmed."
+      "md": "A first workflow, built in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: this one)\n- → **If / else**: booking_stage is Ready to book\n- → yes: **Create task** \"Call about [tour_interest], [departure_month]\", due in 2 hours, for the sales team, with travellers and solo_traveller in the Notes → **Notify** the sales lead\n- → no: **If / else**: change_type is Cancellation or Name change → **Create task** for reservations, due today\n\nTest it under **Tests** on a real chat: nothing is written by a test. When a booking becomes a deal, a second workflow on **On a record changing** (Which record: A deal; Which field: stage; Only when it becomes left empty) can check **Deal › Stage › Name is Departure confirmed** in an **If / else** and, under yes, send a **Send WhatsApp template** message."
     }
   ],
   "steps": [
@@ -115,8 +115,9 @@
     "FE locales/en/agents-features.json: What it answers Only what it has learned, Reply to other questions, Suggested questions",
     "FE locales/en/agents.json publish.*: A link (works as a QR code)",
     "FE locales/en/agents-voice.json callSettings.*: Instructions for calls",
-    "FE locales/en/workflows-elements.json: On collected info updated, If / else, Create task, Notify, On a record changing, Send WhatsApp template",
-    "API templates stickyNotes: Tests write nothing; FEAT: replies in the visitor's language"
+    "FE locales/en/workflows-elements.json: On collected info updated, If / else, Create task, Notify, On a record changing (Which field: stage, Only when it becomes left empty), If / else (Deal › Stage › Name), Send WhatsApp template",
+    "API templates stickyNotes: Tests write nothing; FEAT: replies in the visitor's language",
+    "Stage checked by name (Departure confirmed): a stage move is announced with the stage's stored id (API apps/backoffice-api/src/modules/crm/events/record-changed.ts:36-71) and Only when it becomes compares that stored value (API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:701-722), so the box is left empty and the first step is If / else Deal › Stage › Name is <stage>: API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:680-702 (the run's deal as the CRM holds it now), :135-145 (named records: id and name); API prisma/schema.prisma Deal @wf expose Stage; FE locales/en/workflows-elements.json condition.* (If / else)"
   ],
   "updated": "2026-12-10"
 }

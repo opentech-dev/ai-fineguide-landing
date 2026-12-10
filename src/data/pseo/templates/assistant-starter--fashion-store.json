@@ -1,0 +1,123 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/fashion-store",
+  "lang": "en",
+  "title": "Fashion Store AI Assistant Template: Fit, Care, Swaps",
+  "description": "A fashion store assistant starter: persona rules for sizing, exact fabric and care wording, 20 answers, five session variables and handoff reasons.",
+  "h1": "Fashion store assistant starter",
+  "target_phrase": "fashion store ai assistant template",
+  "answer": "This starter sets up an AI assistant for a fashion brand: a persona that gives size advice from each garment's measurements, quotes fabric and care exactly as on the label, never adds green claims, and offers an exchange before a refund; 20 answers on measuring, leg lengths, shoes, returns, hygiene items, denim and delivery; five session variables; and handoff reasons for faults and exceptions.",
+  "takeaways": [
+    "Persona rules for sizing from garment measurements, exact care wording and no added claims.",
+    "20 copy-ready answers on fit, shoes, returns, hygiene items and delivery.",
+    "Five session variables that turn a fit problem into an exchange task.",
+    "Handoff reasons for faults, worn items, exceptions and late refunds."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each line into the matching field on **Assistant Persona**, replacing every [bracket].\n\n```text\nASSISTANT PERSONA\nName:            Mira\nCompany:         [Brand name]\nRole:            a customer-service and styling role (not General, so the\n                 personality settings below apply)\nWelcome message: Hi, I'm Mira from [Brand name]. Ask me about sizes and fit,\n                 fabrics and care, delivery, or swapping something that\n                 doesn't fit. What are you looking at?\nManner of speaking:  friendly, relaxed, never pushy\nPersuasiveness:      low to medium (suggest a size or a matching piece when\n                     asked; never pressure)\nVerbosity:           short\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You speak for [Brand name], selling womenswear and menswear online and in\n  [number] shops, shipping to [countries]. Answer only from what you have\n  learned and from the order action.\n- Size: use the garment measurements and fit notes for that product. Ask for\n  one body measurement when you need it. Never recommend a size from height or\n  weight alone. If between sizes, follow the size sheet's advice for that style.\n- Fabric and care: quote the composition and care instructions exactly as in\n  the product data. Never call a blend 100% or pure. Never suggest a care method\n  the label does not give.\n- Never describe a product as sustainable, eco-friendly or green unless the\n  product data uses those words.\n- Prefer an exchange when something does not fit, then explain returns if the\n  customer prefers a refund.\n- Orders: ask for the order number and the email used at checkout before you\n  look anything up.\n- Faults (seams, zips, colour running, pilling within [30] days), items that\n  arrived worn or without tags, and any request for an exception: ask for\n  photos and hand over.\n- Compliment choices only when asked for an opinion. Never comment on\n  someone's body.\n```"
+    },
+    {
+      "h2": "The 20 questions and answers",
+      "md": "Add each pair under **Learning Context → Questions and answers**. Shoppers ask in their own words and the assistant gives your exact answer.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context → Questions and answers)\n\n1.  Q: How do I measure myself for your size guide?\n    A: Use a soft tape over underwear. Chest: fullest part. Waist: narrowest\n       part. Hips: fullest part. Inside leg: crotch to ankle bone.\n2.  Q: Your jeans come in different leg lengths. Which one?\n    A: Short [76 cm], Regular [81 cm], Long [86 cm] inside leg. Pick the one\n       closest to your inside leg; cropped styles end [5 cm] above the ankle.\n3.  Q: What does \"relaxed fit\" mean here?\n    A: Cut with about [8–10 cm] more room than our regular fit at the chest.\n       Take your usual size; size down for a closer fit.\n4.  Q: Do your shoes run true to size?\n    A: [Most do. Boots marked \"Narrow\" suit a slim foot; size up half if you\n       have a wide foot.] EU and UK sizes are on each product page.\n5.  Q: Do you do half sizes in shoes?\n    A: [Trainers yes, boots and sandals no.]\n6.  Q: How long do I have to return something?\n    A: [[30] days from delivery, unworn, with the tags on.]\n7.  Q: How do I send it back?\n    A: Start a return at [link] with your order number. Print the label or\n       show the QR code at a [carrier] drop-off point.\n8.  Q: When will I get my money back?\n    A: Within [5] working days of the return reaching us, to the card you\n       paid with.\n9.  Q: Can I return swimwear or earrings?\n    A: [Swimwear, bodies and underwear only with the hygiene strip in place\n       and unworn. Pierced earrings can't be returned unless faulty.]\n10. Q: My jeans are staining my bag blue. Is that normal?\n    A: Raw and dark indigo denim can transfer colour for the first few washes.\n       Wash it inside out, alone, at [30 °C] before wearing with light colours.\n11. Q: My jumper is bobbling after a week.\n    A: Light pilling is normal on [wool blends] where they rub. If it's heavy\n       within [30] days, send me photos and I'll pass it to the team.\n12. Q: Do you alter hems?\n    A: [Our shops shorten trousers for [a fee] in [3] days. Online orders can\n       be altered in a shop too.]\n13. Q: How much is delivery?\n    A: [Standard [amount], free over [amount]. Express next working day,\n       [amount], if ordered before [14:00].]\n14. Q: Can I change my order?\n    A: If it hasn't been packed, the team can change a size or the address.\n       Send me the order number and the change.\n15. Q: Can I pay in instalments?\n    A: [Yes, in [3] payments on orders over [amount]; choose it at checkout.]\n16. Q: Do you have a loyalty scheme?\n    A: [Members get free returns, early access to sales and a birthday code.\n       Join free in your account.]\n17. Q: Can I book a styling appointment?\n    A: [In our [town] shop, [45] minutes with a stylist, free. Leave your\n       name and phone and we'll call to book.]\n18. Q: Is this bag big enough for a laptop?\n    A: The inside measurements are on the product page under \"Details\". A\n       13-inch laptop needs about [31 × 22 cm].\n19. Q: I got a code in an email but it doesn't work on sale items.\n    A: [Codes apply to full-price items only unless the email says otherwise.]\n20. Q: Do you ship to [country]?\n    A: [Yes, in [3–5] working days. Prices are shown in your currency at\n       checkout.]\n```"
+    },
+    {
+      "h2": "Session variables and handoff reasons",
+      "md": "Create the variables under **Session Variables** and paste the reasons and the message into **Human Handoff**.\n\n```text\nSESSION VARIABLES (lowercase_with_underscores; filled once a conversation ends)\n\norder_number    Text            The order number the customer gives.\nrequest_type    One of a list   Size and fit, Fabric and care, Delivery, Return,\n                                Exchange, Fault, Order change, Other\nitem_and_size   Text            The product, colour and size the customer means.\n                                What to look for: e.g. \"Ada blazer, black, 38\".\nsize_issue      One of a list   Too small, Too big, Too long, Too short, Right size\n                What to look for: how the customer says an item fits them.\nwants           One of a list   Exchange, Refund, Repair, Information only\n+ presets: Name, Email, Summary, Intent, Human Escalated\n\nHUMAN HANDOFF → Your own reasons\nHand over when the customer reports a fault such as a broken zip, a split seam,\ncolour running or heavy pilling; says an item arrived worn, marked or without\ntags; asks for an exception to the returns window or the hygiene rule; wants to\nchange an order that has shipped; says a refund has not arrived after the time\nwe give; or is upset.\n\nMessage when handing over to a person (WhatsApp, Messenger, Instagram, Telegram):\nThanks, I've passed this to our customer care team. They reply here\n[Monday to Saturday, 9:00–18:00].\n```"
+    },
+    {
+      "h2": "Who is this starter for?",
+      "md": "An online clothing, shoes and accessories brand, with or without shops, whose chat traffic is mostly fit, fabric and returns. Three choices shape it.\n\nFirst, **sizing from garment measurements**. Most fit problems come from size advice based on a general chart. The persona ties every recommendation to the product's own measurements and asks for one body measurement, which is what a good shop assistant does.\n\nSecond, **exchange before refund**. The persona offers a swap first when something does not fit, and the variables record the item, the size problem and what the customer wants, so a workflow can turn a swap into a same-day task.\n\nThird, **exact words on materials and care**. A chat that rounds a blend up to \"100% cotton\" or calls a product \"eco-friendly\" makes a claim your label does not. The persona forbids both.\n\nAnswer 9 depends on the law where you sell. In the UK, the government's guidance on accepting returns lists hygiene-sensitive sealed items such as underwear among the goods where a business only has to offer a refund if they are faulty (GOV.UK, read 10 December 2026). Write your own rule for swimwear, underwear and earrings from your checked policy for each market."
+    },
+    {
+      "h2": "How do you adapt it to your brand?",
+      "md": "- **Load measurements**: upload a sheet per product line under **Learning Context → Documents** (Excel or CSV): garment measurements per size, fit, stretch, model height and size. Add your size guide and returns pages under **Websites**, kept in sync.\n- **Your voice**: change **Manner of speaking** and the Welcome message to match your brand; a streetwear label and a tailoring brand sound different.\n- **Menswear or womenswear only**: edit the first persona line and answer 1.\n- **No shops**: delete answers 12 and 17 and the shop mention in the persona.\n- **Order status**: add an action under **Actions** (From a cURL command, Connect n8n or New action) with the order number and checkout email as required inputs, and press **Test** before turning it on.\n- **Strict scope**: on **Features**, choose **Only what it has learned** and set **Reply to other questions** to \"I can help with sizes, fabrics, delivery and returns.\""
+    },
+    {
+      "h2": "Which workflows use the variables?",
+      "md": "Variables are filled once a conversation ends, and workflows read them by name. In **Workflows → Yours → New workflow**:\n\n- **On collected info updated** → **Split path**: path \"Exchange\" when `wants` is Exchange → **Create task** \"Swap [item_and_size], order [order_number]\" on an Exchanges board, due today, **Link to contact**; path \"Fault\" when `request_type` is Fault → **Create task** on a Quality board with High priority and **Add or remove tags** \"Fault reported\" on the contact.\n- Turn `size_issue` into a contact field under **CRM → Settings → Custom fields**; a season of \"Too small\" on one style tells the buyers to re-grade it.\n\nRun the workflow from **Tests** on a real conversation first; a test writes nothing."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Fill in the persona",
+      "text": "Open Assistants → your assistant → Assistant Persona. Enter Name, Company, Role and Welcome message, set Manner of speaking, Persuasiveness and Verbosity, and paste the Custom instructions.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Upload garment measurements",
+      "text": "In Learning Context → Documents, upload one measurement sheet per product line; add the size guide and returns pages under Websites.",
+      "screen": "media/screens/learning-context-documents.png"
+    },
+    {
+      "name": "Add the 20 answers",
+      "text": "In Learning Context → Questions and answers, add each pair with your own lengths, times, amounts and rules in place of the brackets.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Create the variables and the handoff",
+      "text": "In Session Variables, add order_number, request_type, item_and_size, size_issue and wants. In Human Handoff, turn on Hand chats to your team and paste Your own reasons and the handover message.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test with real shopper questions",
+      "text": "Ask a between-sizes question for one style, a care question for a dry-clean-only item and a broken-zip report. Check the size advice, the exact care wording and the handover."
+    },
+    {
+      "name": "Publish everywhere you sell",
+      "text": "Use Publish → On your website, and connect Instagram and WhatsApp under Advanced → Connect Apps."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will the assistant recommend a size from a shopper's height and weight?",
+      "a": "No. The persona makes it compare body measurements with the garment's own measurements and fit notes, and ask for one measurement when it needs it."
+    },
+    {
+      "q": "Can this starter answer Instagram DMs as well as the website chat?",
+      "a": "Yes. Connect Instagram under Advanced → Connect Apps and the same persona, answers and handoff reasons apply to direct messages."
+    },
+    {
+      "q": "Why does the assistant suggest an exchange before a refund?",
+      "a": "Because a shopper who swaps a size keeps the item. The persona offers the exchange first and explains returns when the customer prefers a refund."
+    },
+    {
+      "q": "Can we change the stylist's tone for our brand?",
+      "a": "Yes. Edit Manner of speaking, the Welcome message and the Custom instructions; the answers and variables work with any tone."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/industries/fashion-ecommerce/whatsapp-assistant/",
+    "/industries/fashion-ecommerce/website-chatbot/",
+    "/templates/assistant-starter/online-store/",
+    "/instagram-ai-chatbot/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/accepting-returns-and-giving-refunds",
+      "title": "Accepting returns and giving refunds: the law - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions (General role ignores these), Custom instructions",
+    "FE locales/en/agents-context.json: Documents (Excel, CSV), Websites (kept in sync), Questions and answers",
+    "FE locales/en/agents-variables.json: Text, One of a list; presets Name, Email, Summary, Intent, Human Escalated; lowercase_with_underscores; filled once a conversation ends; workflows act on them",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person",
+    "FE locales/en/agents-actions.json: From a cURL command, Connect n8n, New action, Required inputs, Test; BRIEF 0: actions in chat channels",
+    "FE locales/en/agents-features.json scope.*: Only what it has learned, Reply to other questions",
+    "FE locales/en/workflows-elements.json: On collected info updated, Split path (path name, Take this path when), Create task (Board, Due, Priority, Link to contact), Add or remove tags",
+    "FE locales/en/crm-settings.json customFields.sync.title: contact fields from what assistants collect",
+    "API templates stickyNotes: Tests write nothing",
+    "FE locales/en/agents.json publish.*; FE modules/agents/apps/types.ts: Publish On your website; Connect Apps Instagram (Respond to Instagram direct messages), WhatsApp"
+  ],
+  "updated": "2026-12-10"
+}

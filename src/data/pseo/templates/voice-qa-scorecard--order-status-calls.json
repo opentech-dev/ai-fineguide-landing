@@ -1,0 +1,119 @@
+{
+  "set": "templates",
+  "slug": "voice-qa-scorecard/order-status-calls",
+  "lang": "en",
+  "title": "Order Status Call Scorecard: Voice QA Template for Retail",
+  "description": "A weighted Voice QA scorecard for where-is-my-order calls: identity check, real look-ups, late and missing parcels, changes before dispatch.",
+  "h1": "Order status call scorecard",
+  "target_phrase": "order status call scorecard",
+  "answer": "This scorecard scores \"where is my order?\" calls out of 100. General rules on every call check that the agent confirms it is the customer before giving details, reads the status from the system instead of guessing, and gives the stage, carrier, date and next step. Late or missing parcels and changes before dispatch have their own rules, scored only on calls they apply to.",
+  "takeaways": [
+    "The identity check and the real look-up carry 15 points each.",
+    "Late or missing parcel rules include the delivered-not-received checks.",
+    "A Caller has an answer outcome counts calls that ended with no answer, by reason.",
+    "Order stage, carrier, days late and repeat calls are picked out of every call."
+  ],
+  "sections": [
+    {
+      "h2": "The order status call scorecard",
+      "md": "Copy it into Voice QA as the steps show. Rule names and pass criteria are written so the AI can judge them from a transcript; the points total 100.\n\n```yaml\ndepartment: Order support\nscoring_type: Weighted Scoring        # rules carry their own points; all rules total 100\nreport_language: English              # change under Processing\n\ncategories:\n  - name: General                     # scored on every call\n    rules:\n      - rule: Checks it is the customer\n        passes: Before giving any order detail, the agent confirms the order number and one more detail on the order (postcode or checkout email)\n        type: Incoming\n        points: 15\n      - rule: Looks it up, does not guess\n        passes: The agent reads the status from the order or carrier system during the call instead of answering from memory or a typical delivery time\n        type: Incoming\n        points: 15\n      - rule: Gives status, carrier and date\n        passes: The caller hears the order's current stage, the carrier, and the expected delivery date or that none is known yet\n        type: Incoming\n        points: 15\n      - rule: Says what happens next\n        passes: The agent ends with the next step and when the caller will hear more, or how to follow the parcel themselves\n        type: Incoming\n        points: 10\n      - rule: Gives a reference\n        passes: The caller gets the order or case reference to quote if they call again\n        type: Incoming\n        points: 5\n\n  - name: Late or missing parcel\n    scored: Only on calls it applies to\n    what_it_covers: The order is later than the date given at checkout, tracking has not moved, or the carrier shows it delivered and the caller does not have it.\n    rules:\n      - rule: Explains the delay honestly\n        passes: The agent says what the system shows about why it is late, or says plainly that the reason is not known\n        type: Incoming\n        points: 10\n      - rule: Runs the delivered-not-received checks\n        passes: For a parcel shown as delivered, the agent asks about neighbours, safe places and the delivery photo or signature before opening a claim\n        type: Incoming\n        points: 10\n      - rule: Offers the choices the policy allows\n        passes: The agent offers the options the store gives for a late or lost order, such as waiting, a replacement, or cancelling with a refund\n        type: Incoming\n        points: 10\n\n  - name: Change before dispatch\n    scored: Only on calls it applies to\n    what_it_covers: The caller wants to change the address, delivery option or items, or cancel, before the order has shipped.\n    rules:\n      - rule: Checks whether it can still change\n        passes: The agent checks the order's stage before promising a change, and says clearly whether the change was made\n        type: Incoming\n        points: 5\n      - rule: Reads back the new details\n        passes: For an address change, the agent reads back the full new address, including the postcode\n        type: Incoming\n        points: 5\n\noutcome:\n  name: Caller has an answer\n  what_to_ask_of_each_call: Did the caller leave knowing where the order is and what happens next?\n  answer: One of a few choices\n  choices: [Status given, Redelivery or change arranged, Claim opened, Cancelled and refund started, No answer given]\n  counts_as_success: [Status given, Redelivery or change arranged, Claim opened, Cancelled and refund started]\n  when_it_is_not_a_success: [System not checked, Carrier not reachable, Caller could not be identified, Passed on without a time]\n\ncall_data:\n  - name: order_stage\n    type: One of a list\n    values: [Not shipped, In transit, Out for delivery, Shown delivered, Returned to sender, Unknown]\n  - name: carrier\n    type: Text\n    what_to_look_for: The delivery company named on the call.\n  - name: days_late\n    type: Number\n    what_to_look_for: Days past the delivery date given at checkout, 0 when not late.\n  - name: repeat_call\n    type: Yes or no\n    what_to_look_for: The caller says they have already called or written about this order.\n\nneeds_attention_tabs:\n  - name: Details before the check\n    list_a_call_when: \"Checks it is the customer\" has under 15 of 15 points\n    # What to do: Team lead listens today; check what was disclosed.\n  - name: Shown delivered, not received\n    list_a_call_when: order_stage is Shown delivered and Caller has an answer is not Claim opened\n    # What to do: Open the carrier claim today and tell the customer.\n  - name: Second call about the same order\n    list_a_call_when: repeat_call is yes\n    # What to do: The order's owner calls back before noon.\n  - name: Low score\n    list_a_call_when: Score of the call under 60 (of 100)\n    # What to do: Review with the agent this week.\n```"
+    },
+    {
+      "h2": "Who is this scorecard for?",
+      "md": "Any retailer or online store whose phone line answers \"where is my order?\": fashion, electronics, furniture, homeware, a marketplace seller's support team, or an outsourced desk answering for several shops. It scores the agent, not the carrier, so a call about a parcel stuck at a depot can still score full points if the agent checked, explained and set a next step.\n\nOrder status calls look easy and are often scored as an afterthought. They are also the calls where two things go wrong most: details are read out to whoever quotes an order number, and agents give a typical delivery time instead of what the system says. The two highest-weighted General rules target exactly those. The categories add rules only when a call is about a late parcel or a change before dispatch; a rule that does not apply is left out of the score, never counted as zero."
+    },
+    {
+      "h2": "Why does \"Offers the choices the policy allows\" matter?",
+      "md": "Because the caller's options on a late order are often set by law as well as by your policy. In the UK, the government's guidance on online and distance selling says goods must be delivered within 30 days unless you have agreed otherwise with the customer (GOV.UK, read 10 December 2026). Other countries set their own rules for late delivery and cancellation. Write the options your checked policy gives for each market into the rule's pass criteria, for example \"offers a new date, or cancellation with a full refund once the order is [x] days late\", so agents are scored against the right promise."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Identity check**: if you sell to businesses, change \"postcode or checkout email\" to the account number and the caller's name on the account.\n- **Rule type**: the rules are **Incoming**. If your team also phones customers about late orders, copy the Late or missing parcel category and set its rules to **Outgoing**.\n- **Weights**: a team whose biggest problem is repeat calls can move 5 points from \"Gives a reference\" to \"Says what happens next\". Keep the total at 100.\n- **Carriers**: the `carrier` call data is free text so it works with any courier; switch it to One of a list with your carriers' names to filter **Reports → By tag** and call data by carrier.\n- **Language**: calls are scored whatever language they were in; set the report language under **Processing** (reports can be written in 30 languages)."
+    },
+    {
+      "h2": "What happens after a call is scored?",
+      "md": "Each call gets a transcript, sentiment, a Pass, Partial or Fail on every rule that applied (N/A where it did not), quotes, a conclusion and suggestions, with the outcome and the four call data values. The **Needs attention** tabs give a team leader the morning list; **Reports → Progress → Why calls were not Caller has an answer** shows whether failures come from agents not checking or from carriers that cannot be reached.\n\nTo act on each delivered-not-received call, build a workflow: **On call evaluated** (In these departments: Order support) → **If / else** `order_stage` is Shown delivered → **Find contact** by the caller's phone → **Create task** \"Carrier claim\", Due today, **Link to contact**. The template **Call summary on the contact** writes a short summary on the caller's contact after each call and makes a callback task when the agent promised a call back on a date."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the department",
+      "text": "Go to Voice QA → Departments → Add Department, name it Order support and choose Weighted Scoring.",
+      "screen": "media/screens/voiceqa-dashboard.png"
+    },
+    {
+      "name": "Add the General rules",
+      "text": "Under Scoring → Rules, open General and add the five rules with their pass criteria, type Incoming and points."
+    },
+    {
+      "name": "Add the two categories",
+      "text": "Use Add Category for Late or missing parcel and Change before dispatch, paste What it covers, choose Only on calls it applies to, then add their rules."
+    },
+    {
+      "name": "Set the outcome and call data",
+      "text": "Under Scoring → Outcome, turn on Count an outcome on each call and enter Caller has an answer with its five choices, four successes and four reasons. Under Call data, add order_stage, carrier, days_late and repeat_call.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Create the Needs attention tabs",
+      "text": "Under Scoring → Needs attention, add the four tabs, their conditions and a What to do line for each, and turn on Only quotes found in the transcript.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    },
+    {
+      "name": "Start scoring",
+      "text": "Under Processing, switch on Score new calls and Transcribe new calls. Connect your phone system through Custom integration or the Android recorder, or upload a week of calls under Calls to calibrate."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does a call lose points when the carrier is at fault?",
+      "a": "No. The rules score what the agent did: the identity check, looking the order up, the status and date, and the next step. A late parcel handled well scores well."
+    },
+    {
+      "q": "How does the AI know the agent checked the system?",
+      "a": "From what was said: phrases such as reading out the tracking events or the stage the order is at, quoted with the rule result. An answer like \"it usually takes three days\" with no look-up fails the rule."
+    },
+    {
+      "q": "Can the same scorecard cover order calls in our chat team?",
+      "a": "This scorecard is for calls. For chat, use the same order rules as handoff reasons and custom instructions on your assistant, so phone and chat give the same answer."
+    },
+    {
+      "q": "What if we don't have a delivered-not-received process?",
+      "a": "Write the steps your team should take into that rule's pass criteria first, or delete the rule and add its 10 points to Offers the choices the policy allows."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/electronics-retail/call-scoring/",
+    "/industries/ecommerce/website-chatbot/",
+    "/templates/voice-qa-scorecard/complaint-handling/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/online-and-distance-selling-for-businesses",
+      "title": "Online and distance selling for businesses - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-calls-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*, rules.addCategory, category.*: General every call; Add Category; What it covers; Only on calls it applies to; never zero",
+    "FE locales/en/voiceqa.json rulesEditor.*: rule type All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-departments.json callData.*: One of a list, Text, Number, Yes or no",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs by score, rule points, outcome; What to do; Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; FEAT: reports in 30 languages",
+    "FEAT: transcript, sentiment, Pass / Partial / Fail, N/A, quotes, conclusion, suggestions",
+    "FE locales/en/voiceqa-reports.json: Progress Why calls were not <outcome>; By tag",
+    "FE locales/en/workflows-elements.json: On call evaluated (In these departments), If / else, Find contact (Look up by Phone), Create task (Due, Link to contact)",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: summary on the contact, callback task on promised date",
+    "BRIEF 0: call sources Android recorder, Custom integration, manual upload under Calls"
+  ],
+  "updated": "2026-12-10"
+}

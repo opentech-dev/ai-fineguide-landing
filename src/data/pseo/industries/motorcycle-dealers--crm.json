@@ -1,0 +1,157 @@
+{
+  "set": "industries",
+  "slug": "motorcycle-dealers/crm",
+  "lang": "en",
+  "title": "CRM for Motorcycle Dealers: Riders, Licences, Seasons",
+  "description": "A CRM for motorcycle dealers: licence category and dates on each rider, learner and A2 upgrade calls, deal types for new, used and storage work.",
+  "h1": "CRM for motorcycle dealers",
+  "target_phrase": "crm for motorcycle dealers",
+  "answer": "A CRM for a motorcycle dealer follows each rider through their licence steps and the riding season: the category and date on the contact, test rides and part-exchange on the deal, and tasks that call learners before their certificate runs out and A2 riders when they can move up. In FineGuide, chats fill these fields, deal types separate new, used, learner and storage work, and workflows create the dated calls.",
+  "takeaways": [
+    "Licence category and licence date on each contact turn into predictable next sales.",
+    "Deal types New bike, Used bike, Learner 125 and Winter storage each ask for their own fields.",
+    "Lost reasons such as Waiting for spring and Licence not passed yet build next season's list.",
+    "A won Learner 125 deal creates a call task 18 months later.",
+    "Seasonal settings on the stale-deals template stop winter chasing."
+  ],
+  "sections": [
+    {
+      "h2": "Why does a motorcycle dealer need a CRM built around the rider, not the bike?",
+      "md": "A car buyer comes back every four or five years. A rider often comes back as their licence grows: a 125 on a learner's certificate, an A2 bike after the test, a full-power bike two years later, plus servicing, winter storage, tyres and kit in between. Each step is a sale the dealer can see coming, if the record says which licence the rider holds and when it changes.\n\nThe questions the team needs answered on any given day show why:\n\n- Which of last spring's 125 buyers are coming up to two years on their learner certificate?\n- Which A2 riders bought from us around two years ago and can now move up?\n- Who test rode the adventure bike in October and said \"after winter\"?\n- Which part-exchange figures did we give that are about to run out?\n- Whose bikes are in winter storage, and who has asked for a service before collection?\n- Which deals did we lose because a finance application was turned down, and could they come back with a bigger deposit?\n\nA CRM answers these only if the licence, the bike and the season sit on the contact and the deal, not in a salesperson's head."
+    },
+    {
+      "h2": "Which licence dates should the CRM track?",
+      "md": "Two dates in the rider's licence journey turn into sales.\n\n**The learner deadline.** In Great Britain, GOV.UK says that after compulsory basic training (CBT), a rider must pass the full moped or motorcycle test within 2 years, or take CBT again or stop riding (GOV.UK, read 10 December 2026). A rider who bought a 125 on L plates is therefore heading for a test, a second CBT or a stop, and the dealer who calls at the right time sells the next bike or the training referral.\n\n**The step from A2 to A.** GOV.UK's category page says a rider can take the test for an unrestricted category A licence at 21 or over after holding an A2 licence for at least 2 years (GOV.UK, read 10 December 2026). A rider who bought an A2 bike from you is the first person to offer a bigger one to when that date comes.\n\nHold both as contact fields in **CRM → Settings → Custom fields**: \"Licence category\" as a **Dropdown** (AM, A1, A2, A, CBT only) and \"Licence date\" as a **Date**, the day the current category or certificate began. Choose **Show on card** for the category, so it shows on the deals board. Other countries run different licence steps; set the fields to match yours, and keep the dates as the rider tells you them."
+    },
+    {
+      "h2": "How do you set up the pipeline, deal types and lost reasons?",
+      "md": "**Pipeline** (**CRM → Deals**): \"Bike sales\" with the stages Enquiry, Test ride booked, Test ride done, Part-exchange valued, Deposit taken, Pre-delivery and accessories, Ready to collect, then Won and Lost. Give each stage a probability so the **Weighted forecast** is honest in February, when many deals are real but will not close until the weather turns. A second pipeline, \"Workshop and storage\", holds winter storage, spring services and tyre jobs.\n\n**Deal types** (**CRM → Settings → Deal types**), each asking for its own fields:\n\n- **New bike**: model, colour, order or stock number, factory accessories\n- **Used bike**: stock number, mileage, MOT expiry, service history\n- **Learner 125**: model, CBT date, training school if referred\n- **Winter storage**: bike, months booked, charger needed, service before collection\n\n**Lost reasons** (**CRM → Settings → Lost reasons**): Bought elsewhere, Part-exchange gap, Finance not approved, Licence not passed yet, Waiting for spring, Waiting for the new model, Insurance too high, Stopped replying. \"Licence not passed yet\" and \"Waiting for spring\" are not dead deals; they are next season's list."
+    },
+    {
+      "h2": "How do chats and calls fill the records?",
+      "md": "When the website chat, WhatsApp, Instagram or Messenger assistant collects a lead, the contact is found or created by email, then by phone, the collected values are written onto it, and the conversation is linked; a follow-up task due in 24 hours is added when the conversation showed interest. Give the assistant **Session Variables** that match the fields above: `licence_category` (One of a list), `bike_of_interest` (Text), `current_bike` (Text: make, model, year, mileage) and `riding_plans` (Several from a list: Commuting, Touring, Off-road, Track days, Learning).\n\nThen, in **CRM → Settings → Custom fields**, press **Sync assistant variables** to create or refresh contact fields from what the assistants collect. A rider who told the WhatsApp assistant \"I've had my A2 since March 2025\" arrives with the category filled in; the salesperson adds the date.\n\nCalls show on the contact's timeline with their Voice QA score. The workflow template **Call summary on the contact** adds a short summary of each transcribed call as a comment, so the next person to phone the rider knows what was promised."
+    },
+    {
+      "h2": "Which workflows turn licence dates and seasons into tasks?",
+      "md": "**Learner check-in.** Build it in **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A deal; Which field: status; Only when it becomes: WON)\n- → **If / else**: the deal type is Learner 125\n- → yes: **Create task** \"Ask how the full test is going; offer the next bike\" (Due: In… 18 months from now; Type of task: Call; Assign to: the deal's owner; Link to contact)\n- → **Add or remove tags**: \"Learner\" on the contact\n\nEighteen months leaves time before the two-year mark. Copy the workflow for A2 bike sales, with the task \"Two years on A2 coming up: invite to a full-power test ride\" due in 22 months.\n\n**Seasonal chasing.** From **Workflows → Templates**, **Stale deals, weekday mornings** finds open deals that have sat in their stage for more than 7 days with no open task and makes a follow-up task for each. In spring, lower the number of days for Test ride done; from November, raise it, so the sales team is not chasing riders who said \"after winter\".\n\n**Collected bikes.** **Deal won** from the same tab creates handover tasks; change them to \"Pre-delivery check\", \"Accessories fitted\" and a \"First service reminder\" call before the first service is due."
+    },
+    {
+      "h2": "Which Voice QA rules fit calls that return a part-exchange figure?",
+      "md": "The call in which the used-bike buyer gives a rider a part-exchange figure often decides the sale. Score those calls in **Voice QA → Departments → the department → Scoring → Rules**, in a category scored **Only on calls it applies to** with \"What it covers\": \"an outgoing call giving a customer a part-exchange value for their motorcycle\". Choose **Weighted Scoring**. Add **Call data** \"Part-exchange accepted\" (Yes or no) and \"Gap reason\" (One of a list: Lower than expected, Outstanding finance, Condition, Mileage, Selling it themselves).\n\nReports then show, under **Reports → Progress**, how often a figure is accepted, and which reason the rejected ones give; a steady \"Lower than expected\" is a pricing question, a steady \"Outstanding finance\" is a process one."
+    },
+    {
+      "h2": "Which numbers should the dealer principal read each week?",
+      "md": "On **CRM → Dashboard**:\n\n- **Open pipeline** and **Weighted forecast**: in winter, the forecast tells you how many spring deliveries to order stock for.\n- **Win rate** and **Avg. days to win**: days to win rises every autumn; compare the same months year on year.\n- **Why deals were lost**: a growing \"Finance not approved\" or \"Insurance too high\" share among young riders says more about your product mix than your sales team.\n- **New deals by source**: website chat, WhatsApp, walk-in, demo day, service customer.\n- **Deals needing attention**: the morning list.\n\nOn **CRM → Tasks**: the learner check-in and A2 upgrade calls due this month, and how many were done."
+    },
+    {
+      "h2": "What does a day in late February look like in the CRM?",
+      "md": "An illustration for a dealer selling two brands, not data from a real business.\n\n- **08:30**: the stale-deals workflow has made 6 tasks; the winter setting kept it from chasing 19 \"Waiting for spring\" deals.\n- **09:00**: four learner check-in tasks come due. One rider has passed their A2 and books a test ride; one has a test date in April and is tagged for a call after it.\n- **11:15**: the WhatsApp assistant created three contacts overnight with `licence_category` and `current_bike` filled in. After **Sync assistant variables** the category shows on each deal card.\n- **14:00**: the used-bike buyer calls a rider with a part-exchange figure; the call is transcribed, scored and summarised on the contact.\n- **17:30**: two winter storage deals move to Ready to collect; the workshop's spring service tasks follow from the Deal won steps."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for calls returning a part-exchange value on a motorcycle (weighted)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the bike's details",
+        "Reads back make, model, year, mileage, MOT and service history before giving a figure",
+        "20"
+      ],
+      [
+        "Explains how the figure was reached",
+        "Names the facts behind it (condition, mileage, market for that model) in plain words",
+        "20"
+      ],
+      [
+        "Gives the figure's expiry",
+        "Says how long the figure stands and what would change it at inspection",
+        "15"
+      ],
+      [
+        "Asks about outstanding finance",
+        "Asks whether finance is owed on the bike and explains that the settlement is handled in the deal",
+        "15"
+      ],
+      [
+        "Links to the next bike",
+        "Connects the figure to the bike the rider wants and offers a test ride or a visit",
+        "20"
+      ],
+      [
+        "Leaves the decision with the rider",
+        "No pressure or invented deadline; agrees when to talk again",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the CRM remind us when a learner rider's two years are nearly up?",
+      "a": "Yes, with a workflow: when a Learner 125 deal is won, a Create task step makes a call task due 18 months later, assigned to the deal's owner and linked to the rider."
+    },
+    {
+      "q": "Where do we keep the rider's licence category?",
+      "a": "In a Dropdown contact field created under CRM → Settings → Custom fields, with Show on card so it appears on the deals board. The assistant can fill it from a session variable."
+    },
+    {
+      "q": "Can winter storage and servicing live in the same CRM as bike sales?",
+      "a": "Yes. Use a second pipeline for workshop and storage, and a Winter storage deal type with its own fields such as charger needed and service before collection."
+    },
+    {
+      "q": "Do test rides show in our calendars?",
+      "a": "Create the test ride as a task with a deadline; tasks with a deadline sync both ways with Google Calendar."
+    },
+    {
+      "q": "How do we see whether winter deals come back in spring?",
+      "a": "Close them with the lost reason Waiting for spring and give each one a call task with a deadline in March. Why deals were lost on the dashboard shows how many there are, and the tasks bring them back on time."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/motorcycle-dealers/whatsapp-assistant/",
+    "/industries/car-dealerships/crm/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/templates/workflow/deal-won/",
+    "/templates/assistant-starter/motorcycle-dealer/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/motorcycle-cbt",
+      "title": "CBT motorcycle and moped training: Who needs to take training - GOV.UK",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.gov.uk/ride-motorcycle-moped/bike-categories-ages-and-licence-requirements",
+      "title": "Riding a motorcycle, moped or motor tricycle: Bike categories, ages and licence requirements - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-dashboard.png",
+    "media/screens/crm-contacts-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm.json labels.customFieldType.*: Text, Long text, Number, Date, URL, Checkbox, Dropdown, Multi-select; BRIEF 4.7 Custom fields Show on card",
+    "FE locales/en/crm-pipelines.json: several pipelines, own stages, Probability %; screen crm-dashboard.png Weighted forecast",
+    "FE locales/en/crm-settings.json dealTypes.hint, typeFields.*: a kind of deal, the fields one asks for, how it counts in reports",
+    "FE locales/en/crm-settings.json lostReasons.description: offered when a deal is closed as lost",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact by email then phone, values written, conversation linked, follow-up task due in 24 hours when interest",
+    "FE locales/en/agents-variables.json: types Text, One of a list, Several from a list",
+    "FE locales/en/crm-settings.json customFields.sync.title/button: Create or refresh contact fields from what your assistants collect; Sync assistant variables",
+    "FEAT: each contact's calls show Voice QA score; timelines with linked chats and calls; two-way Google Calendar sync of tasks with a deadline",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: summary comment on the contact",
+    "API modules/workflow/templates/deal-won.template.ts: triggerConfig entity lead, field status, becomes WON; create_task steps",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.*, If / else, createTask.* (assigneeRef: the deal's owner), Add or remove tags",
+    "FE locales/en/workflows-widgets.json relativeDate.in.units.months: Due In… N months from now; FE workflows/elements/widgets/advanced.tsx",
+    "API modules/workflow/templates/stale-deals-weekday-mornings.template.ts: open deals >7 days in stage, no open task, task per deal",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*; voiceqa-reports.json Progress",
+    "screen crm-dashboard.png: Open pipeline, Weighted forecast, Win rate, Avg. days to win, Why deals were lost, New deals by source, Deals needing attention"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,117 @@
+{
+  "set": "templates",
+  "slug": "workflow/unhappy-caller-callback",
+  "lang": "en",
+  "title": "Unhappy Customer Callback Workflow: Recipe",
+  "description": "A FineGuide workflow recipe: when Voice QA rates a caller's satisfaction 4 of 10 or lower, a critical callback task goes out and the manager is told.",
+  "h1": "Call unhappy customers back the same day",
+  "target_phrase": "unhappy customer callback workflow",
+  "answer": "Build it in Workflows → New workflow. When Voice QA scores a call, the recipe reads the customer's satisfaction, a number from 1 to 10. At 4 or lower, a critical Call task due within four hours goes to your customer service lead with the call's conclusion, the service manager is notified, and a known contact is tagged Unhappy caller. Satisfied callers and calls with no reading pass through untouched.",
+  "takeaways": [
+    "Built from New workflow; not one of the ready-made cards under Templates.",
+    "Satisfaction is read from the conversation on a 1 to 10 scale; 0 means none was read.",
+    "Aimed at the customer, not the agent: coaching is a separate workflow.",
+    "The tag makes repeat unhappiness easy to spot before the next conversation."
+  ],
+  "sections": [
+    {
+      "h2": "Why react to satisfaction call by call?",
+      "md": "A customer who hangs up annoyed rarely calls back to complain. They leave a review, or they leave. The window to change that is short, often the same day. Most teams only learn about the call from a weekly report, when the window has closed.\n\nVoice QA reads every scored call for how satisfied the customer sounded and stores it with the evaluation. This recipe turns a low reading into a callback within hours, handled by someone senior. It fits service desks, utilities and internet providers, clinics and dental practices, insurers and any business where one bad call can mean a lost account."
+    },
+    {
+      "h2": "The recipe",
+      "md": "The department, the threshold and the people are examples; the labels are the builder's.\n\n```text\nRecipe: call an unhappy customer back the same day\nBuild it from: Workflows → New workflow   (a recipe you put together; not on the Templates tab)\n\nWHEN  On call evaluated\n      In these departments: Customer service   (none = every department)\n\n1. If / else  \"Did the caller sound unhappy?\"\n     If these rules are met   Match: all rules\n       Evaluation › Satisfaction   is greater than   0\n       Evaluation › Satisfaction   is at most        4\n   ├─ Yes\n   │    Create task  \"Call them back today\"\n   │      Task:   Call {{contact.name ?? the caller}} back (satisfaction {{evaluation.satisfaction}} of 10)\n   │      Notes:  {{evaluation.conclusion}}\n   │              Call on {{call.recordedAt}} with {{call.agent.name}}, number {{call.phone}}.\n   │      Assign to: your customer service lead\n   │      Due:    Before or after…  4 hours after now\n   │      Type of task: Call        Priority: Critical\n   │\n   │    Notify  \"Tell the service manager\"\n   │      Tell:          your service manager\n   │      Subject:       Unhappy caller: {{contact.name ?? a caller}}\n   │      What it says:  Satisfaction {{evaluation.satisfaction}} of 10 on a call\n   │                     with {{call.agent.name}}. A callback is due within 4 hours.\n   │      Links to:      A task    That record's id: Call them back today › Task\n   │\n   │    If / else  \"Do we know them?\"\n   │      Contact › Contact ID   is not empty\n   │      ├─ Yes → Add or remove tags   Add tags: Unhappy caller   On: The contact\n   │      └─ No  → nothing\n   └─ No → nothing\n```"
+    },
+    {
+      "h2": "Why two rules on one number?",
+      "md": "**Evaluation › Satisfaction** is the customer's satisfaction as the evaluation read it, from 1 to 10. When the call gave no basis for a reading, it is stored as 0. A single rule, *at most 4*, would therefore also catch every call where nothing was read, and your lead would be calling people who were never unhappy. **Is greater than 0** removes those, and **is at most 4** keeps the genuinely low ones. Move the threshold to 5 or 3 after a week of runs, once you see how many tasks a day it produces.\n\n**On call evaluated** fires once a call has been scored against your rules, once per call. It runs only in departments where calls are scored automatically and there are rules to score against; both are department settings."
+    },
+    {
+      "h2": "What the team gets, and in what order",
+      "md": "First the **Call** task, priority **Critical**, due four hours after the call was scored. Its title shows the score, *Call Maria Lopez back (satisfaction 2 of 10)*, and its notes hold the evaluation's conclusion, who took the call, when, and the number, so the lead can ring without opening Voice QA. Then **Notify** puts the same news in the service manager's bell and inbox, and pressing it opens the task. Last, for a caller who is a contact, the tag *Unhappy caller* goes on their record, so whoever speaks to them next sees it at the top of the contact.\n\nThe tag step sits behind its own If / else because a tag needs a contact to sit on; an uploaded recording with no client still gets the task."
+    },
+    {
+      "h2": "Testing it with past calls",
+      "md": "Go to **Tests** and pick a scored call from the department. Press **Change values**, set *Satisfaction* to 3, then **Run test**: the result shows the task with its due time and priority, the notification text, and the tag, and creates none of them. Set it to 0 and to 8 and confirm both end at the first If / else. Save the low case with **Save test**, then **Publish** and set the status to **Active**."
+    },
+    {
+      "h2": "Adjusting it",
+      "md": "- **Keep the reason on the record.** Add **Add a comment** on the contact quoting {{evaluation.conclusion}}, so the cause stays on the timeline after the task is closed.\n- **Clear the tag after a good call.** In a workflow on successful calls, add **Add or remove tags** with *Remove tags: Unhappy caller*, so the label goes once the customer is happy again.\n- **Key accounts first.** Add a rule on **Contact › Tags** containing *Key account* to a second copy of the recipe with a one-hour due time."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Check the department scores calls",
+      "text": "In Voice QA → Departments → your department → Scoring → Processing, make sure Score new calls is on and the department has rules.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    },
+    {
+      "name": "Create the workflow",
+      "text": "In Workflows press New workflow, choose On call evaluated and pick the department under In these departments.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Add the satisfaction rules",
+      "text": "Add If / else with two rules on Evaluation › Satisfaction: is greater than 0, and is at most 4.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Add task, notification and tag",
+      "text": "Under Yes add Create task (Call, Critical, 4 hours after now), Notify linked to that task, and an If / else on Contact ID with Add or remove tags under its Yes lane.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Test and activate",
+      "text": "Run tests with satisfaction values 3, 0 and 8, then press Publish and set the status to Active."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How does Voice QA judge satisfaction?",
+      "a": "It is read from the conversation when the call is scored and stored with the evaluation on a 1 to 10 scale, next to the score out of 100 and the tone. Voice QA reports use the same reading."
+    },
+    {
+      "q": "Is this the same as the coaching workflow?",
+      "a": "No. Coaching after a low-scoring call looks at how the agent did against your rules. This recipe looks at how the customer felt, and its task is a call to the customer."
+    },
+    {
+      "q": "Can the callback go to the agent who took the call?",
+      "a": "Voice QA agents are the people on your calls, not necessarily users of the CRM, so pick a teammate under Assign to. Many teams send these callbacks to a senior person on purpose."
+    },
+    {
+      "q": "Will a customer who called three times get three tasks?",
+      "a": "Each scored call is its own run, so three unhappy calls make three tasks. The tag on the contact shows the pattern at a glance."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/call-center/",
+    "/blog/call-center-qa-checklist/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/templates/workflow/unsuccessful-call-follow-up/",
+    "/help-desk/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/workflow-step-settings.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:249-291 (Evaluation: score, satisfaction Number, sentiment \"Tone\", conclusion), :739-751 (On call evaluated)",
+    "API apps/backoffice-api/src/modules/workflow/workflow-run-data.service.ts:305-377 (evaluation satisfaction and sentiment read from VoiceQaEvaluation); API prisma/schema.prisma VoiceQaEvaluation satisfaction Int default 0, enum SentimentType POSITIVE / NEGATIVE / NEUTRAL",
+    "API apps/backoffice-api/src/modules/voice-qa/reports/report-figures.ts:68 (satisfaction 1 to 10; stored as 0 when none was read); voice-qa-reports.service.ts:291 (reports read it)",
+    "API apps/backoffice-api/src/modules/workflow/schema/operators.ts:90 (number: is greater than, is at most), :89 (text: is)",
+    "FE locales/en/workflows-help.json manual.triggers.voiceCallEvaluated.* (once per call; only where calls are scored automatically and there are rules); FE locales/en/voiceqa-departments.json processing.* (Score new calls)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/create-task.handler.ts:147-148 (priority P0 Critical); FE createTask.priority.p0; API apps/backoffice-api/src/modules/workflow/schema/relative-date.ts:81-97 (hours after now); record-type-keys.ts:32-39 (Call)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/notify.handler.ts; API apps/backoffice-api/src/modules/workflow/engine/handlers/add-tags.handler.ts:32-52 (needs a contact)",
+    "API apps/backoffice-api/src/modules/workflow/workflow-run-data.service.ts:231-252 (call agent read from the Voice QA agent record, not a CRM user); API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:233-246 (Call fields phone, agent)",
+    "Contact tags in rules: API prisma/schema.prisma Contact @wf expose Tags; API apps/backoffice-api/src/modules/workflow/templates/route-new-email.template.ts:72 (a tags list_contains rule)",
+    "Recipe built by hand from Workflows → New workflow; not one of the 12 templates in API apps/backoffice-api/src/modules/workflow/templates/index.ts (origin/main efc8eee2f)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json list.header.newWorkflow (New workflow), list.tabs (Yours / Templates); FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.palette.title (Add a step), canvas.insert.add, builder.publish.*; FE locales/en/workflows-builder-tools.json status.* (Draft / Active / Paused), more.settings (Description, time zone, steps per run)",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs on a real record, writes nothing, Change values, Save test, nothing sent or notified); API apps/backoffice-api/src/modules/workflow/engine/context.ts:266 (a test run does not wait), :718 (a test run lists an HTTP request and sends nothing)",
+    "FE locales/en/workflows-help.json sections.values.body.* (values inserted as {{ref}}, fallback {{ref ?? text}}, records followed three deep); API apps/backoffice-api/src/modules/workflow/engine/template.ts:5 ({{ref ?? fallback}})"
+  ],
+  "updated": "2026-12-10"
+}

@@ -41,7 +41,7 @@
     },
     {
       "h2": "Which workflow gets payment-difficulty callbacks to the right people?",
-      "md": "Callback tasks land on your default CRM board. Payment-difficulty and extra-support requests should not wait behind meter readings. In **Workflows → Yours → New workflow**:\n\n- Trigger **On a record changing** (Which record: task; **Fire when the record is created**).\n- **If / else**: the task notes mention not being able to pay, being behind, debt, a prepayment meter that has run out, a health condition or a bereavement.\n- Yes: **Create task** on your payment support board with **Priority** high, **Due** today, **Assign to** the payment support lead, linked to the contact; then **Notify** the lead.\n- No: the task stays on the default board for the billing team.\n\nTry it in **Tests** on a real task; nothing is written by a test. The template **Call summary on the contact** is a useful second workflow: after each transcribed agent call it writes a short summary on the customer's contact, so the next person sees what was agreed."
+      "md": "Callback tasks land on your default CRM board, titled \"Callback request\" with the caller's name and number and the request in the Description. Payment-difficulty and extra-support requests should not wait behind meter readings, so a scheduled workflow lifts them out. In **Workflows → Yours → New workflow**:\n\n- **On a schedule**: Times 08:00, 10:00, 12:00, 14:00 and 16:00; Days Monday to Saturday.\n- → **Find records**: Find **Tasks**; Where **Title** contains \"Callback request\", **Description** contains \"pay\", **Status** is your first column (for example Todo).\n- → **For each** matching task → **Notify** the payment support lead: Subject `{{item.title}}`, What it says `{{item.description}}`, Links to **A task** (the current item's Task ID).\n\nMake copies for \"debt\", \"prepayment\", \"medical\" and \"bereavement\", since every rule in one Find records step must hold. To make those words reliable, add one line to **Instructions for calls**: \"When a caller cannot pay, is behind, has a prepayment meter that has run out, mentions a medical need or a bereavement, put the matching word (pay, debt, prepayment, medical, bereavement) in the callback request.\". The lead is reminded at each time until the task moves to In Progress; meter readings and other requests stay on the default board for the billing team.\n\nTry it in **Tests** first; a test notifies nobody. The template **Call summary on the contact** is a useful second workflow: after each transcribed agent call it writes a short summary on the customer's contact, so the next person sees what was agreed."
     },
     {
       "h2": "Which numbers show the receptionist is working?",
@@ -108,7 +108,7 @@
     },
     {
       "q": "What happens when someone says they cannot pay?",
-      "a": "Your instructions for calls list payment difficulty as a reason to transfer. During team hours the call goes to your team number; outside them it becomes a callback task that a workflow can move to your payment support board."
+      "a": "Your instructions for calls list payment difficulty as a reason to transfer. During team hours the call goes to your team number; outside them it becomes a callback task, and a scheduled workflow puts it in front of your payment support lead several times a day until someone picks it up."
     },
     {
       "q": "Does it work for water companies as well as energy suppliers?",
@@ -157,9 +157,11 @@
     "FE locales/en/agents-voice.json answering.*: Always / On a schedule; Play a message, then take a callback request",
     "CLIN: API modules/voice/voice.service.ts createCallbackTask: callback task on default CRM board with phone, name, request",
     "FE locales/en/voiceqa-departments.json rules.*, callData.*, attention.*: Weighted, call data Text / Yes or no, Needs attention tabs",
-    "FE locales/en/workflows-elements.json: On a record changing (task, Fire when the record is created), If / else, Create task (Board, Priority, Due, Assign to, Link to contact), Notify",
     "API modules/workflow/templates/call-summary-on-contact.template.ts; API templates stickyNotes: Tests write nothing",
-    "FEAT: Analytics intents, sentiment; FE locales/en/voiceqa-reports.json progress.*, Rules"
+    "FEAT: Analytics intents, sentiment; FE locales/en/voiceqa-reports.json progress.*, Rules",
+    "API apps/backoffice-api/src/modules/voice/voice.service.ts:1831-1880 createCallbackTask: title 'Callback request: <name> (<phone>)', Description with Phone, Name and the caller's request, default board, first column",
+    "FE locales/en/workflows-elements.json triggers.schedule.* (Times, Days), findMany.* (Find: Tasks, Where), forEach.* (List to loop over, Call each item), notify.* (Tell, Subject, What it says, Links to: A task, That record's id); FE workflows-help.json manual.triggers.schedule.* (workflow time zone; a slot missed by more than five minutes is skipped), sections.testing.body.* (a test notifies nobody)",
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:645-647 (a scheduled run starts with nothing but the organization); prisma/schema.prisma model Task (@wf expose Title, Description, Status); workflow-crm.service.ts:1333-1337, :1410-1420 (Status by column name), :1553-1595 (text contains, case-insensitive); engine/context.ts CrmListFilter (rules AND-combined); workflow-engine.service.ts:998-1020 (loop item is the task); engine/handlers/notify.handler.ts:1-23"
   ],
   "updated": "2026-12-10"
 }

@@ -1,0 +1,160 @@
+{
+  "set": "industries",
+  "slug": "hostels/website-chatbot",
+  "title": "Website Chatbot for Hostels: Dorms, Lockers, Late Check-In",
+  "description": "A website chatbot for hostels answers dorm, locker, linen, age-limit and late check-in questions in the guest's language and routes groups to staff.",
+  "h1": "Website chatbot for hostels",
+  "target_phrase": "website chatbot for hostels",
+  "answer": "A hostel's website chatbot answers travellers from your house rules, in their own language: mixed or female-only dorms, private rooms, lockers and padlocks, linen and towels, age limits, late check-in, luggage storage and city tax. It checks free beds through an assistant action, records who is travelling, and sends groups, under-18s, refunds and safety worries to reception.",
+  "takeaways": [
+    "Dorm types, lockers, linen, age limits and late check-in are answered from the house rules.",
+    "Session variables record bed type, guests, under-18s, arrival time and party type.",
+    "Free beds are checked in your booking system through an assistant action during the chat.",
+    "Group enquiries become a task for the groups coordinator, and their calls are scored in Voice QA.",
+    "A QR code in the dorms brings staying guests into the same chat."
+  ],
+  "sections": [
+    {
+      "h2": "What do travellers ask a hostel's web chat before they book?",
+      "md": "Hostel guests compare beds, not rooms. Before they pay they want to know who they will share with, where their things will be and whether they can get in at 2 a.m. A city hostel's web chat sees questions like these every day:\n\n- \"Is the 8-bed dorm mixed? Do you have a female-only dorm?\"\n- \"Do the bunks have curtains and their own plug and reading light?\"\n- \"Are lockers in the room? Do I need my own padlock?\"\n- \"Is bed linen included, or do I pay for a towel?\"\n- \"Is there an age limit? I'm 41 and travelling alone.\"\n- \"Can my 16-year-old son stay in a dorm with me?\"\n- \"My flight lands at 1:30. Is reception open, or is there a key box?\"\n- \"Can I leave my backpack after check-out?\"\n- \"Is breakfast included, and is there a kitchen I can cook in?\"\n- \"Is the city tax in the price or paid at the desk?\"\n- \"We're a school group of 24 plus 3 teachers. Can we have whole rooms?\"\n- \"Do you have a private room with its own bathroom for two?\"\n\nNearly every one of these has a fixed answer in your house rules. The chat gives it at once, in the traveller's language, while the person on reception is checking in a queue."
+    },
+    {
+      "h2": "Which answers come from the chat, and which go to reception?",
+      "md": "**The chat answers from the house rules.** Upload the house rules, room descriptions and the price list under **Learning Context → Documents**, and add your website under **Websites**, crawled with its sub-pages and kept in sync. On the **Features** page, set **What it answers** to **Only what it has learned**, with a **Reply to other questions** such as \"I can help with beds, rooms, check-in and house rules at [hostel name]. For anything else, leave your email and reception will reply.\"\n\n**Reception handles what is about one person or one group.** In **Human Handoff**, turn on **Hand chats to your team** and add **Your own reasons**:\n\n> Hand over when someone asks to book more than [10] beds or a whole room for a group, when anyone under 18 wants to stay without a parent or group leader, when a guest asks for a refund or disputes a charge, needs an accessible room or bathroom, reports theft, harassment or feeling unsafe in a dorm, asks about lost property, or wants to stay longer than [14] nights.\n\nThe traveller sees \"Connecting you to an operator…\", the assistant stops, and the chat waits in **Messages** for reception. A guest who reports feeling unsafe should never wait behind a question about towels: put that reason first, and give the night manager's number in the Custom instructions for anything urgent."
+    },
+    {
+      "h2": "Why does the chat tell guests to bring their passport?",
+      "md": "Because check-in needs it in many countries, and a guest who learns that at the desk at 2 a.m. is a bad start. In the United Kingdom, the Immigration (Hotel Records) Order 1972 applies to any hotel or other premises where lodging or sleeping accommodation is provided for reward. Every person aged 16 or over who stays must, on arriving, tell the keeper their full name and nationality; a guest the Order calls an \"alien\" must also give the number and place of issue of their passport or other identity document, and their next destination on or before leaving. The keeper must keep a written record for at least 12 months (legislation.gov.uk, The Immigration (Hotel Records) Order 1972, articles 3 to 5, read 10 December 2026).\n\nAdd a pair \"What do I need to bring to check in?\" with the documents your hostel asks for, and tell the assistant in its Custom instructions never to ask for passport numbers in the chat: that is done at the desk. Rules differ by country, so check the registration rules where your hostel is."
+    },
+    {
+      "h2": "How does the chat find the right bed for each traveller?",
+      "md": "Create these on the **Session Variables** page; they are filled once the conversation ends:\n\n| Name | Type | What to look for |\n|---|---|---|\n| bed_type | One of a list | Mixed dorm, Female dorm, Private room, Not sure |\n| guests | Number | How many people will stay |\n| under_18 | Yes or no | Anyone in the party is under 18 |\n| arrival_time | Text | When they expect to arrive on the first night |\n| party_type | One of a list | Solo, Couple, Friends, School group, Sports or club group |\n\nAdd the presets **Name**, **Email** and **Summary**. With your booking system or channel manager connected as an assistant action under **Actions** (from a cURL command, through n8n, or as a new action), the assistant checks free beds by type for the dates in the chat and gives the booking link; keep the key as `{{secrets.booking_key}}` and run **Test** first. Without an action, it answers from your room descriptions and sends the traveller to the booking page."
+    },
+    {
+      "h2": "Which Features settings suit a hostel website?",
+      "md": "- **Suggested questions**: \"Female-only dorms?\", \"Late check-in\", \"Lockers and linen\", \"Group bookings\".\n- **Lead collection**: on, with **When it asks** set to **When the visitor shows interest**. Solo travellers rarely leave details; group leaders do, and they are the leads worth having.\n- **Visitors can send**: **Files**, so a group leader can send a rooming list.\n- **Calls and contact requests**: a teacher or coach can ask for a call; the request opens in the **Inbox** and is emailed to the groups address you enter under **Also send to**.\n- **Chat hours**: **Always**. Travellers book from other time zones.\n- **NPS Survey**: on, with feedback categories such as Booking, Check-in, Dorms.\n\nUnder **Publish**, add the chat **On your website** and print **A link** as a QR code on the common-room wall and in each dorm, so guests already staying can ask about the walking tour or the laundry without queuing. The chat interface is available in 24 languages and the assistant replies in the language the traveller writes in."
+    },
+    {
+      "h2": "Which questions and answers should a hostel load for the web chat?",
+      "md": "Add these under **Learning Context → Questions and answers** and replace the [brackets]. The persona and 20 more pairs are in the [hostel assistant starter](/templates/assistant-starter/hostel/).\n\n1. **Q:** Is there a female-only dorm? **A:** Yes, [our 6-bed and 4-bed female dorms]. All other dorms are mixed. Choose \"Female dorm\" when you book.\n2. **Q:** Are there lockers? **A:** Every bed has [a large locker under the bunk]. Bring a padlock or buy one at reception for [amount].\n3. **Q:** Is bed linen included? **A:** Linen is included and the bed is made when you arrive. Towels can be rented at reception.\n4. **Q:** Is there an age limit? **A:** [Guests aged 18 and over can stay in dorms. Under-18s stay in a private room with a parent or as part of a booked group.] There is no upper age limit.\n5. **Q:** What if I arrive after reception closes? **A:** [Reception is open 24 hours.] / [Tell us your arrival time; you'll get a self check-in code by email on the day.]\n6. **Q:** Can I store my bag after check-out? **A:** Yes, in the luggage room until [22:00] on the day you leave, [free].\n7. **Q:** Is the city tax included? **A:** [The city tax of [amount] per person per night is paid at check-in and is not in the online price.]\n8. **Q:** Can we book a whole dorm for our group? **A:** Yes, for groups of [6] or more. Tell me the dates and how many people, and our groups team will send an offer."
+    },
+    {
+      "h2": "Which workflow turns a group enquiry into a booking?",
+      "md": "Groups are a hostel's steadiest income, and they need a quick, human offer. Build it under **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: the website assistant). It runs once per conversation.\n- → **If / else**: `party_type` is School group or Sports or club group.\n- → yes: **Create task** (Task: \"Send a group offer\"; Notes: guests, dates, under-18s, arrival time and the Summary; Assign to: the groups coordinator; Due: today; Link to contact) → **Add or remove tags**: add \"Group lead\" → **Notify** the coordinator.\n- → no: nothing; individual travellers book online.\n\nFor every new contact the chat creates with a phone number, the ready template **Follow up a new contact** (Workflows → Templates → Turn it on) also opens a follow-up task for the contact's owner, due tomorrow. Test either one from **Tests**: nothing is written."
+    },
+    {
+      "h2": "How should calls with group leaders be scored?",
+      "md": "The groups coordinator usually rings the teacher or coach after the offer goes out. If those calls are recorded, score them in **Voice QA → Departments → the department → Scoring → Rules**, in a category \"Group booking calls\", **Only on calls it applies to**, with \"What it covers\": \"a call with a teacher, coach or organiser about booking beds or rooms for a group\", and **Weighted Scoring** (rules in the table).\n\nSet an **Outcome** \"Group confirmed\" (Yes or No) with reasons under **When it is not a success**: Dates full, Price, Room mix not possible, Supervision rules, Chose another hostel. **Reports** then shows \"Why calls were not Group confirmed\"."
+    },
+    {
+      "h2": "Which numbers show the chat is filling beds?",
+      "md": "- **Chat opens and first messages**: the assistant's **Analytics** page shows how often the chat was opened and how often a first message was sent.\n- **What travellers ask**: intents on **Analytics**. If \"late check-in\" leads, put the arrival steps in the booking confirmation.\n- **Group leads**: contacts tagged \"Group lead\" and open tasks in **CRM → Tasks**; deals by source on the **CRM → Dashboard** once the coordinator creates a deal per group.\n- **Group calls that confirm**: \"Group confirmed\" in **Voice QA → Reports → Progress**.\n- **Satisfaction**: the NPS survey results and Analytics satisfaction."
+    },
+    {
+      "h2": "What does a July Thursday look like? An example",
+      "md": "An illustration for a 180-bed city hostel, not measured data:\n\n- **07:00-12:00**: 46 chats, in nine languages. Most are about lockers, linen, luggage storage and late check-in, answered from the house rules.\n- **10:20**: a traveller asks whether her 17-year-old brother can share their dorm. That matches a handoff reason; reception replies in Messages with the hostel's under-18 rule and offers a private room.\n- **14:05**: a basketball coach asks for 18 beds in October. The workflow tags the contact \"Group lead\" and gives the coordinator a task due today.\n- **16:30**: the coordinator calls the coach, offers three 6-bed dorms with breakfast, and the call is scored against the group rules.\n- **23:50**: a guest writes from the airport that her flight is delayed to 3:00. The assistant gives the self check-in steps from the late-arrival pair."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for group booking calls with teachers, coaches and organisers (scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the group",
+        "Checks the number of guests, ages, adults in charge and the dates",
+        "15"
+      ],
+      [
+        "Proposes a room plan",
+        "Offers specific dorms or rooms for the group and says whether they are for the group only",
+        "20"
+      ],
+      [
+        "Explains supervision rules",
+        "States the hostel rules for under-18s and the adult-to-young-person arrangement the hostel asks for",
+        "20"
+      ],
+      [
+        "States what the price includes",
+        "Says whether linen, breakfast, city tax and luggage storage are included, from the offer",
+        "15"
+      ],
+      [
+        "Explains deposit and changes",
+        "States the deposit, when final numbers are due and what happens if numbers drop",
+        "15"
+      ],
+      [
+        "Agrees the next step",
+        "Says when the written offer or contract will arrive and by when the group must confirm",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chat say which dorms are free tonight?",
+      "a": "Yes, when your booking system or channel manager is connected as an assistant action. It checks free beds by type for the dates during the chat and gives the booking link."
+    },
+    {
+      "q": "Will it ask guests for their passport number?",
+      "a": "No. Write in the Custom instructions that documents are checked at the desk; the chat only tells guests what to bring."
+    },
+    {
+      "q": "Can we answer group leaders differently from solo travellers?",
+      "a": "Yes. The party_type variable records who is writing, a workflow gives group enquiries to the coordinator, and Calls and contact requests let a teacher ask for a phone call."
+    },
+    {
+      "q": "Does it work for guests who are already staying?",
+      "a": "Yes. Print the chat's link as a QR code in the common room and dorms; guests then ask about tours, laundry or the kitchen from their bunk."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/hotels-travel/",
+    "/templates/assistant-starter/hostel/",
+    "/industries/hostels/whatsapp-assistant/",
+    "/templates/workflow/new-contact-follow-up/",
+    "/blog/add-ai-chatbot-to-your-website/",
+    "/blog/ai-customer-service-for-hotels-and-travel/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.legislation.gov.uk/uksi/1972/1689/article/4/made",
+      "title": "The Immigration (Hotel Records) Order 1972, article 4 - legislation.gov.uk",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/1972/1689/article/5/made",
+      "title": "The Immigration (Hotel Records) Order 1972, article 5 - legislation.gov.uk",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-websites.png",
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-analytics.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Documents (PDF, Word, Excel, CSV...), Websites (crawled with sub-pages, kept in sync), Questions and answers (exact answers in their own words; Add a question), Web search",
+    "FE locales/en/agents-features.json: Suggested questions; What it answers (Anything / Only what it has learned, Reply to other questions); Lead collection (Collect leads, When it asks, Fields a lead needs); Images / Files; Calls and contact requests (Inbox + email, Also send to); Chat hours (Always / Only during set hours, Message outside working hours on WhatsApp, Messenger, Instagram, Telegram); NPS Survey",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, The visitor asks for a person (Always), Your own reasons (checked against each message), Message when handing over to a person (sent once on WhatsApp, Messenger, Instagram, Telegram), Connecting you to an operator, waits in Messages, back after 20 minutes by default, Answer outside business hours",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; types Text, Number, Yes or no, One of a list, Several from a list; presets Name, Phone, Email, Summary; lowercase_with_underscores",
+    "FE modules/agents/actions/ActionsPage.tsx: From a cURL command / Connect n8n / New action; secrets {{secrets.name}}; Test (chat channels only, BRIEF section 0)",
+    "FE locales/en/agents.json publish.*: On your website, A link (works as a QR code), Inside a page (width/height)",
+    "FEAT: chat widget interface in 24 languages; replies in the visitor's language",
+    "FE locales/en/agents-features.json requests.contactHint: Calls and contact requests open in the Inbox and are emailed to the team",
+    "FE locales/en/workflows-elements.json + FE modules/workflows/elements/defs/triggers.ts: triggers On collected info updated, On a schedule, On chat resolved, On contact created from chat; steps If / else, For each, Wait, Find records, Create task (Task, Notes, Assign to, Due, Type of task, Link to contact), Add or remove tags, Notify, Update the thread, Send WhatsApp template, Send email; Tests run without writing; Runs tab",
+    "API apps/backoffice-api/src/modules/workflow/templates/new-contact-follow-up.template.ts: on contact created, has a phone, follow-up task for owner due tomorrow; ready to turn on",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*: General on every call; custom category Only on calls it applies to (What it covers); Weighted Scoring; outcome.* Yes or No / One of a few choices, Counts as a success, When it is not a success; voiceqa-reports.json Why calls were not <outcome>",
+    "FEAT: assistant Analytics sessions analysed, average score, satisfaction, sentiment, intents, needs-improvement; screen assistant-analytics.png",
+    "screen crm-dashboard.png: Won revenue, Open pipeline, New deals by source, Why deals were lost; FE locales/en/crm.json nav.* Tasks, Deals",
+    "FE locales/en/agents-analytics.json launcher.*: Chat opened, First message"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

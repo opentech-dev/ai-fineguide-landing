@@ -1,0 +1,164 @@
+{
+  "set": "industries",
+  "slug": "fintech-support/call-scoring",
+  "lang": "en",
+  "title": "Call Scoring for Fintech Support: Scam and Access Calls",
+  "description": "How payments, transfer and card apps score their phone support: scam reports, account takeovers, locked logins and instalment trouble, with Voice QA.",
+  "h1": "Call scoring for fintech support teams",
+  "target_phrase": "call scoring for fintech support",
+  "answer": "Call scoring for a fintech support team means every recorded call on the escalation line, the fraud desk and the payment support team is transcribed and scored against your written rules: scam reports taken in full with a case reference, account changes only after your recovery checks, no investment advice, a clear next step. Voice QA scores each team as its own department and lists the calls to review today.",
+  "takeaways": [
+    "A fintech phone line is mostly escalations: scams, takeovers, locked accounts, stuck money. Score those, not small talk.",
+    "Put the fraud desk in its own department, with rules that check the scam story was captured and a case reference given.",
+    "A rule against changing an email or phone number without your recovery checks protects customers from account takeover by phone.",
+    "Call data such as scam_type and amount_lost lets a workflow open a case the moment a call is scored.",
+    "Reports → Compare by tag shows whether calls from app users, card holders or merchants score differently."
+  ],
+  "sections": [
+    {
+      "h2": "Which calls reach a fintech company's phone line?",
+      "md": "Most payment apps, e-money accounts, card programmes and buy now pay later providers serve customers in the app first. The phone line gets what chat could not settle, and the calls are heavier for it:\n\n- \"I paid a builder 2,000 by bank transfer and now his number is dead.\"\n- \"Someone called pretending to be you and told me to move my money to a safe account. I did it.\"\n- \"I can't log in. I got a new phone and the code goes to my old number.\"\n- \"There are three card payments in another country and my card is in my hand.\"\n- \"You closed my account and won't tell me why. Where's my money?\"\n- \"My transfer to Kenya left four days ago and never arrived.\"\n- \"I can't pay this month's instalment. Will you charge me a fee?\"\n- \"I need to change the email on my account. I don't have access to the old one.\"\n- \"Is it safe to keep my savings in crypto with you?\"\n- \"I run a shop and my payouts have stopped since Friday.\"\n\nEach of these involves money that may be lost, a customer who is upset or frightened, and a caller whose identity matters. A supervisor who listens to a handful a week cannot tell whether agents handle the scam calls consistently. Scoring every call can."
+    },
+    {
+      "h2": "How do you split fintech calls into Voice QA departments?",
+      "md": "In **Voice QA → Departments → Add Department**, create one department per team and pick **Weighted Scoring**, so the rules that protect money count for more than a polite close:\n\n1. **Escalations**: login and access problems, stuck transfers, restricted accounts, payouts.\n2. **Fraud and scams**: unauthorised payments, scams the customer was tricked into, account takeovers.\n3. **Payment support**: customers struggling with an instalment plan or a negative balance.\n\nInside each department, **Scoring → Rules** holds rules in categories. **General** is scored on every call. A custom category set to **Only on calls it applies to** is judged against its \"What it covers\" text: an \"Account changes\" category in Escalations applies only when the caller asks to change an email, phone number or device, and is left out of the score on every other call, never counted as zero.\n\nUnder **Processing**, switch on **Score new calls** and **Transcribe new calls** and set the **Report language**. Calls come in from your phone system through **Custom integration** (any phone system with an HTTP API) or by upload under **Calls**. If each call is tagged by where the customer came from (app user, card holder, merchant), **Reports → Compare by tag** puts the groups side by side."
+    },
+    {
+      "h2": "What should a fraud and scam call be scored on?",
+      "md": "Scam calls are where the agent's first five minutes decide what the customer gets back. The rules in the table score one report call out of 100. Three of them need a word of explanation.\n\n**\"Asks how the money was sent.\"** Protections depend on the payment route. In the UK, the Payment Systems Regulator's reimbursement protections cover UK bank transfers made by Faster Payments or CHAPS on or after 7 October 2024: people can claim up to 85,000 pounds, should report within 13 months of the payment, and can expect reimbursement within 5 business days of the claim, while a firm that stops the clock to gather information must reach an outcome within 35 business days (PSR, read 10 December 2026). Card, cash and cheque payments have separate protections. An agent who does not ask the route cannot start the right process.\n\n**\"Tells the customer to report fast.\"** Timing matters for unauthorised transfers too. Under the US Regulation E (12 CFR 1005.6), a consumer who notifies the institution within two business days after learning of the loss or theft of an access device is liable for no more than the lesser of 50 dollars or the unauthorised transfers before notice, and notice may be given in person, by telephone or in writing (CFPB, read 10 December 2026). A phone call therefore counts as notice in the US; your log of it should say so.\n\n**\"Checks whether the scam is still going on.\"** Victims of impersonation scams are often still in touch with the scammer, sometimes on another phone during the call. The rule passes when the agent asks whether anyone has told them what to say or asked them to move more money.\n\nThese are examples from two countries. Check the rules for your own country and licence, and write your procedure into the pass criteria."
+    },
+    {
+      "h2": "How do you score calls that ask to change account details?",
+      "md": "A caller who wants a new email, a new phone number or a new device on the account is either a customer with a broken phone or someone trying to take the account over. In the **Escalations** department add the category \"Account changes\" (**Only on calls it applies to**; What it covers: \"The caller asks to change the email, phone number or device on the account, or to regain access\") with these rules:\n\n- **Follows the recovery procedure before any change** (25 points): the agent completes your recovery checks before changing anything, and never because the caller sounds in a hurry.\n- **Gives no hints about the account** (15 points): the agent does not confirm the balance, recent payments or the old contact details while checks are under way.\n- **Explains what happens next and how long it takes** (10 points): for example, a recovery link to the new address after a review.\n\nThe General rules in Escalations stay short: states their name, finds out what the caller needs, never asks for a full PIN, password or one-time code, and does not give opinions on investments or borrowing. A question like \"Is my crypto safe with you?\" passes when the agent explains how your product works from your published terms and does not say what the customer should do with their money."
+    },
+    {
+      "h2": "Which outcome and call data fit a fintech fraud desk?",
+      "md": "Under **Scoring → Outcome** in Fraud and scams, turn on **Count an outcome on each call**:\n\n- **Name**: Case opened\n- **What to ask of each call**: \"Did the agent open a fraud or scam case and give the customer a reference on this call?\"\n- **The answer**: One of a few choices: Case opened with reference, Card or account blocked only, Sent to another team, No case\n- **Counts as a success**: Case opened with reference\n- **When it is not a success**: Customer hung up, Could not verify, Not a scam, Customer to call back with details\n\nUnder **Call data**, add the details the AI picks out of each call:\n\n- `scam_type` (One of a list): Purchase scam, Impersonation, Investment, Romance, Safe account, Account takeover, Unauthorised card use, Not a scam\n- `payment_route` (One of a list): Faster Payments, CHAPS, Card, Wallet transfer, Crypto, International transfer, Not said\n- `amount_lost` (Number): the amount the customer says left the account\n- `still_in_contact` (Yes or no): the customer is still talking to the person who asked for the money\n\n**Reports → Progress → Why calls were not Case opened** then shows whether calls end without a case because customers cannot pass checks or because agents send them elsewhere."
+    },
+    {
+      "h2": "What should Needs attention show the fraud lead each morning?",
+      "md": "Set the tabs under **Scoring → Needs attention** and turn on **Only quotes found in the transcript**:\n\n- **Still in contact with the scammer**: `still_in_contact` is yes. What to do: \"Call the customer back today and agree a safe word for our calls.\"\n- **No reference given**: Case opened is not a success and the reason is not Not a scam. What to do: \"Open the case and send the reference in the app.\"\n- **Recovery steps skipped**: \"Follows the recovery procedure before any change\" scored 0 in Escalations. What to do: \"Freeze the change, review the account, coach the agent.\"\n\nEach call opened from a tab shows the rules it lost points on with quotes, so the lead hears the exact words before calling anyone."
+    },
+    {
+      "h2": "Which workflows act on a scored fintech call?",
+      "md": "Build this under **Workflows → Yours → New workflow**:\n\n1. **On call evaluated** (In these departments: Fraud and scams).\n2. **If / else**: `amount_lost` is above [your threshold] or `still_in_contact` is yes.\n3. Yes: **Find contact** by the caller's number → **Add or remove tags** (\"scam-victim\") → **Create task** (Task \"Priority scam case\", Due today, Board: Fraud desk, Priority: high, Link to contact) → **Notify** the fraud lead.\n4. No: **Create task** \"Check the case reference was sent\", due tomorrow.\n\nIf your case system has an address that accepts posted data, add it in the department's **Settings → Integrations → Other webhooks**: each call is posted there as JSON, scores and call data included, without a workflow. For coaching, copy **Coaching after a low-scoring call** from **Workflows → Templates** and change its \"Greeting\" condition to \"Follows the recovery procedure before any change\". Run each from **Tests** first; a test writes nothing."
+    },
+    {
+      "h2": "Which numbers should a fintech support manager read?",
+      "md": "- **Scores per team and agent**: each department's **Insights → Overview** and **Staff**; the **Staff** list flags \"Scoring under 60\".\n- **Rule results**: **Insights → Rule results** shows which fraud rules fail most; **Reports → Rules** lists Strongest and Weakest rules.\n- **Cases opened**: **Reports → Progress → How calls ended** for the Case opened outcome, month on month.\n- **Scam mix**: counts of `scam_type`; a sudden rise in Impersonation usually means a new script is circulating, worth an in-app warning.\n- **Groups compared**: **Reports → Compare by tag** for app users against merchants.\n- **After training**: **Reports → Progress → What moved**."
+    },
+    {
+      "h2": "What does a week of scored calls look like at a payments app?",
+      "md": "An illustration for an e-money app with nine phone agents, not real data:\n\n- **Monday**: 380 calls scored. Escalations average 79; Fraud and scams 71.\n- **Monday 09:00**: \"Still in contact with the scammer\" lists two calls. In one the customer says \"he's on my other phone telling me what to say\". The fraud lead calls back within the hour.\n- **Tuesday**: `scam_type` shows 14 Purchase scams, most from one marketplace. Product adds a warning to the payment screen for new payees.\n- **Wednesday**: \"Recovery steps skipped\" holds one call where an agent promised a phone number change before checks. The change is frozen and the agent coached.\n- **Friday**: Case opened rises from 64% to 78% of fraud calls after agents were reminded to read the reference back. \"What moved\" shows \"Gives a case reference\" up the most."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for scam and unauthorised payment report calls (Fraud and scams, Weighted, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Stops further loss first",
+        "Agent blocks the card, freezes outgoing payments or signs out devices as your procedure allows, early in the call",
+        "20"
+      ],
+      [
+        "Asks how the money was sent",
+        "Agent finds out the payment route (bank transfer, card, wallet, crypto) and the date",
+        "15"
+      ],
+      [
+        "Takes the story in the customer's words",
+        "Who contacted them, how, what they were told, and each payment made",
+        "15"
+      ],
+      [
+        "Checks whether the scam is still going on",
+        "Agent asks whether anyone is still in touch or has told them what to say",
+        "15"
+      ],
+      [
+        "Gives a case reference",
+        "Agent opens the case and reads the reference back",
+        "15"
+      ],
+      [
+        "Explains the next steps and timing",
+        "Agent states what happens next and when the customer will hear, from your published process",
+        "10"
+      ],
+      [
+        "No blame, no promises",
+        "Agent neither blames the customer nor promises the money will come back",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Our phone line is small because most support is in the app. Is scoring worth it?",
+      "a": "Yes, because the calls that reach a fintech phone line are the risky ones: scams, takeovers and locked money. Scoring each of them shows whether the fraud and recovery steps happen every time."
+    },
+    {
+      "q": "Can the AI tell a scam report from an ordinary complaint?",
+      "a": "You describe what each category covers in your own words, and the AI decides from the call whether it applies. Scam rules are scored only on calls they apply to."
+    },
+    {
+      "q": "Can scored calls go into our case management system?",
+      "a": "Yes. A department's Other webhooks setting posts each call as JSON to the addresses you add, and workflows can send an HTTP request with the details you pick."
+    },
+    {
+      "q": "Can we score calls in Spanish and Portuguese with English reports?",
+      "a": "Yes. Calls are transcribed in the language spoken, and each report is written in the Report language set under Processing."
+    },
+    {
+      "q": "How does an agent find out what to improve?",
+      "a": "A manager writes a coaching review on a scored call with Well done and To improve notes, and the agent reads it under My calls. Managers only notes stay with managers."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/industries/banks-lenders/call-scoring/",
+    "/industries/fintech-support/website-chatbot/",
+    "/templates/voice-qa-scorecard/fintech-support-calls/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/coach-call-center-agents-with-voice-qa/",
+    "/best/call-center-qa-software/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections/",
+      "title": "APP fraud reimbursement protections - Payment Systems Regulator",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1005/6/",
+      "title": "§ 1005.6 Liability of consumer for unauthorized transfers (Regulation E) - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-calls-list.png",
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-staff-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*; voiceqa-departments.json list.add, add.form.scoringType.*: Add Department, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Only on calls it applies to; What it covers; not applying left out, never zero",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language",
+    "FE locales/en/voiceqa-integration.json; BRIEF section 0: Custom integration (any phone system with an HTTP API), upload under Calls",
+    "FE locales/en/voiceqa-reports.json tags.*, page.tabs.tags: Compare by tag, By tag",
+    "FE locales/en/voiceqa-departments.json outcome.*: Count an outcome on each call, What to ask of each call, One of a few choices, Counts as a success, When it is not a success; voiceqa-reports.json missed.*: Why calls were not",
+    "FE locales/en/voiceqa-departments.json callData.*: One of a list, Number, Yes or no; workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: tabs, What to do, Only quotes found in the transcript",
+    "FE locales/en/workflows-elements.json: On call evaluated (In these departments), If / else, Find contact, Add or remove tags, Create task, Notify, HTTP request; API templates stickyNotes: Tests write nothing",
+    "FE locales/en/voiceqa-departments.json integrations.other.*: Other webhooks, each call posted as JSON",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: score < 60 or failed Greeting -> review task",
+    "FE locales/en/voiceqa-departments.json nav.*: Insights (Overview, Calls, Rule results, Staff); voiceqa-reports.json: Progress How calls ended, What moved; Rules Strongest / Weakest; Staff Scoring under 60",
+    "FE locales/en/voiceqa.json review.kind.*, nav.myCalls: Well done, To improve, Managers only; My calls"
+  ],
+  "updated": "2026-12-10"
+}

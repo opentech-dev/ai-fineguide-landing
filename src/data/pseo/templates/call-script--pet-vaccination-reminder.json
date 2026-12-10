@@ -1,0 +1,119 @@
+{
+  "set": "templates",
+  "slug": "call-script/pet-vaccination-reminder",
+  "lang": "en",
+  "title": "Pet Vaccination Reminder Call Script (AI Campaign)",
+  "description": "An AI call script that reminds owners of a pet's booster, takes preferred times for reception, and handles a pet that has died or is unwell with care.",
+  "h1": "Pet vaccination reminder call script",
+  "target_phrase": "pet vaccination reminder call script",
+  "answer": "This call script has an AI voice assistant phone owners whose pet's booster falls due and who have not booked after the written reminder. It names the practice and the assistant, reads the pet's name and due date, takes preferred times for reception to confirm, and handles three delicate turns: a pet that has died, a pet that is unwell, and an owner who asks not to be called.",
+  "takeaways": [
+    "Outreach campaign with {{pet_name}}, {{species}} and {{vaccine_due}} as custom contact fields.",
+    "The script ends the call gently and stops future calls when the owner says the pet has died.",
+    "Unwell or emergency mentions get a same-day callback or the emergency number, never advice.",
+    "Two retries; no redial after a decline, a finished conversation or a do-not-call request."
+  ],
+  "sections": [
+    {
+      "h2": "The booster reminder campaign",
+      "md": "Copy each block into the campaign wizard as the steps show. Replace the [brackets] with your practice's details.\n\n```text\nCAMPAIGN DETAILS\nName:           Booster reminders - [month]\nCampaign type:  Outreach (write the call script yourself)\nDescription:    Owners whose pet's annual vaccination falls due next month and who have\n                not booked after the written reminder. Goal: a booster appointment request.\n\nAI AGENT\nAssistant:      [your practice's voice assistant]\nFirst message:  Hello {{firstName}}, this is the automated assistant from [Practice name]\n                calling about {{pet_name}}'s vaccination. Have you got a minute?\n\nCustom script:\nYou are calling {{firstName}} {{lastName}} for [Practice name], a veterinary practice in\n[town]. Their {{species}}, {{pet_name}}, is due a booster vaccination on {{vaccine_due}}.\n\n1. In the first sentence, say you are the practice's automated assistant.\n2. If it is a bad moment, ask when to call back, thank them and end the call.\n3. Tell them {{pet_name}}'s booster is due on {{vaccine_due}} and that the booster\n   appointment includes a health check with [a vet / a nurse].\n4. Ask which days and times suit them, and whether they prefer a particular vet.\n5. Repeat the days and times back. Tell them reception will confirm the exact time\n   [today / by tomorrow] [by WhatsApp / by phone].\n6. If they say the pet has died, say you are very sorry, say the practice will not call\n   about this pet again, and end the call gently. Ask nothing else.\n7. If they have moved to another practice or rehomed the pet, thank them, confirm you\n   will not call about this pet again, and end the call.\n8. If they say the pet is unwell, say a vet or nurse will call them back today, and give\n   the practice number: [number]. If they say the pet has collapsed, is struggling to\n   breathe, or ate something poisonous, tell them to call [number] now, or\n   [out-of-hours service] on [number] when the practice is closed.\n9. If they mention travelling abroad with the pet, say travel vaccinations and paperwork\n   need their own appointment, and that reception will call to arrange it in good time.\n10. Never give advice about vaccines, side effects, medicines or whether a pet can skip\n    a booster. Say the vet will answer those questions at the appointment.\n11. If they ask not to be called again, confirm it and end the call politely.\n12. Close by repeating what was agreed and the practice number [number].\n\nContact-field placeholders: {{firstName}}, {{lastName}} (contact), {{pet_name}},\n{{species}}, {{vaccine_due}} (custom contact fields). A contact missing one is still\ncalled: the placeholder is left blank and the assistant is told it does not have that detail.\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer - retry after 300 min\n                     Busy      - retry after 20 min\n                     Failed    - retry after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nMaximum parallel calls: 2\n\nSCHEDULE\nCalling hours:  Mon-Fri 10:00-12:30 and 16:30-19:00, Sat 10:00-12:00 (practice time zone)\n```"
+    },
+    {
+      "h2": "When is a reminder call worth making?",
+      "md": "Most practices send a booster reminder by email, letter or message, and most owners book from it. A call is for the ones who do not: the owner who never opens practice emails, the family whose dog's annual vaccination lapsed last year, the elderly client who prefers the phone. Run the campaign once a month on the owners who are due next month and have no booking two weeks after the written reminder.\n\nLapsed cover has practical consequences that owners care about: kennels and catteries usually ask for an up-to-date card, and travel plans can fall apart. For travel from Great Britain, GOV.UK says a pet must be at least 12 weeks old for its rabies vaccination, that the owner must wait at least 21 full days after the first vaccination before travelling, and that there is no wait after a booster given with no break in cover; if cover lapsed, the 21-day wait applies again (GOV.UK, read 10 December 2026). That is why step 9 sends travel conversations to reception early rather than letting the assistant discuss vaccines."
+    },
+    {
+      "h2": "Why does the script spell out what happens if the pet has died?",
+      "md": "Every booster list contains pets that died since their last visit, and the practice was not told. A reminder call that ploughs on with \"which days suit you?\" hurts a grieving owner and the practice's name. Step 6 makes the assistant stop, say sorry, promise no further calls about that pet, and end the call without asking anything else. A call that reached the owner and ended normally is a finished conversation, and with **Conversation finished** ticked under **Do not retry on**, it is not redialled. Update the pet's record in your practice system the same day, so next month's list does not include it.\n\nThe same care applies to a pet that has been rehomed (step 7) and to the owner who is simply tired of calls (step 11, with **Person asked not to be contacted again**)."
+    },
+    {
+      "h2": "Which calling rules should you check before launching?",
+      "md": "Automated calls are regulated differently in every country, and a booster reminder can sit between a service message and marketing. One US example: the FCC's rule at 47 CFR 64.1200, in the edition published on govinfo.gov, requires an artificial or prerecorded voice message to state clearly, at the beginning, the identity of the business responsible for the call, and to state that business's telephone number during or after the message (read 10 December 2026). The script's first message names the practice and step 12 repeats the practice number.\n\nCheck the rules for your own country, including whether you need the owner's prior consent for automated calls, and call only owners whose records allow it. The calling hours above keep to late morning and early evening, when owners are likely home and the desk can confirm bookings."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Fields**: {{firstName}}, {{lastName}}, {{name}}, {{email}} and {{phone}} come from the contact. {{pet_name}}, {{species}} and {{vaccine_due}} must exist as custom contact fields; import them with the segment as a CSV or XLSX. A contact missing one is still called, with the gap left blank and the assistant told it lacks that detail, so fill {{vaccine_due}} for everyone: the call makes little sense without it.\n- **Several pets per owner**: list one row per pet, or write the pets' names into one field (\"Bella and Max\") and change step 3 to \"their pets\".\n- **Puppy and kitten second doses**: copy the campaign, change the description and step 3 to \"the second vaccination in the first course\", and shorten the call window to the week it is due.\n- **Confirming the slot**: reception works from the campaign report the same afternoon. If you confirm on WhatsApp, a workflow with the **Send WhatsApp template** step can send the approved confirmation template.\n- **Language**: set **Call languages** to override the assistant's languages for this campaign only.\n- **Counting bookings for you**: run it as a **Promotion** campaign with the Offer \"booster appointment booked this month\" and the script as the **Pitch script**; each call is then classified as accepted, declined or callback in a conversion report."
+    },
+    {
+      "h2": "How do you read the results?",
+      "md": "The campaign report shows each call's outcome: Completed, No answer, Busy, Rejected, Not interested, Failed or Skipped. Open the completed calls to see the times owners chose, and export the report for reception. After a few months, compare the share of reminded owners who booked with the share among owners who only got the written reminder; that tells you whether the calls are worth their place in the month."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start an outreach campaign",
+      "text": "Telephony → Call Campaigns → New campaign. In Campaign details, enter the name and description and choose Campaign type: Outreach."
+    },
+    {
+      "name": "Paste the first message and script",
+      "text": "In AI agent, pick the practice's voice assistant, paste the First message and the Custom script, and insert the contact fields with Insert a contact field so each placeholder is recognised."
+    },
+    {
+      "name": "Add the owners who are due",
+      "text": "In Segments, import a CSV or XLSX of owners due next month with pet_name, species and vaccine_due columns, or choose a segment from Telephony → Segments.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the channel",
+      "text": "In Retry logic, set Max retry attempts to 2 with the three Retry on delays, and tick all three Do not retry on reasons. In Outbound channel, choose your Twilio or SIP channel and Maximum parallel calls 2. Check the Review page and save."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "On the campaign page, set the start date, last day, calling hours per weekday and time zone. Place test calls to two colleagues, one playing an owner whose pet has died, then Launch.",
+      "screen": "media/screens/campaign-report.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What if the owner asks whether their pet really needs a booster every year?",
+      "a": "Step 10 tells the assistant not to discuss vaccines. It says the vet will answer that at the appointment, and the owner can still give their preferred times."
+    },
+    {
+      "q": "Can the assistant book the appointment during the call?",
+      "a": "It takes the days and times that suit the owner, and reception confirms the exact slot from the campaign results, by phone or with a WhatsApp template."
+    },
+    {
+      "q": "Will a grieving owner be called again next month?",
+      "a": "Not by this campaign: the finished conversation is never redialled. Update the pet's record in your practice system so it leaves next month's list too."
+    },
+    {
+      "q": "Can I test it before owners hear it?",
+      "a": "Yes. Test calls use the campaign's exact assistant, first message, script and outbound number. Call a colleague and try the hard turns: a pet that died, a sick pet, a travel question."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/industries/veterinary-clinics/whatsapp-assistant/",
+    "/industries/veterinary-clinics/ai-receptionist/",
+    "/templates/call-script/clinic-appointment-confirmation/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/voice-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/taking-your-pet-abroad/rabies-vaccination-boosters-and-blood-tests",
+      "title": "Taking your pet abroad: rabies vaccination, boosters and blood tests - GOV.UK",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title47-vol3/xml/CFR-2025-title47-vol3-sec64-1200.xml",
+      "title": "47 CFR 64.1200 Delivery restrictions (2025 edition) - govinfo.gov",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-outcome-chart.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.*: Campaign type outreach / survey / promotion",
+    "FE locales/en/telephony-campaigns-wizard.json step2.firstMessage.*, step2.script.*, step2.offer.*, step2.languages.*: First message, Custom script / Pitch script, Offer, Insert a contact field, Call languages override",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; custom-field codes from contact custom fields",
+    "API campaign-merge.util.ts unknownFieldsNote (commit c23ff988b; BRIEF-W2 A): a contact missing a referenced field is still called, the token blanked and the assistant told it does not have that detail",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts, Retry on no answer / busy / failed with delay, Do not retry on declined / completed / asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*, step6.*: segments, CSV/XLSX import; channel, Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json: schedule (start, last day, calling hours per weekday, one time zone), test calls use the campaign's exact assistant, first message, script and outbound number; outcome breakdown; Export",
+    "FE locales/en/workflows-elements.json sendWhatsapp.*: Send WhatsApp template step",
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.promotion: outcome accepted / declined / callback becomes a conversion report"
+  ],
+  "updated": "2026-12-10"
+}

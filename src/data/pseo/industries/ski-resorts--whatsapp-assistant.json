@@ -1,0 +1,150 @@
+{
+  "set": "industries",
+  "slug": "ski-resorts/whatsapp-assistant",
+  "lang": "en",
+  "title": "WhatsApp Assistant for Ski Resorts: Guests on the Mountain",
+  "description": "A WhatsApp assistant for ski resorts: wind holds, rental swaps and extensions, ski school pick-ups, lost property, and slope emergencies sent to a person.",
+  "h1": "WhatsApp assistant for ski resorts",
+  "target_phrase": "whatsapp assistant for ski resorts",
+  "answer": "A WhatsApp assistant for a ski resort answers guests who are already on the mountain: which lifts are on wind hold, when ski school groups finish, how to swap boots or extend rental, where lost property goes, and where today's avalanche bulletin is published. For an accident or a separated child it gives the rescue number and hands the chat to a person at once.",
+  "takeaways": [
+    "Guests in the queue or on a chairlift get answers in one message, in their own language.",
+    "An accident or a separated child gets the rescue number and a person straight away.",
+    "Rental extensions and swaps run through your rental system as an assistant action when it has an API.",
+    "Lost property, pass problems and equipment issues become tasks for the right desk.",
+    "Damage-charge calls by the rental team are scored with an Agreed outcome."
+  ],
+  "sections": [
+    {
+      "h2": "What do guests send a ski resort on WhatsApp during their stay?",
+      "md": "On the mountain, nobody wants to queue at the information desk or call a number with gloves on. Guests message the resort number in a lift queue, on a chairlift or at lunch:\n\n- \"Is the top chair on wind hold? We're at the mid-station.\"\n- \"My boots are killing me. Can I swap them at the top shop?\"\n- \"Can we keep the skis one more day?\"\n- \"What time does the kids' ski school finish, and where do we pick up?\"\n- \"Is ski school still on this afternoon in this wind?\"\n- \"My pass stopped working at the turnstile.\"\n- \"I left my phone on the gondola, cabin 14 maybe.\"\n- \"Is today's avalanche bulletin out yet?\"\n- \"When is the last lift down to the village?\"\n- \"Can I book a table at the mountain restaurant for 6?\"\n- \"My husband fell on the red run and can't stand up.\"\n- \"We can't find our 9-year-old. He was meant to meet us at the bottom of lift 3.\"\n\nThe first ten are answered from the day's lift plan, the rental terms, the ski school timetable and your systems. The last two are emergencies, and every second the assistant spends answering them is a second the guest is not calling rescue."
+    },
+    {
+      "h2": "What does the assistant handle, and what goes to guest services or rescue?",
+      "md": "**Handled in the chat.** Lift and run status from your lift report, ski school times and pick-up points, last-lift times, ski bus times, restaurant hours, how to swap equipment, and how passes are replaced. If your rental system has an API, add it on the **Actions** page (**From a cURL command**, **Connect n8n** or **New action**), and the assistant extends a rental by a day or checks boot sizes at the top shop during the WhatsApp chat.\n\n**Emergencies first.** Put this at the top of the Persona's **Custom instructions**: \"If someone describes a fall, an injury, someone who cannot move, an avalanche, or a missing or separated child, reply first with: call piste rescue on [number] or [emergency number] now, and say where you are (run name or lift number). Then hand the chat over. Do not ask other questions first.\"\n\n**Handed to a person.** On **Human Handoff**, turn on **Hand chats to your team** and add **Your own reasons**:\n\n- an accident, an injury, or anyone who cannot get down;\n- a child separated from their parents or their ski school group;\n- a pass that does not work or a charge the guest disputes;\n- damaged or lost rental equipment;\n- a refund request for a closed lift area or a cancelled lesson beyond the published policy;\n- a complaint about staff, ski school or safety.\n\nWrite the **Message when handing over to a person**: \"I've passed this to guest services, who will reply here now. If anyone is hurt, call piste rescue on [number].\" It is sent once on WhatsApp, and the chat waits for the team in **Messages**."
+    },
+    {
+      "h2": "How should the assistant talk about the avalanche bulletin?",
+      "md": "Guests ask early in the morning, before the bulletin may have changed. In Switzerland, the WSL Institute for Snow and Avalanche Research SLF says its bulletin is published daily at 5 pm, with the danger forecast valid until 5 pm the next day, and that mainly in winter the forecast is updated at 8:00 if the evening bulletin shows danger level 3 (considerable) or higher anywhere in Switzerland (slf.ch, read 10 December 2026).\n\nOther countries' warning services publish on their own schedules. Put your region's official bulletin link and its publication times in the documents, and let the assistant answer exactly that: where the bulletin is, when it is published and updated, and that guests should read it themselves. It never states a danger level or says a slope is safe. Check what your local warning service publishes and when."
+    },
+    {
+      "h2": "How do you connect the guest services number?",
+      "md": "Open **Assistants → (the resort assistant) → Advanced → Connect Apps** and the WhatsApp card. Most resorts run the guest services number on the **WhatsApp Business app**. Once connected, the assistant answers on that number and the app keeps working on the phone at the information desk, so staff see every chat and can join in.\n\nWhen connecting, bring in the chats from the last six months and the phone's contacts. Under **Features → Chat hours**, set the hours the desk is staffed and write a **Message outside working hours**, sent once each time you are closed: \"Lifts open at [08:30]. Tomorrow's lift plan is posted by [07:45] at [link]. For an emergency on the slopes, call piste rescue on [number].\"\n\nGuests write in many languages; the assistant replies in theirs. The card shows Meta's status for the number, including the quality rating and how many customers a day you can start a conversation with."
+    },
+    {
+      "h2": "Which questions and answers should a resort load for guests on the mountain?",
+      "md": "Add these under **Learning Context → Questions and answers** and replace the brackets. Pre-trip questions (passes, ages, rental sizes) are on the [ski resort website chatbot page](/industries/ski-resorts/website-chatbot/).\n\n1. **Q:** Is the top chair running? **A:** Today's lift plan is at [link]. [Lifts on wind hold reopen when the wind drops; staff at the lift will tell you.]\n2. **Q:** When is the last lift down? **A:** [The [gondola] down to the village runs until [16:45]. After that, take the [blue] run home or the ski bus from [stop].]\n3. **Q:** Where do I pick up my child from ski school? **A:** [Morning groups finish at [12:00] at [meeting point]. Bring the pick-up card.]\n4. **Q:** Is ski school on in bad weather? **A:** [Lessons run unless guest services tells you here by [08:30]. If we cancel, [your lesson is credited / moved].]\n5. **Q:** My boots hurt. Can I swap them? **A:** [Yes, free at any of our rental shops, including [top station shop], during your hire.]\n6. **Q:** I lost something on a lift. **A:** Lost property is at [location]. Tell me what you lost, where and when, and I'll pass it on.\n7. **Q:** My pass will not scan. **A:** [Hold it away from your phone and keys. If it still fails, go to the ticket office at [place].]\n8. **Q:** Where is today's avalanche bulletin? **A:** At [official bulletin link]. [It is published at [time] and may be updated at [time].]"
+    },
+    {
+      "h2": "Which workflow sends each request to the right desk?",
+      "md": "Create a session variable `request_type` (One of a list: Lost property, Pass problem, Equipment problem, Ski school, Other) and `where_when` (Text: the lift, cabin, run or shop and the time). Then in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: the resort assistant; On these channels: WhatsApp). It starts once per conversation, on the first update.\n- → **If / else**: `request_type` is Lost property → **Create task** (Task: \"Lost item for {name}\"; Notes: `where_when` and the chat summary; Assign to: lost property; Due: today; Link to contact).\n- → else **If / else**: `request_type` is Equipment problem → **Notify** the rental shop manager.\n- → else **If / else**: `request_type` is Pass problem → **Create task** for the ticket office, due today.\n\nTest it from **Tests** on a real chat; a test writes nothing. To tell a guest that their item was found after they stopped writing, a person can reply in **Messages**, or a workflow can use **Send WhatsApp template** with a Meta-approved template."
+    },
+    {
+      "h2": "How should calls about damaged rental equipment be scored?",
+      "md": "When skis come back with a cracked edge, someone from the rental team rings the guest about the charge. Handled badly, it ends in a dispute and a bad review. If those calls are recorded, create a Voice QA department \"Rental\" with **Weighted Scoring** and a category \"Damage and loss calls\", **What it covers**: \"a call with a guest about damaged or lost rental equipment and any charge\", scored **Only on calls it applies to**.\n\nAdd an **Outcome** \"Agreed\" (One of a few choices: Charge agreed, Covered by damage waiver, Charge waived, Disputed) with the first three as successes and reasons for Disputed: Damage existed before, Price, Waiver not explained at hire. **Call data**: \"Item\" (One of a list: Skis, Snowboard, Boots, Helmet, Poles)."
+    },
+    {
+      "h2": "Which numbers show the assistant is helping guests?",
+      "md": "- **Busy hours covered**: chats by hour in **Messages → Conversations**; lift opening and the last hour before closing are the peaks.\n- **What guests ask**: intents on the assistant's **Analytics** page. Many \"is ski school on\" chats mean the morning weather decision is posted too late.\n- **Requests closed the same day**: lost property and pass tasks in **CRM → Tasks**.\n- **Handovers**: chats handed to guest services, and how many were emergencies.\n- **Rental disputes**: \"Agreed\" in **Voice QA → Reports → Progress**, with \"Why calls were not Agreed\"."
+    },
+    {
+      "h2": "What does a windy half-term Tuesday look like? An example",
+      "md": "An illustration for a resort with 40 lifts and a busy family week, not measured data:\n\n- **07:50**: the top gondola is on wind hold. Guest services edits the lift answer; the assistant answers 210 chats about it by 10:00 in five languages.\n- **08:20**: ski school moves the afternoon groups to lower slopes. The answer is updated; parents get it in one message.\n- **11:05**: a parent writes that their 9-year-old is missing at lift 3. The assistant gives the piste rescue number first, then hands the chat over. Guest services alerts the lift staff; the boy is found at the ski school hut twenty minutes later.\n- **13:30**: 14 rental extensions are made through the rental action, and 6 lost-property tasks reach the desk with the cabin numbers.\n- **Evening**: the rental team's calls on 3 damaged boards end in 2 waivers and one charge agreed."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for rental damage and loss calls (scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Explains what was found",
+        "Describes the damage or loss plainly and offers to send the photo",
+        "20"
+      ],
+      [
+        "Checks the damage waiver",
+        "Asks whether the guest took the damage waiver and explains what it covers",
+        "20"
+      ],
+      [
+        "States the charge as written",
+        "Any charge matches the rental terms the guest accepted",
+        "25"
+      ],
+      [
+        "Listens to the guest's account",
+        "Lets the guest explain and notes if they say the damage was there before",
+        "15"
+      ],
+      [
+        "Agrees how it is settled",
+        "Agrees payment, waiver or review and says when the guest will hear back",
+        "15"
+      ],
+      [
+        "Stays calm",
+        "No blame or threats, even if the guest is angry",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "What does the assistant do if a guest reports an accident on WhatsApp?",
+      "a": "It replies first with the piste rescue and emergency numbers, as your custom instructions say, then hands the chat to guest services through your own reasons."
+    },
+    {
+      "q": "Can guests extend their ski rental by WhatsApp?",
+      "a": "Yes, when your rental system has an API. Add it as an assistant action and the assistant extends the rental during the chat."
+    },
+    {
+      "q": "Will the information desk still see the WhatsApp messages?",
+      "a": "Yes. The assistant answers on your WhatsApp Business app number and the app keeps working on the desk phone; every chat is also in Messages."
+    },
+    {
+      "q": "How does it know about this morning's wind holds?",
+      "a": "From the lift plan on your website or an answer guest services updates when holds change. With an API, an assistant action can read lift status live."
+    },
+    {
+      "q": "Can the resort message guests first, for example about a closed area?",
+      "a": "Yes, with a Meta-approved template sent by a workflow's Send WhatsApp template step."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/industries/ski-resorts/website-chatbot/",
+    "/templates/assistant-starter/ski-resort/",
+    "/industries/hotels/whatsapp-assistant/",
+    "/blog/whatsapp-business-app-coexistence-ai/",
+    "/blog/ai-assistant-actions-call-your-systems/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.slf.ch/en/avalanche-bulletin-and-snow-situation/about-the-avalanche-bulletin/publication-times-and-validity/",
+      "title": "Publication times and validity - WSL Institute for Snow and Avalanche Research SLF",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-connect-apps.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp: app keeps working on your phone; whatsapp.sync.*: chats from the last six months and contacts; whatsapp.chips.*: quality rating, customers a day",
+    "FE modules/agents/apps/types.ts: Advanced -> Connect Apps",
+    "FE modules/agents/actions/ActionsPage.tsx: From a cURL command, Connect n8n, New action; BRIEF 0: actions confirmed for chat channels",
+    "FE locales/en/agents.json persona.* Custom instructions; handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person (sent once on WhatsApp), waits in Messages",
+    "FE locales/en/agents-features.json hours.*: Chat hours, Message outside working hours (sent once each time you are closed)",
+    "FEAT: replies in the visitor's language",
+    "FE locales/en/agents-context.json: Questions and answers",
+    "FE locales/en/agents-variables.json: One of a list, Text",
+    "FE locales/en/workflows-elements.json: On collected info updated (once per conversation; Which assistant; On these channels), If / else, Create task (Notes, Assign to, Due, Link to contact), Notify, Send WhatsApp template (approved template); API templates stickyNotes: Tests write nothing",
+    "FE locales/en/voiceqa-departments.json: Weighted, What it covers, Only on calls it applies to, outcome One of a few choices, Counts as a success, reasons; callData One of a list",
+    "FEAT; FE locales/en/messages-settings.json: Messages -> Conversations; FE locales/en/agents-analytics.json intents; voiceqa-reports.json Progress, Why calls were not"
+  ],
+  "updated": "2026-12-10"
+}

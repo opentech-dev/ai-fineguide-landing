@@ -1,0 +1,126 @@
+{
+  "set": "templates",
+  "slug": "call-script/hvac-maintenance-reminder",
+  "lang": "en",
+  "title": "HVAC Maintenance Reminder Call Script (AI Survey Campaign)",
+  "description": "An AI call script for HVAC plan members' tune-up reminders: survey campaign with consent, five questions, retries and the calling rules to check.",
+  "h1": "HVAC maintenance reminder call script",
+  "target_phrase": "hvac maintenance reminder call script",
+  "answer": "This call script reminds HVAC maintenance plan members that their seasonal tune-up is due, as an AI survey campaign. After a consent question, the assistant asks whether they want the visit, which time suits, whether they have noticed any fault and when the filter was changed; each answer lands in the campaign report. It includes retries, a schedule, safety lines and the US calling rules to check.",
+  "takeaways": [
+    "A survey campaign returns each member's answers as data: yes or no, preferred time, faults noticed, filter age.",
+    "The prompt forbids selling and sends no-heat, no-cool, gas and CO callers to the service line at once.",
+    "AI voices count as artificial under the TCPA: keep a record of each member's agreement to automated calls.",
+    "Contacts missing a field are still called, so the prompt says never to mention a blank detail."
+  ],
+  "sections": [
+    {
+      "h2": "The HVAC maintenance reminder script",
+      "md": "Paste each block into the campaign wizard as the steps below show. Replace every [bracket]; {{...}} are contact fields inserted with the wizard's buttons.\n\n```text\nCAMPAIGN DETAILS\nName:           [Spring cooling / Fall heating] tune-up reminder – plan members\nCampaign type:  Survey (answers extracted per call into a report)\nDescription:    Maintenance plan members whose seasonal tune-up is due. Goal: confirm they\n                want the visit, get a preferred time, and hear about any problem early.\n\nAI AGENT\nAssistant:      [your voice-enabled service assistant]\nFirst message:  Hi {{firstName}}, this is Casey, the automated assistant from [Company name].\n                I'm calling about the [spring] tune-up included in your {{plan_name}} plan.\n\nPrompt (spoken before the questions):\nYou are an automated assistant calling plan members of [Company name], a heating and\ncooling company. Say you are automated in your first sentence. The member's last visit\nwas {{last_visit}} and their system is {{equipment}}; if either is blank, do not\nmention it. Be brief and friendly. Do not sell repairs, upgrades or new systems. If the\nmember reports no heat, no cooling, a gas smell or a carbon monoxide alarm, tell them to\ncall [the service line] now, and for gas or CO to get outside first. If they ask not to\nbe called again, apologise, confirm it, and end the call.\n\nSURVEY QUESTIONS\nConsent (required first; a refusal ends the call):\n  \"It takes about a minute to set up your tune-up. Is now an okay time?\"\n\n1. Would you like us to book your [spring cooling] tune-up?\n   They say yes or no · Required\n   Follow-up when they answer No: \"Is there a reason you'd rather skip it this time?\"\n\n2. Which time suits you best?\n   One of the options you write: Weekday morning / Weekday afternoon / Saturday morning\n   Required\n\n3. Since the last visit, have you noticed anything unusual: noises, water near the\n   unit, ice on the pipes, or the system switching on and off a lot?\n   They say yes or no · Required\n   Follow-up when they answer Yes: \"What have you noticed, and since when?\"\n\n4. When was the air filter last changed?\n   One of the options you write: Within a month / One to three months ago /\n   Longer ago / Not sure\n\n5. Anything the technician should know about access, pets or parking?\n   Whatever they say · Not required\n\nLast, the assistant thanks them and ends the call.\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            no answer after 240 min · busy after 20 min · failed after 30 min\nDo not retry on:     declined · completed · asked not to be contacted again\n\nOUTBOUND CHANNEL\nChannel:                [your Twilio or SIP number]\nMaximum parallel calls: 3\n\nSCHEDULE (on the campaign page)\nCalling hours:  Mon–Fri [10:00–19:00], Sat [10:00–13:00]\nTime zone:      [the members' time zone]\n```"
+    },
+    {
+      "h2": "When should you run it?",
+      "md": "Twice a year, a few weeks before each season turns: in early spring for cooling tune-ups and in early autumn for heating. Booking them early spreads the work across quiet weeks, so the first heat wave or the first frost is not spent on routine visits while no-cooling calls wait.\n\nIt is written for members of your maintenance plan whose tune-up is included, so the call is a reminder and a booking request, not a sale. That is why the prompt forbids selling repairs or new systems. If you want to offer tune-ups to customers without a plan, write a separate campaign and check the calling rules below with extra care.\n\nA survey campaign suits this job because the answers come back as data. Each call's answers are extracted into the campaign report, question by question, so the office ends the week with a list of who wants a visit, when, and who mentioned a problem."
+    },
+    {
+      "h2": "Which calling rules should you check first?",
+      "md": "An AI voice is treated as an automated call. In the United States, the Federal Communications Commission ruled in February 2024 that calls using voices produced by AI are \"artificial\" under the Telephone Consumer Protection Act, and its announcement says FCC rules require telemarketers to obtain prior express written consent from consumers before robocalling them (FCC, read 10 December 2026). A reminder about a visit a member has already paid for may be treated differently from a sales call, but the line is easy to cross once a call mentions upgrades. Ask your adviser where your calls sit, and keep a record of each member's agreement to automated reminder calls, for example in a Yes or no contact field that decides who goes in the segment. Outside the United States, check your own country's rules. This is not legal advice."
+    },
+    {
+      "h2": "Why ask about the filter?",
+      "md": "Because the answer tells the technician what to bring and gives the office a reason to send a reminder. The US Department of Energy's Energy Saver guide advises cleaning or replacing filters on air conditioners once a month or as recommended, and gives the same advice for furnace filters (DOE, Energy Saver guide, read 10 December 2026). Members who answer \"Longer ago\" or \"Not sure\" are good candidates for a filter delivery or a reminder message between visits. Question 3 matters for the same reason: a member who mentions ice on the pipes or short cycling gets a technician who arrives expecting a fault rather than a routine clean."
+    },
+    {
+      "h2": "How do you set it up and adapt it?",
+      "md": "- **Contact fields**: the script reads plan_name, last_visit and equipment. Add them as contact fields, or import them with a CSV or XLSX in **Telephony → Segments**. A contact missing a field is still called; the placeholder is left blank and the assistant is told it does not have that detail, which is why the prompt says not to mention empty values.\n- **First message**: it replaces the assistant's own greeting for this campaign only. Leave it empty to use the assistant's greeting.\n- **Call languages**: override them for this campaign if many members prefer Spanish or another language; the assistant itself keeps its own languages.\n- **Retries**: two are enough. Members who never answer get a WhatsApp or email reminder from the office instead.\n- **Heating season**: change question 3 to \"noises, smells when the heat comes on, or rooms that stay cold\" and keep the CO line in the prompt.\n- **Test calls**: make a test call to your own phone before Launch, using a sample contact with real plan data."
+    },
+    {
+      "h2": "What do you do with the report?",
+      "md": "The campaign report shows the **Outcome breakdown** (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) and the survey answers per question. **Export** it and work it the same day:\n\n- members who said yes go onto the dispatch board as tune-up tasks, grouped by the time they chose;\n- members who reported a problem in question 3 get a diagnostic visit first, ahead of the routine list;\n- members who said no, with the follow-up answer, go to the office manager, since a member skipping included visits often means a plan that will not be renewed.\n\nFor scoring the office's own calls to these members, see [HVAC call scoring](/industries/hvac/call-scoring/)."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start a survey campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. Enter the name and description and choose the survey campaign type."
+    },
+    {
+      "name": "Set the AI agent",
+      "text": "Pick your voice-enabled assistant, paste the First message and the Prompt, and insert {{firstName}}, {{plan_name}}, {{last_visit}} and {{equipment}} with the insert buttons."
+    },
+    {
+      "name": "Write the consent and questions",
+      "text": "In Survey questions, write the consent question first, then add the five questions with their answer types, Required settings and follow-ups.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    },
+    {
+      "name": "Add the members",
+      "text": "In Segments, pick the segment of plan members due a tune-up who agreed to automated reminder calls, or import them as a CSV or XLSX.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the channel",
+      "text": "In Retry logic, set Max retry attempts to 2 with the three delays and tick all three Do not retry on reasons. In Outbound channel, choose your number and Maximum parallel calls, then save on Review."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "On the campaign page, set calling hours per weekday and the members' time zone, make a test call, then Launch.",
+      "screen": "media/screens/campaign-report.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the AI book the tune-up into our schedule during the call?",
+      "a": "It records whether the member wants the visit and which time suits them. The office books each visit from the exported report."
+    },
+    {
+      "q": "What if a member says their AC is not cooling?",
+      "a": "The prompt tells the assistant to direct them to your service line straight away, and to say get outside first for gas or a CO alarm."
+    },
+    {
+      "q": "What happens to members who refuse the consent question?",
+      "a": "A refusal ends the call politely, and declined is set as a reason not to retry, so they are not called again in this campaign."
+    },
+    {
+      "q": "Can we run the same script for heating in autumn?",
+      "a": "Yes. Copy the campaign, change the season in the first message and question 1, and adjust question 3 for heating problems."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/industries/hvac/ai-receptionist/",
+    "/industries/hvac/call-scoring/",
+    "/templates/voice-qa-scorecard/hvac-service-calls/",
+    "/templates/call-script/service-appointment-confirmation/",
+    "/blog/ai-outbound-call-campaigns/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/DOC-400393A1.txt",
+      "title": "FCC news release on AI voices in robocalls under the TCPA, 8 February 2024",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.energy.gov/sites/default/files/2022-08/energy-saver-guide-2022.pdf",
+      "title": "Energy Saver: Tips on Saving Money and Energy in Your Home - US Department of Energy",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-survey-answers.png",
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-report.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.survey: answers extracted per call into a report; steps.* Campaign details, AI agent, Survey questions, Segments, Retry logic, Outbound channel, Review",
+    "FE locales/en/telephony-campaigns-wizard.json step2.firstMessage.*: replaces the assistant's greeting for this campaign; step2.intro.* Prompt spoken before the questions, replaces the assistant's prompt for this campaign; step2.languages.* Call languages override; contact-field placeholders",
+    "BRIEF-W2 section A / API commit c23ff988b telephony unknownFieldsNote: a contact missing a field is still called, placeholder blank, assistant told it does not have that detail",
+    "FE locales/en/telephony-campaigns-wizard.json editor.consent.*: consent required first, a refusal ends the call; editor.types.*: They say yes or no, One of the options you write, Whatever they say; Required; follow-up question; editor.end: the assistant thanks them and ends the call",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: segments, all CRM contacts with a phone; CSV/XLSX import (BRIEF 4.7)",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed with delay in minutes, Do not retry on declined / completed / asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Outbound channel, Maximum parallel calls",
+    "BRIEF 4.7: schedule with calling hours per weekday and one time zone; test calls before Launch; report Outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped), survey answers per question, Export",
+    "BRIEF section 0: Twilio or your own SIP trunk; on calls no live booking"
+  ],
+  "updated": "2026-12-10"
+}

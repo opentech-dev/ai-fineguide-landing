@@ -1,0 +1,147 @@
+{
+  "set": "industries",
+  "slug": "sports-clubs/crm",
+  "lang": "en",
+  "title": "CRM for Sports Clubs: Registrations, Sponsors, Hire",
+  "description": "A CRM for community sports clubs: season registrations by age group, sponsors as companies, pitch and clubhouse hire, and member records by category.",
+  "h1": "CRM for sports clubs",
+  "target_phrase": "crm for sports clubs",
+  "answer": "A CRM for a sports club keeps three things a committee usually tracks in separate spreadsheets: season registrations by age group, sponsors and their renewals, and pitch or clubhouse hire. In FineGuide each is a pipeline with its own deal type, families and sponsors are contacts and companies, chats on WhatsApp and the website create the records, and workflows chase unpaid registrations and expiring sponsorships.",
+  "takeaways": [
+    "Three pipelines: Season registrations, Sponsorship and Facility hire, each with its own deal type and fields.",
+    "Sponsors are companies, so a business that sponsors two teams and hires the clubhouse shows on one page.",
+    "A member category field records playing, coaching and social members.",
+    "A weekly workflow reminds families who started registering on WhatsApp.",
+    "Sponsorship renewal calls are scored with a Renewed outcome."
+  ],
+  "sections": [
+    {
+      "h2": "What does a club committee need to know that a spreadsheet loses?",
+      "md": "Community clubs change volunteers every season, and the registrations sheet, the sponsor list and the hire diary rarely survive the handover intact. At the first committee meeting of the season the same questions come up:\n\n- \"Which families started registering for the U12s but never finished?\"\n- \"How many girls joined this year compared with last year?\"\n- \"Which shirt and pitch-board sponsors end this season, and who is talking to them?\"\n- \"Did the builders' merchant get an invoice for the match-ball package?\"\n- \"Who took the enquiry about hiring the 3G pitch on Friday nights?\"\n- \"Why did eight U15s not come back? Was it training time, cost or a rival club?\"\n- \"How many of our members actually play, coach or officiate?\"\n- \"Which parents offered to help with the tea bar or as linesmen?\"\n- \"Is anyone following up the families from the school taster day?\"\n\nA CRM answers these when every family, sponsor and hirer is a record with its history beside it, owned by a named volunteer, and still there when that volunteer steps down."
+    },
+    {
+      "h2": "Which pipelines and deal types does a club need?",
+      "md": "**Pipelines.** In **CRM → Deals**, create three, each with its own stages:\n\n- **Season registrations**: Interested, Taster attended, Registration sent, Registered (won), Not joining (lost).\n- **Sponsorship**: Prospect, Pack sent, Meeting, Agreed (won), Declined (lost).\n- **Facility hire**: Enquiry, Date held, Confirmed (won), Lost.\n\n**Deal types** (**CRM → Settings → Deal types**) set the fields each one asks for:\n\n- **Junior registration**: age group, season, child's first name, sibling at the club (yes or no).\n- **Adult membership**: category (playing, veteran, social), team.\n- **Sponsorship**: package (shirt, pitch board, match ball, kit for one team), team, seasons covered, end date.\n- **Facility hire**: space (clubhouse, grass pitch, floodlit pitch), date, number of guests.\n\nKeep the parent or carer as the contact and the child's first name and age group on the deal. The registration form, not the CRM, is the place for medical details and emergency numbers.\n\n**Lost reasons** (**CRM → Settings → Lost reasons**): Training time, Cost, Travel distance, Joined another club, Child lost interest, Budget (sponsor), Date taken (hire), No reply. **Won reasons**: Taster session, Friend at the club, School visit, Sponsor renewal, Returning hirer. **Lead sources**: WhatsApp, Website chat, School visit, Club event, Word of mouth, Social media.\n\nSponsors go under **Companies**, with the owner or marketing manager as contacts. A local business that sponsors the U10 shirts, hires the clubhouse for its summer party and has two children in the juniors then shows all of it on one company page."
+    },
+    {
+      "h2": "Why record playing, coaching and social members separately?",
+      "md": "Many clubs have members who never play: former players, parents who joined the bar, life members. For some clubs the split matters beyond the AGM report. In the UK, HMRC's detailed guidance for Community Amateur Sports Clubs (CASCs) says that to meet the main purpose test a club must ensure at least 50% of its members are participating members, and that clubs will need to keep sufficient records to work out whether they have met that requirement. Its examples of participation include playing, officiating, coaching and first aid, and it gives sign-in books and training course records as acceptable evidence. The same guidance says a CASC must have a membership open to all without discrimination, with fees that do not represent a significant obstacle to membership (GOV.UK, read 10 December 2026).\n\nIn the CRM, add a contact custom field \"Member category\" as a Dropdown with Playing, Coaching or officiating, Volunteer, and Social, and a \"Fee help agreed\" Checkbox that only the treasurer updates. Filter **CRM → Contacts** by category before the year end. Whether these rules apply to you depends on your club's status and country: check with HMRC or your own tax authority and your adviser."
+    },
+    {
+      "h2": "How do WhatsApp and website chats become records?",
+      "md": "When the club assistant collects a lead in a chat, the contact is found or created by email and then by phone, the collected values are written on it and the conversation is linked. If the chat showed interest, a follow-up task is due in 24 hours.\n\nCreate these session variables on the assistant, then press **Sync assistant variables** in **CRM → Settings → Custom fields** to turn them into contact fields:\n\n| Name | Type | What to look for |\n|---|---|---|\n| age_group | One of a list | Under 7 to Under 18, Adult, Veterans |\n| section | Several from a list | Football, Netball, Cricket, Walking football, Disability team |\n| enquiry_kind | One of a list | Joining, Sponsorship, Hire, Volunteering, Other |\n| hire_date | Text | The date and times someone wants to hire a pitch or the clubhouse |\n| can_volunteer | Yes or no | The person offers to help: coaching, tea bar, kit, lines, driving |\n\nA multi-sport club can use `section` to hand each family to the right section secretary. **CRM → Duplicates** catches the parent who wrote on WhatsApp from one phone and filled the website chat from another email."
+    },
+    {
+      "h2": "Which workflows run a club's season?",
+      "md": "Start from real templates in **Workflows → Templates**:\n\n- **Deal won**: when a deal becomes WON, three tasks for its owner (tomorrow, in 3 days, in 14 days), the company tagged \"Customer\", and a welcome email. For a won sponsorship, rename the tasks \"Order the shirts or board artwork\", \"Send the invoice\" and \"Post a thank-you on the club pages\", change the tag to \"Sponsor\", and remove the billing request or point it at your accounts system through an HTTP request with a saved secret.\n- **Stale deals, weekday mornings**: at 9:00 on weekdays, deals stuck in their stage more than 7 days with no open task get a follow-up task. For Sponsorship, 14 days suits a volunteer committee; for Date held in Facility hire, 3 days stops a date being blocked for nothing.\n\nBuilt from scratch, the pre-season registration nudge:\n\n- **On a schedule** (Times: 18:30; Days: Monday and Thursday), from July to the season start.\n- → **Find records** (Find: Deals; Where: stage is Registration sent) → **For each** (Take at most: 200)\n- → **Send WhatsApp template** (From: the club assistant; Template: your approved \"registration_reminder\"; To: left empty, so it goes to each deal's contact).\n\nTurn it off once the season starts. Test it from **Tests** on a real deal: a test writes and sends nothing."
+    },
+    {
+      "h2": "How should sponsorship renewal calls be scored?",
+      "md": "Sponsors renew when someone rings them, thanks them and shows what their money did. If the commercial secretary's calls are recorded (the **Android recorder** app on a club phone works), set up a Voice QA department with **Weighted Scoring** and a category \"Sponsor renewal calls\" under **Scoring → Rules**: **What it covers**: \"an outgoing call to a business whose sponsorship ends this season\", scored **Only on calls it applies to**.\n\nAdd an **Outcome** \"Renewed\" (One of a few choices: Renewed same package, Renewed bigger package, Renewed smaller package, Not renewing) with the first three counted as a success, and reasons: Budget cut, Business changed hands, Wants a different team, No visibility. **Call data**: \"Package discussed\" (One of a list) and \"Decision date\" (Text). Then **Reports → Progress** shows \"Why calls were not Renewed\" next to the lost reasons on the Sponsorship pipeline."
+    },
+    {
+      "h2": "Which numbers should a club committee watch?",
+      "md": "On **CRM → Dashboard**:\n\n- **Won revenue**: sponsorship and hire income won this season.\n- **Open pipeline** and **Weighted forecast**: sponsorship still being talked about, weighted by stage.\n- **Win rate**: interested families who registered, and sponsor prospects who agreed.\n- **New deals by source**: whether school visits or WhatsApp bring more new juniors.\n- **Why deals were lost**: \"Training time\" rising in one age group is a timetable question for the coaches.\n- **Deals needing attention**: the commercial and junior secretaries' list before each committee meeting.\n\nIn **CRM → Contacts**, count members by \"Member category\" and families with `can_volunteer` set to yes. In **CRM → Tasks**, check that every won registration has its 14-day check-in closed."
+    },
+    {
+      "h2": "What does pre-season week look like in the CRM? An example",
+      "md": "An illustration for a club with 300 juniors and two adult sides, not real data:\n\n- **Monday**: 27 families message about next season on WhatsApp. The assistant collects the age group and section; 27 contacts and 19 registration deals appear, 6 parents offer to volunteer.\n- **Monday 18:30**: the registration nudge sends the \"registration_reminder\" template to 44 families with a deal at Registration sent.\n- **Wednesday**: the commercial secretary calls 9 sponsors whose deals end this season. Voice QA scores the calls; 6 renew, one bigger.\n- **Thursday 09:00**: the stale deals workflow finds a clubhouse hire held for 5 days with no task and gives the bookings secretary a follow-up.\n- **Saturday**: the dashboard shows 31 new juniors registered, 12 from a school visit. Four U15 deals were lost to \"Training time\"; the coaches move the session to a later slot."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for sponsor renewal calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Thanks them by name and package",
+        "Names the business, the team and the package they sponsored",
+        "15"
+      ],
+      [
+        "Shows what the money did",
+        "Gives at least one concrete result: kit bought, players, matches, photos on club pages",
+        "25"
+      ],
+      [
+        "Asks how it worked for them",
+        "Asks whether the sponsorship brought them anything and listens to the answer",
+        "15"
+      ],
+      [
+        "Offers the right package",
+        "Proposes a package that fits what they said, using the published package list",
+        "20"
+      ],
+      [
+        "Agrees a next step",
+        "Agrees a decision date, a meeting or sending the renewal form",
+        "20"
+      ],
+      [
+        "Ends warmly on a no",
+        "If they decline, thanks them and asks whether the club may contact them next season",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can one parent with three children be one contact?",
+      "a": "Yes. Keep the parent as the contact and give each child their own registration deal with first name and age group, so the family has one contact page and three deals."
+    },
+    {
+      "q": "Where do sponsors go: contacts or companies?",
+      "a": "Under Companies, with the people you deal with as contacts. Their sponsorship and hire deals, tasks, chats and calls then show together on the company page."
+    },
+    {
+      "q": "Our committee changes every year. What happens to the records?",
+      "a": "They stay. Reassign the deals and open tasks to the new secretary, and the timelines, chats and calls are still on each record."
+    },
+    {
+      "q": "Can we import last season's registration spreadsheet?",
+      "a": "Yes. Contacts, companies and deals can be imported, and CRM → Duplicates flags families who appear twice."
+    },
+    {
+      "q": "Can we message families who have not finished registering?",
+      "a": "Yes. A scheduled workflow finds the deals still at Registration sent and sends each family your Meta-approved WhatsApp template."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/sports-clubs/whatsapp-assistant/",
+    "/templates/assistant-starter/sports-club/",
+    "/templates/call-script/membership-renewal-reminder/",
+    "/templates/workflow/deal-won/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/industries/non-profits/crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/community-amateur-sports-clubs-detailed-guidance-notes/community-amateur-sports-clubs-detailed-guidance-notes",
+      "title": "Community Amateur Sports Clubs: detailed guidance notes - GOV.UK (HM Revenue & Customs)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-companies-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm-pipelines.json: several pipelines with their own stages; won/lost stages",
+    "FE locales/en/crm-settings.json dealTypes.hint, typeFields.*: fields asked only on that deal type; lostReasons.*, wonReasons.*, leadSources.*; customFields.* (contacts); FE locales/en/crm.json labels.customFieldType.*: Dropdown, Checkbox; customFields.sync.button: Sync assistant variables",
+    "FE locales/en/crm.json nav.*: Dashboard, Contacts, Companies, Duplicates, Tasks, Deals; FEAT: import/export, duplicates, timelines with chats and calls",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked, follow-up task due in 24 hours on interest",
+    "FE locales/en/agents-variables.json: One of a list, Several from a list, Text, Yes or no; lowercase_with_underscores",
+    "API modules/workflow/templates/deal-won.template.ts: on WON, billing HTTP request with secret, tasks tomorrow / 3 days / 14 days, company tagged Customer, welcome email",
+    "API modules/workflow/templates/stale-deals-weekday-mornings.template.ts: 09:00 weekdays, more than 7 days in stage, no open task, follow-up task",
+    "FE locales/en/workflows-elements.json: On a schedule (Times, Days), Find records (Find: Deals; Where rules), For each (Take at most this many records), Send WhatsApp template (From, Template, To left empty = in a loop over deals, the deal's contact); API templates stickyNotes: Tests write and send nothing",
+    "FE locales/en/voiceqa-departments.json: Weighted, category What it covers, Only on calls it applies to, outcome.* One of a few choices, Counts as a success, reasons; callData.* One of a list, Text; FEAT Android recorder",
+    "FE locales/en/voiceqa-reports.json: Progress, Why calls were not",
+    "screen crm-dashboard.png: Won revenue, Open pipeline, Weighted forecast, Win rate, New deals by source, Why deals were lost, Deals needing attention"
+  ],
+  "updated": "2026-12-10"
+}

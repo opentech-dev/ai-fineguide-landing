@@ -1,0 +1,153 @@
+{
+  "set": "industries",
+  "slug": "manufacturing/crm",
+  "lang": "en",
+  "title": "CRM for Manufacturers: RFQs, Quotes and Repeat Orders",
+  "description": "A CRM set up for manufacturers: RFQs and quotes on a deals board, drawing revisions and annual volumes on each deal, export checks as tasks, quote chasing.",
+  "h1": "CRM for manufacturers: from RFQ to repeat production",
+  "target_phrase": "crm for manufacturers",
+  "answer": "A manufacturer's CRM tracks each request for quotation as a deal with the part number, drawing revision, annual volume and quote validity on it; moves it through feasibility, quote, samples and purchase order; records why quotes are lost; and gives sales, engineering and quality a task each time a quote needs work. In FineGuide, chats and calls with each buyer sit on the same account.",
+  "takeaways": [
+    "An RFQ deal type asks for drawing revision, annual volume, material and quote expiry on every quote.",
+    "Pipeline stages follow the real path: RFQ received, feasibility, quote sent, first article, PO received.",
+    "Lost reasons such as Tooling cost too high and Lead time show where quotes leak.",
+    "Export orders get a screening task before the quote goes out.",
+    "Chat quote requests become a task due in 2 hours through the Quote request from a chat template."
+  ],
+  "sections": [
+    {
+      "h2": "What should a manufacturer's CRM tell sales on a Monday morning?",
+      "md": "Job shops, contract manufacturers and makers of their own product lines sell the same way: a buyer sends a drawing or a specification, someone works out whether the plant can make it and at what cost, a quote goes out, and months later a purchase order may follow. The questions the sales manager asks every week are record questions:\n\n- Which RFQs are still waiting on engineering for a feasibility answer?\n- Which revision of the drawing did we quote, and has the buyer sent a newer one since?\n- Which quotes expire this week without a decision from the buyer?\n- How many quotes did we lose on tooling cost this quarter, and to whom?\n- Which first-article samples shipped, and has quality heard back?\n- Which framework agreements with OEM customers come up for renewal before the next price round?\n- Which distributor brought in the new pump-housing enquiry, and who is their contact?\n- Which export enquiries still need the buyer and end user checked?\n\nYour ERP or MRP system knows routings, stock and invoices. The CRM holds the commercial side: the people at each account, what was quoted against which revision, what was promised, and the next task. A deal's own page shows its stage, the time it has spent in that stage, its open tasks, and the chat or call it came from."
+    },
+    {
+      "h2": "How do you model OEM accounts, distributors and buyers?",
+      "md": "**Companies** are the businesses you quote: OEM customers, tier-one suppliers you sell components to, and distributors who resell your catalogue range. Under **CRM → Settings → Custom fields**, add the company fields the team looks up daily, for example ERP customer number, approved-supplier status, quality agreement signed (yes or no), preferred delivery terms and payment terms. A custom field is asked for on every company, so keep the list to what people really check.\n\n**Contacts** are the people behind a part number: the purchasing buyer who sends the RFQ, the design engineer who owns the drawing, the supplier quality engineer who signs off first articles, and the accounts payable clerk. Link each to their company, so every chat, call and email with any of them lands on the account's timeline. After importing a trade-fair badge list, use **Duplicates** to merge the same buyer entered twice.\n\n**Tags** mark what cuts across accounts: \"Key account\", \"Export\", \"Automotive\", \"Medical\", \"Payment stop\". Workflows can add or remove tags, and tags filter both contacts and deals."
+    },
+    {
+      "h2": "How should RFQs and quotes move on the deals board?",
+      "md": "Open **CRM → Deals** and create a pipeline for quotes with stages that match how work flows through your plant:\n\n| Stage | What it means |\n|---|---|\n| RFQ received | Drawing or specification in hand |\n| Feasibility review | Engineering checks process, material and tooling |\n| Quote sent | Price, lead time and validity sent to the buyer |\n| First article | Samples or a first-article inspection report under review |\n| PO received | Production order placed |\n\nGive each stage a probability, so a deal's **Probability** shows \"from the stage\" and the dashboard's **Weighted forecast** is not just a sum of hopes. Create a second pipeline for framework or blanket agreements you renew each year.\n\nThen add a deal type of your own under **CRM → Settings → Deal types**, for example \"RFQ\", with its own fields: drawing number and revision (Text), annual volume (Number), material (Text), target price (Number), quote due date and quote valid until (dates). Those fields are asked for only on deals of that type. The built-in types still fit: **New business** for a first part at a new customer, **Existing business** for a re-quote, **Upsell** for a new part family at a current account and **Renewal** for the yearly agreement.\n\nUnder **Lost reasons**, list what really loses manufacturing quotes: Price above target, Tooling cost too high, Lead time too long, Minimum order quantity, Specification not achievable, Capacity, Stayed with incumbent, Project cancelled by customer. Add **Won reasons** (Lead time, Quality record, Engineering support, Price) and **Lead sources** (Trade fair, Distributor, Website chat, Inbound call, Procurement portal, Referral)."
+    },
+    {
+      "h2": "Where do export checks and engineering reviews fit?",
+      "md": "Some steps are not sales steps but must happen before a quote leaves the building. Make them task types under **CRM → Settings → Task types**, each with its own fields and defaults (Assign to, Department, Priority, Due in days):\n\n- **Engineering review**: process route, tooling needed, critical tolerances, assigned to the engineering department, due in 3 days.\n- **First article**: part number, revision, inspection report attached, assigned to quality.\n- **Export screening**: buyer, end user, destination country, result.\n\nWhy a screening task? In the US, the International Trade Administration publishes the Consolidated Screening List, which combines the export screening lists of the Departments of Commerce, State and the Treasury; when a party matches, it says additional due diligence should be conducted before proceeding (trade.gov, read 10 December 2026). Rules differ by country, so check what applies to your products and destinations. Add a deal custom field \"Ships outside [your country]\" (Yes or no), then build a workflow in **Workflows → Yours → New workflow**: **On a record changing** (Which record: deal; Fire when the record is created) → **If / else** on that field → yes: **Create task** \"Screen buyer and end user\", Type of task: Export screening, Link to deal → **Notify** your export coordinator."
+    },
+    {
+      "h2": "Which workflows keep quotes from going cold?",
+      "md": "Three workflows cover most of the quote cycle:\n\n- **Quote request from a chat** (Workflows → Templates → Use this template). When the website assistant's collected `intent` contains \"quote\", it makes a task \"Prepare a quote\" due in 2 hours with the chat transcript in the notes, notifies whoever prepares quotes, and emails the visitor that the quote is on its way when they left an email. Change the assignee from the account owner to your estimator before turning it on. For a manufacturer, ask the assistant to collect the drawing number, quantity and material as Session Variables, so the estimator starts with them.\n- **Quote follow-up**: **On a record changing** (Which record: deal; Which field: stage; Only when it becomes: left empty) → **If / else** Deal › Stage › Name is Quote sent → yes: **Wait** 10 days → **Create task** \"Ask for a decision on the quote\", Link to deal. The trigger starts on every stage move and the If / else lets only quotes through. Pick a wait shorter than your usual quote validity.\n- **First article sent**: the same trigger and an **If / else** on Deal › Stage › Name is First article → yes: **Create task** for quality, \"Ask the customer's quality engineer for approval\", due in 7 days.\n\nRun each from **Tests** on a real deal first: a test runs the steps without writing anything."
+    },
+    {
+      "h2": "How should quote follow-up calls be scored?",
+      "md": "The call a few days after a quote goes out often decides the order. Record it and score it in **Voice QA**: create a department \"Quote follow-up\" under **Voice QA → Departments → Add Department** with **Weighted Scoring**, then add the rules in the table under **Scoring → Rules** in a category with What it covers set to \"a call to a buyer about a quote we sent\", type **Outgoing**, scored **Only on calls it applies to**. Add an **Outcome** \"Decision date agreed\" (Yes or No) and **Call data** such as `competing_supplier` (Text) and `objection` (One of a list: Price, Lead time, Tooling, MOQ, Specification). Each contact's calls then show their Voice QA score on the CRM record. Incoming RFQ calls are covered by the [manufacturing RFQ call scorecard](/templates/voice-qa-scorecard/manufacturing-rfq-calls/)."
+    },
+    {
+      "h2": "Which numbers should a manufacturing sales manager read?",
+      "md": "- **Quote win rate** and **Avg. days to win** on the **CRM → Dashboard**, filtered to the quotes pipeline. Long cycles usually sit in First article.\n- **Weighted forecast** and **Open pipeline**: expected order value by stage probability.\n- **Why deals were lost**: if Tooling cost too high leads, consider quoting tooling amortised over the annual volume.\n- **New deals by source**: whether distributors, fairs or the website chat bring the RFQs that turn into orders.\n- **Deals needing attention**: quotes with nothing planned.\n- **Engineering backlog**: open Engineering review tasks per engineer in **CRM → Tasks**, and how many are overdue.\n- **Follow-up call quality**: the Quote follow-up department's average score in **Voice QA → Reports**."
+    },
+    {
+      "h2": "What does a week look like at a contract machining shop?",
+      "md": "An illustration, not data from a real company. A 60-person CNC machining shop selling to equipment makers:\n\n- **Monday**: the website assistant takes two quote requests over the weekend. The template makes \"Prepare a quote\" tasks with drawing number, quantity and material already filled in.\n- **Tuesday**: an enquiry from abroad creates a deal with Ships outside set to yes; the export coordinator gets a screening task before engineering spends time on it.\n- **Wednesday**: engineering closes three reviews; one part needs a 5-axis fixture, and the estimator adds the tooling as a separate line.\n- **Thursday**: a buyer sends revision C of a drawing quoted at revision B. The rep updates the deal field and adds a comment with @mention to the estimator.\n- **Friday**: two quotes are lost, both marked Lead time too long. The dashboard shows four of those this month, which goes on the agenda for the planning meeting."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for quote follow-up calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Names the quote and revision",
+        "Agent states the quote number, part number and drawing revision quoted",
+        "15"
+      ],
+      [
+        "Checks the quote was received and read",
+        "Agent confirms the buyer has the quote and asks whether anything is unclear",
+        "10"
+      ],
+      [
+        "Asks where the decision stands",
+        "Agent asks who decides, by when, and what the buyer compares the quote with",
+        "20"
+      ],
+      [
+        "Handles the objection with facts",
+        "Agent answers price, lead-time or tooling concerns with options the plant can actually offer, not new promises",
+        "20"
+      ],
+      [
+        "Checks for drawing changes",
+        "Agent asks whether a newer revision or a change in volume is coming",
+        "15"
+      ],
+      [
+        "Agrees a decision date",
+        "Agent agrees a date for the decision or for the next call",
+        "15"
+      ],
+      [
+        "Confirms in writing",
+        "Agent says a short summary will follow by email",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "We already run an ERP and MRP. What does a CRM add for a factory?",
+      "a": "The commercial side: buyers and engineers at each account, every quote against its drawing revision, why quotes were lost, follow-up tasks, and the chats and calls with each buyer. A workflow's HTTP request step or n8n can pass a won deal to the ERP."
+    },
+    {
+      "q": "Can one RFQ cover several part numbers?",
+      "a": "Yes. Name the deal after the package and list the part numbers in its fields or notes, or create one deal per part when parts are decided separately. Both show on the account's timeline."
+    },
+    {
+      "q": "How do we keep track of drawing revisions?",
+      "a": "Put drawing number and revision on the RFQ deal type, attach the drawing to the deal's files, and add a comment when a new revision arrives, mentioning the estimator so they re-check the quote."
+    },
+    {
+      "q": "Can engineers see their review tasks in their calendar?",
+      "a": "Yes. Tasks with a deadline can sync both ways with Google Calendar, so engineering reviews and first-article dates show beside their other work."
+    },
+    {
+      "q": "Do distributors' enquiries get counted separately?",
+      "a": "Add the distributor as a lead source and link the distributor's company to the deal. New deals by source on the dashboard then shows how many RFQs each channel brings."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/templates/workflow/quote-request-from-chat/",
+    "/templates/voice-qa-scorecard/manufacturing-rfq-calls/",
+    "/industries/manufacturing/call-scoring/",
+    "/industries/b2b-distributors/crm/",
+    "/blog/what-is-an-ai-crm/",
+    "/templates/workflow/deal-won/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.trade.gov/consolidated-screening-list",
+      "title": "Consolidated Screening List - International Trade Administration",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-deal-page.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm.json nav.*: Dashboard, Contacts, Companies, Duplicates, Tasks, Deals, Settings",
+    "FE locales/en/crm-settings.json customFields.empty.description: a custom field is asked for on every company; nav: Custom fields, Task types, Deal types, Won reasons, Lost reasons, Lead sources",
+    "FE locales/en/crm-settings.json dealTypes.hint, typeFields.description: fields asked for only on a deal of this type; typePage.defaults.*: Assign to, Department, Priority, Due in (days)",
+    "FE locales/en/crm-deals.json rail.deal.probabilityFromStage, overview.glance.stage.inStage, overview.chat.title, rail.details.dealTypes.*",
+    "FE locales/en/crm-settings.json lostReasons.*, wonReasons.*, leadSources.*",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: intent contains quote, task due in 2 hours, notify, email visitor, assignee account owner",
+    "FE locales/en/workflows-elements.json: On a record changing (Which record, Which field, Only when it becomes left empty for a stage, Fire when the record is created), If / else, Wait, Create task (Type of task, Link to deal), Notify; Tests write nothing",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*, callData.*; voiceqa.json add.form.scoringType Weighted Scoring",
+    "FEAT; CLIN: tags, comments with @mentions, files, two-way Google Calendar sync of tasks with a deadline, contact's calls show Voice QA score",
+    "screen crm-dashboard.png: Won revenue, Open pipeline, Weighted forecast, Win rate, Avg. days to win, New deals by source, Why deals were lost, Deals needing attention",
+    "Stage checked by name (Quote sent, First article): a stage move is announced with the stage's stored id (API apps/backoffice-api/src/modules/crm/events/record-changed.ts:36-71) and Only when it becomes compares that stored value (API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:701-722), so the box is left empty and the first step is If / else Deal › Stage › Name is <stage>: API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:680-702 (the run's deal as the CRM holds it now), :135-145 (named records: id and name); API prisma/schema.prisma Deal @wf expose Stage; FE locales/en/workflows-elements.json condition.* (If / else)"
+  ],
+  "updated": "2026-12-10"
+}

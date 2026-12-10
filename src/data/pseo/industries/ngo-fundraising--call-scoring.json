@@ -1,0 +1,152 @@
+{
+  "set": "industries",
+  "slug": "ngo-fundraising/call-scoring",
+  "title": "Call Scoring for Charity Fundraising: Asks and Cancellations",
+  "description": "Score charity fundraising calls with Voice QA: outbound asks and supporter care cancellations, checked for disclosure, pressure and vulnerability.",
+  "h1": "Call scoring for charity fundraising teams",
+  "target_phrase": "call scoring for charity fundraising",
+  "answer": "Call scoring for charity fundraising checks every recorded call, in-house or agency, against your rules: did the caller say who they are calling for and why, ask once without pressure, stop when a supporter seemed vulnerable, and handle a cancellation without arguing? FineGuide's Voice QA scores each call per department, records the outcome and reasons, and lists the calls a supporter care manager must see today.",
+  "takeaways": [
+    "Score outbound asks and inbound supporter care calls in separate departments with their own rules.",
+    "A cancellation call is scored on doing what the supporter asked, not on keeping the gift.",
+    "Call data flags signs of vulnerability, so a workflow can pause phone asks for that supporter.",
+    "Agency calls can be scored too, which gives trustees evidence that fundraising agreements are monitored.",
+    "Needs attention shows each morning any call where a gift was taken after signs of vulnerability."
+  ],
+  "sections": [
+    {
+      "h2": "Which fundraising calls should a charity score?",
+      "md": "Most charities that phone supporters run two kinds of calls, and they need opposite instincts:\n\n- **Outbound asks.** Asking a one-off donor to start a monthly gift, asking a regular giver to increase it, or inviting a lapsed supporter back. Made by an in-house team or a telephone fundraising agency, often in evening shifts.\n- **Inbound supporter care.** \"I want to cancel my direct debit.\" \"Can I give less each month?\" \"Your caller rang my mother three times last week.\" \"I'm moving house; please update my address.\" These calls decide whether a supporter leaves with a good memory of the charity or a complaint.\n\nThank-you calls after a gift are a third type; the [non-profit CRM page](/industries/non-profits/crm/) has rules for those. This page covers asks and supporter care, which carry the reputational risk."
+    },
+    {
+      "h2": "What do the rules on fundraising calls ask for?",
+      "md": "Check the rules for your own country with your adviser. Two official sources show what regulators look at.\n\n**United States.** The FTC's guide to the Telemarketing Sales Rule says tax-exempt non-profit charities that conduct their own telemarketing are not covered by the rule, but most provisions apply to telefunders, the telemarketers who solicit charitable contributions on behalf of charities. Before any solicitation, a telefunder must disclose the identity of the charity and that the purpose of the call is to solicit a charitable contribution. Telefunders must follow the entity-specific do-not-call requirements, and calling before 8 a.m. or after 9 p.m. is among the practices they may not engage in (FTC, read 10 December 2026).\n\n**England and Wales.** The Charity Commission's guide to trustee duties (CC20) tells charities to register with the Fundraising Regulator and follow the Code of Fundraising Practice, says trustees must regularly monitor their fundraising agreements, and expects charities to be open about what they have done to protect vulnerable people and the public from undue pressure to donate. It also says professional fundraisers and commercial participators must make solicitation statements when raising funds for a charity (GOV.UK, read 10 December 2026).\n\nScoring every call turns those expectations into rules a manager can read results for. It does not replace your own compliance checks; it shows where calls drift from them."
+    },
+    {
+      "h2": "How should a fundraising team set up Voice QA?",
+      "md": "In **Voice QA → Departments → Add Department**, create:\n\n- **\"Telephone fundraising\"** for outbound asks, with **Weighted Scoring**. If you use an agency, create one department per agency, so each agency's results sit side by side. The full set of rules for ask calls is in the [donor fundraising call scorecard](/templates/voice-qa-scorecard/donor-fundraising-calls/).\n- **\"Supporter care\"** for inbound calls, also **Weighted Scoring**. Keep a few **General** rules for every call: names the charity, confirms who they are speaking to before discussing a gift, stays calm. Add a category \"Changes and cancellations\", with **What it covers**: \"The supporter asks to cancel, reduce, pause or change a regular gift, or complains about being contacted\", scored **Only on calls it applies to**, rule type **Incoming**. Use the rules in the table below.\n\nCalls reach Voice QA from the Android recorder on team phones, from your phone system through a Custom integration, or as recordings the agency sends you and you upload. Under **Processing**, turn on **Score new calls** and **Transcribe new calls**."
+    },
+    {
+      "h2": "What should the outcome and call data record?",
+      "md": "In the Supporter care department:\n\n**Outcome.** Name it \"Request completed\". **What to ask of each call**: \"Did the staff member do what the supporter asked on this call, or say exactly when it will be done?\" Answer **Yes or No**, with Yes as the success. Reasons when it is not: Tried to change the supporter's mind more than once, Needed a form the supporter did not have, Could not find the supporter's record, Call dropped.\n\n**Call data** under **Scoring → Call data**:\n\n- `request_type` (One of a list: Cancel, Reduce, Pause, Change details, Complaint about contact, Other)\n- `reason_given` (One of a list: Money is tight, Gives elsewhere, Unhappy with the charity, Bereavement, Moving abroad, No reason given)\n- `vulnerability_signs` (Yes or no). **What to look for**: \"Yes when the supporter seems confused, very distressed, unwell, recently bereaved or in financial hardship, in any words.\"\n- `contact_preferences_changed` (Yes or no)\n\nThe reason_given split in the reports tells the director of fundraising why regular gifts end, straight from supporters' words."
+    },
+    {
+      "h2": "Which calls should a supporter care manager see first?",
+      "md": "Under **Scoring → Needs attention**, add tabs:\n\n- **\"Pushed on a cancellation\"**: the outcome is not a success with the reason \"Tried to change the supporter's mind more than once\". **What to do**: \"Call the supporter back today, complete the request and apologise.\"\n- **\"Low score\"**: calls under 60.\n\nIn the Telephone fundraising department, add **\"Gift taken after signs of vulnerability\"**: list a call when the gift outcome is a success and the rule \"Notices signs of vulnerability and stops the ask\" scored 0. **What to do**: \"Supporter care calls to confirm or cancel the gift.\" Turn on **Only quotes found in the transcript** so the quote a manager reads is exactly what was said."
+    },
+    {
+      "h2": "Which workflow pauses phone asks for a vulnerable supporter?",
+      "md": "Build it in **Workflows → Yours → New workflow**:\n\n- Trigger: **On call evaluated** (In these departments: Telephone fundraising, Supporter care)\n- → **If / else**: the call is linked to a contact, and `vulnerability_signs` is Yes\n  - Yes → **Add or remove tags** (On: The contact; Add tags: \"No phone asks\") → **Create task** \"Review contact preferences\" (Assign to: the supporter care manager; Due: tomorrow; Link to contact; the call's conclusion in Notes)\n  - No → nothing\n\nLeave contacts with that tag out of the segments you build in **Telephony → Segments** and out of the files you send a calling agency. For coaching, start from **Workflows → Templates → Coaching after a low-scoring call** and change its \"Greeting\" rule to \"Completes the request without pressure\". Run both in **Tests** on a scored call first."
+    },
+    {
+      "h2": "Which reports show the fundraising calls are healthy?",
+      "md": "- **Outcome rate in Supporter care**: Request completed, and \"Why calls were not Request completed\" in **Voice QA → Reports → Progress**.\n- **Reasons supporters cancel**: the reason_given split, month on month.\n- **Weakest rules per department**: **Reports → Rules**; for agency departments, the Rule results CSV export for the agreement review.\n- **Callers who need coaching**: the Staff list, \"Scoring under 60\" and \"Work on these first\".\n- **Average score over time**: **Reports → Progress → Over time**, to see whether a new script or shift pattern changed behaviour.\n- **Supporter history**: each CRM contact's calls show their Voice QA score, so a supporter who has had three tense calls stands out."
+    },
+    {
+      "h2": "What does one month look like? An example",
+      "md": "An illustration for a medium-sized charity with an in-house supporter care team of three and one calling agency, not measured data:\n\n- **Week 1**: 1,140 agency ask calls and 310 supporter care calls are scored. The agency department averages 71; its weakest rule is \"Says what the call is for before asking\".\n- **Week 2**: \"Gift taken after signs of vulnerability\" lists two calls. In one, a supporter said she had just lost her husband and agreed to an upgrade. Supporter care calls her, cancels the upgrade and the workflow has already tagged her \"No phone asks\".\n- **Week 3**: in Supporter care, the reason_given split shows \"Money is tight\" up sharply. The team adds a pause option to its scripts.\n- **Week 4**: the Rule results CSV for the agency department goes to the fundraising director for the agreement review. \"Pushed on a cancellation\" lists four calls, all from one new team member, who gets a coaching review marked **To improve**."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for supporter care calls about cancelling or changing a gift (Incoming, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms what the supporter wants",
+        "Repeats the request (cancel, reduce, pause, change) back in the supporter's words",
+        "15"
+      ],
+      [
+        "Thanks them for their support so far",
+        "Thanks the supporter for what they have given, whatever they decide",
+        "10"
+      ],
+      [
+        "Offers an alternative at most once",
+        "May mention pausing or reducing once; accepts the answer and moves on",
+        "20"
+      ],
+      [
+        "Completes the request without pressure",
+        "Cancels or changes the gift on the call, or says exactly when it will be done",
+        "25"
+      ],
+      [
+        "Checks contact preferences",
+        "Asks whether and how the supporter is happy to hear from the charity in future",
+        "15"
+      ],
+      [
+        "Confirms in writing",
+        "Says a confirmation will follow by email or post",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can we score the calls our fundraising agency makes?",
+      "a": "Yes. Ask the agency for its recordings and upload them, or connect its phone system through a Custom integration, into a department for that agency. Its results then sit beside your in-house team's."
+    },
+    {
+      "q": "Isn't scoring cancellation calls a way to save more gifts?",
+      "a": "Not with these rules. They reward doing what the supporter asked, offering an alternative at most once and recording their preferences. The outcome is Request completed, not Gift saved."
+    },
+    {
+      "q": "How does the AI decide a supporter seems vulnerable?",
+      "a": "It reads the transcript for the situations described in What to look for, such as confusion, distress, bereavement or hardship, in the supporter's own words. A manager reviews every call it flags."
+    },
+    {
+      "q": "Do the rules change by country?",
+      "a": "They should. Write the rules to match the fundraising code and telephone rules that apply to you, for example the disclosures your regulator expects at the start of a call."
+    },
+    {
+      "q": "Which language are reports written in?",
+      "a": "Pick it under Processing → Report language; reports can be written in 30 languages, so calls in several languages can be reviewed in one."
+    }
+  ],
+  "related": [
+    "/voice-qa/",
+    "/templates/voice-qa-scorecard/donor-fundraising-calls/",
+    "/templates/call-script/lapsed-donor-reactivation/",
+    "/industries/non-profits/crm/",
+    "/industries/non-profits/website-chatbot/",
+    "/templates/workflow/coaching-after-low-scoring-call/",
+    "/blog/call-center-qa-checklist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule",
+      "title": "Complying with the Telemarketing Sales Rule - FTC",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.gov.uk/government/publications/charity-fundraising-a-guide-to-trustee-duties-cc20/charities-and-fundraising",
+      "title": "Charity fundraising: a guide to trustee duties (CC20) - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-staff-list.png",
+    "media/screens/voiceqa-progress.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa-departments.json list.add, add.scoring.weighted, rules.general.*, category.* (What it covers, Only on calls it applies to)",
+    "FE locales/en/voiceqa.json rulesEditor: rule type Incoming / Outgoing (BRIEF 4.6)",
+    "FE locales/en/voiceqa-departments.json processing.*: Score new calls, Transcribe new calls, Report language; FEAT 30 languages",
+    "FE locales/en/voiceqa-departments.json outcome.*: What to ask of each call, Yes or No, Counts as a success, reasons",
+    "FE locales/en/voiceqa-departments.json callData.*: One of a list, Yes or no, What to look for; workflows act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: conditions on outcome, reason, rule points, score; What to do; Only quotes found in the transcript",
+    "FE locales/en/workflows-elements.json triggers.callEvaluated, shared.departmentFilter, condition, addTags.* (On, Add tags), createTask.*; call-summary-on-contact.template.ts checks 'Is the call linked to a contact?'",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts",
+    "FE locales/en/telephony-segments.json: Telephony -> Segments",
+    "FE locales/en/voiceqa-reports.json: Progress (Over time, Why calls were not ...), Rules, export; voiceqa.json coaching Work on these first, Scoring under 60, review To improve",
+    "FEAT: each CRM contact's calls show their Voice QA score; BRIEF section 0 call sources (Android recorder, Custom integration, manual upload)"
+  ],
+  "updated": "2026-12-10",
+  "lang": "en"
+}
