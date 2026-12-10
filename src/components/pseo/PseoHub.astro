@@ -1,0 +1,157 @@
+---
+/**
+ * A set's hub (/integrations/, /alternatives/, /vs/, /templates/, /industries/, and /templates/<kind>/): the pages of
+ * the set that passed the gate, grouped (by category, industry or kind) with a jump to each group and a filter box,
+ * each linked by its own name and summary. CollectionPage + ItemList for search engines. English only. A hub with no
+ * published page yet stays out of the index.
+ */
+import '../../styles/pseo.css';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import ClosingCta from '../ClosingCta.astro';
+import { useTranslations } from '../../i18n/utils';
+import { LABELS as CL } from '../compare/labels';
+import { SETS, SITE, groupOf, listName, longDate, parts, pseoRecords, type SetId } from '../../pseo/site';
+import { humanize } from '../../pseo/config.mjs';
+
+interface Props {
+  set: SetId;
+  /** Only this kind (/templates/<kind>/). */
+  kind?: string;
+  /** Pages of the site listed first, in a group of their own (the industry overviews on /industries/). */
+  extra?: { heading: string; items: Array<{ href: string; name: string; summary: string }> };
+}
+const { set: setId, kind, extra } = Astro.props as Props;
+const t = useTranslations('en');
+const set = SETS[setId];
+const all = await pseoRecords(setId);
+const records = kind ? all.filter((r) => parts(r)[0] === kind) : all;
+const path = kind ? `${set.base}${kind}/` : set.base;
+
+const groups = new Map<string, typeof records>();
+for (const r of records) {
+  const g = groupOf(r);
+  groups.set(g, [...(groups.get(g) ?? []), r]);
+}
+const grouped = [...groups.entries()].sort(([a], [b]) => (a === 'More' ? 1 : b === 'More' ? -1 : a.localeCompare(b)));
+const anchor = (g: string) => `g-${g.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+const industryOverview = (rs: typeof records) => (setId === 'industries' ? extra?.items.find((i) => i.href === `/industries/${parts(rs[0])[0]}/`)?.href : undefined);
+
+const kindLabel = kind ? humanize(kind) : '';
+const title = kind ? `${kindLabel} templates | Fineguide` : set.hub.title;
+const description = kind
+  ? `${kindLabel} templates you can copy and adapt: ${records.length} ready-made ${records.length === 1 ? 'template' : 'templates'}, each with how to use it, in Fineguide or anywhere else.`
+  : set.hub.description;
+const updated = records.map((r) => r.updated).sort().pop();
+const listed = [...(extra?.items ?? []).map((i) => ({ name: i.name, url: `${SITE}${i.href}` })), ...records.map((r) => ({ name: listName(r), url: `${SITE}${r.path}` }))];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title.replace(/ \| Fineguide$/, ''),
+  url: `${SITE}${path}`,
+  inLanguage: 'en',
+  description,
+  ...(updated ? { dateModified: updated } : {}),
+  publisher: { '@id': `${SITE}/#org` },
+  about: { '@type': 'SoftwareApplication', name: 'Fineguide', url: `${SITE}/`, applicationCategory: 'BusinessApplication' },
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: listed.length,
+    itemListElement: listed.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: x.url })),
+  },
+};
+const crumbs: Array<[string, string]> = kind ? [[set.base, set.label], [path, kindLabel]] : [[path, set.label]];
+---
+
+<Layout title={title} description={description} lang="en" ogImage={set.og} jsonLd={jsonLd} hreflang={[['en', path]]} breadcrumb={crumbs} noindex={listed.length === 0}>
+  <Navbar t={t} lang="en" />
+  <main id="main-content">
+    <section class="pt-36 pb-14 md:pt-44 md:pb-16 px-6">
+      <div class="max-w-7xl mx-auto">
+        <p class="eyebrow mb-5">{kind ? <a href={set.base} class="hover:underline">{set.label}</a> : set.label}{updated && <><span aria-hidden="true"> · </span>Updated <time datetime={updated}>{longDate(updated)}</time></>}</p>
+        <h1 class="font-[var(--font-display)] text-[clamp(2.25rem,8vw,3rem)] sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.04] text-[var(--color-foreground)] text-balance">
+          {kind ? `${kindLabel} templates` : set.hub.h1}{!kind && <span class="text-[var(--color-primary)]">{set.hub.h1Accent}</span>}
+        </h1>
+        <p class="mt-8 max-w-4xl text-lg md:text-xl text-[var(--color-muted)] leading-relaxed">{kind ? description : set.hub.intro}</p>
+      </div>
+    </section>
+
+    <section class="py-14 md:py-16 px-6 border-t border-[var(--color-border)]/60">
+      <div class="max-w-7xl mx-auto">
+        {(grouped.length > 1 || extra) && (
+          <nav aria-label={set.hub.groupBy} class="flex flex-wrap gap-2">
+            {extra && <a href="#g-overviews" class="pseo-chip rounded-full border border-[var(--color-border)] px-4 py-2 text-sm text-[var(--color-foreground)] hover:border-[var(--color-accent-soft)]">{extra.heading}</a>}
+            {grouped.map(([g, rs]) => (
+              <a href={`#${anchor(g)}`} class="pseo-chip rounded-full border border-[var(--color-border)] px-4 py-2 text-sm text-[var(--color-foreground)] hover:border-[var(--color-accent-soft)]">{g} <span class="text-[var(--color-muted)] tabular-nums">{rs.length}</span></a>
+            ))}
+          </nav>
+        )}
+        {listed.length > 6 && (
+          <div class="mt-6 max-w-md">
+            <label for="pseo-filter" class="sr-only">Filter the list</label>
+            <input id="pseo-filter" type="search" placeholder="Filter by name…" autocomplete="off" class="w-full rounded-lg border border-[var(--color-border)] bg-white px-4 py-2.5 text-base text-[var(--color-foreground)] placeholder:text-[var(--color-muted)]" />
+          </div>
+        )}
+
+        {extra && (
+          <div id="g-overviews" class="pseo-group scroll-mt-24 mt-12">
+            <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{extra.heading}</h2>
+            <ul class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-x-12">
+              {extra.items.map((i) => (
+                <li class="pseo-item border-t border-[var(--color-border)] py-5" data-name={i.name.toLowerCase()}>
+                  <a href={i.href} class="text-lg md:text-xl font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{i.name}</a>
+                  <p class="mt-2 text-base text-[var(--color-muted)] leading-relaxed">{i.summary}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {grouped.map(([g, rs]) => (
+          <div id={anchor(g)} class="pseo-group scroll-mt-24 mt-12">
+            <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">
+              {industryOverview(rs) ? <a href={industryOverview(rs)} class="hover:text-[var(--color-primary)]">{g}</a> : g}
+            </h2>
+            <ul class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-x-12">
+              {rs.map((r) => (
+                <li class="pseo-item border-t border-[var(--color-border)] py-5" data-name={`${listName(r)} ${r.target_phrase}`.toLowerCase()}>
+                  <a href={r.path} class="text-lg md:text-xl font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{listName(r)}</a>
+                  <p class="mt-2 text-base text-[var(--color-muted)] leading-relaxed">{r.description}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        {listed.length === 0 && <p class="mt-4 text-lg text-[var(--color-muted)]">The first pages of this kind are being checked and will be listed here.</p>}
+
+        <p class="mt-14 text-base text-[var(--color-muted)]">
+          More: <a href="/integrations/" class="font-semibold text-[var(--color-primary)] hover:underline">Integrations</a> ·
+          <a href="/alternatives/" class="font-semibold text-[var(--color-primary)] hover:underline">Alternatives</a> ·
+          <a href="/vs/" class="font-semibold text-[var(--color-primary)] hover:underline">X vs Y</a> ·
+          <a href="/industries/" class="font-semibold text-[var(--color-primary)] hover:underline">Industries</a> ·
+          <a href="/templates/" class="font-semibold text-[var(--color-primary)] hover:underline">Templates</a> ·
+          <a href="/compare/" class="font-semibold text-[var(--color-primary)] hover:underline">Fineguide comparisons</a> ·
+          <a href="/best/" class="font-semibold text-[var(--color-primary)] hover:underline">Software guides</a> ·
+          <a href="/changelog/" class="font-semibold text-[var(--color-primary)] hover:underline">What’s new</a>
+        </p>
+      </div>
+    </section>
+    <ClosingCta lang="en" rule heading="Try Fineguide on your own customers" body="Start on the Free plan with 200 credits, no card needed, or book a 30-minute walkthrough." ctaPrimary={CL.en.ctaPrimary} ctaSecondary={CL.en.ctaSecondary} />
+  </main>
+  <Footer t={t} lang="en" />
+</Layout>
+
+<script>
+  const input = document.getElementById('pseo-filter') as HTMLInputElement | null;
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    document.querySelectorAll<HTMLElement>('.pseo-item').forEach((li) => {
+      li.hidden = !!q && !(li.dataset.name ?? '').includes(q);
+    });
+    document.querySelectorAll<HTMLElement>('.pseo-group').forEach((g) => {
+      g.hidden = !!q && !g.querySelector('.pseo-item:not([hidden])');
+    });
+  });
+</script>

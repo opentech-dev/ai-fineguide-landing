@@ -1,0 +1,13 @@
+---
+// /industries/ — the industry overviews (one-level pages, in every language) and the industry × solution pages
+// (src/data/pseo/industries). English only.
+import PseoHub from '../../components/pseo/PseoHub.astro';
+import { solution } from '../../data/solutions';
+
+const overviews = ['real-estate', 'ecommerce', 'clinics', 'education', 'hotels-travel'].map((slug) => {
+  const s = solution(`industries/${slug}`);
+  return { href: `/industries/${slug}/`, name: s.copy.en.meta.title.replace(/\s*\|\s*Fineguide.*$/, ''), summary: s.copy.en.meta.description };
+});
+---
+
+<PseoHub set="industries" extra={{ heading: 'Industry overviews', items: overviews }} />

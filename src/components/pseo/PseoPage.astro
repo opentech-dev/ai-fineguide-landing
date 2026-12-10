@@ -1,0 +1,332 @@
+---
+/**
+ * One programmatic page (src/data/pseo, src/pseo/site.ts), in the frame of the software guides (BestPage): the short
+ * answer and the takeaways, the table, the record's sections, the steps with the app's own screenshots, the template,
+ * the questions people ask, the links on, and the numbered sources with the date each was read. English only: the
+ * page names itself as the English page and x-default, and the build makes no other-language copy of it.
+ */
+import '../../styles/pseo.css';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import ClosingCta from '../ClosingCta.astro';
+import { useTranslations } from '../../i18n/utils';
+import { LABELS as CL } from '../compare/labels';
+import { SETS, SITE, listName, longDate, md, pageLabel, parts, type PseoRecord } from '../../pseo/site';
+import { SCREENS_DIR, SCREENS_URL, humanize } from '../../pseo/config.mjs';
+import { templateMarkdown } from '../../pseo/markdown';
+
+interface Props {
+  record: PseoRecord;
+}
+const { record: r } = Astro.props as Props;
+const t = useTranslations('en');
+const L = CL.en;
+const set = SETS[r.set];
+const url = `${SITE}${r.path}`;
+const mdUrl = `${SITE}${r.path}index.md`;
+
+// The breadcrumb: the set's hub, the middle level of a two-level address where it has a page, then this page.
+const p = parts(r);
+const trail: Array<[string, string]> = [[set.base, set.label]];
+if (r.set === 'industries') {
+  const own = ['real-estate', 'ecommerce', 'clinics', 'education', 'hotels-travel'].includes(p[0]);
+  trail.push([own ? `/industries/${p[0]}/` : `/industries/#${p[0]}`, humanize(p[0])]);
+}
+if (r.set === 'templates') trail.push([`/templates/${p[0]}/`, humanize(p[0])]);
+trail.push([r.path, listName(r)]);
+
+// A screenshot's size from its PNG header, so the page does not jump while it loads.
+const screenFile = (s: string) => s.replace(/^\/?(?:media\/screens\/|images\/pseo\/screens\/)/, '');
+function size(file: string): { width?: number; height?: number } {
+  try {
+    const b = readFileSync(join(process.cwd(), SCREENS_DIR, file));
+    if (b.toString('ascii', 1, 4) === 'PNG') return { width: b.readUInt32BE(16), height: b.readUInt32BE(20) };
+  } catch {}
+  return {};
+}
+const steps = (r.steps ?? []).map((s) => ({ ...s, src: s.screen ? `${SCREENS_URL}/${screenFile(s.screen)}` : undefined, ...(s.screen ? size(screenFile(s.screen)) : {}) }));
+const stepScreens = new Set(steps.map((s) => s.src).filter(Boolean));
+const gallery = (r.screens ?? []).map((s) => ({ src: `${SCREENS_URL}/${screenFile(s)}`, ...size(screenFile(s)), alt: humanize(screenFile(s).replace(/\.[a-z]+$/, '')) })).filter((g) => !stepScreens.has(g.src));
+
+const sections = await Promise.all(r.sections.map(async (s, i) => ({ h2: s.h2, id: `s-${i + 1}`, html: await md(s.md) })));
+const table = r.table
+  ? {
+      caption: r.table.caption,
+      columns: r.table.columns,
+      rows: await Promise.all(r.table.rows.map((row) => Promise.all(row.map(async (c) => (await md(String(c))).replace(/^<p>|<\/p>\s*$/g, ''))))),
+    }
+  : null;
+const tplText = templateMarkdown(r.template);
+const tplHtml = tplText ? await md(tplText) : '';
+const tplTitle = typeof r.template === 'object' && r.template?.title ? r.template.title : 'The template';
+const related = await Promise.all(r.related.map(async (path) => ({ path, label: await pageLabel(path) })));
+const sources = r.sources ?? [];
+
+const fineguideApp = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': `${SITE}/#app`,
+  name: 'Fineguide',
+  url: `${SITE}/`,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Web',
+  publisher: { '@id': `${SITE}/#org` },
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', description: 'Free plan', url: `${SITE}/pricing/` },
+};
+const jsonLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': r.set === 'templates' || r.set === 'integrations' ? 'TechArticle' : 'Article',
+    headline: r.title,
+    description: r.description,
+    url,
+    inLanguage: 'en',
+    datePublished: r.updated,
+    dateModified: r.updated,
+    author: { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Fineguide.AI', url: `${SITE}/` },
+    publisher: { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Fineguide.AI', logo: { '@type': 'ImageObject', url: `${SITE}/images/fineguide-mark-512.png` } },
+    image: `${SITE}${set.og}`,
+    mainEntityOfPage: url,
+    about: { '@id': `${SITE}/#app` },
+    keywords: r.target_phrase,
+    ...(sources.length ? { citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url, dateRead: s.read })) } : {}),
+  },
+  fineguideApp,
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'en',
+    mainEntity: r.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+if (steps.length) {
+  jsonLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: r.h1,
+    description: r.answer,
+    inLanguage: 'en',
+    step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text, url: `${url}#step-${i + 1}`, ...(s.src ? { image: `${SITE}${s.src}` } : {}) })),
+  });
+}
+// On alternatives and vs pages, the tools the table names (its first column) as a list.
+if (table && (r.set === 'alternatives' || r.set === 'vs')) {
+  const names = r.table!.rows.map((row) => String(row[0]).replace(/[*_[\]]|\(.*?\)/g, '').trim()).filter(Boolean);
+  jsonLd.push({ '@context': 'https://schema.org', '@type': 'ItemList', name: r.table!.caption ?? r.h1, numberOfItems: names.length, itemListElement: names.map((name, i) => ({ '@type': 'ListItem', position: i + 1, name })) });
+}
+
+const h2 = 'text-3xl md:text-4xl font-semibold tracking-tight leading-tight text-balance text-[var(--color-foreground)]';
+const isFg = (s: string) => /fine\s?guide/i.test(s);
+---
+
+<Layout
+  title={r.title}
+  description={r.description}
+  lang="en"
+  ogImage={set.og}
+  jsonLd={jsonLd}
+  hreflang={[['en', r.path]]}
+  breadcrumb={trail}
+  alternates={[{ type: 'text/markdown', href: mdUrl, title: `${r.title} (Markdown)` }]}
+>
+  <Navbar t={t} lang="en" />
+
+  <main id="main-content">
+    <section class="pt-36 pb-14 md:pt-44 md:pb-16 px-6">
+      <div class="max-w-7xl mx-auto">
+        <p class="eyebrow mb-5">
+          <a href={set.base} class="hover:underline">{set.label}</a>
+          <span aria-hidden="true"> · </span>
+          Updated <time datetime={r.updated}>{longDate(r.updated)}</time>
+        </p>
+        <h1 class="font-[var(--font-display)] text-[clamp(2.1rem,7vw,2.75rem)] sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.06] text-[var(--color-foreground)] text-balance max-w-5xl">{r.h1}</h1>
+        <div class="mt-10 max-w-4xl rounded-xl border border-[var(--color-border)] band-tint px-6 py-6 md:px-8 md:py-7">
+          <p class="eyebrow mb-3">{L.shortAnswer}</p>
+          <p class="text-lg md:text-xl text-[var(--color-foreground)] leading-relaxed text-pretty">{r.answer}</p>
+        </div>
+        <ul class="mt-8 max-w-4xl space-y-3">
+          {r.takeaways.map((k) => (
+            <li class="flex gap-3 text-base md:text-lg text-[var(--color-foreground)] leading-relaxed">
+              <span class="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" aria-hidden="true"></span>
+              <span>{k}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    {table && (
+      <section id="table" class="scroll-mt-24 py-16 md:py-20 px-6 band-tint">
+        <div class="max-w-7xl mx-auto">
+          {table.caption && <h2 class={h2}>{table.caption}</h2>}
+          <div class="mt-10 -mx-6 px-6 overflow-x-auto">
+            <table class="w-full md:min-w-[44rem] text-left border-collapse">
+              {table.caption && <caption class="sr-only">{table.caption}</caption>}
+              <thead>
+                <tr class="border-b border-[var(--color-border)]">
+                  {table.columns.map((c) => (
+                    <th scope="col" class="pb-3 pr-6 text-sm font-semibold text-[var(--color-muted)] align-bottom">{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {table.rows.map((row, ri) => (
+                  <tr class="border-b border-[var(--color-border)] align-top">
+                    {row.map((c, ci) =>
+                      ci === 0 ? (
+                        <th scope="row" class={`pseo-cell py-4 pr-6 text-base font-semibold ${isFg(r.table!.rows[ri][0]) ? 'text-[var(--color-primary)]' : 'text-[var(--color-foreground)]'}`} set:html={c} />
+                      ) : (
+                        <td class="pseo-cell py-4 pr-6 text-base leading-relaxed text-[var(--color-foreground)]" set:html={c} />
+                      ),
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {sources.length > 0 && <p class="mt-6 max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed">Facts about other products come from their own pages, listed under <a href="#sources" class="underline underline-offset-4">Sources</a> with the date each was read. No prices: see <a href="/pricing/" class="underline underline-offset-4">Fineguide’s pricing</a>.</p>}
+        </div>
+      </section>
+    )}
+
+    {sections.map((s, i) => (
+      <section id={s.id} class={`scroll-mt-24 py-14 md:py-16 px-6 ${i === 0 && !table ? 'border-t border-[var(--color-border)]/60' : ''}`}>
+        <div class="max-w-7xl mx-auto">
+          <h2 class={h2}>{s.h2}</h2>
+          <div class="pseo-prose mt-7" set:html={s.html} />
+        </div>
+      </section>
+    ))}
+
+    {steps.length > 0 && (
+      <section id="steps" class="scroll-mt-24 py-16 md:py-20 px-6 band-tint">
+        <div class="max-w-7xl mx-auto">
+          <h2 class={h2}>Step by step</h2>
+          <ol class="mt-10 max-w-5xl">
+            {steps.map((s, i) => (
+              <li id={`step-${i + 1}`} class="scroll-mt-24 border-t border-[var(--color-border)] py-8">
+                <div class="flex gap-5">
+                  <span class="font-[var(--font-display)] text-2xl font-semibold text-[var(--color-primary)] tabular-nums shrink-0">{String(i + 1).padStart(2, '0')}</span>
+                  <div class="min-w-0">
+                    <h3 class="text-xl md:text-2xl font-semibold tracking-tight text-[var(--color-foreground)]">{s.name}</h3>
+                    <p class="mt-3 text-base md:text-lg text-[var(--color-foreground)] leading-relaxed">{s.text}</p>
+                    {s.src && (
+                      <img src={s.src} alt={s.name} width={s.width} height={s.height} loading="lazy" decoding="async" class="mt-6 w-full h-auto rounded-xl border border-[var(--color-border)] bg-white" />
+                    )}
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )}
+
+    {gallery.length > 0 && (
+      <section id="screens" class="scroll-mt-24 py-14 md:py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+          <h2 class={h2}>In the app</h2>
+          <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+            {gallery.map((g) => (
+              <figure>
+                <img src={g.src} alt={g.alt} width={g.width} height={g.height} loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-[var(--color-border)] bg-white" />
+                <figcaption class="mt-3 text-sm text-[var(--color-muted)]">{g.alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {tplHtml && (
+      <section id="template" class="scroll-mt-24 py-16 md:py-20 px-6 band-tint">
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-wrap items-end justify-between gap-4">
+            <h2 class={h2}>{tplTitle}</h2>
+            <button type="button" data-copy-template data-text={tplText} class="rounded-lg border border-[var(--color-border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-primary)] hover:border-[var(--color-accent-soft)]">Copy as text</button>
+          </div>
+          <div class="pseo-prose mt-8 max-w-none rounded-xl border border-[var(--color-border)] bg-white px-6 py-6 md:px-8 md:py-8" set:html={tplHtml} />
+        </div>
+      </section>
+    )}
+
+    <section id="faq" class="scroll-mt-24 py-16 md:py-20 px-6">
+      <div class="max-w-7xl mx-auto">
+        <h2 class={h2}>{L.faqHeading}</h2>
+        <dl class="mt-10 max-w-4xl">
+          {r.faq.map((f) => (
+            <div class="border-t border-[var(--color-border)] py-6">
+              <dt class="text-lg md:text-xl font-semibold text-[var(--color-foreground)]">{f.q}</dt>
+              <dd class="mt-3 text-base text-[var(--color-muted)] leading-relaxed">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+
+    <section class="py-16 md:py-20 px-6 border-t border-[var(--color-border)]/60">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{L.keepReading}</h2>
+        <ul class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-12">
+          {related.map((x) => (
+            <li class="border-t border-[var(--color-border)] py-4">
+              <a href={x.path} class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{x.label}</a>
+            </li>
+          ))}
+          <li class="border-t border-[var(--color-border)] py-4">
+            <a href={set.base} class="text-lg font-semibold text-[var(--color-primary)] hover:underline">All {set.label.toLowerCase()}</a>
+          </li>
+          <li class="border-t border-[var(--color-border)] py-4">
+            <a href="/pricing/" class="text-lg font-semibold text-[var(--color-primary)] hover:underline">Fineguide pricing</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    {sources.length > 0 && (
+      <section id="sources" class="scroll-mt-24 py-14 md:py-16 px-6 border-t border-[var(--color-border)]/60">
+        <div class="max-w-7xl mx-auto">
+          <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">Sources</h2>
+          <ol class="mt-8 max-w-4xl space-y-4 text-sm text-[var(--color-muted)] leading-relaxed">
+            {sources.map((s, i) => (
+              <li id={`source-${i + 1}`} class="scroll-mt-24 flex gap-3">
+                <span class="tabular-nums shrink-0 w-9">[{i + 1}]</span>
+                <span class="min-w-0">
+                  <a href={s.url} rel="nofollow noopener" class="text-[var(--color-foreground)] underline decoration-[var(--color-border)] underline-offset-4 hover:text-[var(--color-primary)]">{s.title}</a>
+                  <span class="block text-xs break-all">{s.url.replace(/^https?:\/\//, '')} · read {longDate(s.read)}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <p class="mt-10 max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed">{L.correction}</p>
+        </div>
+      </section>
+    )}
+
+    <p class="px-6 pb-4 max-w-7xl mx-auto text-sm text-[var(--color-muted)]">
+      This page as Markdown: <a href={`${r.path}index.md`} class="underline underline-offset-4" type="text/markdown">{`${r.path}index.md`}</a>
+    </p>
+
+    <ClosingCta lang="en" rule heading="See it on your own customers" body="Start on the Free plan, no card needed, or book a 30-minute walkthrough of Fineguide on your operation." ctaPrimary={L.ctaPrimary} ctaSecondary={L.ctaSecondary} />
+  </main>
+
+  <Footer t={t} lang="en" />
+</Layout>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy-template]').forEach((b) => {
+    b.addEventListener('click', async () => {
+      // The template as Markdown text (an attribute: the Astro compiler hangs on a <template> with set:text).
+      const text = b.dataset.text ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const was = b.textContent;
+        b.textContent = 'Copied';
+        setTimeout(() => (b.textContent = was), 1600);
+      } catch {}
+    });
+  });
+</script>
