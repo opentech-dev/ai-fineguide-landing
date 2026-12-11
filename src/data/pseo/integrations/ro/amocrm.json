@@ -1,0 +1,131 @@
+{
+  "set": "integrations",
+  "slug": "amocrm",
+  "lang": "ro",
+  "title": "Integrare amoCRM cu chatbot AI pentru site | Fineguide",
+  "description": "Legi contul amoCRM de pe amocrm.ru de un asistent Fineguide: chaturile de pe site devin leaduri, managerii răspund din amoCRM, iar AI-ul se retrage.",
+  "h1": "Integrare amoCRM: chaturile de pe site ajung leaduri, iar AI-ul răspunde până intră managerul",
+  "target_phrase": "integrare amocrm chatbot",
+  "answer": "În Fineguide deschizi pagina Conectați aplicații a asistentului, alegi cardul AmoCRM și apeși Conectați amoCRM ca să autorizezi contul de pe amocrm.ru. Fineguide adaugă în amoCRM propria sursă de chat, creează un contact și un lead pentru fiecare conversație și scrie chatul acolo. Managerii răspund din amoCRM, iar asistentul se oprește când leadul e marcat #HumanEscalated sau predat unui operator.",
+  "takeaways": [
+    "Autorizarea trece prin fereastra OAuth a amoCRM, pe amocrm.ru, pornită din Conectați aplicații → AmoCRM → Conectați amoCRM.",
+    "Conversațiile de pe site și din widget apar în amoCRM prin sursa de chat Fineguide, fiecare cu contactul și leadul ei.",
+    "Răspunsul scris de manager în amoCRM ajunge la vizitator în chatul de pe site, iar asistentul nu mai răspunde în acea conversație.",
+    "La conectare apar în cont o etichetă roșie #HumanEscalated, un câmp de lead «Передано оператору» și un câmp de contact Session ID.",
+    "Permisiuni pentru canale listează toate sursele de chat ale contului; tu alegi la care are voie să răspundă asistentul."
+  ],
+  "sections": [
+    {
+      "h2": "De ce să legi amoCRM de un asistent AI?",
+      "md": "Multe firme din Moldova lucrează în amoCRM: școli de limbi străine, clinici, agenții de turism, magazine online. Managerii răspund clienților direct din fișa leadului și văd tot istoricul acolo. Dar CRM-ul singur nu răspunde vizitatorului care intră pe site la unu noaptea și vrea să afle cât costă cursul de engleză sau unde e cea mai apropiată filială.\n\nCardul AmoCRM din Fineguide umple golul fără să-ți muți echipa în altă aplicație. Asistentul răspunde pe site din ce a învățat despre afacerea ta, iar fiecare conversație se scrie în amoCRM pe măsură ce are loc. Managerii rămân în fișa de lead pe care o știu; când scriu ei, vizitatorul primește răspunsul lor și AI-ul se dă la o parte. Așa nu mai pierzi cererile venite noaptea și în weekend."
+    },
+    {
+      "h2": "Cu ce conturi amoCRM merge integrarea?",
+      "md": "Cardul e pentru conturile de pe **amocrm.ru**. Când apeși **Conectați amoCRM**, Fineguide deschide într-o fereastră pop-up pagina de autorizare `www.amocrm.ru/oauth`. Dacă firma ta lucrează în Kommo (kommo.com), folosește cardul separat Kommo, care se conectează la serviciul Kommo.\n\nDocumentația pentru dezvoltatori a amoCRM descrie fluxul standard OAuth 2.0: dai acces într-o fereastră modală, dintr-un cont în care ești administrator, iar integrarea rămâne conectată cu tokenuri pe care le reînnoiește singură. Nu copiezi chei și nu lipești niciun subdomeniu."
+    },
+    {
+      "h2": "Ce pregătește Fineguide în contul tău amoCRM?",
+      "md": "Imediat după autorizare, Fineguide pregătește contul ca asistentul și managerii să lucreze pe aceleași conversații:\n\n- **O sursă de chat proprie.** Sursa Fineguide e adăugată printre sursele de chat ale contului, dacă nu există deja. Conversațiile de pe site vin prin ea, așa că vezi dintr-o privire ce leaduri au venit de la asistentul AI.\n- **Un webhook** pentru evenimente de lead, contact, conversație și mesaj. Prin el Fineguide află când un manager scrie, ia o conversație în lucru, o închide sau schimbă un lead.\n- **O etichetă roșie `#HumanEscalated`**, pusă pe fiecare lead preluat de un om, ca echipa să-l poată filtra în pipeline.\n- **Un câmp de lead «Передано оператору»** („predat operatorului”): o bifă cu care managerul ia manual leadul de la asistent.\n- **Un câmp de contact *Session ID*** cu identificatorii conversațiilor din Fineguide, ca oricine să poată deschide transcrierea completă în **Mesaje**.\n\nPipeline-urile, etapele și utilizatorii tăi existenți rămân neatinși."
+    },
+    {
+      "h2": "Cum devine un chat de pe site lead în amoCRM?",
+      "md": "Când un vizitator începe să vorbească cu asistentul, Fineguide caută un contact potrivit în amoCRM: după conversație, după vizitatorul care revine, apoi după telefon și e-mail. Dacă îl găsește, îl folosește; dacă nu, creează un contact și un lead nou legat de el, cu sursa Fineguide ca sursă a leadului. Chatul e scris în acel lead mesaj cu mesaj: ce a spus vizitatorul și ce a răspuns asistentul.\n\nPe parcurs, asistentul strânge numele, telefonul și e-mailul. Fiecare detaliu nou ajunge în contactul din amoCRM imediat ce e cunoscut. Exemplu: Elena întreabă seara pe site-ul unei școli de limbi din Ungheni de grupele de germană și își lasă numărul. Dimineața, managerul deschide leadul și are deja numele, telefonul și toată discuția: poate suna direct, fără să mai întrebe ce a vrut."
+    },
+    {
+      "h2": "Cum preia managerul conversația de la asistent?",
+      "md": "Predarea folosește semnalele amoCRM:\n\n1. **Managerul scrie în chatul leadului.** Mesajul ajunge la vizitator în chatul de pe site, iar conversația e marcată ca preluată. Din acel moment asistentul nu mai răspunde în ea.\n2. **Managerul bifează «Передано оператору»** pe lead. Fineguide citește schimbarea din webhook și oprește asistentul pentru acea conversație; leadul primește eticheta `#HumanEscalated`.\n3. **O conversație din altă sursă de chat e luată în lucru.** Pentru sursele care nu sunt ale Fineguide, conversația pe care un manager o ia în lucru contează ca preluare.\n\nCând conversația se închide, preluarea se anulează și asistentul poate răspunde din nou. Debifarea câmpului face același lucru."
+    },
+    {
+      "h2": "Ce înseamnă Permisiuni pentru canale pe cardul AmoCRM?",
+      "md": "Un cont amoCRM are adesea mai multe surse de chat conectate. **Permisiuni pentru canale** (*Selectați canalele CRM în care asistentul are voie să răspundă.*) arată fiecare sursă a contului cu un comutator și un contor de tipul *1 din 4 activate*. La început e pornită doar sursa Fineguide. Un mesaj dintr-o sursă oprită rămâne pentru manageri.\n\nDacă adaugi mai târziu o sursă nouă în amoCRM, apasă **Reîncărcați**, pornește-o dacă vrei și apasă **Salvați modificările**. La o reconectare, comutatoarele setate înainte se păstrează.\n\nPentru WhatsApp, Fineguide are integrarea lui directă cu WhatsApp Business, separată de cardul AmoCRM."
+    },
+    {
+      "h2": "De ce are nevoie asistentul de un utilizator amoCRM?",
+      "md": "Secțiunea **Utilizator AI** (*Contul de utilizator AI trimite mesaje în numele asistentului în AmoCRM.*) cere **E-mail** și **Parolă** pentru un utilizator amoCRM care vorbește în numele asistentului. Creează-i un utilizator separat în amoCRM, dă-i un nume clar, de exemplu „Asistent site”, și salvează datele pe card. Cardul arată apoi *Configurat* și utilizatorul AI curent. Mesajele scrise de acest utilizator sunt recunoscute ca fiind ale asistentului: așa le deosebește Fineguide de răspunsul unui manager."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Deschide cardul AmoCRM",
+      "text": "Asistenți → asistentul tău → Conectați aplicații. Cardul AmoCRM scrie „Sincronizați conversațiile cu AmoCRM”. Apasă Conectați.",
+      "screen": "media/screens/assistant-connect-apps.png"
+    },
+    {
+      "name": "Autorizează pe amocrm.ru",
+      "text": "Apasă Conectați amoCRM. În fereastra amoCRM alege contul pe care îl administrezi și permite accesul. Aplicația arată „Conectarea la amoCRM a reușit!”."
+    },
+    {
+      "name": "Alege sursele de chat",
+      "text": "La Permisiuni pentru canale pornește sursele la care asistentul are voie să răspundă, apoi Salvați modificările. Folosește Reîncărcați după ce adaugi o sursă în amoCRM."
+    },
+    {
+      "name": "Salvează utilizatorul AI",
+      "text": "Introdu E-mailul și Parola utilizatorului amoCRM creat pentru asistent și apasă Salvați."
+    },
+    {
+      "name": "Verifică un lead de test",
+      "text": "Deschide chatul de pe site, scrie ca vizitator și lasă un număr de telefon. În amoCRM găsește leadul nou din sursa Fineguide, verifică telefonul din contact și răspunde ca manager ca să vezi preluarea."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Vizitatorul vede pe site ce îi scrie managerul din amoCRM?",
+      "a": "Da. Mesajul scris de manager în chatul leadului din amoCRM ajunge la vizitator în chatul de pe site, iar asistentul nu mai răspunde în acea conversație."
+    },
+    {
+      "q": "Ce e eticheta #HumanEscalated din amoCRM-ul meu?",
+      "a": "Fineguide o pune pe lead când un om preia conversația. E roșie, ca să poți filtra ușor leadurile pe care echipa le duce manual."
+    },
+    {
+      "q": "Cum îi dau chatul înapoi botului?",
+      "a": "Închide conversația în amoCRM sau debifează câmpul «Передано оператору» de pe lead. Preluarea se anulează și asistentul poate răspunde din nou acelui vizitator."
+    },
+    {
+      "q": "Clienții care revin nu-mi fac contacte dublate?",
+      "a": "Fineguide caută întâi contactul existent în amoCRM, după vizitatorul care revine, telefon sau e-mail, și îl folosește pe acela. Conversațiile noi se adaugă în câmpul Session ID al contactului, fără un al doilea contact."
+    },
+    {
+      "q": "Lucrăm în Kommo, nu în amoCRM. Ce card folosim?",
+      "a": "Cardul Kommo. El se conectează la kommo.com, iar cardul AmoCRM la amocrm.ru."
+    }
+  ],
+  "related": [
+    "/ro/compare/kommo-amocrm/",
+    "/ro/best/kommo-amocrm-alternatives/",
+    "/ro/integrations/website-chat-widget/",
+    "/ro/integrations/whatsapp/",
+    "/ro/website-ai-chatbot/",
+    "/ro/crm/",
+    "/ro/vs/kommo-vs-pipedrive/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.amocrm.ru/developers/content/oauth/oauth",
+      "title": "amoCRM developers: oAuth 2.0 (authorization in a modal window, administrator access, token lifetimes)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.amocrm.ru/developers/content/crm_platform/webhooks-format",
+      "title": "amoCRM developers: Webhooks",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.amocrm.ru/developers/content/chats/chat-api-reference",
+      "title": "amoCRM developers: Chats API reference",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-connect-apps.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend apps/ai-workspace/src/locales/en/agents-apps.json:30-32 (card text), :232-264 (Connect amoCRM, Channel Permissions, AI User, Disconnect AmoCRM)",
+    "ai-backoffice-frontend apps/ai-workspace/src/modules/agents/apps/ConnectAppsPage.tsx:1580 (AMOCRM_DOMAIN amocrm.ru), :1665 (www.amocrm.ru/oauth pop-up), :1750-1863 (permissions list, Reload, AI user form)",
+    "ai-backoffice-api apps/chat-api/src/integrations/amo-crm/amo.setup.ts:62-80 (existing channel switches kept on reconnect), :104-130 (FineGuide source created if missing), :134-144 (only FineGuide source on by default), :313-339 (webhook incl. add_message, update_talk, update_lead), :379 (#HumanEscalated tag, colour FF8F92), :409 (contact field Session ID), :455 (lead field Передано оператору)",
+    "ai-backoffice-api apps/chat-api/src/_v2/channels/amocrm/controller.ts:396-415 (talk closed clears escalation; external source in work = takeover), :518-570 (manager message forwarded to the visitor, escalation set), :640-650 + :1079 (channel permission check), :202-262 (lead field change syncs escalation)",
+    "ai-backoffice-api apps/chat-api/src/_v2/channels/amocrm/entity-service.ts:455-505 (name, phone, email written to contact; session id appended), :1043-1060 (lead created with FineGuide source and main contact), :1179 (escalation tag set)",
+    "ai-backoffice-api apps/chat-api/src/_v2/channels/amocrm/messenger.ts:95-135 (web chat messages posted into amoCRM; replies to other sources go to that chat)",
+    "ai-backoffice-api apps/chat-api/src/integrations/amo-crm/amo.auth.ts:122-125 (AI user credentials used for sending)"
+  ],
+  "updated": "2026-12-11"
+}
