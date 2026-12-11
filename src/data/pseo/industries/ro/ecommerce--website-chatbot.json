@@ -1,0 +1,125 @@
+{
+  "set": "industries",
+  "slug": "ecommerce/website-chatbot",
+  "lang": "ro",
+  "title": "Chatbot pentru site-ul magazinului online | Fineguide",
+  "description": "Chatbot pentru site-ul magazinului online: mărimi, stoc, statusul comenzii și retururi la orice oră, cu marfa deteriorată și banii predați echipei.",
+  "h1": "Chatbot pentru site-ul magazinului online",
+  "target_phrase": "chatbot pentru site magazin online",
+  "answer": "Un chatbot pe site-ul magazinului online răspunde la întrebările care altfel ajung în telefon sau în mesaje: ce mărime să iau, mai aveți pe stoc, unde e comanda mea, cum returnez. Citește statusul comenzii din magazin printr-o acțiune a asistentului, explică returul din politica ta și predă echipei, în Mesaje, marfa deteriorată, plățile duble și rambursările contestate.",
+  "takeaways": [
+    "Statusul comenzii vine din sistemul magazinului printr-o acțiune, după ce cumpărătorul dă numărul comenzii și telefonul.",
+    "Mărimile, livrarea și returul se explică doar din tabelele și paginile tale, nu din presupuneri.",
+    "Cu Imagini pornit, cumpărătorul trimite poza produsului deteriorat cât așteaptă un coleg.",
+    "Cererile angro și cadourile corporative rămân în CRM ca contact, cu o sarcină de revenire.",
+    "Apelurile echipei despre marfa deteriorată se evaluează în Voice QA cu reguli proprii."
+  ],
+  "sections": [
+    {
+      "h2": "Ce întreabă cumpărătorii în chatul de pe site?",
+      "md": "Ia chaturile pe o lună de la un magazin de haine și încălțăminte din Chișinău și vei găsi trei grupe de întrebări. Prima vine înainte de cumpărare, când omul încă se uită la produs:\n\n- „Port 38 la adidași, dar la modelul ăsta văd că se recomandă cu o mărime mai mare. Ce iau?”\n- „Geaca e mai degrabă lungă sau scurtă? Am 1,65.”\n- „Mai aveți rochia verde în S sau doar ce se vede pe site?”\n- „Codul de reducere zice că nu e valid.”\n- „Puteți pune un bilet de felicitare fără preț în colet?”\n\nA doua vine după comandă: „unde e comanda mea, scria 2–3 zile și azi e a cincea zi”, „pot schimba adresa, joi sunt la Bălți”. A treia e cea cu probleme: „cutia a venit strivită”, „mi-au luat banii de două ori”, „am trimis returul acum zece zile și banii n-au venit”.\n\nPrima grupă cere tabelele și descrierile tale. A doua cere date live din magazin. A treia cere un om care se uită în comandă și decide. Un chatbot își face treaba când rezolvă primele două la 23:00 duminica și dă a treia echipei, cu numărul comenzii deja scris în chat."
+    },
+    {
+      "h2": "Cum vede chatbotul statusul comenzii?",
+      "md": "Statusul e o **acțiune a asistentului**: o cerere pe care asistentul o trimite platformei magazinului în timpul conversației. Deschide **Asistenți → asistentul tău → Acțiuni** și alege varianta care ți se potrivește:\n\n- **Dintr-o comandă cURL**: lipești cererea de căutare a comenzii din documentația API a platformei.\n- **Conectați n8n**: când căutarea are mai mulți pași (găsești comanda, apoi urmărirea la curier), o construiești o dată ca flux n8n.\n- **Acțiune nouă**: completezi singur formularul.\n\nDă-i un nume, de exemplu `get_order_status`, și o propoziție clară la **Când se folosește**: „Caută o comandă după număr când vizitatorul întreabă unde îi este comanda.” Asistentul citește propoziția ca să știe când s-o folosească. La **Parametri de intrare** pui numărul comenzii și telefonul de la plasarea comenzii, ambele **Obligatoriu**: asistentul le cere pe amândouă, iar API-ul magazinului verifică dacă se potrivesc. Cheia API stă în antet, ca `{{secrets.store_api_key}}`; acțiunea nu pornește cu un secret pus în adresă. Apasă **Test** cu o comandă reală înainte s-o activezi.\n\nÎn **Instrucțiuni personalizate** scrie ce poate spune asistentul cu rezultatul: statusul, curierul și linkul de urmărire. Schimbarea adresei la o comandă expediată merge la un om."
+    },
+    {
+      "h2": "Cum pregătești răspunsurile despre mărimi și produse?",
+      "md": "În **Context de învățare** încarci ce știi deja despre produse: la **Documente** tabelele de mărimi și ghidurile de îngrijire (PDF, Excel sau CSV), la **Site-uri** paginile de livrare și retur (sunt citite cu subpagini și ținute la zi, deci o regulă nouă apare în răspunsuri fără reîncărcare), iar la **Întrebări și răspunsuri** răspunsurile exacte. În **Funcționalități**, la **La ce răspunde** alegi **Doar la ceea ce a învățat**, cu un **Răspuns la alte întrebări** de tipul „Te ajut cu mărimi, comenzi, livrare și retururi.”\n\nCâteva răspunsuri care merg aproape în orice magazin de haine, cu datele tale în paranteze:\n\n1. **Î:** Sunt între două mărimi. **R:** [Blugii noștri vin pe mărime.] Dacă ești între două, [ia-o pe cea mai mare]. Pe fiecare pagină de produs găsești tabelul cu [talia, șoldul și lungimea] în centimetri.\n2. **Î:** Pot folosi două coduri de reducere? **R:** Un singur cod pe comandă. Codurile nu se aplică [la produsele deja reduse].\n3. **Î:** Când revine pe stoc? **R:** Apasă „Anunță-mă” pe pagina produsului și îți scriem când apare mărimea ta.\n4. **Î:** Culoarea e ca în poză? **R:** Fotografiem la lumina zilei, dar ecranele diferă. În descriere scrie nuanța exactă, de exemplu [„verde salvie”].\n5. **Î:** Pot pune un bilet de felicitare? **R:** Da, îl scrii la finalizarea comenzii; coletele-cadou pleacă [fără preț pe bon]."
+    },
+    {
+      "h2": "Ce spune chatul despre retur și banii înapoi?",
+      "md": "Chatbotul repetă politica ta de retur. Nu inventează excepții, nu aprobă rambursări și nu decide cine plătește transportul înapoi: acestea sunt regulile și deciziile echipei. Pune politica pe site, adaug-o la **Site-uri** și pune cele trei-patru fraze cerute cel mai des ca răspunsuri exacte.\n\nDacă livrezi și în România sau în alte țări din UE, pornește de la regulile de acolo. Paginile Your Europe spun că un cumpărător online poate renunța în 14 zile fără să dea un motiv, socotite de la primirea mărfii; de regulă tot el plătește transportul retur, dacă vânzătorul nu s-a oferit să-l plătească sau nu l-a anunțat dinainte; iar printre excepții sunt produsele făcute la comandă sau personalizate și cele perisabile (Your Europe, citit pe 10 decembrie 2026). Verifică textul politicii pentru fiecare piață și încarcă textul tău, nu un rezumat al legii.\n\nO frază utilă în **Instrucțiuni personalizate**: „Când cineva întreabă dacă poate returna, spune termenul și condițiile din politica noastră, apoi pașii. Nu promite niciodată o sumă sau o dată de rambursare peste ce scrie în politică.”"
+    },
+    {
+      "h2": "Când trece chatul la un om și ce vede cumpărătorul?",
+      "md": "În **Transfer către un operator** pornești **Transferați chaturile echipei** și scrii la **Motive proprii**:\n\n> Transferă când cumpărătorul spune că a primit marfă deteriorată, defectă sau greșită; că i s-au luat banii de două ori sau după anulare; că rambursarea întârzie sau suma nu e corectă; că vrea să schimbe adresa ori să anuleze o comandă deja expediată; sau când e supărat.\n\nCumpărătorul vede în chat că e pus în legătură cu un operator, asistentul se oprește, iar chatul așteaptă în **Mesaje → Conversații** cu tot istoricul. La **Ce pot trimite vizitatorii** pornești **Imagini**, ca omul cu cutia strivită să atașeze poza cât așteaptă. Dacă preferă să lase detaliile, **Butonul pentru solicitări de asistență** deschide fiecare cerere în modulul de mesaje primite și pune o sarcină pe panoul implicit."
+    },
+    {
+      "h2": "Cum setezi pagina Funcționalități pentru un magazin?",
+      "md": "- **Întrebări sugerate**, ca butoane sub mesajul de bun venit: „Unde e comanda mea?”, „Cum fac retur?”, „Livrare și termene”, „Ajutor cu mărimea”.\n- **Colectați clienți potențiali**, cu **Când vizitatorul manifestă interes**: un cumpărător obișnuit primește răspunsul fără să lase date, dar o cafenea care vrea 40 de tricouri cu logo sau o firmă care caută cadouri de sărbători lasă numele și emailul. Fiecare devine contact în CRM, cu conversația legată și o sarcină de revenire în 24 de ore.\n- **Solicitări de apel și de contact**: cine vrea să fie sunat cere asta din chat; cererea ajunge în mesajele primite și pe email la echipă.\n- **Programul chatului**: **Întotdeauna**, fiindcă întrebările despre comenzi vin și noaptea.\n- **Sondaj NPS**: pornit, cu categorii precum Livrare, Produs, Retur, Site.\n\nApoi la **Publicați** alegi **Pe site-ul dvs.**: lipești codul o dată în șablonul temei și butonul de chat apare pe toate paginile. **Într-o pagină** pune chatul direct pe pagina de urmărire a comenzii. Interfața chatului există în 24 de limbi, iar asistentul răspunde în limba cumpărătorului: româna, rusa sau engleza unui client din diaspora."
+    },
+    {
+      "h2": "Ce flux de lucru continuă după chat?",
+      "md": "Pornești de la șablonul **After a chat is resolved** din galerie (**Fluxuri de lucru → Șabloane → Folosiți acest șablon**). Rulează la rezolvarea chatului, iar pasul **Clasificați** împarte chaturile în: răspuns dat, cere revenire, reclamație. O reclamație pune contactului eticheta „Complaint” și o sarcină pe azi; un chat care cere revenire așteaptă până a doua zi la 9:00 și, dacă e tot rezolvat, trimite un email care întreabă dacă omul a primit răspunsul.\n\nPentru un magazin, schimbă trei lucruri: sarcina pentru reclamații o dai șefei de relații cu clienții; adaugi a patra categorie, „Marfă deteriorată”, cu propriul pas **Creați sarcina** pe un panou Retururi; rescrii emailul pe tonul magazinului. Rulează-l întâi din **Teste** pe un chat real: testul nu scrie nimic și nu așteaptă dimineața."
+    },
+    {
+      "h2": "Cum evaluezi apelurile despre marfa deteriorată?",
+      "md": "Unele chaturi cu marfă deteriorată se termină cu „sunați-mă”. Acele apeluri decid dacă omul mai cumpără de la tine, deci merită evaluate. În **Voice QA → Departamente** adaugi „Relații cu clienții” cu **Evaluare ponderată**, apoi la **Evaluare → Reguli** o categorie „Marfă deteriorată sau greșită”, cu „Ce acoperă”: „un apel despre o comandă venită deteriorată, incompletă sau cu alt produs”, evaluată **Doar la apelurile cărora li se aplică**. O regulă care nu se aplică e lăsată deoparte, nu e socotită zero.\n\nLa **Datele apelului** adaugi „Soluție” (Înlocuire, Rambursare, Rambursare parțială, Retur întâi, Fără soluție) și „Curier” (text). Rapoartele arată apoi coletele cărui curier aduc cele mai multe apeluri."
+    }
+  ],
+  "table": {
+    "caption": "Exemplu de reguli Voice QA pentru apelurile despre comenzi deteriorate sau greșite (doar la apelurile cărora li se aplică)",
+    "columns": ["Regulă", "Ce trece", "Pondere"],
+    "rows": [
+      ["Confirmă comanda", "Confirmă numărul comenzii și produsul înainte de a propune o soluție", "10"],
+      ["Își cere scuze o dată, fără vină", "Își cere scuze și nu dă vina pe cumpărător sau pe curier", "10"],
+      ["Întreabă ce vrea omul", "Întreabă dacă preferă înlocuire, rambursare sau alt produs", "20"],
+      ["Spune pasul următor și când", "Explică ce urmează și în cât timp, după politica magazinului", "25"],
+      ["Nu cere retururi inutile", "Urmează politica privind trimiterea înapoi a produsului deteriorat", "15"],
+      ["Verifică adresa", "Confirmă adresa înainte să plece produsul de înlocuire", "10"],
+      ["Confirmă în scris", "Spune că va primi confirmarea în chat sau pe email", "10"]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Chatbotul poate spune unde e coletul?",
+      "a": "Da, dacă platforma magazinului are API. Adaugi la Acțiuni o căutare a comenzii cu numărul comenzii și telefonul ca parametri obligatorii; asistentul le cere, întreabă magazinul și dă statusul și linkul de urmărire."
+    },
+    {
+      "q": "Aprobă singur rambursări?",
+      "a": "Nu. Explică politica de retur și pașii, iar motivele de transfer trimit echipei rambursările contestate, marfa deteriorată și plățile duble."
+    },
+    {
+      "q": "Cumpărătorul poate trimite poza produsului stricat?",
+      "a": "Da. Pornești Imagini la Ce pot trimite vizitatorii, pe pagina Funcționalități, și omul atașează poze în chat."
+    },
+    {
+      "q": "Merge dacă vând și în România?",
+      "a": "Da. Asistentul răspunde în limba în care i se scrie, iar pentru fiecare piață încarci politica ta de livrare și retur."
+    },
+    {
+      "q": "Unde ajung cererile angro?",
+      "a": "Cu Colectați clienți potențiali pornit, datele omului se salvează ca contact în CRM, cu chatul legat și o sarcină de revenire în 24 de ore."
+    }
+  ],
+  "related": [
+    "/ro/website-ai-chatbot/",
+    "/ro/industries/ecommerce/",
+    "/ro/industries/ecommerce/whatsapp-assistant/",
+    "/ro/integrations/website-chat-widget/",
+    "/ro/best/ai-chatbots-for-websites/",
+    "/ro/knowledge-base/",
+    "/ro/voice-qa/"
+  ],
+  "sources": [
+    {
+      "url": "https://europa.eu/youreurope/citizens/consumers/shopping/returns/index_en.htm",
+      "title": "Returns and the right of withdrawal - Your Europe",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-action-edit.png",
+    "media/screens/messages-handover-website.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-actions.json page.*, form.*: Actions page (look up an order), From a cURL command, Connect n8n, New action, Name (get_order_status), When to use it ('Looks up an order by its number when the visitor asks where their order is'), Inputs Required, Test; secret only in a header",
+    "BRIEF 0: Assistant Actions confirmed for chat channels",
+    "FE modules/agents/actions/ActionsPage.tsx: secrets as {{secrets.name}}",
+    "FE locales/en/agents-context.json: Learning Context Documents (PDF, Excel, CSV), Websites (crawled with sub-pages, kept in sync), Questions and answers, Add a question",
+    "FE locales/en/agents-features.json scope.*: What it answers, Only what it has learned, Reply to other questions",
+    "FE locales/en/agents-features.json questions.*, leads.* (Collect leads, When the visitor shows interest), attachments.* (Images), requests.* (Support request button -> Inbox + task on default board; Calls and contact requests -> Inbox + emailed), hours.*, nps.*",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, 'Connecting you to an operator…', chat waits in Messages",
+    "FE locales/en/agents.json publish.*: Publish, On your website, Inside a page",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created, conversation linked, follow-up task due in 24 hours on interest",
+    "FEAT; CLIN: chat widget interface in 24 languages, replies in the visitor's language",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*: Weighted Scoring, Only on calls it applies to, call data One of a list / Text",
+    "API modules/workflow/templates/after-chat-resolved.template.ts: On chat resolved, Classify Answered / Needs follow-up / Complaint, tag Complaint + task due today, wait until next 9:00, email",
+    "API modules/workflow/templates/support-request-task.template.ts: A task for each support request",
+    "API templates stickyNotes: Tests run steps without writing anything",
+    "FEAT; screen assistant-analytics.png: Analytics intents, sentiment, satisfaction, sessions analysed"
+  ],
+  "updated": "2026-12-11"
+}

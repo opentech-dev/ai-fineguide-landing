@@ -1,0 +1,146 @@
+{
+  "set": "industries",
+  "slug": "logistics/whatsapp-assistant",
+  "lang": "ro",
+  "title": "Chatbot WhatsApp pentru transport și curierat | Fineguide",
+  "description": "Chatbot WhatsApp pentru firme de transport, curierat și expediții: statusul coletului din sistemul tău, cereri de ridicare, reclamații predate oamenilor.",
+  "h1": "Chatbot WhatsApp pentru firme de transport și curierat",
+  "target_phrase": "chatbot whatsapp pentru firme de transport",
+  "answer": "Un chatbot WhatsApp pentru o firmă de transport răspunde expeditorilor și destinatarilor pe numărul tău de business: află statusul unei expediții din sistemul tău printr-o acțiune, preia cereri de ridicare și de ofertă și explică pașii de livrare și de vămuire din ce i-ai încărcat. Marfa deteriorată, coletele pierdute, reținerile la vamă și clienții supărați ajung la echipă, cu numărul expediției deja notat.",
+  "takeaways": [
+    "„Unde e coletul meu?” primește răspuns în chat, printr-o acțiune care întreabă sistemul tău de urmărire.",
+    "Dispecerul păstrează WhatsApp Business pe telefon, iar asistentul răspunde pe același număr.",
+    "Marfa avariată, lipsurile și vama trec la un om, după motivele scrise de tine.",
+    "Un flux de lucru face din fiecare raport de avarie o sarcină pe panoul de reclamații.",
+    "Apelurile de revenire ale echipei de reclamații se evaluează în Voice QA, cu reguli proprii."
+  ],
+  "sections": [
+    {
+      "h2": "Ce întreabă clienții unei firme de transport pe WhatsApp?",
+      "md": "În Moldova, marfa se mișcă pe WhatsApp: șoferii, depozitele, magazinele online și firmele care trimit paleți în România sau în UE scriu acolo. Telefonul dispecerului de la o firmă de grupaj din Chișinău sau de la un curier care livrează în raioane se umple în fiecare zi cu aceleași mesaje:\n\n- „Unde e comanda 48213? Clientul zice că trebuia ieri.”\n- „Puteți ridica 3 paleți de la depozitul nostru din Bălți mâine până la prânz?”\n- „Până la ce oră trebuie să predau coletul ca să plece azi spre Cahul?”\n- „Șoferul n-a găsit pe nimeni. Puteți reveni vineri?”\n- „Două cutii au venit strivite. Cui trimit pozele?”\n- „Cât costă un palet de 400 kg până la Iași?”\n- „Camionul stă la vamă la Leușeni? Ce act lipsește?”\n- „Pot schimba adresa de livrare? Marfa e încă la depozit.”\n- „La ce oră vine șoferul? Închidem poarta la 16:00.”\n- „Îmi trimiteți CMR-ul semnat de marțea trecută?”\n\nMajoritatea au deja un răspuns undeva: în sistemul de urmărire, în tarife, în condițiile de transport. Restul, adică marfa avariată, vama și disputele, cer un om care își asumă. Asistentul răspunde la primele la orice oră și le predă pe celelalte cu detaliile strânse."
+    },
+    {
+      "h2": "Cum află asistentul unde e o expediție?",
+      "md": "Printr-o **acțiune a asistentului**. În **Asistenți → asistentul tău → Acțiuni** descrii o cerere pe care asistentul o poate trimite sistemului tău în timpul conversației: un nume, textul **Când se folosește**, **Adresa** pe care o apelează și **Parametrii de intrare** pe care îi cere clientului mai întâi, de exemplu numărul de urmărire. Asistentul citește numele și descrierea ca să știe când s-o folosească.\n\nAi trei căi: **Dintr-o comandă cURL** (lipești o cerere care merge, primită de la programator sau din documentația API a sistemului tău), **Conectați n8n** (când căutarea trece printr-un flux n8n) sau **Acțiune nouă**, dacă vrei să completezi formularul singur. Cheile API se salvează ca secrete, scrise `{{secrets.nume}}`, iar **Testați** trimite o cerere reală înainte s-o pornești. Captura de pe pagină are date demo: o firmă inventată, Acme Logistics, cu trei acțiuni: track_shipment, quote_pallet și book_pickup. La tine arată la fel: câte o acțiune pentru fiecare întrebare pe care dispecerii o primesc cel mai des."
+    },
+    {
+      "h2": "Dispecerul mai poate scrie de pe telefon?",
+      "md": "Da. WhatsApp se conectează la **Avansat → Conectați aplicații → WhatsApp**. Asistentul poate lucra pe numărul tău din aplicația WhatsApp Business, fără ca aplicația să dispară de pe telefonul dispecerului: el citește și scrie de la depozit ca de obicei. La conectare se pot aduce conversațiile din ultimele șase luni și contactele, așa că firmele care îți trimit marfă de ani de zile nu sunt tratate ca străine. Pe cardul aplicației vezi aprobarea numelui, ratingul de calitate și limita zilnică de la Meta."
+    },
+    {
+      "h2": "Ce conversații trec la un om?",
+      "md": "**Asistentul se ocupă de**: status, orele limită de predare, zonele de livrare, dimensiunile acceptate pentru palet și colet, ce înseamnă livrarea cu oblon, cum comanzi o ridicare, programul fiecărui depozit și de unde descarci documentele. Cererile de ridicare și de ofertă le preia cu adrese, greutăți și date, iar planificatorii doar confirmă.\n\n**Un om preia** când sunt la mijloc bani, răspundere sau vamă. În **Transfer către un operator** pornești **Transferați chaturile echipei** și scrii la **Motive proprii** când trebuie predată conversația:\n\n> Transferă când clientul spune că marfa a venit avariată, udă, incompletă sau deloc; când transportul e reținut la vamă sau clientul întreabă de taxe vamale; când întreabă de mărfuri periculoase, cu temperatură controlată sau de valoare mare; când contestă o factură; când livrarea a eșuat de două ori; sau când e furios ori pomenește de avocat sau de despăgubire.\n\nCa **Mesaj la transferul către un operator**, trimis o dată pe WhatsApp, merge ceva de felul: „Am transmis colegilor de la relații cu clienții. Dacă marfa e avariată, păstrează ambalajul și fă poze înainte s-o muți.” Clientul vede că vine un om, asistentul se oprește, iar conversația așteaptă în **Mesaje → Conversații**. Dacă nimeni nu scrie 20 de minute, revine la asistent; poți schimba asta.\n\nTermenele pentru reclamații le stabilesc contractele tale și regulile transportului pe care îl faci, iar ele diferă de la o rută la alta. Oricare ar fi, o reclamație notată din prima zi în chat îi ajută pe colegii de la reclamații să le respecte."
+    },
+    {
+      "h2": "Ce întrebări și răspunsuri încarci?",
+      "md": "Scrie răspunsuri scurte și exacte în **Context de învățare → Întrebări și răspunsuri** (**Adăugați o întrebare**). Asistentul le folosește când clientul întreabă același lucru cu alte cuvinte. Înlocuiește ce e între paranteze:\n\n1. **Î:** Până la ce oră comand ridicarea pentru mâine? **R:** Până la [15:00] într-o zi lucrătoare. După această oră ridicăm peste [două] zile lucrătoare.\n2. **Î:** Mă sună șoferul înainte? **R:** Da, dacă pui un telefon în comandă, șoferul sună cu [30] de minute înainte.\n3. **Î:** Ce înseamnă palet standard la voi? **R:** Bază de [1,2 × 0,8 m], înălțime până la [1,8 m] și până la [1.000 kg]. Paleții mai mari cer o ofertă separată.\n4. **Î:** Livrați în raioane? **R:** [Da, în toate raioanele, de [luni] până [vineri]; în sate mai mici livrăm în [zilele].]\n5. **Î:** Dacă nu e nimeni acasă? **R:** Șoferul revine în următoarea zi lucrătoare. După [două] încercări, coletul se întoarce la depozit și stă acolo [5] zile.\n6. **Î:** Ce acte trebuie pentru export în UE? **R:** Factura comercială și lista de colisaj pentru fiecare transport; unele mărfuri cer și certificate. Colegii de la vamă îți verifică actele înainte de ridicare."
+    },
+    {
+      "h2": "Cum arată un flux de lucru pentru avarii?",
+      "md": "Mai întâi strângi faptele ca **Variabile de sesiune**, completate la finalul conversației: `numar_urmarire` (Text), `tip_cerere` (O valoare dintr-o listă: Status, Ridicare, Ofertă, Avarie sau pierdere, Vamă, Factură, Altceva) și `avarie_raportata` (Da sau nu). Apoi, în **Fluxuri de lucru → Proprii → Flux de lucru nou**:\n\n- **La actualizarea informațiilor colectate** (Care asistent: cel de pe WhatsApp; Pe aceste canale: WhatsApp)\n- → **Dacă / altfel**: avarie_raportata e Da\n- → da: **Creați o sarcină** „Avarie: {număr}” pe panoul Reclamații, prioritate mare, termen azi, legată de contact, cu rezumatul conversației în note\n- → **Adăugați sau eliminați etichete**: contactul primește „Reclamație deschisă”\n- → **Notificați** șeful de reclamații\n- → nu: **Dacă / altfel** tip_cerere e Ridicare → **Creați o sarcină** pentru planificare, termen azi\n\nCând reclamația se închide, un al doilea flux poate trimite rezultatul cu **Trimiteți un șablon WhatsApp**. Rulează fiecare flux din **Teste** pe o conversație reală: testul parcurge pașii fără să scrie nimic."
+    },
+    {
+      "h2": "Cum evaluezi apelurile de revenire pentru reclamații?",
+      "md": "După un raport de avarie pe WhatsApp, cineva din echipă sună de obicei clientul. Apelul ăsta decide dacă rămâne la tine, așa că merită evaluat în **Voice QA**. Mergi la **Voice QA → Departamente → Adăugați un departament**, îl numești „Reclamații” și alegi **Evaluare ponderată**: o regulă de 20 de puncte cântărește dublu față de una de 10. Regulile din tabel le pui într-o categorie „Avarii și pierderi”, evaluată **Doar la apelurile cărora li se aplică**. O regulă care nu se aplică unui apel nu intră în scor și nu e numărată zero.\n\nLa **Evaluare → Datele apelului** adaugi ce citește AI-ul din fiecare apel: „Valoarea reclamată” (Număr), „Recepționat fără obiecții” (Da sau nu) și „Tipul avariei” (O valoare din listă: Strivit, Ud, Lipsă bucăți, Lipsă tot transportul, Marfă greșită)."
+    },
+    {
+      "h2": "Cum arată o zi la un transportator regional? Un exemplu",
+      "md": "O ilustrare, nu date reale. O firmă cu două depozite, Chișinău și Bălți, și douăsprezece dube, într-o marți:\n\n- **06:30–08:00**: 22 de mesaje înainte de deschidere. Paisprezece sunt „unde e livrarea”; asistentul rulează acțiunea de urmărire și dă fiecăruia statusul și intervalul. Trei sunt cereri de ridicare, preluate cu adrese și număr de paleți.\n- **09:15**: un magazin din Soroca scrie în rusă că două cutii au venit strivite. Conversația trece la om cu mesajul despre poze; fluxul pune sarcina pe panoul Reclamații, iar șeful de reclamații intră în chat în zece minute.\n- **12:00**: un exportator mic întreabă ce acte îi trebuie pentru un transport în Germania. Asistentul răspunde din întrebarea încărcată, apoi predă colegilor de la vamă când clientul întreabă de taxe.\n- **Ziua următoare**: Voice QA a evaluat apelul de revenire: a cerut poze, dar n-a întrebat dacă livrarea a fost semnată fără obiecții, și regula apare în lista de îndrumare."
+    },
+    {
+      "h2": "Ce cifre arată că asistentul își face treaba?",
+      "md": "- **Statusuri date fără om**: ponderea conversațiilor WhatsApp care n-au ajuns în Mesaje; intențiile din **Analiză** arată câte au fost despre urmărire.\n- **Timpul până la primul om pe avarii**: diferența dintre transfer și primul răspuns al echipei în **Mesaje → Conversații**.\n- **Reclamații deschise și închise**: panoul Reclamații din **CRM → Sarcini**.\n- **Calitatea apelurilor de revenire**: scorul mediu și regula cea mai slabă pentru departamentul Reclamații în **Voice QA → Rapoarte → Reguli**."
+    }
+  ],
+  "table": {
+    "caption": "Exemplu de reguli Voice QA pentru apelurile despre avarii și pierderi (doar unde se aplică)",
+    "columns": [
+      "Regulă",
+      "Ce înseamnă trecut",
+      "Pondere"
+    ],
+    "rows": [
+      [
+        "Confirmă transportul",
+        "Confirmă numărul de urmărire, expeditorul și data livrării înainte să discute avaria",
+        "10"
+      ],
+      [
+        "Întreabă cum s-a semnat recepția",
+        "Întreabă dacă actul de livrare a fost semnat fără obiecții sau cu mențiune despre avarie",
+        "20"
+      ],
+      [
+        "Cere dovezi",
+        "Cere poze cu marfa și cu ambalajul și roagă clientul să le păstreze",
+        "20"
+      ],
+      [
+        "Explică pașii reclamației",
+        "Spune ce trebuie să conțină reclamația scrisă și unde se trimite",
+        "15"
+      ],
+      [
+        "Dă un termen",
+        "Spune când revine cu răspuns, fără să promită rezultatul",
+        "15"
+      ],
+      [
+        "Nu își asumă vina la telefon",
+        "Nu promite plata și nu recunoaște vina înainte de analiza reclamației",
+        "10"
+      ],
+      [
+        "Recapitulează",
+        "Repetă pasul următor stabilit și spune că îl notează în reclamație",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Dispecerii noștri pierd WhatsApp-ul de pe telefon?",
+      "a": "Nu. Când conectezi un număr din aplicația WhatsApp Business, asistentul răspunde pe el, iar aplicația rămâne pe telefon, deci echipa citește și răspunde în continuare."
+    },
+    {
+      "q": "Trebuie să-i dăm acces la sistemul nostru de transport?",
+      "a": "Doar pentru statusul în timp real. Dacă sistemul are API, o acțiune îl întreabă în timpul conversației, cu numărul de urmărire. Dacă nu are, asistentul răspunde din ce ai încărcat și preia cererile pentru echipă."
+    },
+    {
+      "q": "Putem anunța clientul în ziua livrării?",
+      "a": "Da, cu un flux de lucru care are pasul Trimiteți un șablon WhatsApp și trimite unul dintre șabloanele tale aprobate, de exemplu intervalul orar al livrării."
+    },
+    {
+      "q": "Șoferii scriu în rusă, clienții în română. E o problemă?",
+      "a": "Nu. Asistentul răspunde în limba în care i se scrie, așa că același asistent servește șoferi, depozite și clienți care scriu în limbi diferite."
+    }
+  ],
+  "related": [
+    "/ro/whatsapp-ai-chatbot/",
+    "/ro/integrations/whatsapp-business-app/",
+    "/ro/guides/turn-whatsapp-chats-into-crm-leads/",
+    "/ro/industries/ecommerce/whatsapp-assistant/",
+    "/ro/automations/",
+    "/ro/messages/",
+    "/ro/voice-qa/"
+  ],
+  "screens": [
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/assistant-connect-apps.png"
+  ],
+  "facts_from_code": [
+    "FE modules/agents/actions/ActionsPage.tsx; FE locales/en/agents-actions.json page.*, form.*: From a cURL command, Connect n8n, New action; Name, When to use it, Address, Inputs, Test; secrets as {{secrets.name}}",
+    "screens assistant-actions.png / assistant-human-handoff.png: demo data (Mia, Acme Logistics, track_shipment, quote_pallet, book_pickup; damaged-shipment reasons)",
+    "BRIEF section 0: Assistant Actions confirmed for chat channels",
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp, whatsapp.sync.*, whatsapp.chips.*: app keeps working on your phone; chats from last six months and contacts brought in; name approval, quality rating, daily limit",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person (WhatsApp, Messenger, Instagram, Telegram), Connecting you to an operator, waits in Messages, back after 20 minutes",
+    "FE locales/en/agents-context.json faq.*: Learning Context -> Questions and answers, Add a question",
+    "FE locales/en/voiceqa.json add.form.*; voiceqa-departments.json rules.*, category.*, callData.*: Add Department, Weighted Scoring, Only on calls it applies to, call data types Number / Yes or no / One of a list",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; types Text, One of a list, Yes or no; lowercase_with_underscores",
+    "FE locales/en/workflows-elements.json: On collected info updated, Which assistant, On these channels, If / else, Create task, Add or remove tags, Notify, Send WhatsApp template (From, Template, To); Tests write nothing",
+    "FEAT: Analytics sessions analysed, satisfaction, sentiment, intents, needs-improvement; Messages -> Conversations; replies in the visitor's language",
+    "FE locales/en/voiceqa-reports.json: Reports -> Rules strongest / weakest"
+  ],
+  "updated": "2026-12-11"
+}
