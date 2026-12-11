@@ -136,22 +136,22 @@ const guide: BestGuide = {
         heading: 'Cum am ales și comparat',
         items: [
           { term: 'Cine este inclus', desc: 'Sisteme telefonice în cloud, platforme de contact center și CRM-uri cu telefonie integrată, pe care echipele le pun alături când pornesc sau schimbă un call center.' },
-          { term: 'Ce am comparat', desc: 'Trei lucruri, de pe paginile oficiale ale fiecărui furnizor: cum se conectează liniile (numere cumpărate, operatorul sau centrala ta), ce fac agenții AI și cum sunt evaluate apelurile. Nimic de pe site-uri de recenzii sau forumuri.' },
+          { term: 'Ce am comparat', desc: 'Trei lucruri, de pe paginile oficiale ale fiecărui furnizor: cum se conectează liniile (numere cumpărate, operatorul sau centrala proprie), ce fac agenții AI și cum sunt evaluate apelurile. Nimic de pe site-uri de recenzii sau forumuri.' },
           { term: 'Ce am lăsat deoparte', desc: 'Prețurile, prețurile pe utilizator și tarifele pe minut, care se schimbă des. Numele planurilor apar doar acolo unde furnizorul leagă o funcție de un plan.' },
-          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor și-a schimbat produsul, scrie la contact@fineguide.ai și corectăm pagina.' },
+          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor și-a schimbat produsul, scrieți-ne la contact@fineguide.ai și corectăm pagina.' },
         ],
       },
       listHeading: 'Platformele de call center, pe rând',
       glanceHeading: 'Cui i se potrivește fiecare soft de call center',
       faq: [
-        { q: 'Care este cel mai bun soft de call center pentru o firmă mică?', a: 'Unul care lucrează cu liniile pe care le ai și nu cere câte un instrument separat pentru fiecare pas. Aircall îi dă unei echipe mici un sistem telefonic în cloud; Fineguide îți păstrează operatorul sau centrala și adaugă agenți vocali AI, campanii, un CRM și evaluarea apelurilor pe aceeași platformă.' },
+        { q: 'Care este cel mai bun soft de call center pentru o firmă mică?', a: 'Unul care lucrează cu liniile pe care le aveți și nu cere câte un instrument separat pentru fiecare pas. Aircall îi dă unei echipe mici un sistem telefonic în cloud; Fineguide vă păstrează operatorul sau centrala și adaugă agenți vocali AI, campanii, un CRM și evaluarea apelurilor pe aceeași platformă.' },
         { q: 'Care este cel mai bun soft de call center cu AI?', a: 'Pentru un contact center mare, Five9, Talkdesk sau Salesforce, toate cu agenți AI și verificare automată a calității; pentru echipele care folosesc deja Zendesk, Zendesk voice cu agenții lui AI; pentru o echipă mică sau mijlocie care vrea AI pe propriile linii și evaluarea fiecărui apel înregistrat, Fineguide.' },
         { q: 'Ce soft de call center are agenți AI și evaluare automată a apelurilor?', a: 'Five9 (agenți AI și Agentic Quality Management pentru 100% din interacțiuni), Talkdesk (Autopilot și Quality Management pentru 100% din interacțiuni), Salesforce (Agentforce Voice și verificarea automată a tuturor interacțiunilor în contact center), Zendesk (agenți AI pe apeluri și add-on-ul AutoQA), Bitrix24 (scoruri CoPilot de potrivire cu scriptul) și Fineguide (agenți vocali AI și Voice QA).' },
-        { q: 'Ce soft de call center funcționează cu trunchiul meu SIP sau cu centrala mea?', a: 'Fineguide se conectează la operatorul sau centrala ta printr-un cont sau trunchi SIP standard (UDP, TCP sau TLS), așa că numerele și operatorul rămân cum sunt. Bitrix24 are un conector SIP pentru centrale de birou sau în cloud, Zendesk oferă linii SIP-IN pentru propriul operator, iar Talkdesk îți permite să porți numerele.' },
+        { q: 'Ce soft de call center funcționează cu trunchiul meu SIP sau cu centrala mea?', a: 'Fineguide se conectează la operatorul sau centrala dumneavoastră printr-un cont sau trunchi SIP standard (UDP, TCP sau TLS), așa că numerele și operatorul rămân cum sunt. Bitrix24 are un conector SIP pentru centrale de birou sau în cloud, Zendesk oferă linii SIP-IN pentru propriul operator, iar Talkdesk vă permite să portați numerele.' },
         { q: 'Care sunt alternative bune la Aircall și Talkdesk?', a: 'Pentru echipele care vor să își păstreze operatorul, să folosească agenți AI pe apeluri primite și efectuate și să evalueze fiecare apel după regulile proprii, Fineguide; pentru un contact center mare cu apelare predictivă și rețea vocală globală, Five9; pentru echipele de suport dintr-un helpdesk, Zendesk; pentru un spațiu de lucru al firmei cu telefonie, Bitrix24.' },
         { q: 'Poate AI-ul să evalueze fiecare apel dintr-un call center?', a: 'Da. Five9, Talkdesk și Salesforce spun că verifică 100% din interacțiuni, Zendesk AutoQA verifică fiecare conversație, inclusiv vocea, iar Voice QA de la Fineguide transcrie și evaluează fiecare apel înregistrat după regulile fiecărui departament, cu citate din apel.' },
       ],
-      closing: { heading: 'Rulează call centerul pe o singură platformă', body: 'Începe cu Fineguide pe planul Free, fără card, conectează o linie prin SIP și fă un apel de test, sau programează o prezentare de 30 de minute.' },
+      closing: { heading: 'Rulați call centerul pe o singură platformă', body: 'Începeți cu Fineguide pe planul Free, fără card, conectați o linie prin SIP și faceți un apel de test, sau programați o prezentare de 30 de minute.' },
     },
     ru: {
       meta: {

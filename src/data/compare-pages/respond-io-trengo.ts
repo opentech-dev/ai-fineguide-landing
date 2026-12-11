@@ -28,7 +28,7 @@ export const competitors = [
     facts: {
       ai: {
         en: 'AI Agents from the Growth plan answer from sources you approve (your website, product PDFs, Google Docs and CSV tables; websites re-sync on a schedule), qualify leads, recommend products, book appointments, move leads through Lifecycle stages and hand chats to people by role, online status or workload. On Advanced and Enterprise they check live data and update your CRM through HTTP requests or Workflows.',
-        ro: 'Agenții AI, de la planul Growth, răspund din sursele aprobate de tine (site-ul, PDF-uri cu produse, Google Docs și tabele CSV; site-urile se resincronizează periodic), califică lead-uri, recomandă produse, fac programări, mută lead-urile prin etapele Lifecycle și predau chaturile oamenilor după rol, prezență sau încărcare. Pe Advanced și Enterprise verifică date în timp real și actualizează CRM-ul prin cereri HTTP sau Workflows.',
+        ro: 'Agenții AI, de la planul Growth, răspund din sursele aprobate de dumneavoastră (site-ul, PDF-uri cu produse, Google Docs și tabele CSV; site-urile se resincronizează periodic), califică lead-uri, recomandă produse, fac programări, mută lead-urile prin etapele Lifecycle și predau chaturile oamenilor după rol, prezență sau încărcare. Pe Advanced și Enterprise verifică date în timp real și actualizează CRM-ul prin cereri HTTP sau Workflows.',
         ru: 'ИИ-агенты (с тарифа Growth) отвечают по одобренным вами источникам (сайт, PDF о продуктах, Google Docs и CSV-таблицы; сайты периодически пересинхронизируются), квалифицируют лидов, рекомендуют товары, записывают на встречи, переводят лидов по этапам Lifecycle и передают чаты людям по роли, статусу или загрузке. На Advanced и Enterprise они проверяют данные в реальном времени и обновляют CRM через HTTP-запросы или Workflows.',
         src: ['ai-agents', 'plans'],
       },
@@ -40,7 +40,7 @@ export const competitors = [
       },
       phone: {
         en: 'WhatsApp Business Calling, Messenger calls and VoIP calls through Telnyx (make and receive calls, port an existing number, record calls) land in the same inbox. The Voice AI Agent answers inbound calls on these channels and transfers live calls to a person, on Advanced and above; it does not place outbound calls, and the help article caps each AI-handled call at 3 minutes.',
-        ro: 'Apelurile WhatsApp Business Calling, apelurile Messenger și apelurile VoIP prin Telnyx (dai și primești apeluri, porți un număr existent, înregistrezi apelurile) ajung în același inbox. Agentul AI vocal răspunde la apelurile primite pe aceste canale și transferă apelul în direct unui om, de la Advanced în sus; nu face apeluri, iar articolul de ajutor limitează fiecare apel preluat de AI la 3 minute.',
+        ro: 'Apelurile WhatsApp Business Calling, apelurile Messenger și apelurile VoIP prin Telnyx (dați și primiți apeluri, portați un număr existent, înregistrați apelurile) ajung în același inbox. Agentul AI vocal răspunde la apelurile primite pe aceste canale și transferă apelul în direct unui om, de la Advanced în sus; nu face apeluri, iar articolul de ajutor limitează fiecare apel preluat de AI la 3 minute.',
         ru: 'Звонки WhatsApp Business Calling, звонки Messenger и VoIP-звонки через Telnyx (исходящие и входящие, перенос существующего номера, запись) попадают в тот же inbox. Голосовой ИИ-агент отвечает на входящие звонки в этих каналах и переводит живой звонок на человека — с тарифа Advanced; исходящих звонков он не делает, а справка ограничивает каждый звонок с ИИ тремя минутами.',
         src: ['voip', 'voice-agent'],
       },
@@ -82,7 +82,7 @@ export const competitors = [
     facts: {
       ai: {
         en: 'AI Agent on Boost and Pro (Base has a playground): it answers from your help centre, FAQs, product or service docs and any text, applies labels, triggers actions, checks live data in connected systems, books meetings and hands the conversation to the right person with its history, by escalation rules you set. AI Journeys and AI reporting from Boost.',
-        ro: 'AI Agent pe Boost și Pro (Base are un mediu de test): răspunde din centrul de ajutor, întrebările frecvente, documentația de produs sau servicii și orice text, aplică etichete, declanșează acțiuni, verifică date în timp real în sistemele conectate, face programări și predă conversația persoanei potrivite, cu istoric, după regulile de escaladare stabilite de tine. AI Journeys și rapoartele AI de la Boost.',
+        ro: 'AI Agent pe Boost și Pro (Base are un mediu de test): răspunde din centrul de ajutor, întrebările frecvente, documentația de produs sau servicii și orice text, aplică etichete, declanșează acțiuni, verifică date în timp real în sistemele conectate, face programări și predă conversația persoanei potrivite, cu istoric, după regulile de escaladare stabilite de dumneavoastră. AI Journeys și rapoartele AI de la Boost.',
         ru: 'AI Agent на Boost и Pro (на Base — песочница): отвечает по справочному центру, FAQ, документации о продуктах или услугах и любому тексту, ставит метки, запускает действия, проверяет данные в подключённых системах в реальном времени, записывает на встречи и передаёт разговор нужному сотруднику вместе с историей по вашим правилам эскалации. AI Journeys и ИИ-отчёты — с Boost.',
         src: ['ai-agent', 'plans'],
       },
@@ -94,7 +94,7 @@ export const competitors = [
       },
       phone: {
         en: 'Trengo Voice, an add-on: local or national numbers in 80+ countries or your existing number, calls made and received inside Trengo, IVR menus, queues and business hours, and recordings logged on the conversation, on a SIP phone, a softphone or the calling widget. The AI Voice Agent answers inbound calls in 70+ languages, routes or escalates them and keeps a transcript; its page does not mention outbound calls.',
-        ro: 'Trengo Voice, un add-on: numere locale sau naționale în peste 80 de țări sau numărul tău existent, apeluri date și primite în Trengo, meniuri IVR, cozi și program de lucru, iar înregistrările se salvează pe conversație, pe un telefon SIP, un softphone sau widgetul de apel. AI Voice Agent răspunde la apelurile primite în peste 70 de limbi, le direcționează sau le escaladează și păstrează transcrierea; pagina lui nu menționează apeluri efectuate.',
+        ro: 'Trengo Voice, un add-on: numere locale sau naționale în peste 80 de țări sau numărul dumneavoastră existent, apeluri date și primite în Trengo, meniuri IVR, cozi și program de lucru, iar înregistrările se salvează pe conversație, pe un telefon SIP, un softphone sau widgetul de apel. AI Voice Agent răspunde la apelurile primite în peste 70 de limbi, le direcționează sau le escaladează și păstrează transcrierea; pagina lui nu menționează apeluri efectuate.',
         ru: 'Trengo Voice — дополнение: местные или национальные номера в 80+ странах или ваш существующий номер, входящие и исходящие звонки внутри Trengo, IVR-меню, очереди и рабочие часы, записи сохраняются в диалоге; работает на SIP-телефоне, софтфоне или в виджете звонков. AI Voice Agent отвечает на входящие звонки на 70+ языках, маршрутизирует или эскалирует их и сохраняет расшифровку; об исходящих звонках на его странице не сказано.',
         src: ['voice', 'voice-agent', 'plans'],
       },
@@ -212,35 +212,35 @@ export const copy = {
     h1: 'Fineguide vs respond.io și Trengo:',
     h1Accent: 'un singur asistent AI pe chat și la telefon',
     shortAnswer:
-      'respond.io și Trengo sunt inboxuri omnicanal: aduc WhatsApp, Instagram, Messenger, Telegram, TikTok, email, chatul de pe site și apelurile într-un singur loc, cu agenți AI care răspund la mesaje și la apelurile primite și predau conversația oamenilor. Fineguide este o platformă construită pe AI, în care aceiași asistenți răspund pe chat și dau și apeluri prin propria ta centrală, cu CRM de vânzări, campanii de apeluri și evaluarea apelurilor cu Voice QA pe aceeași fișă de client. Alege respond.io sau Trengo pentru cel mai larg inbox de mesagerie; alege Fineguide când vânzările, apelurile și suportul trebuie să stea împreună.',
+      'respond.io și Trengo sunt inboxuri omnicanal: aduc WhatsApp, Instagram, Messenger, Telegram, TikTok, email, chatul de pe site și apelurile într-un singur loc, cu agenți AI care răspund la mesaje și la apelurile primite și predau conversația oamenilor. Fineguide este o platformă construită pe AI, în care aceiași asistenți răspund pe chat și dau și apeluri prin propria dvs. centrală, cu CRM de vânzări, campanii de apeluri și evaluarea apelurilor cu Voice QA pe aceeași fișă de client. Alegeți respond.io sau Trengo pentru cel mai larg inbox de mesagerie; alegeți Fineguide când vânzările, apelurile și suportul trebuie să stea împreună.',
     tableHeading: 'respond.io și Trengo față de Fineguide, rând cu rând',
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
-        { text: 'Apeluri AI în ambele sensuri, pe propria centrală. Asistenții Fineguide răspund la apelurile primite și sună prin SIP-ul tău, în 14 limbi, salută după prenume clienții cunoscuți din CRM, transferă la un om la cerere și salvează cererile de revenire ca sarcini în CRM. Agentul AI vocal respond.io răspunde doar la apelurile primite, iar pagina AI Voice Agent de la Trengo menționează doar apeluri primite.', refs: ['fg:fg-voice-ai', 'respond-io:voice-agent', 'trengo:voice-agent'] },
+        { text: 'Apeluri AI în ambele sensuri, pe propria centrală. Asistenții Fineguide răspund la apelurile primite și sună prin SIP-ul dumneavoastră, în 14 limbi, salută după prenume clienții cunoscuți din CRM, transferă la un om la cerere și salvează cererile de revenire ca sarcini în CRM. Agentul AI vocal respond.io răspunde doar la apelurile primite, iar pagina AI Voice Agent de la Trengo menționează doar apeluri primite.', refs: ['fg:fg-voice-ai', 'respond-io:voice-agent', 'trengo:voice-agent'] },
         { text: 'Campanii de apeluri făcute de AI: prospectare, sondaj și promoție, pe audiențe din CSV, contacte CRM sau etichete, cu reîncercări, ore de apel pentru fiecare zi a săptămânii și un apel de test înainte.', refs: ['fg:fg-campaigns'] },
-        { text: 'Fiecare apel înregistrat, evaluat. Voice QA transcrie fiecare apel și îl evaluează după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă, fișe de scor pe operator și rapoarte în 30 de limbi. Paginile respond.io și Trengo citite descriu înregistrări, transcrieri și rezumate, nu evaluare după lista ta de criterii.', refs: ['fg:fg-voice-qa', 'respond-io:voip', 'trengo:voice'] },
+        { text: 'Fiecare apel înregistrat, evaluat. Voice QA transcrie fiecare apel și îl evaluează după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă, fișe de scor pe operator și rapoarte în 30 de limbi. Paginile respond.io și Trengo citite descriu înregistrări, transcrieri și rezumate, nu evaluare după lista dumneavoastră de criterii.', refs: ['fg:fg-voice-qa', 'respond-io:voip', 'trengo:voice'] },
         { text: 'Un CRM de vânzări inclus, nu alături: contacte, companii, oportunități pe tablă sau în tabel cu valoare, probabilitate și dată estimată de închidere, sarcini cu sincronizare în ambele sensuri cu Google Calendar și rapoarte de vânzări cu prognoză ponderată și rată de câștig.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
         { text: 'Locuri pe care inboxurile nu le acoperă: un cont de utilizator Telegram (nu doar un bot) și Slack, plus direct în JivoChat, amoCRM și Kommo, unde asistentul lucrează în instrumentul pe care echipa îl folosește deja.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
-        'O bază de cunoștințe pentru fiecare client: prin REST API, fiecare utilizator al tău primește un context de învățare sub id-ul pe care îl folosești deja, iar un singur asistent îi răspunde fiecăruia doar din conținutul lui plus răspunsurile comune.',
+        'O bază de cunoștințe pentru fiecare client: prin REST API, fiecare utilizator al dumneavoastră primește un context de învățare sub id-ul pe care îl folosiți deja, iar un singur asistent îi răspunde fiecăruia doar din conținutul lui plus răspunsurile comune.',
       ],
     },
     choose: {
       heading: 'Cine ce ar trebui să aleagă',
       competitor: {
-        label: 'Alege respond.io sau Trengo dacă…',
+        label: 'Alegeți respond.io sau Trengo dacă…',
         items: [
-          'vrei numere de telefon și IVR chiar de la furnizorul inboxului (Trengo Voice);',
-          'echipa de vânzări lucrează în HubSpot sau Salesforce și ai nevoie doar de conversații alături.',
+          'doriți numere de telefon și IVR chiar de la furnizorul inboxului (Trengo Voice);',
+          'echipa de vânzări lucrează în HubSpot sau Salesforce și aveți nevoie doar de conversații alături.',
         ],
       },
       fineguide: {
-        label: 'Alege Fineguide dacă…',
+        label: 'Alegeți Fineguide dacă…',
         items: [
-          'vrei ca AI-ul să și sune și să ruleze campanii de apeluri, nu doar să răspundă;',
-          'ai un call center și vrei fiecare apel înregistrat evaluat după propriile reguli;',
-          'vrei CRM-ul, oportunitățile și prognoza pe aceeași fișă cu fiecare chat și apel;',
-          'echipa lucrează în amoCRM, Kommo sau JivoChat ori clienții îți scriu pe Telegram sau Slack.',
+          'doriți ca AI-ul să și sune și să ruleze campanii de apeluri, nu doar să răspundă;',
+          'aveți un call center și doriți ca fiecare apel înregistrat să fie evaluat după propriile reguli;',
+          'doriți CRM-ul, oportunitățile și prognoza pe aceeași fișă cu fiecare chat și apel;',
+          'echipa lucrează în amoCRM, Kommo sau JivoChat ori clienții vă scriu pe Telegram sau Slack.',
         ],
       },
     },
@@ -248,23 +248,23 @@ export const copy = {
       heading: 'Trecerea de la respond.io sau Trengo',
       intro: 'Contactele vin într-un tabel, iar canalele se reconectează pe rând, așa că ambele instrumente pot funcționa în paralel până când echipa e gata.',
       steps: [
-        { title: 'Începe cu planul Free', body: 'Creează un cont Fineguide (fără card), dă unui asistent site-ul, întrebările frecvente și documentele tale și testează-l în widgetul de chat.' },
-        { title: 'Exportă contactele', body: { text: 'În respond.io, Owners și Managers exportă Contacts, Conversations și Messages din Workspace settings → Data export. Din Trengo, ia lista de contacte ca tabel.', refs: ['respond-io:export'] } },
-        { title: 'Importă în Fineguide', body: { text: 'Importă fișierele (CSV, TSV, XLS sau XLSX), potrivește coloanele cu câmpurile personalizate și verifică duplicatele: un om confirmă fiecare unire.', refs: ['fg:fg-llms'] } },
-        { title: 'Reconectează canalele și emailul', body: { text: 'Conectează WhatsApp, Telegram, Instagram sau Messenger și propriile căsuțe de email prin IMAP și SMTP, apoi direcționează-le cu reguli și departamente în inboxul echipei.', refs: ['fg:fg-messages'] } },
-        { title: 'Adu liniile telefonice', body: { text: 'Conectează operatorul sau centrala prin SIP, dă fiecare număr unui asistent și setează orele de răspuns, transferul și opțiunile de revenire.', refs: ['fg:fg-voice-ai'] } },
+        { title: 'Începeți cu planul Free', body: 'Creați un cont Fineguide (fără card), dați unui asistent site-ul, întrebările frecvente și documentele dumneavoastră și testați-l în widgetul de chat.' },
+        { title: 'Exportați contactele', body: { text: 'În respond.io, Owners și Managers exportă Contacts, Conversations și Messages din Workspace settings → Data export. Din Trengo, luați lista de contacte ca tabel.', refs: ['respond-io:export'] } },
+        { title: 'Importați în Fineguide', body: { text: 'Importați fișierele (CSV, TSV, XLS sau XLSX), potriviți coloanele cu câmpurile personalizate și verificați duplicatele: un om confirmă fiecare unire.', refs: ['fg:fg-llms'] } },
+        { title: 'Reconectați canalele și emailul', body: { text: 'Conectați WhatsApp, Telegram, Instagram sau Messenger și propriile căsuțe de email prin IMAP și SMTP, apoi direcționați-le cu reguli și departamente în inboxul echipei.', refs: ['fg:fg-messages'] } },
+        { title: 'Aduceți liniile telefonice', body: { text: 'Conectați operatorul sau centrala prin SIP, dați fiecare număr unui asistent și setați orele de răspuns, transferul și opțiunile de revenire.', refs: ['fg:fg-voice-ai'] } },
       ],
     },
     faq: [
-      { q: 'Care este o alternativă bună la respond.io?', a: 'Pentru cel mai larg inbox de mesagerie, Trengo este instrumentul cel mai asemănător. Dacă vrei și AI care sună, un CRM de vânzări inclus și evaluarea apelurilor pe aceeași fișă, Fineguide este o alternativă.', refs: ['trengo:inbox', 'fg:fg-llms'] },
+      { q: 'Care este o alternativă bună la respond.io?', a: 'Pentru cel mai larg inbox de mesagerie, Trengo este instrumentul cel mai asemănător. Dacă doriți și AI care sună, un CRM de vânzări inclus și evaluarea apelurilor pe aceeași fișă, Fineguide este o alternativă.', refs: ['trengo:inbox', 'fg:fg-llms'] },
       { q: 'Care este o alternativă bună la Trengo?', a: 'respond.io este inboxul cel mai asemănător. Fineguide se potrivește echipelor care vor un singur asistent AI pe chat și pe apeluri în ambele sensuri, cu CRM și evaluarea apelurilor cu Voice QA.', refs: ['respond-io:integrations', 'fg:fg-voice-ai', 'fg:fg-voice-qa'] },
-      { q: 'Pot AI-ul de la respond.io sau Trengo să facă apeluri?', a: 'Articolul de ajutor respond.io spune că agentul AI vocal răspunde doar la apelurile primite, iar pagina AI Voice Agent de la Trengo descrie apeluri primite. Asistenții Fineguide sună și rulează campanii de apeluri prin propria ta centrală.', refs: ['respond-io:voice-agent', 'trengo:voice-agent', 'fg:fg-campaigns'] },
+      { q: 'Pot AI-ul de la respond.io sau Trengo să facă apeluri?', a: 'Articolul de ajutor respond.io spune că agentul AI vocal răspunde doar la apelurile primite, iar pagina AI Voice Agent de la Trengo descrie apeluri primite. Asistenții Fineguide sună și rulează campanii de apeluri prin propria dvs. centrală.', refs: ['respond-io:voice-agent', 'trengo:voice-agent', 'fg:fg-campaigns'] },
       { q: 'Fineguide aduce WhatsApp, Instagram și Telegram într-un singur inbox?', a: 'Da. Inboxul echipei reunește chatul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack și propriul email, cu coadă de direcționare, departamente și predare către un om.', refs: ['fg:fg-messages'] },
-      { q: 'Pot trece de la respond.io la Fineguide fără să pierd contactele?', a: 'Da. Exportă Contacts din Data export în respond.io, apoi importă fișierul în CRM-ul Fineguide, care citește CSV, TSV, XLS și XLSX și cere unui om să confirme fiecare unire de duplicate.', refs: ['respond-io:export', 'fg:fg-llms'] },
+      { q: 'Pot trece de la respond.io la Fineguide fără să pierd contactele?', a: 'Da. Exportați Contacts din Data export în respond.io, apoi importați fișierul în CRM-ul Fineguide, care citește CSV, TSV, XLS și XLSX și cere unui om să confirme fiecare unire de duplicate.', refs: ['respond-io:export', 'fg:fg-llms'] },
     ],
     closing: {
-      heading: 'Vezi Fineguide pe propriile canale',
-      body: 'Începe cu planul Free, fără card, sau programează o prezentare de 30 de minute pe operațiunea ta.',
+      heading: 'Vedeți Fineguide pe propriile canale',
+      body: 'Începeți cu planul Free, fără card, sau programați o prezentare de 30 de minute pe operațiunea dumneavoastră.',
     },
     extraLinks: [
       { href: '/ro/omnichannel-chatbot/', label: 'Chatbot AI omnicanal' },

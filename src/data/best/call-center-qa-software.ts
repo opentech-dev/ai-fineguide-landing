@@ -79,7 +79,7 @@ const guide: BestGuide = {
     },
   ],
   related: [
-    { path: '/voice-qa', label: { en: 'Voice QA: AI call scoring against your own rules', ro: 'Voice QA: evaluarea apelurilor după regulile tale', ru: 'Voice QA: оценка звонков по вашим правилам' } },
+    { path: '/voice-qa', label: { en: 'Voice QA: AI call scoring against your own rules', ro: 'Voice QA: evaluarea apelurilor după regulile dumneavoastră', ru: 'Voice QA: оценка звонков по вашим правилам' } },
     { path: '/call-center', label: { en: 'Call center software with AI voice agents', ro: 'Soft pentru call center cu agenți vocali AI', ru: 'Программа для колл-центра с голосовыми ИИ-агентами' } },
     { path: '/voice-ai', label: { en: 'AI Telephony', ro: 'AI Telephony', ru: 'AI Telephony' } },
     { path: '/compare/callminer-observe-ai', label: { en: 'CallMiner and Observe.AI vs Fineguide', ro: 'CallMiner și Observe.AI vs Fineguide', ru: 'CallMiner и Observe.AI против Fineguide' } },
@@ -135,7 +135,7 @@ const guide: BestGuide = {
       h1: 'Cel mai bun soft de control al calității și evaluare AI a apelurilor',
       h1Accent: ' în 2026',
       shortAnswer:
-        'Instrumentele de control al calității pentru call center pe care le compară cele mai multe echipe sunt Fineguide, Aircall, CallMiner, Five9, Observe.AI, Salesforce, Talkdesk și Zendesk. CallMiner și Observe.AI se potrivesc contact centerelor mari care vor analiză vocală enterprise; Five9, Talkdesk, Zendesk, Salesforce și Aircall evaluează apelurile în propriile platforme. Voice QA de la Fineguide evaluează fiecare apel înregistrat, din centrala ta, dintr-un upload sau prin API, după regulile fiecărui departament, cu citate din apel.',
+        'Instrumentele de control al calității pentru call center pe care le compară cele mai multe echipe sunt Fineguide, Aircall, CallMiner, Five9, Observe.AI, Salesforce, Talkdesk și Zendesk. CallMiner și Observe.AI se potrivesc contact centerelor mari care vor analiză vocală enterprise; Five9, Talkdesk, Zendesk, Salesforce și Aircall evaluează apelurile în propriile platforme. Voice QA de la Fineguide evaluează fiecare apel înregistrat, din centrala dumneavoastră, dintr-un upload sau prin API, după regulile fiecărui departament, cu citate din apel.',
       definition: {
         heading: 'Ce este un soft de control al calității pentru call center?',
         body:
@@ -145,22 +145,22 @@ const guide: BestGuide = {
         heading: 'Cum am ales și comparat',
         items: [
           { term: 'Cine este inclus', desc: 'Platforme de analiză vocală și suite de contact center sau helpdesk cu evaluare automată a apelurilor, pe care responsabilii de calitate le pun alături.' },
-          { term: 'Ce am comparat', desc: 'Trei lucruri, de pe paginile oficiale ale fiecărui furnizor: cum sunt evaluate apelurile, de unde vin înregistrările (sistemul lor telefonic sau al tău) și ce limbi sunt acceptate. Nimic de pe site-uri de recenzii sau forumuri.' },
+          { term: 'Ce am comparat', desc: 'Trei lucruri, de pe paginile oficiale ale fiecărui furnizor: cum sunt evaluate apelurile, de unde vin înregistrările (sistemul lor telefonic sau al dumneavoastră) și ce limbi sunt acceptate. Nimic de pe site-uri de recenzii sau forumuri.' },
           { term: 'Ce am lăsat deoparte', desc: 'Prețurile și tarifele pe minut sau pe utilizator ale altor furnizori, care se schimbă des. Tariful în credite al Fineguide este pe pagina de prețuri.' },
-          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor și-a schimbat produsul, scrie la contact@fineguide.ai și corectăm pagina.' },
+          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor și-a schimbat produsul, scrieți-ne la contact@fineguide.ai și corectăm pagina.' },
         ],
       },
       listHeading: 'Instrumentele de evaluare, pe rând',
       glanceHeading: 'Cui i se potrivește fiecare soft de evaluare',
       faq: [
-        { q: 'Care este cel mai bun soft de control al calității pentru call center?', a: 'Pentru un contact center mare care vrea analiză vocală enterprise, CallMiner sau Observe.AI; pentru echipele care lucrează deja într-o platformă de contact center sau helpdesk, evaluarea ei proprie (Five9, Talkdesk, Zendesk AutoQA, Salesforce, Aircall); pentru a evalua înregistrări din orice sistem telefonic după checklistul tău, Voice QA de la Fineguide.' },
+        { q: 'Care este cel mai bun soft de control al calității pentru call center?', a: 'Pentru un contact center mare care vrea analiză vocală enterprise, CallMiner sau Observe.AI; pentru echipele care lucrează deja într-o platformă de contact center sau helpdesk, evaluarea ei proprie (Five9, Talkdesk, Zendesk AutoQA, Salesforce, Aircall); pentru a evalua înregistrări din orice sistem telefonic după checklistul dumneavoastră, Voice QA de la Fineguide.' },
         { q: 'Ce instrumente evaluează automat 100% din apelurile unui call center?', a: 'CallMiner, Five9, Observe.AI și Talkdesk spun că evaluează 100% din interacțiuni, contact centerul Salesforce verifică toate interacțiunile operatorilor umani și AI, iar Zendesk AutoQA verifică fiecare conversație. Fineguide evaluează fiecare apel înregistrat pe care îl primește, după regulile fiecărui departament.' },
         { q: 'Ce soft poate evalua apelurile înregistrate din centrala mea după checklistul meu?', a: 'Voice QA de la Fineguide primește înregistrări dintr-un sistem telefonic conectat, prin upload (până la 50 MB pe fișier), prin API sau din aplicația Fineguide de înregistrare a apelurilor pentru Android, și evaluează fiecare după regulile și ponderile setate pe departament, cu explicația, citate și o sugestie pentru fiecare regulă.' },
-        { q: 'Care sunt alternative bune la CallMiner și Observe.AI pentru un call center mic?', a: 'Pentru o echipă mai mică ce vrea evaluarea AI a apelurilor fără o platformă completă de analiză, Voice QA de la Fineguide evaluează apelurile pe departamente, după regulile tale, și se plătește în credite pe minut de înregistrare; echipele care folosesc deja Talkdesk, Zendesk sau Aircall pot folosi evaluarea inclusă acolo.' },
+        { q: 'Care sunt alternative bune la CallMiner și Observe.AI pentru un call center mic?', a: 'Pentru o echipă mai mică ce vrea evaluarea AI a apelurilor fără o platformă completă de analiză, Voice QA de la Fineguide evaluează apelurile pe departamente, după regulile dumneavoastră, și se plătește în credite pe minut de înregistrare; echipele care folosesc deja Talkdesk, Zendesk sau Aircall pot folosi evaluarea inclusă acolo.' },
         { q: 'Funcționează evaluarea AI a apelurilor și în alte limbi decât engleza?', a: 'Da. CallMiner transcrie în sute de limbi, Aircall are evaluarea verificată în 7 limbi și încă 17 pe cât posibil, iar Voice QA de la Fineguide scrie rapoartele în 30 de limbi.' },
         { q: 'Cum funcționează evaluarea AI a apelurilor?', a: 'Înregistrarea este transcrisă, apoi un model AI verifică conversația după fiecare regulă din checklist și dă un scor. În Fineguide fiecare notă vine cu explicația, trei-cinci citate din apel și o sugestie, iar scorurile se adună în fișe pe operator și panouri pe departament, operator și regulă.' },
       ],
-      closing: { heading: 'Evaluează fiecare apel, nu un eșantion', body: 'Începe cu Fineguide pe planul Free, fără card, încarcă câteva înregistrări și vezi-le evaluate după regulile tale.' },
+      closing: { heading: 'Evaluați fiecare apel, nu un eșantion', body: 'Începeți cu Fineguide pe planul Free, fără card, încărcați câteva înregistrări și vedeți-le evaluate după regulile dumneavoastră.' },
     },
     ru: {
       meta: {

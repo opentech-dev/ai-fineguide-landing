@@ -139,7 +139,7 @@ const guide: BestGuide = {
       shortAnswer:
         'Alternativele la respond.io pe care le cântăresc cel mai des echipele sunt Fineguide, Freshdesk, Intercom, JivoChat, Kommo, Tidio, Trengo și Zendesk. Trengo este cel mai apropiat inbox de același tip; Intercom, Zendesk și Freshdesk se potrivesc echipelor de suport care vor un helpdesk; Tidio și JivoChat, echipelor mici de chat live; Kommo, vânzărilor prin mesagerie. Fineguide adaugă apeluri AI în direct, primite și efectuate, și un CRM pe aceeași fișă de client.',
       definition: {
-        heading: 'Ce este respond.io și de ce ai căuta o alternativă?',
+        heading: 'Ce este respond.io și de ce ați căuta o alternativă?',
         body:
           'respond.io este o platformă de mesagerie cu clienții care pune WhatsApp, Instagram, Messenger, Telegram, TikTok, Viber, LINE, WeChat, SMS, email și chatul de pe site într-un singur inbox de echipă, cu agenți AI de la planul Growth care răspund din surse aprobate, califică lead-uri și predau chaturile oamenilor. Echipele caută altceva când vor un helpdesk cu tichete, un CRM de vânzări integrat, un instrument de chat live mai simplu sau AI care și sună clienții.',
       },
@@ -149,20 +149,20 @@ const guide: BestGuide = {
           { term: 'Cine este inclus', desc: 'Platformele pe care cumpărătorii le pun lângă respond.io când vor un singur inbox comun cu AI pe aplicațiile de mesagerie: inboxuri omnicanal, suite de suport, instrumente de chat live și CRM-uri construite în jurul mesageriei.' },
           { term: 'Ce am comparat', desc: 'Trei lucruri, de pe paginile oficiale ale fiecărui furnizor: ce face agentul AI, ce canale de mesagerie acoperă și cum lucrează cu apelurile telefonice. Nimic de pe site-uri de recenzii, forumuri sau comunicate de presă.' },
           { term: 'Ce am lăsat deoparte', desc: 'Prețurile, prețurile planurilor și perioadele de probă, care se schimbă des. Numele planurilor apar doar acolo unde furnizorul leagă o funcție de un plan.' },
-          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor își schimbă produsul, scrie la contact@fineguide.ai și corectăm pagina.' },
+          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor își schimbă produsul, scrieți-ne la contact@fineguide.ai și corectăm pagina.' },
         ],
       },
       listHeading: 'Alternativele, pe rând',
       glanceHeading: 'Cui i se potrivește fiecare alternativă',
       faq: [
         { q: 'Care sunt cele mai bune alternative la respond.io?', a: 'Trengo este cel mai apropiat inbox omnicanal de același tip. Intercom, Zendesk și Freshdesk se potrivesc echipelor de suport care vor tichete; Tidio și JivoChat, echipelor mici axate pe chat live; Kommo, vânzărilor prin mesagerie. Fineguide se potrivește echipelor care vor și AI la apeluri în direct, și un CRM pe aceeași fișă.' },
-        { q: 'Există o alternativă la respond.io care răspunde și la telefon?', a: 'Da. Asistenții Fineguide răspund și sună în direct prin propria ta centrală (SIP), în 14 limbi, și rulează campanii de apeluri. AI Voice Agent de la Trengo răspunde la apelurile primite; Intercom (Fin Voice) și Zendesk (agenți AI cu Zendesk voice) pun și ei AI pe apeluri. Voice AI Agent de la respond.io răspunde la apelurile primite și nu sună în afară.' },
+        { q: 'Există o alternativă la respond.io care răspunde și la telefon?', a: 'Da. Asistenții Fineguide răspund și sună în direct prin propria dumneavoastră centrală (SIP), în 14 limbi, și rulează campanii de apeluri. AI Voice Agent de la Trengo răspunde la apelurile primite; Intercom (Fin Voice) și Zendesk (agenți AI cu Zendesk voice) pun și ei AI pe apeluri. Voice AI Agent de la respond.io răspunde la apelurile primite și nu sună în afară.' },
         { q: 'Care este o alternativă bună la Trengo sau respond.io pentru o echipă mică?', a: 'Echipele mici aleg adesea Tidio sau JivoChat pentru chat live cu aplicații de mesagerie, ori Kommo când chaturile sunt vânzări. Fineguide are un plan Free cu 200 de credite, fără card, și pune chatul de pe site, mesageria, emailul și apelurile într-un singur inbox de echipă.' },
-        { q: 'Ce inbox comun are AI pe toate canalele?', a: 'Fiecare instrument din acest ghid își asociază canalele de mesagerie cu un agent AI. Inboxul de echipă Fineguide cuprinde opt canale de chat și emailul tău, cu coadă de distribuire, reguli de rutare, departamente și predare către un om, iar același asistent preia și apelurile.' },
+        { q: 'Ce inbox comun are AI pe toate canalele?', a: 'Fiecare instrument din acest ghid își asociază canalele de mesagerie cu un agent AI. Inboxul de echipă Fineguide cuprinde opt canale de chat și emailul dumneavoastră, cu coadă de distribuire, reguli de rutare, departamente și predare către un om, iar același asistent preia și apelurile.' },
         { q: 'Ce alternativă la respond.io are CRM integrat?', a: 'Kommo este un CRM de vânzări construit în jurul mesageriei, iar Fineguide include un CRM cu contacte, companii, oportunități, sarcini și rapoarte de vânzări pe aceeași fișă cu conversațiile. respond.io se conectează nativ la HubSpot și Salesforce.' },
         { q: 'Ce alternative acoperă și Telegram, pe lângă WhatsApp?', a: 'Fineguide (un bot Telegram sau un cont de utilizator Telegram), Trengo, Kommo și JivoChat listează Telegram lângă WhatsApp, iar Intercom îl listează pe pagina canalelor.' },
       ],
-      closing: { heading: 'Toate canalele, un singur inbox, inclusiv apelurile', body: 'Începe cu Fineguide pe planul Free, fără card, sau programează o prezentare de 30 de minute pe canalele tale.' },
+      closing: { heading: 'Toate canalele, un singur inbox, inclusiv apelurile', body: 'Începeți cu Fineguide pe planul Free, fără card, sau programați o prezentare de 30 de minute pe canalele dumneavoastră.' },
     },
     ru: {
       meta: {

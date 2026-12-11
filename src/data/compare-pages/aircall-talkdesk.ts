@@ -128,7 +128,7 @@ export const page = {
   label: { en: 'Aircall and Talkdesk', ro: 'Aircall și Talkdesk', ru: 'Aircall и Talkdesk' },
   summary: {
     en: 'A cloud phone system and a full cloud contact center, against AI voice agents, call scoring, a CRM and a team inbox on the phone system you already have.',
-    ro: 'Un sistem telefonic în cloud și un call center complet în cloud, față de agenți vocali AI, evaluarea apelurilor, CRM și inbox de echipă pe centrala telefonică pe care o ai deja.',
+    ro: 'Un sistem telefonic în cloud și un call center complet în cloud, față de agenți vocali AI, evaluarea apelurilor, CRM și inbox de echipă pe centrala telefonică pe care o aveți deja.',
     ru: 'Облачная телефония и полноценный облачный колл-центр против голосовых ИИ-агентов, оценки звонков, CRM и общего inbox на той телефонии, что у вас уже есть.',
   },
   langs: ['en', 'ro', 'ru'],
@@ -272,23 +272,23 @@ export const copy = {
       'Alternativă la Aircall și Talkdesk, comparată punct cu punct: agenți vocali AI, evaluarea apelurilor, CRM, inbox și limbi, verificate pe site-urile lor.',
     crumb: 'Aircall și Talkdesk',
     h1: 'Fineguide vs Aircall și Talkdesk:',
-    h1Accent: 'agenți vocali AI pe centrala pe care o ai',
+    h1Accent: 'agenți vocali AI pe centrala pe care o aveți',
     shortAnswer:
-      'Aircall este un sistem telefonic în cloud pentru echipele de vânzări și suport, iar Talkdesk un call center complet în cloud; amândouă oferă numere, rutarea apelurilor și AI propriu. Fineguide lucrează pe linia telefonică pe care o ai deja: pune agenți vocali AI pe operatorul sau centrala ta prin SIP, evaluează apelurile înregistrate cu Voice QA și ține CRM-ul și inboxul echipei pe aceeași fișă de client. Alege Aircall sau Talkdesk pentru sistemul telefonic în sine; alege Fineguide pentru AI, evaluarea apelurilor și fișa clientului din jurul apelurilor.',
+      'Aircall este un sistem telefonic în cloud pentru echipele de vânzări și suport, iar Talkdesk un call center complet în cloud; amândouă oferă numere, rutarea apelurilor și AI propriu. Fineguide lucrează pe linia telefonică pe care o aveți deja: pune agenți vocali AI pe operatorul sau centrala dumneavoastră prin SIP, evaluează apelurile înregistrate cu Voice QA și ține CRM-ul și inboxul echipei pe aceeași fișă de client. Alegeți Aircall sau Talkdesk pentru sistemul telefonic în sine; alegeți Fineguide pentru AI, evaluarea apelurilor și fișa clientului din jurul apelurilor.',
     tableHeading: 'Aircall, Talkdesk și Fineguide, rând cu rând',
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
         {
-          text: 'Agenți vocali AI pe centrala pe care o ai. Fineguide se conectează la operatorul sau centrala ta prin SIP standard, așa că numerele rămân unde sunt; agenții vocali AI răspund la apelurile primite, derulează campanii de apeluri, îi salută pe apelanții cunoscuți pe prenume din CRM, transferă apelul la echipă la cerere și salvează cererile de revenire ca sarcini în CRM. (Aircall spune că AI Voice Agent funcționează și fără sistemul telefonic Aircall.)',
+          text: 'Agenți vocali AI pe centrala pe care o aveți. Fineguide se conectează la operatorul sau centrala dumneavoastră prin SIP standard, așa că numerele rămân unde sunt; agenții vocali AI răspund la apelurile primite, derulează campanii de apeluri, îi salută pe apelanții cunoscuți pe prenume din CRM, transferă apelul la echipă la cerere și salvează cererile de revenire ca sarcini în CRM. (Aircall spune că AI Voice Agent funcționează și fără sistemul telefonic Aircall.)',
           refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'aircall:voice-agent'],
         },
         {
-          text: 'Evaluarea apelurilor după regulile tale, cu rapoarte în 30 de limbi. Voice QA notează fiecare apel înregistrat după regulile și ponderile fiecărui departament, cu argumentarea, citate din apel și o sugestie pentru fiecare regulă, iar rapoartele vin în 30 de limbi. Evaluarea Aircall este verificată în 7 limbi, iar întrebările AI proprii și evaluarea automată cer AI Assist Pro.',
+          text: 'Evaluarea apelurilor după regulile dumneavoastră, cu rapoarte în 30 de limbi. Voice QA notează fiecare apel înregistrat după regulile și ponderile fiecărui departament, cu argumentarea, citate din apel și o sugestie pentru fiecare regulă, iar rapoartele vin în 30 de limbi. Evaluarea Aircall este verificată în 7 limbi, iar întrebările AI proprii și evaluarea automată cer AI Assist Pro.',
           refs: ['fg:fg-voice-qa', 'fg:fg-llms', 'aircall:scoring'],
         },
         {
-          text: 'CRM și inbox de echipă pe aceeași fișă. Contactele, companiile, tranzacțiile și sarcinile sunt în Fineguide, lângă un singur inbox de echipă pentru opt canale de chat și emailul tău. Aircall și Talkdesk se conectează la CRM-uri precum HubSpot și Salesforce.',
+          text: 'CRM și inbox de echipă pe aceeași fișă. Contactele, companiile, tranzacțiile și sarcinile sunt în Fineguide, lângă un singur inbox de echipă pentru opt canale de chat și emailul dvs. Aircall și Talkdesk se conectează la CRM-uri precum HubSpot și Salesforce.',
           refs: ['fg:fg-crm', 'fg:fg-messages', 'aircall:voice-agent', 'talkdesk:integrations'],
         },
         {
@@ -296,64 +296,64 @@ export const copy = {
           refs: ['fg:fg-assistants', 'fg:fg-llms', 'aircall:plans'],
         },
         {
-          text: 'Începi singur. Fineguide pornește cu planul Free, fără card, iar aceleași credite plătesc răspunsurile pe chat, apelurile AI și evaluarea apelurilor.',
+          text: 'Începeți singuri. Fineguide pornește cu planul Free, fără card, iar aceleași credite plătesc răspunsurile pe chat, apelurile AI și evaluarea apelurilor.',
           refs: ['fg:fg-pricing'],
         },
       ],
     },
     choose: {
-      heading: 'Pe cine alegi',
+      heading: 'Pe care să-l alegeți?',
       competitor: {
-        label: 'Alege Aircall sau Talkdesk dacă…',
+        label: 'Alegeți Aircall sau Talkdesk dacă…',
         items: [
-          'ai nevoie de un sistem telefonic de business cu numere noi, IVR, cozi și rutare pentru o echipă de operatori;',
-          'ai un call center mare care cere managementul forței de muncă, înregistrarea ecranului sau o ediție pe industrie (Talkdesk);',
+          'aveți nevoie de un sistem telefonic de business cu numere noi, IVR, cozi și rutare pentru o echipă de operatori;',
+          'aveți un call center mare care cere managementul forței de muncă, înregistrarea ecranului sau o ediție pe industrie (Talkdesk);',
           'operatorii au nevoie de coaching în direct sau de „whisper” în timpul apelurilor.',
         ],
       },
       fineguide: {
-        label: 'Alege Fineguide dacă…',
+        label: 'Alegeți Fineguide dacă…',
         items: [
-          'ai deja un operator sau o centrală telefonică și vrei agenți vocali AI pe ea;',
-          'vrei ca fiecare apel înregistrat să fie evaluat după regulile tale, cu rapoarte în limba managerilor tăi;',
-          'vrei apelurile, chaturile și emailul pe o singură fișă de client, cu CRM inclus.',
+          'aveți deja un operator sau o centrală telefonică și doriți agenți vocali AI pe ea;',
+          'doriți ca fiecare apel înregistrat să fie evaluat după regulile dumneavoastră, cu rapoarte în limba managerilor dvs.;',
+          'doriți apelurile, chaturile și emailul pe o singură fișă de client, cu CRM inclus.',
         ],
       },
     },
     switching: {
-      heading: 'Cum muți apelurile în Fineguide',
+      heading: 'Cum mutați apelurile în Fineguide',
       intro:
-        'Poți începe cu o singură linie. Fiecare număr sună la asistentul căruia i-l dai, așa că restul telefoniei funcționează în continuare cât timp testezi.',
+        'Puteți începe cu o singură linie. Fiecare număr sună la asistentul căruia i-l dați, așa că restul telefoniei funcționează în continuare cât timp testați.',
       steps: [
         {
-          title: 'Începe cu planul Free',
-          body: 'Creează un cont Fineguide (fără card), dă-i unui asistent site-ul și documentele tale și testează-l în widgetul de chat.',
+          title: 'Începeți cu planul Free',
+          body: 'Creați un cont Fineguide (fără card), dați-i unui asistent site-ul și documentele dumneavoastră și testați-l în widgetul de chat.',
         },
         {
-          title: 'Conectează centrala telefonică',
+          title: 'Conectați centrala telefonică',
           body: {
-            text: 'Adaugă operatorul sau centrala cu un cont ori un trunchi SIP standard și fiecare linie ca un canal, apoi dă fiecare număr unui asistent și setează limbile, programul, transferul și opțiunile de revenire.',
+            text: 'Adăugați operatorul sau centrala cu un cont ori un trunchi SIP standard și fiecare linie ca un canal, apoi dați fiecare număr unui asistent și setați limbile, programul, transferul și opțiunile de revenire.',
             refs: ['fg:fg-voice-ai'],
           },
         },
         {
-          title: 'Evaluează apelurile înregistrate',
+          title: 'Evaluați apelurile înregistrate',
           body: {
-            text: 'Creează departamente cu reguli și ponderi proprii, apoi trimite înregistrările prin încărcare, prin API, de la o centrală conectată sau din aplicația Fineguide de înregistrare a apelurilor pentru Android.',
+            text: 'Creați departamente cu reguli și ponderi proprii, apoi trimiteți înregistrările prin încărcare, prin API, de la o centrală conectată sau din aplicația Fineguide de înregistrare a apelurilor pentru Android.',
             refs: ['fg:fg-voice-qa', 'fg:fg-llms'],
           },
         },
         {
-          title: 'Adu-ți contactele',
+          title: 'Aduceți-vă contactele',
           body: {
-            text: 'Importă contactele din CSV, TSV, XLS sau XLSX în CRM-ul Fineguide, potrivește coloanele cu câmpurile personalizate și verifică duplicatele: fiecare unire o confirmă un om.',
+            text: 'Importați contactele din CSV, TSV, XLS sau XLSX în CRM-ul Fineguide, potriviți coloanele cu câmpurile personalizate și verificați duplicatele: fiecare unire o confirmă un om.',
             refs: ['fg:fg-llms'],
           },
         },
         {
-          title: 'Pornește campanii de apeluri',
+          title: 'Porniți campanii de apeluri',
           body: {
-            text: 'Construiește o audiență dintr-un CSV, din contactele CRM sau din etichete, fă un apel de test pe propriul număr, apoi lansează o campanie de prospectare, sondaj sau promoție.',
+            text: 'Construiți o audiență dintr-un CSV, din contactele CRM sau din etichete, faceți un apel de test pe propriul număr, apoi lansați o campanie de prospectare, sondaj sau promoție.',
             refs: ['fg:fg-campaigns'],
           },
         },
@@ -362,12 +362,12 @@ export const copy = {
     faq: [
       {
         q: 'Care este o alternativă la Aircall cu agenți vocali AI?',
-        a: 'Depinde dacă ai nevoie de un sistem telefonic nou. Dacă da, Aircall și Talkdesk îl oferă, cu AI propriu. Dacă ai deja un operator sau o centrală, Fineguide pune pe ea agenți vocali AI prin SIP și adaugă evaluarea apelurilor, CRM și inbox de echipă.',
+        a: 'Depinde dacă aveți nevoie de un sistem telefonic nou. Dacă da, Aircall și Talkdesk îl oferă, cu AI propriu. Dacă aveți deja un operator sau o centrală, Fineguide pune pe ea agenți vocali AI prin SIP și adaugă evaluarea apelurilor, CRM și inbox de echipă.',
         refs: ['aircall:facts', 'talkdesk:voice', 'fg:fg-voice-ai'],
       },
       {
         q: 'Poate un AI să răspundă la apeluri pe centrala mea actuală?',
-        a: 'Da. Fineguide se conectează la operatorul sau centrala ta cu un cont ori un trunchi SIP standard, iar agenții vocali AI răspund la apelurile primite și sună în campanii, în 14 limbi. Și Aircall spune că AI Voice Agent funcționează cu sau fără sistemul telefonic Aircall.',
+        a: 'Da. Fineguide se conectează la operatorul sau centrala dumneavoastră cu un cont ori un trunchi SIP standard, iar agenții vocali AI răspund la apelurile primite și sună în campanii, în 14 limbi. Și Aircall spune că AI Voice Agent funcționează cu sau fără sistemul telefonic Aircall.',
         refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'aircall:voice-agent'],
       },
       {
@@ -382,13 +382,13 @@ export const copy = {
       },
       {
         q: 'Îmi pot păstra numerele de telefon?',
-        a: 'Da. Fineguide lucrează prin SIP cu operatorul sau centrala pe care le folosești deja, așa că numerele și minutele rămân la operatorul tău.',
+        a: 'Da. Fineguide lucrează prin SIP cu operatorul sau centrala pe care le folosiți deja, așa că numerele și minutele rămân la operatorul dumneavoastră.',
         refs: ['fg:fg-voice-ai'],
       },
     ],
     closing: {
-      heading: 'Pune un agent vocal AI pe una dintre liniile tale',
-      body: 'Începe cu planul Free, fără card, sau programează o prezentare de 30 de minute pe apelurile tale.',
+      heading: 'Puneți un agent vocal AI pe una dintre liniile dumneavoastră',
+      body: 'Începeți cu planul Free, fără card, sau programați o prezentare de 30 de minute pe apelurile dumneavoastră.',
     },
     extraLinks: [
       { href: '/ro/voice-ai/', label: 'Telefonia AI pe propria centrală' },

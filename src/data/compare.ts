@@ -149,7 +149,7 @@ const amocrm: Competitor = {
   facts: {
     ai: {
       en: 'amoAI text processing, reply suggestions and conversation summaries. The AI agent is on Профессиональный, Enterprise and Enterprise Lite; you connect your own OpenAI or YandexGPT API key, and the provider cannot be changed afterwards.',
-      ro: 'amoAI: procesare de text, sugestii de răspuns și rezumate ale conversațiilor. Agentul AI este pe Профессиональный, Enterprise și Enterprise Lite; conectezi propria cheie API OpenAI sau YandexGPT, iar furnizorul nu mai poate fi schimbat după aceea.',
+      ro: 'amoAI: procesare de text, sugestii de răspuns și rezumate ale conversațiilor. Agentul AI este pe Профессиональный, Enterprise și Enterprise Lite; conectați propria cheie API OpenAI sau YandexGPT, iar furnizorul nu mai poate fi schimbat după aceea.',
       ru: 'amoAI: обработка текста, предложение ответов и резюме бесед. ИИ-агент доступен на «Профессиональном», Enterprise и Enterprise Lite; подключается ваш собственный API-ключ OpenAI или YandexGPT, сменить провайдера после подключения нельзя.',
       src: ['plans', 'ai-agent'],
     },
@@ -321,7 +321,7 @@ const bitrix24: Competitor = {
     },
     phone: {
       en: 'Built-in telephony: rent a virtual number from the built-in provider, connect your office or cloud PBX with the SIP connector, or use a Market app.',
-      ro: 'Telefonie integrată: închiriezi un număr virtual de la furnizorul integrat, conectezi centrala ta (de birou sau în cloud) prin conectorul SIP sau folosești o aplicație din Market.',
+      ro: 'Telefonie integrată: închiriați un număr virtual de la furnizorul integrat, conectați propria centrală (de birou sau în cloud) prin conectorul SIP sau folosiți o aplicație din Market.',
       ru: 'Встроенная телефония: аренда виртуального номера у встроенного провайдера, подключение офисной или облачной АТС через SIP-коннектор или приложение из Market.',
       src: ['telephony'],
     },
@@ -334,7 +334,7 @@ const bitrix24: Competitor = {
     languages: null,
     data: {
       en: 'Cloud, or the on-premise edition on your own server, with access to the source code.',
-      ro: 'În cloud sau ediția on-premise pe serverul tău, cu acces la codul sursă.',
+      ro: 'În cloud sau ediția on-premise pe propriul server, cu acces la codul sursă.',
       ru: 'Облако или коробочная версия на вашем сервере с доступом к исходному коду.',
       src: ['plans'],
     },
@@ -591,19 +591,19 @@ export function fineguidePlansFrom(lang: CompareLang): string {
 export const FINEGUIDE_FACTS: Record<RowKey, Fact> = {
   ai: {
     en: 'AI assistants on every plan. They answer from the knowledge you give them (URLs, documents, PDFs), follow your persona and handoff rules, call your own systems through custom actions and hand the conversation to a person. On paid plans they also write the fields you define into CRM leads.',
-    ro: 'Asistenți AI pe toate planurile. Răspund din cunoștințele pe care le dai (URL-uri, documente, PDF-uri), respectă persona și regulile de predare, apelează sistemele tale prin acțiuni personalizate și predau conversația unui om. Pe planurile plătite scriu și câmpurile alese de tine în lead-urile din CRM.',
+    ro: 'Asistenți AI pe toate planurile. Răspund din cunoștințele pe care le dați (URL-uri, documente, PDF-uri), respectă persona și regulile de predare, apelează sistemele dumneavoastră prin acțiuni personalizate și predau conversația unui om. Pe planurile plătite scriu și câmpurile alese de dvs. în lead-urile din CRM.',
     ru: 'ИИ-ассистенты на всех тарифах. Отвечают по вашим материалам (ссылки, документы, PDF), следуют заданной роли и правилам передачи, вызывают ваши системы через собственные действия и передают разговор человеку. На платных тарифах они также записывают нужные поля в лиды CRM.',
     src: ['fg-assistants', 'fg-pricing'],
   },
   channels: {
     en: 'Website chat widget, WhatsApp, Telegram (a bot or a user account), Instagram, Messenger and Slack, and inside amoCRM, Kommo and JivoChat. One team inbox for chat and your own email (IMAP and SMTP).',
-    ro: 'Widgetul de chat de pe site, WhatsApp, Telegram (bot sau cont de utilizator), Instagram, Messenger și Slack, plus direct în amoCRM, Kommo și JivoChat. Un singur inbox de echipă pentru chat și emailul tău (IMAP și SMTP).',
+    ro: 'Widgetul de chat de pe site, WhatsApp, Telegram (bot sau cont de utilizator), Instagram, Messenger și Slack, plus direct în amoCRM, Kommo și JivoChat. Un singur inbox de echipă pentru chat și emailul dumneavoastră (IMAP și SMTP).',
     ru: 'Чат-виджет на сайте, WhatsApp, Telegram (бот или пользовательский аккаунт), Instagram, Messenger и Slack, а также внутри amoCRM, Kommo и JivoChat. Общий inbox команды для чатов и вашей собственной почты (IMAP и SMTP).',
     src: ['fg-assistants', 'fg-messages'],
   },
   phone: {
     en: 'AI assistants on live inbound and outbound calls over your own phone system (SIP), in 14 languages including Romanian and Russian; outbound call campaigns (outreach, survey, promotion).',
-    ro: 'Asistenți AI pe apeluri în direct, primite și efectuate, prin propria ta centrală telefonică (SIP), în 14 limbi, inclusiv română și rusă; campanii de apeluri (prospectare, sondaj, promoție).',
+    ro: 'Asistenți AI pe apeluri în direct, primite și efectuate, prin propria dumneavoastră centrală telefonică (SIP), în 14 limbi, inclusiv română și rusă; campanii de apeluri (prospectare, sondaj, promoție).',
     ru: 'ИИ-ассистенты на живых входящих и исходящих звонках через вашу телефонию (SIP), на 14 языках, включая русский и румынский; исходящие обзвоны (привлечение, опрос, промо).',
     src: ['fg-voice-ai', 'fg-campaigns'],
   },
@@ -621,7 +621,7 @@ export const FINEGUIDE_FACTS: Record<RowKey, Fact> = {
   },
   data: {
     en: 'Personal data handled under the GDPR where it applies, as the privacy policy describes. On-premise deployment on your own infrastructure under an Enterprise contract.',
-    ro: 'Datele personale sunt prelucrate conform GDPR, acolo unde se aplică, așa cum descrie politica de confidențialitate. Instalare on-premise pe infrastructura ta, prin contract Enterprise.',
+    ro: 'Datele personale sunt prelucrate conform GDPR, acolo unde se aplică, așa cum descrie politica de confidențialitate. Instalare on-premise pe infrastructura dumneavoastră, prin contract Enterprise.',
     ru: 'Персональные данные обрабатываются по GDPR, где он применяется, как описано в политике конфиденциальности. Развёртывание on-premise на вашей инфраструктуре — по договору Enterprise.',
     src: ['fg-privacy', 'fg-enterprise'],
   },

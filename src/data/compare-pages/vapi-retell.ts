@@ -25,7 +25,7 @@ export const competitors = [
     facts: {
       ai: {
         en: 'A developer platform for voice agents: Assistants (one system prompt plus tools and structured outputs) or Squads of specialised assistants that hand a call to each other. You choose the transcriber, the model and the voice from providers such as OpenAI, Anthropic, Google, Deepgram and ElevenLabs.',
-        ro: 'O platformă pentru dezvoltatori, pentru agenți vocali: Assistants (un singur prompt de sistem plus unelte și rezultate structurate) sau Squads, echipe de asistenți specializați care își predau apelul unul altuia. Alegi transcrierea, modelul și vocea de la furnizori precum OpenAI, Anthropic, Google, Deepgram și ElevenLabs.',
+        ro: 'O platformă pentru dezvoltatori, pentru agenți vocali: Assistants (un singur prompt de sistem plus unelte și rezultate structurate) sau Squads, echipe de asistenți specializați care își predau apelul unul altuia. Alegeți transcrierea, modelul și vocea de la furnizori precum OpenAI, Anthropic, Google, Deepgram și ElevenLabs.',
         ru: 'Платформа для разработчиков голосовых агентов: Assistants (один системный промпт плюс инструменты и структурированные выходные данные) или Squads — группы специализированных ассистентов, которые передают звонок друг другу. Распознавание речи, модель и голос выбираются у провайдеров вроде OpenAI, Anthropic, Google, Deepgram и ElevenLabs.',
         src: ['intro'],
       },
@@ -37,7 +37,7 @@ export const competitors = [
       },
       phone: {
         en: 'Vapi numbers with US area codes take inbound calls only; for outbound and international calls you import numbers from Twilio, Telnyx or DIDWW or connect your own SIP trunk. Outbound campaigns run from the dashboard. Vapi for CX connects contact-centre and office phone systems such as Genesys Cloud, Five9, Talkdesk, Amazon Connect, Microsoft Teams and Zoom.',
-        ro: 'Numerele Vapi, cu prefixe din SUA, primesc doar apeluri; pentru apeluri efectuate și internaționale imporți numere din Twilio, Telnyx sau DIDWW ori conectezi propriul trunchi SIP. Campaniile de apeluri rulează din dashboard. Vapi for CX conectează sisteme de contact center și centrale de birou precum Genesys Cloud, Five9, Talkdesk, Amazon Connect, Microsoft Teams și Zoom.',
+        ro: 'Numerele Vapi, cu prefixe din SUA, primesc doar apeluri; pentru apeluri efectuate și internaționale importați numere din Twilio, Telnyx sau DIDWW ori conectați propriul trunchi SIP. Campaniile de apeluri rulează din dashboard. Vapi for CX conectează sisteme de contact center și centrale de birou precum Genesys Cloud, Five9, Talkdesk, Amazon Connect, Microsoft Teams și Zoom.',
         ru: 'Номера Vapi с американскими кодами принимают только входящие; для исходящих и международных звонков номера импортируются из Twilio, Telnyx или DIDWW либо подключается собственный SIP-транк. Исходящие кампании запускаются из дашборда. Vapi for CX подключает контакт-центры и офисные АТС, например Genesys Cloud, Five9, Talkdesk, Amazon Connect, Microsoft Teams и Zoom.',
         src: ['phone', 'sip', 'campaigns', 'phone-systems'],
       },
@@ -90,25 +90,25 @@ export const competitors = [
     facts: {
       ai: {
         en: 'Voice and chat agents built from a single prompt or a conversation flow (a no-code builder with nodes for dialogue, tools, transfers and code), with a knowledge base from crawled websites and documents. Conductor, Retell’s AI copilot, builds, tests and refines agents with you.',
-        ro: 'Agenți vocali și de chat construiți dintr-un singur prompt sau dintr-un conversation flow (un editor fără cod, cu noduri pentru dialog, unelte, transferuri și cod), cu bază de cunoștințe din site-uri parcurse automat și documente. Conductor, copilotul AI al Retell, construiește, testează și îmbunătățește agenții împreună cu tine.',
+        ro: 'Agenți vocali și de chat construiți dintr-un singur prompt sau dintr-un conversation flow (un editor fără cod, cu noduri pentru dialog, unelte, transferuri și cod), cu bază de cunoștințe din site-uri parcurse automat și documente. Conductor, copilotul AI al Retell, construiește, testează și îmbunătățește agenții împreună cu dumneavoastră.',
         ru: 'Голосовые и чат-агенты на одном промпте или на conversation flow (конструктор без кода с узлами для диалога, инструментов, переводов и кода), с базой знаний из обхода сайтов и документов. Conductor, ИИ-копилот Retell, вместе с вами создаёт, тестирует и дорабатывает агентов.',
         src: ['intro', 'home'],
       },
       channels: {
         en: 'Phone calls, a website widget (text chat, in-browser voice calls or phone callbacks) and SMS. Retell says it has no built-in integrations with chat platforms such as WhatsApp or Messenger; you connect your own channel through its chat API.',
-        ro: 'Apeluri telefonice, un widget pentru site (chat text, apeluri vocale din browser sau apel înapoi) și SMS. Retell spune că nu are integrări proprii cu platforme de chat precum WhatsApp sau Messenger; îți conectezi propriul canal prin API-ul de chat.',
+        ro: 'Apeluri telefonice, un widget pentru site (chat text, apeluri vocale din browser sau apel înapoi) și SMS. Retell spune că nu are integrări proprii cu platforme de chat precum WhatsApp sau Messenger; vă conectați propriul canal prin API-ul de chat.',
         ru: 'Телефонные звонки, виджет для сайта (текстовый чат, голосовые звонки из браузера или обратный звонок) и SMS. Retell сообщает, что встроенных интеграций с чат-платформами вроде WhatsApp или Messenger нет; свой канал подключается через chat API.',
         src: ['chat', 'widget'],
       },
       phone: {
         en: 'Buy Retell-managed US or Canada numbers in the dashboard, or connect your own provider over elastic SIP trunking or SIP URI dialing. The Dialer runs outbound call and text campaigns with retries on a schedule and Do Not Call screening.',
-        ro: 'Cumperi din dashboard numere din SUA sau Canada gestionate de Retell ori îți conectezi furnizorul prin elastic SIP trunking sau apelare la un SIP URI. Dialer rulează campanii de apeluri și SMS, cu reîncercări programate și verificare în registrele Do Not Call.',
+        ro: 'Cumpărați din dashboard numere din SUA sau Canada gestionate de Retell ori vă conectați furnizorul prin elastic SIP trunking sau apelare la un SIP URI. Dialer rulează campanii de apeluri și SMS, cu reîncercări programate și verificare în registrele Do Not Call.',
         ru: 'Номера США или Канады от Retell покупаются в дашборде, либо свой провайдер подключается через elastic SIP trunking или вызов на SIP URI. Dialer ведёт исходящие кампании звонков и SMS с повторами по расписанию и проверкой по реестрам Do Not Call.',
         src: ['intro', 'telephony', 'dialer'],
       },
       callScoring: {
         en: 'Post Call Extraction scores call success and sentiment after every call and fills custom fields; AI QA evaluates a sampled set of calls on hallucination, knowledge-base accuracy, latency, sentiment and tool use, with transcript evidence.',
-        ro: 'Post Call Extraction evaluează după fiecare apel reușita și sentimentul și completează câmpuri personalizate; AI QA evaluează un eșantion de apeluri după halucinații, acuratețea răspunsurilor din baza de cunoștințe, latență, sentiment și folosirea uneltelor, cu dovezi din transcriere.',
+        ro: 'Post Call Extraction evaluează după fiecare apel reușita și sentimentul și completează câmpuri personalizate; AI QA evaluează un eșantion de apeluri după halucinații, acuratețea răspunsurilor din baza de cunoștințe, latență, sentiment și folosirea uneltelor, cu fragmente din transcriere drept dovadă.',
         ru: 'Post Call Extraction после каждого звонка оценивает успешность и тональность и заполняет пользовательские поля; AI QA оценивает выборку звонков по галлюцинациям, точности ответов по базе знаний, задержкам, тональности и работе инструментов, с подтверждениями из расшифровки.',
         src: ['extraction', 'ai-qa'],
       },
@@ -303,7 +303,7 @@ export const copy = {
     h1: 'Fineguide vs Vapi și Retell AI:',
     h1Accent: 'agenți vocali cu CRM-ul în jurul lor',
     shortAnswer:
-      'Vapi și Retell AI sunt platforme pentru construit agenți vocali AI. Vapi e gândit întâi pentru dezvoltatori, cu API-uri, SDK-uri și modele de vorbire și de limbaj la alegere; Retell adaugă un editor de fluxuri fără cod, un dialer pentru apeluri efectuate și AI QA. Fineguide pune asistenți AI pe propria ta centrală telefonică (SIP) și pe canalele de chat, într-un CRM cu inbox de echipă, campanii de apeluri și evaluarea apelurilor cu Voice QA, totul configurat fără cod. Alege Vapi sau Retell pentru profunzime pe agenții vocali; alege Fineguide când apelurile trebuie să stea pe aceeași fișă de client cu chaturile, emailurile și tranzacțiile.',
+      'Vapi și Retell AI sunt platforme pentru construit agenți vocali AI. Vapi e gândit întâi pentru dezvoltatori, cu API-uri, SDK-uri și modele de vorbire și de limbaj la alegere; Retell adaugă un editor de fluxuri fără cod, un dialer pentru apeluri efectuate și AI QA. Fineguide pune asistenți AI pe propria dvs. centrală telefonică (SIP) și pe canalele de chat, într-un CRM cu inbox de echipă, campanii de apeluri și evaluarea apelurilor cu Voice QA, totul configurat fără cod. Alegeți Vapi sau Retell pentru profunzime pe agenții vocali; alegeți Fineguide când apelurile trebuie să stea pe aceeași fișă de client cu chaturile, emailurile și tranzacțiile.',
     tableHeading: 'Vapi, Retell AI și Fineguide, rând cu rând',
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
@@ -317,11 +317,11 @@ export const copy = {
           refs: ['fg:fg-voice-ai', 'fg:fg-crm', 'fg:fg-messages', 'vapi:home', 'retell:home'],
         },
         {
-          text: 'Evaluezi și apelurile echipei. Voice QA transcrie apelurile înregistrate ale operatorilor tăi, încărcate, trimise prin API, venite de la o centrală telefonică conectată sau din aplicația Fineguide de înregistrare pentru Android, și le notează după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă, fișe de scor pe operator și rapoarte în 30 de limbi.',
+          text: 'Evaluați și apelurile echipei. Voice QA transcrie apelurile înregistrate ale operatorilor dumneavoastră, încărcate, trimise prin API, venite de la o centrală telefonică conectată sau din aplicația Fineguide de înregistrare pentru Android, și le notează după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă, fișe de scor pe operator și rapoarte în 30 de limbi.',
           refs: ['fg:fg-voice-qa', 'fg:fg-llms'],
         },
         {
-          text: 'Campanii făcute din CRM. Campaniile de apeluri de trei tipuri (prospectare, sondaj și promoție) își iau publicul dintr-un CSV, din contactele existente, din etichete sau din segmente salvate, cu reîncercări când nu răspunde sau e ocupat, ore de apel pentru fiecare zi a săptămânii și un apel de test la propriul tău număr mai întâi.',
+          text: 'Campanii făcute din CRM. Campaniile de apeluri de trei tipuri (prospectare, sondaj și promoție) își iau publicul dintr-un CSV, din contactele existente, din etichete sau din segmente salvate, cu reîncercări când nu răspunde sau e ocupat, ore de apel pentru fiecare zi a săptămânii și un apel de test la propriul dvs. număr mai întâi.',
           refs: ['fg:fg-campaigns', 'fg:fg-llms'],
         },
         {
@@ -331,57 +331,57 @@ export const copy = {
       ],
     },
     choose: {
-      heading: 'Pe cine alegi',
+      heading: 'Pe care să-l alegeți?',
       competitor: {
-        label: 'Alege Vapi sau Retell AI dacă…',
+        label: 'Alegeți Vapi sau Retell AI dacă…',
         items: [
-          'construiești un produs vocal și vrei să alegi singur fiecare model de vorbire, de limbaj și de voce;',
-          'vrei unelte de dezvoltator în jurul agentului: API-uri, SDK-uri, simulări și teste A/B.',
+          'construiți un produs vocal și doriți să alegeți singuri fiecare model de vorbire, de limbaj și de voce;',
+          'doriți unelte de dezvoltator în jurul agentului: API-uri, SDK-uri, simulări și teste A/B.',
         ],
       },
       fineguide: {
-        label: 'Alege Fineguide dacă…',
+        label: 'Alegeți Fineguide dacă…',
         items: [
-          'clienții te sună și îți scriu și pe WhatsApp, Telegram, Instagram sau pe site;',
-          'vrei CRM-ul, inboxul echipei și campaniile de apeluri în același loc cu agentul vocal;',
-          'ai un call center și vrei să fie evaluate și apelurile înregistrate ale echipei, nu doar cele preluate de AI.',
+          'clienții vă sună și vă scriu și pe WhatsApp, Telegram, Instagram sau pe site;',
+          'doriți CRM-ul, inboxul echipei și campaniile de apeluri în același loc cu agentul vocal;',
+          'aveți un call center și doriți să fie evaluate și apelurile înregistrate ale echipei, nu doar cele preluate de AI.',
         ],
       },
     },
     switching: {
-      heading: 'Cum treci de la Vapi sau Retell AI',
+      heading: 'Cum treceți de la Vapi sau Retell AI',
       intro:
-        'Dacă numerele tale sunt la propriul operator sau în propria centrală, rămân acolo: Fineguide răspunde prin SIP, așa că mutarea înseamnă o schimbare de rutare, nu de numere.',
+        'Dacă numerele dumneavoastră sunt la propriul operator sau în propria centrală, rămân acolo: Fineguide răspunde prin SIP, așa că mutarea înseamnă o schimbare de rutare, nu de numere.',
       steps: [
         {
-          title: 'Începe cu planul Free',
-          body: 'Creează un cont Fineguide (fără card), dă-i unui asistent site-ul, documentele și PDF-urile tale și testează-l în widgetul de chat de pe site.',
+          title: 'Începeți cu planul Free',
+          body: 'Creați un cont Fineguide (fără card), dați-i unui asistent site-ul, documentele și PDF-urile dumneavoastră și testați-l în widgetul de chat de pe site.',
         },
         {
-          title: 'Mută promptul și uneltele',
+          title: 'Mutați promptul și uneltele',
           body: {
-            text: 'Copiază instrucțiunile agentului în persona și regulile de predare ale asistentului și refă fiecare apel de unealtă ca acțiune creată dintr-o comandă cURL lipită, cu cheile păstrate ca secrete salvate.',
+            text: 'Copiați instrucțiunile agentului în persona și regulile de predare ale asistentului și refaceți fiecare apel de unealtă ca acțiune creată dintr-o comandă cURL lipită, cu cheile păstrate ca secrete salvate.',
             refs: ['fg:fg-assistants', 'fg:fg-llms'],
           },
         },
         {
-          title: 'Îndreaptă centrala spre Fineguide',
+          title: 'Îndreptați centrala spre Fineguide',
           body: {
-            text: 'Conectează centrala (PBX) sau trunchiul SIP ori un număr Twilio prin Elastic SIP Trunking, direcționează numărul către asistent și alege-i vocea și limbile.',
+            text: 'Conectați centrala (PBX) sau trunchiul SIP ori un număr Twilio prin Elastic SIP Trunking, direcționați numărul către asistent și alegeți-i vocea și limbile.',
             refs: ['fg:fg-voice-ai'],
           },
         },
         {
-          title: 'Adu contactele',
+          title: 'Aduceți contactele',
           body: {
-            text: 'Importă contactele în CRM din CSV, TSV, XLS sau XLSX, potrivește coloanele cu câmpurile personalizate și verifică duplicatele: fiecare unire o confirmă un om.',
+            text: 'Importați contactele în CRM din CSV, TSV, XLS sau XLSX, potriviți coloanele cu câmpurile personalizate și verificați duplicatele: fiecare unire o confirmă un om.',
             refs: ['fg:fg-llms'],
           },
         },
         {
-          title: 'Pornește o campanie cu un apel de test',
+          title: 'Porniți o campanie cu un apel de test',
           body: {
-            text: 'Fă o campanie de apeluri dintr-un CSV, din contacte sau din etichete, dă un apel de test la propriul număr, apoi pornește-o în orele de apel stabilite.',
+            text: 'Faceți o campanie de apeluri dintr-un CSV, din contacte sau din etichete, dați un apel de test la propriul număr, apoi porniți-o în orele de apel stabilite.',
             refs: ['fg:fg-campaigns'],
           },
         },
@@ -390,7 +390,7 @@ export const copy = {
     faq: [
       {
         q: 'Există o alternativă la Vapi fără cod?',
-        a: 'Fineguide este una: asistenții, rutarea apelurilor, campaniile și evaluarea apelurilor se configurează în workspace-ul Fineguide, fără API. Vapi e gândit întâi pentru dezvoltatori, deși dashboardul său și aplicația Vapi for CX te lasă să faci un agent telefonic fără cod, iar Retell are un editor de conversation flow fără cod.',
+        a: 'Fineguide este una: asistenții, rutarea apelurilor, campaniile și evaluarea apelurilor se configurează în workspace-ul Fineguide, fără API. Vapi e gândit întâi pentru dezvoltatori, deși dashboardul său și aplicația Vapi for CX vă lasă să faceți un agent telefonic fără cod, iar Retell are un editor de conversation flow fără cod.',
         refs: ['vapi:intro', 'vapi:phone-systems', 'retell:home'],
       },
       {
@@ -400,7 +400,7 @@ export const copy = {
       },
       {
         q: 'Pot folosi propriul trunchi SIP sau propriile numere?',
-        a: 'Cu toate trei. Asistenții Fineguide răspund prin propria ta centrală (SIP); Vapi acceptă propriul trunchi SIP sau numere importate din Twilio, Telnyx ori DIDWW; Retell îți conectează furnizorul prin elastic SIP trunking sau apelare la un SIP URI.',
+        a: 'Cu toate trei. Asistenții Fineguide răspund prin propria dvs. centrală (SIP); Vapi acceptă propriul trunchi SIP sau numere importate din Twilio, Telnyx ori DIDWW; Retell vă conectează furnizorul prin elastic SIP trunking sau apelare la un SIP URI.',
         refs: ['fg:fg-voice-ai', 'vapi:phone', 'retell:telephony'],
       },
       {
@@ -410,18 +410,18 @@ export const copy = {
       },
       {
         q: 'Poate AI-ul să evalueze apelurile?',
-        a: 'Vapi analizează fiecare apel, cu rezumat, date structurate și o evaluare a reușitei; Retell notează reușita și sentimentul, iar AI QA verifică un eșantion de apeluri pentru halucinații, acuratețea bazei de cunoștințe și latență. Voice QA de la Fineguide evaluează apelurile înregistrate ale echipei tale după regulile și ponderile fiecărui departament.',
+        a: 'Vapi analizează fiecare apel, cu rezumat, date structurate și o evaluare a reușitei; Retell notează reușita și sentimentul, iar AI QA verifică un eșantion de apeluri pentru halucinații, acuratețea bazei de cunoștințe și latență. Voice QA de la Fineguide evaluează apelurile înregistrate ale echipei dumneavoastră după regulile și ponderile fiecărui departament.',
         refs: ['vapi:analysis', 'retell:extraction', 'retell:ai-qa', 'fg:fg-voice-qa'],
       },
       {
         q: 'Unde își țin Vapi și Retell datele apelurilor?',
-        a: 'O organizație Vapi stă într-o regiune din SUA sau din UE. Retell spune că nu operează în prezent servicii în Uniunea Europeană și te lasă să setezi retenția pe fiecare agent, de la 1 zi la 2 ani.',
+        a: 'O organizație Vapi stă într-o regiune din SUA sau din UE. Retell spune că nu operează în prezent servicii în Uniunea Europeană și vă lasă să setați retenția pe fiecare agent, de la 1 zi la 2 ani.',
         refs: ['vapi:eu-region', 'retell:compliance'],
       },
     ],
     closing: {
-      heading: 'Ascultă un asistent pe propriul tău număr',
-      body: 'Începe cu planul Free, fără card, sau programează o prezentare de 30 de minute cu centrala ta telefonică.',
+      heading: 'Ascultați un asistent pe propriul dvs. număr',
+      body: 'Începeți cu planul Free, fără card, sau programați o prezentare de 30 de minute cu centrala dumneavoastră telefonică.',
     },
     extraLinks: [
       { href: '/ro/voice-ai/', label: 'Telefonie AI pe propria centrală' },

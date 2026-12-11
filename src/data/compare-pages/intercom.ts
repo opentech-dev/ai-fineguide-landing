@@ -21,7 +21,7 @@ export const competitors = [
     facts: {
       ai: {
         en: 'Fin AI Agent on every plan (Essential, Advanced, Expert). It answers from help articles, documents, snippets, public URLs and connected sources (Zendesk, Salesforce, Guru, Confluence, Notion, Box), calls your systems through data connectors and hands off to your team. Fin also works inside Salesforce, HubSpot and Freshdesk. Copilot for agents is an add-on.',
-        ro: 'Fin AI Agent pe toate planurile (Essential, Advanced, Expert). Răspunde din articolele de ajutor, documente, fragmente, URL-uri publice și surse conectate (Zendesk, Salesforce, Guru, Confluence, Notion, Box), apelează sistemele tale prin data connectors și predă conversația echipei. Fin funcționează și în Salesforce, HubSpot și Freshdesk. Copilot pentru operatori este un add-on.',
+        ro: 'Fin AI Agent pe toate planurile (Essential, Advanced, Expert). Răspunde din articolele de ajutor, documente, fragmente, URL-uri publice și surse conectate (Zendesk, Salesforce, Guru, Confluence, Notion, Box), apelează sistemele dumneavoastră prin data connectors și predă conversația echipei. Fin funcționează și în Salesforce, HubSpot și Freshdesk. Copilot pentru operatori este un add-on.',
         ru: 'Fin AI Agent на всех тарифах (Essential, Advanced, Expert). Отвечает по статьям справки, документам, сниппетам, публичным ссылкам и подключённым источникам (Zendesk, Salesforce, Guru, Confluence, Notion, Box), обращается к вашим системам через data connectors и передаёт диалог команде. Fin работает и внутри Salesforce, HubSpot и Freshdesk. Copilot для операторов — отдельное дополнение.',
         src: ['plans', 'fin', 'fin-faq', 'data-connectors'],
       },
@@ -33,7 +33,7 @@ export const competitors = [
       },
       phone: {
         en: 'Intercom Phone, and Fin Voice on calls: buy an Intercom number, forward calls from your current provider, or connect over SIP with platforms such as Aircall, Amazon Connect, Five9, Genesys, NICE CXone, Talkdesk, Twilio Flex, Zendesk Talk and Zoom.',
-        ro: 'Intercom Phone, iar Fin Voice la apeluri: cumperi un număr Intercom, redirecționezi apelurile de la furnizorul actual sau conectezi prin SIP platforme ca Aircall, Amazon Connect, Five9, Genesys, NICE CXone, Talkdesk, Twilio Flex, Zendesk Talk și Zoom.',
+        ro: 'Intercom Phone, iar Fin Voice la apeluri: cumpărați un număr Intercom, redirecționați apelurile de la furnizorul actual sau conectați prin SIP platforme ca Aircall, Amazon Connect, Five9, Genesys, NICE CXone, Talkdesk, Twilio Flex, Zendesk Talk și Zoom.',
         ru: 'Intercom Phone и Fin Voice на звонках: можно купить номер Intercom, переадресовать звонки от текущего провайдера или подключить по SIP платформы вроде Aircall, Amazon Connect, Five9, Genesys, NICE CXone, Talkdesk, Twilio Flex, Zendesk Talk и Zoom.',
         src: ['fin-voice', 'channels'],
       },
@@ -179,59 +179,59 @@ export const copy = {
     h1: 'Fineguide vs Intercom:',
     h1Accent: 'AI pe chat, email și pe propriile linii telefonice',
     shortAnswer:
-      'Intercom este o platformă de customer service matură: Fin răspunde pe chat, email, telefon, WhatsApp, SMS, rețele sociale și Slack, în 65 de limbi și variante regionale, și funcționează și în Salesforce, HubSpot și Freshdesk. Fineguide este o platformă construită pe AI, în care asistenții AI, un CRM de vânzări, un inbox de echipă cu emailul tău, apelurile AI prin propria centrală și evaluarea apelurilor cu Voice QA folosesc aceeași fișă de client. Alege Intercom pentru un help desk de suport la scară mare; alege Fineguide când vânzările, suportul și apelurile trebuie să stea împreună.',
+      'Intercom este o platformă de customer service matură: Fin răspunde pe chat, email, telefon, WhatsApp, SMS, rețele sociale și Slack, în 65 de limbi și variante regionale, și funcționează și în Salesforce, HubSpot și Freshdesk. Fineguide este o platformă construită pe AI, în care asistenții AI, un CRM de vânzări, un inbox de echipă cu emailul dvs., apelurile AI prin propria centrală și evaluarea apelurilor cu Voice QA folosesc aceeași fișă de client. Alegeți Intercom pentru un help desk de suport la scară mare; alegeți Fineguide când vânzările, suportul și apelurile trebuie să stea împreună.',
     tableHeading: 'Intercom (cu Fin) și Fineguide, rând cu rând',
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
-        { text: 'Apeluri AI în ambele sensuri, pe propria centrală. Asistenții răspund la apelurile primite și sună ei înșiși prin SIP-ul tău, în 14 limbi. Îi salută pe clienții cunoscuți după prenume, din CRM, transferă apelul unui om la cerere și salvează cererile de revenire ca sarcini în CRM; campaniile de apeluri (prospectare, sondaj, promoție) le fac aceiași asistenți.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns'] },
+        { text: 'Apeluri AI în ambele sensuri, pe propria centrală. Asistenții răspund la apelurile primite și sună ei înșiși prin SIP-ul dumneavoastră, în 14 limbi. Îi salută pe clienții cunoscuți după prenume, din CRM, transferă apelul unui om la cerere și salvează cererile de revenire ca sarcini în CRM; campaniile de apeluri (prospectare, sondaj, promoție) le fac aceiași asistenți.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns'] },
         { text: 'Fiecare apel înregistrat, evaluat. Voice QA transcrie fiecare apel și îl notează după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă, fișe de scor pe operator și rapoarte în 30 de limbi. Înregistrările vin de la o centrală conectată, din aplicația Fineguide pentru Android, prin încărcare sau prin API. Paginile Intercom despre Monitors vorbesc de conversații și nu menționează apelurile telefonice.', refs: ['fg:fg-voice-qa', 'fg:fg-llms', 'intercom:monitors'] },
-        { text: 'Un CRM de vânzări pe aceeași fișă. Contacte, companii, oportunități pe tablă sau în tabel (valoare, probabilitate, data estimată de închidere), sarcini sincronizate în ambele sensuri cu Google Calendar și rapoarte de vânzări cu prognoză ponderată și rată de câștig. Pe planurile plătite, asistenții scriu în lead-urile din CRM câmpurile alese de tine, de exemplu intenția sau bugetul.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
-        { text: 'Mai multe locuri în care îți găsești clienții. Pe lângă widgetul de pe site, WhatsApp, Instagram, Messenger și Slack, asistenții Fineguide răspund pe Telegram (bot sau cont de utilizator Telegram), în JivoChat, cu predare către operatorii Jivo, și direct în amoCRM și Kommo.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
-        'O bază de cunoștințe pentru fiecare client. Prin REST API, fiecare utilizator al tău primește un context de învățare sub id-ul pe care îl folosești deja pentru el; un singur asistent îi răspunde apoi fiecăruia doar din conținutul lui și din răspunsurile comune.',
-        { text: 'Automatizări lângă AI: n8n găzduit de Fineguide sau propriul tău n8n, acțiuni ale asistentului construite dintr-o comandă cURL, webhook-uri la evenimentele conversației și un constructor vizual de workflow-uri pe planurile plătite (rulările consumă credite).', refs: ['fg:fg-llms'] },
+        { text: 'Un CRM de vânzări pe aceeași fișă. Contacte, companii, oportunități pe tablă sau în tabel (valoare, probabilitate, data estimată de închidere), sarcini sincronizate în ambele sensuri cu Google Calendar și rapoarte de vânzări cu prognoză ponderată și rată de câștig. Pe planurile plătite, asistenții scriu în lead-urile din CRM câmpurile alese de dumneavoastră, de exemplu intenția sau bugetul.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
+        { text: 'Mai multe locuri în care vă găsiți clienții. Pe lângă widgetul de pe site, WhatsApp, Instagram, Messenger și Slack, asistenții Fineguide răspund pe Telegram (bot sau cont de utilizator Telegram), în JivoChat, cu predare către operatorii Jivo, și direct în amoCRM și Kommo.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
+        'O bază de cunoștințe pentru fiecare client. Prin REST API, fiecare utilizator al dumneavoastră primește un context de învățare sub id-ul pe care îl folosiți deja pentru el; un singur asistent îi răspunde apoi fiecăruia doar din conținutul lui și din răspunsurile comune.',
+        { text: 'Automatizări lângă AI: n8n găzduit de Fineguide sau propriul dvs. n8n, acțiuni ale asistentului construite dintr-o comandă cURL, webhook-uri la evenimentele conversației și un constructor vizual de workflow-uri pe planurile plătite (rulările consumă credite).', refs: ['fg:fg-llms'] },
       ],
     },
     choose: {
-      heading: 'Pe cine alegi',
+      heading: 'Pe care să-l alegeți?',
       competitor: {
-        label: 'Alege Intercom dacă…',
+        label: 'Alegeți Intercom dacă…',
         items: [
-          'ai o echipă mare de suport și vrei un help desk complet, cu tichete, centru de ajutor multilingv și workflow-uri;',
-          'vrei un agent AI în help desk-ul pe care îl folosești deja, de exemplu Salesforce, HubSpot sau Freshdesk;',
-          'vrei Fin pe numere cumpărate de la Intercom sau pe o platformă de contact center ca Five9, Genesys sau Talkdesk.',
+          'aveți o echipă mare de suport și doriți un help desk complet, cu tichete, centru de ajutor multilingv și workflow-uri;',
+          'doriți un agent AI în help desk-ul pe care îl folosiți deja, de exemplu Salesforce, HubSpot sau Freshdesk;',
+          'doriți Fin pe numere cumpărate de la Intercom sau pe o platformă de contact center ca Five9, Genesys sau Talkdesk.',
         ],
       },
       fineguide: {
-        label: 'Alege Fineguide dacă…',
+        label: 'Alegeți Fineguide dacă…',
         items: [
-          'vânzările și suportul lucrează cu aceiași clienți și vrei chaturile, emailul, apelurile și oportunitățile pe o singură fișă;',
-          'vrei AI pe apeluri în direct prin centrala pe care o ai deja, inclusiv campanii de apeluri;',
-          'ai un call center și vrei ca fiecare apel înregistrat să fie evaluat după regulile tale;',
-          'clienții îți scriu pe Telegram sau JivoChat ori echipa lucrează în amoCRM sau Kommo.',
+          'vânzările și suportul lucrează cu aceiași clienți și doriți chaturile, emailul, apelurile și oportunitățile pe o singură fișă;',
+          'doriți AI pe apeluri în direct prin centrala pe care o aveți deja, inclusiv campanii de apeluri;',
+          'aveți un call center și doriți ca fiecare apel înregistrat să fie evaluat după regulile dumneavoastră;',
+          'clienții vă scriu pe Telegram sau JivoChat ori echipa lucrează în amoCRM sau Kommo.',
         ],
       },
     },
     switching: {
-      heading: 'Cum treci de la Intercom',
+      heading: 'Cum treceți de la Intercom',
       intro: 'Contactele vin într-un fișier tabelar, iar canalele se reconectează pe rând, așa că Intercom și Fineguide pot merge în paralel până când echipa e pregătită.',
       steps: [
-        { title: 'Începe cu planul Free', body: 'Creează un cont Fineguide (fără card), dă-i unui asistent site-ul, articolele de ajutor și documentele tale și testează-l în widgetul de chat.' },
-        { title: 'Exportă din Intercom', body: { text: 'Exportă utilizatorii și lead-urile în CSV din aplicația Intercom; conversațiile ies în format JSON prin API-ul Intercom sau prin exportul de date.', refs: ['intercom:export'] } },
-        { title: 'Importă în Fineguide', body: { text: 'Importă fișierele (CSV, TSV, XLS sau XLSX), potrivește coloanele cu câmpurile personalizate și verifică duplicatele: fiecare unire o confirmă un om.', refs: ['fg:fg-llms'] } },
-        { title: 'Conectează canalele și emailul', body: { text: 'Adaugă-ți căsuțele de email prin IMAP și SMTP, apoi WhatsApp, Telegram, Instagram sau Messenger, și distribuie conversațiile cu reguli și departamente.', refs: ['fg:fg-messages'] } },
-        { title: 'Refă automatizările', body: { text: 'Transformă apelurile API din spatele data connectors ale lui Fin în acțiuni ale asistentului dintr-o comandă cURL, iar restul mută-l în n8n sau în workflow-urile Fineguide de pe planurile plătite.', refs: ['fg:fg-llms'] } },
+        { title: 'Începeți cu planul Free', body: 'Creați un cont Fineguide (fără card), dați-i unui asistent site-ul, articolele de ajutor și documentele dumneavoastră și testați-l în widgetul de chat.' },
+        { title: 'Exportați din Intercom', body: { text: 'Exportați utilizatorii și lead-urile în CSV din aplicația Intercom; conversațiile ies în format JSON prin API-ul Intercom sau prin exportul de date.', refs: ['intercom:export'] } },
+        { title: 'Importați în Fineguide', body: { text: 'Importați fișierele (CSV, TSV, XLS sau XLSX), potriviți coloanele cu câmpurile personalizate și verificați duplicatele: fiecare unire o confirmă un om.', refs: ['fg:fg-llms'] } },
+        { title: 'Conectați canalele și emailul', body: { text: 'Adăugați-vă căsuțele de email prin IMAP și SMTP, apoi WhatsApp, Telegram, Instagram sau Messenger, și distribuiți conversațiile cu reguli și departamente.', refs: ['fg:fg-messages'] } },
+        { title: 'Refaceți automatizările', body: { text: 'Transformați apelurile API din spatele data connectors ale lui Fin în acțiuni ale asistentului dintr-o comandă cURL, iar restul mutați-l în n8n sau în workflow-urile Fineguide de pe planurile plătite.', refs: ['fg:fg-llms'] } },
       ],
     },
     faq: [
       {
         q: 'Care este o alternativă bună la Intercom?',
-        a: 'Depinde pentru ce folosești Intercom. Pentru echipele care și vând, și răspund la telefon, Fineguide pune asistenții AI, CRM-ul, apelurile AI și evaluarea apelurilor pe aceeași fișă de client.',
+        a: 'Depinde pentru ce folosiți Intercom. Pentru echipele care și vând, și răspund la telefon, Fineguide pune asistenții AI, CRM-ul, apelurile AI și evaluarea apelurilor pe aceeași fișă de client.',
         refs: ['fg:fg-llms'],
       },
       {
         q: 'Există o alternativă la Intercom Fin care răspunde și la telefon?',
-        a: 'Fineguide este una, iar Fin însuși răspunde la apeluri prin Fin Voice. Asistenții Fineguide răspund și sună în direct prin propria ta centrală (SIP), în 14 limbi, derulează campanii de apeluri și păstrează fiecare apel ca transcriere în fișa clientului.',
+        a: 'Fineguide este una, iar Fin însuși răspunde la apeluri prin Fin Voice. Asistenții Fineguide răspund și sună în direct prin propria dvs. centrală (SIP), în 14 limbi, derulează campanii de apeluri și păstrează fiecare apel ca transcriere în fișa clientului.',
         refs: ['intercom:fin-voice', 'fg:fg-voice-ai', 'fg:fg-campaigns'],
       },
       {
@@ -241,7 +241,7 @@ export const copy = {
       },
       {
         q: 'Pot trece de la Intercom la Fineguide fără să pierd date?',
-        a: 'Da. Exportă utilizatorii și lead-urile din Intercom în CSV (conversațiile ies în JSON prin API), apoi importă-le în CRM-ul Fineguide, care citește CSV, TSV, XLS și XLSX și cere confirmarea unui om pentru fiecare unire de duplicate.',
+        a: 'Da. Exportați utilizatorii și lead-urile din Intercom în CSV (conversațiile ies în JSON prin API), apoi importați-le în CRM-ul Fineguide, care citește CSV, TSV, XLS și XLSX și cere confirmarea unui om pentru fiecare unire de duplicate.',
         refs: ['intercom:export', 'fg:fg-llms'],
       },
       {
@@ -251,8 +251,8 @@ export const copy = {
       },
     ],
     closing: {
-      heading: 'Vezi Fineguide pe conversațiile tale',
-      body: 'Începe cu planul Free, fără card, sau programează o prezentare de 30 de minute pe operațiunile tale.',
+      heading: 'Vedeți Fineguide pe conversațiile dumneavoastră',
+      body: 'Începeți cu planul Free, fără card, sau programați o prezentare de 30 de minute pe operațiunile dumneavoastră.',
     },
     extraLinks: [
       { href: '/ro/help-desk/', label: 'Help desk cu AI și tichete' },

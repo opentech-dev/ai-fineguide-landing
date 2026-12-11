@@ -136,9 +136,9 @@ const guide: BestGuide = {
       h1: 'Cele mai bune alternative la Kommo și amoCRM',
       h1Accent: ' în 2026',
       shortAnswer:
-        'Alternativele la Kommo și amoCRM pe care le compară cele mai multe echipe sunt Fineguide, Bitrix24, HubSpot, Odoo, Pipedrive, respond.io, Salesforce și Zoho CRM. Bitrix24 și Odoo aduc o suită mai largă pentru firmă; HubSpot și Salesforce, un ecosistem mare; Pipedrive, un pipeline clar, centrat pe email; respond.io, un inbox de mesagerie lângă CRM-ul tău. Fineguide aduce asistenți AI pe mesagerie, email și apeluri în direct și poate răspunde și în amoCRM sau Kommo, dacă le păstrezi.',
+        'Alternativele la Kommo și amoCRM pe care le compară cele mai multe echipe sunt Fineguide, Bitrix24, HubSpot, Odoo, Pipedrive, respond.io, Salesforce și Zoho CRM. Bitrix24 și Odoo aduc o suită mai largă pentru firmă; HubSpot și Salesforce, un ecosistem mare; Pipedrive, un pipeline clar, centrat pe email; respond.io, un inbox de mesagerie lângă CRM-ul dumneavoastră. Fineguide aduce asistenți AI pe mesagerie, email și apeluri în direct și poate răspunde și în amoCRM sau Kommo, dacă le păstrați.',
       definition: {
-        heading: 'Ce sunt Kommo și amoCRM și de ce cauți o alternativă?',
+        heading: 'Ce sunt Kommo și amoCRM și de ce căutați o alternativă?',
         body:
           'Kommo și amoCRM sunt cele două ediții ale aceleiași companii pentru un CRM de vânzări construit în jurul mesageriei: WhatsApp, Instagram, Telegram și alte chaturi alimentează un pipeline de oferte, cu Salesbot ca editor vizual de chatboți și agenți AI care răspund la mesajele primite. Echipele caută de obicei o alternativă când vor AI la apeluri în direct, AI care începe conversații, o suită mai largă sau mai multe limbi.',
       },
@@ -148,20 +148,20 @@ const guide: BestGuide = {
           { term: 'Cine este inclus', desc: 'CRM-urile și platformele de mesagerie pe care echipele le pun alături când pleacă de la Kommo sau amoCRM ori le completează: CRM-uri prietenoase cu mesageria, suite complete și inboxuri omnicanal.' },
           { term: 'Ce am comparat', desc: 'Trei lucruri, de pe paginile oficiale ale fiecărui furnizor: ce face AI-ul, ce canale de mesagerie se conectează și cum lucrează cu apelurile. Nimic de pe site-uri de recenzii, forumuri sau comunicate de presă.' },
           { term: 'Ce am lăsat deoparte', desc: 'Prețurile și prețurile pe utilizator, care se schimbă des. Numele planurilor apar doar acolo unde furnizorul leagă o funcție de un plan.' },
-          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor și-a schimbat produsul, scrie la contact@fineguide.ai și corectăm pagina.' },
+          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor și-a schimbat produsul, scrieți-ne la contact@fineguide.ai și corectăm pagina.' },
         ],
       },
       listHeading: 'Alternativele, pe rând',
       glanceHeading: 'Cui i se potrivește fiecare alternativă',
       faq: [
-        { q: 'Care sunt cele mai bune alternative la amoCRM?', a: 'Pentru o suită mai largă, Bitrix24 sau Odoo; pentru un ecosistem mare, HubSpot sau Salesforce; pentru un pipeline de vânzări clar, Pipedrive sau Zoho CRM; pentru un inbox de mesagerie lângă CRM-ul tău, respond.io; pentru asistenți AI pe mesagerie, email și apeluri, cu un CRM pe aceeași fișă, Fineguide.' },
+        { q: 'Care sunt cele mai bune alternative la amoCRM?', a: 'Pentru o suită mai largă, Bitrix24 sau Odoo; pentru un ecosistem mare, HubSpot sau Salesforce; pentru un pipeline de vânzări clar, Pipedrive sau Zoho CRM; pentru un inbox de mesagerie lângă CRM-ul dumneavoastră, respond.io; pentru asistenți AI pe mesagerie, email și apeluri, cu un CRM pe aceeași fișă, Fineguide.' },
         { q: 'Care sunt cele mai bune alternative la Kommo?', a: 'Se potrivesc aceleași instrumente, pentru că Kommo și amoCRM sunt cele două ediții ale aceleiași companii. Echipele care vând pe WhatsApp și Instagram compară de obicei Fineguide, respond.io, Bitrix24 și Zoho CRM, care listează toate WhatsApp; HubSpot cere Marketing Hub sau Service Hub Professional ori Enterprise ca să conecteze WhatsApp la inbox.' },
         { q: 'Kommo, Bitrix24 sau altceva: ce e mai bun pentru o echipă mică de vânzări?', a: 'Kommo se potrivește unei echipe care vinde mai ales prin mesagerie; Bitrix24, unei firme care vrea și telefonie integrată și un contact center într-un singur spațiu de lucru. O echipă mică ce vrea ca AI-ul să răspundă lead-urilor pe mesagerie și la telefon și să le scrie în CRM poate încerca Fineguide pe planul Free.' },
-        { q: 'Există o alternativă la Salesbot din Kommo care folosește GPT?', a: 'Da. Asistenții AI Fineguide răspund din cunoștințele pe care le dai (site-uri, documente, PDF-uri), respectă persona și regulile de predare, apelează sistemele tale prin acțiuni personalizate și scriu câmpurile alese de tine în lead-urile din CRM. Pot răspunde și în amoCRM sau Kommo, așa că poți păstra CRM-ul și schimba doar botul.' },
+        { q: 'Există o alternativă la Salesbot din Kommo care folosește GPT?', a: 'Da. Asistenții AI Fineguide răspund din cunoștințele pe care le dați (site-uri, documente, PDF-uri), respectă persona și regulile de predare, apelează sistemele dumneavoastră prin acțiuni personalizate și scriu câmpurile alese de dvs. în lead-urile din CRM. Pot răspunde și în amoCRM sau Kommo, așa că puteți păstra CRM-ul și schimba doar botul.' },
         { q: 'Pot păstra amoCRM sau Kommo și să adaug AI?', a: 'Da. Asistenții Fineguide pot lucra în amoCRM și Kommo și răspund la chaturile de acolo, iar Voice QA poate trimite scorurile apelurilor în amoCRM sau Kommo. Echipa poate trece mai târziu la CRM-ul Fineguide sau poate rămâne unde este.' },
-        { q: 'Ce alternativă la Kommo are AI la apeluri?', a: 'Fineguide pune asistenți AI pe apeluri în direct, primite și efectuate, prin propria ta centrală (SIP), în 14 limbi. Salesforce listează Agentforce Voice, Customer Agent de la HubSpot lucrează și la apeluri, iar Voice AI Agent de la respond.io răspunde la apelurile primite pe canalele lui de voce.' },
+        { q: 'Ce alternativă la Kommo are AI la apeluri?', a: 'Fineguide pune asistenți AI pe apeluri în direct, primite și efectuate, prin propria dumneavoastră centrală (SIP), în 14 limbi. Salesforce listează Agentforce Voice, Customer Agent de la HubSpot lucrează și la apeluri, iar Voice AI Agent de la respond.io răspunde la apelurile primite pe canalele lui de voce.' },
       ],
-      closing: { heading: 'Păstrează pipeline-ul, adaugă AI care răspunde peste tot', body: 'Începe cu Fineguide pe planul Free, fără card, sau programează o prezentare de 30 de minute pe propriul pipeline.' },
+      closing: { heading: 'Păstrați pipeline-ul, adăugați AI care răspunde peste tot', body: 'Începeți cu Fineguide pe planul Free, fără card, sau programați o prezentare de 30 de minute pe propriul pipeline.' },
     },
     ru: {
       meta: {

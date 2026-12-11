@@ -127,11 +127,11 @@ const guide: BestGuide = {
       h1: 'Cei mai buni chatboți AI pentru site-ul firmei',
       h1Accent: ' în 2026',
       shortAnswer:
-        'Chatboții AI pentru site pe care le compară cel mai des firmele în 2026 sunt Chatbase, Fineguide, Freshdesk, Intercom, JivoChat, Tidio și Zendesk. Intercom, Zendesk și Freshdesk pun chatul într-o suită de suport; Tidio și JivoChat sunt instrumente de chat live pentru echipe mici; Chatbase antrenează un agent pe conținutul tău. Fineguide răspunde vizitatorilor din propriile pagini și documente, salvează lead-urile în CRM-ul său și predă chaturile echipei, cu același asistent în aplicațiile de mesagerie și la telefon.',
+        'Chatboții AI pentru site pe care le compară cel mai des firmele în 2026 sunt Chatbase, Fineguide, Freshdesk, Intercom, JivoChat, Tidio și Zendesk. Intercom, Zendesk și Freshdesk pun chatul într-o suită de suport; Tidio și JivoChat sunt instrumente de chat live pentru echipe mici; Chatbase antrenează un agent pe conținutul dumneavoastră. Fineguide răspunde vizitatorilor din propriile pagini și documente, salvează lead-urile în CRM-ul său și predă chaturile echipei, cu același asistent în aplicațiile de mesagerie și la telefon.',
       definition: {
         heading: 'Ce este un chatbot AI pentru site?',
         body:
-          'Un chatbot AI pentru site este o fereastră de chat pe site-ul tău în care un asistent AI răspunde vizitatorilor din conținutul tău, le ia datele de contact și predă conversația unui om când e nevoie. Cei mai buni învață din paginile și documentele tale, nu din răspunsuri scrise dinainte, și păstrează conversația în locul din care răspunde echipa.',
+          'Un chatbot AI pentru site este o fereastră de chat pe site-ul dumneavoastră în care un asistent AI răspunde vizitatorilor din conținutul dvs., le ia datele de contact și predă conversația unui om când e nevoie. Cei mai buni învață din paginile și documentele dvs., nu din răspunsuri scrise dinainte, și păstrează conversația în locul din care răspunde echipa.',
       },
       method: {
         heading: 'Cum am ales și comparat',
@@ -139,20 +139,20 @@ const guide: BestGuide = {
           { term: 'Cine este inclus', desc: 'Instrumentele pe care le cântăresc cumpărătorii când vor AI care răspunde pe propriul site: instrumente de chat live cu agenți AI, suite de suport cu widget web și o platformă construită în jurul CRM-ului.' },
           { term: 'Ce am comparat', desc: 'Trei lucruri, de pe paginile oficiale ale fiecărui furnizor: ce face agentul AI, ce alte canale vin cu chatul de pe site și ce limbi declară. Nimic de pe site-uri de recenzii, forumuri sau comunicate de presă.' },
           { term: 'Ce am lăsat deoparte', desc: 'Prețurile, prețurile planurilor și perioadele de probă, care se schimbă des. Numele planurilor apar doar acolo unde furnizorul leagă o funcție de un plan.' },
-          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor își schimbă produsul, scrie la contact@fineguide.ai și corectăm pagina.' },
+          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor își schimbă produsul, scrieți-ne la contact@fineguide.ai și corectăm pagina.' },
         ],
       },
       listHeading: 'Chatboții, pe rând',
       glanceHeading: 'Cui i se potrivește fiecare chatbot',
       faq: [
-        { q: 'Care este cel mai bun chatbot AI pentru site-ul unei firme?', a: 'Depinde ce trebuie să facă chatul. Într-o suită mare de suport, Intercom, Zendesk sau Freshdesk; pentru un magazin online mic, Tidio; pentru chat live clasic cu operatori, JivoChat; pentru un agent antrenat pe conținutul tău, care poate sta și în helpdesk, Chatbase; pentru un chat care răspunde din conținutul tău, salvează lead-urile în CRM și împarte același asistent cu mesageria și telefonul, Fineguide.' },
-        { q: 'Ce chatbot AI de site poate preda conversația unui om?', a: 'Toate cele șapte din acest ghid; escaladările Chatbase, de exemplu, predau conversația unui om cu tot contextul. În Fineguide, când vizitatorul cere un om sau apare o situație descrisă de tine, vizitatorul vede că se conectează un operator, asistentul se oprește, iar echipa răspunde în aceeași fereastră de chat.' },
-        { q: 'Ce chatbot de site colectează lead-uri și le trimite în CRM?', a: 'Cu colectarea de lead-uri pornită (planuri plătite), asistentul Fineguide cere nume, email, telefon sau câmpurile alese de tine și salvează un lead în CRM. AI Agent de la JivoChat salvează contacte, etichete și un rezumat AI; Lyro de la Tidio rulează Smart Actions care includ calificarea lead-urilor.' },
+        { q: 'Care este cel mai bun chatbot AI pentru site-ul unei firme?', a: 'Depinde ce trebuie să facă chatul. Într-o suită mare de suport, Intercom, Zendesk sau Freshdesk; pentru un magazin online mic, Tidio; pentru chat live clasic cu operatori, JivoChat; pentru un agent antrenat pe conținutul dumneavoastră, care poate sta și în helpdesk, Chatbase; pentru un chat care răspunde din conținutul dvs., salvează lead-urile în CRM și împarte același asistent cu mesageria și telefonul, Fineguide.' },
+        { q: 'Ce chatbot AI de site poate preda conversația unui om?', a: 'Toate cele șapte din acest ghid; escaladările Chatbase, de exemplu, predau conversația unui om cu tot contextul. În Fineguide, când vizitatorul cere un om sau apare o situație descrisă de dumneavoastră, vizitatorul vede că se conectează un operator, asistentul se oprește, iar echipa răspunde în aceeași fereastră de chat.' },
+        { q: 'Ce chatbot de site colectează lead-uri și le trimite în CRM?', a: 'Cu colectarea de lead-uri pornită (planuri plătite), asistentul Fineguide cere nume, email, telefon sau câmpurile alese de dumneavoastră și salvează un lead în CRM. AI Agent de la JivoChat salvează contacte, etichete și un rezumat AI; Lyro de la Tidio rulează Smart Actions care includ calificarea lead-urilor.' },
         { q: 'Care este cel mai bun chatbot AI multilingv pentru site?', a: 'Chatbase indică peste 95 de limbi, Zendesk listează 80 de limbi complet suportate pentru agenții săi AI, Intercom 65 pentru Fin, Freshdesk peste 60 pentru Freddy, Tidio 51 pentru Lyro, iar JivoChat peste 50 pentru AI Agent. Interfața widgetului de chat Fineguide este în 24 de limbi, iar asistentul răspunde în limba în care scrie vizitatorul.' },
         { q: 'Există alternative bune la Tidio sau Intercom Fin?', a: 'Da. Chatbase, JivoChat, Freshdesk și Zendesk sunt adesea comparate cu ele. Fineguide este o alternativă când chatul trebuie să ajungă și pe WhatsApp, Telegram și la telefon și să scrie lead-urile în CRM; comparațiile cu Tidio și Intercom merg rând cu rând.' },
-        { q: 'Cum adaug un chatbot AI pe site cu Fineguide?', a: 'Creezi un asistent, îi dai site-ul, documentele și întrebările frecvente, apoi lipești cele două linii de cod înainte de eticheta de închidere body a site-ului sau folosești un link ori un iframe. Planul Free are 200 de credite și nu cere card.' },
+        { q: 'Cum adaug un chatbot AI pe site cu Fineguide?', a: 'Creați un asistent, îi dați site-ul, documentele și întrebările frecvente, apoi lipiți cele două linii de cod înainte de eticheta de închidere body a site-ului sau folosiți un link ori un iframe. Planul Free are 200 de credite și nu cere card.' },
       ],
-      closing: { heading: 'Un chat pe site care îți cunoaște afacerea', body: 'Începe cu Fineguide pe planul Free, fără card, sau programează o prezentare de 30 de minute pe site-ul tău.' },
+      closing: { heading: 'Un chat pe site care vă cunoaște afacerea', body: 'Începeți cu Fineguide pe planul Free, fără card, sau programați o prezentare de 30 de minute pe site-ul dumneavoastră.' },
     },
     ru: {
       meta: {

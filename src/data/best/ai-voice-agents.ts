@@ -125,31 +125,31 @@ const guide: BestGuide = {
       h1: 'Cei mai buni agenți vocali AI pentru apelurile firmei',
       h1Accent: ' în 2026',
       shortAnswer:
-        'Agenții vocali AI pe care firmele îi compară cel mai des sunt Fineguide, Aircall, Intercom (Fin Voice), Retell AI, Synthflow, Talkdesk și Vapi. Vapi, Retell și Synthflow se potrivesc echipelor care își construiesc singure agenții; Aircall și Talkdesk vin cu un sistem telefonic complet în cloud; Intercom, echipelor de suport care îl folosesc deja. Fineguide pune același asistent AI de pe chat pe propriile tale numere, prin SIP, pentru apeluri primite și campanii, cu CRM-ul pe aceeași fișă.',
+        'Agenții vocali AI pe care firmele îi compară cel mai des sunt Fineguide, Aircall, Intercom (Fin Voice), Retell AI, Synthflow, Talkdesk și Vapi. Vapi, Retell și Synthflow se potrivesc echipelor care își construiesc singure agenții; Aircall și Talkdesk vin cu un sistem telefonic complet în cloud; Intercom, echipelor de suport care îl folosesc deja. Fineguide pune același asistent AI de pe chat pe propriile dumneavoastră numere, prin SIP, pentru apeluri primite și campanii, cu CRM-ul pe aceeași fișă.',
       definition: {
         heading: 'Ce este un agent vocal AI?',
         body:
-          'Un agent vocal AI este un program care răspunde la apeluri sau sună și vorbește cu omul în limbaj natural: înțelege ce se spune, răspunde din informațiile tale, face acțiuni precum o programare sau o sarcină și transferă apelul unui om când e nevoie. Când răspunde la linia firmei, i se spune adesea recepționer AI sau robot telefonic.',
+          'Un agent vocal AI este un program care răspunde la apeluri sau sună și vorbește cu omul în limbaj natural: înțelege ce se spune, răspunde din informațiile dumneavoastră, face acțiuni precum o programare sau o sarcină și transferă apelul unui om când e nevoie. Când răspunde la linia firmei, i se spune adesea recepționer AI sau robot telefonic.',
       },
       method: {
         heading: 'Cum am ales și comparat',
         items: [
           { term: 'Cine este inclus', desc: 'Platformele de agenți vocali și sistemele telefonice cu agenți AI pe care cumpărătorii le pun alături: platforme pentru dezvoltatori, telefonie în cloud și suite de suport cu voce.' },
-          { term: 'Ce am comparat', desc: 'Trei lucruri, de pe paginile oficiale ale fiecărui furnizor: ce face agentul AI, cum se conectează la numere (numere cumpărate, operatorul tău sau SIP) și ce limbi vorbește. Nimic de pe site-uri de recenzii sau forumuri.' },
+          { term: 'Ce am comparat', desc: 'Trei lucruri, de pe paginile oficiale ale fiecărui furnizor: ce face agentul AI, cum se conectează la numere (numere cumpărate, operatorul propriu sau SIP) și ce limbi vorbește. Nimic de pe site-uri de recenzii sau forumuri.' },
           { term: 'Ce am lăsat deoparte', desc: 'Prețurile și tarifele pe minut ale altor furnizori, care se schimbă des. Tariful Fineguide este pe pagina de prețuri.' },
-          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor și-a schimbat produsul, scrie la contact@fineguide.ai și corectăm pagina.' },
+          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor și-a schimbat produsul, scrieți-ne la contact@fineguide.ai și corectăm pagina.' },
         ],
       },
       listHeading: 'Agenții vocali, pe rând',
       glanceHeading: 'Cui i se potrivește fiecare agent vocal',
       faq: [
-        { q: 'Care este cel mai bun agent vocal AI pentru apelurile firmei?', a: 'Depinde de ce ai deja. Ca să îți construiești agentul din componente, Vapi sau Retell AI; pentru un sistem telefonic nou în cloud cu agenți AI, Aircall sau Talkdesk; pentru echipele de suport din Intercom, Fin Voice; pentru un asistent AI pe numerele pe care le ai, care face și campanii și scrie în CRM, Fineguide.' },
-        { q: 'Care este cel mai bun recepționer AI pentru o firmă mică?', a: 'Unul care răspunde pe numărul pe care îl folosești deja, îți cunoaște afacerea și dă apelul unui om când clientul cere. Fineguide răspunde prin operatorul sau centrala ta (SIP), salută pe nume apelanții cunoscuți din CRM, ține cont de programul de lucru și salvează cererile de revenire ca sarcini în CRM.' },
-        { q: 'Ce agent vocal AI se conectează la centrala mea prin SIP?', a: 'Fineguide se conectează la operatorul sau centrala ta printr-un cont sau trunchi SIP standard (UDP, TCP sau TLS), așa că numerele și operatorul rămân cum sunt. Retell AI și Vapi conectează și ele propriul trunchi SIP, Synthflow conectează un operator sau o centrală prin SIP pe planul Enterprise și lucrează și cu numere Twilio și platforme ca Five9, Genesys Cloud, Zoom și RingCentral, Fin Voice de la Intercom se poate conecta prin SIP la platforme de contact center, iar agenții AI Aircall funcționează cu sau fără sistemul telefonic Aircall.' },
+        { q: 'Care este cel mai bun agent vocal AI pentru apelurile firmei?', a: 'Depinde de ce aveți deja. Ca să vă construiți agentul din componente, Vapi sau Retell AI; pentru un sistem telefonic nou în cloud cu agenți AI, Aircall sau Talkdesk; pentru echipele de suport din Intercom, Fin Voice; pentru un asistent AI pe numerele pe care le aveți, care face și campanii și scrie în CRM, Fineguide.' },
+        { q: 'Care este cel mai bun recepționer AI pentru o firmă mică?', a: 'Unul care răspunde pe numărul pe care îl folosiți deja, vă cunoaște afacerea și dă apelul unui om când clientul cere. Fineguide răspunde prin operatorul sau centrala dumneavoastră (SIP), salută pe nume apelanții cunoscuți din CRM, ține cont de programul de lucru și salvează cererile de revenire ca sarcini în CRM.' },
+        { q: 'Ce agent vocal AI se conectează la centrala mea prin SIP?', a: 'Fineguide se conectează la operatorul sau centrala dumneavoastră printr-un cont sau trunchi SIP standard (UDP, TCP sau TLS), așa că numerele și operatorul rămân cum sunt. Retell AI și Vapi conectează și ele propriul trunchi SIP, Synthflow conectează un operator sau o centrală prin SIP pe planul Enterprise și lucrează și cu numere Twilio și platforme ca Five9, Genesys Cloud, Zoom și RingCentral, Fin Voice de la Intercom se poate conecta prin SIP la platforme de contact center, iar agenții AI Aircall funcționează cu sau fără sistemul telefonic Aircall.' },
         { q: 'Ce agenți vocali AI preiau și apeluri primite, și apeluri efectuate?', a: 'Fineguide (apeluri primite și trei tipuri de campanii: prospectare, sondaj și promoție), Retell AI (Dialer-ul rulează campanii), Vapi (campanii din panou), Synthflow (campanii prin Platform API) și Aircall (agenții sună când apare un lead sau se apropie o programare).' },
         { q: 'Care sunt alternative bune la Vapi și Retell AI?', a: 'Pentru un agent gata făcut în locul unei platforme pentru dezvoltatori, Fineguide rulează aceiași asistenți pe chat și pe apeluri, cu CRM, campanii și evaluarea apelurilor, iar Synthflow oferă un constructor fără cod pentru agenți telefonici; Aircall și Talkdesk adaugă agenți AI la un sistem telefonic complet.' },
       ],
-      closing: { heading: 'Pune un asistent AI pe propriile tale linii', body: 'Începe cu Fineguide pe planul Free, fără card, fă un apel de test pe numărul tău sau programează o prezentare de 30 de minute.' },
+      closing: { heading: 'Puneți un asistent AI pe propriile dumneavoastră linii', body: 'Începeți cu Fineguide pe planul Free, fără card, faceți un apel de test pe numărul dumneavoastră sau programați o prezentare de 30 de minute.' },
     },
     ru: {
       meta: {

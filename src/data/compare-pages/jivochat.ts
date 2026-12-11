@@ -16,7 +16,7 @@ export const competitors = [
     facts: {
       ai: {
         en: 'AI Agent module: answers from your website and up to 5 files, on website chat, messaging apps, social media and email, hands the chat to an operator and saves contacts, tags and an AI summary; up to 15 agents per account. A separate AI Assistant helps operators draft, rephrase and summarise replies.',
-        ro: 'Modulul AI Agent: răspunde din site-ul tău și din cel mult 5 fișiere, în chatul de pe site, în aplicațiile de mesagerie, pe rețelele sociale și pe email, predă chatul unui operator și salvează contactele, etichetele și un rezumat AI; până la 15 agenți pe cont. Un AI Assistant separat îi ajută pe operatori să scrie, să reformuleze și să rezume răspunsurile.',
+        ro: 'Modulul AI Agent: răspunde din site-ul dumneavoastră și din cel mult 5 fișiere, în chatul de pe site, în aplicațiile de mesagerie, pe rețelele sociale și pe email, predă chatul unui operator și salvează contactele, etichetele și un rezumat AI; până la 15 agenți pe cont. Un AI Assistant separat îi ajută pe operatori să scrie, să reformuleze și să rezume răspunsurile.',
         ru: 'ИИ-агент (на jivo.ru — «ИИ-оператор»): отвечает по вашему сайту и не более чем 5 файлам в чате на сайте, мессенджерах, соцсетях и почте, передаёт чат оператору, сохраняет контакты, теги и ИИ-резюме; до 15 агентов на аккаунт. Отдельный ИИ-ассистент помогает операторам писать, перефразировать и сокращать ответы.',
         src: ['ai-agent', 'ai-agent-setup', 'ai-assistant', 'ru-home'],
       },
@@ -175,72 +175,72 @@ export const copy = {
     h1: 'Fineguide vs JivoChat:',
     h1Accent: 'un bot AI pentru Jivo sau o alternativă',
     shortAnswer:
-      'JivoChat (Jivo) este un chat live matur, folosit de peste 200.000 de companii, cu telefonie integrată, o secțiune CRM și propriul AI Agent. Fineguide este un CRM construit pe AI, ai cărui asistenți răspund pe chat, pe email și la apeluri în direct și evaluează apelurile înregistrate. Nu trebuie să alegi din prima zi: un asistent Fineguide poate răspunde la chaturile din Jivo și le poate preda operatorilor tăi din Jivo.',
+      'JivoChat (Jivo) este un chat live matur, folosit de peste 200.000 de companii, cu telefonie integrată, o secțiune CRM și propriul AI Agent. Fineguide este un CRM construit pe AI, ai cărui asistenți răspund pe chat, pe email și la apeluri în direct și evaluează apelurile înregistrate. Nu trebuie să alegeți din prima zi: un asistent Fineguide poate răspunde la chaturile din Jivo și le poate preda operatorilor dumneavoastră din Jivo.',
     tableHeading: 'JivoChat și Fineguide, rând cu rând',
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
         { text: 'Lucrează chiar în Jivo. Un asistent Fineguide intră în Jivo ca bot, prin Bot API-ul Jivo: Jivo îi trimite fiecare mesaj al clientului, el răspunde în același chat, iar când clientul cere un om sau o regulă de predare o cere, invită un operator Jivo. Jivo include Bot API în planurile PRO și VIP.', refs: ['fg:fg-llms', 'jivo:bot-api'] },
-        { text: 'AI la telefon, în direct. Aceiași asistenți răspund la apeluri primite și efectuate prin propria ta centrală telefonică (SIP), în 14 limbi, și derulează campanii de apeluri (prospectare, sondaj, promoție). Niciuna dintre paginile Jivo verificate nu menționează AI pe apeluri în direct.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'jivo:telephony', 'jivo:telephony-plus'] },
-        { text: 'Evaluarea apelurilor după regulile tale. Voice QA transcrie fiecare apel înregistrat și îl notează după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă și rapoarte în 30 de limbi. Telephony Plus din Jivo listează statistici ale apelurilor, nu evaluarea calității.', refs: ['fg:fg-voice-qa', 'jivo:telephony-plus'] },
-        { text: 'Mai multe cunoștințe și sistemele tale. AI Agent din Jivo învață din site-ul tău și din cel mult 5 fișiere. Un asistent Fineguide învață din URL-uri, documente și PDF-uri (circa 200 de documente pe planul Free, până la circa 4.000 pe Premium), poate fi limitat doar la ce a învățat și apelează sistemele tale prin acțiuni create dintr-o comandă cURL lipită.', refs: ['jivo:ai-agent-setup', 'fg:fg-llms', 'fg:fg-pricing'] },
-        { text: 'Un CRM de vânzări cu rapoarte. Secțiunea CRM din Jivo păstrează clienții, tranzacțiile pe pipeline-uri și sarcinile. Fineguide adaugă tranzacții pe tablă sau în tabel, cu valoare, probabilitate și dată estimată de închidere, câmpuri personalizate, sincronizare în ambele sensuri a sarcinilor cu Google Calendar, API REST și rapoarte despre pipeline-ul deschis, prognoza ponderată, rata de câștig și clasamentul pe responsabili. Pe planurile plătite, asistenții scriu câmpurile alese de tine în lead-urile din CRM.', refs: ['jivo:crm', 'fg:fg-crm', 'fg:fg-llms'] },
+        { text: 'AI la telefon, în direct. Aceiași asistenți răspund la apeluri primite și efectuate prin propria dvs. centrală telefonică (SIP), în 14 limbi, și derulează campanii de apeluri (prospectare, sondaj, promoție). Niciuna dintre paginile Jivo verificate nu menționează AI pe apeluri în direct.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'jivo:telephony', 'jivo:telephony-plus'] },
+        { text: 'Evaluarea apelurilor după regulile dumneavoastră. Voice QA transcrie fiecare apel înregistrat și îl notează după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă și rapoarte în 30 de limbi. Telephony Plus din Jivo listează statistici ale apelurilor, nu evaluarea calității.', refs: ['fg:fg-voice-qa', 'jivo:telephony-plus'] },
+        { text: 'Mai multe cunoștințe și sistemele dumneavoastră. AI Agent din Jivo învață din site-ul dvs. și din cel mult 5 fișiere. Un asistent Fineguide învață din URL-uri, documente și PDF-uri (circa 200 de documente pe planul Free, până la circa 4.000 pe Premium), poate fi limitat doar la ce a învățat și apelează sistemele dvs. prin acțiuni create dintr-o comandă cURL lipită.', refs: ['jivo:ai-agent-setup', 'fg:fg-llms', 'fg:fg-pricing'] },
+        { text: 'Un CRM de vânzări cu rapoarte. Secțiunea CRM din Jivo păstrează clienții, tranzacțiile pe pipeline-uri și sarcinile. Fineguide adaugă tranzacții pe tablă sau în tabel, cu valoare, probabilitate și dată estimată de închidere, câmpuri personalizate, sincronizare în ambele sensuri a sarcinilor cu Google Calendar, API REST și rapoarte despre pipeline-ul deschis, prognoza ponderată, rata de câștig și clasamentul pe responsabili. Pe planurile plătite, asistenții scriu câmpurile alese de dumneavoastră în lead-urile din CRM.', refs: ['jivo:crm', 'fg:fg-crm', 'fg:fg-llms'] },
       ],
     },
     choose: {
-      heading: 'Pe cine alegi',
+      heading: 'Pe care să-l alegeți?',
       competitor: {
-        label: 'Alege JivoChat dacă…',
+        label: 'Alegeți JivoChat dacă…',
         items: [
-          'vrei chat live, numere de telefon, IVR și apel invers de la un singur furnizor;',
-          'te bazezi pe integrările CRM gata făcute ale Jivo sau pe aplicațiile lui pentru orice telefon și calculator (poți adăuga oricum un asistent Fineguide în Jivo).',
+          'doriți chat live, numere de telefon, IVR și apel invers de la un singur furnizor;',
+          'vă bazați pe integrările CRM gata făcute ale Jivo sau pe aplicațiile lui pentru orice telefon și calculator (puteți adăuga oricum un asistent Fineguide în Jivo).',
         ],
       },
       fineguide: {
-        label: 'Alege Fineguide dacă…',
+        label: 'Alegeți Fineguide dacă…',
         items: [
-          'vrei AI pe chat, email și apeluri, pe o singură fișă de client;',
-          'evaluezi calitatea apelurilor sau derulezi campanii de apeluri;',
-          'vrei în Jivo un bot AI care îți cunoaște documentele și sistemele, fără să-ți muți operatorii.',
+          'doriți AI pe chat, email și apeluri, pe o singură fișă de client;',
+          'evaluați calitatea apelurilor sau derulați campanii de apeluri;',
+          'doriți în Jivo un bot AI care vă cunoaște documentele și sistemele, fără să vă mutați operatorii.',
         ],
       },
     },
     switching: {
-      heading: 'Cum adaugi Fineguide în Jivo sau cum treci de la Jivo',
-      intro: 'Începe cu asistentul în Jivo, lasă operatorii unde sunt și mută restul doar când ești pregătit.',
+      heading: 'Cum adăugați Fineguide în Jivo sau cum treceți de la Jivo',
+      intro: 'Începeți cu asistentul în Jivo, lăsați operatorii unde sunt și mutați restul doar când sunteți pregătiți.',
       steps: [
-        { title: 'Începe cu planul Free', body: 'Creează un cont Fineguide (fără card), dă-i unui asistent site-ul și documentele tale și testează-l în widgetul de chat.' },
-        { title: 'Conectează-l la Jivo', body: { text: 'Conectează asistentul la Jivo ca bot, prin Bot API-ul Jivo, împreună cu echipa Fineguide. De atunci răspunde la chaturile din Jivo și invită un operator Jivo când e nevoie de un om.', refs: ['fg:fg-llms', 'jivo:bot-api'] } },
-        { title: 'Exportă din Jivo', body: { text: 'Din secțiunea CRM, exportă tranzacțiile în CSV sau Excel; din Contact Center, exportă chaturile în HTML sau JSON (planurile Professional și Enterprise).', refs: ['jivo:export-deals', 'jivo:export'] } },
-        { title: 'Importă în Fineguide', body: { text: 'Importă fișierul (CSV, TSV, XLS sau XLSX) în CRM-ul Fineguide, potrivește coloanele cu câmpurile personalizate și verifică duplicatele: fiecare unire o confirmă un om.', refs: ['fg:fg-llms'] } },
-        { title: 'Mută canalele și apelurile', body: { text: 'Conectează WhatsApp, Telegram, Instagram sau Messenger direct la Fineguide, adaugă-ți căsuțele de email prin IMAP și SMTP și conectează centrala telefonică prin SIP dacă vrei AI la telefon.', refs: ['fg:fg-messages', 'fg:fg-voice-ai'] } },
+        { title: 'Începeți cu planul Free', body: 'Creați un cont Fineguide (fără card), dați-i unui asistent site-ul și documentele dumneavoastră și testați-l în widgetul de chat.' },
+        { title: 'Conectați-l la Jivo', body: { text: 'Conectați asistentul la Jivo ca bot, prin Bot API-ul Jivo, împreună cu echipa Fineguide. De atunci răspunde la chaturile din Jivo și invită un operator Jivo când e nevoie de un om.', refs: ['fg:fg-llms', 'jivo:bot-api'] } },
+        { title: 'Exportați din Jivo', body: { text: 'Din secțiunea CRM, exportați tranzacțiile în CSV sau Excel; din Contact Center, exportați chaturile în HTML sau JSON (planurile Professional și Enterprise).', refs: ['jivo:export-deals', 'jivo:export'] } },
+        { title: 'Importați în Fineguide', body: { text: 'Importați fișierul (CSV, TSV, XLS sau XLSX) în CRM-ul Fineguide, potriviți coloanele cu câmpurile personalizate și verificați duplicatele: fiecare unire o confirmă un om.', refs: ['fg:fg-llms'] } },
+        { title: 'Mutați canalele și apelurile', body: { text: 'Conectați WhatsApp, Telegram, Instagram sau Messenger direct la Fineguide, adăugați-vă căsuțele de email prin IMAP și SMTP și conectați centrala telefonică prin SIP dacă doriți AI la telefon.', refs: ['fg:fg-messages', 'fg:fg-voice-ai'] } },
       ],
     },
     faq: [
       {
         q: 'Există un bot AI pentru JivoChat?',
-        a: 'Da. Jivo are propriul modul AI Agent, iar Bot API-ul său lasă chatboți externi să răspundă la chaturile din Jivo. Un asistent Fineguide se conectează așa: răspunde la chaturile din Jivo din cunoștințele tale și predă chatul unui operator Jivo când e nevoie de un om.',
+        a: 'Da. Jivo are propriul modul AI Agent, iar Bot API-ul său lasă chatboți externi să răspundă la chaturile din Jivo. Un asistent Fineguide se conectează așa: răspunde la chaturile din Jivo din cunoștințele dumneavoastră și predă chatul unui operator Jivo când e nevoie de un om.',
         refs: ['jivo:ai-agent-setup', 'jivo:bot-api', 'fg:fg-llms'],
       },
       {
         q: 'Fineguide este o alternativă la JivoChat sau un supliment?',
-        a: 'Amândouă. Fineguide este un CRM complet, cu inbox de echipă, widget de chat și canale de mesagerie proprii, deci poate înlocui Jivo. Asistenții lui răspund și în Jivo, așa că poți păstra Jivo și operatorii și doar adaugi Fineguide.',
+        a: 'Amândouă. Fineguide este un CRM complet, cu inbox de echipă, widget de chat și canale de mesagerie proprii, deci poate înlocui Jivo. Asistenții lui răspund și în Jivo, așa că puteți păstra Jivo și operatorii și doar adăugați Fineguide.',
         refs: ['fg:fg-llms', 'fg:fg-messages'],
       },
       {
         q: 'Poate AI-ul din JivoChat să răspundă la telefon?',
-        a: 'Paginile Jivo verificate descriu AI Agent în chatul de pe site, în aplicațiile de mesagerie, pe rețelele sociale și pe email, iar telefonia Jivo apare separat, fără AI pe apeluri în direct. Asistenții Fineguide răspund la apeluri în direct, primite și efectuate, prin centrala ta SIP, în 14 limbi, inclusiv română.',
+        a: 'Paginile Jivo verificate descriu AI Agent în chatul de pe site, în aplicațiile de mesagerie, pe rețelele sociale și pe email, iar telefonia Jivo apare separat, fără AI pe apeluri în direct. Asistenții Fineguide răspund la apeluri în direct, primite și efectuate, prin centrala dumneavoastră SIP, în 14 limbi, inclusiv română.',
         refs: ['jivo:ai-agent', 'jivo:telephony', 'fg:fg-voice-ai'],
       },
       {
         q: 'Cum îmi mut datele din Jivo?',
-        a: 'Exportă tranzacțiile din secțiunea CRM a Jivo în CSV sau Excel, apoi importă fișierul în CRM-ul Fineguide, care citește CSV, TSV, XLS și XLSX și cere unui om să confirme fiecare unire de duplicate.',
+        a: 'Exportați tranzacțiile din secțiunea CRM a Jivo în CSV sau Excel, apoi importați fișierul în CRM-ul Fineguide, care citește CSV, TSV, XLS și XLSX și cere unui om să confirme fiecare unire de duplicate.',
         refs: ['jivo:export-deals', 'fg:fg-llms'],
       },
     ],
     closing: {
-      heading: 'Pune un asistent Fineguide la treabă în Jivo',
-      body: 'Începe cu planul Free, fără card, sau programează o prezentare de 30 de minute pe propriile chaturi și apeluri.',
+      heading: 'Puneți un asistent Fineguide la treabă în Jivo',
+      body: 'Începeți cu planul Free, fără card, sau programați o prezentare de 30 de minute pe propriile chaturi și apeluri.',
     },
     extraLinks: [
       { href: '/ro/voice-ai/', label: 'Telefonia AI pe propria centrală' },

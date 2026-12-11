@@ -67,7 +67,7 @@ export const BEST_LABELS: Record<
     crumb: 'Ghiduri de software',
     updated: 'Actualizat',
     disclosure: (oldest, updated) =>
-      `Fineguide publică acest ghid și este unul dintre instrumentele din el, așa că apare la litera lui, ca oricare altul, nu primul. Fiecare informație despre alt produs vine de pe paginile oficiale ale furnizorului, citite între ${oldest} și ${updated}, cu link în sursele de la final. Prețurile lipsesc intenționat: se schimbă des, așa că verifică pagina de prețuri a fiecărui furnizor.`,
+      `Fineguide publică acest ghid și este unul dintre instrumentele din el, așa că apare la litera lui, ca oricare altul, nu primul. Fiecare informație despre alt produs vine de pe paginile oficiale ale furnizorului, citite între ${oldest} și ${updated}, cu link în sursele de la final. Prețurile lipsesc intenționat: se schimbă des, așa că verificați pagina de prețuri a fiecărui furnizor.`,
     alphabetical: 'În ordine alfabetică, fără clasament. La fiecare instrument: cui i se potrivește și ce spun paginile lui oficiale că face.',
     tool: 'Instrument',
     bestFor: 'Potrivit pentru',

@@ -44,7 +44,7 @@ export const competitors = [
       },
       data: {
         en: 'Data centres in the US, the EEA, the UAE, India and Australia; you choose one when you set up the account.',
-        ro: 'Centre de date în SUA, SEE, Emiratele Arabe Unite, India și Australia; îl alegi pe unul la crearea contului.',
+        ro: 'Centre de date în SUA, SEE, Emiratele Arabe Unite, India și Australia; îl alegeți pe unul la crearea contului.',
         ru: 'Дата-центры в США, ЕЭЗ, ОАЭ, Индии и Австралии; нужный выбирается при создании аккаунта.',
         src: ['datacenters', 'plans'],
       },
@@ -52,7 +52,7 @@ export const competitors = [
     uiLanguages: null,
     dataLocation: {
       en: 'Data centres in the US, the EEA, the UAE, India and Australia; you choose one when you set up the account.',
-      ro: 'Centre de date în SUA, SEE, Emiratele Arabe Unite, India și Australia; îl alegi pe unul la crearea contului.',
+      ro: 'Centre de date în SUA, SEE, Emiratele Arabe Unite, India și Australia; îl alegeți pe unul la crearea contului.',
       ru: 'Дата-центры в США, ЕЭЗ, ОАЭ, Индии и Австралии; нужный выбирается при создании аккаунта.',
       src: ['datacenters', 'plans'],
     },
@@ -179,47 +179,47 @@ export const copy = {
     h1: 'Fineguide vs Freshdesk:',
     h1Accent: 'AI pe chat, email și la telefon',
     shortAnswer:
-      'Freshdesk este un helpdesk consacrat: tichete cu portal pentru clienți și bază de cunoștințe, agenți Freddy AI pentru chat și email în peste 60 de limbi, numere de telefon proprii în peste 90 de țări și peste 1.000 de integrări în marketplace. Fineguide este o platformă construită pe AI, cu asistenți AI pe opt canale de chat și pe apeluri în direct prin propria ta centrală telefonică, evaluarea apelurilor cu Voice QA și un CRM, totul pe o singură fișă de client. Alege Freshdesk pentru un helpdesk complet și autoservire; alege Fineguide pentru AI pe conversațiile și apelurile cu clienții.',
+      'Freshdesk este un helpdesk consacrat: tichete cu portal pentru clienți și bază de cunoștințe, agenți Freddy AI pentru chat și email în peste 60 de limbi, numere de telefon proprii în peste 90 de țări și peste 1.000 de integrări în marketplace. Fineguide este o platformă construită pe AI, cu asistenți AI pe opt canale de chat și pe apeluri în direct prin propria dvs. centrală telefonică, evaluarea apelurilor cu Voice QA și un CRM, totul pe o singură fișă de client. Alegeți Freshdesk pentru un helpdesk complet și autoservire; alegeți Fineguide pentru AI pe conversațiile și apelurile cu clienții.',
     tableHeading: 'Freshdesk Omni și Fineguide, rând cu rând',
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
-        { text: 'AI pe propria centrală telefonică. Asistenții răspund la apeluri în direct, primite și efectuate, prin SIP-ul tău, în 14 limbi, transferă apelantul la un om când o cere, păstrează fiecare apel ca transcriere și derulează campanii de apeluri (prospectare, sondaj, promoție). În add-on-ul de voce Freshdesk, transcrierea după apel (Freddy) este pe Enterprise.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'fg:fg-llms', 'freshdesk:voice-plans'] },
-        { text: 'Evaluarea apelurilor după regulile tale. Voice QA notează fiecare apel înregistrat după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă, fișe de scor pe operator și rapoarte în 30 de limbi. Lista de funcții de voce Freshdesk numește indicatori ai apelurilor și transcriere, nu evaluarea apelurilor.', refs: ['fg:fg-voice-qa', 'freshdesk:voice-plans'] },
+        { text: 'AI pe propria centrală telefonică. Asistenții răspund la apeluri în direct, primite și efectuate, prin SIP-ul dumneavoastră, în 14 limbi, transferă apelantul la un om când o cere, păstrează fiecare apel ca transcriere și derulează campanii de apeluri (prospectare, sondaj, promoție). În add-on-ul de voce Freshdesk, transcrierea după apel (Freddy) este pe Enterprise.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'fg:fg-llms', 'freshdesk:voice-plans'] },
+        { text: 'Evaluarea apelurilor după regulile dumneavoastră. Voice QA notează fiecare apel înregistrat după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă, fișe de scor pe operator și rapoarte în 30 de limbi. Lista de funcții de voce Freshdesk numește indicatori ai apelurilor și transcriere, nu evaluarea apelurilor.', refs: ['fg:fg-voice-qa', 'freshdesk:voice-plans'] },
         { text: 'Mai multe locuri de mesagerie, gata de conectat: widgetul de pe site, WhatsApp, Telegram (bot sau cont de utilizator Telegram), Instagram, Messenger, Slack și JivoChat, plus direct în amoCRM și Kommo.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
-        { text: 'Email sortat de AI, la care răspunde echipa ta. Fiecare email primit poate porni un workflow care îl clasifică sau îl rezumă cu AI, apoi îl etichetează, creează o sarcină sau anunță colegul potrivit.', refs: ['fg:fg-messages', 'fg:fg-llms'] },
-        { text: 'Vânzări și suport pe aceeași fișă. Contactele, companiile, tranzacțiile pe tablă sau în tabel, sarcinile sincronizate în ambele sensuri cu Google Calendar și rapoartele de vânzări stau lângă inbox, cu automatizări n8n găzduite de Fineguide sau pe propriul tău n8n.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
+        { text: 'Email sortat de AI, la care răspunde echipa dumneavoastră. Fiecare email primit poate porni un workflow care îl clasifică sau îl rezumă cu AI, apoi îl etichetează, creează o sarcină sau anunță colegul potrivit.', refs: ['fg:fg-messages', 'fg:fg-llms'] },
+        { text: 'Vânzări și suport pe aceeași fișă. Contactele, companiile, tranzacțiile pe tablă sau în tabel, sarcinile sincronizate în ambele sensuri cu Google Calendar și rapoartele de vânzări stau lângă inbox, cu automatizări n8n găzduite de Fineguide sau pe propriul dvs. n8n.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
       ],
     },
     choose: {
-      heading: 'Pe cine alegi',
+      heading: 'Pe care să-l alegeți?',
       competitor: {
-        label: 'Alege Freshdesk dacă…',
+        label: 'Alegeți Freshdesk dacă…',
         items: [
-          'ai nevoie de un sistem de tichete matur, cu portal pentru clienți și bază de cunoștințe în mai multe limbi;',
-          'vrei numere de telefon, IVR și roboți vocali de la același furnizor;',
-          'plănuiești să folosești agenți Freddy AI cu fluxuri gata făcute pentru Shopify, Stripe sau PayPal.',
+          'aveți nevoie de un sistem de tichete matur, cu portal pentru clienți și bază de cunoștințe în mai multe limbi;',
+          'doriți numere de telefon, IVR și roboți vocali de la același furnizor;',
+          'plănuiți să folosiți agenți Freddy AI cu fluxuri gata făcute pentru Shopify, Stripe sau PayPal.',
         ],
       },
       fineguide: {
-        label: 'Alege Fineguide dacă…',
+        label: 'Alegeți Fineguide dacă…',
         items: [
-          'vrei asistenți AI pe chat, email și apeluri în direct, prin centrala telefonică pe care o ai deja;',
-          'ai un call center și vrei ca fiecare apel înregistrat să fie evaluat după regulile tale;',
-          'clienții îți scriu pe Telegram, Slack sau JivoChat, nu doar pe WhatsApp;',
+          'doriți asistenți AI pe chat, email și apeluri în direct, prin centrala telefonică pe care o aveți deja;',
+          'aveți un call center și doriți ca fiecare apel înregistrat să fie evaluat după regulile dumneavoastră;',
+          'clienții vă scriu pe Telegram, Slack sau JivoChat, nu doar pe WhatsApp;',
           'echipele de suport și de vânzări trebuie să lucreze pe aceeași fișă de client.',
         ],
       },
     },
     switching: {
-      heading: 'Cum treci de la Freshdesk',
-      intro: 'Contactele vin într-un fișier tabelar, iar canalele se reconectează pe rând, așa că poți folosi ambele sisteme în paralel până când echipa e pregătită.',
+      heading: 'Cum treceți de la Freshdesk',
+      intro: 'Contactele vin într-un fișier tabelar, iar canalele se reconectează pe rând, așa că puteți folosi ambele sisteme în paralel până când echipa e pregătită.',
       steps: [
-        { title: 'Începe cu planul Free', body: 'Creează un cont Fineguide (fără card), dă-i unui asistent site-ul, articolele de ajutor și documentele tale și testează-l în widgetul de chat.' },
-        { title: 'Exportă din Freshdesk', body: { text: 'Exportă tichetele, contactele și companiile din Freshdesk; rezultă fișiere CSV sau Excel.', refs: ['freshdesk:export'] } },
-        { title: 'Importă în Fineguide', body: { text: 'Importă fișierele (CSV, TSV, XLS sau XLSX), potrivește coloanele cu câmpurile personalizate și verifică duplicatele: fiecare unire o confirmă un om.', refs: ['fg:fg-llms'] } },
-        { title: 'Conectează canalele și emailul', body: { text: 'Adaugă-ți căsuțele de email prin IMAP și SMTP, apoi WhatsApp, Telegram, Instagram sau Messenger, și distribuie conversațiile cu reguli și departamente.', refs: ['fg:fg-messages'] } },
-        { title: 'Adaugă linia telefonică', body: { text: 'Conectează centrala telefonică prin SIP, ca asistenții să primească și să facă apeluri, și trimite înregistrările în Voice QA pentru evaluare.', refs: ['fg:fg-voice-ai', 'fg:fg-voice-qa'] } },
+        { title: 'Începeți cu planul Free', body: 'Creați un cont Fineguide (fără card), dați-i unui asistent site-ul, articolele de ajutor și documentele dumneavoastră și testați-l în widgetul de chat.' },
+        { title: 'Exportați din Freshdesk', body: { text: 'Exportați tichetele, contactele și companiile din Freshdesk; rezultă fișiere CSV sau Excel.', refs: ['freshdesk:export'] } },
+        { title: 'Importați în Fineguide', body: { text: 'Importați fișierele (CSV, TSV, XLS sau XLSX), potriviți coloanele cu câmpurile personalizate și verificați duplicatele: fiecare unire o confirmă un om.', refs: ['fg:fg-llms'] } },
+        { title: 'Conectați canalele și emailul', body: { text: 'Adăugați-vă căsuțele de email prin IMAP și SMTP, apoi WhatsApp, Telegram, Instagram sau Messenger, și distribuiți conversațiile cu reguli și departamente.', refs: ['fg:fg-messages'] } },
+        { title: 'Adăugați linia telefonică', body: { text: 'Conectați centrala telefonică prin SIP, ca asistenții să primească și să facă apeluri, și trimiteți înregistrările în Voice QA pentru evaluare.', refs: ['fg:fg-voice-ai', 'fg:fg-voice-qa'] } },
       ],
     },
     faq: [
@@ -229,12 +229,12 @@ export const copy = {
       },
       {
         q: 'Freddy AI răspunde la telefon?',
-        a: 'Freshworks listează Freddy AI Agent pentru chat și email, iar roboți vocali cu AI în sistemul telefonic Freshcaller. Asistenții Fineguide primesc și fac apeluri în direct prin centrala pe care o ai deja (SIP), în 14 limbi, și păstrează fiecare apel ca transcriere.',
+        a: 'Freshworks listează Freddy AI Agent pentru chat și email, iar roboți vocali cu AI în sistemul telefonic Freshcaller. Asistenții Fineguide primesc și fac apeluri în direct prin centrala pe care o aveți deja (SIP), în 14 limbi, și păstrează fiecare apel ca transcriere.',
         refs: ['freshdesk:omni', 'freshdesk:phone', 'fg:fg-voice-ai'],
       },
       {
         q: 'Freshdesk evaluează calitatea apelurilor?',
-        a: 'Lista de funcții de voce Freshdesk numește indicatori ai apelurilor, înregistrarea apelurilor și transcrierea după apel (Freddy, pe Enterprise), fără evaluarea apelurilor. Voice QA din Fineguide evaluează fiecare apel înregistrat după regulile și ponderile departamentelor tale, cu citate din apel și o sugestie pentru fiecare regulă.',
+        a: 'Lista de funcții de voce Freshdesk numește indicatori ai apelurilor, înregistrarea apelurilor și transcrierea după apel (Freddy, pe Enterprise), fără evaluarea apelurilor. Voice QA din Fineguide evaluează fiecare apel înregistrat după regulile și ponderile departamentelor dumneavoastră, cu citate din apel și o sugestie pentru fiecare regulă.',
         refs: ['freshdesk:voice-plans', 'fg:fg-voice-qa'],
       },
       {
@@ -244,13 +244,13 @@ export const copy = {
       },
       {
         q: 'Pot trece de la Freshdesk la Fineguide fără să pierd date?',
-        a: 'Exportă tichetele, contactele și companiile din Freshdesk în CSV sau Excel, apoi importă contactele în CRM-ul Fineguide, care citește CSV, TSV, XLS și XLSX și cere confirmarea unui om pentru fiecare unire de duplicate.',
+        a: 'Exportați tichetele, contactele și companiile din Freshdesk în CSV sau Excel, apoi importați contactele în CRM-ul Fineguide, care citește CSV, TSV, XLS și XLSX și cere confirmarea unui om pentru fiecare unire de duplicate.',
         refs: ['freshdesk:export', 'fg:fg-llms'],
       },
     ],
     closing: {
-      heading: 'Vezi Fineguide pe conversațiile tale de suport',
-      body: 'Începe cu planul Free, fără card, sau programează o prezentare de 30 de minute pe operațiunile tale.',
+      heading: 'Vedeți Fineguide pe conversațiile dumneavoastră de suport',
+      body: 'Începeți cu planul Free, fără card, sau programați o prezentare de 30 de minute pe operațiunile dumneavoastră.',
     },
     extraLinks: [
       { href: '/ro/help-desk/', label: 'Helpdesk cu AI și tichete' },

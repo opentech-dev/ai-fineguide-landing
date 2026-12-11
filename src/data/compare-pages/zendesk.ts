@@ -52,7 +52,7 @@ export const competitors = [
       },
       data: {
         en: 'Hosted in nine AWS regions in the US, the EEA, the UK, Japan and Australia. With the Data Center Location add-on (Suite Professional and higher) you choose the US, the EEA, the UK, Japan or Australia.',
-        ro: 'Găzduit în nouă regiuni AWS din SUA, SEE, Marea Britanie, Japonia și Australia. Cu add-on-ul Data Center Location (Suite Professional și mai sus) alegi SUA, SEE, Marea Britanie, Japonia sau Australia.',
+        ro: 'Găzduit în nouă regiuni AWS din SUA, SEE, Marea Britanie, Japonia și Australia. Cu add-on-ul Data Center Location (Suite Professional și mai sus) alegeți SUA, SEE, Marea Britanie, Japonia sau Australia.',
         ru: 'Размещение в девяти регионах AWS: США, ЕЭЗ, Великобритания, Япония и Австралия. С дополнением Data Center Location (Suite Professional и выше) можно выбрать США, ЕЭЗ, Великобританию, Японию или Австралию.',
         src: ['hosting', 'locality'],
       },
@@ -69,7 +69,7 @@ export const competitors = [
     },
     dataLocation: {
       en: 'Hosted in nine AWS regions in the US, the EEA, the UK, Japan and Australia. With the Data Center Location add-on (Suite Professional and higher) you choose the US, the EEA, the UK, Japan or Australia.',
-      ro: 'Găzduit în nouă regiuni AWS din SUA, SEE, Marea Britanie, Japonia și Australia. Cu add-on-ul Data Center Location (Suite Professional și mai sus) alegi SUA, SEE, Marea Britanie, Japonia sau Australia.',
+      ro: 'Găzduit în nouă regiuni AWS din SUA, SEE, Marea Britanie, Japonia și Australia. Cu add-on-ul Data Center Location (Suite Professional și mai sus) alegeți SUA, SEE, Marea Britanie, Japonia sau Australia.',
       ru: 'Размещение в девяти регионах AWS: США, ЕЭЗ, Великобритания, Япония и Австралия. С дополнением Data Center Location (Suite Professional и выше) можно выбрать США, ЕЭЗ, Великобританию, Японию или Австралию.',
       src: ['hosting', 'locality'],
     },
@@ -196,53 +196,53 @@ export const copy = {
     h1: 'Fineguide vs Zendesk:',
     h1Accent: 'în locul lui sau alături de el',
     shortAnswer:
-      'Zendesk este un helpdesk matur: tichete, centre de ajutor în peste 40 de limbi, agenți AI pe mesagerie, email și voce, numere de telefon proprii și peste 1.000 de aplicații în marketplace. Fineguide este o platformă construită pe AI, cu asistenți AI pe opt canale de chat și pe apeluri în direct prin propria ta centrală telefonică, evaluarea apelurilor cu Voice QA și un CRM, totul pe o singură fișă de client. Se conectează și la Zendesk, așa că cererile de suport din chaturile Fineguide pot ajunge într-un grup Zendesk, iar cele două pot lucra în paralel.',
+      'Zendesk este un helpdesk matur: tichete, centre de ajutor în peste 40 de limbi, agenți AI pe mesagerie, email și voce, numere de telefon proprii și peste 1.000 de aplicații în marketplace. Fineguide este o platformă construită pe AI, cu asistenți AI pe opt canale de chat și pe apeluri în direct prin propria dvs. centrală telefonică, evaluarea apelurilor cu Voice QA și un CRM, totul pe o singură fișă de client. Se conectează și la Zendesk, așa că cererile de suport din chaturile Fineguide pot ajunge într-un grup Zendesk, iar cele două pot lucra în paralel.',
     tableHeading: 'Zendesk Suite și Fineguide, rând cu rând',
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
         { text: 'Lucrează cu Zendesk, nu doar în locul lui. Pe planurile plătite, fiecare cerere de suport dintr-un chat Fineguide poate deveni și un tichet Zendesk în grupul ales, cu mesajul clientului și tot chatul, iar în Inboxul Fineguide se deschide o conversație legată de un contact din CRM.', refs: ['fg:fg-llms'] },
-        { text: 'AI pe propria centrală telefonică. Asistenții răspund la apeluri în direct, primite și efectuate, prin SIP-ul tău, în 14 limbi, transferă apelantul la un om când o cere și derulează campanii de apeluri (prospectare, sondaj, promoție). Agenții AI pentru voce din Zendesk cer Zendesk voice.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'zendesk:plans'] },
+        { text: 'AI pe propria centrală telefonică. Asistenții răspund la apeluri în direct, primite și efectuate, prin SIP-ul dumneavoastră, în 14 limbi, transferă apelantul la un om când o cere și derulează campanii de apeluri (prospectare, sondaj, promoție). Agenții AI pentru voce din Zendesk cer Zendesk voice.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'zendesk:plans'] },
         { text: 'Evaluarea apelurilor în același spațiu de lucru. Voice QA notează fiecare apel înregistrat după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă și rapoarte în 30 de limbi; înregistrările pot veni de la o centrală telefonică conectată sau din aplicația Fineguide pentru Android. Zendesk listează QA ca add-on.', refs: ['fg:fg-voice-qa', 'fg:fg-llms', 'zendesk:plans'] },
         { text: 'Vânzări și suport pe aceeași fișă. Contactele, companiile, tranzacțiile pe tablă sau în tabel, sarcinile sincronizate în ambele sensuri cu Google Calendar și rapoartele de vânzări stau lângă inbox, așa că un chat de suport și o tranzacție deschisă țin de același client.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
         { text: 'Mai multe locuri în care asistentul răspunde: Telegram (bot sau cont de utilizator Telegram), Slack și JivoChat, plus direct în amoCRM și Kommo, pe lângă widgetul de pe site, WhatsApp, Instagram și Messenger.', refs: ['fg:fg-assistants', 'fg:fg-llms'] },
       ],
     },
     choose: {
-      heading: 'Pe cine alegi',
+      heading: 'Pe care să-l alegeți?',
       competitor: {
-        label: 'Alege Zendesk dacă…',
+        label: 'Alegeți Zendesk dacă…',
         items: [
-          'ai nevoie de un sistem de tichete matur, cu un centru de ajutor public în multe limbi;',
-          'vrei numere de telefon, IVR și rutarea apelurilor de la același furnizor;',
-          'te bazezi pe aplicații din Zendesk Marketplace sau pe Zendesk QA pe toate canalele.',
+          'aveți nevoie de un sistem de tichete matur, cu un centru de ajutor public în multe limbi;',
+          'doriți numere de telefon, IVR și rutarea apelurilor de la același furnizor;',
+          'vă bazați pe aplicații din Zendesk Marketplace sau pe Zendesk QA pe toate canalele.',
         ],
       },
       fineguide: {
-        label: 'Alege Fineguide dacă…',
+        label: 'Alegeți Fineguide dacă…',
         items: [
-          'vrei asistenți AI pe chat, email și apeluri în direct, prin centrala telefonică pe care o ai deja;',
-          'ai un call center și vrei ca fiecare apel înregistrat să fie evaluat după regulile tale;',
+          'doriți asistenți AI pe chat, email și apeluri în direct, prin centrala telefonică pe care o aveți deja;',
+          'aveți un call center și doriți ca fiecare apel înregistrat să fie evaluat după regulile dumneavoastră;',
           'echipele de suport și de vânzări trebuie să lucreze pe aceeași fișă de client;',
-          'vrei să păstrezi Zendesk pentru tichete și să pui AI pe chaturi și apeluri înaintea lui.',
+          'doriți să păstrați Zendesk pentru tichete și să puneți AI pe chaturi și apeluri înaintea lui.',
         ],
       },
     },
     switching: {
-      heading: 'Cum treci de la Zendesk sau cum le folosești pe amândouă',
-      intro: 'Nu trebuie să schimbi totul dintr-odată. Fineguide poate răspunde mai întâi la chaturi și apeluri și trimite cererile de suport în Zendesk, iar restul îl muți când echipa e pregătită.',
+      heading: 'Cum treceți de la Zendesk sau cum le folosiți pe amândouă',
+      intro: 'Nu trebuie să schimbați totul dintr-odată. Fineguide poate răspunde mai întâi la chaturi și apeluri și trimite cererile de suport în Zendesk, iar restul îl mutați când echipa e pregătită.',
       steps: [
-        { title: 'Începe cu planul Free', body: 'Creează un cont Fineguide (fără card), dă-i unui asistent site-ul, articolele de ajutor și documentele tale și testează-l în widgetul de chat.' },
-        { title: 'Conectează Zendesk', body: { text: 'Pe un plan plătit, conectezi Zendesk cu adresa contului, utilizatorul și cheia API, alegi un grup și activezi trimiterea pentru un asistent: fiecare cerere de suport devine apoi și tichet Zendesk.', refs: ['fg:fg-llms'] } },
-        { title: 'Conectează canalele și emailul', body: { text: 'Adaugă WhatsApp, Telegram, Instagram sau Messenger și căsuțele tale de email prin IMAP și SMTP, apoi distribuie conversațiile cu reguli și departamente.', refs: ['fg:fg-messages'] } },
-        { title: 'Adu contactele', body: { text: 'Zendesk exportă tichetele, utilizatorii și organizațiile în JSON, CSV sau XML ori prin API-ul REST. Salvează contactele într-un fișier tabelar și importă-l în Fineguide (CSV, TSV, XLS sau XLSX), unde fiecare unire de duplicate o confirmă un om.', refs: ['zendesk:export', 'fg:fg-llms'] } },
-        { title: 'Adaugă linia telefonică', body: { text: 'Conectează centrala telefonică prin SIP, ca asistenții să primească și să facă apeluri, și trimite înregistrările în Voice QA pentru evaluare.', refs: ['fg:fg-voice-ai', 'fg:fg-voice-qa'] } },
+        { title: 'Începeți cu planul Free', body: 'Creați un cont Fineguide (fără card), dați-i unui asistent site-ul, articolele de ajutor și documentele dumneavoastră și testați-l în widgetul de chat.' },
+        { title: 'Conectați Zendesk', body: { text: 'Pe un plan plătit, conectați Zendesk cu adresa contului, utilizatorul și cheia API, alegeți un grup și activați trimiterea pentru un asistent: fiecare cerere de suport devine apoi și tichet Zendesk.', refs: ['fg:fg-llms'] } },
+        { title: 'Conectați canalele și emailul', body: { text: 'Adăugați WhatsApp, Telegram, Instagram sau Messenger și căsuțele dumneavoastră de email prin IMAP și SMTP, apoi distribuiți conversațiile cu reguli și departamente.', refs: ['fg:fg-messages'] } },
+        { title: 'Aduceți contactele', body: { text: 'Zendesk exportă tichetele, utilizatorii și organizațiile în JSON, CSV sau XML ori prin API-ul REST. Salvați contactele într-un fișier tabelar și importați-l în Fineguide (CSV, TSV, XLS sau XLSX), unde fiecare unire de duplicate o confirmă un om.', refs: ['zendesk:export', 'fg:fg-llms'] } },
+        { title: 'Adăugați linia telefonică', body: { text: 'Conectați centrala telefonică prin SIP, ca asistenții să primească și să facă apeluri, și trimiteți înregistrările în Voice QA pentru evaluare.', refs: ['fg:fg-voice-ai', 'fg:fg-voice-qa'] } },
       ],
     },
     faq: [
       {
         q: 'Fineguide are integrare cu Zendesk?',
-        a: 'Da. Pe planurile plătite conectezi Zendesk cu adresa contului, utilizatorul și cheia API și alegi un grup; apoi fiecare cerere de suport dintr-un chat Fineguide devine și tichet Zendesk, cu mesajul clientului și conversația din chat.',
+        a: 'Da. Pe planurile plătite conectați Zendesk cu adresa contului, utilizatorul și cheia API și alegeți un grup; apoi fiecare cerere de suport dintr-un chat Fineguide devine și tichet Zendesk, cu mesajul clientului și conversația din chat.',
         refs: ['fg:fg-llms'],
       },
       {
@@ -251,23 +251,23 @@ export const copy = {
       },
       {
         q: 'Agenții AI din Zendesk pot răspunde la telefon?',
-        a: 'Da. Pagina Zendesk despre voce spune că poți desemna agenți AI să răspundă la apeluri, iar planurile arată că agenții AI pentru voce cer Zendesk voice. Asistenții Fineguide primesc și fac apeluri în direct prin centrala pe care o ai deja (SIP), în 14 limbi.',
+        a: 'Da. Pagina Zendesk despre voce spune că puteți desemna agenți AI să răspundă la apeluri, iar planurile arată că agenții AI pentru voce cer Zendesk voice. Asistenții Fineguide primesc și fac apeluri în direct prin centrala pe care o aveți deja (SIP), în 14 limbi.',
         refs: ['zendesk:voice', 'zendesk:plans', 'fg:fg-voice-ai'],
       },
       {
         q: 'Zendesk evaluează apelurile de suport?',
-        a: 'Zendesk QA, pe care Zendesk îl listează ca add-on, verifică fiecare conversație cu AutoQA, inclusiv apelurile. Voice QA din Fineguide evaluează fiecare apel înregistrat după regulile și ponderile departamentelor tale, cu citate din apel și o sugestie pentru fiecare regulă.',
+        a: 'Zendesk QA, pe care Zendesk îl listează ca add-on, verifică fiecare conversație cu AutoQA, inclusiv apelurile. Voice QA din Fineguide evaluează fiecare apel înregistrat după regulile și ponderile departamentelor dumneavoastră, cu citate din apel și o sugestie pentru fiecare regulă.',
         refs: ['zendesk:qa', 'zendesk:plans', 'fg:fg-voice-qa'],
       },
       {
         q: 'Pot trece de la Zendesk la Fineguide fără să pierd date?',
-        a: 'Zendesk exportă tichetele, utilizatorii și organizațiile în JSON, CSV sau XML ori prin API-ul REST; CRM-ul Fineguide importă contacte din CSV, TSV, XLS sau XLSX și cere confirmarea unui om pentru fiecare unire de duplicate. Poți și să păstrezi Zendesk și să-i trimiți cererile noi de suport.',
+        a: 'Zendesk exportă tichetele, utilizatorii și organizațiile în JSON, CSV sau XML ori prin API-ul REST; CRM-ul Fineguide importă contacte din CSV, TSV, XLS sau XLSX și cere confirmarea unui om pentru fiecare unire de duplicate. Puteți și să păstrați Zendesk și să-i trimiteți cererile noi de suport.',
         refs: ['zendesk:export', 'fg:fg-llms'],
       },
     ],
     closing: {
-      heading: 'Vezi Fineguide pe conversațiile tale de suport',
-      body: 'Începe cu planul Free, fără card, sau programează o prezentare de 30 de minute pe operațiunile tale.',
+      heading: 'Vedeți Fineguide pe conversațiile dumneavoastră de suport',
+      body: 'Începeți cu planul Free, fără card, sau programați o prezentare de 30 de minute pe operațiunile dumneavoastră.',
     },
     extraLinks: [
       { href: '/ro/help-desk/', label: 'Helpdesk cu AI și tichete' },
