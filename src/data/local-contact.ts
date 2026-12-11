@@ -43,3 +43,12 @@ export const moldovaContactPointLd = {
   availableLanguage: ['ro', 'ru', 'en'],
   areaServed: { '@type': 'Country', name: 'Moldova', identifier: 'MD' },
 };
+
+/** Where customers in Moldova can reach Fineguide, as the Organization's `location` on the Romanian and Russian pages
+ *  (owner, 2026-12-11: a LocalBusiness-style location is allowed). Its `address` stays the Delaware seat. */
+export const moldovaLocationLd = (lang: 'ro' | 'ru') => ({
+  '@type': 'Place',
+  name: lang === 'ru' ? 'Fineguide: контакт для клиентов в Молдове' : 'Fineguide: contact pentru clienții din Moldova',
+  telephone: MOLDOVA_CONTACT.telephoneLd,
+  address: { '@type': 'PostalAddress', ...MOLDOVA_CONTACT.address },
+});

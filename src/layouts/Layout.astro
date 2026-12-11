@@ -4,7 +4,7 @@ import { LANGS, RO_LOCALE_MIRRORS_ENGLISH, getLocalizedPath, switchLangPath, typ
 import { publishedMadeLanguages } from '../i18n/published.mjs';
 import CookieConsent from '../components/CookieConsent.astro';
 import { founderRef } from '../data/people';
-import { moldovaContactPointLd } from '../data/local-contact';
+import { moldovaContactPointLd, moldovaLocationLd } from '../data/local-contact';
 
 interface Props {
   title: string;
@@ -148,6 +148,8 @@ const organizationLd = {
     // a contact, not the company's seat, which stays the Delaware address above.
     ...(lang === 'ro' || lang === 'ru' ? [moldovaContactPointLd] : []),
   ],
+  // The same contact as a place customers in Moldova can reach, on the Romanian and Russian pages only.
+  ...(lang === 'ro' || lang === 'ru' ? { location: moldovaLocationLd(lang) } : {}),
 };
 
 // The site is flat - every page is one level under the locale root - so a
