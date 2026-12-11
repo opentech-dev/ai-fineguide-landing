@@ -199,32 +199,32 @@ const solution: Solution = {
       meta: {
         title: 'Soft AI pentru customer service și suport | Fineguide',
         description:
-          'Soft AI pentru customer service: un agent AI de suport răspunde din cunoștințele tale pe chat, email și telefon, predă echipei și urmărește fiecare cerere.',
+          'Soft AI pentru customer service: un agent AI de suport răspunde din cunoștințele dumneavoastră pe chat, email și telefon, predă echipei și urmărește fiecare cerere.',
       },
       hero: {
         eyebrow: 'Customer service cu AI',
         title: 'Clienții primesc răspuns imediat,',
         titleAccent: ' oamenii intervin unde contează.',
         subtitle:
-          'Un agent AI de suport răspunde din cunoștințele tale pe chat, email și la telefon, predă echipei conversațiile care au nevoie de un om și păstrează fiecare cerere pe fișa clientului.',
+          'Un agent AI de suport răspunde din cunoștințele dumneavoastră pe chat, email și la telefon, predă echipei conversațiile care au nevoie de un om și păstrează fiecare cerere pe fișa clientului.',
       },
       definition: {
         heading: 'Ce este un soft AI pentru customer service?',
         body:
-          'Un soft AI pentru customer service folosește un agent AI care răspunde singur la întrebările clienților, din cunoștințele firmei, și predă restul oamenilor, cu toată conversația. Customer service-ul cu AI de la Fineguide pune un singur asistent de suport în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger și alte canale de chat și la apeluri telefonice, cu emailul tău în același inbox comun, cu răspunsuri din paginile, documentele și întrebările tale frecvente. Predă conversația echipei când clientul cere un om sau când una dintre regulile tale o spune, iar cererile de suport devin tichete într-un inbox comun, legate de contactul din CRM.',
+          'Un soft AI pentru customer service folosește un agent AI care răspunde singur la întrebările clienților, din cunoștințele firmei, și predă restul oamenilor, cu toată conversația. Customer service-ul cu AI de la Fineguide pune un singur asistent de suport în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger și alte canale de chat și la apeluri telefonice, cu emailul în același inbox comun, cu răspunsuri din paginile, documentele și întrebările frecvente ale firmei. Predă conversația echipei când clientul cere un om sau când una dintre regulile dumneavoastră o spune, iar cererile de suport devin tichete într-un inbox comun, legate de contactul din CRM.',
       },
       capabilities: {
         eyebrow: 'Ce face',
-        heading: 'Un agent AI în față, echipa ta în spate.',
+        heading: 'Un agent AI în față, echipa dumneavoastră în spate.',
         body:
           'Asistentul preia întrebările la care poate răspunde bine și predă restul, așa că echipa își petrece timpul cu conversațiile care chiar au nevoie de un om.',
         items: [
-          { term: 'Răspunsuri din cunoștințele tale', desc: 'Asistentul răspunde din site-ul tău, documente, PDF-uri și propriile întrebări și răspunsuri. Îl poți limita doar la ce a învățat, cu un răspuns al tău pentru rest, sau îl lași să caute pe internet când nimic din ce a învățat nu răspunde.' },
-          { term: 'Chat, email și telefon', desc: 'Un singur asistent răspunde în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger și Slack, în căsuțele de suport și la apelurile primite prin propria ta centrală, în limba clientului.' },
-          { term: 'Preluare de către un om', desc: 'Conversația ajunge la echipă când clientul cere un om, în română, rusă sau engleză, ori când se potrivește cu situații descrise de tine, de exemplu o cerere de rambursare. Clientul află că este conectat cu un operator, iar asistentul se oprește.' },
-          { term: 'Tichete și inbox comun', desc: 'Butonul de cerere de suport le permite vizitatorilor să lase numele, emailul și problema; fiecare cerere deschide o conversație în inbox, legată de un contact din CRM, și adaugă o sarcină de tip tichet pe tabla ta. Coada, rutarea, departamentele și programul decid cine răspunde.' },
+          { term: 'Răspunsuri din cunoștințele dumneavoastră', desc: 'Asistentul răspunde din site-ul dvs., documente, PDF-uri și propriile întrebări și răspunsuri. Îl puteți limita doar la ce a învățat, cu un răspuns stabilit de dvs. pentru rest, sau îl lăsați să caute pe internet când nimic din ce a învățat nu răspunde.' },
+          { term: 'Chat, email și telefon', desc: 'Un singur asistent răspunde în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger și Slack, în căsuțele de suport și la apelurile primite prin propria centrală telefonică, în limba clientului.' },
+          { term: 'Preluare de către un om', desc: 'Conversația ajunge la echipă când clientul cere un om, în română, rusă sau engleză, ori când se potrivește cu situații descrise de dumneavoastră, de exemplu o cerere de rambursare. Clientul află că este conectat cu un operator, iar asistentul se oprește.' },
+          { term: 'Tichete și inbox comun', desc: 'Butonul de cerere de suport le permite vizitatorilor să lase numele, emailul și problema; fiecare cerere deschide o conversație în inbox, legată de un contact din CRM, și adaugă o sarcină de tip tichet pe tabla echipei. Coada, rutarea, departamentele și programul decid cine răspunde.' },
           { term: 'AI care sortează emailul de suport', desc: 'Fiecare email primit poate porni un workflow: AI-ul îl clasifică sau îl rezumă, iar workflow-ul îl etichetează, creează o sarcină sau anunță colegul potrivit, care răspunde din inboxul comun.' },
-          { term: 'Acțiuni în sistemele tale', desc: 'Acțiunile asistentului apelează sistemele tale prin HTTP, construite dintr-o comandă cURL lipită, cu secrete stocate și un panou de test, așa că asistentul poate verifica o comandă sau o rezervare în timp ce răspunde.' },
+          { term: 'Acțiuni în sistemele dumneavoastră', desc: 'Acțiunile asistentului apelează sistemele dvs. prin HTTP, construite dintr-o comandă cURL lipită, cu secrete stocate și un panou de test, așa că asistentul poate verifica o comandă sau o rezervare în timp ce răspunde.' },
           { term: 'Zendesk și Help Scout', desc: 'Dacă echipa lucrează deja în Zendesk sau Help Scout, fiecare cerere de suport poate deveni și un tichet Zendesk sau o conversație Help Scout.' },
           { term: 'Analize și evaluări', desc: 'Clienții evaluează răspunsurile AI cu un deget în sus sau în jos. Analizele asistentului arată satisfacția, sentimentul, rezolvarea și intenția fiecărei conversații; rapoartele echipei arată rata de preluare, timpul primului răspuns și al rezolvării, pe operator.' },
         ],
@@ -235,32 +235,32 @@ const solution: Solution = {
         items: [
           { term: 'Firme mici', desc: 'Întrebările primesc răspuns la orice oră, fără o echipă de suport de serviciu, iar un om e chemat doar când e nevoie.' },
           { term: 'Echipe de suport în creștere', desc: 'Volumul e preluat fără angajări pentru fiecare canal nou, cu chatul și emailul într-un singur inbox și rutare pe departamente.' },
-          { term: 'Magazine online și SaaS', desc: 'Întrebările despre comenzi, livrări și utilizare primesc răspuns din documentația ta, cu acțiuni care verifică datele clientului.' },
+          { term: 'Magazine online și SaaS', desc: 'Întrebările despre comenzi, livrări și utilizare primesc răspuns din documentația dumneavoastră, cu acțiuni care verifică datele clientului.' },
           { term: 'Firme care primesc și apeluri', desc: 'Același asistent la telefon, transfer la echipă la cerere și cereri de revenire salvate ca sarcini.' },
         ],
       },
       steps: {
-        eyebrow: 'Cum începi',
+        eyebrow: 'Cum începeți',
         heading: 'De la paginile de ajutor la un agent AI de suport.',
-        body: 'Îl înveți pe asistent o singură dată și alegi cum lucrează cu echipa; fiecare canal conectat folosește aceeași configurare.',
+        body: 'Îl învățați pe asistent o singură dată și alegeți cum lucrează cu echipa; fiecare canal conectat folosește aceeași configurare.',
         items: [
-          'Dă-i asistentului site-ul, articolele de ajutor, documentele și întrebările pe care clienții le pun cel mai des.',
-          'Alege dacă răspunde la orice sau doar la ce a învățat și ce spune în rest.',
-          'Descrie când conversațiile ajung la un om, apoi configurează departamentele, rutarea și programul.',
-          'Conectează canalele de chat și căsuța de suport și activează butonul de cerere de suport.',
-          'Urmărește evaluările, analizele și rapoartele și adaugă cunoștințe acolo unde asistentul predă cel mai des.',
+          'Dați-i asistentului site-ul, articolele de ajutor, documentele și întrebările pe care clienții le pun cel mai des.',
+          'Alegeți dacă răspunde la orice sau doar la ce a învățat și ce spune în rest.',
+          'Descrieți când conversațiile ajung la un om, apoi configurați departamentele, rutarea și programul.',
+          'Conectați canalele de chat și căsuța de suport și activați butonul de cerere de suport.',
+          'Urmăriți evaluările, analizele și rapoartele și adăugați cunoștințe acolo unde asistentul predă cel mai des.',
         ],
       },
       facts: {
         eyebrow: 'Date',
         heading: 'În cifre și nume.',
         items: [
-          { term: 'Canale', desc: '8 canale de chat (chat pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, JivoChat și amoCRM/Kommo), emailul tău prin IMAP și SMTP și apeluri telefonice prin SIP.' },
+          { term: 'Canale', desc: '8 canale de chat (chat pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, JivoChat și amoCRM/Kommo), emailul dumneavoastră prin IMAP și SMTP și apeluri telefonice prin SIP.' },
           { term: 'Limbi', desc: 'Asistentul răspunde în limba clientului; interfața widgetului de chat este în 24 de limbi, iar apelurile AI în 14.' },
           { term: 'Surse de cunoștințe', desc: 'Site-uri, documente (PDF, Word, Excel, CSV, text, HTML, Markdown, JSON), propriile întrebări și răspunsuri și căutarea pe internet ca rezervă.' },
           { term: 'Rapoarte', desc: 'Conversații, rata de preluare, timpul median al primului răspuns și al rezolvării, pe operator, pe 7, 30 sau 90 de zile; satisfacție, sentiment, rezolvare și intenție pe fiecare conversație.' },
           { term: 'Integrări', desc: 'Zendesk, Help Scout și n8n; webhook-uri la crearea unui tichet și când un client evaluează un răspuns.' },
-          { term: 'Planuri', desc: 'Începi pe planul gratuit cu 200 de credite, fără card. Un răspuns AI costă 1 credit; răspunsurile echipei și citirea sau trimiterea emailurilor nu consumă credite. Tichetele vin cu planurile plătite, de la Starter.' },
+          { term: 'Planuri', desc: 'Începeți pe planul gratuit cu 200 de credite, fără card. Un răspuns AI costă 1 credit; răspunsurile echipei și citirea sau trimiterea emailurilor nu consumă credite. Tichetele vin cu planurile plătite, de la Starter.' },
         ],
       },
       alternatives: {
@@ -269,8 +269,8 @@ const solution: Solution = {
         body:
           'Customer service-ul cu AI vine de obicei dintr-o suită de helpdesk, dintr-un agent AI adăugat unei unelte de chat sau dintr-o platformă CRM mare. Iată cum diferă după funcții, cu link spre comparațiile cu surse.',
         items: [
-          { term: 'Suite de helpdesk: Intercom și Zendesk', desc: 'Platforme de suport mature ai căror agenți AI răspund pe mesagerie, email și voce, cu tichete și evaluarea calității. Fineguide este mai mică și pune un CRM de vânzări, apeluri AI prin propria ta centrală și evaluarea apelurilor pe aceeași fișă de client.', path: '/compare/zendesk', label: 'Fineguide vs Zendesk' },
-          { term: 'Agenți AI în unelte de chat: Freshdesk și Tidio', desc: 'Freddy și Lyro răspund pe chat și email din conținutul tău de suport și predau echipei. Asistentul Fineguide răspunde și la apeluri în direct și lucrează pe Telegram și în JivoChat, amoCRM și Kommo.', path: '/compare/freshdesk', label: 'Fineguide vs Freshdesk' },
+          { term: 'Suite de helpdesk: Intercom și Zendesk', desc: 'Platforme de suport mature ai căror agenți AI răspund pe mesagerie, email și voce, cu tichete și evaluarea calității. Fineguide este mai mică și pune un CRM de vânzări, apeluri AI prin propria dumneavoastră centrală și evaluarea apelurilor pe aceeași fișă de client.', path: '/compare/zendesk', label: 'Fineguide vs Zendesk' },
+          { term: 'Agenți AI în unelte de chat: Freshdesk și Tidio', desc: 'Freddy și Lyro răspund pe chat și email din conținutul dumneavoastră de suport și predau echipei. Asistentul Fineguide răspunde și la apeluri în direct și lucrează pe Telegram și în JivoChat, amoCRM și Kommo.', path: '/compare/freshdesk', label: 'Fineguide vs Freshdesk' },
           { term: 'Platforme CRM: Salesforce', desc: 'Agenți AI Agentforce care folosesc datele din Salesforce, pentru firmele care lucrează deja în Salesforce. Fineguide le dă echipelor mai mici agenți AI, un CRM și un inbox de echipă într-o singură platformă, cu care pot începe pe planul gratuit.', path: '/compare/salesforce', label: 'Fineguide vs Salesforce' },
           { term: 'Toată categoria, alături', desc: 'Fineguide, Freshdesk, Intercom, Salesforce, Tidio și Zendesk, fiecare cu ce spun paginile lui oficiale că face.', path: '/best/ai-customer-service-software', label: 'Cele mai bune soft-uri AI pentru customer service' },
         ],
@@ -289,18 +289,18 @@ const solution: Solution = {
       faq: {
         heading: 'Customer service cu AI: întrebări frecvente',
         items: [
-          { q: 'Care este cel mai bun soft AI pentru customer service?', a: 'Depinde de echipă. Organizațiile mari de suport aleg des o suită de helpdesk ca Zendesk sau Intercom; echipele mici axate pe chatul de pe site încep des cu Tidio. Fineguide se potrivește când vrei un singur agent AI pe chat, email și telefon, cu un CRM și un inbox comun pe aceeași fișă de client.' },
+          { q: 'Care este cel mai bun soft AI pentru customer service?', a: 'Depinde de echipă. Organizațiile mari de suport aleg des o suită de helpdesk ca Zendesk sau Intercom; echipele mici axate pe chatul de pe site încep des cu Tidio. Fineguide se potrivește când doriți un singur agent AI pe chat, email și telefon, cu un CRM și un inbox comun pe aceeași fișă de client.' },
           { q: 'Ce este un agent AI de suport pentru clienți?', a: 'Un agent AI de suport este un asistent care răspunde singur clienților din cunoștințele firmei, face acțiuni simple, cum ar fi verificarea unei comenzi, și predă conversația unui om când nu poate ajuta sau când clientul cere.' },
-          { q: 'Poate customer service-ul cu AI să învețe din documentația mea?', a: 'Da. Asistentul Fineguide învață din site-ul tău, documentele și PDF-urile încărcate și propriile întrebări și răspunsuri, și poate fi limitat să răspundă doar din ele.' },
-          { q: 'Cum predă AI-ul clientul unui operator?', a: 'Când clientul cere un om sau conversația se potrivește cu o situație descrisă de tine, asistentul îi spune clientului că este conectat cu un operator și se oprește. Echipa preia conversația în Mesaje, cu tot istoricul; dacă nimeni nu răspunde 20 de minute, asistentul preia din nou, dacă nu schimbi asta.' },
-          { q: 'Funcționează pe chat, email și telefon?', a: 'Da. Același asistent răspunde în chatul de pe site și în aplicațiile de mesagerie și preia apelurile primite prin propria ta centrală, în 14 limbi, iar căsuțele de suport ajung în inboxul comun, unde workflow-urile sortează și direcționează fiecare email.' },
+          { q: 'Poate customer service-ul cu AI să învețe din documentația mea?', a: 'Da. Asistentul Fineguide învață din site-ul dumneavoastră, documentele și PDF-urile încărcate și propriile întrebări și răspunsuri, și poate fi limitat să răspundă doar din ele.' },
+          { q: 'Cum predă AI-ul clientul unui operator?', a: 'Când clientul cere un om sau conversația se potrivește cu o situație descrisă de dumneavoastră, asistentul îi spune clientului că este conectat cu un operator și se oprește. Echipa preia conversația în Mesaje, cu tot istoricul; dacă nimeni nu răspunde 20 de minute, asistentul preia din nou, dacă nu schimbați asta.' },
+          { q: 'Funcționează pe chat, email și telefon?', a: 'Da. Același asistent răspunde în chatul de pe site și în aplicațiile de mesagerie și preia apelurile primite prin propria centrală telefonică, în 14 limbi, iar căsuțele de suport ajung în inboxul comun, unde workflow-urile sortează și direcționează fiecare email.' },
           { q: 'Ce limbi suportă?', a: 'Asistentul răspunde în limba în care scrie clientul. Interfața widgetului de chat este în 24 de limbi, iar apelurile AI în 14, printre care engleza, spaniola, franceza, germana, româna și rusa.' },
           { q: 'Există un soft AI gratuit pentru customer service?', a: 'Fineguide are un plan gratuit cu 200 de credite, fără card, cu asistentul AI, preluarea de către un om și inboxul comun. Tichetele, Zendesk și Help Scout vin cu planurile plătite, de la Starter.' },
         ],
       },
       closing: {
-        heading: 'Lasă AI-ul să răspundă primul.',
-        body: 'Dă-i unui asistent paginile de ajutor pe planul gratuit, întreabă-l ce întreabă clienții tăi, apoi cere-i un om. Sau programează o demonstrație de 30 de minute pe munca ta de suport.',
+        heading: 'Lăsați AI-ul să răspundă primul.',
+        body: 'Dați-i unui asistent paginile de ajutor pe planul gratuit, întrebați-l ce întreabă clienții dumneavoastră, apoi cereți-i un om. Sau programați o demonstrație de 30 de minute pe munca dumneavoastră de suport.',
       },
     },
 

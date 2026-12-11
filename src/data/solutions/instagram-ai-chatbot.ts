@@ -204,19 +204,19 @@ const solution: Solution = {
       meta: {
         title: 'Chatbot Instagram cu AI și răspunsuri automate | Fineguide',
         description:
-          'Chatbot Instagram cu AI: asistentul dă răspunsuri automate la mesajele directe și la comentarii din baza ta de cunoștințe, iar fiecare persoană ajunge în CRM.',
+          'Chatbot Instagram cu AI: asistentul dă răspunsuri automate la mesajele directe și la comentarii din baza dumneavoastră de cunoștințe, iar fiecare persoană ajunge în CRM.',
       },
       hero: {
         eyebrow: 'Chatbot Instagram',
         title: 'Mesajele și comentariile de pe Instagram,',
-        titleAccent: ' preluate de asistentul tău.',
+        titleAccent: ' preluate de asistentul dumneavoastră.',
         subtitle:
-          'Conectezi o singură dată contul de business de Instagram. Asistentul răspunde la mesajele directe și, dacă vrei, la comentariile de sub postări, echipa intervine dintr-un singur inbox, iar fiecare persoană ajunge în CRM.',
+          'Conectați o singură dată contul de business de Instagram. Asistentul răspunde la mesajele directe și, dacă doriți, la comentariile de sub postări, echipa intervine dintr-un singur inbox, iar fiecare persoană ajunge în CRM.',
       },
       definition: {
         heading: 'Ce este un chatbot Instagram cu AI?',
         body:
-          'Un chatbot Instagram cu AI este un program care răspunde la mesajele directe și la comentariile primite de un cont de business de Instagram, fără ca cineva să scrie fiecare răspuns. Asistentul Fineguide pentru Instagram se conectează prin autentificarea Instagram, răspunde la mesajele directe și, când activezi opțiunea, la comentariile de sub postări, din paginile, documentele și întrebările frecvente pe care i le-ai dat. Fiecare conversație apare în inboxul Mesaje lângă celelalte canale, iar fiecare persoană care scrie devine contact în CRM.',
+          'Un chatbot Instagram cu AI este un program care răspunde la mesajele directe și la comentariile primite de un cont de business de Instagram, fără ca cineva să scrie fiecare răspuns. Asistentul Fineguide pentru Instagram se conectează prin autentificarea Instagram, răspunde la mesajele directe și, când activați opțiunea, la comentariile de sub postări, din paginile, documentele și întrebările frecvente pe care i le-ați dat. Fiecare conversație apare în inboxul Mesaje lângă celelalte canale, iar fiecare persoană care scrie devine contact în CRM.',
       },
       capabilities: {
         eyebrow: 'Ce face',
@@ -226,11 +226,11 @@ const solution: Solution = {
         items: [
           {
             term: 'Răspunsuri automate în Direct',
-            desc: 'Cu răspunsurile la mesajele directe pornite, asistentul răspunde oricui scrie contului tău. Fotografiile, mesajele vocale, reelurile și postările distribuite de client rămân în conversație, ca echipa să le vadă.',
+            desc: 'Cu răspunsurile la mesajele directe pornite, asistentul răspunde oricui scrie contului dumneavoastră. Fotografiile, mesajele vocale, reelurile și postările distribuite de client rămân în conversație, ca echipa să le vadă.',
           },
           {
             term: 'Răspunsuri automate la comentarii',
-            desc: 'Pornești răspunsurile la comentarii și asistentul răspunde sub postări, în firul comentariului. O întrebare de continuare din același fir rămâne în aceeași conversație, iar comentariile propriului cont nu primesc răspuns.',
+            desc: 'Porniți răspunsurile la comentarii și asistentul răspunde sub postări, în firul comentariului. O întrebare de continuare din același fir rămâne în aceeași conversație, iar comentariile propriului cont nu primesc răspuns.',
           },
           {
             term: 'Răspuns în privat la comentarii publice',
@@ -238,15 +238,15 @@ const solution: Solution = {
           },
           {
             term: 'Echipa preia conversația',
-            desc: 'Când clientul cere un om sau apare o situație descrisă de tine, chatul așteaptă echipa în Mesaje, cu insigna Instagram, iar răspunsul tău ajunge înapoi pe Instagram. Dacă un coleg răspunde direct din aplicația Instagram, asistentul se retrage din acel chat, iar răspunsul rămâne în istoric.',
+            desc: 'Când clientul cere un om sau apare o situație descrisă de dumneavoastră, chatul așteaptă echipa în Mesaje, cu insigna Instagram, iar răspunsul echipei ajunge înapoi pe Instagram. Dacă un coleg răspunde direct din aplicația Instagram, asistentul se retrage din acel chat, iar răspunsul rămâne în istoric.',
           },
           {
             term: 'Contacte și lead-uri în CRM',
-            desc: 'Fiecare persoană care scrie devine contact în CRM, cu numele de pe Instagram, și este recunoscută când revine. Cu colectarea de lead-uri activă, asistentul cere un număr de telefon sau un email și salvează un lead cu câmpurile alese de tine.',
+            desc: 'Fiecare persoană care scrie devine contact în CRM, cu numele de pe Instagram, și este recunoscută când revine. Cu colectarea de lead-uri activă, asistentul cere un număr de telefon sau un email și salvează un lead cu câmpurile alese de dumneavoastră.',
           },
           {
             term: 'O singură persoană pe toate canalele',
-            desc: 'Cine a scris înainte pe WhatsApp sau Telegram rămâne o singură fișă: CRM-ul păstrează mai multe identități de canal pentru un contact și îți semnalează posibilele dubluri, ca să le unești.',
+            desc: 'Cine a scris înainte pe WhatsApp sau Telegram rămâne o singură fișă: CRM-ul păstrează mai multe identități de canal pentru un contact și vă semnalează posibilele dubluri, ca să le uniți.',
           },
           {
             term: 'Fluxuri pentru chaturile de pe Instagram',
@@ -255,15 +255,15 @@ const solution: Solution = {
         ],
       },
       steps: {
-        eyebrow: 'Cum începi',
+        eyebrow: 'Cum începeți',
         heading: 'Conectat în câteva minute.',
-        body: 'Te autentifici chiar cu Instagram, fără cod și fără cont de dezvoltator Meta.',
+        body: 'Vă autentificați chiar cu Instagram, fără cod și fără cont de dezvoltator Meta.',
         items: [
-          'Creează un asistent și dă-i site-ul, lista de prețuri, documentele și întrebările frecvente.',
-          'În secțiunea Connect Apps a asistentului, apasă Connect with Instagram și intră în contul de business.',
-          'Lasă activă opțiunea pentru mesaje directe și pornește răspunsurile la comentarii când ești mulțumit de răspunsuri.',
-          'Alege când trec chaturile la echipă și activează colectarea de lead-uri, ca să le salvezi în CRM.',
-          'Răspunde la chaturile preluate din Mesaje și urmărește contactele și lead-urile noi în CRM.',
+          'Creați un asistent și dați-i site-ul, lista de prețuri, documentele și întrebările frecvente.',
+          'În secțiunea Connect Apps a asistentului, apăsați Connect with Instagram și intrați în contul de business.',
+          'Lăsați activă opțiunea pentru mesaje directe și porniți răspunsurile la comentarii când sunteți mulțumit de răspunsuri.',
+          'Alegeți când trec chaturile la echipă și activați colectarea de lead-uri, ca să le salvați în CRM.',
+          'Răspundeți la chaturile preluate din Mesaje și urmăriți contactele și lead-urile noi în CRM.',
         ],
       },
       facts: {
@@ -276,7 +276,7 @@ const solution: Solution = {
           },
           {
             term: 'Unde răspunde',
-            desc: 'La mesajele directe, active implicit, și la comentariile de sub postări, oprite până le activezi.',
+            desc: 'La mesajele directe, active implicit, și la comentariile de sub postări, oprite până le activați.',
           },
           {
             term: 'Ce primește',
@@ -288,7 +288,7 @@ const solution: Solution = {
           },
           {
             term: 'Planuri',
-            desc: 'Începi pe planul gratuit, cu 200 de credite; un răspuns AI costă 1 credit. Colectarea de lead-uri și fluxurile de lucru vin cu planurile plătite, de la planul Starter.',
+            desc: 'Începeți pe planul gratuit, cu 200 de credite; un răspuns AI costă 1 credit. Colectarea de lead-uri și fluxurile de lucru vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
@@ -309,7 +309,7 @@ const solution: Solution = {
           {
             path: '/crm',
             label: 'CRM',
-            desc: 'Contacte, oportunități și sarcini pentru fiecare persoană care îți scrie.',
+            desc: 'Contacte, oportunități și sarcini pentru fiecare persoană care vă scrie.',
           },
           {
             path: '/knowledge-base',
@@ -333,11 +333,11 @@ const solution: Solution = {
         items: [
           {
             q: 'Cum setez răspunsuri automate pe Instagram?',
-            a: 'Conectezi contul de business de Instagram la un asistent, prin autentificarea Instagram, și lași activă opțiunea pentru mesaje directe. Asistentul răspunde apoi oricui îți scrie, din cunoștințele pe care i le-ai dat, și predă chatul echipei când e nevoie.',
+            a: 'Conectați contul de business de Instagram la un asistent, prin autentificarea Instagram, și lăsați activă opțiunea pentru mesaje directe. Asistentul răspunde apoi oricui vă scrie, din cunoștințele pe care i le-ați dat, și predă chatul echipei când e nevoie.',
           },
           {
             q: 'Poate AI-ul să răspundă singur la comentariile de pe Instagram?',
-            a: 'Da. Activezi răspunsurile la comentarii și asistentul răspunde sub postări, în firul comentariului. Răspunsurile din același fir rămân într-o singură conversație, iar comentariile tale sunt ignorate.',
+            a: 'Da. Activați răspunsurile la comentarii și asistentul răspunde sub postări, în firul comentariului. Răspunsurile din același fir rămân într-o singură conversație, iar comentariile propriului cont sunt ignorate.',
           },
           {
             q: 'Poate chatbotul să răspundă la un comentariu printr-un mesaj privat?',
@@ -345,7 +345,7 @@ const solution: Solution = {
           },
           {
             q: 'Ce se întâmplă când clientul vrea să vorbească cu un om?',
-            a: 'Chatul trece la echipa ta în Mesaje, iar asistentul nu mai răspunde. Colegul tău scrie din Fineguide sau din aplicația Instagram; în ambele cazuri, răspunsul ajunge la client pe Instagram și rămâne în istoric.',
+            a: 'Chatul trece la echipa dumneavoastră în Mesaje, iar asistentul nu mai răspunde. Colegul scrie din Fineguide sau din aplicația Instagram; în ambele cazuri, răspunsul ajunge la client pe Instagram și rămâne în istoric.',
           },
           {
             q: 'Cei care îmi scriu pe Instagram ajung în CRM?',
@@ -357,13 +357,13 @@ const solution: Solution = {
           },
           {
             q: 'Există un chatbot de Instagram gratuit?',
-            a: 'Poți începe pe planul gratuit, cu 200 de credite și fără card, iar un răspuns AI costă 1 credit. Colectarea de lead-uri și fluxurile de lucru vin cu planurile plătite, de la planul Starter.',
+            a: 'Puteți începe pe planul gratuit, cu 200 de credite și fără card, iar un răspuns AI costă 1 credit. Colectarea de lead-uri și fluxurile de lucru vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       closing: {
-        heading: 'Lasă asistentul să dea primul răspuns.',
-        body: 'Conectează contul de Instagram, învață asistentul produsele și prețurile tale și păstrează fiecare mesaj direct și comentariu într-un singur inbox, împreună cu CRM-ul.',
+        heading: 'Lăsați asistentul să dea primul răspuns.',
+        body: 'Conectați contul de Instagram, învățați asistentul produsele și prețurile dumneavoastră și păstrați fiecare mesaj direct și comentariu într-un singur inbox, împreună cu CRM-ul.',
       },
     },
     ru: {

@@ -199,19 +199,19 @@ const solution: Solution = {
       meta: {
         title: 'Chatbot AI pentru JivoChat, în interiorul Jivo | Fineguide',
         description:
-          'Chatbot AI pentru JivoChat: asistentul Fineguide răspunde în chaturile Jivo din cunoștințele tale, salvează lead-uri în CRM și invită un operator când e nevoie.',
+          'Chatbot AI pentru JivoChat: asistentul Fineguide răspunde în chaturile Jivo din cunoștințele dumneavoastră, salvează lead-uri în CRM și invită un operator când e nevoie.',
       },
       hero: {
         eyebrow: 'Chatbot AI pentru JivoChat',
-        title: 'Păstrezi JivoChat.',
-        titleAccent: ' Adaugi un asistent AI.',
+        title: 'Păstrați JivoChat.',
+        titleAccent: ' Adăugați un asistent AI.',
         subtitle:
-          'Un asistent Fineguide răspunde primul în conversațiile din JivoChat, din cunoștințele tale, și invită în același chat unul dintre operatorii Jivo când e nevoie de un om. Operatorii lucrează în continuare în aplicația Jivo pe care o cunosc.',
+          'Un asistent Fineguide răspunde primul în conversațiile din JivoChat, din cunoștințele dumneavoastră, și invită în același chat unul dintre operatorii Jivo când e nevoie de un om. Operatorii lucrează în continuare în aplicația Jivo pe care o cunosc.',
       },
       definition: {
         heading: 'Ce este un chatbot AI pentru JivoChat?',
         body:
-          'Fineguide este un chatbot AI pentru JivoChat: un asistent AI conectat la JivoChat ca bot, care răspunde la conversațiile primite de la Jivo înaintea unui operator. Se conectează prin Bot API-ul Jivo: asistentul răspunde în același chat Jivo din paginile site-ului, documentele și întrebările frecvente pe care i le dai, strânge datele clientului în CRM-ul Fineguide și invită un operator Jivo în chat când clientul cere un om sau se potrivește una dintre regulile tale de predare.',
+          'Fineguide este un chatbot AI pentru JivoChat: un asistent AI conectat la JivoChat ca bot, care răspunde la conversațiile primite de la Jivo înaintea unui operator. Se conectează prin Bot API-ul Jivo: asistentul răspunde în același chat Jivo din paginile site-ului, documentele și întrebările frecvente pe care i le dați, strânge datele clientului în CRM-ul Fineguide și invită un operator Jivo în chat când clientul cere un om sau se potrivește una dintre regulile dumneavoastră de predare.',
       },
       capabilities: {
         eyebrow: 'Ce face',
@@ -224,12 +224,12 @@ const solution: Solution = {
             desc: 'Jivo îi trimite asistentului fiecare mesaj nou al clientului, iar răspunsul apare în același chat Jivo după câteva secunde, cu linkurile păstrate.',
           },
           {
-            term: 'Din cunoștințele tale',
-            desc: 'Asistentul răspunde din paginile, documentele și întrebările frecvente pe care i le dai și îl poți limita doar la ce a învățat. Prin acțiuni poate verifica în timpul conversației datele din sistemele tale, de exemplu starea unei comenzi.',
+            term: 'Din cunoștințele dumneavoastră',
+            desc: 'Asistentul răspunde din paginile, documentele și întrebările frecvente pe care i le dați și îl puteți limita doar la ce a învățat. Prin acțiuni poate verifica în timpul conversației datele din sistemele dvs., de exemplu starea unei comenzi.',
           },
           {
             term: 'Predare către operatorii Jivo',
-            desc: 'Când clientul cere un om sau conversația se potrivește cu situațiile descrise de tine, de exemplu o reclamație sau o comandă mare, Fineguide invită un operator Jivo în chat.',
+            desc: 'Când clientul cere un om sau conversația se potrivește cu situațiile descrise de dumneavoastră, de exemplu o reclamație sau o comandă mare, Fineguide invită un operator Jivo în chat.',
           },
           {
             term: 'O singură voce în chat',
@@ -250,15 +250,15 @@ const solution: Solution = {
         ],
       },
       steps: {
-        eyebrow: 'Cum conectezi',
+        eyebrow: 'Cum vă conectați',
         heading: 'Configurare împreună cu echipa Fineguide.',
-        body: 'O conexiune de bot în JivoChat are două părți, Fineguide și contul tău Jivo. Echipa noastră o face împreună cu tine.',
+        body: 'O conexiune de bot în JivoChat are două părți, Fineguide și contul dumneavoastră Jivo. Echipa noastră o face împreună cu dumneavoastră.',
         items: [
-          'Creezi asistentul în Fineguide și îi dai paginile site-ului, documentele și întrebările frecvente.',
-          'Pornești colectarea lead-urilor și alegi când ajung conversațiile la un om.',
-          'Echipa Fineguide leagă asistentul de Bot API-ul Jivo și îți dă cheia pentru contul tău Jivo.',
-          'În Jivo adaugi botul, lipești cheia și alegi canalele în care lucrează.',
-          'Trimiți o întrebare de test, apoi ceri un om și vezi cum ajunge invitația pentru operator în Jivo.',
+          'Creați asistentul în Fineguide și îi dați paginile site-ului, documentele și întrebările frecvente.',
+          'Porniți colectarea lead-urilor și alegeți când ajung conversațiile la un om.',
+          'Echipa Fineguide leagă asistentul de Bot API-ul Jivo și vă dă cheia pentru contul dumneavoastră Jivo.',
+          'În Jivo adăugați botul, lipiți cheia și alegeți canalele în care lucrează.',
+          'Trimiteți o întrebare de test, apoi cereți un om și vedeți cum ajunge invitația pentru operator în Jivo.',
         ],
       },
       facts: {
@@ -288,8 +288,8 @@ const solution: Solution = {
         ],
       },
       related: {
-        eyebrow: 'Vezi și',
-        heading: 'Mai multe despre JivoChat și asistentul tău',
+        eyebrow: 'Vedeți și',
+        heading: 'Mai multe despre JivoChat și asistentul dumneavoastră',
         links: [
           {
             path: '/compare/jivochat/',
@@ -327,7 +327,7 @@ const solution: Solution = {
           },
           {
             q: 'Cum predă asistentul AI conversația unui operator Jivo?',
-            a: 'Când clientul cere un om sau se potrivește una dintre regulile tale de predare, Fineguide trimite către Jivo o invitație ca un operator să intre în același chat, iar asistentul nu mai răspunde acolo.',
+            a: 'Când clientul cere un om sau se potrivește una dintre regulile dumneavoastră de predare, Fineguide trimite către Jivo o invitație ca un operator să intre în același chat, iar asistentul nu mai răspunde acolo.',
           },
           {
             q: 'Operatorii trebuie să învețe o aplicație nouă?',
@@ -339,11 +339,11 @@ const solution: Solution = {
           },
           {
             q: 'Asistentul răspunde și pe WhatsApp sau în alte canale conectate la Jivo?',
-            a: 'Când adaugi botul în Jivo, alegi canalele în care lucrează; potrivit Jivo, un bot conectat poate lucra în chatul de pe site și în messengerele conectate la Jivo.',
+            a: 'Când adăugați botul în Jivo, alegeți canalele în care lucrează; potrivit Jivo, un bot conectat poate lucra în chatul de pe site și în messengerele conectate la Jivo.',
           },
           {
             q: 'Cum conectez Fineguide la JivoChat?',
-            a: 'Pregătești asistentul în Fineguide, apoi ceri echipei noastre să îl conecteze: îl legăm de Bot API-ul Jivo și îți dăm o cheie, pe care o lipești în setările botului din Jivo.',
+            a: 'Pregătiți asistentul în Fineguide, apoi cereți echipei noastre să îl conecteze: îl legăm de Bot API-ul Jivo și vă dăm o cheie, pe care o lipiți în setările botului din Jivo.',
           },
           {
             q: 'Cât costă un chatbot AI pentru JivoChat?',
@@ -352,8 +352,8 @@ const solution: Solution = {
         ],
       },
       closing: {
-        heading: 'Pune un asistent AI înaintea cozii din Jivo.',
-        body: 'Pregătește un asistent pe cunoștințele tale și testează-l în previzualizare. Apoi programează o discuție de 30 de minute, iar echipa noastră îl conectează împreună cu tine la contul tău JivoChat.',
+        heading: 'Puneți un asistent AI înaintea cozii din Jivo.',
+        body: 'Pregătiți un asistent pe cunoștințele dumneavoastră și testați-l în previzualizare. Apoi programați o discuție de 30 de minute, iar echipa noastră îl conectează împreună cu dumneavoastră la contul JivoChat.',
       },
     },
 

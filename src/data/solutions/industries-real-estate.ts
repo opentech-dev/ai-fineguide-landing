@@ -226,7 +226,7 @@ const solution: Solution = {
       definition: {
         heading: 'Ce este un CRM pentru imobiliare?',
         body:
-          'Un CRM pentru imobiliare este sistemul în care o agenție păstrează fiecare cerere de la cumpărători, vânzători și chiriași, urmărește fiecare tranzacție de la primul mesaj până la contract și planifică vizionările și apelurile agenților. CRM-ul imobiliar de la Fineguide vine cu un asistent AI care răspunde la cereri în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger și la telefon, întreabă de detaliile alese de tine, cum ar fi bugetul, zona și termenul, și le scrie în câmpurile contactului din CRM. Oportunitățile trec prin etapele propriei tale pâlnii de vânzări, iar sarcini precum vizionările se sincronizează în ambele sensuri cu Google Calendar.',
+          'Un CRM pentru imobiliare este sistemul în care o agenție păstrează fiecare cerere de la cumpărători, vânzători și chiriași, urmărește fiecare tranzacție de la primul mesaj până la contract și planifică vizionările și apelurile agenților. CRM-ul imobiliar de la Fineguide vine cu un asistent AI care răspunde la cereri în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger și la telefon, întreabă de detaliile alese de dumneavoastră, cum ar fi bugetul, zona și termenul, și le scrie în câmpurile contactului din CRM. Oportunitățile trec prin etapele propriei dumneavoastră pâlnii de vânzări, iar sarcini precum vizionările se sincronizează în ambele sensuri cu Google Calendar.',
       },
       capabilities: {
         eyebrow: 'Cum îl folosesc agențiile',
@@ -236,11 +236,11 @@ const solution: Solution = {
         items: [
           {
             term: 'O cerere târzie pe WhatsApp devine vizionare',
-            desc: 'Un cumpărător scrie la 22:00 despre un apartament cu două camere. Asistentul răspunde din anunțurile tale, întreabă de tipul tranzacției, buget, zonă și un număr de telefon și salvează contactul cu aceste câmpuri completate, plus o sarcină de follow-up pe tablă. Pe planurile plătite, un workflow deschide apoi o oportunitate și o sarcină de tip Vizionare pentru agent, cu termen a doua zi.',
+            desc: 'Un cumpărător scrie la 22:00 despre un apartament cu două camere. Asistentul răspunde din anunțurile agenției, întreabă de tipul tranzacției, buget, zonă și un număr de telefon și salvează contactul cu aceste câmpuri completate, plus o sarcină de follow-up pe tablă. Pe planurile plătite, un workflow deschide apoi o oportunitate și o sarcină de tip Vizionare pentru agent, cu termen a doua zi.',
           },
           {
             term: 'Un clic pe reclamă primește răspuns, apoi o oportunitate',
-            desc: 'Asistentul răspunde la mesajele din Messenger și Instagram și la comentariile de sub postări, așa că cine dă clic pe o reclamă primește un răspuns, nu o așteptare. Întreabă de buget, zonă și termen, le salvează pe contactul persoanei, iar un workflow poate deschide o oportunitate în pâlnia ta.',
+            desc: 'Asistentul răspunde la mesajele din Messenger și Instagram și la comentariile de sub postări, așa că cine dă clic pe o reclamă primește un răspuns, nu o așteptare. Întreabă de buget, zonă și termen, le salvează pe contactul persoanei, iar un workflow poate deschide o oportunitate în pâlnia dumneavoastră.',
           },
           {
             term: 'Apelurile către birou primesc răspuns',
@@ -248,19 +248,19 @@ const solution: Solution = {
           },
           {
             term: 'Emailurile de pe site-urile de anunțuri ajung la agentul potrivit',
-            desc: 'Conectezi căsuța agenției la inboxul comun, iar regulile atribuie, direcționează și etichetează emailurile noi după expeditor sau subiect, de exemplu toate cererile de pe un site de anunțuri către echipa de închirieri. Fiecare expeditor devine contact, iar agentul deschide din conversație o sarcină de follow-up.',
+            desc: 'Conectați căsuța agenției la inboxul comun, iar regulile atribuie, direcționează și etichetează emailurile noi după expeditor sau subiect, de exemplu toate cererile de pe un site de anunțuri către echipa de închirieri. Fiecare expeditor devine contact, iar agentul deschide din conversație o sarcină de follow-up.',
           },
           {
-            term: 'Răspunsuri din anunțurile tale',
-            desc: 'Adaugi paginile cu anunțuri, ghidurile de cartier și paginile cu comisioane, încarci un tabel cu ofertele actuale sau un PDF și scrii răspunsuri exacte despre comision sau avans. Asistentul poate rămâne strict la ce a învățat și răspunde în limba vizitatorului.',
+            term: 'Răspunsuri din anunțurile dumneavoastră',
+            desc: 'Adăugați paginile cu anunțuri, ghidurile de cartier și paginile cu comisioane, încărcați un tabel cu ofertele actuale sau un PDF și scrieți răspunsuri exacte despre comision sau avans. Asistentul poate rămâne strict la ce a învățat și răspunde în limba vizitatorului.',
           },
           {
             term: 'Întrebările de calificare, ca câmpuri',
-            desc: 'Definești detaliile de care are nevoie un lead (tipul tranzacției, bugetul, zona, numărul de camere, data mutării) ca text, număr, da sau nu ori opțiuni dintr-o listă. Alegi cât de devreme întreabă asistentul, iar fiecare răspuns completează câmpul cu același nume pe contactul din CRM.',
+            desc: 'Definiți detaliile de care are nevoie un lead (tipul tranzacției, bugetul, zona, numărul de camere, data mutării) ca text, număr, da sau nu ori opțiuni dintr-o listă. Alegeți cât de devreme întreabă asistentul, iar fiecare răspuns completează câmpul cu același nume pe contactul din CRM.',
           },
           {
             term: 'Pâlnii și vizionări pentru agenții',
-            desc: 'Ții pâlnii separate pentru vânzări și închirieri, cu etapele tale, și adaugi propriile tipuri de sarcini, cum ar fi Vizionare sau Evaluare. Sarcinile se atribuie agenților, apar pe tablă sau în calendar și se sincronizează în ambele sensuri cu Google Calendar.',
+            desc: 'Țineți pâlnii separate pentru vânzări și închirieri, cu propriile etape, și adăugați propriile tipuri de sarcini, cum ar fi Vizionare sau Evaluare. Sarcinile se atribuie agenților, apar pe tablă sau în calendar și se sincronizează în ambele sensuri cu Google Calendar.',
           },
           {
             term: 'Un cumpărător, o singură fișă',
@@ -269,15 +269,15 @@ const solution: Solution = {
         ],
       },
       steps: {
-        eyebrow: 'Cum începi',
+        eyebrow: 'Cum începeți',
         heading: 'De la anunțuri la o pâlnie de vânzări care merge.',
         body: 'O agenție poate răspunde la cereri chiar din prima zi și adaugă automatizări pe parcurs.',
         items: [
-          'Creezi un asistent și îi dai paginile cu anunțuri, ghidurile de cartier, paginile cu comisioane și un tabel cu ofertele.',
-          'Adaugi întrebările de calificare ca câmpuri și activezi colectarea de lead-uri.',
-          'Conectezi chatul de pe site, WhatsApp, Instagram și pagina de Facebook, plus numărul de telefon al agenției, dacă vrei să primească răspuns și apelurile.',
-          'Setezi pâlniile, un tip de sarcină Vizionare și sincronizarea cu Google Calendar pentru fiecare agent.',
-          'Adaugi un workflow care transformă fiecare lead calificat într-o oportunitate și o sarcină de vizionare și urmărești rezultatele în analize.',
+          'Creați un asistent și îi dați paginile cu anunțuri, ghidurile de cartier, paginile cu comisioane și un tabel cu ofertele.',
+          'Adăugați întrebările de calificare ca câmpuri și activați colectarea de lead-uri.',
+          'Conectați chatul de pe site, WhatsApp, Instagram și pagina de Facebook, plus numărul de telefon al agenției, dacă doriți să primească răspuns și apelurile.',
+          'Setați pâlniile, un tip de sarcină Vizionare și sincronizarea cu Google Calendar pentru fiecare agent.',
+          'Adăugați un workflow care transformă fiecare lead calificat într-o oportunitate și o sarcină de vizionare și urmăriți rezultatele în analize.',
         ],
       },
       facts: {
@@ -294,15 +294,15 @@ const solution: Solution = {
           },
           {
             term: 'CRM',
-            desc: 'Contacte, companii, oportunități în pâlnii, sarcini cu tipurile tale, câmpuri personalizate, etichete, import din CSV sau Excel și sincronizare în ambele sensuri cu Google Calendar.',
+            desc: 'Contacte, companii, oportunități în pâlnii, sarcini cu tipurile dumneavoastră, câmpuri personalizate, etichete, import din CSV sau Excel și sincronizare în ambele sensuri cu Google Calendar.',
           },
           {
             term: 'Integrări',
-            desc: 'Google Calendar, amoCRM, Kommo, n8n, webhook-uri și acțiuni ale asistentului care apelează propriile tale sisteme prin HTTP.',
+            desc: 'Google Calendar, amoCRM, Kommo, n8n, webhook-uri și acțiuni ale asistentului care apelează sistemele dumneavoastră prin HTTP.',
           },
           {
             term: 'Planuri',
-            desc: 'Începi pe planul gratuit, cu 200 de credite. Colectarea de lead-uri, workflow-urile și sincronizarea paginilor cu anunțuri vin cu planurile plătite, de la planul Starter.',
+            desc: 'Începeți pe planul gratuit, cu 200 de credite. Colectarea de lead-uri, workflow-urile și sincronizarea paginilor cu anunțuri vin cu planurile plătite, de la planul Starter.',
           },
           {
             term: 'Credite',
@@ -311,7 +311,7 @@ const solution: Solution = {
         ],
       },
       related: {
-        eyebrow: 'Vezi și',
+        eyebrow: 'Vedeți și',
         heading: 'Modulele din spatele pâlniei unei agenții',
         links: [
           {
@@ -351,19 +351,19 @@ const solution: Solution = {
         items: [
           {
             q: 'Ce CRM imobiliare să aleg pentru o agenție mică?',
-            a: 'Unul care preia fiecare cerere din fiecare canal, ține cumpărătorii și tranzacțiile lor într-un singur loc și le amintește agenților de vizionări. Fineguide face asta cu un asistent AI inclus, iar tu poți începe pe planul gratuit.',
+            a: 'Unul care preia fiecare cerere din fiecare canal, ține cumpărătorii și tranzacțiile lor într-un singur loc și le amintește agenților de vizionări. Fineguide face asta cu un asistent AI inclus, iar dumneavoastră puteți începe pe planul gratuit.',
           },
           {
             q: 'Poate un chatbot imobiliar să califice lead-uri?',
-            a: 'Da. Alegi detaliile de care ai nevoie, cum ar fi bugetul, zona și termenul, iar asistentul le cere în conversație. Când le are, plus un telefon sau un email, salvează contactul cu aceste câmpuri completate, pe planurile plătite.',
+            a: 'Da. Alegeți detaliile de care aveți nevoie, cum ar fi bugetul, zona și termenul, iar asistentul le cere în conversație. Când le are, plus un telefon sau un email, salvează contactul cu aceste câmpuri completate, pe planurile plătite.',
           },
           {
             q: 'Poate un asistent AI să răspundă la cereri imobiliare pe WhatsApp?',
-            a: 'Da. Conectezi numărul de WhatsApp, iar același asistent răspunde acolo ca pe site, din anunțurile și paginile tale, la orice oră. Un cumpărător care scrie și pe Instagram rămâne un singur contact.',
+            a: 'Da. Conectați numărul de WhatsApp, iar același asistent răspunde acolo ca pe site, din anunțurile și paginile dumneavoastră, la orice oră. Un cumpărător care scrie și pe Instagram rămâne un singur contact.',
           },
           {
             q: 'Poate programa vizionări?',
-            a: 'Asistentul preia cererea, iar un workflow creează pentru agent o sarcină de tip Vizionare, sincronizată cu Google Calendar. Pentru programări direct în sistemul tău de rezervări, o acțiune a asistentului poate apela API-ul acelui sistem.',
+            a: 'Asistentul preia cererea, iar un workflow creează pentru agent o sarcină de tip Vizionare, sincronizată cu Google Calendar. Pentru programări direct în sistemul dumneavoastră de rezervări, o acțiune a asistentului poate apela API-ul acelui sistem.',
           },
           {
             q: 'Funcționează cu amoCRM sau Kommo?',
@@ -371,17 +371,17 @@ const solution: Solution = {
           },
           {
             q: 'Poate AI-ul să răspundă la apelurile către agenție?',
-            a: 'Da. Conectezi numărul prin SIP, iar un agent vocal AI răspunde în 14 limbi, transferă apelul la birou când cineva cere un om și salvează cererile de revenire ca sarcini.',
+            a: 'Da. Conectați numărul prin SIP, iar un agent vocal AI răspunde în 14 limbi, transferă apelul la birou când cineva cere un om și salvează cererile de revenire ca sarcini.',
           },
           {
             q: 'Există un plan gratuit pentru agenții imobiliare?',
-            a: 'Da. Începi pe planul gratuit, cu 200 de credite și fără card, cu asistentul AI, CRM-ul și inboxul comun. Colectarea de lead-uri și workflow-urile vin cu planurile plătite, de la planul Starter.',
+            a: 'Da. Începeți pe planul gratuit, cu 200 de credite și fără card, cu asistentul AI, CRM-ul și inboxul comun. Colectarea de lead-uri și workflow-urile vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       closing: {
-        heading: 'Răspunde chiar în seara asta la cererile din seara asta.',
-        body: 'Dă-i asistentului paginile cu anunțuri, conectează WhatsApp și întreabă-l despre un apartament, ca un cumpărător. Sau programează un demo de 30 de minute și vezi cum o cerere devine vizionare în propria ta pâlnie.',
+        heading: 'Răspundeți chiar în seara asta la cererile din seara asta.',
+        body: 'Dați-i asistentului paginile cu anunțuri, conectați WhatsApp și întrebați-l despre un apartament, ca un cumpărător. Sau programați un demo de 30 de minute și vedeți cum o cerere devine vizionare în propria dumneavoastră pâlnie.',
       },
     },
 

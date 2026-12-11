@@ -223,22 +223,22 @@ const solution: Solution = {
         title: 'Emailurile clienților,',
         titleAccent: ' sortate și rezolvate dintr-un singur inbox comun.',
         subtitle:
-          'Conectezi căsuța de suport pe care o folosești deja. Workflow-urile citesc cu AI fiecare email nou, îl sortează, îl rezumă și îl trimit persoanei potrivite, echipa ta răspunde de pe propria adresă, iar fiecare email ajunge la contactul potrivit din CRM.',
+          'Conectați căsuța de suport pe care o folosiți deja. Workflow-urile citesc cu AI fiecare email nou, îl sortează, îl rezumă și îl trimit persoanei potrivite, echipa dumneavoastră răspunde de pe propria adresă, iar fiecare email ajunge la contactul potrivit din CRM.',
       },
       definition: {
         heading: 'Ce este un asistent AI pentru email?',
         body:
-          'Un asistent AI pentru email este un program care ajută echipa să gestioneze emailurile primite de la clienți: citește fiecare mesaj, înțelege despre ce este și îl duce la persoana care trebuie să răspundă. În Fineguide, propria ta căsuță se conectează la un inbox comun prin IMAP și SMTP. Regulile direcționează fiecare email nou după expeditor, subiect sau căsuță, iar un workflow care pornește când sosește un email îl poate clasifica, rezuma sau poate extrage cu AI detalii precum numărul comenzii, apoi îl etichetează, deschide o sarcină sau anunță un coleg. Fiecare expeditor devine contact în CRM, iar echipa ta răspunde de pe propria adresă.',
+          'Un asistent AI pentru email este un program care ajută echipa să gestioneze emailurile primite de la clienți: citește fiecare mesaj, înțelege despre ce este și îl duce la persoana care trebuie să răspundă. În Fineguide, propria dumneavoastră căsuță se conectează la un inbox comun prin IMAP și SMTP. Regulile direcționează fiecare email nou după expeditor, subiect sau căsuță, iar un workflow care pornește când sosește un email îl poate clasifica, rezuma sau poate extrage cu AI detalii precum numărul comenzii, apoi îl etichetează, deschide o sarcină sau anunță un coleg. Fiecare expeditor devine contact în CRM, iar echipa dumneavoastră răspunde de pe propria adresă.',
       },
       capabilities: {
         eyebrow: 'Ce face',
-        heading: 'AI pe emailul de suport, cu echipa ta la răspunsuri.',
+        heading: 'AI pe emailul de suport, cu echipa dumneavoastră la răspunsuri.',
         body:
-          'AI-ul citește și sortează; oamenii tăi scriu răspunsurile. Toată lumea lucrează dintr-un singur inbox comun, iar fiecare conversație stă pe fișa clientului.',
+          'AI-ul citește și sortează; oamenii dumneavoastră scriu răspunsurile. Toată lumea lucrează dintr-un singur inbox comun, iar fiecare conversație stă pe fișa clientului.',
         items: [
           {
             term: 'AI care sortează fiecare email nou',
-            desc: 'Un workflow pe declanșatorul Email received rulează la fiecare mesaj nou: AI-ul îl clasifică, de exemplu ca reclamație, întrebare despre o comandă sau lead de vânzări, îl rezumă sau extrage detaliile pe care le numești, iar pașii următori acționează pe baza răspunsului.',
+            desc: 'Un workflow pe declanșatorul Email received rulează la fiecare mesaj nou: AI-ul îl clasifică, de exemplu ca reclamație, întrebare despre o comandă sau lead de vânzări, îl rezumă sau extrage detaliile pe care le numiți, iar pașii următori acționează pe baza răspunsului.',
           },
           {
             term: 'Persoana potrivită, imediat',
@@ -249,16 +249,16 @@ const solution: Solution = {
             desc: 'Regulile atribuie, direcționează către un departament și etichetează emailurile noi după expeditor, subiect sau căsuță, înainte să le deschidă cineva. Răspunsurile automate, mesajele returnate și listele de email nu deschid niciodată o conversație.',
           },
           {
-            term: 'Răspunsuri scrise de echipa ta',
-            desc: 'Răspunzi sau redirecționezi din conversație, cu șabloane de email completate cu datele contactului și ale oportunității și cu o semnătură pentru fiecare coleg. Fiecare răspuns pleacă de pe propria ta adresă.',
+            term: 'Răspunsuri scrise de echipa dumneavoastră',
+            desc: 'Răspundeți sau redirecționați din conversație, cu șabloane de email completate cu datele contactului și ale oportunității și cu o semnătură pentru fiecare coleg. Fiecare răspuns pleacă de pe propria dumneavoastră adresă.',
           },
           {
-            term: 'Căsuța pe care o folosești deja',
-            desc: 'Conectezi orice căsuță prin IMAP și SMTP, de la Google sau propriul server de email. Răspunsurile apar, ca de obicei, în dosarul Trimise. Poți conecta mai multe căsuțe și alegi de pe care pleacă emailurile noi.',
+            term: 'Căsuța pe care o folosiți deja',
+            desc: 'Conectați orice căsuță prin IMAP și SMTP, de la Google sau propriul server de email. Răspunsurile apar, ca de obicei, în dosarul Trimise. Puteți conecta mai multe căsuțe și alegeți de pe care pleacă emailurile noi.',
           },
           {
             term: 'Fiecare email pe fișa din CRM',
-            desc: 'Oricine apare într-un email, inclusiv cei din Cc, primește un contact în CRM, iar conversația se salvează la expeditor. Legi conversația de o oportunitate, deschizi din ea o sarcină de revenire și completezi șabloanele de email cu datele contactului și ale oportunității.',
+            desc: 'Oricine apare într-un email, inclusiv cei din Cc, primește un contact în CRM, iar conversația se salvează la expeditor. Legați conversația de o oportunitate, deschideți din ea o sarcină de revenire și completați șabloanele de email cu datele contactului și ale oportunității.',
           },
           {
             term: 'Un inbox comun pentru echipă',
@@ -266,20 +266,20 @@ const solution: Solution = {
           },
           {
             term: 'Workflow-uri, n8n și helpdeskuri',
-            desc: 'Pe planurile plătite, aceleași workflow-uri pot apela și propriile tale sisteme prin HTTP sau pot trimite emailul în n8n, iar cererile de suport pot merge mai departe în Zendesk sau Help Scout.',
+            desc: 'Pe planurile plătite, aceleași workflow-uri pot apela și propriile dumneavoastră sisteme prin HTTP sau pot trimite emailul în n8n, iar cererile de suport pot merge mai departe în Zendesk sau Help Scout.',
           },
         ],
       },
       steps: {
-        eyebrow: 'Cum începi',
+        eyebrow: 'Cum începeți',
         heading: 'De la căsuța de suport la un inbox sortat.',
-        body: 'Conectezi căsuța, adaugi reguli, apoi lași un workflow să sorteze cu AI fiecare email nou.',
+        body: 'Conectați căsuța, adăugați reguli, apoi lăsați un workflow să sorteze cu AI fiecare email nou.',
         items: [
-          'Conectezi căsuța de suport cu adresa și parola ei; Fineguide testează conexiunea înainte s-o salveze.',
-          'Dai căsuței un departament dacă o gestionează o singură echipă și adaugi reguli care atribuie, direcționează și etichetează emailurile noi.',
-          'Adaugi șabloane de email și câte o semnătură pentru fiecare coleg.',
-          'Creezi un workflow pe declanșatorul Email received: AI-ul clasifică sau rezumă fiecare email, apoi workflow-ul îl etichetează, deschide o sarcină sau anunță persoana potrivită.',
-          'Testezi workflow-ul pe un email real (testul nu scrie nimic), apoi îl pornești.',
+          'Conectați căsuța de suport cu adresa și parola ei; Fineguide testează conexiunea înainte s-o salveze.',
+          'Dați căsuței un departament dacă o gestionează o singură echipă și adăugați reguli care atribuie, direcționează și etichetează emailurile noi.',
+          'Adăugați șabloane de email și câte o semnătură pentru fiecare coleg.',
+          'Creați un workflow pe declanșatorul Email received: AI-ul clasifică sau rezumă fiecare email, apoi workflow-ul îl etichetează, deschide o sarcină sau anunță persoana potrivită.',
+          'Testați workflow-ul pe un email real (testul nu scrie nimic), apoi îl porniți.',
         ],
       },
       facts: {
@@ -300,7 +300,7 @@ const solution: Solution = {
           },
           {
             term: 'Stările conversațiilor',
-            desc: 'Deschis, În așteptare, Amânat și Rezolvat. Amâni pentru 3 ore, până mâine, pentru 3 zile sau până săptămâna viitoare; rezolvi cu un motiv, de exemplu Răspuns sau Rezolvat în altă parte.',
+            desc: 'Deschis, În așteptare, Amânat și Rezolvat. Amânați pentru 3 ore, până mâine, pentru 3 zile sau până săptămâna viitoare; rezolvați cu un motiv, de exemplu Răspuns sau Rezolvat în altă parte.',
           },
           {
             term: 'Integrări',
@@ -308,18 +308,18 @@ const solution: Solution = {
           },
           {
             term: 'Credite',
-            desc: 'Citirea, sortarea și trimiterea emailurilor nu consumă credite. Începi pe planul gratuit, cu 200 de credite; workflow-urile vin cu planurile plătite, de la planul Starter.',
+            desc: 'Citirea, sortarea și trimiterea emailurilor nu consumă credite. Începeți pe planul gratuit, cu 200 de credite; workflow-urile vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       related: {
-        eyebrow: 'Vezi și',
+        eyebrow: 'Vedeți și',
         heading: 'Mai multe despre email, inbox și suport',
         links: [
           {
             path: '/messages',
             label: 'Mesaje și Inbox',
-            desc: 'Opt canale de chat și emailul tău într-un inbox comun al echipei, cu rutare și preluare de către operator.',
+            desc: 'Opt canale de chat și emailul dumneavoastră într-un inbox comun al echipei, cu rutare și preluare de către operator.',
           },
           {
             path: '/help-desk',
@@ -357,15 +357,15 @@ const solution: Solution = {
           },
           {
             q: 'Cine scrie răspunsurile?',
-            a: 'Echipa ta. Răspunsurile se scriu în inboxul comun și pleacă de pe propria ta adresă, cu șabloane de email și semnături; AI-ul citește și sortează înainte să răspundă un om.',
+            a: 'Echipa dumneavoastră. Răspunsurile se scriu în inboxul comun și pleacă de pe propria dvs. adresă, cu șabloane de email și semnături; AI-ul citește și sortează înainte să răspundă un om.',
           },
           {
             q: 'Ce furnizori de email funcționează cu Fineguide?',
-            a: 'Orice căsuță care funcționează prin IMAP și SMTP, inclusiv conturile Google și propriul server de email. Răspunsurile pleacă de pe adresa ta și apar în dosarul Trimise.',
+            a: 'Orice căsuță care funcționează prin IMAP și SMTP, inclusiv conturile Google și propriul server de email. Răspunsurile pleacă de pe adresa dumneavoastră și apar în dosarul Trimise.',
           },
           {
             q: 'Poate AI-ul să extragă detalii dintr-un email?',
-            a: 'Da. Un pas AI de extragere scoate ce îi numești, de exemplu un număr de comandă, o dată sau un produs, ca pasul următor să-l folosească, de pildă în titlul unei sarcini.',
+            a: 'Da. Un pas AI de extragere scoate ce îi numiți, de exemplu un număr de comandă, o dată sau un produs, ca pasul următor să-l folosească, de pildă în titlul unei sarcini.',
           },
           {
             q: 'Emailurile automate aglomerează inboxul?',
@@ -377,13 +377,13 @@ const solution: Solution = {
           },
           {
             q: 'Există un plan gratuit?',
-            a: 'Da. Începi pe planul gratuit, cu 200 de credite și fără card: conectezi o căsuță și lucrezi în inboxul comun. Citirea și trimiterea emailurilor nu consumă credite; workflow-urile vin cu planurile plătite, de la planul Starter.',
+            a: 'Da. Începeți pe planul gratuit, cu 200 de credite și fără card: conectați o căsuță și lucrați în inboxul comun. Citirea și trimiterea emailurilor nu consumă credite; workflow-urile vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       closing: {
-        heading: 'Lasă AI-ul să-ți sorteze următorul email.',
-        body: 'Conectezi o căsuță, adaugi un workflow care sortează cu AI emailurile noi și urmărești inboxul o zi. Sau programezi un demo de 30 de minute și vezi inboxul comun pe propriul tău email de suport.',
+        heading: 'Lăsați AI-ul să vă sorteze următorul email.',
+        body: 'Conectați o căsuță, adăugați un workflow care sortează cu AI emailurile noi și urmăriți inboxul o zi. Sau programați un demo de 30 de minute și vedeți inboxul comun pe propriul dumneavoastră email de suport.',
       },
     },
 

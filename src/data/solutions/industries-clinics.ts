@@ -220,20 +220,20 @@ const solution: Solution = {
       definition: {
         heading: 'Ce este un asistent AI pentru clinică?',
         body:
-          'Un asistent AI pentru clinică este un recepționer virtual care răspunde la întrebările pe care recepția le aude zilnic, notează fiecare cerere cu datele de contact ale persoanei și predă conversația unui om când e nevoie. Asistentul AI Fineguide face asta pentru clinici, saloane și alte afaceri cu programări, în chatul de pe site, pe WhatsApp, Telegram, Instagram și Messenger, și la numărul tău de telefon prin SIP, în 14 limbi, răspunzând doar din serviciile, prețurile și regulile pe care i le dai. Fiecare cerere se salvează pe un contact din CRM, cu câmpurile alese de tine, iar printr-o acțiune asistentul poate verifica orele libere sau crea o programare în sistemul tău de programări.',
+          'Un asistent AI pentru clinică este un recepționer virtual care răspunde la întrebările pe care recepția le aude zilnic, notează fiecare cerere cu datele de contact ale persoanei și predă conversația unui om când e nevoie. Asistentul AI Fineguide face asta pentru clinici, saloane și alte afaceri cu programări, în chatul de pe site, pe WhatsApp, Telegram, Instagram și Messenger, și la numărul dumneavoastră de telefon prin SIP, în 14 limbi, răspunzând doar din serviciile, prețurile și regulile pe care i le dați. Fiecare cerere se salvează pe un contact din CRM, cu câmpurile alese de dumneavoastră, iar printr-o acțiune asistentul poate verifica orele libere sau crea o programare în sistemul dvs. de programări.',
       },
       capabilities: {
         eyebrow: 'Cum îl folosesc clinicile',
         heading: 'Patru situații de zi cu zi și instrumentele din spatele lor.',
-        body: 'Fiecare se construiește din funcții pe care le activezi pentru un asistent, fără programare.',
+        body: 'Fiecare se construiește din funcții pe care le activați pentru un asistent, fără programare.',
         items: [
           {
             term: 'Întrebare seara, cerere dimineața',
-            desc: 'Un client întreabă pe WhatsApp la 21:00 cât costă o consultație, iar asistentul răspunde din lista ta de prețuri. Când vrea să vină, îi cere numele, telefonul, serviciul și ziua preferată; pe planurile plătite acestea se salvează pe contactul lui din CRM, împreună cu conversația, iar recepția găsește o sarcină de revenire cu termen a doua zi.',
+            desc: 'Un client întreabă pe WhatsApp la 21:00 cât costă o consultație, iar asistentul răspunde din lista dumneavoastră de prețuri. Când vrea să vină, îi cere numele, telefonul, serviciul și ziua preferată; pe planurile plătite acestea se salvează pe contactul lui din CRM, împreună cu conversația, iar recepția găsește o sarcină de revenire cu termen a doua zi.',
           },
           {
-            term: 'Programări în sistemul pe care îl ai deja',
-            desc: 'O acțiune a asistentului apelează în timpul chatului API-ul sistemului tău de programări, ca să verifice orele libere sau să creeze o programare. O construiești dintr-o comandă cURL din documentația furnizorului sau dintr-un flux n8n, păstrezi cheile API ca secrete salvate și o încerci întâi în panoul de test.',
+            term: 'Programări în sistemul pe care îl aveți deja',
+            desc: 'O acțiune a asistentului apelează în timpul chatului API-ul sistemului dumneavoastră de programări, ca să verifice orele libere sau să creeze o programare. O construiți dintr-o comandă cURL din documentația furnizorului sau dintr-un flux n8n, păstrați cheile API ca secrete salvate și o încercați întâi în panoul de test.',
           },
           {
             term: 'Telefonul de la recepție',
@@ -241,15 +241,15 @@ const solution: Solution = {
           },
           {
             term: 'Predare către echipă când trebuie',
-            desc: 'Descrii cu vorbele tale când un chat trece la un om, de exemplu o reclamație sau o întrebare la care doar un specialist poate răspunde. Clientul află că vine cineva, asistentul se oprește, iar echipa preia chatul în Mesaje, cu un rezumat și faptele principale.',
+            desc: 'Descrieți cu propriile cuvinte când un chat trece la un om, de exemplu o reclamație sau o întrebare la care doar un specialist poate răspunde. Clientul află că vine cineva, asistentul se oprește, iar echipa preia chatul în Mesaje, cu un rezumat și faptele principale.',
           },
           {
-            term: 'Răspunsuri doar din informațiile tale',
-            desc: 'Îi dai asistentului paginile cu servicii, lista de prețuri, instrucțiunile de pregătire și răspunsuri exacte despre regulile de anulare, apoi îl setezi să răspundă doar din ce a învățat. La restul întrebărilor dă răspunsul scris de tine, de exemplu că te va suna cineva.',
+            term: 'Răspunsuri doar din informațiile dumneavoastră',
+            desc: 'Îi dați asistentului paginile cu servicii, lista de prețuri, instrucțiunile de pregătire și răspunsuri exacte despre regulile de anulare, apoi îl setați să răspundă doar din ce a învățat. La restul întrebărilor dă răspunsul scris de dumneavoastră, de exemplu că îl va suna cineva.',
           },
           {
             term: 'Mesaje și comentarii pe Instagram',
-            desc: 'Saloanele și studiourile care își găsesc clienții pe Instagram pot lăsa asistentul să răspundă la mesajele directe și, dacă activezi opțiunea, la comentariile de sub postări.',
+            desc: 'Saloanele și studiourile care își găsesc clienții pe Instagram pot lăsa asistentul să răspundă la mesajele directe și, dacă activați opțiunea, la comentariile de sub postări.',
           },
           {
             term: 'Reveniri în calendar',
@@ -257,20 +257,20 @@ const solution: Solution = {
           },
           {
             term: 'Verificarea apelurilor de la recepție',
-            desc: 'Trimiți apelurile înregistrate ale recepției în Voice QA, iar fiecare este evaluat după regulile tale, de exemplu salutul și confirmarea datei și orei, cu citate din apel și o sugestie pentru fiecare regulă.',
+            desc: 'Trimiteți apelurile înregistrate ale recepției în Voice QA, iar fiecare este evaluat după regulile dumneavoastră, de exemplu salutul și confirmarea datei și orei, cu citate din apel și o sugestie pentru fiecare regulă.',
           },
         ],
       },
       steps: {
-        eyebrow: 'Cum începi',
+        eyebrow: 'Cum începeți',
         heading: 'De la lista de prețuri la un asistent la recepție.',
         body: 'Majoritatea afacerilor încep cu un singur canal și adaugă telefonul după ce răspunsurile sunt bune.',
         items: [
-          'Creezi un asistent și îi dai paginile cu servicii, lista de prețuri, programul și răspunsuri exacte la cele mai frecvente întrebări.',
-          'Îl setezi să răspundă doar din ce a învățat și scrii răspunsul pe care îl dă la orice altceva.',
-          'Adaugi câmpurile de care are nevoie o cerere, cum ar fi serviciul și ziua preferată, și activezi colectarea de lead-uri.',
-          'Conectezi chatul de pe site, WhatsApp și Instagram, apoi numărul de telefon prin SIP.',
-          'Alegi când conversația trece la echipă și conectezi sistemul de programări printr-o acțiune, dacă are API.',
+          'Creați un asistent și îi dați paginile cu servicii, lista de prețuri, programul și răspunsuri exacte la cele mai frecvente întrebări.',
+          'Îl setați să răspundă doar din ce a învățat și scrieți răspunsul pe care îl dă la orice altceva.',
+          'Adăugați câmpurile de care are nevoie o cerere, cum ar fi serviciul și ziua preferată, și activați colectarea de lead-uri.',
+          'Conectați chatul de pe site, WhatsApp și Instagram, apoi numărul de telefon prin SIP.',
+          'Alegeți când conversația trece la echipă și conectați sistemul de programări printr-o acțiune, dacă are API.',
         ],
       },
       facts: {
@@ -279,7 +279,7 @@ const solution: Solution = {
         items: [
           {
             term: 'Canale',
-            desc: 'Chatul de pe site, WhatsApp, Telegram, Instagram (mesaje și comentarii), Facebook Messenger, numărul tău de telefon prin SIP și emailul în Inbox-ul comun.',
+            desc: 'Chatul de pe site, WhatsApp, Telegram, Instagram (mesaje și comentarii), Facebook Messenger, numărul dumneavoastră de telefon prin SIP și emailul în Inbox-ul comun.',
           },
           {
             term: 'Limbi',
@@ -287,7 +287,7 @@ const solution: Solution = {
           },
           {
             term: 'Programări',
-            desc: 'Printr-o acțiune a asistentului către sistemul tău de programări, construită dintr-o comandă cURL sau un flux n8n. Sarcinile din CRM cu termen se sincronizează în ambele sensuri cu Google Calendar.',
+            desc: 'Printr-o acțiune a asistentului către sistemul dumneavoastră de programări, construită dintr-o comandă cURL sau un flux n8n. Sarcinile din CRM cu termen se sincronizează în ambele sensuri cu Google Calendar.',
           },
           {
             term: 'Câmpurile cererii',
@@ -299,12 +299,12 @@ const solution: Solution = {
           },
           {
             term: 'Planuri',
-            desc: 'Începi pe planul gratuit, cu 200 de credite și fără card. Colectarea de lead-uri și fluxurile vin cu planurile plătite, de la planul Starter.',
+            desc: 'Începeți pe planul gratuit, cu 200 de credite și fără card. Colectarea de lead-uri și fluxurile vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       related: {
-        eyebrow: 'Vezi și',
+        eyebrow: 'Vedeți și',
         heading: 'Modulele din spatele recepției',
         links: [
           {
@@ -315,7 +315,7 @@ const solution: Solution = {
           {
             path: '/voice-ai',
             label: 'Telefonie AI',
-            desc: 'Același asistent în apeluri live, pe numărul tău de telefon.',
+            desc: 'Același asistent în apeluri live, pe numărul dumneavoastră de telefon.',
           },
           {
             path: '/crm',
@@ -339,23 +339,23 @@ const solution: Solution = {
         items: [
           {
             q: 'Ce este un asistent AI pentru clinică?',
-            a: 'Este un recepționer virtual care răspunde la întrebările primite de recepție, notează cererile cu datele de contact și predă conversațiile echipei. Asistentul Fineguide face asta în chatul de pe site, în aplicațiile de mesagerie și la numărul tău de telefon.',
+            a: 'Este un recepționer virtual care răspunde la întrebările primite de recepție, notează cererile cu datele de contact și predă conversațiile echipei. Asistentul Fineguide face asta în chatul de pe site, în aplicațiile de mesagerie și la numărul dumneavoastră de telefon.',
           },
           {
             q: 'Poate un chatbot să facă programări pentru clinica mea?',
-            a: 'Da, în sistemul tău de programări: o acțiune a asistentului poate verifica orele libere și crea o programare, dacă sistemul are API. Fără API, asistentul preia cererea cu serviciul și ziua preferată și lasă echipei o sarcină de revenire.',
+            a: 'Da, în sistemul dumneavoastră de programări: o acțiune a asistentului poate verifica orele libere și crea o programare, dacă sistemul are API. Fără API, asistentul preia cererea cu serviciul și ziua preferată și lasă echipei o sarcină de revenire.',
           },
           {
             q: 'Pot opri chatbotul să răspundă la ce nu trebuie?',
-            a: 'Da. Îl setezi să răspundă doar din ce a învățat, adică servicii, prețuri și proceduri, și scrii răspunsul pe care îl dă la orice altceva. Conversațiile pe care le descrii, de exemplu reclamațiile, pot ajunge direct la echipă.',
+            a: 'Da. Îl setați să răspundă doar din ce a învățat, adică servicii, prețuri și proceduri, și scrieți răspunsul pe care îl dă la orice altceva. Conversațiile pe care le descrieți, de exemplu reclamațiile, pot ajunge direct la echipă.',
           },
           {
             q: 'Poate un asistent AI să răspundă la telefonul clinicii?',
-            a: 'Da. Conectezi numărul prin SIP, iar asistentul răspunde la apeluri în până la 14 limbi, transferă apelantul la recepție la cerere și preia cereri de revenire ca sarcini în CRM în afara programului.',
+            a: 'Da. Conectați numărul prin SIP, iar asistentul răspunde la apeluri în până la 14 limbi, transferă apelantul la recepție la cerere și preia cereri de revenire ca sarcini în CRM în afara programului.',
           },
           {
             q: 'Am nevoie de un CRM separat pentru clinică sau salon?',
-            a: 'Nu. CRM-ul face parte din Fineguide: contacte cu răspunsurile adunate de asistent, oportunități pe table cu etapele tale și sarcini sincronizate cu Google Calendar.',
+            a: 'Nu. CRM-ul face parte din Fineguide: contacte cu răspunsurile adunate de asistent, oportunități pe table cu etapele dumneavoastră și sarcini sincronizate cu Google Calendar.',
           },
           {
             q: 'Funcționează și pentru saloane și alte firme de servicii?',
@@ -363,13 +363,13 @@ const solution: Solution = {
           },
           {
             q: 'Există un plan gratuit?',
-            a: 'Da. Începi pe planul gratuit, cu 200 de credite și fără card. Colectarea de lead-uri și fluxurile vin cu planurile plătite, de la planul Starter.',
+            a: 'Da. Începeți pe planul gratuit, cu 200 de credite și fără card. Colectarea de lead-uri și fluxurile vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       closing: {
-        heading: 'Pune-i recepției tale o întrebare chiar diseară.',
-        body: 'Dă-i unui asistent lista de prețuri, conectează WhatsApp și întreabă-l ce te întreabă clienții. Sau programează un demo de 30 de minute și vezi chatul, telefonul și CRM-ul pe afacerea ta.',
+        heading: 'Puneți-i recepției dumneavoastră o întrebare chiar diseară.',
+        body: 'Dați-i unui asistent lista de prețuri, conectați WhatsApp și întrebați-l ce vă întreabă clienții. Sau programați un demo de 30 de minute și vedeți chatul, telefonul și CRM-ul pe afacerea dumneavoastră.',
       },
     },
 

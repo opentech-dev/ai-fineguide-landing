@@ -199,37 +199,37 @@ const solution: Solution = {
       meta: {
         title: 'Bot Telegram AI pentru afaceri, cu CRM | Fineguide',
         description:
-          'Bot Telegram AI pentru afaceri: conectezi un bot sau propriul cont Telegram, răspunzi cu AI în mesaje private și în grupuri și salvezi fiecare client în CRM.',
+          'Bot Telegram AI pentru afaceri: conectați un bot sau propriul cont Telegram, răspundeți cu AI în mesaje private și în grupuri și salvați fiecare client în CRM.',
       },
       hero: {
         eyebrow: 'Bot Telegram AI',
         title: 'Răspunsuri pe Telegram,',
-        titleAccent: ' ca bot sau în numele tău.',
+        titleAccent: ' ca bot sau în numele dumneavoastră.',
         subtitle:
-          'Conectezi un bot de Telegram într-un minut sau lași asistentul AI să răspundă de pe un cont Telegram real, în mesaje private și în grupuri. Fiecare persoană care scrie devine contact în CRM, iar echipa poate prelua discuția oricând.',
+          'Conectați un bot de Telegram într-un minut sau lăsați asistentul AI să răspundă de pe un cont Telegram real, în mesaje private și în grupuri. Fiecare persoană care scrie devine contact în CRM, iar echipa poate prelua discuția oricând.',
       },
       definition: {
         heading: 'Ce este un bot Telegram AI pentru afaceri?',
         body:
-          'Un bot Telegram AI pentru afaceri este un cont de Telegram care răspunde automat clienților și folosește AI ca să înțeleagă întrebările scrise cu cuvintele lor, nu doar comenzi fixe. Fineguide conectează Telegram în două feluri: un bot creat cu @BotFather, adăugat prin lipirea tokenului, sau un cont Telegram real, conectat cu numărul de telefon, care poate răspunde în mesaje private, în grupuri și canale ori doar când e menționat. În ambele cazuri asistentul răspunde din cunoștințele tale, salvează fiecare persoană ca un contact în CRM, cu numele și @username-ul de Telegram, și predă conversația echipei în Mesaje când e nevoie de un om.',
+          'Un bot Telegram AI pentru afaceri este un cont de Telegram care răspunde automat clienților și folosește AI ca să înțeleagă întrebările scrise cu cuvintele lor, nu doar comenzi fixe. Fineguide conectează Telegram în două feluri: un bot creat cu @BotFather, adăugat prin lipirea tokenului, sau un cont Telegram real, conectat cu numărul de telefon, care poate răspunde în mesaje private, în grupuri și canale ori doar când e menționat. În ambele cazuri asistentul răspunde din cunoștințele dumneavoastră, salvează fiecare persoană ca un contact în CRM, cu numele și @username-ul de Telegram, și predă conversația echipei în Mesaje când e nevoie de un om.',
       },
       capabilities: {
         eyebrow: 'Ce face',
-        heading: 'Un chatbot de Telegram care îți cunoaște afacerea.',
+        heading: 'Un chatbot de Telegram care vă cunoaște afacerea.',
         body:
-          'Alegi conexiunea potrivită: un bot cu numele brandului pentru suport și vânzări sau contul căruia clienții îi scriu deja.',
+          'Alegeți conexiunea potrivită: un bot cu numele brandului pentru suport și vânzări sau contul căruia clienții îi scriu deja.',
         items: [
           {
             term: 'Cont de bot',
-            desc: 'Creezi un bot cu @BotFather, lipești tokenul, iar Fineguide îl conectează la Telegram în locul tău. Clienții scriu la @username-ul botului, iar Telegram arată „scrie…” cât timp asistentul scrie răspunsul.',
+            desc: 'Creați un bot cu @BotFather, lipiți tokenul, iar Fineguide îl conectează la Telegram în locul dumneavoastră. Clienții scriu la @username-ul botului, iar Telegram arată „scrie…” cât timp asistentul scrie răspunsul.',
           },
           {
             term: 'Asistent AI pe contul Telegram',
-            desc: 'Conectezi un cont Telegram existent cu numărul de telefon, codul trimis de Telegram și, dacă îl folosești, parola de verificare în doi pași. Asistentul răspunde în numele acelui cont, așa că clienții scriu în continuare persoanei pe care o cunosc.',
+            desc: 'Conectați un cont Telegram existent cu numărul de telefon, codul trimis de Telegram și, dacă o folosiți, parola de verificare în doi pași. Asistentul răspunde în numele acelui cont, așa că clienții scriu în continuare persoanei pe care o cunosc.',
           },
           {
             term: 'Mesaje private, grupuri și canale',
-            desc: 'Pentru un cont real alegi unde răspunde asistentul: în mesaje private, în grupurile și canalele în care e membru contul sau în ambele. Fiecare comutator se salvează imediat.',
+            desc: 'Pentru un cont real alegeți unde răspunde asistentul: în mesaje private, în grupurile și canalele în care e membru contul sau în ambele. Fiecare comutator se salvează imediat.',
           },
           {
             term: 'Doar când e menționat',
@@ -241,24 +241,24 @@ const solution: Solution = {
           },
           {
             term: 'Lead-uri în timpul conversației',
-            desc: 'Cu colectarea lead-urilor pornită, asistentul cere datele pe care le alegi tu, de exemplu numele, telefonul, bugetul sau cursul ori serviciul dorit, și salvează un lead în CRM după ce are câmpurile obligatorii.',
+            desc: 'Cu colectarea lead-urilor pornită, asistentul cere datele pe care le alegeți, de exemplu numele, telefonul, bugetul sau cursul ori serviciul dorit, și salvează un lead în CRM după ce are câmpurile obligatorii.',
           },
           {
             term: 'Preluare de către echipă',
-            desc: 'Când clientul cere un om sau conversația se potrivește cu o situație descrisă de tine, asistentul se oprește, iar chatul așteaptă în Mesaje. Operatorul răspunde din Fineguide, iar mesajul ajunge în același chat de Telegram.',
+            desc: 'Când clientul cere un om sau conversația se potrivește cu o situație descrisă de dumneavoastră, asistentul se oprește, iar chatul așteaptă în Mesaje. Operatorul răspunde din Fineguide, iar mesajul ajunge în același chat de Telegram.',
           },
         ],
       },
       steps: {
-        eyebrow: 'Cum conectezi',
+        eyebrow: 'Cum conectați',
         heading: 'Două moduri de a începe, ambele în câteva minute.',
-        body: 'Alegi un bot pentru un asistent nou, cu numele brandului, și un cont real când clienții știu deja numărul sau când răspunzi în grupuri de comunitate.',
+        body: 'Alegeți un bot pentru un asistent nou, cu numele brandului, și un cont real când clienții știu deja numărul sau când răspundeți în grupuri de comunitate.',
         items: [
-          'Creezi un asistent și îi dai paginile site-ului, documentele și întrebările frecvente.',
-          'Deschizi Connect Apps pentru acel asistent, alegi Telegram, apoi Bot account sau Real account.',
-          'Pentru un bot, lipești tokenul de la @BotFather. Pentru un cont real care îți aparține, introduci numărul de telefon, codul de la Telegram și parola 2FA, dacă o folosești.',
-          'Pentru un cont real, alegi mesajele private, grupurile și canalele și dacă răspunde doar când e menționat.',
-          'Pornești colectarea lead-urilor și preluarea de către operator, apoi urmărești fiecare conversație în Mesaje și pe contactul din CRM.',
+          'Creați un asistent și îi dați paginile site-ului, documentele și întrebările frecvente.',
+          'Deschideți Connect Apps pentru acel asistent, alegeți Telegram, apoi Bot account sau Real account.',
+          'Pentru un bot, lipiți tokenul de la @BotFather. Pentru un cont real care vă aparține, introduceți numărul de telefon, codul de la Telegram și parola 2FA, dacă o folosiți.',
+          'Pentru un cont real, alegeți mesajele private, grupurile și canalele și dacă răspunde doar când e menționat.',
+          'Porniți colectarea lead-urilor și preluarea de către operator, apoi urmăriți fiecare conversație în Mesaje și pe contactul din CRM.',
         ],
       },
       facts: {
@@ -283,12 +283,12 @@ const solution: Solution = {
           },
           {
             term: 'Planuri și credite',
-            desc: 'Începi pe planul gratuit, cu 200 de credite. Fiecare răspuns AI costă 1 credit; răspunsurile echipei din Mesaje nu consumă credite. Colectarea lead-urilor și workflow-urile vin cu planurile plătite, de la planul Starter.',
+            desc: 'Începeți pe planul gratuit, cu 200 de credite. Fiecare răspuns AI costă 1 credit; răspunsurile echipei din Mesaje nu consumă credite. Colectarea lead-urilor și workflow-urile vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       related: {
-        eyebrow: 'Vezi și',
+        eyebrow: 'Vedeți și',
         heading: 'Ce lucrează în spatele asistentului de pe Telegram',
         links: [
           {
@@ -323,19 +323,19 @@ const solution: Solution = {
         items: [
           {
             q: 'Cum fac un bot Telegram AI pentru afacerea mea?',
-            a: 'Creezi un bot cu @BotFather, copiezi tokenul și îl lipești în Connect Apps, la asistentul tău din Fineguide. Fineguide face conexiunea cu Telegram, iar asistentul răspunde din cunoștințele tale de la primul mesaj.',
+            a: 'Creați un bot cu @BotFather, copiați tokenul și îl lipiți în Connect Apps, la asistentul dumneavoastră din Fineguide. Fineguide face conexiunea cu Telegram, iar asistentul răspunde din cunoștințele dvs. de la primul mesaj.',
           },
           {
             q: 'Poate un asistent AI să răspundă de pe contul meu de Telegram?',
-            a: 'Da. Alegi Real account, introduci numărul unui cont care îți aparține, codul trimis de Telegram și parola 2FA, dacă o folosești. Apoi asistentul răspunde în numele acelui cont.',
+            a: 'Da. Alegeți Real account, introduceți numărul unui cont care vă aparține, codul trimis de Telegram și parola 2FA, dacă o folosiți. Apoi asistentul răspunde în numele acelui cont.',
           },
           {
             q: 'Poate botul de Telegram să răspundă în grupuri?',
-            a: 'Da, cu un cont real. Pornești răspunsurile în grupuri și canale și lași activ „Only when tagged” dacă vrei să răspundă doar când cineva îl menționează cu @ sau îi răspunde la un mesaj.',
+            a: 'Da, cu un cont real. Porniți răspunsurile în grupuri și canale și lăsați activ „Only when tagged” dacă doriți să răspundă doar când cineva îl menționează cu @ sau îi răspunde la un mesaj.',
           },
           {
             q: 'Cum setez un răspuns automat pe Telegram?',
-            a: 'Conectezi botul sau contul de Telegram la un asistent Fineguide. În loc de un singur mesaj automat, asistentul răspunde la fiecare întrebare din paginile, documentele și întrebările tale frecvente, zi și noapte.',
+            a: 'Conectați botul sau contul de Telegram la un asistent Fineguide. În loc de un singur mesaj automat, asistentul răspunde la fiecare întrebare din paginile, documentele și întrebările dumneavoastră frecvente, zi și noapte.',
           },
           {
             q: 'Există un CRM cu Telegram?',
@@ -343,17 +343,17 @@ const solution: Solution = {
           },
           {
             q: 'Poate un om să preia conversația de la bot?',
-            a: 'Da. Când clientul cere un om sau apare o situație descrisă de tine, asistentul se oprește, iar chatul așteaptă în Mesaje; operatorul răspunde din Fineguide în același chat de Telegram.',
+            a: 'Da. Când clientul cere un om sau apare o situație descrisă de dumneavoastră, asistentul se oprește, iar chatul așteaptă în Mesaje; operatorul răspunde din Fineguide în același chat de Telegram.',
           },
           {
             q: 'Care e diferența dintre un cont de bot și un cont real?',
-            a: 'Contul de bot este un bot separat, căruia clienții îi scriu la @username. Contul real este un profil Telegram existent: asistentul răspunde în numele acelei persoane, în mesaje private și, dacă permiți, în grupuri și canale.',
+            a: 'Contul de bot este un bot separat, căruia clienții îi scriu la @username. Contul real este un profil Telegram existent: asistentul răspunde în numele acelei persoane, în mesaje private și, dacă permiteți, în grupuri și canale.',
           },
         ],
       },
       closing: {
-        heading: 'Pune AI pe Telegram de azi.',
-        body: 'Creează un asistent, conectează un bot sau contul tău de Telegram și trimite-i o întrebare de pe telefon. Sau programează un demo de 30 de minute și vezi cum lucrează împreună Telegram, Mesajele și CRM-ul.',
+        heading: 'Puneți AI pe Telegram de azi.',
+        body: 'Creați un asistent, conectați un bot sau contul dumneavoastră de Telegram și trimiteți-i o întrebare de pe telefon. Sau programați un demo de 30 de minute și vedeți cum lucrează împreună Telegram, Mesajele și CRM-ul.',
       },
     },
 

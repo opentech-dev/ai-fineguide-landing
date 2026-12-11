@@ -217,12 +217,12 @@ const solution: Solution = {
         title: 'Fiecare cerere de suport,',
         titleAccent: ' preluată și urmărită.',
         subtitle:
-          'Asistentul AI răspunde clienților din baza ta de cunoștințe, predă conversația echipei când e nevoie de un om, iar fiecare cerere de suport devine un tichet într-un inbox comun pentru chat și email.',
+          'Asistentul AI răspunde clienților din baza dumneavoastră de cunoștințe, predă conversația echipei când e nevoie de un om, iar fiecare cerere de suport devine un tichet într-un inbox comun pentru chat și email.',
       },
       definition: {
         heading: 'Ce este un soft de helpdesk?',
         body:
-          'Un soft de helpdesk este sistemul prin care echipa de suport primește cererile clienților, urmărește fiecare cerere ca tichet până la rezolvare și răspunde dintr-un inbox comun. Helpdesk-ul cu AI de la Fineguide pune un asistent pe primul loc, în opt canale de chat, cu emailul tău în același inbox: răspunde în chat din baza de cunoștințe și predă conversația unui om când clientul o cere sau când una dintre regulile tale o spune. Cererile de suport din chat devin tichete în Inbox, legate de un contact din CRM și de o sarcină, și pot fi trimise și în Zendesk sau Help Scout.',
+          'Un soft de helpdesk este sistemul prin care echipa de suport primește cererile clienților, urmărește fiecare cerere ca tichet până la rezolvare și răspunde dintr-un inbox comun. Helpdesk-ul cu AI de la Fineguide pune un asistent pe primul loc, în opt canale de chat, cu emailul dumneavoastră în același inbox: răspunde în chat din baza de cunoștințe și predă conversația unui om când clientul o cere sau când una dintre regulile dvs. o spune. Cererile de suport din chat devin tichete în Inbox, legate de un contact din CRM și de o sarcină, și pot fi trimise și în Zendesk sau Help Scout.',
       },
       capabilities: {
         eyebrow: 'Ce face',
@@ -232,48 +232,48 @@ const solution: Solution = {
         items: [
           {
             term: 'AI-ul răspunde primul',
-            desc: 'Asistentul răspunde în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack, amoCRM și Kommo, din paginile, documentele și întrebările frecvente pe care i le dai. Îl poți limita doar la ce a învățat.',
+            desc: 'Asistentul răspunde în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack, amoCRM și Kommo, din paginile, documentele și întrebările frecvente pe care i le dați. Îl puteți limita doar la ce a învățat.',
           },
           {
             term: 'Preluare de către operator',
-            desc: 'Conversația ajunge la echipă când clientul cere un om, în română, rusă sau engleză, ori când se potrivește cu situațiile descrise de tine, de exemplu o cerere de rambursare. Clientul află că este conectat cu un operator, asistentul nu mai răspunde, iar conversația așteaptă în Mesaje.',
+            desc: 'Conversația ajunge la echipă când clientul cere un om, în română, rusă sau engleză, ori când se potrivește cu situațiile descrise de dumneavoastră, de exemplu o cerere de rambursare. Clientul află că este conectat cu un operator, asistentul nu mai răspunde, iar conversația așteaptă în Mesaje.',
           },
           {
             term: 'Coadă, rutare și departamente',
-            desc: 'Escaladările așteaptă într-o singură coadă să fie acceptate de un operator sau ajung automat la un operator disponibil, după încărcare sau pe rând. Setezi câte conversații poate avea un operator și un timp-țintă de așteptare, dai fiecărui departament asistenții și operatorii lui și trimiți un mesaj automat în afara programului.',
+            desc: 'Escaladările așteaptă într-o singură coadă să fie acceptate de un operator sau ajung automat la un operator disponibil, după încărcare sau pe rând. Setați câte conversații poate avea un operator și un timp-țintă de așteptare, dați fiecărui departament asistenții și operatorii lui și trimiteți un mesaj automat în afara programului.',
           },
           {
             term: 'Cereri de suport ca tichete',
-            desc: 'Activezi butonul de cerere de suport, iar vizitatorii își lasă numele, emailul și descrierea problemei. Fiecare cerere deschide o conversație în Inbox, legată de un contact din CRM și de chatul din care a venit, și adaugă pe tablă o sarcină de tip Tichet, cu tot ce a aflat deja asistentul.',
+            desc: 'Activați butonul de cerere de suport, iar vizitatorii își lasă numele, emailul și descrierea problemei. Fiecare cerere deschide o conversație în Inbox, legată de un contact din CRM și de chatul din care a venit, și adaugă pe tablă o sarcină de tip Tichet, cu tot ce a aflat deja asistentul.',
           },
           {
             term: 'Un inbox pentru chat și email',
-            desc: 'Conectezi propriile căsuțe de la Google sau orice server IMAP. Conversațiile trec prin stările Deschis, În așteptare, Amânat și Rezolvat, iar regulile atribuie, direcționează și etichetează emailurile noi după expeditor, subiect sau căsuță.',
+            desc: 'Conectați propriile căsuțe de la Google sau orice server IMAP. Conversațiile trec prin stările Deschis, În așteptare, Amânat și Rezolvat, iar regulile atribuie, direcționează și etichetează emailurile noi după expeditor, subiect sau căsuță.',
           },
           {
             term: 'Unelte pentru echipă',
-            desc: 'Detectarea suprapunerilor îți arată când un coleg are deschisă aceeași conversație și când începe să scrie în ea. Note interne cu @mențiuni, răspunsuri salvate inserate cu „/”, șabloane de email completate din contact și oportunitate și o semnătură pentru fiecare coleg.',
+            desc: 'Detectarea suprapunerilor vă arată când un coleg are deschisă aceeași conversație și când începe să scrie în ea. Note interne cu @mențiuni, răspunsuri salvate inserate cu „/”, șabloane de email completate din contact și oportunitate și o semnătură pentru fiecare coleg.',
           },
           {
-            term: 'AI care îți sortează emailurile',
-            desc: 'Un workflow poate porni la fiecare email primit: AI-ul îl clasifică, îl rezumă sau extrage detaliile de care ai nevoie, apoi workflow-ul îl etichetează, creează o sarcină sau anunță persoana potrivită. Echipa răspunde din inboxul comun.',
+            term: 'AI care vă sortează emailurile',
+            desc: 'Un workflow poate porni la fiecare email primit: AI-ul îl clasifică, îl rezumă sau extrage detaliile de care aveți nevoie, apoi workflow-ul îl etichetează, creează o sarcină sau anunță persoana potrivită. Echipa răspunde din inboxul comun.',
           },
           {
             term: 'Zendesk și Help Scout',
-            desc: 'Dacă echipa ta lucrează deja în Zendesk sau Help Scout, fiecare cerere de suport poate deveni și un tichet Zendesk în grupul ales sau o conversație Help Scout în căsuța ta.',
+            desc: 'Dacă echipa dumneavoastră lucrează deja în Zendesk sau Help Scout, fiecare cerere de suport poate deveni și un tichet Zendesk în grupul ales sau o conversație Help Scout în căsuța aleasă.',
           },
         ],
       },
       steps: {
-        eyebrow: 'Cum începi',
+        eyebrow: 'Cum începeți',
         heading: 'De la primul canal la un helpdesk care merge.',
-        body: 'Cea mai mare parte a configurării sunt alegeri pe care le faci o dată pentru asistent și o dată pentru echipă.',
+        body: 'Cea mai mare parte a configurării sunt alegeri pe care le faceți o dată pentru asistent și o dată pentru echipă.',
         items: [
-          'Îi dai asistentului paginile site-ului, documentele și întrebările frecvente și conectezi canalele de chat.',
-          'Conectezi căsuța de suport prin IMAP și SMTP.',
-          'Alegi când ajung conversațiile la un om, apoi setezi departamentele, rutarea și programul de lucru.',
-          'Activezi butonul de cerere de suport și conectezi Zendesk sau Help Scout, dacă echipa lucrează acolo.',
-          'Preiei cererile din coadă și din Inbox și urmărești evaluările și rapoartele pe măsură ce apar.',
+          'Îi dați asistentului paginile site-ului, documentele și întrebările frecvente și conectați canalele de chat.',
+          'Conectați căsuța de suport prin IMAP și SMTP.',
+          'Alegeți când ajung conversațiile la un om, apoi setați departamentele, rutarea și programul de lucru.',
+          'Activați butonul de cerere de suport și conectați Zendesk sau Help Scout, dacă echipa lucrează acolo.',
+          'Preluați cererile din coadă și din Inbox și urmăriți evaluările și rapoartele pe măsură ce apar.',
         ],
       },
       facts: {
@@ -282,7 +282,7 @@ const solution: Solution = {
         items: [
           {
             term: 'Canale',
-            desc: '9 canale de chat (widgetul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, JivoChat, amoCRM și Kommo), plus emailul tău, prin IMAP și SMTP.',
+            desc: '9 canale de chat (widgetul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, JivoChat, amoCRM și Kommo), plus emailul dumneavoastră, prin IMAP și SMTP.',
           },
           {
             term: 'Stări',
@@ -302,18 +302,18 @@ const solution: Solution = {
           },
           {
             term: 'Planuri',
-            desc: 'Începi pe planul gratuit, cu 200 de credite. Tichetele și workflow-urile vin cu planurile plătite, de la planul Starter. Lucrul cu conversațiile și citirea sau trimiterea emailurilor nu consumă credite; un răspuns AI în chat costă 1 credit.',
+            desc: 'Începeți pe planul gratuit, cu 200 de credite. Tichetele și workflow-urile vin cu planurile plătite, de la planul Starter. Lucrul cu conversațiile și citirea sau trimiterea emailurilor nu consumă credite; un răspuns AI în chat costă 1 credit.',
           },
         ],
       },
       related: {
-        eyebrow: 'Vezi și',
+        eyebrow: 'Vedeți și',
         heading: 'Modulele din spatele helpdesk-ului',
         links: [
           {
             path: '/messages',
             label: 'Mesaje și Inbox',
-            desc: 'Opt canale de chat și emailul tău într-un inbox comun al echipei, cu rutare și preluare de către operator.',
+            desc: 'Opt canale de chat și emailul dumneavoastră într-un inbox comun al echipei, cu rutare și preluare de către operator.',
           },
           {
             path: '/ai-assistants',
@@ -346,19 +346,19 @@ const solution: Solution = {
           },
           {
             q: 'Ce este un helpdesk cu AI?',
-            a: 'Un helpdesk cu AI răspunde singur la întrebările obișnuite și îi lasă unui om restul. În Fineguide, asistentul răspunde în chat din baza ta de cunoștințe, workflow-urile sortează și direcționează emailurile primite, iar asistentul predă un chat cu tot istoricul când clientul o cere sau când o regulă o spune.',
+            a: 'Un helpdesk cu AI răspunde singur la întrebările obișnuite și îi lasă unui om restul. În Fineguide, asistentul răspunde în chat din baza dumneavoastră de cunoștințe, workflow-urile sortează și direcționează emailurile primite, iar asistentul predă un chat cu tot istoricul când clientul o cere sau când o regulă o spune.',
           },
           {
             q: 'Cum funcționează preluarea conversației de către un operator?',
-            a: 'Când clientul cere un om sau apare o situație descrisă de tine, asistentul nu mai răspunde, iar conversația așteaptă echipa în coadă. Dacă nimeni nu scrie în ea 20 de minute, asistentul răspunde din nou, dacă nu alegi altfel.',
+            a: 'Când clientul cere un om sau apare o situație descrisă de dumneavoastră, asistentul nu mai răspunde, iar conversația așteaptă echipa în coadă. Dacă nimeni nu scrie în ea 20 de minute, asistentul răspunde din nou, dacă nu alegeți altfel.',
           },
           {
             q: 'Cum funcționează sistemul de tichete?',
-            a: 'Vizitatorul apasă butonul de cerere de suport din chat, își lasă numele și emailul și descrie problema. Cererea deschide o conversație în Inbox, legată de un contact din CRM, și adaugă pe tablă o sarcină de tip Tichet; răspunzi pe email, direct din conversație.',
+            a: 'Vizitatorul apasă butonul de cerere de suport din chat, își lasă numele și emailul și descrie problema. Cererea deschide o conversație în Inbox, legată de un contact din CRM, și adaugă pe tablă o sarcină de tip Tichet; răspundeți pe email, direct din conversație.',
           },
           {
             q: 'Există integrare cu Zendesk și Help Scout?',
-            a: 'Da. Conectezi Zendesk cu adresa contului, utilizatorul și cheia API și alegi un grup, sau conectezi o aplicație Help Scout și alegi o căsuță. Apoi fiecare cerere de suport devine și tichet Zendesk sau conversație Help Scout.',
+            a: 'Da. Conectați Zendesk cu adresa contului, utilizatorul și cheia API și alegeți un grup, sau conectați o aplicație Help Scout și alegeți o căsuță. Apoi fiecare cerere de suport devine și tichet Zendesk sau conversație Help Scout.',
           },
           {
             q: 'Poate AI-ul să răspundă la emailurile clienților?',
@@ -366,13 +366,13 @@ const solution: Solution = {
           },
           {
             q: 'Există un plan gratuit de helpdesk?',
-            a: 'Poți începe pe planul gratuit, cu 200 de credite și fără card, cu asistentul AI, preluarea de către operator și inboxul comun. Tichetele, Zendesk și Help Scout vin cu planurile plătite, de la planul Starter.',
+            a: 'Puteți începe pe planul gratuit, cu 200 de credite și fără card, cu asistentul AI, preluarea de către operator și inboxul comun. Tichetele, Zendesk și Help Scout vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       closing: {
-        heading: 'Vezi-ți helpdesk-ul la lucru.',
-        body: 'Conectează un canal și o căsuță, pune-i asistentului o întrebare, apoi cere-i un om. Sau programează un demo de 30 de minute și vezi coada, tichetele și Inboxul pe suportul tău.',
+        heading: 'Vedeți helpdesk-ul la lucru.',
+        body: 'Conectați un canal și o căsuță, puneți-i asistentului o întrebare, apoi cereți-i un om. Sau programați un demo de 30 de minute și vedeți coada, tichetele și Inboxul pe suportul dumneavoastră.',
       },
     },
 

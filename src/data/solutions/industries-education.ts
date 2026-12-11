@@ -215,7 +215,7 @@ const solution: Solution = {
       definition: {
         heading: 'Ce este un CRM pentru școli și cursuri?',
         body:
-          'Un CRM pentru școli și cursuri este sistemul în care echipa de admitere ține fiecare cerere, candidat și revenire până la înscriere. Fineguide unește acest CRM cu un asistent AI care răspunde viitorilor cursanți și părinților în chatul de pe site, pe WhatsApp, Telegram, Instagram și Messenger, din paginile și documentele tale despre cursuri, salvează pe contactul lor cursul, nivelul și data de început pe care le menționează și predă conversația echipei când e nevoie de un om. Comentariile de sub reclamele cursurilor primesc și ele răspuns, iar campaniile de apeluri îi contactează pe cei care au întrebat înainte de următoarea grupă.',
+          'Un CRM pentru școli și cursuri este sistemul în care echipa de admitere ține fiecare cerere, candidat și revenire până la înscriere. Fineguide unește acest CRM cu un asistent AI care răspunde viitorilor cursanți și părinților în chatul de pe site, pe WhatsApp, Telegram, Instagram și Messenger, din paginile și documentele dumneavoastră despre cursuri, salvează pe contactul lor cursul, nivelul și data de început pe care le menționează și predă conversația echipei când e nevoie de un om. Comentariile de sub reclamele cursurilor primesc și ele răspuns, iar campaniile de apeluri îi contactează pe cei care au întrebat înainte de următoarea grupă.',
       },
       capabilities: {
         eyebrow: 'Cum îl folosesc școlile',
@@ -228,23 +228,23 @@ const solution: Solution = {
           },
           {
             term: 'Reclamele cursurilor primesc răspuns, cererile ajung în CRM',
-            desc: 'Conectezi pagina de Facebook, iar asistentul răspunde în Messenger și la comentariile de sub reclamele cursurilor, salvează pe contact cursul și data de început despre care întreabă persoana, iar un workflow poate deschide o oportunitate pentru admitere.',
+            desc: 'Conectați pagina de Facebook, iar asistentul răspunde în Messenger și la comentariile de sub reclamele cursurilor, salvează pe contact cursul și data de început despre care întreabă persoana, iar un workflow poate deschide o oportunitate pentru admitere.',
           },
           {
-            term: 'Admitere pe etapele tale',
-            desc: 'Muți candidații pe o tablă cu etapele tale, de exemplu Cerere nouă, Test de nivel, Ofertă trimisă și Înscris, și adaugi sarcini pentru teste și reveniri. Sarcinile cu termen se sincronizează în ambele sensuri cu Google Calendar.',
+            term: 'Admitere pe etapele dumneavoastră',
+            desc: 'Mutați candidații pe o tablă cu propriile etape, de exemplu Cerere nouă, Test de nivel, Ofertă trimisă și Înscris, și adăugați sarcini pentru teste și reveniri. Sarcinile cu termen se sincronizează în ambele sensuri cu Google Calendar.',
           },
           {
             term: 'Apeluri înainte de următoarea grupă',
-            desc: 'Într-o campanie de prospectare, un agent vocal AI îi sună pe cei care au întrebat anterior sau pe cursanții care termină un nivel, în orele permise de tine. O campanie de sondaj întreabă cum a fost cursul și dă răspunsurile într-un raport CSV sau PDF.',
+            desc: 'Într-o campanie de prospectare, un agent vocal AI îi sună pe cei care au întrebat anterior sau pe cursanții care termină un nivel, în orele permise de dumneavoastră. O campanie de sondaj întreabă cum a fost cursul și dă răspunsurile într-un raport CSV sau PDF.',
           },
           {
-            term: 'Răspunsuri doar din materialele tale',
-            desc: 'Paginile cursurilor, orarul, taxele și catalogul ca PDF sau tabel, plus răspunsuri exacte despre rambursări și certificate. Setezi asistentul să răspundă doar din acestea, iar la alte întrebări dă răspunsul scris de tine.',
+            term: 'Răspunsuri doar din materialele dumneavoastră',
+            desc: 'Paginile cursurilor, orarul, taxele și catalogul ca PDF sau tabel, plus răspunsuri exacte despre rambursări și certificate. Setați asistentul să răspundă doar din acestea, iar la alte întrebări dă răspunsul scris de dumneavoastră.',
           },
           {
             term: 'Predare pentru decizii',
-            desc: 'Burse, reclamații sau o firmă care vrea să instruiască o echipă întreagă: le descrii cu vorbele tale, iar conversația ajunge la admitere în Mesaje, cu un rezumat și faptele principale, în timp ce asistentul nu mai răspunde.',
+            desc: 'Burse, reclamații sau o firmă care vrea să instruiască o echipă întreagă: le descrieți cu propriile cuvinte, iar conversația ajunge la admitere în Mesaje, cu un rezumat și faptele principale, în timp ce asistentul nu mai răspunde.',
           },
           {
             term: 'Și telefonul, și emailul',
@@ -253,15 +253,15 @@ const solution: Solution = {
         ],
       },
       steps: {
-        eyebrow: 'Cum începi',
+        eyebrow: 'Cum începeți',
         heading: 'De la paginile cursurilor la un proces complet de admitere.',
-        body: 'Începi cu canalul din care vin cele mai multe cereri, apoi le adaugi pe celelalte.',
+        body: 'Începeți cu canalul din care vin cele mai multe cereri, apoi le adăugați pe celelalte.',
         items: [
-          'Îi dai asistentului paginile cursurilor, orarul și taxele, plus răspunsuri exacte despre rambursări și certificate.',
-          'Adaugi câmpurile de care are nevoie o cerere, cum ar fi cursul, nivelul, formatul și data de început, și activezi colectarea de lead-uri.',
-          'Conectezi chatul de pe site, WhatsApp, Instagram, Messenger și Telegram, plus pagina de Facebook pentru comentarii.',
-          'Creezi o tablă cu etapele de admitere și alegi când conversația trece la un om.',
-          'Înainte de fiecare grupă nouă, îi suni pe cei care au întrebat cu o campanie de prospectare.',
+          'Îi dați asistentului paginile cursurilor, orarul și taxele, plus răspunsuri exacte despre rambursări și certificate.',
+          'Adăugați câmpurile de care are nevoie o cerere, cum ar fi cursul, nivelul, formatul și data de început, și activați colectarea de lead-uri.',
+          'Conectați chatul de pe site, WhatsApp, Instagram, Messenger și Telegram, plus pagina de Facebook pentru comentarii.',
+          'Creați o tablă cu etapele de admitere și alegeți când conversația trece la un om.',
+          'Înainte de fiecare grupă nouă, îi sunați pe cei care au întrebat cu o campanie de prospectare.',
         ],
       },
       facts: {
@@ -270,7 +270,7 @@ const solution: Solution = {
         items: [
           {
             term: 'Canale',
-            desc: 'Chatul de pe site, WhatsApp, Telegram, Instagram, Facebook Messenger și comentariile de pe pagină, emailul în Inbox-ul comun și numărul tău de telefon prin SIP.',
+            desc: 'Chatul de pe site, WhatsApp, Telegram, Instagram, Facebook Messenger și comentariile de pe pagină, emailul în Inbox-ul comun și numărul dumneavoastră de telefon prin SIP.',
           },
           {
             term: 'Câmpurile cererii',
@@ -286,22 +286,22 @@ const solution: Solution = {
           },
           {
             term: 'CRM',
-            desc: 'Contacte, oportunități pe table cu etapele tale, sarcini sincronizate în ambele sensuri cu Google Calendar, import din CSV sau Excel și export CSV.',
+            desc: 'Contacte, oportunități pe table cu etapele dumneavoastră, sarcini sincronizate în ambele sensuri cu Google Calendar, import din CSV sau Excel și export CSV.',
           },
           {
             term: 'Planuri',
-            desc: 'Începi pe planul gratuit, cu 200 de credite și fără card. Colectarea de lead-uri și fluxurile vin cu planurile plătite, de la planul Starter.',
+            desc: 'Începeți pe planul gratuit, cu 200 de credite și fără card. Colectarea de lead-uri și fluxurile vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       related: {
-        eyebrow: 'Vezi și',
+        eyebrow: 'Vedeți și',
         heading: 'Modulele din spatele admiterii',
         links: [
           {
             path: '/crm',
             label: 'CRM',
-            desc: 'Contacte, oportunități pe etapele tale, sarcini și sincronizare cu calendarul.',
+            desc: 'Contacte, oportunități pe etapele dumneavoastră, sarcini și sincronizare cu calendarul.',
           },
           {
             path: '/ai-assistants',
@@ -338,29 +338,29 @@ const solution: Solution = {
           },
           {
             q: 'Cum aduc cererile de pe Instagram și WhatsApp în CRM?',
-            a: 'Conectezi ambele canale la un asistent și activezi colectarea de lead-uri. Când persoana lasă un email sau un telefon, detaliile pe care le-a dat, cum ar fi cursul și nivelul, se salvează pe contactul ei, împreună cu conversația.',
+            a: 'Conectați ambele canale la un asistent și activați colectarea de lead-uri. Când persoana lasă un email sau un telefon, detaliile pe care le-a dat, cum ar fi cursul și nivelul, se salvează pe contactul ei, împreună cu conversația.',
           },
           {
             q: 'Cei care ne scriu dintr-o reclamă Facebook ajung în CRM?',
-            a: 'Da. Oricine îi scrie paginii tale în Messenger sau comentează sub o reclamă devine contact, cu cursul, nivelul și data de început colectate de asistent, iar un workflow poate crea o oportunitate sau o sarcină de apel pentru admitere.',
+            a: 'Da. Oricine îi scrie paginii dumneavoastră în Messenger sau comentează sub o reclamă devine contact, cu cursul, nivelul și data de început colectate de asistent, iar un workflow poate crea o oportunitate sau o sarcină de apel pentru admitere.',
           },
           {
             q: 'Va da chatbotul date sau taxe greșite?',
-            a: 'Îl setezi să răspundă doar din ce a învățat, iar el răspunde din orarul și paginile cu taxe pe care i le-ai dat. Pe planurile plătite citește din nou site-ul în fundal, așa că datele schimbate ajung singure la el.',
+            a: 'Îl setați să răspundă doar din ce a învățat, iar el răspunde din orarul și paginile cu taxe pe care i le-ați dat. Pe planurile plătite citește din nou site-ul în fundal, așa că datele schimbate ajung singure la el.',
           },
           {
             q: 'Poate un AI să-i sune pe cursanți înainte de o grupă nouă?',
-            a: 'Da. Într-o campanie de prospectare, un agent vocal AI sună o listă din CSV, contacte CRM sau etichete, în orele setate de tine, și notează rezultatul pentru fiecare persoană.',
+            a: 'Da. Într-o campanie de prospectare, un agent vocal AI sună o listă din CSV, contacte CRM sau etichete, în orele setate de dumneavoastră, și notează rezultatul pentru fiecare persoană.',
           },
           {
             q: 'Există un plan gratuit?',
-            a: 'Da. Începi pe planul gratuit, cu 200 de credite și fără card. Colectarea de lead-uri și fluxurile vin cu planurile plătite, de la planul Starter.',
+            a: 'Da. Începeți pe planul gratuit, cu 200 de credite și fără card. Colectarea de lead-uri și fluxurile vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       closing: {
-        heading: 'Fii gata înainte de următoarea grupă.',
-        body: 'Dă-i unui asistent paginile cursurilor, conectează canalul din care vin cele mai multe cereri și întreabă-l ce întreabă candidații. Sau programează un demo de 30 de minute și vezi admiterea în CRM pe cursurile tale.',
+        heading: 'Fiți gata înainte de următoarea grupă.',
+        body: 'Dați-i unui asistent paginile cursurilor, conectați canalul din care vin cele mai multe cereri și întrebați-l ce întreabă candidații. Sau programați un demo de 30 de minute și vedeți admiterea în CRM pe cursurile dumneavoastră.',
       },
     },
 

@@ -201,21 +201,21 @@ const solution: Solution = {
 
     ro: {
       meta: {
-        title: 'Bază de cunoștințe AI pentru chatbotul tău | Fineguide',
+        title: 'Bază de cunoștințe AI pentru chatbotul dumneavoastră | Fineguide',
         description:
           'Chatbot antrenat pe documente, PDF-uri, site și întrebări frecvente: o bază de cunoștințe AI din care asistentul răspunde clienților în chat, în aplicațiile de mesagerie și la telefon.',
       },
       hero: {
         eyebrow: 'Bază de cunoștințe AI',
-        title: 'Ce știe firma ta,',
+        title: 'Ce știe firma dumneavoastră,',
         titleAccent: ' în fiecare răspuns.',
         subtitle:
-          'Antrenează un chatbot pe site-ul tău, pe documente, PDF-uri și întrebări frecvente. Răspunde clienților din ce i-ai dat, în chat, în aplicațiile de mesagerie și la telefon, și poate rămâne strict în aceste limite.',
+          'Antrenați un chatbot pe site-ul dumneavoastră, pe documente, PDF-uri și întrebări frecvente. Răspunde clienților din ce i-ați dat, în chat, în aplicațiile de mesagerie și la telefon, și poate rămâne strict în aceste limite.',
       },
       definition: {
         heading: 'Ce este o bază de cunoștințe AI?',
         body:
-          'O bază de cunoștințe AI este ansamblul de pagini web, documente și răspunsuri pregătite în care un asistent AI caută înainte să răspundă, astfel încât răspunsurile vin din datele firmei tale, nu din presupuneri. Baza de cunoștințe Fineguide permite unui asistent să învețe din site-uri întregi, din fișiere încărcate (PDF, Word, Excel, CSV, text, HTML, Markdown și JSON) și din propriile tale întrebări și răspunsuri, ține conținutul site-urilor sincronizat pe planurile plătite și poate fi limitată ca asistentul să răspundă doar din ce a învățat. Aceleași cunoștințe răspund clienților în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack și la telefon, iar o platformă poate oferi fiecărui utilizator al ei o bază de cunoștințe separată, cu un singur asistent.',
+          'O bază de cunoștințe AI este ansamblul de pagini web, documente și răspunsuri pregătite în care un asistent AI caută înainte să răspundă, astfel încât răspunsurile vin din datele firmei dumneavoastră, nu din presupuneri. Baza de cunoștințe Fineguide permite unui asistent să învețe din site-uri întregi, din fișiere încărcate (PDF, Word, Excel, CSV, text, HTML, Markdown și JSON) și din propriile dumneavoastră întrebări și răspunsuri, ține conținutul site-urilor sincronizat pe planurile plătite și poate fi limitată ca asistentul să răspundă doar din ce a învățat. Aceleași cunoștințe răspund clienților în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack și la telefon, iar o platformă poate oferi fiecărui utilizator al ei o bază de cunoștințe separată, cu un singur asistent.',
       },
       capabilities: {
         eyebrow: 'Ce face',
@@ -225,31 +225,31 @@ const solution: Solution = {
         items: [
           {
             term: 'Site-uri întregi',
-            desc: 'Adaugi una sau mai multe adrese, iar asistentul citește fiecare pagină de sub ele. Fiecare pagină se deschide într-un browser real, așa că se citește și conținutul încărcat prin JavaScript.',
+            desc: 'Adăugați una sau mai multe adrese, iar asistentul citește fiecare pagină de sub ele. Fiecare pagină se deschide într-un browser real, așa că se citește și conținutul încărcat prin JavaScript.',
           },
           {
             term: 'Documente și PDF-uri',
-            desc: 'Încarci liste de prețuri, politici, manuale și cataloage în format PDF, Word, Excel, CSV, text, HTML, Markdown sau JSON. Cauți fișierele după nume, vezi care sunt gata, le previzualizezi sau le descarci și oprești unul fără să-l ștergi.',
+            desc: 'Încărcați liste de prețuri, politici, manuale și cataloage în format PDF, Word, Excel, CSV, text, HTML, Markdown sau JSON. Căutați fișierele după nume, vedeți care sunt gata, le previzualizați sau le descărcați și opriți unul fără să-l ștergeți.',
           },
           {
             term: 'Întrebări și răspunsuri',
-            desc: 'Scrii răspunsul exact pentru întrebările pe care clienții le pun cel mai des. Asistentul îl dă atunci când cineva întreabă același lucru cu propriile cuvinte.',
+            desc: 'Scrieți răspunsul exact pentru întrebările pe care clienții le pun cel mai des. Asistentul îl dă atunci când cineva întreabă același lucru cu propriile cuvinte.',
           },
           {
             term: 'Sincronizare automată',
-            desc: 'Pe planurile plătite, asistentul recitește paginile în fundal: mai des pe cele care se schimbă mult, mai rar pe cele care rămân la fel, și reprocesează doar paginile modificate. Pe orice plan poți reciti un site sau un fișier cu un singur clic.',
+            desc: 'Pe planurile plătite, asistentul recitește paginile în fundal: mai des pe cele care se schimbă mult, mai rar pe cele care rămân la fel, și reprocesează doar paginile modificate. Pe orice plan puteți reciti un site sau un fișier cu un singur clic.',
           },
           {
             term: 'Doar ce a învățat',
-            desc: 'Alegi dacă asistentul răspunde și la întrebări generale sau rămâne în limitele bazei de cunoștințe. În modul strict, la celelalte întrebări dă un răspuns scris de tine, de exemplu o trimitere către echipă.',
+            desc: 'Alegeți dacă asistentul răspunde și la întrebări generale sau rămâne în limitele bazei de cunoștințe. În modul strict, la celelalte întrebări dă un răspuns scris de dumneavoastră, de exemplu o trimitere către echipă.',
           },
           {
             term: 'Căutare pe web când nu găsește răspunsul',
-            desc: 'Activezi căutarea pe web, iar asistentul caută online doar când nimic din ce a învățat nu răspunde la întrebare. O poți limita la site-urile alese sau poți exclude anumite site-uri.',
+            desc: 'Activați căutarea pe web, iar asistentul caută online doar când nimic din ce a învățat nu răspunde la întrebare. O puteți limita la site-urile alese sau puteți exclude anumite site-uri.',
           },
           {
             term: 'O bază de cunoștințe separată pentru fiecare utilizator',
-            desc: 'Gândită pentru platforme: prin REST API creezi un context de învățare pentru fiecare utilizator al tău, cu id-ul pe care îl folosești deja pentru el, și deschizi chatul cu acel id. Asistentul îi răspunde atunci doar din conținutul lui, plus întrebările și răspunsurile comune, așa că un singur asistent îi servește pe toți.',
+            desc: 'Gândită pentru platforme: prin REST API creați un context de învățare pentru fiecare utilizator al dumneavoastră, cu id-ul pe care îl folosiți deja pentru el, și deschideți chatul cu acel id. Asistentul îi răspunde atunci doar din conținutul lui, plus întrebările și răspunsurile comune, așa că un singur asistent îi servește pe toți.',
           },
           {
             term: 'O singură bază, pe toate canalele',
@@ -258,15 +258,15 @@ const solution: Solution = {
         ],
       },
       steps: {
-        eyebrow: 'Cum începi',
-        heading: 'De la site-ul tău la răspunsuri într-o după-amiază.',
-        body: 'Adaugi sursele o singură dată; asistentul le folosește pe fiecare canal pe care îl conectezi.',
+        eyebrow: 'Cum începeți',
+        heading: 'De la site-ul dumneavoastră la răspunsuri într-o după-amiază.',
+        body: 'Adăugați sursele o singură dată; asistentul le folosește pe fiecare canal pe care îl conectați.',
         items: [
-          'Creezi un asistent și introduci adresa site-ului; fiecare pagină de sub ea este citită.',
-          'Încarci documentele care nu sunt pe site, cum ar fi liste de prețuri, politici și manuale.',
-          'Adaugi întrebările pe care clienții le pun cel mai des, fiecare cu răspunsul exact pe care îl vrei.',
-          'Alegi dacă răspunde la orice sau doar din ce a învățat și dacă are voie să caute pe web.',
-          'Instalezi chatul pe site sau conectezi un canal și îl întrebi ce te întreabă clienții.',
+          'Creați un asistent și introduceți adresa site-ului; fiecare pagină de sub ea este citită.',
+          'Încărcați documentele care nu sunt pe site, cum ar fi liste de prețuri, politici și manuale.',
+          'Adăugați întrebările pe care clienții le pun cel mai des, fiecare cu răspunsul exact pe care îl doriți.',
+          'Alegeți dacă răspunde la orice sau doar din ce a învățat și dacă are voie să caute pe web.',
+          'Instalați chatul pe site sau conectați un canal și îl întrebați ce vă întreabă clienții.',
         ],
       },
       facts: {
@@ -287,7 +287,7 @@ const solution: Solution = {
           },
           {
             term: 'Context Packs',
-            desc: 'Fiecare pachet adaugă 5M caractere, aproximativ 1.000 de documente, pe orice plan. Primești o avertizare când spațiul este plin în proporție de 85%.',
+            desc: 'Fiecare pachet adaugă 5M caractere, aproximativ 1.000 de documente, pe orice plan. Primiți o avertizare când spațiul este plin în proporție de 85%.',
           },
           {
             term: 'Canale',
@@ -295,12 +295,12 @@ const solution: Solution = {
           },
           {
             term: 'API',
-            desc: 'Creezi, actualizezi, încarci fișiere (până la 50 MB fiecare), recitești și ștergi contexte de învățare cu o cheie API. Id-ul contextului unui utilizator se transmite în linkul chatului, în setările widgetului sau printr-un mesaj către fereastra de chat.',
+            desc: 'Creați, actualizați, încărcați fișiere (până la 50 MB fiecare), recitiți și ștergeți contexte de învățare cu o cheie API. Id-ul contextului unui utilizator se transmite în linkul chatului, în setările widgetului sau printr-un mesaj către fereastra de chat.',
           },
         ],
       },
       related: {
-        eyebrow: 'Vezi și',
+        eyebrow: 'Vedeți și',
         heading: 'Unde lucrează baza de cunoștințe',
         links: [
           {
@@ -320,8 +320,8 @@ const solution: Solution = {
           },
           {
             path: '/blog/how-to-add-knowledge-to-your-ai-assistant-answer-real-business-questions/',
-            label: 'Ghid: cum adaugi cunoștințe asistentului',
-            desc: 'Ce pagini și documente adaugi întâi și cum setezi răspunsul pentru întrebările din afara lor (în engleză).',
+            label: 'Ghid: cum adăugați cunoștințe asistentului',
+            desc: 'Ce pagini și documente adăugați întâi și cum setați răspunsul pentru întrebările din afara lor (în engleză).',
           },
         ],
       },
@@ -330,37 +330,37 @@ const solution: Solution = {
         items: [
           {
             q: 'Ce este o bază de cunoștințe AI?',
-            a: 'O bază de cunoștințe AI este conținutul în care un asistent AI caută înainte să răspundă: paginile tale web, documentele și răspunsurile pregătite. În Fineguide, fiecare asistent are una, iar tu îl poți limita să răspundă doar din ea.',
+            a: 'O bază de cunoștințe AI este conținutul în care un asistent AI caută înainte să răspundă: paginile dumneavoastră web, documentele și răspunsurile pregătite. În Fineguide, fiecare asistent are una și îl puteți limita să răspundă doar din ea.',
           },
           {
             q: 'Cum antrenez un chatbot pe documentele mele?',
-            a: 'Deschizi contextul de învățare al asistentului și încarci fișierele: PDF, Word, Excel, CSV, text, HTML, Markdown sau JSON. Fineguide citește fiecare fișier, îți arată când este gata, iar asistentul începe să răspundă din el.',
+            a: 'Deschideți contextul de învățare al asistentului și încărcați fișierele: PDF, Word, Excel, CSV, text, HTML, Markdown sau JSON. Fineguide citește fiecare fișier, vă arată când este gata, iar asistentul începe să răspundă din el.',
           },
           {
             q: 'Poate un chatbot să învețe de pe site-ul meu și să rămână la zi?',
-            a: 'Da. Adaugi adresa site-ului, iar asistentul citește fiecare pagină de sub ea. Pe planurile plătite, sincronizarea automată recitește paginile în fundal pe măsură ce se schimbă, iar pe orice plan le poți reciti cu un singur clic.',
+            a: 'Da. Adăugați adresa site-ului, iar asistentul citește fiecare pagină de sub ea. Pe planurile plătite, sincronizarea automată recitește paginile în fundal pe măsură ce se schimbă, iar pe orice plan le puteți reciti cu un singur clic.',
           },
           {
             q: 'Ce este un chatbot RAG?',
-            a: 'Un chatbot RAG (retrieval-augmented generation, generare augmentată prin căutare) caută întâi în conținutul tău fragmentele potrivite pentru întrebare, apoi scrie răspunsul pe baza lor. Fiecare asistent Fineguide funcționează așa peste baza lui de cunoștințe, deci răspunsurile se sprijină pe paginile, fișierele și întrebările tale.',
+            a: 'Un chatbot RAG (retrieval-augmented generation, generare augmentată prin căutare) caută întâi în conținutul dumneavoastră fragmentele potrivite pentru întrebare, apoi scrie răspunsul pe baza lor. Fiecare asistent Fineguide funcționează așa peste baza lui de cunoștințe, deci răspunsurile se sprijină pe paginile, fișierele și întrebările dumneavoastră.',
           },
           {
             q: 'Cum opresc un chatbot AI să inventeze răspunsuri?',
-            a: 'Setezi asistentul să răspundă doar din ce a învățat. La întrebările din afara bazei de cunoștințe dă atunci un răspuns fix, scris de tine, de exemplu propunerea de a transmite întrebarea echipei.',
+            a: 'Setați asistentul să răspundă doar din ce a învățat. La întrebările din afara bazei de cunoștințe dă atunci un răspuns fix, scris de dumneavoastră, de exemplu propunerea de a transmite întrebarea echipei.',
           },
           {
             q: 'Poate un singur chatbot să aibă o bază de cunoștințe separată pentru fiecare client?',
-            a: 'Da. Prin REST API creezi un context de învățare pentru fiecare utilizator, cu id-ul tău pentru el, apoi deschizi chatul cu acel id. Asistentul îi răspunde fiecăruia doar din conținutul lui, plus întrebările și răspunsurile comune.',
+            a: 'Da. Prin REST API creați un context de învățare pentru fiecare utilizator, cu id-ul dumneavoastră pentru el, apoi deschideți chatul cu acel id. Asistentul îi răspunde fiecăruia doar din conținutul lui, plus întrebările și răspunsurile comune.',
           },
           {
             q: 'Cum îmi fac un ChatGPT personalizat pentru firmă?',
-            a: 'Creezi un asistent Fineguide, adaugi site-ul, documentele și întrebările frecvente și îi setezi personalitatea și regulile. Apoi răspunde clienților din conținutul tău pe site, în aplicațiile de mesagerie și la telefon, fără cod.',
+            a: 'Creați un asistent Fineguide, adăugați site-ul, documentele și întrebările frecvente și îi setați personalitatea și regulile. Apoi răspunde clienților din conținutul dumneavoastră pe site, în aplicațiile de mesagerie și la telefon, fără cod.',
           },
         ],
       },
       closing: {
-        heading: 'Dă-i asistentului ceva de știut.',
-        body: 'Începe pe planul gratuit: adaugă site-ul și câteva documente, apoi întreabă asistentul ce te întreabă clienții. Sau programează un demo de 30 de minute și vezi-l răspunzând din conținutul tău.',
+        heading: 'Dați-i asistentului ceva de știut.',
+        body: 'Începeți pe planul gratuit: adăugați site-ul și câteva documente, apoi întrebați asistentul ce vă întreabă clienții. Sau programați un demo de 30 de minute și vedeți-l răspunzând din conținutul dumneavoastră.',
       },
     },
 

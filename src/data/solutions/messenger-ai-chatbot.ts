@@ -197,33 +197,33 @@ const solution: Solution = {
       meta: {
         title: 'Chatbot Messenger, bot pentru pagina de Facebook | Fineguide',
         description:
-          'Chatbot Messenger cu AI, un bot pentru pagina de Facebook: răspunde la mesaje și comentarii din baza ta de cunoștințe și salvează în CRM pe oricine scrie.',
+          'Chatbot Messenger cu AI, un bot pentru pagina de Facebook: răspunde la mesaje și comentarii din baza dumneavoastră de cunoștințe și salvează în CRM pe oricine scrie.',
       },
       hero: {
         eyebrow: 'Chatbot Messenger',
-        title: 'Pagina ta de Facebook răspunde,',
+        title: 'Pagina dumneavoastră de Facebook răspunde,',
         titleAccent: ' iar fiecare lead ajunge în CRM.',
         subtitle:
-          'Conectezi o singură dată pagina de Facebook. Asistentul AI răspunde în Messenger și, dacă vrei, la comentariile de sub postări, iar fiecare persoană care scrie devine contact în CRM.',
+          'Conectați o singură dată pagina de Facebook. Asistentul AI răspunde în Messenger și, dacă doriți, la comentariile de sub postări, iar fiecare persoană care scrie devine contact în CRM.',
       },
       definition: {
         heading: 'Ce este un chatbot Messenger?',
         body:
-          'Un chatbot Messenger este un program care răspunde la mesajele trimise unei pagini de Facebook, fără ca cineva să scrie fiecare răspuns. Asistentul Fineguide pentru Messenger conectează pagina prin autentificarea Facebook, răspunde la conversațiile din Messenger și, când activezi opțiunea, la comentariile de sub postări, din paginile, documentele și întrebările frecvente pe care i le-ai dat. Fiecare persoană care scrie devine contact în CRM, iar detaliile colectate de asistent în chat se salvează pe el.',
+          'Un chatbot Messenger este un program care răspunde la mesajele trimise unei pagini de Facebook, fără ca cineva să scrie fiecare răspuns. Asistentul Fineguide pentru Messenger conectează pagina prin autentificarea Facebook, răspunde la conversațiile din Messenger și, când activați opțiunea, la comentariile de sub postări, din paginile, documentele și întrebările frecvente pe care i le-ați dat. Fiecare persoană care scrie devine contact în CRM, iar detaliile colectate de asistent în chat se salvează pe el.',
       },
       capabilities: {
         eyebrow: 'Ce face',
         heading: 'Mesaje și comentarii dintr-o singură conexiune.',
         body:
-          'O singură conexiune Facebook acoperă cele două căi prin care oamenii ajung la pagina ta. Conversațiile merg în inboxul echipei, persoanele și lead-urile în CRM.',
+          'O singură conexiune Facebook acoperă cele două căi prin care oamenii ajung la pagina dumneavoastră. Conversațiile merg în inboxul echipei, persoanele și lead-urile în CRM.',
         items: [
           {
             term: 'Conversații în Messenger',
-            desc: 'Cu răspunsurile din Messenger pornite, asistentul răspunde oricui scrie paginii tale, din baza de cunoștințe. Fotografiile, mesajele vocale, clipurile video, fișierele și linkurile rămân în conversație, iar un „like” se păstrează ca atare, fără răspuns.',
+            desc: 'Cu răspunsurile din Messenger pornite, asistentul răspunde oricui scrie paginii dumneavoastră, din baza de cunoștințe. Fotografiile, mesajele vocale, clipurile video, fișierele și linkurile rămân în conversație, iar un „like” se păstrează ca atare, fără răspuns.',
           },
           {
             term: 'Răspunsuri la comentariile paginii',
-            desc: 'Pornești răspunsurile la comentarii și asistentul răspunde sub postări, în firul comentariului. Întrebările de continuare din același fir rămân într-o singură conversație, iar comentariile publicate de pagina ta nu primesc răspuns.',
+            desc: 'Porniți răspunsurile la comentarii și asistentul răspunde sub postări, în firul comentariului. Întrebările de continuare din același fir rămân într-o singură conversație, iar comentariile publicate de pagina dumneavoastră nu primesc răspuns.',
           },
           {
             term: 'Răspuns în privat, cu like',
@@ -235,28 +235,28 @@ const solution: Solution = {
           },
           {
             term: 'Echipa în Mesaje sau în Business Suite',
-            desc: 'Când clientul cere un om, chatul așteaptă în Mesaje, cu insigna Facebook, iar răspunsul tău ajunge înapoi în Messenger. Dacă un coleg răspunde din inboxul paginii sau din Meta Business Suite, asistentul se retrage; o reacție ✅ din partea paginii îi dă chatul înapoi.',
+            desc: 'Când clientul cere un om, chatul așteaptă în Mesaje, cu insigna Facebook, iar răspunsul dumneavoastră ajunge înapoi în Messenger. Dacă un coleg răspunde din inboxul paginii sau din Meta Business Suite, asistentul se retrage; o reacție ✅ din partea paginii îi dă chatul înapoi.',
           },
           {
             term: 'Contacte și lead-uri',
-            desc: 'Fiecare persoană care scrie devine contact în CRM, cu numele de pe Facebook, și este recunoscută data viitoare. Cu colectarea de lead-uri activă, asistentul cere în chat un telefon sau un email și salvează un lead cu câmpurile alese de tine.',
+            desc: 'Fiecare persoană care scrie devine contact în CRM, cu numele de pe Facebook, și este recunoscută data viitoare. Cu colectarea de lead-uri activă, asistentul cere în chat un telefon sau un email și salvează un lead cu câmpurile alese de dumneavoastră.',
           },
           {
             term: 'Webhookuri și fluxuri de lucru',
-            desc: 'Sistemele tale sau n8n pot primi prin webhook fiecare mesaj, fiecare sesiune deschisă sau închisă și fiecare actualizare a informațiilor colectate. Fluxurile de lucru pot fi limitate la chaturile de pe Facebook, separat de Instagram.',
+            desc: 'Sistemele dumneavoastră sau n8n pot primi prin webhook fiecare mesaj, fiecare sesiune deschisă sau închisă și fiecare actualizare a informațiilor colectate. Fluxurile de lucru pot fi limitate la chaturile de pe Facebook, separat de Instagram.',
           },
         ],
       },
       steps: {
-        eyebrow: 'Cum începi',
-        heading: 'De la pagina ta la un asistent care lucrează.',
-        body: 'Te autentifici cu Facebook și alegi pagina; restul configurării Meta îl face Fineguide.',
+        eyebrow: 'Cum începeți',
+        heading: 'De la pagina dumneavoastră la un asistent care lucrează.',
+        body: 'Vă autentificați cu Facebook și alegeți pagina; restul configurării Meta îl face Fineguide.',
         items: [
-          'Creează un asistent și dă-i site-ul, documentele și întrebările frecvente.',
-          'În secțiunea Connect Apps a asistentului, apasă Connect Facebook, autentifică-te și alege pagina.',
-          'Lasă Messenger pornit și activează răspunsurile la comentarii când ești mulțumit de răspunsuri.',
-          'Adaugă un workflow care creează o oportunitate sau o sarcină de apel după ce asistentul a colectat datele unei persoane.',
-          'Alege când trec chaturile la echipă și activează colectarea de lead-uri pentru cei care scriu în Messenger.',
+          'Creați un asistent și dați-i site-ul, documentele și întrebările frecvente.',
+          'În secțiunea Connect Apps a asistentului, apăsați Connect Facebook, autentificați-vă și alegeți pagina.',
+          'Lăsați Messenger pornit și activați răspunsurile la comentarii când sunteți mulțumit de răspunsuri.',
+          'Adăugați un workflow care creează o oportunitate sau o sarcină de apel după ce asistentul a colectat datele unei persoane.',
+          'Alegeți când trec chaturile la echipă și activați colectarea de lead-uri pentru cei care scriu în Messenger.',
         ],
       },
       facts: {
@@ -269,7 +269,7 @@ const solution: Solution = {
           },
           {
             term: 'Două puncte de contact',
-            desc: 'Conversațiile din Messenger (pornite implicit) și comentariile de sub postări (oprite până le activezi).',
+            desc: 'Conversațiile din Messenger (pornite implicit) și comentariile de sub postări (oprite până le activați).',
           },
           {
             term: 'Datele lead-urilor',
@@ -281,7 +281,7 @@ const solution: Solution = {
           },
           {
             term: 'Planuri',
-            desc: 'Începi pe planul gratuit, cu 200 de credite; un răspuns AI costă 1 credit. Colectarea de lead-uri și fluxurile de lucru vin cu planurile plătite, de la planul Starter.',
+            desc: 'Începeți pe planul gratuit, cu 200 de credite; un răspuns AI costă 1 credit. Colectarea de lead-uri și fluxurile de lucru vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
@@ -302,7 +302,7 @@ const solution: Solution = {
           {
             path: '/crm',
             label: 'CRM',
-            desc: 'Contacte și oportunități pentru fiecare persoană care scrie paginii tale.',
+            desc: 'Contacte și oportunități pentru fiecare persoană care scrie paginii dumneavoastră.',
           },
           {
             path: '/automations',
@@ -326,33 +326,33 @@ const solution: Solution = {
         items: [
           {
             q: 'Cum pun un bot pe pagina de Facebook?',
-            a: 'Creezi un asistent în Fineguide, deschizi Connect Apps, apeși Connect Facebook și alegi pagina. Asistentul răspunde apoi în Messenger din cunoștințele pe care i le-ai dat.',
+            a: 'Creați un asistent în Fineguide, deschideți Connect Apps, apăsați Connect Facebook și alegeți pagina. Asistentul răspunde apoi în Messenger din cunoștințele pe care i le-ați dat.',
           },
           {
             q: 'Poate un bot de Messenger să răspundă la comentariile de pe Facebook?',
-            a: 'Da. Pornești răspunsurile la comentarii și asistentul răspunde în firul comentariului. Echipa Fineguide îl poate seta și să răspundă în privat, cu un like și un răspuns scurt sub comentariu.',
+            a: 'Da. Porniți răspunsurile la comentarii și asistentul răspunde în firul comentariului. Echipa Fineguide îl poate seta și să răspundă în privat, cu un like și un răspuns scurt sub comentariu.',
           },
           {
             q: 'Cum ajung lead-urile din Messenger în CRM?',
-            a: 'Activezi colectarea de lead-uri: asistentul cere în chat un telefon sau un email și salvează lead-ul pe contactul persoanei. Apoi un workflow poate crea o oportunitate sau o sarcină de apel pentru echipa ta.',
+            a: 'Activați colectarea de lead-uri: asistentul cere în chat un telefon sau un email și salvează lead-ul pe contactul persoanei. Apoi un workflow poate crea o oportunitate sau o sarcină de apel pentru echipa dumneavoastră.',
           },
           {
             q: 'Echipa mea mai poate răspunde din Meta Business Suite?',
-            a: 'Da. Un răspuns din inboxul paginii sau din Business Suite ajunge la client ca de obicei, rămâne în conversație, iar asistentul nu mai răspunde în acel chat. Pui o reacție ✅ la un mesaj ca să-i dai chatul înapoi asistentului.',
+            a: 'Da. Un răspuns din inboxul paginii sau din Business Suite ajunge la client ca de obicei, rămâne în conversație, iar asistentul nu mai răspunde în acel chat. Puneți o reacție ✅ la un mesaj ca să-i dați chatul înapoi asistentului.',
           },
           {
             q: 'Ce se întâmplă când clientul cere un om?',
-            a: 'Asistentul nu mai răspunde, iar chatul așteaptă echipa în Mesaje. Colegul tău răspunde din Fineguide, iar mesajul ajunge la client în Messenger.',
+            a: 'Asistentul nu mai răspunde, iar chatul așteaptă echipa în Mesaje. Colegul dumneavoastră răspunde din Fineguide, iar mesajul ajunge la client în Messenger.',
           },
           {
             q: 'Există un chatbot Messenger gratuit?',
-            a: 'Poți începe pe planul gratuit, cu 200 de credite și fără card, iar un răspuns AI costă 1 credit. Colectarea de lead-uri și fluxurile de lucru vin cu planurile plătite, de la planul Starter.',
+            a: 'Puteți începe pe planul gratuit, cu 200 de credite și fără card, iar un răspuns AI costă 1 credit. Colectarea de lead-uri și fluxurile de lucru vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       closing: {
-        heading: 'Pune pagina de Facebook la treabă.',
-        body: 'Conectează pagina, învață asistentul răspunsurile tale și adu fiecare mesaj, comentariu și lead în același CRM.',
+        heading: 'Puneți pagina de Facebook la treabă.',
+        body: 'Conectați pagina, învățați asistentul răspunsurile dumneavoastră și aduceți fiecare mesaj, comentariu și lead în același CRM.',
       },
     },
     ru: {

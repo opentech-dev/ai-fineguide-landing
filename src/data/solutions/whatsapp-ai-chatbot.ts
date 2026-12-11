@@ -208,33 +208,33 @@ const solution: Solution = {
       meta: {
         title: 'Chatbot WhatsApp AI pentru afaceri, cu CRM | Fineguide',
         description:
-          'Chatbot WhatsApp AI pe WhatsApp Business API oficial: asistentul răspunde din cunoștințele tale, salvează fiecare client în CRM și predă conversația echipei.',
+          'Chatbot WhatsApp AI pe WhatsApp Business API oficial: asistentul răspunde din cunoștințele dumneavoastră, salvează fiecare client în CRM și predă conversația echipei.',
       },
       hero: {
         eyebrow: 'Chatbot WhatsApp AI',
-        title: 'Numărul tău de WhatsApp,',
+        title: 'Numărul dumneavoastră de WhatsApp,',
         titleAccent: ' cu răspunsuri de la AI.',
         subtitle:
-          'Conectezi numărul de WhatsApp Business printr-o autentificare Meta. Asistentul AI răspunde clienților din cunoștințele tale, fiecare conversație ajunge pe un contact din CRM, iar echipa preia discuția în același chat când e nevoie de un om.',
+          'Conectați numărul de WhatsApp Business printr-o autentificare Meta. Asistentul AI răspunde clienților din cunoștințele dumneavoastră, fiecare conversație ajunge pe un contact din CRM, iar echipa preia discuția în același chat când e nevoie de un om.',
       },
       definition: {
         heading: 'Ce este un chatbot WhatsApp AI?',
         body:
-          'Un chatbot WhatsApp AI este un program care răspunde automat clienților pe numărul de WhatsApp al firmei și folosește AI ca să înțeleagă întrebările scrise cu cuvintele clientului, nu doar butoane și meniuri fixe. Fineguide conectează numărul prin WhatsApp Business Platform, platforma oficială Meta (WhatsApp Business API), cu o autentificare Meta și un clic pentru înregistrarea numărului. Asistentul răspunde din paginile site-ului, documentele și întrebările frecvente pe care i le dai, salvează fiecare persoană care scrie ca un contact în CRM, cu numele și numărul de WhatsApp, și predă conversația echipei în Mesaje când e nevoie de un om.',
+          'Un chatbot WhatsApp AI este un program care răspunde automat clienților pe numărul de WhatsApp al firmei și folosește AI ca să înțeleagă întrebările scrise cu cuvintele clientului, nu doar butoane și meniuri fixe. Fineguide conectează numărul prin WhatsApp Business Platform, platforma oficială Meta (WhatsApp Business API), cu o autentificare Meta și un clic pentru înregistrarea numărului. Asistentul răspunde din paginile site-ului, documentele și întrebările frecvente pe care i le dați, salvează fiecare persoană care scrie ca un contact în CRM, cu numele și numărul de WhatsApp, și predă conversația echipei în Mesaje când e nevoie de un om.',
       },
       capabilities: {
         eyebrow: 'Ce face',
         heading: 'Un bot WhatsApp pentru afaceri, cu CRM în spate.',
         body:
-          'Asistentul răspunde, CRM-ul ține minte, iar echipa intervine când contează, pe numărul pe care clienții tăi îl au deja.',
+          'Asistentul răspunde, CRM-ul ține minte, iar echipa intervine când contează, pe numărul pe care clienții dumneavoastră îl au deja.',
         items: [
           {
             term: 'WhatsApp Business API oficial',
-            desc: 'Fineguide se conectează prin WhatsApp Business Platform de la Meta, calea oficială prin care un program trimite și primește mesaje pe WhatsApp. Nu ai un telefon care trebuie ținut online și nici un cod QR de scanat din nou.',
+            desc: 'Fineguide se conectează prin WhatsApp Business Platform de la Meta, calea oficială prin care un program trimite și primește mesaje pe WhatsApp. Nu aveți un telefon care trebuie ținut online și nici un cod QR de scanat din nou.',
           },
           {
-            term: 'Răspunde din cunoștințele tale',
-            desc: 'Asistentul răspunde din paginile, documentele și întrebările frecvente pe care i le dai, pe tonul ales de tine, și îl poți limita doar la ce a învățat. Un răspuns lung ajunge în mai multe mesaje WhatsApp, împărțit la capăt de paragraf.',
+            term: 'Răspunde din cunoștințele dumneavoastră',
+            desc: 'Asistentul răspunde din paginile, documentele și întrebările frecvente pe care i le dați, pe tonul ales de dumneavoastră, și îl puteți limita doar la ce a învățat. Un răspuns lung ajunge în mai multe mesaje WhatsApp, împărțit la capăt de paragraf.',
           },
           {
             term: 'Butoane, liste și descrieri',
@@ -246,11 +246,11 @@ const solution: Solution = {
           },
           {
             term: 'Lead-uri în timpul conversației',
-            desc: 'Cu colectarea de lead-uri pornită, asistentul cere datele pe care le alegi tu, de exemplu numele, emailul, bugetul sau serviciul dorit, și salvează un lead în CRM după ce are câmpurile obligatorii.',
+            desc: 'Cu colectarea de lead-uri pornită, asistentul cere datele pe care le alegeți dumneavoastră, de exemplu numele, emailul, bugetul sau serviciul dorit, și salvează un lead în CRM după ce are câmpurile obligatorii.',
           },
           {
             term: 'Preluare pe același număr',
-            desc: 'Când clientul cere un om sau conversația se potrivește cu o situație descrisă de tine, asistentul se oprește, iar chatul așteaptă în Mesaje. Operatorul răspunde din Fineguide, iar mesajul pleacă de pe același număr de WhatsApp.',
+            desc: 'Când clientul cere un om sau conversația se potrivește cu o situație descrisă de dumneavoastră, asistentul se oprește, iar chatul așteaptă în Mesaje. Operatorul răspunde din Fineguide, iar mesajul pleacă de pe același număr de WhatsApp.',
           },
           {
             term: 'Un asistent pentru fiecare număr',
@@ -258,20 +258,20 @@ const solution: Solution = {
           },
           {
             term: 'Workflow-uri și webhook-uri',
-            desc: 'După ce asistentul a strâns datele clientului, un workflow poate crea o oportunitate, poate desemna un responsabil sau poate adăuga o sarcină. Webhook-urile trimit fiecare mesaj și fiecare câmp completat în n8n sau în sistemul tău.',
+            desc: 'După ce asistentul a strâns datele clientului, un workflow poate crea o oportunitate, poate desemna un responsabil sau poate adăuga o sarcină. Webhook-urile trimit fiecare mesaj și fiecare câmp completat în n8n sau în sistemul dumneavoastră.',
           },
         ],
       },
       steps: {
-        eyebrow: 'Cum conectezi',
+        eyebrow: 'Cum vă conectați',
         heading: 'De la autentificarea Meta la primele răspunsuri.',
-        body: 'Ai nevoie de un cont WhatsApp Business cu un număr de telefon configurat în Meta Business Suite și de acces de administrator la acea firmă.',
+        body: 'Aveți nevoie de un cont WhatsApp Business cu un număr de telefon configurat în Meta Business Suite și de acces de administrator la acea firmă.',
         items: [
-          'Creezi un asistent și îi dai paginile site-ului, documentele și întrebările frecvente.',
-          'Deschizi Connect Apps pentru acel asistent, alegi WhatsApp și apeși Connect WhatsApp.',
-          'Te autentifici în fereastra Meta, alegi firma și contul WhatsApp Business și aprobi accesul.',
-          'Alegi numărul de telefon și apeși Register: de acum asistentul răspunde pe acel număr.',
-          'Pornești colectarea lead-urilor și preluarea de către operator, apoi urmărești fiecare conversație în Mesaje și pe contactul din CRM.',
+          'Creați un asistent și îi dați paginile site-ului, documentele și întrebările frecvente.',
+          'Deschideți Connect Apps pentru acel asistent, alegeți WhatsApp și apăsați Connect WhatsApp.',
+          'Vă autentificați în fereastra Meta, alegeți firma și contul WhatsApp Business și aprobați accesul.',
+          'Alegeți numărul de telefon și apăsați Register: de acum asistentul răspunde pe acel număr.',
+          'Porniți colectarea lead-urilor și preluarea de către operator, apoi urmăriți fiecare conversație în Mesaje și pe contactul din CRM.',
         ],
       },
       facts: {
@@ -296,12 +296,12 @@ const solution: Solution = {
           },
           {
             term: 'Planuri și credite',
-            desc: 'Începi pe planul gratuit, cu 200 de credite. Fiecare răspuns AI costă 1 credit; răspunsurile echipei din Mesaje nu consumă credite. Colectarea de lead-uri și workflow-urile vin cu planurile plătite, de la planul Starter.',
+            desc: 'Începeți pe planul gratuit, cu 200 de credite. Fiecare răspuns AI costă 1 credit; răspunsurile echipei din Mesaje nu consumă credite. Colectarea de lead-uri și workflow-urile vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       related: {
-        eyebrow: 'Vezi și',
+        eyebrow: 'Vedeți și',
         heading: 'Ce lucrează în spatele asistentului de pe WhatsApp',
         links: [
           {
@@ -336,15 +336,15 @@ const solution: Solution = {
         items: [
           {
             q: 'Ce este un chatbot WhatsApp AI?',
-            a: 'Un chatbot WhatsApp AI răspunde automat clienților pe numărul de WhatsApp al firmei și înțelege întrebările scrise cu cuvintele lor. În Fineguide, răspunde din cunoștințele tale, salvează fiecare client în CRM și predă conversația unui om când e nevoie.',
+            a: 'Un chatbot WhatsApp AI răspunde automat clienților pe numărul de WhatsApp al firmei și înțelege întrebările scrise cu cuvintele lor. În Fineguide, răspunde din cunoștințele dumneavoastră, salvează fiecare client în CRM și predă conversația unui om când e nevoie.',
           },
           {
             q: 'Cum conectez WhatsApp Business API la un chatbot AI?',
-            a: 'În Fineguide deschizi Connect Apps pentru asistent, apeși Connect WhatsApp, te autentifici cu Meta și aprobi accesul la contul WhatsApp Business. Apoi alegi numărul și apeși Register; din acel moment asistentul răspunde pe el.',
+            a: 'În Fineguide deschideți Connect Apps pentru asistent, apăsați Connect WhatsApp, vă autentificați cu Meta și aprobați accesul la contul WhatsApp Business. Apoi alegeți numărul și apăsați Register; din acel moment asistentul răspunde pe el.',
           },
           {
             q: 'De ce am nevoie ca să conectez WhatsApp?',
-            a: 'De o firmă în Meta cu un cont WhatsApp Business, de cel puțin un număr de telefon configurat pentru el în Meta Business Suite și de acces de administrator ca să aprobi conexiunea.',
+            a: 'De o firmă în Meta cu un cont WhatsApp Business, de cel puțin un număr de telefon configurat pentru el în Meta Business Suite și de acces de administrator ca să aprobați conexiunea.',
           },
           {
             q: 'Există un CRM cu WhatsApp?',
@@ -352,21 +352,21 @@ const solution: Solution = {
           },
           {
             q: 'Poate botul de WhatsApp să predea conversația unui om?',
-            a: 'Da. Când clientul cere un om sau apare o situație descrisă de tine, asistentul se oprește, iar chatul așteaptă în Mesaje. Operatorul răspunde din Fineguide, de pe același număr de WhatsApp.',
+            a: 'Da. Când clientul cere un om sau apare o situație descrisă de dumneavoastră, asistentul se oprește, iar chatul așteaptă în Mesaje. Operatorul răspunde din Fineguide, de pe același număr de WhatsApp.',
           },
           {
             q: 'Poate chatbotul de WhatsApp să colecteze lead-uri?',
-            a: 'Da, pe planurile plătite. Alegi câmpurile, de exemplu numele, emailul, telefonul sau bugetul, și momentul în care asistentul le cere; lead-ul se salvează în CRM după ce are câmpurile obligatorii.',
+            a: 'Da, pe planurile plătite. Alegeți câmpurile, de exemplu numele, emailul, telefonul sau bugetul, și momentul în care asistentul le cere; lead-ul se salvează în CRM după ce are câmpurile obligatorii.',
           },
           {
             q: 'Cât costă un bot WhatsApp pentru afaceri?',
-            a: 'Poți începe pe planul gratuit, cu 200 de credite și fără card. Fiecare răspuns AI costă 1 credit, iar răspunsurile scrise de echipă în Mesaje nu consumă credite; planurile sunt pe pagina de prețuri.',
+            a: 'Puteți începe pe planul gratuit, cu 200 de credite și fără card. Fiecare răspuns AI costă 1 credit, iar răspunsurile scrise de echipă în Mesaje nu consumă credite; planurile sunt pe pagina de prețuri.',
           },
         ],
       },
       closing: {
-        heading: 'Pune AI pe numărul tău de WhatsApp de azi.',
-        body: 'Creează un asistent, conectează numărul de WhatsApp Business și trimite-i o întrebare de pe telefonul tău. Sau programează un demo de 30 de minute și vezi cum lucrează împreună WhatsApp, Mesajele și CRM-ul.',
+        heading: 'Puneți AI pe numărul dumneavoastră de WhatsApp de azi.',
+        body: 'Creați un asistent, conectați numărul de WhatsApp Business și trimiteți-i o întrebare de pe propriul telefon. Sau programați un demo de 30 de minute și vedeți cum lucrează împreună WhatsApp, Mesajele și CRM-ul.',
       },
     },
 

@@ -216,19 +216,19 @@ const solution: Solution = {
       meta: {
         title: 'Chatbot pentru magazin online, cu CRM inclus | Fineguide',
         description:
-          'Chatbot pentru magazin online: răspunde la întrebări despre produse, livrare și retur, verifică statusul comenzii în sistemul tău și păstrează clienții în CRM.',
+          'Chatbot pentru magazin online: răspunde la întrebări despre produse, livrare și retur, verifică statusul comenzii în sistemul dumneavoastră și păstrează clienții în CRM.',
       },
       hero: {
         eyebrow: 'Fineguide pentru magazine online',
         title: 'Cumpărătorii primesc răspunsuri,',
-        titleAccent: ' iar echipa ta primește clienții.',
+        titleAccent: ' iar echipa dumneavoastră primește clienții.',
         subtitle:
-          'Asistentul AI răspunde la întrebări despre produse, livrare și retur în magazin, pe WhatsApp, Instagram și Messenger, verifică comenzile în propriul tău sistem și predă echipei coletele deteriorate și rambursările, cu toată conversația.',
+          'Asistentul AI răspunde la întrebări despre produse, livrare și retur în magazin, pe WhatsApp, Instagram și Messenger, verifică comenzile în sistemul magazinului și predă echipei coletele deteriorate și rambursările, cu toată conversația.',
       },
       definition: {
         heading: 'Ce este un chatbot pentru magazin online?',
         body:
-          'Un chatbot pentru magazin online este un asistent care răspunde la orice oră la întrebările cumpărătorilor despre produse, livrare, plată și retur și le lasă restul oamenilor din echipă. Asistentul pentru comerț online de la Fineguide răspunde din paginile catalogului, din tabelele cu produse și din politicile magazinului, în chatul de pe site, pe WhatsApp, Instagram, Messenger și Telegram, poate verifica statusul unei comenzi în sistemul tău printr-o acțiune și salvează cumpărătorii ca contacte în CRM-ul inclus. Când un colet ajunge deteriorat sau cineva cere banii înapoi, conversația trece la un om.',
+          'Un chatbot pentru magazin online este un asistent care răspunde la orice oră la întrebările cumpărătorilor despre produse, livrare, plată și retur și le lasă restul oamenilor din echipă. Asistentul pentru comerț online de la Fineguide răspunde din paginile catalogului, din tabelele cu produse și din politicile magazinului, în chatul de pe site, pe WhatsApp, Instagram, Messenger și Telegram, poate verifica statusul unei comenzi în sistemul dumneavoastră printr-o acțiune și salvează cumpărătorii ca contacte în CRM-ul inclus. Când un colet ajunge deteriorat sau cineva cere banii înapoi, conversația trece la un om.',
       },
       capabilities: {
         eyebrow: 'Cum îl folosesc magazinele',
@@ -238,19 +238,19 @@ const solution: Solution = {
         items: [
           {
             term: 'Întrebări despre produse și politici, cu răspuns',
-            desc: 'Pornești de la șablonul „E-commerce Assistant”. Îi dai paginile de categorii și de produse (se citesc toate paginile de sub o adresă), un tabel cu specificații și paginile de livrare și retur și scrii răspunsuri exacte acolo unde contează formularea. Rămâne la ce a învățat și răspunde în limba cumpărătorului.',
+            desc: 'Porniți de la șablonul „E-commerce Assistant”. Îi dați paginile de categorii și de produse (se citesc toate paginile de sub o adresă), un tabel cu specificații și paginile de livrare și retur și scrieți răspunsuri exacte acolo unde contează formularea. Rămâne la ce a învățat și răspunde în limba cumpărătorului.',
           },
           {
             term: '„Unde e comanda mea?”, verificat',
-            desc: 'Asistentul cere numărul comenzii și emailul, apoi apelează sistemul magazinului printr-o acțiune pe care o construiești dintr-o comandă cURL sau dintr-un workflow n8n. Cheile API se păstrează ca secrete, iar un panou de test îți arată ce răspunde sistemul înainte să vadă cumpărătorul.',
+            desc: 'Asistentul cere numărul comenzii și emailul, apoi apelează sistemul magazinului printr-o acțiune pe care o construiți dintr-o comandă cURL sau dintr-un workflow n8n. Cheile API se păstrează ca secrete, iar un panou de test vă arată ce răspunde sistemul înainte să vadă cumpărătorul.',
           },
           {
             term: 'Coletele deteriorate și rambursările ajung la echipă',
-            desc: 'Descrii în cuvinte simple când trebuie să preia un om, de exemplu un produs deteriorat sau o cerere de rambursare, iar conversația așteaptă echipa cu tot istoricul. Cumpărătorii pot trimite o fotografie a problemei sau pot lăsa o cerere de suport care se deschide ca tichet în Inbox.',
+            desc: 'Descrieți în cuvinte simple când trebuie să preia un om, de exemplu un produs deteriorat sau o cerere de rambursare, iar conversația așteaptă echipa cu tot istoricul. Cumpărătorii pot trimite o fotografie a problemei sau pot lăsa o cerere de suport care se deschide ca tichet în Inbox.',
           },
           {
             term: 'Cumpărătorii nehotărâți devin contacte',
-            desc: 'Cu colectarea de lead-uri activă, asistentul cere un email sau un telefon când cumpărătorul arată interes, plus câmpurile alese de tine, cum ar fi produsul dorit sau orașul de livrare. Contactul se salvează cu aceste câmpuri, iar pe tablă apare o sarcină de follow-up.',
+            desc: 'Cu colectarea de lead-uri activă, asistentul cere un email sau un telefon când cumpărătorul arată interes, plus câmpurile alese de dumneavoastră, cum ar fi produsul dorit sau orașul de livrare. Contactul se salvează cu aceste câmpuri, iar pe tablă apare o sarcină de follow-up.',
           },
           {
             term: 'Instagram și Messenger: mesaje și comentarii',
@@ -258,28 +258,28 @@ const solution: Solution = {
           },
           {
             term: 'Emailurile despre comenzi, într-un singur inbox',
-            desc: 'Conectezi căsuța magazinului la inboxul comun. Regulile etichetează și direcționează emailurile noi după expeditor sau subiect, de exemplu tot ce are „retur” în subiect, iar un workflow poate extrage cu AI numărul comenzii din fiecare email și poate crea o sarcină pentru echipa ta.',
+            desc: 'Conectați căsuța magazinului la inboxul comun. Regulile etichetează și direcționează emailurile noi după expeditor sau subiect, de exemplu tot ce are „retur” în subiect, iar un workflow poate extrage cu AI numărul comenzii din fiecare email și poate crea o sarcină pentru echipă.',
           },
           {
-            term: 'Un CRM pentru clienții tăi',
+            term: 'Un CRM pentru clienții dumneavoastră',
             desc: 'Contacte cu canalele lor, etichete și câmpuri personalizate, oportunități pentru comenzi en-gros sau de la firme și import din CSV sau Excel. Pe planurile plătite, workflow-urile etichetează cumpărătorii după ce au întrebat, deschid sarcini și trimit emailuri de follow-up.',
           },
           {
-            term: 'Vezi ce întreabă cumpărătorii',
+            term: 'Vedeți ce întreabă cumpărătorii',
             desc: 'Analizele arată intențiile, satisfacția, sentimentul și rezolvarea pentru fiecare conversație, listează întrebările la care asistentul n-a avut răspuns și trimit un raport săptămânal pe email. Cumpărătorii evaluează răspunsurile cu un deget în sus sau în jos.',
           },
         ],
       },
       steps: {
-        eyebrow: 'Cum începi',
+        eyebrow: 'Cum începeți',
         heading: 'De la catalog la un asistent pentru magazin.',
         body: 'Cele mai multe magazine răspund primilor cumpărători chiar în aceeași zi.',
         items: [
-          'Creezi un asistent din șablonul „E-commerce Assistant” și îi dai paginile de catalog, livrare și retur.',
-          'Alegi culoarea brandului și poziția widgetului, apoi pui codul în magazin sau trimiți un link direct.',
-          'Conectezi WhatsApp, Instagram și pagina de Facebook, plus acțiunea pentru statusul comenzii, dacă magazinul are API.',
-          'Decizi când preia un om și activezi butonul de cerere de suport și colectarea de lead-uri.',
-          'Citești săptămânal întrebările fără răspuns din analize și adaugi ce lipsește în baza de cunoștințe.',
+          'Creați un asistent din șablonul „E-commerce Assistant” și îi dați paginile de catalog, livrare și retur.',
+          'Alegeți culoarea brandului și poziția widgetului, apoi puneți codul în magazin sau trimiteți un link direct.',
+          'Conectați WhatsApp, Instagram și pagina de Facebook, plus acțiunea pentru statusul comenzii, dacă magazinul are API.',
+          'Decideți când preia un om și activați butonul de cerere de suport și colectarea de lead-uri.',
+          'Citiți săptămânal întrebările fără răspuns din analize și adăugați ce lipsește în baza de cunoștințe.',
         ],
       },
       facts: {
@@ -296,7 +296,7 @@ const solution: Solution = {
           },
           {
             term: 'Verificarea comenzilor',
-            desc: 'Acțiunile asistentului apelează propriile tale sisteme prin HTTP, construite dintr-o comandă cURL sau importate dintr-un workflow n8n, cu secrete și un panou de test.',
+            desc: 'Acțiunile asistentului apelează sistemele dumneavoastră prin HTTP, construite dintr-o comandă cURL sau importate dintr-un workflow n8n, cu secrete și un panou de test.',
           },
           {
             term: 'Integrări',
@@ -308,12 +308,12 @@ const solution: Solution = {
           },
           {
             term: 'Planuri și credite',
-            desc: 'Începi pe planul gratuit, cu 200 de credite. Un răspuns AI obișnuit costă 1 credit, iar unul care rulează 2–4 acțiuni costă 2. Colectarea de lead-uri, cererile de suport și workflow-urile vin cu planurile plătite, de la planul Starter.',
+            desc: 'Începeți pe planul gratuit, cu 200 de credite. Un răspuns AI obișnuit costă 1 credit, iar unul care rulează 2–4 acțiuni costă 2. Colectarea de lead-uri, cererile de suport și workflow-urile vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       related: {
-        eyebrow: 'Vezi și',
+        eyebrow: 'Vedeți și',
         heading: 'Modulele din spatele asistentului de magazin',
         links: [
           {
@@ -353,7 +353,7 @@ const solution: Solution = {
         items: [
           {
             q: 'Ce poate face un chatbot pentru un magazin online?',
-            a: 'Răspunde la orice oră la întrebări despre produse, livrare, plată și retur, poate verifica o comandă în sistemul tău, cere datele de contact ale cumpărătorilor nehotărâți și predă reclamațiile echipei. În Fineguide face asta pe site, pe WhatsApp, Instagram și Messenger.',
+            a: 'Răspunde la orice oră la întrebări despre produse, livrare, plată și retur, poate verifica o comandă în sistemul dumneavoastră, cere datele de contact ale cumpărătorilor nehotărâți și predă reclamațiile echipei. În Fineguide face asta pe site, pe WhatsApp, Instagram și Messenger.',
           },
           {
             q: 'Poate chatbotul să le spună clienților unde e comanda?',
@@ -361,29 +361,29 @@ const solution: Solution = {
           },
           {
             q: 'Cum învăț chatbotul catalogul de produse?',
-            a: 'Adaugi adresa catalogului și se citesc toate paginile de sub ea, apoi încarci tabele sau PDF-uri cu specificații și ghiduri de mărimi. Pe planurile plătite, paginile rămân sincronizate, așa că produsele noi și prețurile schimbate ajung la asistent.',
+            a: 'Adăugați adresa catalogului și se citesc toate paginile de sub ea, apoi încărcați tabele sau PDF-uri cu specificații și ghiduri de mărimi. Pe planurile plătite, paginile rămân sincronizate, așa că produsele noi și prețurile schimbate ajung la asistent.',
           },
           {
             q: 'Poate răspunde la comentarii și mesaje pe Instagram pentru magazinul meu?',
-            a: 'Da. Conectezi contul business de Instagram și activezi mesajele directe și răspunsurile la comentarii; la fel funcționează pentru pagina de Facebook și Messenger.',
+            a: 'Da. Conectați contul business de Instagram și activați mesajele directe și răspunsurile la comentarii; la fel funcționează pentru pagina de Facebook și Messenger.',
           },
           {
             q: 'Ce se întâmplă când un client face o reclamație?',
-            a: 'Descrii situațiile în care e nevoie de un om, cum ar fi un produs deteriorat sau o rambursare, iar asistentul predă conversația echipei, cu tot istoricul. Clienții pot lăsa și o cerere de suport care se deschide în Inbox.',
+            a: 'Descrieți situațiile în care e nevoie de un om, cum ar fi un produs deteriorat sau o rambursare, iar asistentul predă conversația echipei, cu tot istoricul. Clienții pot lăsa și o cerere de suport care se deschide în Inbox.',
           },
           {
             q: 'Are inclus un CRM pentru magazin online?',
-            a: 'Da. Fiecare cumpărător care lasă un email sau un telefon devine contact în CRM-ul inclus, cu canalele, etichetele, câmpurile personalizate, sarcinile și istoricul conversațiilor. Poți importa și lista de clienți existentă din CSV sau Excel.',
+            a: 'Da. Fiecare cumpărător care lasă un email sau un telefon devine contact în CRM-ul inclus, cu canalele, etichetele, câmpurile personalizate, sarcinile și istoricul conversațiilor. Puteți importa și lista de clienți existentă din CSV sau Excel.',
           },
           {
             q: 'Există un plan gratuit pentru magazine online?',
-            a: 'Da. Începi pe planul gratuit, cu 200 de credite și fără card, cu asistentul, chatul de pe site și CRM-ul. Colectarea de lead-uri, cererile de suport și workflow-urile vin cu planurile plătite, de la planul Starter.',
+            a: 'Da. Începeți pe planul gratuit, cu 200 de credite și fără card, cu asistentul, chatul de pe site și CRM-ul. Colectarea de lead-uri, cererile de suport și workflow-urile vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       closing: {
-        heading: 'Pune-i o întrebare asistentului tău de magazin.',
-        body: 'Creează un asistent din șablonul pentru comerț online, dă-i paginile de catalog și de retur și întreabă-l ce ar întreba un cumpărător. Sau programează un demo de 30 de minute și vezi-l răspunzând în propriul tău magazin.',
+        heading: 'Puneți-i o întrebare asistentului dumneavoastră de magazin.',
+        body: 'Creați un asistent din șablonul pentru comerț online, dați-i paginile de catalog și de retur și întrebați-l ce ar întreba un cumpărător. Sau programați un demo de 30 de minute și vedeți-l răspunzând în magazinul dumneavoastră.',
       },
     },
 
