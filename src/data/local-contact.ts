@@ -45,10 +45,14 @@ export const moldovaContactPointLd = {
 };
 
 /** Where customers in Moldova can reach Fineguide, as the Organization's `location` on the Romanian and Russian pages
- *  (owner, 2026-12-11: a LocalBusiness-style location is allowed). Its `address` stays the Delaware seat. */
+ *  (owner, 2026-12-11: a LocalBusiness-style location is allowed): a contact office for Moldova that belongs to the
+ *  Organization, whose own `address` stays the Delaware seat. */
 export const moldovaLocationLd = (lang: 'ro' | 'ru') => ({
-  '@type': 'Place',
+  '@type': 'LocalBusiness',
+  parentOrganization: { '@id': 'https://fineguide.ai/#org' },
   name: lang === 'ru' ? 'Fineguide: контакт для клиентов в Молдове' : 'Fineguide: contact pentru clienții din Moldova',
   telephone: MOLDOVA_CONTACT.telephoneLd,
   address: { '@type': 'PostalAddress', ...MOLDOVA_CONTACT.address },
+  areaServed: { '@type': 'Country', name: 'Moldova', identifier: 'MD' },
+  url: lang === 'ru' ? 'https://fineguide.ai/ru/contact/' : 'https://fineguide.ai/ro/contact/',
 });
