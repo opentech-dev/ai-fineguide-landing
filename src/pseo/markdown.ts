@@ -30,7 +30,7 @@ export function templateMarkdown(t: PseoRecord['template']): string {
  */
 export function stepsAfterSection(r: PseoRecord): number {
   if (r.set !== 'guides') return r.sections.length - 1;
-  const i = r.sections.findIndex((s) => /before you start|you need|what to prepare|înainte s[ăa]|îți trebuie|перед началом|что нужно|понадобится/iu.test(s.h2));
+  const i = r.sections.findIndex((s) => /before you start|you need|what to prepare|înainte s[ăa]|îți trebuie|vă trebuie|aveți nevoie|перед началом|что нужно|понадобится/iu.test(s.h2));
   return i >= 0 ? i : 0;
 }
 

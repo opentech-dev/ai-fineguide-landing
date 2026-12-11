@@ -191,7 +191,7 @@ const PAGE_LABELS_LOCAL: Record<'ro' | 'ru', Record<string, string>> = {
     '/about/': 'Despre Fineguide',
     '/facts/': 'Fineguide pe scurt',
     '/contact/': 'Contact',
-    '/schedule-demo/': 'Programează un demo',
+    '/schedule-demo/': 'Programați un demo',
     '/compare/': 'Toate comparațiile Fineguide',
     '/best/': 'Ghiduri de software',
   },

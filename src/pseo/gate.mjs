@@ -24,6 +24,7 @@
 import { createHash } from 'node:crypto';
 import { SETS, addressParts, recordId, recordPath } from './config.mjs';
 import { checkMcpRecord } from './mcp-tools/set.mjs';
+import { informalHits } from './register.mjs';
 import { BANNED_LOCAL, LOCAL_SETS, NEGATIVE_HEADING as NEGATIVE_LOCAL, PICK_HEADING, PRICE_LOCAL, splitLang, undefinedRobotTelefonic } from './lang.mjs';
 
 /** @typedef {{ ok: boolean, status?: number, note?: string }} SourceAnswer */
@@ -73,6 +74,14 @@ export function shingles(w, n = 5) {
   const out = new Set();
   for (let i = 0; i + n <= w.length; i++) out.add(w.slice(i, i + n).join(' '));
   return out;
+}
+
+/** Every string a reader sees, one per line (for scans that must tell quoted text apart). @param {any} v @returns {string[]} */
+function strings(v) {
+  if (typeof v === 'string') return [v];
+  if (Array.isArray(v)) return v.flatMap(strings);
+  if (v && typeof v === 'object') return Object.values(v).flatMap(strings);
+  return [];
 }
 
 /** Everything a reader sees, for the banned-word scan. @param {any} r */
@@ -185,7 +194,7 @@ export function checkRecord(r, ctx) {
   } else if (set.table) errors.push('a capability table is required on this set');
   const pick = local ? PICK_HEADING[lang] : PICK_HEADING.en;
   if (set.pick && Array.isArray(r.sections) && !r.sections.some((s) => pick.test(s?.h2 ?? ''))) {
-    errors.push(`a "Which should you pick?" section is required on this set${local ? ` (${lang === 'ro' ? '"Pe care să-l alegi?"' : '"Что выбрать?"'})` : ''}`);
+    errors.push(`a "Which should you pick?" section is required on this set${local ? ` (${lang === 'ro' ? '"Pe care să-l alegeți?"' : '"Что выбрать?"'})` : ''}`);
   }
   if (r.steps !== undefined) {
     if (!Array.isArray(r.steps) || !r.steps.length || !r.steps.every((s) => str(s?.name) && str(s?.text))) errors.push('every step needs name and text');
@@ -214,6 +223,11 @@ export function checkRecord(r, ctx) {
     }
     if (lang === 'ro' && undefinedRobotTelefonic(seen)) errors.push('"robot telefonic" without defining it as "robot telefonic AI (un agent vocal care …)": read alone it means an answering machine');
     if (seen.includes('\uFFFD')) errors.push('a broken character (U+FFFD)');
+    // Fineguide uses the formal "you" (RO "dumneavoastră", RU «вы»), quotes of customers and bots aside (register.mjs).
+    const informal = informalHits(strings([r.title, r.description, r.h1, r.answer, r.takeaways, r.sections, r.table, r.steps, r.faq]).join('\n'), lang, 5);
+    const sure = informal.filter((h) => h.sure);
+    if (sure.length) errors.push(`informal "you" (${lang === 'ro' ? 'use "dumneavoastră" and 2nd-person plural verbs' : 'use «вы» and plural verbs'}): ${sure.map((h) => `"${h.word}" in "…${h.context}…"`).join('; ')}`);
+    for (const h of informal.filter((x) => !x.sure)) warnings.push(`may be an informal imperative, read it: "${h.word}" in "…${h.context}…"`);
   }
   for (const s of Array.isArray(r.sections) ? r.sections : []) {
     if (local && NEGATIVE_LOCAL[lang].test(s?.h2 ?? '')) errors.push(`heading lists limits ("${s.h2}"): say what each product does well and who it suits`);
