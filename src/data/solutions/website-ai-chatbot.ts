@@ -206,16 +206,16 @@ const solution: Solution = {
     },
     ro: {
       meta: {
-        title: 'Chatbot AI pentru site și widget de chat | Fineguide',
+        title: 'Chatbot AI pentru site: un agent AI în chat | Fineguide',
         description:
-          'Chatbot AI pentru site: un widget de chat în 24 de limbi care răspunde din conținutul tău, vorbește cu vocea, colectează lead-uri și predă chatul echipei.',
+          'Chatbot AI pentru site: un agent AI în widgetul de chat, în 24 de limbi, care răspunde din conținutul tău, vorbește cu vocea, colectează lead-uri și predă chatul echipei.',
       },
       hero: {
         eyebrow: 'Chatbot AI pentru site',
-        title: 'Un chat pe site-ul tău',
-        titleAccent: ' care îți cunoaște afacerea.',
+        title: 'Chatbot AI pentru site:',
+        titleAccent: ' un agent AI care îți cunoaște afacerea.',
         subtitle:
-          'Lipești două rânduri de cod, iar un asistent AI răspunde vizitatorilor din paginile, documentele și întrebările tale frecvente, în scris sau cu vocea, le preia datele și predă chatul echipei când e nevoie de un om.',
+          'Un AI chatbot pentru site care lucrează singur: lipești două rânduri de cod, iar agentul AI răspunde vizitatorilor din paginile, documentele și întrebările tale frecvente, în scris sau cu vocea, le preia datele și predă chatul echipei când e nevoie de un om.',
       },
       definition: {
         heading: 'Ce este un chatbot AI pentru site?',
@@ -376,16 +376,16 @@ const solution: Solution = {
     },
     ru: {
       meta: {
-        title: 'ИИ чат-бот для сайта и онлайн-консультант | Fineguide',
+        title: 'ИИ чат-бот для сайта: AI-агент и онлайн-консультант | Fineguide',
         description:
           'ИИ чат-бот для сайта: онлайн-консультант с ИИ и виджетом на 24 языках отвечает по вашим материалам, говорит голосом, собирает лиды и передаёт чат команде.',
       },
       hero: {
         eyebrow: 'ИИ чат-бот для сайта',
-        title: 'Чат на вашем сайте,',
-        titleAccent: ' который знает ваш бизнес.',
+        title: 'ИИ чат-бот для сайта:',
+        titleAccent: ' AI-агент, который знает ваш бизнес.',
         subtitle:
-          'Вставьте две строки кода, и ИИ-ассистент будет отвечать посетителям по вашим страницам, документам и FAQ, текстом или голосом, собирать их контакты и передавать чат команде, когда нужен человек.',
+          'AI чат-бот для сайта, который работает сам: вставьте две строки кода, и ИИ-агент будет отвечать посетителям по вашим страницам, документам и FAQ, текстом или голосом, собирать их контакты и передавать чат команде, когда нужен человек.',
       },
       definition: {
         heading: 'Что такое ИИ чат-бот для сайта?',
