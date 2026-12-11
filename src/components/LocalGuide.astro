@@ -1,0 +1,108 @@
+---
+/**
+ * A long-form guide under a Romanian or Russian product page (src/data/local-guides): a table of contents, then
+ * sections of paragraphs, lists, tables and real screenshots of the app (demo data). The page's FAQ, with its
+ * FAQPage data, stays in ProductAnswers, so a page carries one FAQ.
+ */
+import type { LocalGuide } from '../data/local-guides/types';
+
+interface Props {
+  guide: LocalGuide;
+}
+
+const { guide } = Astro.props as Props;
+const prose = 'text-lg leading-relaxed text-[var(--color-foreground)]/90 text-pretty';
+---
+
+<section class="py-20 md:py-28 px-6 border-t border-[var(--color-border)]/60" aria-labelledby="ghid">
+  <div class="max-w-7xl mx-auto">
+    <p class="eyebrow mb-5">{guide.eyebrow}</p>
+    <h2 id="ghid" class="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-balance text-[var(--color-foreground)] max-w-4xl">
+      {guide.heading}
+    </h2>
+    <p class="mt-6 max-w-4xl text-lg md:text-xl leading-relaxed text-pretty text-[var(--color-muted)]" set:html={guide.lead} />
+
+    <div class="mt-14 lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16">
+      <nav class="mb-12 lg:mb-0" aria-label={guide.contents}>
+        <div class="lg:sticky lg:top-28">
+          <p class="text-sm font-semibold text-[var(--color-foreground)] mb-3">{guide.contents}</p>
+          <ol class="space-y-2 text-sm text-[var(--color-muted)]">
+            {guide.sections.map((s) => (
+              <li><a href={`#${s.id}`} class="hover:text-[var(--color-primary)] transition-colors">{s.h2}</a></li>
+            ))}
+          </ol>
+        </div>
+      </nav>
+
+      <div class="max-w-3xl">
+        {guide.sections.map((s, i) => (
+          <article id={s.id} class={`scroll-mt-28 ${i > 0 ? 'mt-16 pt-16 border-t border-[var(--color-border)]/60' : ''}`}>
+            <h2 class="text-2xl md:text-3xl font-semibold tracking-tight leading-snug text-[var(--color-foreground)] text-balance">{s.h2}</h2>
+            <div class="mt-6 space-y-5">
+              {s.blocks.map((b) => {
+                if ('p' in b) return <p class={prose} set:html={b.p} />;
+                if ('h3' in b) return <h3 class="pt-4 text-xl font-semibold text-[var(--color-foreground)]">{b.h3}</h3>;
+                if ('ul' in b)
+                  return (
+                    <ul class="space-y-3 pl-5 list-disc marker:text-[var(--color-primary)]">
+                      {b.ul.map((li) => <li class={prose} set:html={li} />)}
+                    </ul>
+                  );
+                if ('ol' in b)
+                  return (
+                    <ol class="space-y-3 pl-6 list-decimal marker:font-semibold marker:text-[var(--color-primary)]">
+                      {b.ol.map((li) => <li class={prose} set:html={li} />)}
+                    </ol>
+                  );
+                if ('table' in b)
+                  return (
+                    <div class="overflow-x-auto -mx-6 px-6">
+                      <table class="w-full min-w-[34rem] text-left text-base border-collapse">
+                        {b.table.caption && <caption class="text-left text-sm text-[var(--color-muted)] pb-3">{b.table.caption}</caption>}
+                        <thead>
+                          <tr>{b.table.head.map((h) => <th scope="col" class="border-b-2 border-[var(--color-border)] py-3 pr-4 font-semibold text-[var(--color-foreground)] align-bottom">{h}</th>)}</tr>
+                        </thead>
+                        <tbody>
+                          {b.table.rows.map((r) => (
+                            <tr>
+                              {r.map((c, j) =>
+                                j === 0 ? (
+                                  <th scope="row" class="border-b border-[var(--color-border)] py-3 pr-4 font-semibold text-[var(--color-foreground)] align-top" set:html={c} />
+                                ) : (
+                                  <td class="border-b border-[var(--color-border)] py-3 pr-4 text-[var(--color-foreground)]/85 align-top leading-relaxed" set:html={c} />
+                                ),
+                              )}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                const f = b.fig;
+                const [small, large] = f.widths;
+                return (
+                  <figure class="pt-2">
+                    <img
+                      src={`/images/guide/${f.img}-${large}.webp`}
+                      srcset={`/images/guide/${f.img}-${small}.webp ${small}w, /images/guide/${f.img}-${large}.webp ${large}w`}
+                      sizes="(min-width: 1024px) 48rem, 100vw"
+                      width={f.w}
+                      height={f.h}
+                      alt={f.alt}
+                      loading="lazy"
+                      decoding="async"
+                      class={`h-auto rounded-xl border border-[var(--color-border)] shadow-lg ${f.w < 1000 ? 'w-full max-w-sm mx-auto' : 'w-full'}`}
+                    />
+                    <figcaption class="mt-3 text-sm leading-relaxed text-[var(--color-muted)]">
+                      <span set:html={f.caption} /> <span class="opacity-80">{guide.shotNote}</span>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

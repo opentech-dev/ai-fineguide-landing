@@ -83,6 +83,22 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
           q: 'Are CRM-ul Fineguide un API?',
           a: 'Da. Un API REST cu cheile tale acoperă contacte, companii, dealuri, sarcini, etichete, comentarii și câmpuri personalizate, iar ID-urile externe permit ca sincronizarea din magazinul sau ERP-ul tău să ruleze din nou fără dubluri. Aplicațiile AI care suportă MCP se pot conecta și ele la spațiul tău prin serverul MCP Fineguide.',
         },
+        {
+          q: 'Pot folosi CRM-ul în română și în rusă?',
+          a: 'Da. Interfața aplicației există în română și în rusă, așa că fiecare coleg lucrează în limba lui, iar asistenții AI le răspund clienților în limba în care scriu, inclusiv când aceeași persoană trece de la română la rusă.',
+        },
+        {
+          q: 'Pot păstra 1C dacă trec la un CRM?',
+          a: 'Da. 1C rămâne programul de contabilitate și stocuri, iar CRM-ul ține clienții, conversațiile și vânzările. Datele circulă între ele prin API-ul REST sau printr-un flux n8n, cu ID-urile din 1C păstrate, ca sincronizarea să nu creeze dubluri.',
+        },
+        {
+          q: 'Cât durează implementarea unui CRM?',
+          a: 'Pentru o echipă mică, câteva zile: conectezi canalele, imporți contactele din Excel sau din CRM-ul vechi și pornești cu o singură pâlnie. Automatizările și rapoartele le adaugi în săptămânile următoare, după ce echipa lucrează zilnic în CRM.',
+        },
+        {
+          q: 'Am nevoie de un integrator ca să pornesc?',
+          a: 'Nu neapărat. Contul îl creezi singur, canalele se conectează din pagina asistentului, iar importul propune singur potrivirea coloanelor. Dacă vrei ajutor la configurare sau la legătura cu alte sisteme, programează un demo cu echipa Fineguide.',
+        },
       ],
     },
     ru: {
@@ -114,6 +130,22 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         {
           q: 'Есть ли у CRM Fineguide API?',
           a: 'Да. REST API с вашими ключами охватывает контакты, компании, сделки, задачи, теги, комментарии и свои поля, а внешние ID позволяют повторять синхронизацию с магазином или ERP без дублей. ИИ-приложения с поддержкой MCP подключаются к вашему пространству через MCP-сервер Fineguide.',
+        },
+        {
+          q: 'Можно ли работать в CRM на русском и румынском?',
+          a: 'Да. Интерфейс приложения есть на русском и на румынском, так что каждый сотрудник работает на своём языке, а ИИ-ассистенты отвечают клиентам на том языке, на котором им пишут, даже если человек переходит с румынского на русский.',
+        },
+        {
+          q: 'Можно ли оставить 1С, если перейти на CRM?',
+          a: 'Да. 1С остаётся программой для бухгалтерии и склада, а CRM ведёт клиентов, переписку и продажи. Данные между ними передаются через REST API или сценарий n8n, с сохранением ID из 1С, чтобы синхронизация не создавала дублей.',
+        },
+        {
+          q: 'Сколько длится внедрение CRM?',
+          a: 'Для небольшой команды — несколько дней: подключаете каналы, импортируете контакты из Excel или из старой CRM и начинаете с одной воронки. Автоматизацию и отчёты добавляете в следующие недели, когда команда начнёт работать в CRM каждый день.',
+        },
+        {
+          q: 'Нужен ли интегратор, чтобы начать?',
+          a: 'Не обязательно. Аккаунт вы создаёте сами, каналы подключаются на странице ассистента, а импорт сам предлагает сопоставление колонок. Если нужна помощь с настройкой или связью с другими системами, запишитесь на демо с командой Fineguide.',
         },
       ],
     },
