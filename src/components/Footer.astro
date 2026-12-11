@@ -4,6 +4,7 @@ import { getLocalizedPath } from '../i18n/utils';
 import { MCP_NAV_LABEL } from '../data/mcp';
 import { pseoRecords } from '../pseo/site';
 import { HAS_CHANGES } from '../changes/data';
+import { MOLDOVA_CONTACT, MOLDOVA_CONTACT_TEXT } from '../data/local-contact';
 const { t, lang = 'en' } = Astro.props as { t: Translations; lang?: Lang };
 
 // The capability pages (src/data/solutions), under their own heading so the product list stays the modules.
@@ -55,6 +56,8 @@ const productOf = {
   ro: 'Un produs EightCell Labs, Inc.',
   ru: 'Продукт компании EightCell Labs, Inc.',
 }[lang];
+// The local contact for customers in Moldova, on the Romanian and Russian pages only (src/data/local-contact.ts).
+const localContact = lang === 'ro' || lang === 'ru' ? MOLDOVA_CONTACT_TEXT[lang] : null;
 ---
 
 <!-- The bottom padding keeps the last line clear of the chat bar fixed to the bottom of the window. -->
@@ -66,6 +69,13 @@ const productOf = {
         <p class="text-sm text-[var(--color-muted)] mt-2 max-w-xs">
           {t.footer.tagline}
         </p>
+        {localContact && (
+          <p class="text-sm text-[var(--color-muted)] mt-4 max-w-xs">
+            <span class="font-semibold text-[var(--color-foreground)]">{localContact.footer}</span><br />
+            <a href={`tel:${MOLDOVA_CONTACT.tel}`} class="hover:text-[var(--color-foreground)] transition-colors">{MOLDOVA_CONTACT.phone}</a><br />
+            {localContact.address}
+          </p>
+        )}
       </div>
       <div class="flex flex-wrap gap-x-12 gap-y-8">
         <div>
