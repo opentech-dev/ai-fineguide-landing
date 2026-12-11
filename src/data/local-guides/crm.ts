@@ -35,7 +35,7 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
     eyebrow: 'Ghid',
     heading: 'CRM pentru afaceri din Moldova și România: ghidul complet',
     lead:
-      'Ce este un CRM, cine are nevoie de unul, cum alegi programul potrivit și cum muți datele din Excel, Bitrix24, amoCRM sau 1C fără să pierzi nimic. Cu ecrane reale din Fineguide și un exemplu lucrat pas cu pas.',
+      'Ce este un CRM, cine are nevoie de unul, cum alegeți programul potrivit și cum mutați datele din Excel, Bitrix24, amoCRM sau 1C fără să pierdeți nimic. Cu ecrane reale din Fineguide și un exemplu lucrat pas cu pas.',
     contents: 'Cuprins',
     shotNote: 'Ecran real din Fineguide, cu date demonstrative.',
     sections: [
@@ -59,18 +59,18 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Cine are nevoie de un CRM: 8 semne clare',
         blocks: [
           {
-            p: 'Nu mărimea firmei decide, ci felul în care lucrează cu clienții. Un salon cu trei angajați care primește 40 de mesaje pe zi pe Instagram are mai multă nevoie de un CRM decât o fabrică cu cinci clienți mari. Dacă recunoști măcar trei dintre semnele de mai jos, CRM-ul se plătește singur.',
+            p: 'Nu mărimea firmei decide, ci felul în care lucrează cu clienții. Un salon cu trei angajați care primește 40 de mesaje pe zi pe Instagram are mai multă nevoie de un CRM decât o fabrică cu cinci clienți mari. Dacă recunoașteți măcar trei dintre semnele de mai jos, CRM-ul se plătește singur.',
           },
           {
             ol: [
               'Clienții scriu pe mai multe canale (WhatsApp, Telegram, Instagram, Facebook, site, telefon) și nimeni nu vede toate conversațiile la un loc.',
               'Când un manager pleacă în concediu sau din firmă, clienții lui „pleacă” odată cu el, pentru că istoricul era în telefonul sau în Excelul lui.',
-              'Nu poți spune repede câte oferte sunt deschise acum, pe ce sumă și care sunt blocate de două săptămâni.',
+              'Nu puteți spune repede câte oferte sunt deschise acum, pe ce sumă și care sunt blocate de două săptămâni.',
               'Un client sună a doua oară și trebuie să-și explice problema de la capăt.',
               'Revenirile se uită: „te sun luni” rămâne o promisiune pe care nu o ține nimeni.',
               'Raportul de vânzări se face manual, la sfârșit de lună, din mai multe tabele.',
               'Aceeași persoană apare de trei ori în baza de date, cu numere și emailuri diferite.',
-              'Răspunzi la mesaje noaptea sau în weekend, pentru că altfel clientul trece la concurență.',
+              'Răspundeți la mesaje noaptea sau în weekend, pentru că altfel clientul trece la concurență.',
             ],
           },
           {
@@ -98,7 +98,7 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             },
           },
           {
-            p: 'Pe scurt: Excelul nu ține minte conversațiile, iar 1C nu a fost făcut pentru ele. CRM-ul stă în fața lor, acolo unde vorbești cu clientul, și le poate trimite datele de care au nevoie. Nu trebuie să renunți la 1C: îl legi de CRM (vezi mai jos, la migrare).',
+            p: 'Pe scurt: Excelul nu ține minte conversațiile, iar 1C nu a fost făcut pentru ele. CRM-ul stă în fața lor, acolo unde vorbiți cu clientul, și le poate trimite datele de care au nevoie. Nu trebuie să renunțați la 1C: îl legați de CRM (vedeți mai jos, la migrare).',
           },
         ],
       },
@@ -111,13 +111,13 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           },
           {
             ul: [
-              '<strong>Asistenții AI răspund clienților</strong> în chatul de pe site, pe WhatsApp, Telegram, Instagram și Messenger, în limba în care scrie clientul, din documentele și paginile tale. Cine scrie devine contact în CRM, cu identitatea de pe canalul respectiv păstrată pe fișă.',
-              '<strong>Datele se completează singure.</strong> Pe planurile plătite, asistentul adună în conversație numele, telefonul, emailul și câmpurile pe care le alegi tu (buget, produs, oraș) și le scrie direct în oportunitatea din CRM.',
+              '<strong>Asistenții AI răspund clienților</strong> în chatul de pe site, pe WhatsApp, Telegram, Instagram și Messenger, în limba în care scrie clientul, din documentele și paginile dumneavoastră. Cine scrie devine contact în CRM, cu identitatea de pe canalul respectiv păstrată pe fișă.',
+              '<strong>Datele se completează singure.</strong> Pe planurile plătite, asistentul adună în conversație numele, telefonul, emailul și câmpurile pe care le alegeți (buget, produs, oraș) și le scrie direct în oportunitatea din CRM.',
               '<strong>Revenirile nu se mai uită.</strong> Când clientul cere să fie sunat, asistentul programează o sarcină de revenire pentru echipă.',
-              '<strong>Agentul personal</strong> din aplicație răspunde la întrebări despre datele tale („ce oportunități stau pe loc de două săptămâni?”) și pregătește modificări, dar nu schimbă nimic până nu aprobi tu.',
+              '<strong>Agentul personal</strong> din aplicație răspunde la întrebări despre datele dumneavoastră („ce oportunități stau pe loc de două săptămâni?”) și pregătește modificări, dar nu schimbă nimic până nu le aprobați.',
               '<strong>Fluxurile de lucru cu AI</strong> clasifică, rezumă și extrag date din conversații și emailuri, apoi creează sarcini, pun etichete sau mută o oportunitate în altă etapă.',
-              '<strong>Apelurile primesc notă.</strong> Dacă folosești Voice QA, fiecare apel al unui contact apare pe fișa lui cu scorul de calitate.',
-              '<strong>ChatGPT, Claude și alte aplicații AI</strong> se pot conecta la CRM-ul tău prin serverul MCP Fineguide, cu peste 300 de acțiuni, fiecare făcută cu drepturile persoanei care s-a conectat.',
+              '<strong>Apelurile primesc notă.</strong> Dacă folosiți Voice QA, fiecare apel al unui contact apare pe fișa lui cu scorul de calitate.',
+              '<strong>ChatGPT, Claude și alte aplicații AI</strong> se pot conecta la CRM-ul dumneavoastră prin serverul MCP Fineguide, cu peste 300 de acțiuni, fiecare făcută cu drepturile persoanei care s-a conectat.',
             ],
           },
           fig(
@@ -125,7 +125,7 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             840,
             1760,
             'Agentul personal Fineguide răspunde cu un tabel despre oportunitățile care stau pe loc, apoi propune o sarcină și cere aprobarea',
-            'Agentul personal: răspunde la o întrebare despre oportunitățile care stau pe loc și propune o sarcină. Nimic nu se schimbă până nu apeși „Creează”.',
+            'Agentul personal: răspunde la o întrebare despre oportunitățile care stau pe loc și propune o sarcină. Nimic nu se schimbă până nu apăsați „Creează”.',
             [420, 840],
           ),
         ],
@@ -139,22 +139,22 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           },
           { h3: 'Oportunități: pâlnia de vânzări' },
           {
-            p: 'Fiecare oportunitate are valoare, monedă, probabilitate, dată estimată de închidere și un responsabil. O vezi ca tablă (coloane pe etape, muți cardul cu mouse-ul) sau ca tabel. Poți avea mai multe pâlnii, de exemplu una pentru vânzări noi și una pentru reînnoiri, fiecare cu etapele ei.',
+            p: 'Fiecare oportunitate are valoare, monedă, probabilitate, dată estimată de închidere și un responsabil. O vedeți ca tablă (coloane pe etape, mutați cardul cu mouse-ul) sau ca tabel. Puteți avea mai multe pâlnii, de exemplu una pentru vânzări noi și una pentru reînnoiri, fiecare cu etapele ei.',
           },
           fig('crm-deal-board', 1600, 900, 'Tabla de oportunități din Fineguide, cu etapele New, Qualified, Proposal, Negotiation și Won și cardurile oportunităților', 'Oportunitățile pe tablă, pe etape, cu totalul fiecărei coloane.'),
           {
-            p: 'Pe pagina unei oportunități vezi bara de etape, următorul pas (și dacă e întârziat), valoarea, probabilitatea, persoanele implicate, câmpurile tale, etichetele și comentariile echipei. Filele <strong>Cronologie, Sarcini, Emailuri și Chaturi</strong> adună tot ce s-a întâmplat cu ea.',
+            p: 'Pe pagina unei oportunități vedeți bara de etape, următorul pas (și dacă e întârziat), valoarea, probabilitatea, persoanele implicate, câmpurile dumneavoastră, etichetele și comentariile echipei. Filele <strong>Cronologie, Sarcini, Emailuri și Chaturi</strong> adună tot ce s-a întâmplat cu ea.',
           },
           fig('crm-deal-page', 1600, 1000, 'Pagina unei oportunități în Fineguide, cu bara de etape, pasul următor, valoarea, probabilitatea și filele Cronologie, Sarcini, Emailuri și Chaturi', 'Pagina unei oportunități: etapa, pasul următor, valoarea și tot istoricul ei.'),
           { h3: 'Contacte și companii' },
           {
-            p: 'Contactele au toate numerele de telefon, emailul și conturile de pe aplicațiile de mesagerie. Companiile au codul fiscal (IDNO în Moldova, CUI în România) într-un câmp separat, așa că le cauți și le imporți după el. O persoană poate aparține mai multor companii, iar Fineguide caută în fundal aceeași persoană înregistrată de două ori și ți-o arată în <strong>Duplicate</strong>, ca un om să decidă unirea.',
+            p: 'Contactele au toate numerele de telefon, emailul și conturile de pe aplicațiile de mesagerie. Companiile au codul fiscal (IDNO în Moldova, CUI în România) într-un câmp separat, așa că le căutați și le importați după el. O persoană poate aparține mai multor companii, iar Fineguide caută în fundal aceeași persoană înregistrată de două ori și v-o arată în <strong>Duplicate</strong>, ca un om să decidă unirea.',
           },
           fig('crm-contacts-list', 1600, 844, 'Lista de contacte din Fineguide cu nume, email, telefoane, companie, etichete, oportunități și sarcini', 'Contactele, cu etichete, oportunități și sarcini, plus butonul Import / Export.'),
           fig('crm-companies-list', 1600, 778, 'Lista de companii din Fineguide cu coloana Tax ID pentru codul fiscal', 'Companiile, cu codul fiscal în coloana lui.'),
           { h3: 'Sarcini și tablou de bord' },
           {
-            p: 'Sarcinile stau pe table pe care le denumești tu (de exemplu „Vânzări”, „Livrări”, „Reclamații”), cu prioritate, termen, durată și responsabil, și se sincronizează în ambele sensuri cu Google Calendar. Tabloul de bord arată venitul câștigat, pâlnia deschisă, prognoza ponderată, rata de câștig, media zilelor până la vânzare, de unde vin oportunitățile noi și de ce se pierd.',
+            p: 'Sarcinile stau pe table pe care le denumiți dumneavoastră (de exemplu „Vânzări”, „Livrări”, „Reclamații”), cu prioritate, termen, durată și responsabil, și se sincronizează în ambele sensuri cu Google Calendar. Tabloul de bord arată venitul câștigat, pâlnia deschisă, prognoza ponderată, rata de câștig, media zilelor până la vânzare, de unde vin oportunitățile noi și de ce se pierd.',
           },
           fig('crm-tasks-board', 1600, 933, 'Tabla de sarcini din Fineguide cu coloanele To do, In progress și Done', 'Sarcinile pe tablă: prioritate, termen și clientul de care țin.'),
           fig('crm-dashboard', 1600, 1428, 'Tabloul de bord CRM din Fineguide cu venit câștigat, pâlnie deschisă, prognoză ponderată, rată de câștig și motivele pierderilor', 'Tabloul de bord: cât s-a vândut, ce urmează și de ce se pierd oportunitățile.'),
@@ -162,10 +162,10 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
       },
       {
         id: 'canale',
-        h2: 'Canalele pe care îți scriu clienții, într-un singur CRM',
+        h2: 'Canalele pe care vă scriu clienții, într-un singur CRM',
         blocks: [
           {
-            p: 'În Moldova și în România, clienții nu completează formulare: scriu pe WhatsApp, pe Telegram, în Direct pe Instagram, pe Messenger, în chatul de pe site sau sună. Un CRM care nu primește aceste mesaje te obligă să copiezi de mână. În Fineguide le conectezi direct, din pagina asistentului, la <strong>Conectează aplicații</strong>:',
+            p: 'În Moldova și în România, clienții nu completează formulare: scriu pe WhatsApp, pe Telegram, în Direct pe Instagram, pe Messenger, în chatul de pe site sau sună. Un CRM care nu primește aceste mesaje vă obligă să copiați de mână. În Fineguide le conectați direct, din pagina asistentului, la <strong>Conectează aplicații</strong>:',
           },
           {
             ul: [
@@ -175,11 +175,11 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
               '<strong>Facebook</strong>: conversațiile din Messenger și comentariile de pe pagină.',
               '<strong>Chatul de pe site</strong>: un widget cu interfața în 24 de limbi și mod vocal.',
               '<strong>Email</strong>: căsuțe Google sau orice căsuță IMAP/SMTP, cu firele așezate pe fișa fiecărui client.',
-              '<strong>Telefon</strong>: asistenți AI la apeluri primite și date, pe numerele tale, prin SIP.',
+              '<strong>Telefon</strong>: asistenți AI la apeluri primite și date, pe numerele dumneavoastră, prin SIP.',
             ],
           },
           {
-            p: 'Asistentul AI răspunde primul, iar când clientul cere un om sau se aplică o regulă de-a ta, conversația trece la echipă în <strong>Mesaje</strong>, cu tot istoricul. Indiferent de canal, mesajul ajunge pe aceeași fișă de client.',
+            p: 'Asistentul AI răspunde primul, iar când clientul cere un om sau se aplică una dintre regulile dumneavoastră, conversația trece la echipă în <strong>Mesaje</strong>, cu tot istoricul. Indiferent de canal, mesajul ajunge pe aceeași fișă de client.',
           },
           fig('assistant-connect-apps', 1600, 822, 'Pagina Conectează aplicații a unui asistent Fineguide, cu Slack, WhatsApp, Telegram, Facebook, Instagram, amoCRM și Kommo', 'Canalele se conectează din pagina asistentului.'),
           fig('messages-handover-website', 1600, 1411, 'Conversație din chatul site-ului preluată de un om în Fineguide, cu asistentul AI care predă discuția echipei', 'Un chat de pe site predat de asistent unui coleg, cu tot istoricul.'),
@@ -187,28 +187,28 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
       },
       {
         id: 'migrare',
-        h2: 'Cum muți datele din Excel, Bitrix24, amoCRM sau 1C',
+        h2: 'Cum mutați datele din Excel, Bitrix24, amoCRM sau 1C',
         blocks: [
           {
             p: 'Partea de care se tem cei mai mulți este mutarea datelor. În Fineguide, contactele, companiile și oportunitățile se importă dintr-un fișier XLSX, XLS, CSV sau TSV, din <strong>Contacte → Import / Export</strong> și din butonul <strong>Importați</strong> de la companii și oportunități.',
           },
           { h3: 'Din Excel' },
           {
-            p: 'Încarci tabelul așa cum e. Fineguide găsește singur rândul cu titlurile, chiar dacă deasupra e un titlu, și propune pentru fiecare coloană câmpul potrivit, recunoscând denumirile în română, rusă și engleză: <em>Denumire, Companie, Cod fiscal, IDNO, CUI, Responsabil, Etapa, Pâlnie, Suma, Valuta, Motiv pierdere</em> sau <em>Компания, Название, ИНН, Ответственный, Этап, Воронка, Сумма, Валюта, Причина проигрыша</em>. Coloanele pe care nu le recunoaște le potrivești tu, inclusiv cu câmpurile tale personalizate.',
+            p: 'Încărcați tabelul așa cum e. Fineguide găsește singur rândul cu titlurile, chiar dacă deasupra e un titlu, și propune pentru fiecare coloană câmpul potrivit, recunoscând denumirile în română, rusă și engleză: <em>Denumire, Companie, Cod fiscal, IDNO, CUI, Responsabil, Etapa, Pâlnie, Suma, Valuta, Motiv pierdere</em> sau <em>Компания, Название, ИНН, Ответственный, Этап, Воронка, Сумма, Валюта, Причина проигрыша</em>. Coloanele pe care nu le recunoaște le potriviți dumneavoastră, inclusiv cu câmpurile personalizate.',
           },
           {
-            p: 'Înainte să scrie ceva, importul îți arată ce va face cu fiecare rând: creează o fișă nouă, actualizează una existentă (cu fiecare câmp, de la ce valoare la ce valoare), o lasă neschimbată sau refuză rândul, cu motivul spus pe înțeles. Importul rulează în fundal, iar la final vezi rezultatul.',
+            p: 'Înainte să scrie ceva, importul vă arată ce va face cu fiecare rând: creează o fișă nouă, actualizează una existentă (cu fiecare câmp, de la ce valoare la ce valoare), o lasă neschimbată sau refuză rândul, cu motivul spus pe înțeles. Importul rulează în fundal, iar la final vedeți rezultatul.',
           },
           { h3: 'Din Bitrix24, amoCRM sau alt CRM' },
           {
-            p: 'Exportă clienții, companiile și dealurile din sistemul vechi într-un fișier Excel sau CSV și importă-l în Fineguide. Oportunitățile își păstrează pâlnia și etapa (după nume), statusul (deschisă, câștigată, pierdută), responsabilul (după email sau nume complet), datele de câștig sau pierdere și motivul pierderii. Exporturile din Pipedrive sunt recunoscute direct. Coloana cu ID-ul din sistemul vechi se păstrează: dacă imporți din nou același fișier, fișele existente se actualizează în loc să se dubleze.',
+            p: 'Exportați clienții, companiile și dealurile din sistemul vechi într-un fișier Excel sau CSV și importați-l în Fineguide. Oportunitățile își păstrează pâlnia și etapa (după nume), statusul (deschisă, câștigată, pierdută), responsabilul (după email sau nume complet), datele de câștig sau pierdere și motivul pierderii. Exporturile din Pipedrive sunt recunoscute direct. Coloana cu ID-ul din sistemul vechi se păstrează: dacă importați din nou același fișier, fișele existente se actualizează în loc să se dubleze.',
           },
           { h3: 'Din 1C' },
           {
             p: '1C rămâne programul de contabilitate, iar CRM-ul se leagă de el prin <strong>API-ul REST Fineguide</strong> sau printr-un flux <strong>n8n</strong> (inclus în Fineguide): de exemplu, la o oportunitate câștigată, fluxul trimite datele clientului către 1C, sau aduce zilnic din 1C lista de clienți activi. ID-urile externe fac ca sincronizarea să poată rula din nou fără dubluri.',
           },
           {
-            p: 'Sfat: începe cu un import mic, de 20 – 30 de rânduri, verifică rezultatul, apoi încarcă restul. Iar înainte de import, curăță coloanele pe care nu le mai folosește nimeni: un CRM nou e ocazia să nu muți dezordinea veche.',
+            p: 'Sfat: începeți cu un import mic, de 20 – 30 de rânduri, verificați rezultatul, apoi încărcați restul. Iar înainte de import, curățați coloanele pe care nu le mai folosește nimeni: un CRM nou e ocazia să nu muți dezordinea veche.',
           },
         ],
       },
@@ -217,10 +217,10 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Echipa, rolurile și cine ce vede',
         blocks: [
           {
-            p: 'Într-o organizație Fineguide fiecare om are un rol: <strong>Proprietar, Manager</strong> sau <strong>Membru</strong>. Pe lângă rol, stabilești accesul: <em>doar vizualizare</em>, <em>poate modifica</em> (fără să șteargă) sau <em>acces complet</em>, ori separat pe fiecare modul (CRM, asistenți AI, fluxuri de lucru, Voice QA și altele), cu drept de a vedea, de a modifica și de a șterge. Oamenii se grupează în departamente, cu rolul lor în fiecare.',
+            p: 'Într-o organizație Fineguide fiecare om are un rol: <strong>Proprietar, Manager</strong> sau <strong>Membru</strong>. Pe lângă rol, stabiliți accesul: <em>doar vizualizare</em>, <em>poate modifica</em> (fără să șteargă) sau <em>acces complet</em>, ori separat pe fiecare modul (CRM, asistenți AI, fluxuri de lucru, Voice QA și altele), cu drept de a vedea, de a modifica și de a șterge. Oamenii se grupează în departamente, cu rolul lor în fiecare.',
           },
           {
-            p: 'Echipa discută direct pe fișă: comentarii cu @menționări pe contacte, oportunități și sarcini, iar cronologia arată cine ce a schimbat și când. Pentru apeluri, poți hotărî ca un operator să vadă în Voice QA doar apelurile lui.',
+            p: 'Echipa discută direct pe fișă: comentarii cu @menționări pe contacte, oportunități și sarcini, iar cronologia arată cine ce a schimbat și când. Pentru apeluri, puteți hotărî ca un operator să vadă în Voice QA doar apelurile lui.',
           },
         ],
       },
@@ -229,32 +229,32 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Facturi direct din CRM',
         blocks: [
           {
-            p: 'În secțiunea <strong>Facturi</strong> emiți facturi pentru o companie sau un contact, direct de pe fișa lor: liniile, TVA-ul, datele firmei tale, IBAN-ul și numerotarea se completează o singură dată în setări. Factura pleacă din căsuța ta de email, cu PDF-ul atașat, iar răspunsul clientului ajunge în același fir. Pentru clienții facturați lunar, un plan de facturare creează factura la data stabilită și fie o trimite singur, fie așteaptă aprobarea ta. Facturile neplătite la termen apar singure ca restante. Detalii în <a href="/blog/crm-invoicing-recurring-invoices/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">articolul despre facturare</a>.',
+            p: 'În secțiunea <strong>Facturi</strong> emiteți facturi pentru o companie sau un contact, direct de pe fișa lor: liniile, TVA-ul, datele firmei dumneavoastră, IBAN-ul și numerotarea se completează o singură dată în setări. Factura pleacă din căsuța dvs. de email, cu PDF-ul atașat, iar răspunsul clientului ajunge în același fir. Pentru clienții facturați lunar, un plan de facturare creează factura la data stabilită și fie o trimite singur, fie așteaptă aprobarea dumneavoastră. Facturile neplătite la termen apar singure ca restante. Detalii în <a href="/blog/crm-invoicing-recurring-invoices/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">articolul despre facturare</a>.',
           },
         ],
       },
       {
         id: 'cum-alegi',
-        h2: 'Cum alegi un CRM în Moldova: 9 întrebări de pus',
+        h2: 'Cum alegeți un CRM în Moldova: 9 întrebări de pus',
         blocks: [
           {
-            p: 'Comparațiile între programe CRM se pierd ușor în liste lungi de funcții. Întrebările de mai jos sunt cele care contează pentru o firmă din Moldova sau România, indiferent ce program alegi.',
+            p: 'Comparațiile între programe CRM se pierd ușor în liste lungi de funcții. Întrebările de mai jos sunt cele care contează pentru o firmă din Moldova sau România, indiferent ce program alegeți.',
           },
           {
             ol: [
               '<strong>Lucrează în limba echipei?</strong> Dacă jumătate din colegi preferă rusa și jumătate româna, interfața trebuie să existe în ambele. În Fineguide, fiecare își alege limba.',
-              '<strong>Primește mesajele de pe canalele clienților tăi?</strong> Verifică WhatsApp, Telegram, Instagram, Messenger și chatul de pe site, nu doar emailul.',
+              '<strong>Primește mesajele de pe canalele clienților dumneavoastră?</strong> Verificați WhatsApp, Telegram, Instagram, Messenger și chatul de pe site, nu doar emailul.',
               '<strong>Răspunde cineva la mesaje când echipa nu e la birou?</strong> Un asistent AI care răspunde noaptea și în weekend, în română și rusă, păstrează clientul până dimineață.',
-              '<strong>Cât de ușor imporți datele de acum?</strong> Cere să vezi importul pe fișierul tău real, cu coloanele tale.',
-              '<strong>Se leagă de ce folosești deja?</strong> 1C, magazinul online, telefonia: prin API, webhook-uri sau n8n.',
-              '<strong>Cât costă cu adevărat?</strong> Uită-te la prețul pentru toată echipa, nu la prețul „de la”, și la ce se plătește separat. Fineguide se facturează în euro pentru firmele din Moldova și România.',
-              '<strong>Poți începe fără contract?</strong> Un plan gratuit sau o perioadă de probă îți arată în câteva zile dacă echipa chiar îl folosește.',
+              '<strong>Cât de ușor importați datele de acum?</strong> Cereți să vedeți importul pe fișierul dvs. real, cu coloanele dvs.',
+              '<strong>Se leagă de ce folosiți deja?</strong> 1C, magazinul online, telefonia: prin API, webhook-uri sau n8n.',
+              '<strong>Cât costă cu adevărat?</strong> Uitați-vă la prețul pentru toată echipa, nu la prețul „de la”, și la ce se plătește separat. Fineguide se facturează în euro pentru firmele din Moldova și România.',
+              '<strong>Puteți începe fără contract?</strong> Un plan gratuit sau o perioadă de probă vă arată în câteva zile dacă echipa chiar îl folosește.',
               '<strong>Cine ce vede?</strong> Roluri și acces pe module, ca operatorul să nu vadă rapoartele financiare, iar contabilul să nu mute oportunități.',
-              '<strong>Datele ies la fel de ușor cum intră?</strong> Export în CSV și API, ca să nu rămâi blocat într-un program.',
+              '<strong>Datele ies la fel de ușor cum intră?</strong> Export în CSV și API, ca să nu rămâneți blocați într-un program.',
             ],
           },
           {
-            p: 'Pentru comparații detaliate, cu fiecare fapt despre celelalte programe luat de pe site-ul lor, vezi <a href="/ro/compare/bitrix24/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">Fineguide și Bitrix24</a>, <a href="/ro/compare/kommo-amocrm/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">Fineguide și Kommo / amoCRM</a> și <a href="/ro/best/ai-crm/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">cele mai bune CRM-uri cu AI</a>.',
+            p: 'Pentru comparații detaliate, cu fiecare fapt despre celelalte programe luat de pe site-ul lor, vedeți <a href="/ro/compare/bitrix24/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">Fineguide și Bitrix24</a>, <a href="/ro/compare/kommo-amocrm/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">Fineguide și Kommo / amoCRM</a> și <a href="/ro/best/ai-crm/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">cele mai bune CRM-uri cu AI</a>.',
           },
         ],
       },
@@ -263,17 +263,17 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Implementarea CRM în 7 pași',
         blocks: [
           {
-            p: 'O implementare CRM nu trebuie să dureze luni. Pentru o firmă mică sau medie, pașii de mai jos se fac în câteva zile, iar cei mai mulți se fac de echipa ta, fără programatori.',
+            p: 'O implementare CRM nu trebuie să dureze luni. Pentru o firmă mică sau medie, pașii de mai jos se fac în câteva zile, iar cei mai mulți îi face echipa dumneavoastră, fără programatori.',
           },
           {
             ol: [
-              '<strong>Desenează pâlnia pe hârtie.</strong> Ce etape parcurge un client de la primul mesaj la plată? Cinci – șapte etape ajung de obicei.',
-              '<strong>Creează pâlnia în Setări</strong>, cu probabilitatea fiecărei etape și motivele de câștig și de pierdere pe care vrei să le vezi în rapoarte.',
-              '<strong>Adaugă câmpurile tale</strong> (de exemplu „Oraș”, „Sursă”, „Produs dorit”) la contacte, companii și oportunități.',
-              '<strong>Importă datele</strong> din Excel sau din CRM-ul vechi, întâi un fișier mic de probă.',
-              '<strong>Conectează canalele</strong>: WhatsApp, Telegram, Instagram, Facebook, chatul de pe site și căsuța de email.',
-              '<strong>Pune asistentul AI la lucru</strong>: îi dai site-ul și documentele, alegi ce date să adune și când să predea conversația unui om.',
-              '<strong>Invită echipa</strong>, cu rolul și accesul fiecăruia, și stabilește o regulă simplă: orice client nou și orice promisiune intră în CRM.',
+              '<strong>Desenați pâlnia pe hârtie.</strong> Ce etape parcurge un client de la primul mesaj la plată? Cinci – șapte etape ajung de obicei.',
+              '<strong>Creați pâlnia în Setări</strong>, cu probabilitatea fiecărei etape și motivele de câștig și de pierdere pe care vreți să le vedeți în rapoarte.',
+              '<strong>Adăugați câmpurile dumneavoastră</strong> (de exemplu „Oraș”, „Sursă”, „Produs dorit”) la contacte, companii și oportunități.',
+              '<strong>Importați datele</strong> din Excel sau din CRM-ul vechi, întâi un fișier mic de probă.',
+              '<strong>Conectați canalele</strong>: WhatsApp, Telegram, Instagram, Facebook, chatul de pe site și căsuța de email.',
+              '<strong>Puneți asistentul AI la lucru</strong>: îi dați site-ul și documentele, alegeți ce date să adune și când să predea conversația unui om.',
+              '<strong>Invitați echipa</strong>, cu rolul și accesul fiecăruia, și stabiliți o regulă simplă: orice client nou și orice promisiune intră în CRM.',
             ],
           },
         ],
@@ -305,7 +305,7 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'CRM pe domenii: cum îl folosesc firmele din Moldova',
         blocks: [
           {
-            p: 'Un CRM bun nu arată la fel în fiecare firmă. Pâlnia, câmpurile și canalele se potrivesc după cum vinzi. Iată cum arată configurarea în domeniile care caută cel mai des un program CRM în Moldova. Exemplele sunt ilustrative, nu clienți reali.',
+            p: 'Un CRM bun nu arată la fel în fiecare firmă. Pâlnia, câmpurile și canalele se potrivesc după cum vindeți. Iată cum arată configurarea în domeniile care caută cel mai des un program CRM în Moldova. Exemplele sunt ilustrative, nu clienți reali.',
           },
           { h3: 'Clinici și cabinete stomatologice' },
           {
@@ -313,7 +313,7 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           },
           { h3: 'Imobiliare' },
           {
-            p: 'Un agent ține zeci de cumpărători și de proprietari în paralel. Pe fișa contactului stau bugetul, sectorul (Botanica, Centru, Râșcani) și tipul de locuință, în câmpuri personalizate după care filtrezi. Etichetele separă cumpărătorii de chiriași, iar comentariile cu @menționări mută clientul de la un agent la altul fără să se piardă istoricul vizionărilor.',
+            p: 'Un agent ține zeci de cumpărători și de proprietari în paralel. Pe fișa contactului stau bugetul, sectorul (Botanica, Centru, Râșcani) și tipul de locuință, în câmpuri personalizate după care se poate filtra. Etichetele separă cumpărătorii de chiriași, iar comentariile cu @menționări mută clientul de la un agent la altul fără să se piardă istoricul vizionărilor.',
           },
           { h3: 'Service auto și piese' },
           {
@@ -321,7 +321,7 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           },
           { h3: 'Magazine online și showroom-uri' },
           {
-            p: 'Comenzile vin din chatul de pe site, din Direct și din comentariile de pe Facebook. Fiecare conversație devine contact cu canalul păstrat, iar întrebările repetate (livrare, garanție, mărimi) le preia asistentul. Raportul „de unde vin oportunitățile noi” îți spune pe ce canal merită să investești în reclamă.',
+            p: 'Comenzile vin din chatul de pe site, din Direct și din comentariile de pe Facebook. Fiecare conversație devine contact cu canalul păstrat, iar întrebările repetate (livrare, garanție, mărimi) le preia asistentul. Raportul „de unde vin oportunitățile noi” vă spune pe ce canal merită să investiți în reclamă.',
           },
           { h3: 'Școli, cursuri și centre de instruire' },
           {
@@ -332,7 +332,7 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             p: 'Aici contează compania mai mult decât persoana: codul fiscal IDNO pe fișa companiei, mai multe persoane de contact la același client, oportunități lungi cu probabilitate și dată de închidere. 1C rămâne pentru facturile fiscale și stocuri, iar CRM-ul arată ce oferte sunt deschise, cine trebuie sunat săptămâna asta și de ce s-au pierdut ultimele contracte.',
           },
           {
-            p: 'Indiferent de domeniu, regula e aceeași: începi cu o singură pâlnie și cu canalele pe care îți scriu deja clienții, apoi adaugi automatizări după ce echipa lucrează zilnic în CRM. Pentru comparații detaliate cu sistemele populare, vezi <a href="/ro/compare/bitrix24/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">Fineguide vs Bitrix24</a> și <a href="/ro/compare/kommo-amocrm/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">Fineguide vs Kommo (amoCRM)</a>.',
+            p: 'Indiferent de domeniu, regula e aceeași: începeți cu o singură pâlnie și cu canalele pe care vă scriu deja clienții, apoi adăugați automatizări după ce echipa lucrează zilnic în CRM. Pentru comparații detaliate cu sistemele populare, vedeți <a href="/ro/compare/bitrix24/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">Fineguide vs Bitrix24</a> și <a href="/ro/compare/kommo-amocrm/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">Fineguide vs Kommo (amoCRM)</a>.',
           },
         ],
       },
@@ -342,11 +342,11 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         blocks: [
           {
             ul: [
-              '<strong>Prea multe câmpuri obligatorii.</strong> Dacă un vânzător are nevoie de cinci minute ca să salveze un client, nu-l mai salvează. Începe cu puține câmpuri și adaugă pe parcurs.',
-              '<strong>Pâlnia copiată din alt business.</strong> Etapele trebuie să descrie cum vinzi tu, nu cum vinde un exemplu din internet.',
+              '<strong>Prea multe câmpuri obligatorii.</strong> Dacă un vânzător are nevoie de cinci minute ca să salveze un client, nu-l mai salvează. Începeți cu puține câmpuri și adăugați pe parcurs.',
+              '<strong>Pâlnia copiată din alt business.</strong> Etapele trebuie să descrie cum vindeți dumneavoastră, nu cum vinde un exemplu din internet.',
               '<strong>Canalele lăsate pe dinafară.</strong> Dacă WhatsApp-ul rămâne în telefonul personal, CRM-ul vede doar jumătate din clienți.',
               '<strong>Datele vechi mutate fără curățenie.</strong> Dublurile și coloanele moarte din Excel devin dubluri și câmpuri moarte în CRM.',
-              '<strong>Nimeni nu se uită la rapoarte.</strong> Fixează o întâlnire scurtă pe săptămână în fața tabloului de bord: oportunitățile care stau pe loc ies singure la iveală.',
+              '<strong>Nimeni nu se uită la rapoarte.</strong> Fixați o întâlnire scurtă pe săptămână în fața tabloului de bord: oportunitățile care stau pe loc ies singure la iveală.',
               '<strong>Fără regula „dacă nu e în CRM, nu există”.</strong> Un CRM ținut doar de jumătate din echipă nu arată adevărul nimănui.',
             ],
           },
@@ -357,10 +357,10 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Cât costă un CRM cu AI',
         blocks: [
           {
-            p: 'Planul gratuit Fineguide include CRM-ul pentru tine și încă un coleg, fără card, iar lucrul cu contacte, oportunități și sarcini nu consumă credite. Planurile plătite adaugă locuri în echipă, credite lunare pentru AI, colectarea datelor de către asistenți și fluxuri de lucru. Firmele din Moldova și România plătesc în euro. Toate detaliile sunt pe <a href="/ro/pricing/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">pagina de prețuri</a>.',
+            p: 'Planul gratuit Fineguide include CRM-ul pentru dumneavoastră și încă un coleg, fără card, iar lucrul cu contacte, oportunități și sarcini nu consumă credite. Planurile plătite adaugă locuri în echipă, credite lunare pentru AI, colectarea datelor de către asistenți și fluxuri de lucru. Firmele din Moldova și România plătesc în euro. Toate detaliile sunt pe <a href="/ro/pricing/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">pagina de prețuri</a>.',
           },
           {
-            p: 'Ai întrebări înainte să începi? <a href="/ro/schedule-demo/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">Programează un demo</a> sau scrie-ne de pe <a href="/ro/contact/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">pagina de contact</a>: vorbim română, rusă și engleză, iar clienții din Moldova au și un număr local.',
+            p: 'Aveți întrebări înainte să începeți? <a href="/ro/schedule-demo/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">Programați un demo</a> sau scrieți-ne de pe <a href="/ro/contact/" class="underline underline-offset-4 hover:text-[var(--color-primary)]">pagina de contact</a>: vorbim română, rusă și engleză, iar clienții din Moldova au și un număr local.',
           },
         ],
       },

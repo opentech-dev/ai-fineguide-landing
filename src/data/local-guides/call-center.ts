@@ -39,7 +39,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
     eyebrow: 'Ghid',
     heading: 'Software de call center în 2026: ghidul complet pentru firmele din Moldova și România',
     lead:
-      'Ce face azi un program de call center, cine are nevoie de el, cum preiau agenții vocali AI prima linie, cum suni o listă întreagă fără să aglomerezi echipa și cum verifici calitatea fiecărui apel. Cu ecrane reale din Fineguide, un tabel de alegere și un exemplu lucrat pas cu pas.',
+      'Ce face azi un program de call center, cine are nevoie de el, cum preiau agenții vocali AI prima linie, cum sunați o listă întreagă fără să aglomerați echipa și cum verificați calitatea fiecărui apel. Cu ecrane reale din Fineguide, un tabel de alegere și un exemplu lucrat pas cu pas.',
     contents: 'Cuprins',
     shotNote: 'Ecran real din Fineguide, cu date demonstrative.',
     sections: [
@@ -59,10 +59,10 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             ],
           },
           {
-            p: 'Problema cu patru programe separate este că nu se văd între ele. Operatorul nu știe că clientul a scris ieri pe WhatsApp, managerul de calitate nu știe ce oportunitate era în joc, iar vânzările nu văd că apelul a ieșit prost. Fineguide le pune pe toate pe aceeași platformă: agenți vocali AI pe numerele tale, campanii de apeluri, <a href="/ro/voice-qa/" ${A}>Voice QA</a> pentru evaluarea apelurilor, plus CRM-ul și inboxul de mesaje în care se adună restul conversațiilor cu același client.',
+            p: 'Problema cu patru programe separate este că nu se văd între ele. Operatorul nu știe că clientul a scris ieri pe WhatsApp, managerul de calitate nu știe ce oportunitate era în joc, iar vânzările nu văd că apelul a ieșit prost. Fineguide le pune pe toate pe aceeași platformă: agenți vocali AI pe numerele dumneavoastră, campanii de apeluri, <a href="/ro/voice-qa/" ${A}>Voice QA</a> pentru evaluarea apelurilor, plus CRM-ul și inboxul de mesaje în care se adună restul conversațiilor cu același client.',
           },
           {
-            p: 'Partea de telefonie rămâne a ta. Numerele și minutele rămân la operatorul tău sau în centrala biroului, pe care le conectezi printr-un cont SIP standard sau un trunk SIP. Nu muți numerele și nu schimbi contractul cu operatorul ca să începi.',
+            p: 'Partea de telefonie rămâne a dumneavoastră. Numerele și minutele rămân la operatorul dvs. sau în centrala biroului, pe care le conectați printr-un cont SIP standard sau un trunk SIP. Nu mutați numerele și nu schimbați contractul cu operatorul ca să începeți.',
           },
         ],
       },
@@ -84,7 +84,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             ],
           },
           {
-            p: 'Semnul cel mai clar că ai nevoie de un astfel de program: nu poți răspunde cu cifre la întrebarea „câte apeluri am pierdut săptămâna trecută și ce voiau oamenii aceia?”. Al doilea semn: calitatea apelurilor o afli doar din reclamații.',
+            p: 'Semnul cel mai clar că aveți nevoie de un astfel de program: nu puteți răspunde cu cifre la întrebarea „câte apeluri am pierdut săptămâna trecută și ce voiau oamenii aceia?”. Al doilea semn: calitatea apelurilor o afli doar din reclamații.',
           },
         ],
       },
@@ -93,26 +93,26 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Prima linie: agenți vocali AI care răspund la apeluri',
         blocks: [
           {
-            p: 'Un agent vocal AI este un asistent care vorbește la telefon ca un operator: ascultă, răspunde, pune întrebări și poate fi întrerupt ca un om. În Fineguide este același asistent pe care îl ai deja în chatul de pe site, cu aceleași cunoștințe (paginile site-ului, documentele, răspunsurile scrise de tine) și aceleași acțiuni personalizate, de exemplu verificarea unei comenzi în sistemul tău.',
+            p: 'Un agent vocal AI este un asistent care vorbește la telefon ca un operator: ascultă, răspunde, pune întrebări și poate fi întrerupt ca un om. În Fineguide este același asistent pe care îl aveți deja în chatul de pe site, cu aceleași cunoștințe (paginile site-ului, documentele, răspunsurile scrise de dumneavoastră) și aceleași acțiuni personalizate, de exemplu verificarea unei comenzi în sistemul dumneavoastră.',
           },
           {
             h3: 'Ce face la un apel primit',
           },
           {
             ul: [
-              '<strong>Vorbește în limba apelantului.</strong> Apelurile AI merg în 14 limbi, printre care româna, rusa și engleza. Dacă apelantul trece de la română la rusă, asistentul îl urmează, dintre limbile pe care i le-ai dat.',
+              '<strong>Vorbește în limba apelantului.</strong> Apelurile AI merg în 14 limbi, printre care româna, rusa și engleza. Dacă apelantul trece de la română la rusă, asistentul îl urmează, dintre limbile pe care i le-ați dat.',
               '<strong>Recunoaște clienții.</strong> Dacă numărul apelantului e salvat în Contacte, asistentul îl salută pe prenume.',
-              '<strong>Ține cont de program.</strong> În afara orelor tale, apelul poate suna în continuare, poate fi redirecționat la alt număr sau primește un mesaj și o cerere de revenire.',
+              '<strong>Ține cont de program.</strong> În afara orelor dumneavoastră de lucru, apelul poate suna în continuare, poate fi redirecționat la alt număr sau primește un mesaj și o cerere de revenire.',
               '<strong>Dă apelul unui om.</strong> Când apelantul cere un operator, asistentul îl transferă la numărul echipei, oricând sau doar în orele echipei. În afara lor, preia o cerere de revenire.',
               '<strong>Nu lasă reveniri uitate.</strong> Fiecare cerere de revenire ajunge pe tabla de sarcini din CRM, cu numărul, numele și ce voia clientul.',
-              '<strong>Lasă o transcriere.</strong> Fiecare apel AI se salvează ca transcriere în istoricul conversațiilor, ca să vezi ce s-a vorbit.',
+              '<strong>Lasă o transcriere.</strong> Fiecare apel AI se salvează ca transcriere în istoricul conversațiilor, ca să vedeți ce s-a vorbit.',
             ],
           },
           {
             h3: 'Fiecare număr, asistentul lui',
           },
           {
-            p: 'În <strong>Telefonie → Rutarea numerelor</strong> alegi ce asistent răspunde pe fiecare număr. Poți avea un număr pentru programări cu un asistent care cunoaște orarul medicilor și altul pentru suport, cu un asistent care cunoaște condițiile de livrare. Un număr nealocat se vede imediat în aceeași pagină.',
+            p: 'În <strong>Telefonie → Rutarea numerelor</strong> alegeți ce asistent răspunde pe fiecare număr. Puteți avea un număr pentru programări cu un asistent care cunoaște orarul medicilor și altul pentru suport, cu un asistent care cunoaște condițiile de livrare. Un număr nealocat se vede imediat în aceeași pagină.',
           },
           fig(
             'number-routing',
@@ -122,22 +122,22 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             'Rutarea numerelor: fiecare număr sună la asistentul ales, iar un număr nealocat se vede imediat.',
           ),
           {
-            p: 'Ce rămâne pentru oameni: cazurile delicate, reclamațiile, negocierile și clienții care cer explicit un om. Asta e ideea: AI-ul preia valul de întrebări repetitive, iar operatorii tăi vorbesc doar acolo unde contează. Pentru detalii despre partea vocală, vezi <a href="/ro/voice-ai/" ${A}>telefonia AI</a>.',
+            p: 'Ce rămâne pentru oameni: cazurile delicate, reclamațiile, negocierile și clienții care cer explicit un om. Asta e ideea: AI-ul preia valul de întrebări repetitive, iar operatorii dumneavoastră vorbesc doar acolo unde contează. Pentru detalii despre partea vocală, vedeți <a href="/ro/voice-ai/" ${A}>telefonia AI</a>.',
           },
         ],
       },
       {
         id: 'campanii',
-        h2: 'Apeluri către clienți: campanii fără să blochezi echipa',
+        h2: 'Apeluri către clienți: campanii fără să blocați echipa',
         blocks: [
           {
-            p: 'Partea a doua a unui call center sunt apelurile pe care le faci tu. În Fineguide, o <a href="/ro/campaigns/" ${A}>campanie de apeluri</a> e făcută de agenți vocali AI și are trei tipuri:',
+            p: 'Partea a doua a unui call center sunt apelurile pe care le faceți dumneavoastră. În Fineguide, o <a href="/ro/campaigns/" ${A}>campanie de apeluri</a> e făcută de agenți vocali AI și are trei tipuri:',
           },
           {
             ul: [
-              '<strong>Prospectare</strong>: suni lead-uri sau clienți vechi ca să afli dacă sunt interesați și să le dai pasul următor.',
-              '<strong>Sondaj</strong>: pui aceleași întrebări unei liste întregi (de exemplu „cât de mulțumit ești, de la 1 la 5?”) și primești răspunsurile adunate pe fiecare întrebare.',
-              '<strong>Promoție</strong>: anunți o ofertă și vezi cine e interesat.',
+              '<strong>Prospectare</strong>: sunați lead-uri sau clienți vechi ca să aflați dacă sunt interesați și să le dați pasul următor.',
+              '<strong>Sondaj</strong>: puneți aceleași întrebări unei liste întregi (de exemplu „cât de mulțumit sunteți, de la 1 la 5?”) și primiți răspunsurile adunate pe fiecare întrebare.',
+              '<strong>Promoție</strong>: anunțați o ofertă și vedeți cine e interesat.',
             ],
           },
           {
@@ -145,11 +145,11 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           },
           {
             ol: [
-              '<strong>Audiența.</strong> O iei dintr-un fișier CSV, din contactele CRM sau după etichete și o salvezi ca segment. Rândurile din CSV se potrivesc cu contactele existente după telefon sau email, iar cele noi se creează.',
-              '<strong>Programul.</strong> Alegi zilele, orele de apel pentru fiecare zi și fusul orar, ca nimeni să nu fie sunat la 7 dimineața.',
+              '<strong>Audiența.</strong> O luați dintr-un fișier CSV, din contactele CRM sau după etichete și o salvați ca segment. Rândurile din CSV se potrivesc cu contactele existente după telefon sau email, iar cele noi se creează.',
+              '<strong>Programul.</strong> Alegeți zilele, orele de apel pentru fiecare zi și fusul orar, ca nimeni să nu fie sunat la 7 dimineața.',
               '<strong>Regulile de apel.</strong> Câte apeluri rulează simultan și când se reîncearcă un număr care nu răspunde sau e ocupat.',
-              '<strong>Apelul de test.</strong> Înainte de start, asistentul te sună pe tine, pe numărul tău, ca să auzi exact ce vor auzi clienții.',
-              '<strong>Pornirea și urmărirea.</strong> Vezi fiecare contact cu starea lui: se sună, finalizat, reîncercare programată (cu motivul), nu e interesat, a refuzat. Fiecare contact are legătură spre transcrierea apelului său.',
+              '<strong>Apelul de test.</strong> Înainte de start, asistentul vă sună pe dumneavoastră, pe numărul dvs., ca să auziți exact ce vor auzi clienții.',
+              '<strong>Pornirea și urmărirea.</strong> Vedeți fiecare contact cu starea lui: se sună, finalizat, reîncercare programată (cu motivul), nu e interesat, a refuzat. Fiecare contact are legătură spre transcrierea apelului său.',
             ],
           },
           fig(
@@ -170,7 +170,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             'Răspunsurile unui sondaj telefonic, adunate pe fiecare întrebare.',
           ),
           {
-            p: 'Mai multe despre cum arată o campanie reușită găsești în <a href="/blog/ai-outbound-call-campaigns/" ${A}>articolul despre campaniile de apeluri cu AI</a>.',
+            p: 'Mai multe despre cum arată o campanie reușită găsiți în <a href="/blog/ai-outbound-call-campaigns/" ${A}>articolul despre campaniile de apeluri cu AI</a>.',
           },
         ],
       },
@@ -179,10 +179,10 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Controlul calității: fiecare apel evaluat, nu un eșantion',
         blocks: [
           {
-            p: 'Într-un call center clasic, un supervizor ascultă câteva apeluri pe săptămână din sutele sau miile care au avut loc. Concluziile ies din noroc. Cu <a href="/ro/voice-qa/" ${A}>Voice QA</a>, fiecare înregistrare trimisă este transcrisă și evaluată de AI după regulile tale.',
+            p: 'Într-un call center clasic, un supervizor ascultă câteva apeluri pe săptămână din sutele sau miile care au avut loc. Concluziile ies din noroc. Cu <a href="/ro/voice-qa/" ${A}>Voice QA</a>, fiecare înregistrare trimisă este transcrisă și evaluată de AI după regulile dumneavoastră.',
           },
           {
-            h3: 'Regulile sunt ale tale, pe departamente',
+            h3: 'Regulile sunt ale dumneavoastră, pe departamente',
           },
           {
             p: 'Recepția unei clinici nu are aceleași reguli ca vânzările. În Voice QA, fiecare departament are regulile lui: „s-a prezentat cu numele firmei”, „a confirmat data și ora”, „a propus o alternativă când data nu era liberă”, „n-a promis ceva ce nu putem livra”. Pentru fiecare regulă, evaluarea spune dacă a fost respectată, parțial sau deloc, cu citatul din apel și o sugestie concretă.',
@@ -195,7 +195,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             'Evaluarea unui apel: scorul, rezultatul și motivul, tonul clientului de-a lungul apelului și fiecare regulă.',
           ),
           {
-            h3: 'Ce vezi la fiecare apel',
+            h3: 'Ce vedeți la fiecare apel',
           },
           {
             ul: [
@@ -210,7 +210,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             h3: 'De unde vin apelurile',
           },
           {
-            p: 'Înregistrările ajung în Voice QA în patru feluri: le încarci de mână (Fineguide potrivește singur operatorul și clientul după numele fișierului), le trimiți prin API, vin de la o centrală conectată (printr-un șablon de centrală virtuală sau orice centrală care le poate trimite printr-un API HTTP) sau din aplicația Fineguide de înregistrare a apelurilor pentru Android, pentru echipele care sună de pe telefoanele de serviciu.',
+            p: 'Înregistrările ajung în Voice QA în patru feluri: le încărcați de mână (Fineguide potrivește singur operatorul și clientul după numele fișierului), le trimiteți prin API, vin de la o centrală conectată (printr-un șablon de centrală virtuală sau orice centrală care le poate trimite printr-un API HTTP) sau din aplicația Fineguide de înregistrare a apelurilor pentru Android, pentru echipele care sună de pe telefoanele de serviciu.',
           },
           fig(
             'voiceqa-upload',
@@ -223,7 +223,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             h3: 'De la scor la antrenament',
           },
           {
-            p: 'Lista operatorilor arată, pe departamente, scorul fiecăruia, cum s-a schimbat și regula la care să lucreze. Panoul de coaching adună pentru un operator regulile cele mai slabe și ce au sugerat evaluările, ca discuția de luni dimineață să pornească de la fapte. Raportul de progres arată dacă scorul crește după ce ai schimbat regulile sau scriptul, iar raportul „de ce nu s-a încheiat” adună motivele pentru care clienții n-au cumpărat sau nu s-au programat.',
+            p: 'Lista operatorilor arată, pe departamente, scorul fiecăruia, cum s-a schimbat și regula la care să lucreze. Panoul de coaching adună pentru un operator regulile cele mai slabe și ce au sugerat evaluările, ca discuția de luni dimineață să pornească de la fapte. Raportul de progres arată dacă scorul crește după ce ați schimbat regulile sau scriptul, iar raportul „de ce nu s-a încheiat” adună motivele pentru care clienții n-au cumpărat sau nu s-au programat.',
           },
           fig(
             'voiceqa-staff-list',
@@ -247,7 +247,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             'De ce nu s-au încheiat apelurile cu o programare, adunat din toate evaluările.',
           ),
           {
-            p: 'Rapoartele Voice QA pot fi generate în 30 de limbi, așa că un supervizor vorbitor de rusă și unul de română citesc aceleași evaluări fiecare în limba lui. Iar dacă vrei, un operator poate vedea în Voice QA doar apelurile lui. O listă de verificare bună pentru reguli găsești în <a href="/blog/call-center-qa-checklist/" ${A}>ghidul de control al calității</a>, iar despre antrenarea operatorilor, în <a href="/blog/coach-call-center-agents-with-voice-qa/" ${A}>articolul despre coaching</a>.',
+            p: 'Rapoartele Voice QA pot fi generate în 30 de limbi, așa că un supervizor vorbitor de rusă și unul de română citesc aceleași evaluări fiecare în limba lui. Iar dacă doriți, un operator poate vedea în Voice QA doar apelurile lui. O listă de verificare bună pentru reguli găsiți în <a href="/blog/call-center-qa-checklist/" ${A}>ghidul de control al calității</a>, iar despre antrenarea operatorilor, în <a href="/blog/coach-call-center-agents-with-voice-qa/" ${A}>articolul despre coaching</a>.',
           },
         ],
       },
@@ -269,13 +269,13 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             'Un chat preluat de un coleg de la asistent, cu tot istoricul și o notă internă pentru echipă.',
           ),
           {
-            p: 'Toate se leagă de <a href="/ro/crm/" ${A}>CRM</a>. Pe fișa unui contact vezi chaturile, sarcinile, oportunitățile și apelurile lui, fiecare apel cu scorul său din Voice QA. Când operatorul sună un client, știe ce a cumpărat, ce a scris și cum au mers apelurile anterioare.',
+            p: 'Toate se leagă de <a href="/ro/crm/" ${A}>CRM</a>. Pe fișa unui contact vedeți chaturile, sarcinile, oportunitățile și apelurile lui, fiecare apel cu scorul său din Voice QA. Când operatorul sună un client, știe ce a cumpărat, ce a scris și cum au mers apelurile anterioare.',
           },
         ],
       },
       {
         id: 'automatizare',
-        h2: 'Automatizări pe apeluri: ce se întâmplă după ce închizi',
+        h2: 'Automatizări pe apeluri: ce se întâmplă după ce închideți',
         blocks: [
           {
             p: 'Ce se întâmplă după un apel contează la fel de mult ca apelul. Constructorul vizual de fluxuri din Fineguide pornește un flux când un apel este primit, transcris sau evaluat. Pașii pot clasifica, rezuma sau extrage date cu AI, pot crea o sarcină, adăuga un comentariu, pune o etichetă, muta o oportunitate în altă etapă, trimite un email sau o notificare.',
@@ -285,7 +285,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           },
           {
             ul: [
-              '<strong>Coaching după un apel slab</strong>: când un apel primește un scor sub pragul tău, supervizorul primește o sarcină cu apelul și regula ratată. Există un șablon gata făcut pentru asta.',
+              '<strong>Coaching după un apel slab</strong>: când un apel primește un scor sub pragul stabilit de dumneavoastră, supervizorul primește o sarcină cu apelul și regula ratată. Există un șablon gata făcut pentru asta.',
               '<strong>Reclamație recunoscută</strong>: dacă transcrierea arată o reclamație, apelul primește eticheta potrivită și se creează o sarcină pentru echipa de calitate.',
               '<strong>Oportunitate mutată singură</strong>: un apel de vânzări evaluat cu „s-a vândut” mută oportunitatea în etapa următoare.',
               '<strong>Raport pentru manager</strong>: în fiecare dimineață, un email cu oportunitățile care stau pe loc.',
@@ -299,22 +299,22 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             'Șabloane de fluxuri: printre ele, coaching după un apel cu scor mic.',
           ),
           {
-            p: 'Pentru legături cu alte programe, Fineguide include n8n, cu sute de integrări disponibile prin el, iar un API REST și webhook-uri sunt la îndemâna echipei tale tehnice. Vezi și <a href="/ro/automations/" ${A}>automatizările</a>.',
+            p: 'Pentru legături cu alte programe, Fineguide include n8n, cu sute de integrări disponibile prin el, iar un API REST și webhook-uri sunt la îndemâna echipei dumneavoastră tehnice. Vedeți și <a href="/ro/automations/" ${A}>automatizările</a>.',
           },
         ],
       },
       {
         id: 'indicatori',
-        h2: 'Indicatorii pe care să-i urmărești',
+        h2: 'Indicatorii pe care să-i urmăriți',
         blocks: [
           {
-            p: 'Un call center se conduce după câțiva indicatori, nu după impresii. Iată cei pe care îi vezi direct în Fineguide și ce îți spune fiecare:',
+            p: 'Un call center se conduce după câțiva indicatori, nu după impresii. Iată cei pe care îi vedeți direct în Fineguide și ce vă spune fiecare:',
           },
           {
             table: {
-              head: ['Indicator', 'Ce îți spune', 'Unde îl vezi'],
+              head: ['Indicator', 'Ce vă spune', 'Unde îl vedeți'],
               rows: [
-                ['Scorul mediu de calitate', 'Cât de bine respectă echipa regulile tale, pe departament și pe operator', 'Voice QA → Rapoarte'],
+                ['Scorul mediu de calitate', 'Cât de bine respectă echipa regulile dumneavoastră, pe departament și pe operator', 'Voice QA → Rapoarte'],
                 ['Procentul de apeluri încheiate cu succes', 'Câte apeluri s-au încheiat cu o programare sau o vânzare', 'Voice QA → Rapoarte și Progres'],
                 ['Apeluri sub prag', 'Ce parte din apeluri au ieșit sub nota minimă și cer atenție', 'Voice QA → Progres'],
                 ['Satisfacția clientului', 'Cât de mulțumit a părut clientul, pe o scară de la 1 la 10', 'Voice QA, pe fiecare apel și în rapoarte'],
@@ -333,22 +333,22 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             'Progresul în timp, cu momentul în care s-au schimbat regulile marcat pe grafic.',
           ),
           {
-            p: 'Sfat: nu urmări zece indicatori deodată. Alege doi (de exemplu scorul mediu și procentul de apeluri reușite), stabilește ținta pe o lună și abia apoi adaugă alții.',
+            p: 'Sfat: nu urmăriți zece indicatori deodată. Alegeți doi (de exemplu scorul mediu și procentul de apeluri reușite), stabiliți ținta pe o lună și abia apoi adăugați alții.',
           },
         ],
       },
       {
         id: 'alegere',
-        h2: 'Cum alegi un software de call center: 8 criterii',
+        h2: 'Cum alegeți un software de call center: 8 criterii',
         blocks: [
           {
-            p: 'Prezentările comerciale arată la fel. Întrebările de mai jos te ajută să compari programele pe ce contează în lucrul de zi cu zi:',
+            p: 'Prezentările comerciale arată la fel. Întrebările de mai jos vă ajută să comparați programele pe ce contează în lucrul de zi cu zi:',
           },
           {
             table: {
-              head: ['Criteriu', 'De ce contează', 'Ce să întrebi furnizorul'],
+              head: ['Criteriu', 'De ce contează', 'Ce să întrebați furnizorul'],
               rows: [
-                ['Numerele tale', 'Mutarea numerelor durează și costă', 'Pot păstra operatorul și numerele actuale, prin SIP?'],
+                ['Numerele dumneavoastră', 'Mutarea numerelor durează și costă', 'Pot păstra operatorul și numerele actuale, prin SIP?'],
                 ['Limbile', 'În Moldova se vorbește română și rusă, adesea în același apel', 'Răspunde AI-ul în română și în rusă, după cum vorbește apelantul?'],
                 ['Transferul la un om', 'Unii clienți vor un om, punct', 'Cum ajunge apelantul la un operator și ce se întâmplă în afara programului?'],
                 ['Apelurile efectuate', 'Sondajele și reamintirile consumă ore din tura echipei', 'Pot suna o listă întreagă cu AI, cu program, reapelări și apel de test?'],
@@ -360,27 +360,27 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             },
           },
           {
-            p: 'Un ghid comparativ, cu mai multe programe puse unul lângă altul, găsești în <a href="/ro/best/call-center-software/" ${A}>cele mai bune programe pentru call center</a>.',
+            p: 'Un ghid comparativ, cu mai multe programe puse unul lângă altul, găsiți în <a href="/ro/best/call-center-software/" ${A}>cele mai bune programe pentru call center</a>.',
           },
         ],
       },
       {
         id: 'lansare',
-        h2: 'Cum lansezi call center-ul în patru săptămâni',
+        h2: 'Cum lansați call center-ul în patru săptămâni',
         blocks: [
           {
-            p: 'Nu trebuie să schimbi totul într-o zi. Un plan care funcționează pentru o echipă mică sau mijlocie:',
+            p: 'Nu trebuie să schimbați totul într-o zi. Un plan care funcționează pentru o echipă mică sau mijlocie:',
           },
           {
             ol: [
-              '<strong>Săptămâna 1: calitatea întâi.</strong> Scrie regulile pentru fiecare departament (5–8 reguli, nu 30) și încarcă în Voice QA apelurile înregistrate din ultima lună. Ai imediat un punct de plecare: scorul mediu de azi și regulile cele mai slabe.',
-              '<strong>Săptămâna 2: asistentul.</strong> Dă-i asistentului cunoștințele (site-ul, lista de prețuri, condițiile de livrare, răspunsurile la cele mai dese 20 de întrebări). Testează-l mai întâi în chatul de pe site, unde greșelile se văd ușor.',
-              '<strong>Săptămâna 3: telefonul.</strong> Conectează linia prin SIP, alocă numărul asistentului, setează programul, transferul la echipă și cererile de revenire. Sună-l tu și colegii, în română și în rusă, apoi deschide-l pentru clienți pe un singur număr.',
-              '<strong>Săptămâna 4: prima campanie.</strong> Alege o listă mică (de exemplu, clienții de luna trecută) și un sondaj de satisfacție de trei întrebări. Fă apelul de test, pornește campania și citește răspunsurile.',
+              '<strong>Săptămâna 1: calitatea întâi.</strong> Scrieți regulile pentru fiecare departament (5–8 reguli, nu 30) și încărcați în Voice QA apelurile înregistrate din ultima lună. Aveți imediat un punct de plecare: scorul mediu de azi și regulile cele mai slabe.',
+              '<strong>Săptămâna 2: asistentul.</strong> Dați-i asistentului cunoștințele (site-ul, lista de prețuri, condițiile de livrare, răspunsurile la cele mai dese 20 de întrebări). Testați-l mai întâi în chatul de pe site, unde greșelile se văd ușor.',
+              '<strong>Săptămâna 3: telefonul.</strong> Conectați linia prin SIP, alocați numărul asistentului, setați programul, transferul la echipă și cererile de revenire. Sunați-l dumneavoastră și colegii, în română și în rusă, apoi deschideți-l pentru clienți pe un singur număr.',
+              '<strong>Săptămâna 4: prima campanie.</strong> Alegeți o listă mică (de exemplu, clienții de luna trecută) și un sondaj de satisfacție de trei întrebări. Faceți apelul de test, porniți campania și citiți răspunsurile.',
             ],
           },
           {
-            p: 'După prima lună, compară scorul mediu și apelurile ratate cu punctul de plecare. Abia apoi extinde: mai multe numere, mai multe campanii, fluxuri automate.',
+            p: 'După prima lună, comparați scorul mediu și apelurile ratate cu punctul de plecare. Abia apoi extindeți: mai multe numere, mai multe campanii, fluxuri automate.',
           },
         ],
       },
@@ -412,16 +412,16 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         blocks: [
           {
             ul: [
-              '<strong>Prea multe reguli de calitate.</strong> 30 de reguli înseamnă că nimeni nu știe ce contează. Începe cu 5–8, pe departament.',
-              '<strong>Asistent fără cunoștințe.</strong> Un agent vocal AI e atât de bun cât informațiile pe care i le dai. Adaugă prețurile, condițiile și răspunsurile exacte la întrebările frecvente înainte să-l pui pe telefon.',
-              '<strong>Fără drum spre un om.</strong> Clientul care vrea un operator trebuie să ajungă la unul. Setează transferul și cererea de revenire din prima zi.',
-              '<strong>Campanii fără apel de test.</strong> Ascultă întotdeauna primul apel pe numărul tău. Un nume pronunțat greșit sau o întrebare prea lungă se repară în două minute.',
+              '<strong>Prea multe reguli de calitate.</strong> 30 de reguli înseamnă că nimeni nu știe ce contează. Începeți cu 5–8, pe departament.',
+              '<strong>Asistent fără cunoștințe.</strong> Un agent vocal AI e atât de bun cât informațiile pe care i le dați. Adăugați prețurile, condițiile și răspunsurile exacte la întrebările frecvente înainte să-l puneți pe telefon.',
+              '<strong>Fără drum spre un om.</strong> Clientul care vrea un operator trebuie să ajungă la unul. Setați transferul și cererea de revenire din prima zi.',
+              '<strong>Campanii fără apel de test.</strong> Ascultați întotdeauna primul apel pe numărul dumneavoastră. Un nume pronunțat greșit sau o întrebare prea lungă se repară în două minute.',
               '<strong>Calitatea ca pedeapsă.</strong> Voice QA e un instrument de antrenament. Echipele care discută scorurile ca să învețe cresc; cele care le folosesc doar pentru sancțiuni ascund problemele.',
               '<strong>Telefonul separat de rest.</strong> Dacă apelurile nu ajung pe fișa clientului, operatorul vorbește cu un necunoscut de fiecare dată.',
             ],
           },
           {
-            p: 'Vrei să vezi cum ar arăta pe apelurile tale? <a href="/ro/schedule-demo/" ${A}>Programează un demo</a> sau începe direct: încarcă câteva înregistrări în Voice QA și vezi primele evaluări. Prețurile sunt pe <a href="/ro/pricing/" ${A}>pagina de prețuri</a>, iar pentru întrebări ne găsești pe <a href="/ro/contact/" ${A}>pagina de contact</a>: vorbim română, rusă și engleză.',
+            p: 'Vreți să vedeți cum ar arăta pe apelurile dumneavoastră? <a href="/ro/schedule-demo/" ${A}>Programați un demo</a> sau începeți direct: încărcați câteva înregistrări în Voice QA și vedeți primele evaluări. Prețurile sunt pe <a href="/ro/pricing/" ${A}>pagina de prețuri</a>, iar pentru întrebări ne găsiți pe <a href="/ro/contact/" ${A}>pagina de contact</a>: vorbim română, rusă și engleză.',
           },
         ],
       },

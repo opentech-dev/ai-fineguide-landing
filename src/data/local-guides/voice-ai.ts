@@ -42,7 +42,7 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
     eyebrow: 'Ghid',
     heading: 'Agent vocal AI pentru firme din Moldova și România: ghidul complet',
     lead:
-      'Ce este un agent vocal AI, prin ce diferă de un meniu IVR și de o recepționeră, cine are nevoie de el, cum îl pui pe numerele tale și cum suni o listă întreagă de clienți. Cu ecrane reale din Fineguide și un exemplu lucrat pas cu pas.',
+      'Ce este un agent vocal AI, prin ce diferă de un meniu IVR și de o recepționeră, cine are nevoie de el, cum îl puneți pe numerele dumneavoastră și cum sunați o listă întreagă de clienți. Cu ecrane reale din Fineguide și un exemplu lucrat pas cu pas.',
     contents: 'Cuprins',
     shotNote: 'Ecran real din Fineguide, cu date demonstrative.',
     sections: [
@@ -51,22 +51,22 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Ce este un agent vocal AI, pe scurt',
         blocks: [
           {
-            p: 'Un agent vocal AI este un asistent care vorbește la telefon. Răspunde la apeluri, înțelege ce spune omul de la celălalt capăt, caută răspunsul în ce l-ai învățat și îl spune cu voce, în timp real, fără pauzele lungi ale unui robot clasic. Poate și să sune el: o listă de clienți, un sondaj, o ofertă.',
+            p: 'Un agent vocal AI este un asistent care vorbește la telefon. Răspunde la apeluri, înțelege ce spune omul de la celălalt capăt, caută răspunsul în ce l-ați învățat și îl spune cu voce, în timp real, fără pauzele lungi ale unui robot clasic. Poate și să sune el: o listă de clienți, un sondaj, o ofertă.',
           },
           {
             p: 'Diferența față de un robot cu „apăsați tasta 1” e simplă: clientul vorbește normal. Spune „aș vrea să știu dacă aveți ulei pentru o Dacia Logan din 2015 și cât durează schimbul” și primește un răspuns, nu un meniu. Dacă începe în română și trece pe rusă, agentul îl urmează.',
           },
           {
-            p: 'În Fineguide, agentul vocal nu e un produs separat. Este <strong>același asistent AI</strong> pe care îl folosești deja în chatul de pe site, pe WhatsApp sau pe Telegram, pus pe numerele tale de telefon. Știe aceleași lucruri, respectă aceleași instrucțiuni și scrie în același CRM. De aceea îl configurezi o singură dată.',
+            p: 'În Fineguide, agentul vocal nu e un produs separat. Este <strong>același asistent AI</strong> pe care îl folosiți deja în chatul de pe site, pe WhatsApp sau pe Telegram, pus pe numerele dumneavoastră de telefon. Știe aceleași lucruri, respectă aceleași instrucțiuni și scrie în același CRM. De aceea îl configurați o singură dată.',
           },
           {
-            p: 'Pe scurt, un agent vocal AI face trei lucruri: <strong>răspunde</strong> la apelurile primite, la orice oră; <strong>preia</strong> ce vrea clientul și lasă echipei o sarcină clară; <strong>sună</strong> listele de clienți pe care nu ai timp să le suni de mână.',
+            p: 'Pe scurt, un agent vocal AI face trei lucruri: <strong>răspunde</strong> la apelurile primite, la orice oră; <strong>preia</strong> ce vrea clientul și lasă echipei o sarcină clară; <strong>sună</strong> listele de clienți pe care nu aveți timp să le sunați de mână.',
           },
         ],
       },
       {
         id: 'ivr-om-ai',
-        h2: 'Meniu IVR, recepționeră sau agent vocal AI: ce alegi pentru ce apel',
+        h2: 'Meniu IVR, recepționeră sau agent vocal AI: ce alegeți pentru ce apel',
         blocks: [
           {
             p: 'Nu orice apel are nevoie de AI și nu orice apel trebuie să ajungă la un om. Cele mai multe firme folosesc o combinație. Tabelul de mai jos arată unde e bună fiecare variantă.',
@@ -79,7 +79,7 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
                 ['Cum vorbește clientul', 'Apasă taste sau spune cuvinte fixe', 'Vorbește liber', 'Vorbește liber, în limba lui'],
                 ['Când răspunde', 'Mereu, dar doar cu meniul', 'În programul de lucru', 'Mereu, inclusiv noaptea și în weekend'],
                 ['Câte apeluri deodată', 'Multe', 'Unul pe om', 'Mai multe apeluri deodată'],
-                ['Întrebări noi', 'Nu le înțelege', 'Le rezolvă', 'Le rezolvă din ce l-ai învățat sau trimite la un om'],
+                ['Întrebări noi', 'Nu le înțelege', 'Le rezolvă', 'Le rezolvă din ce l-ați învățat sau trimite la un om'],
                 ['Română și rusă', 'Două meniuri separate', 'Depinde de om', 'Trece singur în limba clientului'],
                 ['Ce rămâne după apel', 'Nimic sau un cod de tastă', 'Ce notează omul', 'Transcrierea în istoric și sarcini în CRM'],
                 ['Cazuri delicate, negocieri', 'Nu', 'Da, cel mai bine', 'Le predă unui om'],
@@ -87,7 +87,7 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             },
           },
           {
-            p: 'Regula practică: lasă agentul AI pe întrebările care se repetă (program, prețuri, adresă, starea unei comenzi, o programare) și pe orele în care nu răspunde nimeni. Lasă oamenii pe ce cere judecată: o reclamație, o negociere, un client nervos. Un agent bun știe să recunoască momentul și să dea apelul mai departe.',
+            p: 'Regula practică: lăsați agentul AI pe întrebările care se repetă (program, prețuri, adresă, starea unei comenzi, o programare) și pe orele în care nu răspunde nimeni. Lăsați oamenii pe ce cere judecată: o reclamație, o negociere, un client nervos. Un agent bun știe să recunoască momentul și să dea apelul mai departe.',
           },
         ],
       },
@@ -100,13 +100,13 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           },
           {
             ul: [
-              `<strong>Clinici și cabinete stomatologice.</strong> Pacienții sună pentru program, prețuri orientative, pregătirea pentru analize, adresă. Agentul răspunde, iar cine vrea o programare lasă o cerere de revenire, care ajunge la recepție ca sarcină. Vezi și ${a('/ro/industries/clinics/', 'soluția pentru clinici')}.`,
+              `<strong>Clinici și cabinete stomatologice.</strong> Pacienții sună pentru program, prețuri orientative, pregătirea pentru analize, adresă. Agentul răspunde, iar cine vrea o programare lasă o cerere de revenire, care ajunge la recepție ca sarcină. Vedeți și ${a('/ro/industries/clinics/', 'soluția pentru clinici')}.`,
               '<strong>Service-uri auto și vulcanizări.</strong> „Aveți loc mâine?”, „Cât costă schimbul de plăcuțe?”, „Ce program aveți sâmbătă?”. Întrebări scurte, multe, la ore de vârf, exact când mecanicii au mâinile ocupate.',
               `<strong>Agenții imobiliare.</strong> Un anunț bun aduce zeci de apeluri în prima zi. Agentul spune detaliile obiectului, întreabă ce caută omul și lasă agentului imobiliar o listă de oameni de sunat înapoi. Detalii la ${a('/ro/industries/real-estate/', 'soluția pentru imobiliare')}.`,
-              '<strong>Livrări și magazine online.</strong> „Unde e coletul meu?” e cea mai frecventă întrebare. Prin acțiunile pe care le configurezi, asistentul poate verifica starea comenzii în sistemul tău, la telefon ca și în chat.',
-              `<strong>Hoteluri și pensiuni.</strong> Oaspeții sună din alte țări, la ore târzii, în engleză, rusă sau română. Agentul răspunde în limba lor. Vezi ${a('/ro/industries/hotels-travel/', 'soluția pentru hoteluri')}.`,
+              '<strong>Livrări și magazine online.</strong> „Unde e coletul meu?” e cea mai frecventă întrebare. Prin acțiunile pe care le configurați, asistentul poate verifica starea comenzii în sistemul dumneavoastră, la telefon ca și în chat.',
+              `<strong>Hoteluri și pensiuni.</strong> Oaspeții sună din alte țări, la ore târzii, în engleză, rusă sau română. Agentul răspunde în limba lor. Vedeți ${a('/ro/industries/hotels-travel/', 'soluția pentru hoteluri')}.`,
               `<strong>Școli private, cursuri, grădinițe.</strong> În perioada înscrierilor telefonul nu se oprește. Agentul explică programul, condițiile și pașii de înscriere, iar părinții care vor o întâlnire primesc un apel înapoi. Mai multe la ${a('/ro/industries/education/', 'soluția pentru educație')}.`,
-              `<strong>Call center-e.</strong> Agentul preia primul nivel, iar operatorii rămân pe cazurile grele. Pentru întreaga imagine vezi ${a('/ro/call-center/', 'pagina despre call center')}.`,
+              `<strong>Call center-e.</strong> Agentul preia primul nivel, iar operatorii rămân pe cazurile grele. Pentru întreaga imagine vedeți ${a('/ro/call-center/', 'pagina despre call center')}.`,
             ],
           },
         ],
@@ -116,26 +116,26 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Cum răspunde agentul la apelurile primite, 24 din 24',
         blocks: [
           {
-            p: 'Un apel primit trece prin câțiva pași, pe care îi setezi o singură dată:',
+            p: 'Un apel primit trece prin câțiva pași, pe care îi setați o singură dată:',
           },
           {
             ol: [
-              '<strong>Numărul ajunge la asistentul ales.</strong> În <em>Telefonie → Rutarea numerelor</em> vezi toate numerele conectate și alegi, pentru fiecare, asistentul care răspunde. Un număr pentru vânzări poate avea un asistent, iar unul pentru suport, altul.',
-              '<strong>Clientul e salutat.</strong> Dacă activezi salutul pe nume și numărul apelantului e salvat în contactele din CRM, asistentul îl salută pe prenume.',
-              '<strong>Conversația.</strong> Clientul vorbește liber. Asistentul răspunde din documentele, paginile de site și răspunsurile exacte pe care i le-ai dat, poate căuta pe web dacă i-ai permis și poate rula acțiunile tale (de exemplu, verificarea unei comenzi). Așteaptă rezultatul real înainte să răspundă, deci nu inventează o stare a comenzii.',
+              '<strong>Numărul ajunge la asistentul ales.</strong> În <em>Telefonie → Rutarea numerelor</em> vedeți toate numerele conectate și alegeți, pentru fiecare, asistentul care răspunde. Un număr pentru vânzări poate avea un asistent, iar unul pentru suport, altul.',
+              '<strong>Clientul e salutat.</strong> Dacă activați salutul pe nume și numărul apelantului e salvat în contactele din CRM, asistentul îl salută pe prenume.',
+              '<strong>Conversația.</strong> Clientul vorbește liber. Asistentul răspunde din documentele, paginile de site și răspunsurile exacte pe care i le-ați dat, poate căuta pe web dacă i-ați permis și poate rula acțiunile dumneavoastră (de exemplu, verificarea unei comenzi). Așteaptă rezultatul real înainte să răspundă, deci nu inventează o stare a comenzii.',
               '<strong>Clientul poate întrerupe.</strong> Dacă vorbește peste asistent, acesta se oprește și ascultă, ca un om.',
-              '<strong>Un om, când se cere.</strong> Cine vrea să vorbească cu o persoană este transferat la numărul call center-ului tău, dacă vrei doar în programul acestuia. În afara lui, cererea rămâne în CRM ca sarcină de revenire, cu numărul clientului și o notă scurtă despre ce a vrut.',
+              '<strong>Un om, când se cere.</strong> Cine vrea să vorbească cu o persoană este transferat la numărul call center-ului dumneavoastră, dacă doriți doar în programul acestuia. În afara lui, cererea rămâne în CRM ca sarcină de revenire, cu numărul clientului și o notă scurtă despre ce a vrut.',
               '<strong>După apel.</strong> Convorbirea se salvează ca transcriere în istoricul conversațiilor, alături de chaturi, iar cererile de revenire stau pe tabla de sarcini.',
             ],
           },
-          fig('number-routing', 1600, 667, 'Pagina Rutarea numerelor din Fineguide: patru numere, trei rutate către asistenți și unul nerutat', 'Fiecare număr răspunde cu asistentul pe care l-ai ales.'),
+          fig('number-routing', 1600, 667, 'Pagina Rutarea numerelor din Fineguide: patru numere, trei rutate către asistenți și unul nerutat', 'Fiecare număr răspunde cu asistentul pe care l-ați ales.'),
           { h3: 'Ce se întâmplă în afara programului' },
           {
-            p: 'Alegi una din trei variante: apelul sună mai departe ca până acum, se redirecționează către alt număr (de exemplu, telefonul de serviciu al managerului) sau asistentul răspunde cu un mesaj și preia o cerere de revenire. Mulți aleg să lase agentul să răspundă tot timpul: noaptea nu e nimeni la birou, dar întrebările despre program, adresă și servicii primesc oricum răspuns.',
+            p: 'Alegeți una din trei variante: apelul sună mai departe ca până acum, se redirecționează către alt număr (de exemplu, telefonul de serviciu al managerului) sau asistentul răspunde cu un mesaj și preia o cerere de revenire. Mulți aleg să lase agentul să răspundă tot timpul: noaptea nu e nimeni la birou, dar întrebările despre program, adresă și servicii primesc oricum răspuns.',
           },
           { h3: 'Programări și cereri de revenire' },
           {
-            p: 'În chat, asistentul poate face o programare direct în sistemul tău, prin acțiunile configurate. La telefon, pentru o programare lasă echipei o sarcină de revenire cu ce a cerut clientul: ziua dorită, serviciul, numărul. Recepția sună înapoi și confirmă. Pentru o clinică sau un service, asta înseamnă că niciun apel de seară nu se pierde, iar dimineața lista e gata.',
+            p: 'În chat, asistentul poate face o programare direct în sistemul dumneavoastră, prin acțiunile configurate. La telefon, pentru o programare lasă echipei o sarcină de revenire cu ce a cerut clientul: ziua dorită, serviciul, numărul. Recepția sună înapoi și confirmă. Pentru o clinică sau un service, asta înseamnă că niciun apel de seară nu se pierde, iar dimineața lista e gata.',
           },
           fig('crm-tasks-board', 1600, 934, 'Tabla de sarcini din CRM-ul Fineguide, cu coloanele De făcut, În lucru și Gata, cu prioritate și termen pe fiecare card', 'Cererile de revenire ajung pe tabla de sarcini, cu termen și responsabil.'),
         ],
@@ -145,13 +145,13 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Română, rusă și încă 12 limbi, în același apel',
         blocks: [
           {
-            p: 'În Moldova, un client poate începe în română și continua în rusă, iar un oaspete de hotel poate suna în engleză. Agentul vocal Fineguide vorbește <strong>14 limbi</strong>: engleză, română, rusă, spaniolă, franceză, germană, italiană, portugheză, poloneză, turcă, arabă, japoneză, coreeană și chineză. Dacă îi dai unui asistent mai multe limbi, răspunde în limba în care vorbește apelantul.',
+            p: 'În Moldova, un client poate începe în română și continua în rusă, iar un oaspete de hotel poate suna în engleză. Agentul vocal Fineguide vorbește <strong>14 limbi</strong>: engleză, română, rusă, spaniolă, franceză, germană, italiană, portugheză, poloneză, turcă, arabă, japoneză, coreeană și chineză. Dacă îi dați unui asistent mai multe limbi, răspunde în limba în care vorbește apelantul.',
           },
           {
-            p: 'Vocea o alegi tu: o voce anume sau doar genul ei, masculină ori feminină. O asculți înainte ca asistentul să intre pe linie. Fiecare apel rulează pe un singur motor vocal în timp real, care ascultă și răspunde în timp ce omul vorbește, așa că nu ai de ales motoare sau modele.',
+            p: 'Vocea o alegeți dumneavoastră: o voce anume sau doar genul ei, masculină ori feminină. O ascultați înainte ca asistentul să intre pe linie. Fiecare apel rulează pe un singur motor vocal în timp real, care ascultă și răspunde în timp ce omul vorbește, așa că nu aveți de ales motoare sau modele.',
           },
           {
-            p: 'Sfat: scrie instrucțiunile asistentului în limba în care vorbesc cei mai mulți clienți ai tăi și dă-i exemple de formulări locale. „Vulcanizare”, „talon”, „buletin”, „IDNO” sunt cuvinte pe care clienții din Moldova le spun firesc; un asistent care le întâlnește în documentele tale le recunoaște mai ușor.',
+            p: 'Sfat: scrieți instrucțiunile asistentului în limba în care vorbesc cei mai mulți dintre clienții dumneavoastră și dați-i exemple de formulări locale. „Vulcanizare”, „talon”, „buletin”, „IDNO” sunt cuvinte pe care clienții din Moldova le spun firesc; un asistent care le întâlnește în documentele dvs. le recunoaște mai ușor.',
           },
         ],
       },
@@ -164,16 +164,16 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           },
           {
             ul: [
-              '<strong>Site-ul tău</strong>, cu toate subpaginile, recitit automat zilnic sau săptămânal, ca prețurile și programul să fie la zi.',
+              '<strong>Site-ul dumneavoastră</strong>, cu toate subpaginile, recitit automat zilnic sau săptămânal, ca prețurile și programul să fie la zi.',
               '<strong>Documente</strong>: PDF, Word, Excel, CSV, TXT, HTML, Markdown, JSON. Lista de prețuri, condițiile de livrare, regulamentul, fișele produselor.',
-              '<strong>Răspunsuri exacte</strong> pe care le scrii tu pentru întrebările unde formularea contează („Lucrați sâmbăta?”, „Ce acte îmi trebuie?”).',
-              '<strong>Căutarea pe web</strong>, doar când nu găsește răspunsul în ce a învățat, cu site-uri preferate sau evitate. Sau modul „răspunde doar din ce ai învățat”.',
-              '<strong>Acțiunile tale</strong>: cereri către sistemele firmei (starea unei comenzi, disponibilitatea unui produs), construite dintr-o comandă cURL lipită sau dintr-un flux n8n.',
+              '<strong>Răspunsuri exacte</strong> pe care le scrieți dumneavoastră pentru întrebările unde formularea contează („Lucrați sâmbăta?”, „Ce acte îmi trebuie?”).',
+              '<strong>Căutarea pe web</strong>, doar când nu găsește răspunsul în ce a învățat, cu site-uri preferate sau evitate. Sau modul în care răspunde doar din ce a învățat.',
+              '<strong>Acțiunile dumneavoastră</strong>: cereri către sistemele firmei (starea unei comenzi, disponibilitatea unui produs), construite dintr-o comandă cURL lipită sau dintr-un flux n8n.',
             ],
           },
           fig('learning-context-documents', 1600, 923, 'Pagina Context de învățare a unui asistent Fineguide, fila Documente, cu șase fișiere gata de folosit', 'Documentele din care învață asistentul: aceleași pentru chat și pentru telefon.'),
           {
-            p: `Pentru că e aceeași bază, o corectezi o singură dată. Dacă schimbi prețul unui serviciu pe site, după următoarea recitire îl spun corect și chatul, și telefonul. Detalii despre chat găsești pe pagina ${a('/ro/website-ai-chatbot/', 'chatbot AI pentru site')}.`,
+            p: `Pentru că e aceeași bază, o corectați o singură dată. Dacă schimbați prețul unui serviciu pe site, după următoarea recitire îl spun corect și chatul, și telefonul. Detalii despre chat găsiți pe pagina ${a('/ro/website-ai-chatbot/', 'chatbot AI pentru site')}.`,
           },
         ],
       },
@@ -182,7 +182,7 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Apeluri efectuate: campanii de prospectare, sondaj și promoție',
         blocks: [
           {
-            p: 'Partea a doua a telefoniei AI este să suni tu, la scară. În Fineguide, apelurile către clienți pornesc ca o <strong>campanie</strong>: cui suni, ce spune asistentul și când are voie să sune. Există trei feluri de campanii:',
+            p: 'Partea a doua a telefoniei AI este să sunați dumneavoastră, la scară. În Fineguide, apelurile către clienți pornesc ca o <strong>campanie</strong>: pe cine sunați, ce spune asistentul și când are voie să sune. Există trei feluri de campanii:',
           },
           {
             ul: [
@@ -191,38 +191,38 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
               '<strong>Promoție</strong>: o ofertă limitată în timp. Din fiecare apel reiese un singur rezultat (acceptă, refuză sau vrea să fie sunat din nou), iar raportul le adună într-o pâlnie, cu tonul general al fiecărui client.',
             ],
           },
-          { h3: 'Cui suni' },
+          { h3: 'Pe cine sunați' },
           {
-            p: 'Alegi segmente din CRM sau imporți un fișier CSV cu contacte. În script poți pune câmpuri ca {{firstName}} sau câmpurile tale personalizate, completate pentru fiecare om în momentul apelului. Dacă unui contact îi lipsește un câmp, e sunat oricum, iar asistentul știe că acel câmp lipsește și nu inventează.',
+            p: 'Alegeți segmente din CRM sau importați un fișier CSV cu contacte. În script puteți pune câmpuri ca {{firstName}} sau câmpurile dumneavoastră personalizate, completate pentru fiecare om în momentul apelului. Dacă unui contact îi lipsește un câmp, e sunat oricum, iar asistentul știe că acel câmp lipsește și nu inventează.',
           },
-          { h3: 'Când suni' },
+          { h3: 'Când sunați' },
           {
-            p: 'Campania are o zi de început, o ultimă zi și ore de apelare pentru fiecare zi a săptămânii, toate citite pe fusul orar al campaniei. Dacă nu răspunde nimeni sau e ocupat, apelul se reia după intervalul ales de tine, de un număr stabilit de ori.',
+            p: 'Campania are o zi de început, o ultimă zi și ore de apelare pentru fiecare zi a săptămânii, toate citite pe fusul orar al campaniei. Dacă nu răspunde nimeni sau e ocupat, apelul se reia după intervalul ales de dumneavoastră, de un număr stabilit de ori.',
           },
-          { h3: 'Înainte să pornești' },
+          { h3: 'Înainte să porniți' },
           {
-            p: 'Faci un apel de test pe propriul telefon: auzi exact ce va auzi clientul. Abia apoi pornești campania. Pe pagina ei vezi pașii Ciornă → Programare → Apelare → Finalizată și câte contacte au fost sunate.',
+            p: 'Faceți un apel de test pe propriul telefon: auziți exact ce va auzi clientul. Abia apoi porniți campania. Pe pagina ei vedeți pașii Ciornă → Programare → Apelare → Finalizată și câte contacte au fost sunate.',
           },
           fig('campaign-report-full', 1600, 1500, 'Pagina unei campanii de sondaj finalizate în Fineguide: pașii campaniei, programul, graficul rezultatelor, întrebările și regulile de apelare', 'O campanie de sondaj încheiată: programul, rezultatele și regulile de apelare, pe o singură pagină.'),
           fig('campaign-survey-answers', 1600, 800, 'Raportul unui sondaj telefonic în Fineguide: o întrebare cu scală de notare și media ei și o întrebare da / nu cu procentul', 'Răspunsurile la sondaj, adunate pe fiecare întrebare.'),
           {
-            p: `Detalii despre campanii găsești pe ${a('/ro/campaigns/', 'pagina campaniilor')}, iar un ghid pas cu pas (în engleză) în ${a('/blog/ai-outbound-call-campaigns/', 'articolul despre campanii de apeluri AI')}.`,
+            p: `Detalii despre campanii găsiți pe ${a('/ro/campaigns/', 'pagina campaniilor')}, iar un ghid pas cu pas (în engleză) în ${a('/blog/ai-outbound-call-campaigns/', 'articolul despre campanii de apeluri AI')}.`,
           },
         ],
       },
       {
         id: 'numerele-tale',
-        h2: 'Cum îți conectezi numerele de telefon',
+        h2: 'Cum vă conectați numerele de telefon',
         blocks: [
           {
-            p: 'Nu trebuie să schimbi numărul pe care îl știu clienții. Fineguide se conectează la operatorul sau centrala ta telefonică printr-un <strong>cont SIP standard</strong>, pe care îl dă aproape orice furnizor de telefonie IP. Numerele și ID-ul de apelant rămân la operatorul tău.',
+            p: 'Nu trebuie să schimbați numărul pe care îl știu clienții. Fineguide se conectează la operatorul sau centrala dumneavoastră telefonică printr-un <strong>cont SIP standard</strong>, pe care îl dă aproape orice furnizor de telefonie IP. Numerele și ID-ul de apelant rămân la operatorul dumneavoastră.',
           },
           {
             ol: [
-              'Ceri furnizorului de telefonie datele unui cont SIP (sau le iei din panoul centralei tale virtuale).',
-              'Le introduci în Fineguide, la <em>Telefonie</em>, și rulezi testul de conexiune.',
-              'În <em>Rutarea numerelor</em> alegi ce asistent răspunde la fiecare număr.',
-              'Suni chiar tu numărul și asculți. Ajustezi instrucțiunile, apoi lași clienții să sune.',
+              'Cereți furnizorului de telefonie datele unui cont SIP (sau le luați din panoul centralei dumneavoastră virtuale).',
+              'Le introduceți în Fineguide, la <em>Telefonie</em>, și rulați testul de conexiune.',
+              'În <em>Rutarea numerelor</em> alegeți ce asistent răspunde la fiecare număr.',
+              'Sunați chiar dumneavoastră la număr și ascultați. Ajustați instrucțiunile, apoi lăsați clienții să sune.',
             ],
           },
           {
@@ -232,29 +232,29 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
       },
       {
         id: 'cum-alegi',
-        h2: 'Cum alegi un agent vocal AI: 8 criterii',
+        h2: 'Cum alegeți un agent vocal AI: 8 criterii',
         blocks: [
           {
-            p: 'Pe piață sunt multe platforme de agenți vocali, de la cele pentru programatori la soluții gata făcute. Întrebările de mai jos te ajută să le compari corect, indiferent pe care o alegi.',
+            p: 'Pe piață sunt multe platforme de agenți vocali, de la cele pentru programatori la soluții gata făcute. Întrebările de mai jos vă ajută să le comparați corect, indiferent pe care o alegeți.',
           },
           {
             table: {
-              caption: 'Ce verifici când alegi un agent vocal AI',
-              head: ['Criteriu', 'De ce contează', 'Ce întrebi', 'În Fineguide'],
+              caption: 'Ce verificați când alegeți un agent vocal AI',
+              head: ['Criteriu', 'De ce contează', 'Ce întrebați', 'În Fineguide'],
               rows: [
-                ['Numerele tale', 'Clienții știu deja numărul', 'Pot păstra numărul și operatorul?', 'Da, prin orice cont SIP standard'],
+                ['Numerele dumneavoastră', 'Clienții știu deja numărul', 'Pot păstra numărul și operatorul?', 'Da, prin orice cont SIP standard'],
                 ['Română și rusă', 'Clienții schimbă limba din mers', 'Trece singur dintr-o limbă în alta?', '14 limbi, răspunde în limba apelantului'],
                 ['Aceeași bază ca în chat', 'O singură sursă de adevăr', 'Trebuie să-l învăț separat?', 'Nu, e același asistent'],
                 ['Legătura cu CRM-ul', 'Apelul trebuie să lase urme', 'Unde ajung cererile și transcrierile?', 'În CRM și în istoricul conversațiilor'],
                 ['Transfer la un om', 'Unele apeluri cer un om', 'Poate da apelul unui coleg?', 'Da, la numărul call center-ului, în programul lui'],
                 ['Apeluri efectuate', 'Listele de sunat nu se sună singure', 'Are campanii cu program și reîncercări?', 'Prospectare, sondaj și promoție'],
-                ['Test înainte de lansare', 'Primul client nu e tester', 'Pot suna eu întâi?', 'Da, apel de test pe telefonul tău'],
-                ['Costul', 'Să știi ce plătești', 'Plătesc cât sună sau doar cât se vorbește?', `Doar minutele convorbite, de la preluare; vezi ${a('/ro/pricing/', 'prețurile')}`],
+                ['Test înainte de lansare', 'Primul client nu e tester', 'Pot suna eu întâi?', 'Da, apel de test pe telefonul dumneavoastră'],
+                ['Costul', 'Să știți ce plătiți', 'Plătesc cât sună sau doar cât se vorbește?', `Doar minutele convorbite, de la preluare; vedeți ${a('/ro/pricing/', 'prețurile')}`],
               ],
             },
           },
           {
-            p: `Vrei comparații directe? Vezi ${a('/ro/best/ai-voice-agents/', 'cei mai buni agenți vocali AI')}, ${a('/ro/compare/vapi-retell/', 'Fineguide vs Vapi și Retell')} și ${a('/ro/compare/synthflow/', 'Fineguide vs Synthflow')}.`,
+            p: `Vreți comparații directe? Vedeți ${a('/ro/best/ai-voice-agents/', 'cei mai buni agenți vocali AI')}, ${a('/ro/compare/vapi-retell/', 'Fineguide vs Vapi și Retell')} și ${a('/ro/compare/synthflow/', 'Fineguide vs Synthflow')}.`,
           },
         ],
       },
@@ -264,12 +264,12 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         blocks: [
           {
             ol: [
-              '<strong>Ziua 1: adună întrebările.</strong> Notează 20–30 de întrebări pe care le primești la telefon în fiecare săptămână. Întreabă recepția: ea le știe pe de rost.',
-              '<strong>Ziua 1–2: învață asistentul.</strong> Adaugă site-ul, lista de prețuri și un document cu răspunsurile la întrebările de mai sus. Scrie răspunsuri exacte acolo unde formularea contează.',
-              '<strong>Ziua 2: scrie instrucțiunile.</strong> Cum salută, cum vorbește (prietenos, scurt), ce nu promite niciodată, când predă apelul unui om.',
-              '<strong>Ziua 3: conectează un număr.</strong> Începe cu un număr secundar sau cu orele de seară. Rulează testul de conexiune.',
-              '<strong>Ziua 3–5: testează ca un client dificil.</strong> Sună în română, apoi în rusă, întrerupe-l, cere un om, întreabă ceva ce nu știe. Corectează ce nu-ți place.',
-              '<strong>Ziua 6–7: pornește și citește.</strong> Mută numărul principal, citește zilnic transcrierile din prima săptămână și completează baza de cunoștințe cu ce lipsește.',
+              '<strong>Ziua 1: adunați întrebările.</strong> Notați 20–30 de întrebări pe care le primiți la telefon în fiecare săptămână. Întrebați recepția: ea le știe pe de rost.',
+              '<strong>Ziua 1–2: învățați asistentul.</strong> Adăugați site-ul, lista de prețuri și un document cu răspunsurile la întrebările de mai sus. Scrieți răspunsuri exacte acolo unde formularea contează.',
+              '<strong>Ziua 2: scrieți instrucțiunile.</strong> Cum salută, cum vorbește (prietenos, scurt), ce nu promite niciodată, când predă apelul unui om.',
+              '<strong>Ziua 3: conectați un număr.</strong> Începeți cu un număr secundar sau cu orele de seară. Rulați testul de conexiune.',
+              '<strong>Ziua 3–5: testați ca un client dificil.</strong> Sunați în română, apoi în rusă, întrerupeți-l, cereți un om, întrebați ceva ce nu știe. Corectați ce nu vă place.',
+              '<strong>Ziua 6–7: porniți și citiți.</strong> Mutați numărul principal, citiți zilnic transcrierile din prima săptămână și completați baza de cunoștințe cu ce lipsește.',
             ],
           },
         ],
@@ -302,34 +302,34 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         blocks: [
           {
             ul: [
-              '<strong>Prea puțină informație.</strong> Un agent fără lista de prețuri și fără program va spune prea des „nu știu”. Încarcă documentele pe care le folosește recepția.',
-              '<strong>Instrucțiuni prea lungi.</strong> La telefon, oamenii vor răspunsuri scurte. Cere-i asistentului fraze scurte și o singură întrebare odată.',
-              '<strong>Fără drum spre un om.</strong> Clienții acceptă un agent AI când știu că pot ajunge la un om. Setează transferul sau cererea de revenire din prima zi.',
-              '<strong>Lansare pe numărul principal fără test.</strong> Începe cu orele de seară sau cu un număr secundar și sună tu de câteva ori.',
+              '<strong>Prea puțină informație.</strong> Un agent fără lista de prețuri și fără program va spune prea des „nu știu”. Încărcați documentele pe care le folosește recepția.',
+              '<strong>Instrucțiuni prea lungi.</strong> La telefon, oamenii vor răspunsuri scurte. Cereți-i asistentului fraze scurte și o singură întrebare odată.',
+              '<strong>Fără drum spre un om.</strong> Clienții acceptă un agent AI când știu că pot ajunge la un om. Setați transferul sau cererea de revenire din prima zi.',
+              '<strong>Lansare pe numărul principal fără test.</strong> Începeți cu orele de seară sau cu un număr secundar și sunați dumneavoastră de câteva ori.',
               '<strong>Nimeni nu citește transcrierile.</strong> Prima săptămână arată exact ce lipsește din baza de cunoștințe. Zece minute pe zi sunt suficiente.',
-              '<strong>Campanii la ore nepotrivite.</strong> Setează orele de apelare și fusul orar înainte de pornire și fă un apel de test.',
+              '<strong>Campanii la ore nepotrivite.</strong> Setați orele de apelare și fusul orar înainte de pornire și faceți un apel de test.',
             ],
           },
         ],
       },
       {
         id: 'rezultate',
-        h2: 'Cum măsori dacă agentul vocal funcționează',
+        h2: 'Cum măsurați dacă agentul vocal funcționează',
         blocks: [
           {
-            p: 'Ai nevoie de câteva cifre simple, pe care le vezi direct în aplicație:',
+            p: 'Aveți nevoie de câteva cifre simple, pe care le vedeți direct în aplicație:',
           },
           {
             ul: [
-              '<strong>Apeluri cu răspuns în afara programului.</strong> Înainte erau zero. Le vezi în istoricul conversațiilor.',
+              '<strong>Apeluri cu răspuns în afara programului.</strong> Înainte erau zero. Le vedeți în istoricul conversațiilor.',
               '<strong>Cereri de revenire.</strong> Câte au ajuns pe tabla de sarcini și cât de repede le-a rezolvat echipa.',
-              '<strong>Transferuri la un om.</strong> Dacă sunt multe, agentul are nevoie de mai multe informații; dacă sunt foarte puține, verifică dacă nu cumva clienții nu găsesc drumul spre un om.',
+              '<strong>Transferuri la un om.</strong> Dacă sunt multe, agentul are nevoie de mai multe informații; dacă sunt foarte puține, verificați dacă nu cumva clienții nu găsesc drumul spre un om.',
               '<strong>Rezultatele campaniilor.</strong> Graficul pe tipuri de rezultat, răspunsurile la sondaj pe fiecare întrebare și pâlnia de promoție.',
-              `<strong>Calitatea apelurilor echipei.</strong> Pentru apelurile pe care le fac oamenii tăi există ${a('/ro/voice-qa/', 'Voice QA')}, care notează fiecare apel după regulile tale.`,
+              `<strong>Calitatea apelurilor echipei.</strong> Pentru apelurile pe care le fac oamenii dumneavoastră există ${a('/ro/voice-qa/', 'Voice QA')}, care notează fiecare apel după regulile dvs.`,
             ],
           },
           {
-            p: `Costul se urmărește la fel de simplu: apelurile consumă credite din portofelul comun doar de la preluare, iar un apel pornește doar dacă soldul acoperă primul minut, deci nu apar datorii. Detaliile sunt pe ${a('/ro/pricing/', 'pagina de prețuri')}. Ai întrebări? ${a('/ro/schedule-demo/', 'Programează un demo')} sau scrie-ne de pe ${a('/ro/contact/', 'pagina de contact')}.`,
+            p: `Costul se urmărește la fel de simplu: apelurile consumă credite din portofelul comun doar de la preluare, iar un apel pornește doar dacă soldul acoperă primul minut, deci nu apar datorii. Detaliile sunt pe ${a('/ro/pricing/', 'pagina de prețuri')}. Aveți întrebări? ${a('/ro/schedule-demo/', 'Programați un demo')} sau scrieți-ne de pe ${a('/ro/contact/', 'pagina de contact')}.`,
           },
         ],
       },

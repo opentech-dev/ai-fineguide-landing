@@ -213,19 +213,19 @@ const solution: Solution = {
       meta: {
         title: 'Soft call center cu agenți vocali AI | Fineguide',
         description:
-          'Program de call center cu agenți vocali AI pe numerele tale: apeluri primite, campanii, transfer la operator, reveniri ca sarcini CRM și evaluarea apelurilor.',
+          'Program de call center cu agenți vocali AI pe numerele dumneavoastră: apeluri primite, campanii, transfer la operator, reveniri ca sarcini CRM și evaluarea apelurilor.',
       },
       hero: {
         eyebrow: 'Soft call center',
-        title: 'Call center-ul tău,',
+        title: 'Call center-ul dumneavoastră,',
         titleAccent: ' pe o singură platformă.',
         subtitle:
-          'Agenții vocali AI răspund și sună de pe numerele tale, echipa preia apelul când clientul cere un om, iar fiecare apel lasă în urmă o transcriere, o sarcină sau un scor.',
+          'Agenții vocali AI răspund și sună de pe numerele dumneavoastră, echipa preia apelul când clientul cere un om, iar fiecare apel lasă în urmă o transcriere, o sarcină sau un scor.',
       },
       definition: {
         heading: 'Ce este un soft de call center?',
         body:
-          'Un soft de call center este sistemul prin care o firmă primește și efectuează apeluri cu clienții, le transferă unui om și verifică ce s-a vorbit. Programul de call center Fineguide pune agenți vocali AI pe numerele tale, prin SIP, pentru apeluri primite și campanii de apeluri în 14 limbi, transferă apelanții la echipă la cerere, salvează cererile de revenire ca sarcini în CRM și păstrează fiecare apel AI ca transcriere. Apoi Voice QA evaluează apelurile înregistrate după regulile fiecărui departament, cu rapoarte în 30 de limbi.',
+          'Un soft de call center este sistemul prin care o firmă primește și efectuează apeluri cu clienții, le transferă unui om și verifică ce s-a vorbit. Programul de call center Fineguide pune agenți vocali AI pe numerele dumneavoastră, prin SIP, pentru apeluri primite și campanii de apeluri în 14 limbi, transferă apelanții la echipă la cerere, salvează cererile de revenire ca sarcini în CRM și păstrează fiecare apel AI ca transcriere. Apoi Voice QA evaluează apelurile înregistrate după regulile fiecărui departament, cu rapoarte în 30 de limbi.',
       },
       capabilities: {
         eyebrow: 'Ce face',
@@ -234,16 +234,16 @@ const solution: Solution = {
           'Liniile pentru apeluri primite, campaniile, fișa clientului și controlul calității stau pe aceeași platformă, așa că nimic nu se copiază dintr-un program în altul.',
         items: [
           {
-            term: 'Numerele tale, prin SIP',
-            desc: 'Conectezi operatorul sau centrala telefonică a biroului printr-un cont SIP standard sau un trunk SIP și adaugi fiecare linie drept canal. Mai multe linii pot folosi aceeași centrală, iar fiecare număr sună la asistentul căruia i l-ai alocat.',
+            term: 'Numerele dumneavoastră, prin SIP',
+            desc: 'Conectați operatorul sau centrala telefonică a biroului printr-un cont SIP standard sau un trunk SIP și adăugați fiecare linie drept canal. Mai multe linii pot folosi aceeași centrală, iar fiecare număr sună la asistentul căruia i l-ați alocat.',
           },
           {
             term: 'Agenți vocali AI',
-            desc: 'Asistenții pe care îi ai în chat răspund la apelurile primite și sună în campanii, în 14 limbi, în limba în care vorbește apelantul. În timpul apelului folosesc baza de cunoștințe și acțiunile personalizate, iar apelantul îi poate întrerupe ca pe un om.',
+            desc: 'Asistenții pe care îi aveți în chat răspund la apelurile primite și sună în campanii, în 14 limbi, în limba în care vorbește apelantul. În timpul apelului folosesc baza de cunoștințe și acțiunile personalizate, iar apelantul îi poate întrerupe ca pe un om.',
           },
           {
             term: 'Apelanți recunoscuți din CRM',
-            desc: 'Activezi salutul pe nume, iar un apelant al cărui număr e salvat în Contacte este întâmpinat pe prenume.',
+            desc: 'Activați salutul pe nume, iar un apelant al cărui număr e salvat în Contacte este întâmpinat pe prenume.',
           },
           {
             term: 'Program și transfer la un om',
@@ -255,7 +255,7 @@ const solution: Solution = {
           },
           {
             term: 'Campanii de apeluri',
-            desc: 'Campanii de prospectare, sondaj și promoție, pe audiențe din CSV, contacte CRM sau etichete, salvate ca segmente. Alegi câte apeluri rulează simultan, reapelările când nu se răspunde sau e ocupat și orele de apel pentru fiecare zi, apoi faci întâi un apel de test pe numărul tău.',
+            desc: 'Campanii de prospectare, sondaj și promoție, pe audiențe din CSV, contacte CRM sau etichete, salvate ca segmente. Alegeți câte apeluri rulează simultan, reapelările când nu se răspunde sau e ocupat și orele de apel pentru fiecare zi, apoi faceți întâi un apel de test pe numărul dumneavoastră.',
           },
           {
             term: 'Transcrieri și rapoarte de campanie',
@@ -268,15 +268,15 @@ const solution: Solution = {
         ],
       },
       steps: {
-        eyebrow: 'Cum începi',
+        eyebrow: 'Cum începeți',
         heading: 'De la primul număr la un call center care merge.',
-        body: 'Cea mai mare parte a configurării sunt alegeri pe care le faci o dată pentru fiecare număr și o dată pentru fiecare campanie.',
+        body: 'Cea mai mare parte a configurării sunt alegeri pe care le faceți o dată pentru fiecare număr și o dată pentru fiecare campanie.',
         items: [
-          'Conectezi operatorul sau centrala printr-un cont SIP standard și adaugi fiecare linie drept canal.',
-          'Aloci fiecare număr unui asistent și îi setezi limbile, programul, transferul și cererile de revenire.',
-          'Construiești o audiență din CSV, contacte CRM sau etichete, o salvezi ca segment și faci un apel de test pe numărul tău.',
-          'Pornești campania și urmărești transcrierile, sarcinile de revenire și rapoartele pe măsură ce apelurile se încheie.',
-          'Trimiți apelurile înregistrate în Voice QA, ca să fie evaluate după regulile fiecărui departament.',
+          'Conectați operatorul sau centrala printr-un cont SIP standard și adăugați fiecare linie drept canal.',
+          'Alocați fiecare număr unui asistent și îi setați limbile, programul, transferul și cererile de revenire.',
+          'Construiți o audiență din CSV, contacte CRM sau etichete, o salvați ca segment și faceți un apel de test pe numărul dumneavoastră.',
+          'Porniți campania și urmăriți transcrierile, sarcinile de revenire și rapoartele pe măsură ce apelurile se încheie.',
+          'Trimiteți apelurile înregistrate în Voice QA, ca să fie evaluate după regulile fiecărui departament.',
         ],
       },
       facts: {
@@ -289,7 +289,7 @@ const solution: Solution = {
           },
           {
             term: 'Telefonie',
-            desc: 'Operatorul sau centrala ta, prin SIP, pe UDP, TCP sau TLS. Numerele și minutele de convorbire rămân la operatorul tău.',
+            desc: 'Operatorul sau centrala dumneavoastră, prin SIP, pe UDP, TCP sau TLS. Numerele și minutele de convorbire rămân la operatorul dumneavoastră.',
           },
           {
             term: 'Tipuri de campanii',
@@ -305,18 +305,18 @@ const solution: Solution = {
           },
           {
             term: 'Planuri',
-            desc: 'Începi pe planul gratuit, cu 200 de credite și fără card. Aceleași credite acoperă apelurile AI, evaluarea apelurilor și răspunsurile din chat.',
+            desc: 'Începeți pe planul gratuit, cu 200 de credite și fără card. Aceleași credite acoperă apelurile AI, evaluarea apelurilor și răspunsurile din chat.',
           },
         ],
       },
       related: {
-        eyebrow: 'Vezi și',
+        eyebrow: 'Vedeți și',
         heading: 'Modulele din spatele call center-ului',
         links: [
           {
             path: '/voice-ai',
             label: 'Telefonie AI',
-            desc: 'Agenți vocali AI în apeluri live, primite și efectuate, prin sistemul tău telefonic.',
+            desc: 'Agenți vocali AI în apeluri live, primite și efectuate, prin sistemul dumneavoastră telefonic.',
           },
           {
             path: '/campaigns',
@@ -349,11 +349,11 @@ const solution: Solution = {
           },
           {
             q: 'Poate un asistent AI să răspundă la telefon în limba română?',
-            a: 'Da. Agenții vocali Fineguide vorbesc 14 limbi, printre care româna, rusa și engleza, iar un asistent răspunde în limba în care vorbește apelantul, dintre cele pe care i le-ai dat.',
+            a: 'Da. Agenții vocali Fineguide vorbesc 14 limbi, printre care româna, rusa și engleza, iar un asistent răspunde în limba în care vorbește apelantul, dintre cele pe care i le-ați dat.',
           },
           {
             q: 'Trebuie să schimb numerele de telefon ca să folosesc un call center cu AI?',
-            a: 'Nu. Conectezi operatorul sau centrala pe care le folosești deja, printr-un cont SIP standard, iar numerele rămân unde sunt.',
+            a: 'Nu. Conectați operatorul sau centrala pe care le folosiți deja, printr-un cont SIP standard, iar numerele rămân unde sunt.',
           },
           {
             q: 'Poate asistentul AI să transfere apelul la un operator?',
@@ -361,7 +361,7 @@ const solution: Solution = {
           },
           {
             q: 'Cum se face automatizarea call center-ului pentru apelurile către clienți?',
-            a: 'Creezi o campanie (prospectare, sondaj sau promoție), alegi audiența din CSV, contacte CRM sau etichete, setezi orele de apel și reapelările și faci un apel de test pe numărul tău. Apoi agenții AI sună lista și urmăresc rezultatul pentru fiecare contact.',
+            a: 'Creați o campanie (prospectare, sondaj sau promoție), alegeți audiența din CSV, contacte CRM sau etichete, setați orele de apel și reapelările și faceți un apel de test pe numărul dumneavoastră. Apoi agenții AI sună lista și urmăresc rezultatul pentru fiecare contact.',
           },
           {
             q: 'Cum se face controlul calității apelurilor într-un call center?',
@@ -374,8 +374,8 @@ const solution: Solution = {
         ],
       },
       closing: {
-        heading: 'Ascultă-ți call center-ul răspunzând.',
-        body: 'Conectează un număr, dă-i un asistent și sună-l chiar tu. Sau programează un demo de 30 de minute și vezi apelurile, campaniile și Voice QA pe operațiunile tale.',
+        heading: 'Ascultați-vă call center-ul răspunzând.',
+        body: 'Conectați un număr, dați-i un asistent și sunați-l chiar dumneavoastră. Sau programați un demo de 30 de minute și vedeți apelurile, campaniile și Voice QA pe operațiunile dumneavoastră.',
       },
     },
 

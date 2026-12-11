@@ -61,11 +61,11 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       items: [
         {
           q: 'Există un CRM gratuit pentru firme mici?',
-          a: 'Da. Planul gratuit Fineguide include CRM-ul pentru tine și încă un coleg, fără card, iar lucrul cu contacte, dealuri și sarcini nu consumă credite. Planurile plătite adaugă locuri în echipă, credite lunare, colectarea lead-urilor de către AI și fluxuri de lucru.',
+          a: 'Da. Planul gratuit Fineguide include CRM-ul pentru dumneavoastră și încă un coleg, fără card, iar lucrul cu contacte, dealuri și sarcini nu consumă credite. Planurile plătite adaugă locuri în echipă, credite lunare, colectarea lead-urilor de către AI și fluxuri de lucru.',
         },
         {
           q: 'Se poate lega CRM-ul de WhatsApp și Telegram?',
-          a: 'Da. Când cineva îi scrie firmei tale pe WhatsApp, Telegram, Instagram sau Messenger, Fineguide îl adaugă ca contact și îi păstrează contul de pe acel canal lângă numerele de telefon și email. Următorul lui mesaj, pe orice canal, ajunge pe aceeași fișă.',
+          a: 'Da. Când cineva îi scrie firmei dumneavoastră pe WhatsApp, Telegram, Instagram sau Messenger, Fineguide îl adaugă ca contact și îi păstrează contul de pe acel canal lângă numerele de telefon și email. Următorul lui mesaj, pe orice canal, ajunge pe aceeași fișă.',
         },
         {
           q: 'Cum funcționează gestionarea lead-urilor și pipeline-ul de vânzări?',
@@ -73,7 +73,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Cum import contactele din Excel în CRM?',
-          a: 'Încarci un fișier XLSX, XLS, CSV sau TSV, potrivești coloanele cu câmpurile Fineguide, inclusiv cele personalizate, iar importul rulează în fundal. Contactele selectate se exportă înapoi în CSV, cu câmpurile în ordinea aleasă de tine.',
+          a: 'Încărcați un fișier XLSX, XLS, CSV sau TSV, potriviți coloanele cu câmpurile Fineguide, inclusiv cele personalizate, iar importul rulează în fundal. Contactele selectate se exportă înapoi în CSV, cu câmpurile în ordinea aleasă de dumneavoastră.',
         },
         {
           q: 'Se sincronizează CRM-ul cu Google Calendar?',
@@ -81,7 +81,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Are CRM-ul Fineguide un API?',
-          a: 'Da. Un API REST cu cheile tale acoperă contacte, companii, dealuri, sarcini, etichete, comentarii și câmpuri personalizate, iar ID-urile externe permit ca sincronizarea din magazinul sau ERP-ul tău să ruleze din nou fără dubluri. Aplicațiile AI care suportă MCP se pot conecta și ele la spațiul tău prin serverul MCP Fineguide.',
+          a: 'Da. Un API REST cu cheile dumneavoastră acoperă contacte, companii, dealuri, sarcini, etichete, comentarii și câmpuri personalizate, iar ID-urile externe permit ca sincronizarea din magazinul sau ERP-ul dumneavoastră să ruleze din nou fără dubluri. Aplicațiile AI care suportă MCP se pot conecta și ele la spațiul dvs. prin serverul MCP Fineguide.',
         },
         {
           q: 'Pot folosi CRM-ul în română și în rusă?',
@@ -93,11 +93,11 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Cât durează implementarea unui CRM?',
-          a: 'Pentru o echipă mică, câteva zile: conectezi canalele, imporți contactele din Excel sau din CRM-ul vechi și pornești cu o singură pâlnie. Automatizările și rapoartele le adaugi în săptămânile următoare, după ce echipa lucrează zilnic în CRM.',
+          a: 'Pentru o echipă mică, câteva zile: conectați canalele, importați contactele din Excel sau din CRM-ul vechi și porniți cu o singură pâlnie. Automatizările și rapoartele le adăugați în săptămânile următoare, după ce echipa lucrează zilnic în CRM.',
         },
         {
           q: 'Am nevoie de un integrator ca să pornesc?',
-          a: 'Nu neapărat. Contul îl creezi singur, canalele se conectează din pagina asistentului, iar importul propune singur potrivirea coloanelor. Dacă vrei ajutor la configurare sau la legătura cu alte sisteme, programează un demo cu echipa Fineguide.',
+          a: 'Nu neapărat. Contul îl creați singuri, canalele se conectează din pagina asistentului, iar importul propune singur potrivirea coloanelor. Dacă doriți ajutor la configurare sau la legătura cu alte sisteme, programați un demo cu echipa Fineguide.',
         },
       ],
     },
@@ -189,15 +189,15 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'Chatboți și asistenți AI: întrebări frecvente',
       definitionHeading: 'Ce este un asistent virtual AI pentru clienți?',
       definition:
-        'Un asistent virtual AI pentru clienți (un chatbot AI) este un program care răspunde singur clienților în chat, din informațiile pe care i le dă firma, și predă conversația unui om când e nevoie. Asistenții AI Fineguide răspund din paginile, documentele și PDF-urile tale în widgetul de chat de pe site, pe WhatsApp, Telegram (bot sau cont de utilizator), Instagram, Messenger, Slack și JivoChat, precum și în amoCRM și Kommo. Un răspuns standard costă 1 credit, iar planul gratuit pornește cu 200.',
+        'Un asistent virtual AI pentru clienți (un chatbot AI) este un program care răspunde singur clienților în chat, din informațiile pe care i le dă firma, și predă conversația unui om când e nevoie. Asistenții AI Fineguide răspund din paginile, documentele și PDF-urile dumneavoastră în widgetul de chat de pe site, pe WhatsApp, Telegram (bot sau cont de utilizator), Instagram, Messenger, Slack și JivoChat, precum și în amoCRM și Kommo. Un răspuns standard costă 1 credit, iar planul gratuit pornește cu 200.',
       items: [
         {
           q: 'Cum adaug un chatbot AI pe site?',
-          a: 'Creezi un asistent, îi dai paginile sau documentele din care să învețe și lipești codul widgetului de chat în site. Interfața widgetului este disponibilă în 24 de limbi și are un mod vocal pentru vizitatorii care preferă să vorbească.',
+          a: 'Creați un asistent, îi dați paginile sau documentele din care să învețe și lipiți codul widgetului de chat în site. Interfața widgetului este disponibilă în 24 de limbi și are un mod vocal pentru vizitatorii care preferă să vorbească.',
         },
         {
           q: 'Pot antrena un chatbot pe site-ul și documentele mele?',
-          a: 'Da. Adaugi linkuri, încarci documente sau PDF-uri, iar asistentul răspunde din ele. Îl poți limita doar la ce a învățat de la tine, ca să nu răspundă din cunoștințe generale.',
+          a: 'Da. Adăugați linkuri, încărcați documente sau PDF-uri, iar asistentul răspunde din ele. Îl puteți limita doar la ce a învățat de la dumneavoastră, ca să nu răspundă din cunoștințe generale.',
         },
         {
           q: 'Pe ce canale răspunde un asistent virtual Fineguide?',
@@ -205,15 +205,15 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Poate chatbotul să predea conversația unui operator?',
-          a: 'Da. Asistentul predă conversația când clientul cere un om sau când se aplică o regulă stabilită de tine, iar conversația așteaptă în coada echipei, cu tot istoricul. În JivoChat, predă chatul operatorilor tăi Jivo.',
+          a: 'Da. Asistentul predă conversația când clientul cere un om sau când se aplică o regulă stabilită de dumneavoastră, iar conversația așteaptă în coada echipei, cu tot istoricul. În JivoChat, predă chatul operatorilor dumneavoastră Jivo.',
         },
         {
           q: 'Poate un chatbot AI să califice lead-uri și să le salveze în CRM?',
-          a: 'Da, pe planurile plătite. Definești câmpurile de colectat, cum ar fi numele, bugetul sau intenția, iar asistentul le completează în timpul conversației și creează sau actualizează lead-ul în CRM.',
+          a: 'Da, pe planurile plătite. Definiți câmpurile de colectat, cum ar fi numele, bugetul sau intenția, iar asistentul le completează în timpul conversației și creează sau actualizează lead-ul în CRM.',
         },
         {
           q: 'Poate asistentul să verifice comenzi sau să facă programări în sistemul meu?',
-          a: 'Da, prin acțiuni: o cerere HTTP construită dintr-o comandă cURL lipită sau, pe planurile plătite, un flux n8n importat ca acțiune. Asistentul o apelează când cererea clientului o cere și răspunde cu ce a întors sistemul tău.',
+          a: 'Da, prin acțiuni: o cerere HTTP construită dintr-o comandă cURL lipită sau, pe planurile plătite, un flux n8n importat ca acțiune. Asistentul o apelează când cererea clientului o cere și răspunde cu ce a întors sistemul dumneavoastră.',
         },
       ],
     },
@@ -289,19 +289,19 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'Agenți vocali AI: întrebări frecvente',
       definitionHeading: 'Ce este un agent vocal AI?',
       definition:
-        'Un agent vocal AI este un program care răspunde la apeluri și sună singur, înțelege ce spune interlocutorul și îi răspunde cu voce, în timp real. Telefonia AI Fineguide pune asistenții tăi AI pe propriile tale numere, prin Twilio sau orice cont SIP, vorbește 14 limbi și salvează fiecare apel ca transcriere. Apelurile costă 10 credite pe minut cu răspuns, cu minimum un minut.',
+        'Un agent vocal AI este un program care răspunde la apeluri și sună singur, înțelege ce spune interlocutorul și îi răspunde cu voce, în timp real. Telefonia AI Fineguide pune asistenții dumneavoastră AI pe propriile dvs. numere, prin Twilio sau orice cont SIP, vorbește 14 limbi și salvează fiecare apel ca transcriere. Apelurile costă 10 credite pe minut cu răspuns, cu minimum un minut.',
       items: [
         {
           q: 'Poate un robot telefonic AI să răspundă la apelurile firmei?',
-          a: 'Da. Conectezi operatorul sau centrala telefonică, dai un număr unui asistent, iar el răspunde din baza de cunoștințe, cu căutare pe web și cu acțiunile pe care le folosește deja în chat. În afara programului poate lăsa apelul să sune, îl poate redirecționa sau poate reda un mesaj și prelua o cerere de revenire.',
+          a: 'Da. Conectați operatorul sau centrala telefonică, dați un număr unui asistent, iar el răspunde din baza de cunoștințe, cu căutare pe web și cu acțiunile pe care le folosește deja în chat. În afara programului poate lăsa apelul să sune, îl poate redirecționa sau poate reda un mesaj și prelua o cerere de revenire.',
         },
         {
           q: 'Ce limbi vorbește agentul vocal AI?',
-          a: 'Paisprezece: engleză, română, rusă, spaniolă, franceză, germană, italiană, portugheză, poloneză, turcă, arabă, japoneză, coreeană și chineză. Dacă îi dai unui asistent mai multe, răspunde în limba în care vorbește clientul; pe planurile plătite îi alegi și vocea și o asculți înainte.',
+          a: 'Paisprezece: engleză, română, rusă, spaniolă, franceză, germană, italiană, portugheză, poloneză, turcă, arabă, japoneză, coreeană și chineză. Dacă îi dați unui asistent mai multe, răspunde în limba în care vorbește clientul; pe planurile plătite îi alegeți și vocea și o ascultați înainte.',
         },
         {
           q: 'Poate operatorul virtual să transfere apelul către un om?',
-          a: 'Da. Cine cere un om este transferat la numărul call centerului tău, doar în programul lui, dacă l-ai setat. Altfel, cererea se salvează în CRM ca sarcină de revenire, cu numărul clientului și ce a dorit.',
+          a: 'Da. Cine cere un om este transferat la numărul call centerului dumneavoastră, doar în programul lui, dacă l-ați setat. Altfel, cererea se salvează în CRM ca sarcină de revenire, cu numărul clientului și ce a dorit.',
         },
         {
           q: 'Îi recunoaște AI-ul pe clienții care revin?',
@@ -309,7 +309,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Cu ce centrale telefonice funcționează agentul vocal AI?',
-          a: 'Cu Twilio și orice furnizor care îți dă un cont SIP standard. Numerele și ID-ul de apelant rămân la operatorul tău.',
+          a: 'Cu Twilio și orice furnizor care vă dă un cont SIP standard. Numerele și ID-ul de apelant rămân la operatorul dumneavoastră.',
         },
         {
           q: 'Cât costă un apel făcut de AI?',
@@ -393,27 +393,27 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       items: [
         {
           q: 'Ce este analiza vocală a apelurilor?',
-          a: 'Analiza vocală transformă apelurile înregistrate în text și date care se pot măsura: ce s-a spus, de ce a sunat clientul și cum s-a simțit. Voice QA adaugă un scor pentru fiecare regulă a ta, starea clientului pe parcursul apelului și câmpurile pe care îi ceri să le rețină, de exemplu un produs sau un concurent pomenit.',
+          a: 'Analiza vocală transformă apelurile înregistrate în text și date care se pot măsura: ce s-a spus, de ce a sunat clientul și cum s-a simțit. Voice QA adaugă un scor pentru fiecare regulă a dumneavoastră, starea clientului pe parcursul apelului și câmpurile pe care îi cereți să le rețină, de exemplu un produs sau un concurent pomenit.',
         },
         {
           q: 'Cum funcționează evaluarea apelurilor cu AI?',
-          a: 'Scrii regulile pentru fiecare departament și le dai puncte egale sau ponderi proprii. AI-ul stabilește întâi la ce categorii de reguli se referă apelul și le evaluează doar pe acelea, iar o regulă pe care apelul nu i-a dat operatorului ocazia s-o respecte e marcată „nu se aplică”, nu cu zero.',
+          a: 'Scrieți regulile pentru fiecare departament și le dați puncte egale sau ponderi proprii. AI-ul stabilește întâi la ce categorii de reguli se referă apelul și le evaluează doar pe acelea, iar o regulă pe care apelul nu i-a dat operatorului ocazia s-o respecte e marcată „nu se aplică”, nu cu zero.',
         },
         {
           q: 'Cum ajung înregistrările apelurilor în Voice QA?',
-          a: 'Încarci fișiere de până la 50 MB fiecare, le trimiți prin API sau conectezi centrala telefonică, iar apelurile noi sosesc singure. Centrala virtuală Moldcell are un șablon gata făcut, iar aplicația Fineguide de înregistrare a apelurilor pentru Android trimite apelurile direct de pe telefon.',
+          a: 'Încărcați fișiere de până la 50 MB fiecare, le trimiteți prin API sau conectați centrala telefonică, iar apelurile noi sosesc singure. Centrala virtuală Moldcell are un șablon gata făcut, iar aplicația Fineguide de înregistrare a apelurilor pentru Android trimite apelurile direct de pe telefon.',
         },
         {
           q: 'Funcționează Voice QA cu apeluri în alte limbi?',
-          a: 'Da. Detectează singur limba vorbită, chiar și când apelul trece la altă limbă la jumătate, și scrie raportul în limba aleasă de tine, din 30. Citatele rămân în limba folosită de client.',
+          a: 'Da. Detectează singur limba vorbită, chiar și când apelul trece la altă limbă la jumătate, și scrie raportul în limba aleasă de dumneavoastră, din 30. Citatele rămân în limba folosită de client.',
         },
         {
           q: 'Cât costă evaluarea apelurilor cu AI?',
-          a: '12 credite pe minut de audio, cu minimum un minut pe apel, iar transcrierea fără evaluare costă jumătate. Nimic nu se procesează până nu ceri, manual sau pornind evaluarea automată pentru un departament.',
+          a: '12 credite pe minut de audio, cu minimum un minut pe apel, iar transcrierea fără evaluare costă jumătate. Nimic nu se procesează până nu cereți, manual sau pornind evaluarea automată pentru un departament.',
         },
         {
           q: 'Pot trimite scorurile apelurilor în CRM?',
-          a: 'Da. Apelurile se leagă de un contact după numărul de telefon și apar în istoricul clientului în Fineguide, iar fiecare apel procesat poate fi trimis la webhook-ul tău, în amoCRM sau în Kommo. Fișele de evaluare pot pleca automat pe email la operator.',
+          a: 'Da. Apelurile se leagă de un contact după numărul de telefon și apar în istoricul clientului în Fineguide, iar fiecare apel procesat poate fi trimis la webhook-ul dumneavoastră, în amoCRM sau în Kommo. Fișele de evaluare pot pleca automat pe email la operator.',
         },
       ],
     },
@@ -489,27 +489,27 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'Automatizarea proceselor: întrebări frecvente',
       definitionHeading: 'Ce este automatizarea proceselor de afaceri?',
       definition:
-        'Automatizarea proceselor de afaceri înseamnă un program care face singur un proces: când se întâmplă ceva, execută pașii pe care altfel i-ar face un om de mână. Automatizările Fineguide pornesc de la un chat, un apel, un email, o modificare în CRM, un program orar sau o cerere trimisă de alt sistem și rulează în editorul vizual de fluxuri sau în n8n, găzduit de Fineguide ori propriul tău. Fluxurile de lucru sunt incluse în planurile plătite, iar fiecare pas executat costă un credit.',
+        'Automatizarea proceselor de afaceri înseamnă un program care face singur un proces: când se întâmplă ceva, execută pașii pe care altfel i-ar face un om de mână. Automatizările Fineguide pornesc de la un chat, un apel, un email, o modificare în CRM, un program orar sau o cerere trimisă de alt sistem și rulează în editorul vizual de fluxuri sau în n8n, găzduit de Fineguide ori propriul dumneavoastră. Fluxurile de lucru sunt incluse în planurile plătite, iar fiecare pas executat costă un credit.',
       items: [
         {
           q: 'Are Fineguide un editor vizual de fluxuri de lucru?',
-          a: 'Da, pe planurile plătite. Alegi declanșatorul, adaugi pași pe canvas (modificări în CRM, sarcini, emailuri, notificări pentru echipă, pași AI care clasifică, rezumă sau extrag date din text și cereri HTTP) și testezi fluxul pe o înregistrare reală înainte să-l pornești.',
+          a: 'Da, pe planurile plătite. Alegeți declanșatorul, adăugați pași pe canvas (modificări în CRM, sarcini, emailuri, notificări pentru echipă, pași AI care clasifică, rezumă sau extrag date din text și cereri HTTP) și testați fluxul pe o înregistrare reală înainte să-l porniți.',
         },
         {
           q: 'Pot folosi n8n cu CRM-ul?',
-          a: 'Da. Fineguide îți poate configura o instanță n8n sau o conectezi pe a ta, cu adresa și un token API. Un flux n8n care pornește cu un webhook poate fi importat ca acțiune pe care asistentul o apelează în mijlocul conversației.',
+          a: 'Da. Fineguide vă poate configura o instanță n8n sau o conectați pe a dumneavoastră, cu adresa și un token API. Un flux n8n care pornește cu un webhook poate fi importat ca acțiune pe care asistentul o apelează în mijlocul conversației.',
         },
         {
           q: 'Cum automatizez revenirile după o vânzare sau un chat?',
-          a: 'Pornești de la un șablon, de exemplu „Deal won”, „After a chat is resolved” sau „Follow up a new contact”, citești notițele de pe canvas, schimbi responsabilul sau textul și îl activezi. Fiecare șablon devine ciorna ta, oprită până o pornești.',
+          a: 'Porniți de la un șablon, de exemplu „Deal won”, „After a chat is resolved” sau „Follow up a new contact”, citiți notițele de pe canvas, schimbați responsabilul sau textul și îl activați. Fiecare șablon devine ciorna dumneavoastră, oprită până o porniți.',
         },
         {
           q: 'Poate asistentul AI să apeleze API-ul meu?',
-          a: 'Da. Lipești o comandă cURL și Fineguide construiește acțiunea din ea, cu cheile API păstrate ca secrete, apoi o rulezi din panoul de test înainte s-o folosească clienții. Un răspuns care are nevoie de 2-4 acțiuni costă 2 credite.',
+          a: 'Da. Lipiți o comandă cURL și Fineguide construiește acțiunea din ea, cu cheile API păstrate ca secrete, apoi o rulați din panoul de test înainte s-o folosească clienții. Un răspuns care are nevoie de 2-4 acțiuni costă 2 credite.',
         },
         {
           q: 'Ce webhook-uri trimite Fineguide?',
-          a: 'Un asistent poate raporta fiecare mesaj, o sesiune deschisă sau închisă, un tichet, un răspuns evaluat de client, o actualizare a informațiilor colectate și un răspuns al echipei refuzat sau acceptat ulterior de un canal. Fiecare eveniment ajunge la adresa ta pe loc, cu un antet opțional pe care îl poate verifica serverul tău.',
+          a: 'Un asistent poate raporta fiecare mesaj, o sesiune deschisă sau închisă, un tichet, un răspuns evaluat de client, o actualizare a informațiilor colectate și un răspuns al echipei refuzat sau acceptat ulterior de un canal. Fiecare eveniment ajunge la adresa dumneavoastră pe loc, cu un antet opțional pe care îl poate verifica serverul dvs.',
         },
         {
           q: 'Cât costă automatizarea fluxurilor?',
@@ -589,7 +589,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'Inbox comun: întrebări frecvente',
       definitionHeading: 'Ce este un inbox comun?',
       definition:
-        'Un inbox comun este locul în care o echipă citește și răspunde la mesajele clienților de pe toate canalele, fiecare conversație având un responsabil, ca nimeni să nu rateze sau să dubleze un răspuns. Mesaje și Inbox de la Fineguide aduce într-o singură coadă chatul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, amoCRM, Kommo și emailul tău prin IMAP și SMTP, unde asistenții AI răspund primii și predau echipei. Citirea și trimiterea mesajelor și a emailurilor nu consumă credite.',
+        'Un inbox comun este locul în care o echipă citește și răspunde la mesajele clienților de pe toate canalele, fiecare conversație având un responsabil, ca nimeni să nu rateze sau să dubleze un răspuns. Mesaje și Inbox de la Fineguide aduce într-o singură coadă chatul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, amoCRM, Kommo și emailul dumneavoastră prin IMAP și SMTP, unde asistenții AI răspund primii și predau echipei. Citirea și trimiterea mesajelor și a emailurilor nu consumă credite.',
       items: [
         {
           q: 'Ce este un inbox omnicanal?',
@@ -597,19 +597,19 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Pot conecta emailul pe domeniul firmei la un inbox comun?',
-          a: 'Da. Se conectează orice căsuță care oferă IMAP și SMTP, pe domeniul tău, iar răspunsurile pleacă prin ea, așa că reputația de expeditor rămâne a ta. Fiecare căsuță are semnătura, regulile de rutare și rapoartele ei.',
+          a: 'Da. Se conectează orice căsuță care oferă IMAP și SMTP, pe domeniul dumneavoastră, iar răspunsurile pleacă prin ea, așa că reputația de expeditor rămâne a dvs. Fiecare căsuță are semnătura, regulile de rutare și rapoartele ei.',
         },
         {
           q: 'Poate AI-ul să ajute cu emailurile clienților?',
-          a: 'Da, prin workflow-uri. Fiecare email care ajunge într-o căsuță conectată poate porni un workflow care îl clasifică, îl rezumă sau extrage cu AI detalii precum numărul comenzii, apoi creează o sarcină, adaugă etichete sau anunță persoana potrivită. Răspunsul îl scrie echipa ta din inboxul comun, de pe propria ta adresă.',
+          a: 'Da, prin workflow-uri. Fiecare email care ajunge într-o căsuță conectată poate porni un workflow care îl clasifică, îl rezumă sau extrage cu AI detalii precum numărul comenzii, apoi creează o sarcină, adaugă etichete sau anunță persoana potrivită. Răspunsul îl scrie echipa dumneavoastră din inboxul comun, de pe propria adresă.',
         },
         {
           q: 'Cum evit ca doi operatori să răspundă aceluiași client?',
-          a: 'Fineguide îți arată când un coleg are deschisă aceeași conversație și din nou când începe să scrie în ea. Conversațiile în așteptare stau într-o singură coadă, de unde sunt preluate, așa că fiecare are un singur responsabil.',
+          a: 'Fineguide vă arată când un coleg are deschisă aceeași conversație și din nou când începe să scrie în ea. Conversațiile în așteptare stau într-o singură coadă, de unde sunt preluate, așa că fiecare are un singur responsabil.',
         },
         {
           q: 'Cum funcționează rutarea într-un inbox de echipă?',
-          a: 'Regulile de rutare și departamentele decid cine preia o conversație. Când muți o conversație în alt departament, ea pierde responsabilul actual și este rutată din nou în acea echipă.',
+          a: 'Regulile de rutare și departamentele decid cine preia o conversație. Când mutați o conversație în alt departament, ea pierde responsabilul actual și este rutată din nou în acea echipă.',
         },
         {
           q: 'Are inboxul răspunsuri salvate și mesaj automat în afara programului?',
@@ -689,19 +689,19 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'Campanii de apeluri: întrebări frecvente',
       definitionHeading: 'Ce este un autodialer?',
       definition:
-        'Un autodialer este un program care sună singur o listă de numere de telefon, ca echipa să nu formeze fiecare număr de mână. În Campaniile Fineguide, asistenții AI duc conversația la fiecare apel, prin propria ta centrală telefonică, pentru campanii de contactare, sondaje sau promoții, cu reapelări, ore de apelare și atâtea apeluri simultane câte setezi. Fiecare apel se salvează ca transcriere și se taxează pe minut cu răspuns.',
+        'Un autodialer este un program care sună singur o listă de numere de telefon, ca echipa să nu formeze fiecare număr de mână. În Campaniile Fineguide, asistenții AI duc conversația la fiecare apel, prin propria dumneavoastră centrală telefonică, pentru campanii de contactare, sondaje sau promoții, cu reapelări, ore de apelare și atâtea apeluri simultane câte setați. Fiecare apel se salvează ca transcriere și se taxează pe minut cu răspuns.',
       items: [
         {
           q: 'Poate AI-ul să facă apeluri de vânzări?',
-          a: 'Da. Într-o campanie de contactare, asistentul deschide apelul și duce conversația unde trebuie, iar tot dialogul se păstrează ca transcriere. O campanie de promoție înregistrează fiecare rezultat (acceptat, refuzat, cere revenire), așa că o citești ca pe o pâlnie de conversie.',
+          a: 'Da. Într-o campanie de contactare, asistentul deschide apelul și duce conversația unde trebuie, iar tot dialogul se păstrează ca transcriere. O campanie de promoție înregistrează fiecare rezultat (acceptat, refuzat, cere revenire), așa că o citiți ca pe o pâlnie de conversie.',
         },
         {
           q: 'Cum fac un sondaj telefonic automat?',
-          a: 'Creezi o campanie de tip sondaj cu întrebările tale. Răspunsurile se extrag din fiecare apel imediat ce se termină și se adună pe toată campania, așa că citești rezultate în loc să asculți înregistrări.',
+          a: 'Creați o campanie de tip sondaj cu întrebările dumneavoastră. Răspunsurile se extrag din fiecare apel imediat ce se termină și se adună pe toată campania, așa că citiți rezultate în loc să ascultați înregistrări.',
         },
         {
           q: 'Câte apeluri simultane poate face o campanie?',
-          a: 'Câte setezi pentru acea campanie, până la limita canalului telefonic prin care sună. O campanie pornită se poate pune pe pauză, relua sau opri oricând.',
+          a: 'Câte setați pentru acea campanie, până la limita canalului telefonic prin care sună. O campanie pornită se poate pune pe pauză, relua sau opri oricând.',
         },
         {
           q: 'Ce se întâmplă când nu răspunde nimeni?',
@@ -709,11 +709,11 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'De unde vine lista de apelat?',
-          a: 'Încarci un CSV, alegi contacte existente, selectezi după etichetă sau le combini pe toate trei. Salvezi un filtru ca segment și îndrepți spre el campaniile următoare.',
+          a: 'Încărcați un CSV, alegeți contacte existente, selectați după etichetă sau le combinați pe toate trei. Salvați un filtru ca segment și îndreptați spre el campaniile următoare.',
         },
         {
           q: 'Pot testa o campanie de apeluri înainte să sune clienții?',
-          a: 'Da. Faci un apel de test pe numărul tău și auzi exact ce ar auzi un client, înainte să fie sunat vreun contact real.',
+          a: 'Da. Faceți un apel de test pe numărul dumneavoastră și auziți exact ce ar auzi un client, înainte să fie sunat vreun contact real.',
         },
       ],
     },
@@ -789,11 +789,11 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       items: [
         {
           q: 'Ce pot scrie în Workspace?',
-          a: 'Orice se construiește din blocuri: titluri, paragrafe, liste, liste de verificare, citate, cod, tabele, imagini și fișiere. Tastezi „/” ca să adaugi orice bloc, tragi blocurile ca să le reordonezi și le indentezi ca să le imbrici.',
+          a: 'Orice se construiește din blocuri: titluri, paragrafe, liste, liste de verificare, citate, cod, tabele, imagini și fișiere. Tastați „/” ca să adăugați orice bloc, trageți blocurile ca să le reordonați și le indentați ca să le imbricați.',
         },
         {
           q: 'Cum organizez documentele echipei?',
-          a: 'Pui documentele în dosare și le reordonezi prin tragere. Favoritele și documentele recente îți țin la îndemână ce folosești des, iar căutarea găsește orice document după titlu.',
+          a: 'Puneți documentele în dosare și le reordonați prin tragere. Favoritele și documentele recente vă țin la îndemână ce folosiți des, iar căutarea găsește orice document după titlu.',
         },
         {
           q: 'Pot lega documente de clienții din CRM?',
@@ -801,11 +801,11 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Poate un document să trimită la altul?',
-          a: 'Da. Inserezi în text un link către alt document și îl deschizi dintr-un clic, așa că un ghid poate duce direct la lista de verificare de care depinde.',
+          a: 'Da. Inserați în text un link către alt document și îl deschideți dintr-un clic, așa că un ghid poate duce direct la lista de verificare de care depinde.',
         },
         {
           q: 'Ce se întâmplă dacă șterg un document din greșeală?',
-          a: 'Ajunge în coșul de gunoi, de unde îl poți restaura.',
+          a: 'Ajunge în coșul de gunoi, de unde îl puteți restaura.',
         },
       ],
     },

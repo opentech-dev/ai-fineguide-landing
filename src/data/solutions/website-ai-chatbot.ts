@@ -208,19 +208,19 @@ const solution: Solution = {
       meta: {
         title: 'Chatbot AI pentru site: un agent AI în chat | Fineguide',
         description:
-          'Chatbot AI pentru site: un agent AI în widgetul de chat, în 24 de limbi, care răspunde din conținutul tău, vorbește cu vocea, colectează lead-uri și predă chatul echipei.',
+          'Chatbot AI pentru site: un agent AI în widgetul de chat, în 24 de limbi, care răspunde din conținutul dumneavoastră, vorbește cu vocea, colectează lead-uri și predă chatul echipei.',
       },
       hero: {
         eyebrow: 'Chatbot AI pentru site',
         title: 'Chatbot AI pentru site:',
-        titleAccent: ' un agent AI care îți cunoaște afacerea.',
+        titleAccent: ' un agent AI care vă cunoaște afacerea.',
         subtitle:
-          'Un AI chatbot pentru site care lucrează singur: lipești două rânduri de cod, iar agentul AI răspunde vizitatorilor din paginile, documentele și întrebările tale frecvente, în scris sau cu vocea, le preia datele și predă chatul echipei când e nevoie de un om.',
+          'Un AI chatbot pentru site care lucrează singur: lipiți două rânduri de cod, iar agentul AI răspunde vizitatorilor din paginile, documentele și întrebările dumneavoastră frecvente, în scris sau cu vocea, le preia datele și predă chatul echipei când e nevoie de un om.',
       },
       definition: {
         heading: 'Ce este un chatbot AI pentru site?',
         body:
-          'Un chatbot AI pentru site este o fereastră de chat pe site-ul tău în care un asistent AI răspunde la întrebările vizitatorilor, le preia datele de contact și predă conversația unui om când e nevoie. Widgetul de chat Fineguide se pune pe site printr-un script de două rânduri, un link sau un iframe; interfața este disponibilă în 24 de limbi, iar asistentul răspunde din paginile, documentele și întrebările frecvente pe care i le dai, în scris sau, cu vocea pornită, cu voce. Când preia echipa, colegii răspund din inboxul Mesaje în aceeași fereastră de chat, iar lead-urile ajung direct în CRM.',
+          'Un chatbot AI pentru site este o fereastră de chat pe site-ul dumneavoastră în care un asistent AI răspunde la întrebările vizitatorilor, le preia datele de contact și predă conversația unui om când e nevoie. Widgetul de chat Fineguide se pune pe site printr-un script de două rânduri, un link sau un iframe; interfața este disponibilă în 24 de limbi, iar asistentul răspunde din paginile, documentele și întrebările frecvente pe care i le dați, în scris sau, cu vocea pornită, cu voce. Când preia echipa, colegii răspund din inboxul Mesaje în aceeași fereastră de chat, iar lead-urile ajung direct în CRM.',
       },
       capabilities: {
         eyebrow: 'Ce face',
@@ -233,11 +233,11 @@ const solution: Solution = {
             desc: 'Un buton de chat pe fiecare pagină, din două rânduri de cod, chatul pe o pagină separată, accesibil printr-un link sau un cod QR, ori chatul integrat într-o pagină, printr-un iframe de mărimea dorită.',
           },
           {
-            term: 'Aspectul tău',
-            desc: 'Patru stiluri de chat, culoarea brandului, temă luminoasă, întunecată sau după dispozitivul vizitatorului, avatarul tău și un buton de chat cu mărime, inel animat, mesaj teaser și una din opt poziții. Mențiunea „Powered by Fineguide” poate fi ascunsă pe planurile plătite.',
+            term: 'Aspectul dumneavoastră',
+            desc: 'Patru stiluri de chat, culoarea brandului, temă luminoasă, întunecată sau după dispozitivul vizitatorului, avatarul dvs. și un buton de chat cu mărime, inel animat, mesaj teaser și una din opt poziții. Mențiunea „Powered by Fineguide” poate fi ascunsă pe planurile plătite.',
           },
           {
-            term: 'Răspunsuri din conținutul tău',
+            term: 'Răspunsuri din conținutul dumneavoastră',
             desc: 'Asistentul răspunde din site, documente și întrebări frecvente și poate fi limitat doar la ce a învățat, cu un răspuns fix pentru restul. Întrebările sugerate de sub mesajul de bun venit le permit vizitatorilor să apese în loc să scrie.',
           },
           {
@@ -250,28 +250,28 @@ const solution: Solution = {
           },
           {
             term: 'Lead-uri și cereri de suport',
-            desc: 'Cu colectarea de lead-uri activă (pe planurile plătite), asistentul cere numele, emailul, telefonul sau câmpurile alese de tine, mai devreme sau mai târziu, după cum setezi, și salvează un lead în CRM. Butonul pentru cereri de suport transformă o problemă într-un fir în Inbox și o sarcină pe panoul tău.',
+            desc: 'Cu colectarea de lead-uri activă (pe planurile plătite), asistentul cere numele, emailul, telefonul sau câmpurile alese de dumneavoastră, mai devreme sau mai târziu, după cum setați, și salvează un lead în CRM. Butonul pentru cereri de suport transformă o problemă într-un fir în Inbox și o sarcină pe panoul echipei.',
           },
           {
             term: 'Preluare de către operator',
-            desc: 'Când vizitatorul cere un om sau apare o situație descrisă de tine, vizitatorul vede că se conectează un operator, asistentul se oprește, iar echipa răspunde din Mesaje în aceeași fereastră de chat. Programul chatului poate ascunde butonul în afara orelor setate.',
+            desc: 'Când vizitatorul cere un om sau apare o situație descrisă de dumneavoastră, vizitatorul vede că se conectează un operator, asistentul se oprește, iar echipa răspunde din Mesaje în aceeași fereastră de chat. Programul chatului poate ascunde butonul în afara orelor setate.',
           },
           {
             term: 'Răspunsuri pe utilizator și API pentru pagină',
-            desc: 'Transmiți un context_id și fiecare utilizator autentificat primește răspunsuri din cunoștințele lui, plus întrebările frecvente comune. Un API JavaScript deschide chatul, trimite o întrebare de pe propriul tău buton sau afișează un balon cu butoane.',
+            desc: 'Transmiteți un context_id și fiecare utilizator autentificat primește răspunsuri din cunoștințele lui, plus întrebările frecvente comune. Un API JavaScript deschide chatul, trimite o întrebare de pe propriul dumneavoastră buton sau afișează un balon cu butoane.',
           },
         ],
       },
       steps: {
-        eyebrow: 'Cum începi',
+        eyebrow: 'Cum începeți',
         heading: 'Pe site într-o după-amiază.',
-        body: 'Pentru început nu ai nevoie de programator: codul e același în orice constructor de site-uri care permite adăugarea unui script.',
+        body: 'Pentru început nu aveți nevoie de programator: codul e același în orice constructor de site-uri care permite adăugarea unui script.',
         items: [
-          'Creează un asistent și dă-i site-ul, documentele și întrebările frecvente.',
-          'În Appearance, alege stilul de chat, culoarea brandului, limba și butonul de chat și încearcă-le în previzualizare.',
-          'În Publish, copiază cele două rânduri de cod și lipește-le înainte de eticheta de închidere body a site-ului.',
-          'Alege întrebările sugerate, câmpurile pentru lead-uri și când trec chaturile la echipă.',
-          'Urmărește conversațiile în Mesaje și vezi în Analytics cât de des se deschide chatul și ce întreabă vizitatorii.',
+          'Creați un asistent și dați-i site-ul, documentele și întrebările frecvente.',
+          'În Appearance, alegeți stilul de chat, culoarea brandului, limba și butonul de chat și încercați-le în previzualizare.',
+          'În Publish, copiați cele două rânduri de cod și lipiți-le înainte de eticheta de închidere body a site-ului.',
+          'Alegeți întrebările sugerate, câmpurile pentru lead-uri și când trec chaturile la echipă.',
+          'Urmăriți conversațiile în Mesaje și vedeți în Analytics cât de des se deschide chatul și ce întreabă vizitatorii.',
         ],
       },
       facts: {
@@ -296,7 +296,7 @@ const solution: Solution = {
           },
           {
             term: 'Planuri',
-            desc: 'Începi pe planul gratuit, cu 200 de credite; un răspuns AI costă 1 credit, iar o conversație vocală se numără în răspunsuri AI. Colectarea de lead-uri și ascunderea mențiunii Fineguide vin cu planurile plătite, de la planul Starter.',
+            desc: 'Începeți pe planul gratuit, cu 200 de credite; un răspuns AI costă 1 credit, iar o conversație vocală se numără în răspunsuri AI. Colectarea de lead-uri și ascunderea mențiunii Fineguide vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
@@ -341,7 +341,7 @@ const solution: Solution = {
         items: [
           {
             q: 'Cum adaug un chatbot pe site?',
-            a: 'Creezi un asistent în Fineguide, îi dai site-ul și documentele, apoi copiezi cele două rânduri de cod din Publish în șablonul site-ului. Butonul de chat apare pe fiecare pagină care încarcă codul.',
+            a: 'Creați un asistent în Fineguide, îi dați site-ul și documentele, apoi copiați cele două rânduri de cod din Publish în șablonul site-ului. Butonul de chat apare pe fiecare pagină care încarcă codul.',
           },
           {
             q: 'În ce limbi este disponibil widgetul de chat?',
@@ -353,25 +353,25 @@ const solution: Solution = {
           },
           {
             q: 'Poate chatbotul să predea conversația unui operator?',
-            a: 'Da. Când vizitatorul cere un om sau se potrivește una dintre regulile tale, asistentul se oprește, iar echipa răspunde din Mesaje, în aceeași fereastră de chat pe care vizitatorul o are deja deschisă.',
+            a: 'Da. Când vizitatorul cere un om sau se potrivește una dintre regulile dumneavoastră, asistentul se oprește, iar echipa răspunde din Mesaje, în aceeași fereastră de chat pe care vizitatorul o are deja deschisă.',
           },
           {
             q: 'Poate chatbotul să colecteze lead-uri de pe site?',
-            a: 'Da, pe planurile plătite. Asistentul cere în timpul conversației datele de contact și câmpurile alese de tine și salvează fiecare lead în CRM, legat de chat.',
+            a: 'Da, pe planurile plătite. Asistentul cere în timpul conversației datele de contact și câmpurile alese de dumneavoastră și salvează fiecare lead în CRM, legat de chat.',
           },
           {
             q: 'Poate fiecare utilizator autentificat să primească răspunsuri din propriile date?',
-            a: 'Da. Transmiți un context_id în linkul chatului, în configurarea widgetului sau printr-un mesaj din pagina ta, iar asistentul caută doar în cunoștințele acelui utilizator și în întrebările frecvente comune.',
+            a: 'Da. Transmiteți un context_id în linkul chatului, în configurarea widgetului sau printr-un mesaj din pagina dumneavoastră, iar asistentul caută doar în cunoștințele acelui utilizator și în întrebările frecvente comune.',
           },
           {
             q: 'Există un chatbot AI gratuit pentru site?',
-            a: 'Poți începe pe planul gratuit, cu 200 de credite și fără card, cu widgetul de chat, baza de cunoștințe și preluarea de către echipă. Un răspuns AI costă 1 credit.',
+            a: 'Puteți începe pe planul gratuit, cu 200 de credite și fără card, cu widgetul de chat, baza de cunoștințe și preluarea de către echipă. Un răspuns AI costă 1 credit.',
           },
         ],
       },
       closing: {
-        heading: 'Pune asistentul pe site chiar azi.',
-        body: 'Învață-l paginile și documentele tale, alege-i aspectul, lipește două rânduri de cod și lasă-l să răspundă, în timp ce echipa se ocupă de ce are nevoie de un om.',
+        heading: 'Puneți asistentul pe site chiar azi.',
+        body: 'Învățați-l paginile și documentele dumneavoastră, alegeți-i aspectul, lipiți două rânduri de cod și lăsați-l să răspundă, în timp ce echipa se ocupă de ce are nevoie de un om.',
       },
     },
     ru: {

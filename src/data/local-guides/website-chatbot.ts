@@ -48,10 +48,10 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Ce este un chatbot AI pentru site și prin ce diferă de un bot clasic',
         blocks: [
           {
-            p: 'Un chatbot AI pentru site este o fereastră de chat în colțul paginii în care un asistent cu inteligență artificială citește întrebarea vizitatorului, caută răspunsul în ce știe despre afacerea ta și răspunde în propoziții normale, în limba în care i s-a scris. Nu are un meniu de butoane fixe și nu se blochează când clientul scrie altfel decât te-ai așteptat. Înțelege „cât face livrarea la Bălți?” la fel de bine ca „livrați și în nord?”.',
+            p: 'Un chatbot AI pentru site este o fereastră de chat în colțul paginii în care un asistent cu inteligență artificială citește întrebarea vizitatorului, caută răspunsul în ce știe despre afacerea dumneavoastră și răspunde în propoziții normale, în limba în care i s-a scris. Nu are un meniu de butoane fixe și nu se blochează când clientul scrie altfel decât v-ați așteptat. Înțelege „cât face livrarea la Bălți?” la fel de bine ca „livrați și în nord?”.',
           },
           {
-            p: 'Pe piață circulă trei lucruri diferite sub același nume, „chat pe site”. Merită să le deosebești înainte să alegi:',
+            p: 'Pe piață circulă trei lucruri diferite sub același nume, „chat pe site”. Merită să le deosebiți înainte să alegeți:',
           },
           {
             table: {
@@ -60,9 +60,9 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
               rows: [
                 ['Cine răspunde', 'Un arbore de butoane, desenat dinainte', 'Un om din echipă', 'Un asistent AI, iar omul intră când e nevoie'],
                 ['Când răspunde', 'Oricând, dar doar la ce e în scenariu', 'În programul echipei', 'Oricând, în câteva secunde'],
-                ['Întrebări neprevăzute', 'Se blochează sau trimite la „contactați-ne”', 'Le rezolvă omul', 'Caută răspunsul în conținutul tău'],
-                ['Limbi', 'Câte scenarii ai tradus', 'Câte limbi vorbește echipa', 'Limba în care scrie vizitatorul'],
-                ['Întreținere', 'Redesenezi scenariul la fiecare schimbare', 'Ore de muncă în fiecare zi', 'Actualizezi pagina sau documentul, asistentul învață din nou'],
+                ['Întrebări neprevăzute', 'Se blochează sau trimite la „contactați-ne”', 'Le rezolvă omul', 'Caută răspunsul în conținutul dumneavoastră'],
+                ['Limbi', 'Câte scenarii ați tradus', 'Câte limbi vorbește echipa', 'Limba în care scrie vizitatorul'],
+                ['Întreținere', 'Redesenați scenariul la fiecare schimbare', 'Ore de muncă în fiecare zi', 'Actualizați pagina sau documentul, asistentul învață din nou'],
               ],
             },
           },
@@ -76,7 +76,7 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Cine are nevoie de un chatbot pe site',
         blocks: [
           {
-            p: 'Nu traficul mare decide, ci întrebările care se repetă și orele la care vin. Dacă te regăsești în două dintre situațiile de mai jos, un chatbot AI te scapă de muncă din prima săptămână:',
+            p: 'Nu traficul mare decide, ci întrebările care se repetă și orele la care vin. Dacă vă regăsiți în două dintre situațiile de mai jos, un chatbot AI vă scapă de muncă din prima săptămână:',
           },
           {
             ul: [
@@ -108,53 +108,53 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Din ce învață asistentul: site, documente, întrebări și web',
         blocks: [
           {
-            p: 'Un chatbot AI e la fel de bun ca informația pe care i-o dai. În Fineguide, tot ce știe un asistent stă pe pagina lui de <strong>context de învățare</strong>, în patru file. Nu scrii scenarii; îi arăți de unde să citească.',
+            p: 'Un chatbot AI e la fel de bun ca informația pe care i-o dați. În Fineguide, tot ce știe un asistent stă pe pagina lui de <strong>context de învățare</strong>, în patru file. Nu scrieți scenarii; îi arătați de unde să citească.',
           },
           {
-            h3: 'Site-ul tău, ținut la zi',
+            h3: 'Site-ul dumneavoastră, ținut la zi',
           },
           {
-            p: 'Dai adresa site-ului, iar Fineguide citește paginile, inclusiv subpaginile. Poți adăuga mai multe site-uri (de exemplu site-ul principal și centrul de ajutor) și alegi ca ele să fie recitite zilnic sau săptămânal. Când schimbi un preț sau programul pe site, asistentul află la următoarea citire, fără să atingi chatul.',
+            p: 'Dați adresa site-ului, iar Fineguide citește paginile, inclusiv subpaginile. Puteți adăuga mai multe site-uri (de exemplu site-ul principal și centrul de ajutor) și alegeți ca ele să fie recitite zilnic sau săptămânal. Când schimbați un preț sau programul pe site, asistentul află la următoarea citire, fără să atingeți chatul.',
           },
           fig('learning-context-websites', 1600, 823, 'Fila Websites din contextul de învățare: site-urile citite, câte pagini are fiecare și când au fost citite ultima dată', 'Site-urile din care învață asistentul, ținute la zi.'),
           {
-            h3: 'Documentele pe care le ai deja',
+            h3: 'Documentele pe care le aveți deja',
           },
           {
-            p: 'Lista de prețuri, condițiile de livrare, regulamentul, fișele tehnice: încarci fișiere PDF, Word, Excel, CSV, TXT, HTML, Markdown sau JSON. Fiecare document are un comutator, așa că poți scoate temporar o listă de prețuri veche fără s-o ștergi, și un buton pentru recitire după ce îl actualizezi. Ca sursă de cunoștințe poți lega și Notion.',
+            p: 'Lista de prețuri, condițiile de livrare, regulamentul, fișele tehnice: încărcați fișiere PDF, Word, Excel, CSV, TXT, HTML, Markdown sau JSON. Fiecare document are un comutator, așa că puteți scoate temporar o listă de prețuri veche fără s-o ștergeți, și un buton pentru recitire după ce îl actualizați. Ca sursă de cunoștințe puteți lega și Notion.',
           },
           fig('learning-context-documents', 1600, 923, 'Fila Documents: șase fișiere încărcate, fiecare cu starea Ready și comutator de pornire', 'Documentele asistentului, fiecare pornit sau oprit separat.'),
           {
-            h3: 'Răspunsuri exacte, scrise de tine',
+            h3: 'Răspunsuri exacte, scrise de dumneavoastră',
           },
           {
-            p: 'Pentru întrebările la care răspunsul trebuie să fie exact așa și nu altfel (politica de retur, ce faci cu o reclamație, livrarea sâmbăta), scrii perechi întrebare – răspuns. Asistentul le folosește cu prioritate și nu le reformulează după cum crede.',
+            p: 'Pentru întrebările la care răspunsul trebuie să fie exact așa și nu altfel (politica de retur, ce se întâmplă cu o reclamație, livrarea sâmbăta), scrieți perechi întrebare – răspuns. Asistentul le folosește cu prioritate și nu le reformulează după cum crede.',
           },
           fig('learning-context-faq', 1600, 823, 'Fila Questions and answers: cinci răspunsuri exacte, fiecare cu buton de editare', 'Întrebările cu răspuns fix, scrise de echipă.'),
           {
-            h3: 'Căutarea pe web, numai unde vrei tu',
+            h3: 'Căutarea pe web, numai unde vreți dumneavoastră',
           },
           {
-            p: 'Când răspunsul nu e nici pe site, nici în documente, asistentul poate căuta pe web, cu Google, OpenAI, Anthropic sau Perplexity. Îi spui ce site-uri să prefere și pe care să nu le folosească niciodată. Dacă vrei controlul total, alegi modul în care răspunde <strong>doar din ce a învățat</strong>, iar pentru restul dă un răspuns fix stabilit de tine, de exemplu „te pun în legătură cu un coleg”.',
+            p: 'Când răspunsul nu e nici pe site, nici în documente, asistentul poate căuta pe web, cu Google, OpenAI, Anthropic sau Perplexity. Îi spuneți ce site-uri să prefere și pe care să nu le folosească niciodată. Dacă vreți controlul total, alegeți modul în care răspunde <strong>doar din ce a învățat</strong>, iar pentru restul dă un răspuns fix stabilit de dumneavoastră, de exemplu „vă pun în legătură cu un coleg”.',
           },
           fig('learning-context-web-search', 1600, 823, 'Fila Web search: căutarea pe web pornită, motorul Google, o listă de site-uri permise și una de site-uri excluse', 'Căutarea pe web, limitată la site-urile alese.'),
         ],
       },
       {
         id: 'raspunsuri-corecte',
-        h2: 'Cum te asiguri că asistentul nu inventează',
+        h2: 'Cum vă asigurați că asistentul nu inventează',
         blocks: [
           {
-            p: 'Cea mai frecventă teamă a proprietarilor de afaceri: „o să le spună clienților prostii despre firma mea”. Riscul există la orice AI lăsat fără sursă. Se reduce cu câteva setări și cu o oră de testare:',
+            p: 'Cea mai frecventă teamă a proprietarilor de afaceri: „o să le spună clienților prostii despre firma mea”. Riscul există la orice AI care rămâne fără surse. Se reduce cu câteva setări și cu o oră de testare:',
           },
           {
             ol: [
-              '<strong>Dă-i surse complete.</strong> Dacă prețurile sunt doar într-un PDF trimis pe email, asistentul nu le are. Pune pe site sau în documente tot ce întreabă clienții.',
-              '<strong>Scrie răspunsuri exacte pentru subiectele sensibile</strong>: bani, garanții, termene, reclamații.',
-              '<strong>Alege modul „doar ce a învățat”</strong> dacă domeniul tău nu tolerează aproximări (medical, juridic, financiar), cu un răspuns fix pentru tot ce iese din cunoștințele lui.',
-              '<strong>Scrie instrucțiuni proprii</strong> pe pagina de personalitate: ce nu promite niciodată, când cere un om, cum vorbește despre prețuri.',
-              '<strong>Testează cu întrebări reale.</strong> Ia ultimele 30 de mesaje primite pe WhatsApp sau pe email și pune-le în previzualizare. Unde răspunsul e slab, completezi sursa.',
-              '<strong>Citește conversațiile în prima săptămână.</strong> Analiza arată ce conversații au nevoie de îmbunătățiri, iar evaluările vizitatorilor (degetul în sus sau în jos) îți spun unde să te uiți întâi.',
+              '<strong>Dați-i surse complete.</strong> Dacă prețurile sunt doar într-un PDF trimis pe email, asistentul nu le are. Puneți pe site sau în documente tot ce întreabă clienții.',
+              '<strong>Scrieți răspunsuri exacte pentru subiectele sensibile</strong>: bani, garanții, termene, reclamații.',
+              '<strong>Alegeți modul „doar ce a învățat”</strong> dacă domeniul dumneavoastră nu tolerează aproximări (medical, juridic, financiar), cu un răspuns fix pentru tot ce iese din cunoștințele lui.',
+              '<strong>Scrieți instrucțiuni proprii</strong> pe pagina de personalitate: ce nu promite niciodată, când cere un om, cum vorbește despre prețuri.',
+              '<strong>Testați cu întrebări reale.</strong> Luați ultimele 30 de mesaje primite pe WhatsApp sau pe email și puneți-le în previzualizare. Unde răspunsul e slab, completați sursa.',
+              '<strong>Citiți conversațiile în prima săptămână.</strong> Analiza arată ce conversații au nevoie de îmbunătățiri, iar evaluările vizitatorilor (degetul în sus sau în jos) vă spun unde să vă uitați întâi.',
             ],
           },
           {
@@ -167,13 +167,13 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Română și rusă în același chat',
         blocks: [
           {
-            p: 'În Moldova, același client poate începe în rusă și continua în română, iar în aceeași zi îți scriu și turiști în engleză. Asistentul Fineguide răspunde în limba în care i s-a scris, fără un asistent separat pentru fiecare limbă și fără să traduci documentele. Dacă lista de prețuri e doar în română, el tot răspunde corect unui client care întreabă în rusă.',
+            p: 'În Moldova, același client poate începe în rusă și continua în română, iar în aceeași zi vă scriu și turiști în engleză. Asistentul Fineguide răspunde în limba în care i s-a scris, fără un asistent separat pentru fiecare limbă și fără să traduceți documentele. Dacă lista de prețuri e doar în română, el tot răspunde corect unui client care întreabă în rusă.',
           },
           {
-            p: 'Interfața chatului, adică butoanele, câmpul de scris și mesajele de sistem, e disponibilă în 24 de limbi, printre care româna, rusa, ucraineana, engleza, franceza și germana. Mesajul de bun venit și întrebările sugerate le scrii tu, iar vizitatorul poate scrie oricum: cu diacritice sau fără, cu greșeli, amestecând limbile.',
+            p: 'Interfața chatului, adică butoanele, câmpul de scris și mesajele de sistem, e disponibilă în 24 de limbi, printre care româna, rusa, ucraineana, engleza, franceza și germana. Mesajul de bun venit și întrebările sugerate le scrieți dumneavoastră, iar vizitatorul poate scrie oricum: cu diacritice sau fără, cu greșeli, amestecând limbile.',
           },
           {
-            p: 'Un sfat practic: scrie răspunsurile exacte (întrebările și răspunsurile fixe) în limba în care vin cele mai multe întrebări, iar pentru cele foarte sensibile, cum ar fi condițiile de plată, scrie-le în ambele limbi. Așa formularea juridică rămâne exact cea aprobată de tine.',
+            p: 'Un sfat practic: scrieți răspunsurile exacte (întrebările și răspunsurile fixe) în limba în care vin cele mai multe întrebări, iar pe cele foarte sensibile, cum ar fi condițiile de plată, scrieți-le în ambele limbi. Așa formularea juridică rămâne exact cea aprobată de dumneavoastră.',
           },
         ],
       },
@@ -182,7 +182,7 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'De la o întrebare la un client în CRM',
         blocks: [
           {
-            p: 'Un chat care doar răspunde e util. Un chat care aduce clienți plătește pentru el. Vizitatorii de pe site sunt anonimi până lasă datele, iar aici asistentul face diferența: cu colectarea de lead-uri pornită, cere în conversație numele, telefonul, emailul și câmpurile alese de tine (bugetul, produsul, orașul, data dorită), fie la început, fie abia când clientul arată interes, după cum setezi.',
+            p: 'Un chat care doar răspunde e util. Un chat care aduce clienți plătește pentru el. Vizitatorii de pe site sunt anonimi până lasă datele, iar aici asistentul face diferența: cu colectarea de lead-uri pornită, cere în conversație numele, telefonul, emailul și câmpurile alese de dumneavoastră (bugetul, produsul, orașul, data dorită), fie la început, fie abia când clientul arată interes, după cum setați.',
           },
           {
             p: 'Datele ajung direct în <a href="/ro/crm/" ' + L + '>CRM-ul Fineguide</a>: se creează contactul, iar conversația rămâne legată de el, cu tot ce s-a spus. Câmpurile personalizate se completează singure din discuție. Din acel moment, fluxurile de lucru pot porni automat: la „informație colectată” sau „contact creat dintr-un chat”, un flux poate crea o oportunitate pe etapa potrivită, poate pune o etichetă, poate crea o sarcină pentru vânzător sau poate trimite datele în alt sistem, printr-un webhook.',
@@ -192,10 +192,10 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             p: 'Pentru cererile de suport (o comandă greșită, o reclamație), chatul are și un buton dedicat: cererea intră în inboxul echipei și devine automat o sarcină pe tabla implicită. Nimic nu se pierde între chat și echipă.',
           },
           {
-            h3: 'Ce date să ceri',
+            h3: 'Ce date să cereți',
           },
           {
-            p: 'Nu transforma chatul într-un formular. Pentru primul contact ajung de obicei numele și telefonul: mulți clienți preferă să fie sunați sau să primească un mesaj pe WhatsApp, nu un email. Adaugă unul sau două câmpuri fără de care vânzătorul nu poate face pasul următor: serviciul pentru o clinică, produsul pentru un magazin, bugetul și zona pentru imobiliare. Restul îl află colegul, iar asistentul îi predă toată conversația, așa că clientul nu trebuie să-și repete povestea.',
+            p: 'Nu transformați chatul într-un formular. Pentru primul contact ajung de obicei numele și telefonul: mulți clienți preferă să fie sunați sau să primească un mesaj pe WhatsApp, nu un email. Adăugați unul sau două câmpuri fără de care vânzătorul nu poate face pasul următor: serviciul pentru o clinică, produsul pentru un magazin, bugetul și zona pentru imobiliare. Restul îl află colegul, iar asistentul îi predă toată conversația, așa că clientul nu trebuie să-și repete povestea.',
           },
         ],
       },
@@ -204,15 +204,15 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Când intră un om în conversație',
         blocks: [
           {
-            p: 'Un chatbot bun știe când să se oprească. Pe pagina de <strong>preluare de către operator</strong> stabilești când asistentul predă conversația: oricând vizitatorul cere un om și în situațiile descrise de tine, cu cuvintele tale, de exemplu „clientul vrea o reducere”, „comandă de peste 10 bucăți”, „clientul e nemulțumit după două răspunsuri”. Vizitatorul vede că se conectează un operator, iar asistentul tace.',
+            p: 'Un chatbot bun știe când să se oprească. Pe pagina de <strong>preluare de către operator</strong> stabiliți când asistentul predă conversația: oricând vizitatorul cere un om și în situațiile descrise de dumneavoastră, cu cuvintele dumneavoastră, de exemplu „clientul vrea o reducere”, „comandă de peste 10 bucăți”, „clientul e nemulțumit după două răspunsuri”. Vizitatorul vede că se conectează un operator, iar asistentul tace.',
           },
-          fig('assistant-human-handoff', 1600, 1112, 'Pagina Human Handoff: când predă asistentul conversația, mesajul pentru vizitator și când răspunde din nou asistentul', 'Regulile de predare către un om, scrise cu cuvintele tale.'),
+          fig('assistant-human-handoff', 1600, 1112, 'Pagina Human Handoff: când predă asistentul conversația, mesajul pentru vizitator și când răspunde din nou asistentul', 'Regulile de predare către un om, scrise cu cuvintele dumneavoastră.'),
           {
             p: 'Colegii răspund din <strong>Mesaje</strong>, în aceeași fereastră de chat pe care clientul o are deja deschisă. Văd tot ce a spus asistentul, pot lăsa note interne cu @menționări pentru colegi, au răspunsuri salvate pentru întrebările frecvente, iar dacă doi oameni încep să răspundă aceluiași client, aplicația îi avertizează. Conversațiile se împart pe departamente și pe responsabili, cu programul de lucru al fiecăruia.',
           },
           fig('messages-handover-website', 1600, 1411, 'Un chat de pe site predat de asistent unei colege, cu mesajele ei și o notă internă', 'Colega preia chatul cu tot istoricul, iar asistentul se oprește.'),
           {
-            p: 'Ce se întâmplă în afara programului? Asistentul poate răspunde în continuare peste noapte, iar dacă un client așteaptă prea mult după ce a cerut un om, sau nimeni nu mai scrie în chat, conversația revine la asistent după timpul ales de tine. Dacă preferi ca butonul de chat să apară doar în orele de lucru, setezi programul chatului.',
+            p: 'Ce se întâmplă în afara programului? Asistentul poate răspunde în continuare peste noapte, iar dacă un client așteaptă prea mult după ce a cerut un om, sau nimeni nu mai scrie în chat, conversația revine la asistent după timpul ales de dumneavoastră. Dacă preferați ca butonul de chat să apară doar în orele de lucru, setați programul chatului.',
           },
         ],
       },
@@ -221,14 +221,14 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Un asistent care face lucruri, nu doar răspunde',
         blocks: [
           {
-            p: 'Multe întrebări cer date care nu stau pe site: „unde e comanda mea?”, „mai aveți locuri joi?”, „cât costă transportul pentru 3 paleți?”. Pentru ele, asistentul are <strong>acțiuni</strong>: apeluri către sistemele tale, pe care le folosește singur când conversația o cere.',
+            p: 'Multe întrebări cer date care nu stau pe site: „unde e comanda mea?”, „mai aveți locuri joi?”, „cât costă transportul pentru 3 paleți?”. Pentru ele, asistentul are <strong>acțiuni</strong>: apeluri către sistemele dumneavoastră, pe care le folosește singur când conversația o cere.',
           },
           {
-            p: 'O acțiune se creează lipind o comandă cURL (pe care o are orice programator sau documentația sistemului tău) sau importând un flux n8n. Cheile de acces se păstrează ca secrete, nu în textul acțiunii, iar înainte de a porni acțiunea o încerci în panoul de test. Fiecare acțiune are un comutator, deci o poți opri fără s-o ștergi.',
+            p: 'O acțiune se creează lipind o comandă cURL (pe care o are orice programator sau documentația sistemului dumneavoastră) sau importând un flux n8n. Cheile de acces se păstrează ca secrete, nu în textul acțiunii, iar înainte de a porni acțiunea o încercați în panoul de test. Fiecare acțiune are un comutator, deci o puteți opri fără s-o ștergeți.',
           },
           fig('assistant-actions', 1600, 823, 'Pagina Actions a unui asistent: patru acțiuni, trei pornite, cu butoanele Test, Connect n8n și From a cURL command', 'Acțiunile asistentului: urmărirea unei comenzi, o ofertă, o programare.'),
           {
-            p: 'Prin n8n, gestionat de Fineguide sau propriul tău n8n, asistentul ajunge la sute de servicii: tabele Google, sisteme de rezervări, magazinul online, programul de contabilitate. Despre cum se leagă AI-ul de restul firmei, citește pagina despre <a href="/ro/automations/" ' + L + '>automatizări</a>.',
+            p: 'Prin n8n, gestionat de Fineguide sau propriul dumneavoastră n8n, asistentul ajunge la sute de servicii: tabele Google, sisteme de rezervări, magazinul online, programul de contabilitate. Despre cum se leagă AI-ul de restul firmei, citiți pagina despre <a href="/ro/automations/" ' + L + '>automatizări</a>.',
           },
         ],
       },
@@ -237,11 +237,11 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Tonul, numele și felul în care vorbește',
         blocks: [
           {
-            p: 'Clienții simt imediat dacă vorbesc cu un robot rigid. Pe pagina de <strong>personalitate</strong> îi dai asistentului un nume și o fotografie, rolul (vânzări, suport, recepție), mesajul de bun venit și felul în care vorbește: prietenos sau formal, cât de convingător e, cât de lungi sunt răspunsurile și dacă pune întrebări de clarificare. Instrucțiunile proprii adaugă regulile casei: „nu promite termene de livrare”, „la întrebări despre prețuri mari, propune un apel”.',
+            p: 'Clienții simt imediat dacă vorbesc cu un robot rigid. Pe pagina de <strong>personalitate</strong> îi dați asistentului un nume și o fotografie, rolul (vânzări, suport, recepție), mesajul de bun venit și felul în care vorbește: prietenos sau formal, cât de convingător e, cât de lungi sunt răspunsurile și dacă pune întrebări de clarificare. Instrucțiunile proprii adaugă regulile casei: „nu promite termene de livrare”, „la întrebări despre prețuri mari, propune un apel”.',
           },
           fig('assistant-persona', 1600, 1778, 'Pagina Persona: numele Mia, rolul Customer Support, mesajul de bun venit, stilul de vorbire și instrucțiunile proprii', 'Personalitatea asistentului: nume, rol, ton și instrucțiuni.'),
           {
-            p: 'Aspectul chatului se potrivește cu site-ul: patru stiluri de chat, culoarea brandului, temă luminoasă sau întunecată, avatarul tău și un buton de chat cu poziția și mesajul teaser alese de tine.',
+            p: 'Aspectul chatului se potrivește cu site-ul: patru stiluri de chat, culoarea brandului, temă luminoasă sau întunecată, avatarul dumneavoastră și un buton de chat cu poziția și mesajul teaser alese de dumneavoastră.',
           },
         ],
       },
@@ -250,7 +250,7 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Același asistent pe WhatsApp, Telegram, Instagram și Messenger',
         blocks: [
           {
-            p: 'Chatul de pe site e de obicei doar începutul. În Moldova și în România, o mare parte din clienți scriu direct în aplicațiile de mesagerie. Asistentul pe care l-ai învățat pentru site poate răspunde, cu aceleași cunoștințe și aceleași reguli, și pe WhatsApp Business, Telegram (ca bot sau de pe un cont de utilizator), Instagram (mesaje directe și comentarii) și Facebook (Messenger și comentarii la postări).',
+            p: 'Chatul de pe site e de obicei doar începutul. În Moldova și în România, o mare parte din clienți scriu direct în aplicațiile de mesagerie. Asistentul pe care l-ați învățat pentru site poate răspunde, cu aceleași cunoștințe și aceleași reguli, și pe WhatsApp Business, Telegram (ca bot sau de pe un cont de utilizator), Instagram (mesaje directe și comentarii) și Facebook (Messenger și comentarii la postări).',
           },
           {
             p: 'Toate conversațiile ajung în aceleași <strong>Mesaje</strong>, marcate cu canalul lor, iar contactul din CRM păstrează identitatea de pe fiecare canal. Dacă un client a scris întâi pe site și apoi pe Instagram, echipa vede un singur om, nu doi.',
@@ -263,26 +263,26 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
       },
       {
         id: 'instalare',
-        h2: 'Cum îl pui pe site: cod, link sau iframe',
+        h2: 'Cum îl puneți pe site: cod, link sau iframe',
         blocks: [
           {
-            p: 'Instalarea nu cere programator. Ai trei variante, toate cu același asistent și aceleași setări:',
+            p: 'Instalarea nu cere programator. Aveți trei variante, toate cu același asistent și aceleași setări:',
           },
           {
             ul: [
-              '<strong>Butonul de chat pe fiecare pagină</strong>: copiezi două rânduri de cod și le lipești înainte de eticheta de închidere a corpului paginii sau în antet. Merge pe orice site sau constructor de site-uri care permite adăugarea unui script: WordPress, Tilda, un magazin pe OpenCart sau un site scris de la zero.',
-              '<strong>Chatul pe o pagină separată</strong>, deschis printr-un link: îl pui într-un email, pe un buton, într-o postare sau îl tipărești ca un cod QR pe vitrină, pe meniu sau pe factură.',
+              '<strong>Butonul de chat pe fiecare pagină</strong>: copiați două rânduri de cod și le lipiți înainte de eticheta de închidere a corpului paginii sau în antet. Merge pe orice site sau constructor de site-uri care permite adăugarea unui script: WordPress, Tilda, un magazin pe OpenCart sau un site scris de la zero.',
+              '<strong>Chatul pe o pagină separată</strong>, deschis printr-un link: îl puneți într-un email, pe un buton, într-o postare sau îl tipăriți ca un cod QR pe vitrină, pe meniu sau pe factură.',
               '<strong>Chatul în interiorul unei pagini</strong>, printr-un iframe cu lățimea și înălțimea alese, de exemplu pe o pagină de contact sau de ajutor.',
             ],
           },
           {
-            p: 'Cu vocea pornită, chatul are un buton de apel: vizitatorul vorbește cu asistentul în loc să scrie, direct din browser. Poate trimite și un mesaj vocal, fotografii, capturi de ecran sau fișiere, iar asistentul vede ce e în fotografie. Pentru programatori există un API JavaScript care deschide chatul, trimite o întrebare de pe un buton al tău sau afișează un balon cu un mesaj pe o anumită pagină.',
+            p: 'Cu vocea pornită, chatul are un buton de apel: vizitatorul vorbește cu asistentul în loc să scrie, direct din browser. Poate trimite și un mesaj vocal, fotografii, capturi de ecran sau fișiere, iar asistentul vede ce e în fotografie. Pentru programatori există un API JavaScript care deschide chatul, trimite o întrebare de pe un buton al dumneavoastră sau afișează un balon cu un mesaj pe o anumită pagină.',
           },
         ],
       },
       {
         id: 'analiza',
-        h2: 'Ce măsori după lansare',
+        h2: 'Ce măsurați după lansare',
         blocks: [
           {
             p: 'Un chatbot se îmbunătățește din date, nu din presupuneri. Pagina de analiză a asistentului arată două lucruri:',
@@ -290,12 +290,12 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           {
             ul: [
               '<strong>Drumul vizitatorului spre chat</strong>: de câte ori a apărut butonul, de câte ori s-a arătat mesajul teaser, de câte ori s-a deschis chatul și câți au scris primul mesaj. Dacă mulți deschid și puțini scriu, problema e mesajul de bun venit sau întrebările sugerate.',
-              '<strong>Calitatea conversațiilor</strong>: scorul mediu, satisfacția, sentimentul, intențiile clienților (ce vor de fapt) și sugestii de îmbunătățire. Conversațiile slabe îți arată exact ce informație lipsește din surse.',
+              '<strong>Calitatea conversațiilor</strong>: scorul mediu, satisfacția, sentimentul, intențiile clienților (ce vor de fapt) și sugestii de îmbunătățire. Conversațiile slabe vă arată exact ce informație lipsește din surse.',
             ],
           },
           fig('assistant-analytics', 1600, 808, 'Pagina Analytics a unui asistent: scorul mediu pe luni, sesiunile analizate, satisfacția și sentimentul', 'Analiza conversațiilor: scor, satisfacție, sentiment.'),
           {
-            p: 'Ritmul recomandat: în prima lună, o dată pe săptămână, citești conversațiile cu scor mic și completezi sursele. După aceea, o dată pe lună e suficient. Vezi și ghidul nostru <a href="/ro/best/ai-chatbots-for-websites/" ' + L + '>despre chatboții AI pentru site</a>, care compară mai multe produse.',
+            p: 'Ritmul recomandat: în prima lună, o dată pe săptămână, citiți conversațiile cu scor mic și completați sursele. După aceea, o dată pe lună e suficient. Vedeți și ghidul nostru <a href="/ro/best/ai-chatbots-for-websites/" ' + L + '>despre chatboții AI pentru site</a>, care compară mai multe produse.',
           },
         ],
       },
@@ -304,29 +304,29 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Răspunsuri diferite pentru fiecare client autentificat',
         blocks: [
           {
-            p: 'Dacă ai un cont de client pe site (o platformă de cursuri, un portal pentru parteneri, un serviciu online), poți folosi un singur asistent cu cunoștințe separate pentru fiecare utilizator. Când deschizi chatul cu un <code>context_id</code>, asistentul caută doar în contextul acelui utilizator, plus întrebările frecvente comune. Căutarea pe web nu e afectată. Contextele se creează și se actualizează prin API-ul REST: încarci, actualizezi, recitești sau ștergi documentele fiecăruia.',
+            p: 'Dacă aveți conturi de client pe site (o platformă de cursuri, un portal pentru parteneri, un serviciu online), puteți folosi un singur asistent cu cunoștințe separate pentru fiecare utilizator. Când deschideți chatul cu un <code>context_id</code>, asistentul caută doar în contextul acelui utilizator, plus întrebările frecvente comune. Căutarea pe web nu e afectată. Contextele se creează și se actualizează prin API-ul REST: încărcați, actualizați, recitiți sau ștergeți documentele fiecăruia.',
           },
           {
-            p: 'Ține minte că <code>context_id</code> alege unde caută asistentul, nu verifică cine e vizitatorul. Folosește identificatori greu de ghicit, deschide chatul cu contextul doar din partea autentificată a aplicației tale și păstrează un asistent dedicat pentru asta. Pe site-ul public, fără context, asistentul caută în toate cunoștințele lui.',
+            p: 'Țineți minte că <code>context_id</code> alege unde caută asistentul, nu verifică cine e vizitatorul. Folosiți identificatori greu de ghicit, deschideți chatul cu contextul doar din partea autentificată a aplicației dumneavoastră și păstrați un asistent dedicat pentru asta. Pe site-ul public, fără context, asistentul caută în toate cunoștințele lui.',
           },
         ],
       },
       {
         id: 'cum-alegi',
-        h2: 'Cum alegi un chatbot AI pentru site: 8 criterii',
+        h2: 'Cum alegeți un chatbot AI pentru site: 8 criterii',
         blocks: [
           {
-            p: 'Toate produsele promit „AI care răspunde 24/7”. Diferențele apar în detalii. Iată ce să verifici la orice furnizor, inclusiv la noi:',
+            p: 'Toate produsele promit „AI care răspunde 24/7”. Diferențele apar în detalii. Iată ce să verificați la orice furnizor, inclusiv la noi:',
           },
           {
             table: {
-              caption: 'Ce verifici înainte să alegi',
-              head: ['Criteriu', 'Ce întrebi', 'În Fineguide'],
+              caption: 'Ce verificați înainte să alegeți',
+              head: ['Criteriu', 'Ce întrebați', 'În Fineguide'],
               rows: [
                 ['Sursele', 'Învață din site, documente, întrebări fixe? Se actualizează singur?', 'Site cu subpagini, recitit zilnic sau săptămânal; 8 formate de documente; întrebări fixe; Notion; căutare web controlată'],
                 ['Controlul răspunsurilor', 'Pot opri răspunsurile din afara surselor?', 'Modul „doar ce a învățat”, cu răspuns fix pentru rest'],
                 ['Limbi', 'Răspunde în română și în rusă în același chat?', 'Da, în limba vizitatorului; interfața în 24 de limbi'],
-                ['Predarea către om', 'Cum și când preia echipa? Unde răspunde?', 'La cerere sau după regulile tale, cu program de lucru; echipa răspunde din Mesaje'],
+                ['Predarea către om', 'Cum și când preia echipa? Unde răspunde?', 'La cerere sau după regulile dumneavoastră, cu program de lucru; echipa răspunde din Mesaje'],
                 ['CRM', 'Unde ajung datele clientului?', 'În CRM-ul inclus, cu conversația legată de contact'],
                 ['Canale', 'Același asistent și pe WhatsApp, Telegram, Instagram?', 'Da, plus Messenger, cu un singur inbox'],
                 ['Acțiuni', 'Poate verifica o comandă sau face o rezervare?', 'Acțiuni din cURL sau n8n, cu secrete și test'],
@@ -335,7 +335,7 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             },
           },
           {
-            p: 'Încă o întrebare care contează în Moldova: cine îl configurează? Un chatbot construit la comandă de o agenție depinde de agenție la fiecare schimbare. Fineguide îl configurezi singur, din cont, iar dacă vrei ajutor, <a href="/ro/schedule-demo/" ' + L + '>programezi un demo</a> și îl facem împreună. Pentru comparații directe, vezi <a href="/ro/compare/jivochat/" ' + L + '>Fineguide vs JivoChat</a>, <a href="/ro/compare/tidio/" ' + L + '>vs Tidio</a> și <a href="/ro/compare/intercom/" ' + L + '>vs Intercom</a>.',
+            p: 'Încă o întrebare care contează în Moldova: cine îl configurează? Un chatbot construit la comandă de o agenție depinde de agenție la fiecare schimbare. Fineguide îl configurați singuri, din cont, iar dacă vreți ajutor, <a href="/ro/schedule-demo/" ' + L + '>programați un demo</a> și îl facem împreună. Pentru comparații directe, vedeți <a href="/ro/compare/jivochat/" ' + L + '>Fineguide vs JivoChat</a>, <a href="/ro/compare/tidio/" ' + L + '>vs Tidio</a> și <a href="/ro/compare/intercom/" ' + L + '>vs Intercom</a>.',
           },
         ],
       },
@@ -345,18 +345,18 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         blocks: [
           {
             ol: [
-              '<strong>Creează asistentul</strong> dând adresa site-ului. Fineguide citește paginile și ai deja un asistent care răspunde.',
-              '<strong>Adaugă documentele</strong> pe care nu le ai pe site: lista de prețuri, condițiile, fișele produselor.',
-              '<strong>Scrie 10 – 20 de răspunsuri exacte</strong> pentru întrebările sensibile și cele mai dese.',
-              '<strong>Setează personalitatea</strong>: numele, tonul, mesajul de bun venit, 3 – 4 întrebări sugerate, regulile casei.',
-              '<strong>Alege ce date cere</strong> și când predă conversația unui om, cu programul echipei.',
-              '<strong>Testează în previzualizare</strong> cu ultimele 30 de întrebări reale primite de firmă, în română și în rusă.',
-              '<strong>Publică</strong>: lipește cele două rânduri de cod pe site, apoi conectează și WhatsApp sau Instagram, dacă vrei.',
+              '<strong>Creați asistentul</strong> dând adresa site-ului. Fineguide citește paginile și aveți deja un asistent care răspunde.',
+              '<strong>Adăugați documentele</strong> pe care nu le aveți pe site: lista de prețuri, condițiile, fișele produselor.',
+              '<strong>Scrieți 10 – 20 de răspunsuri exacte</strong> pentru întrebările sensibile și cele mai dese.',
+              '<strong>Setați personalitatea</strong>: numele, tonul, mesajul de bun venit, 3 – 4 întrebări sugerate, regulile casei.',
+              '<strong>Alegeți ce date cere</strong> și când predă conversația unui om, cu programul echipei.',
+              '<strong>Testați în previzualizare</strong> cu ultimele 30 de întrebări reale primite de firmă, în română și în rusă.',
+              '<strong>Publicați</strong>: lipiți cele două rânduri de cod pe site, apoi conectați și WhatsApp sau Instagram, dacă doriți.',
             ],
           },
           fig('get-started', 1600, 489, 'Ecranul Get started: câmpul pentru adresa site-ului și butonul Create my assistant', 'Primul pas: adresa site-ului și asistentul e creat.'),
           {
-            p: 'Prima săptămână citește zilnic conversațiile. Aproape fiecare răspuns slab înseamnă o informație care lipsește din surse; o adaugi și problema dispare pentru toți clienții următori.',
+            p: 'În prima săptămână citiți zilnic conversațiile. Aproape fiecare răspuns slab înseamnă o informație care lipsește din surse; o adăugați și problema dispare pentru toți clienții următori.',
           },
         ],
       },
@@ -368,7 +368,7 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             p: '<em>Un exemplu ilustrativ, cu o firmă imaginară.</em> O clinică stomatologică are doi administratori la recepție, un site cu servicii și o pagină de Instagram. Clienții întreabă mereu aceleași lucruri: cât durează un implant, dacă se poate plăti în rate, ce program are un anumit medic, ce trebuie făcut înainte de o extracție. Jumătate scriu în rusă, jumătate în română, iar multe mesaje vin seara.',
           },
           {
-            p: 'Clinica creează un asistent din adresa site-ului, încarcă un PDF cu pregătirea pentru proceduri și scrie 15 răspunsuri exacte (plata, anularea programării, urgențele). Alege modul „doar ce a învățat”, cu răspunsul fix „Pentru asta te pune în legătură un coleg de la recepție”, și scrie regula de predare: „clientul descrie durere puternică sau umflătură”.',
+            p: 'Clinica creează un asistent din adresa site-ului, încarcă un PDF cu pregătirea pentru proceduri și scrie 15 răspunsuri exacte (plata, anularea programării, urgențele). Alege modul „doar ce a învățat”, cu răspunsul fix „Pentru asta vă pune în legătură un coleg de la recepție”, și scrie regula de predare: „clientul descrie durere puternică sau umflătură”.',
           },
           {
             ul: [
@@ -389,16 +389,16 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         blocks: [
           {
             ul: [
-              '<strong>Lansat fără surse complete.</strong> Asistentul nu poate ști ce nu i-ai dat. Primul lucru de verificat la un răspuns slab e sursa, nu modelul.',
-              '<strong>Ascuns de clienți.</strong> Un chatbot care nu spune niciodată „te pun în legătură cu un om” enervează. Lasă întotdeauna drumul spre echipă deschis.',
-              '<strong>Cere datele prea devreme.</strong> Dacă primul mesaj e „lasă-ne numărul de telefon”, mulți închid. Lasă asistentul să ajute întâi și să ceară datele când clientul e interesat.',
+              '<strong>Lansat fără surse complete.</strong> Asistentul nu poate ști ce nu i-ați dat. Primul lucru de verificat la un răspuns slab e sursa, nu modelul.',
+              '<strong>Ascuns de clienți.</strong> Un chatbot care nu spune niciodată „vă pun în legătură cu un om” enervează. Lăsați întotdeauna drumul spre echipă deschis.',
+              '<strong>Cere datele prea devreme.</strong> Dacă primul mesaj e „lăsați-ne numărul de telefon”, mulți închid. Lăsați asistentul să ajute întâi și să ceară datele când clientul e interesat.',
               '<strong>Mesaj de bun venit generic.</strong> „Cu ce vă pot ajuta?” convinge mai puțin decât trei întrebări sugerate concrete: „Cât costă livrarea?”, „Aveți în stoc?”, „Programul de azi”.',
-              '<strong>Nimeni nu citește conversațiile.</strong> Chatul arată exact ce nu înțeleg clienții pe site. E cea mai ieftină cercetare de piață pe care o ai.',
-              '<strong>Prețuri vechi în documente.</strong> Când schimbi lista de prețuri, oprește documentul vechi și încarcă-l pe cel nou, sau recitește site-ul.',
+              '<strong>Nimeni nu citește conversațiile.</strong> Chatul arată exact ce nu înțeleg clienții pe site. E cea mai ieftină cercetare de piață pe care o aveți.',
+              '<strong>Prețuri vechi în documente.</strong> Când schimbați lista de prețuri, opriți documentul vechi și încărcați-l pe cel nou, sau recitiți site-ul.',
             ],
           },
           {
-            p: 'Vrei să-l vezi pe site-ul tău? Creează asistentul din adresa site-ului și testează-l pe întrebările tale, apoi alege planul de pe <a href="/ro/pricing/" ' + L + '>pagina de prețuri</a>. Ai întrebări? Scrie-ne de pe <a href="/ro/contact/" ' + L + '>pagina de contact</a>: vorbim română, rusă și engleză.',
+            p: 'Vreți să-l vedeți pe site-ul dumneavoastră? Creați asistentul din adresa site-ului și testați-l pe întrebările dvs., apoi alegeți planul de pe <a href="/ro/pricing/" ' + L + '>pagina de prețuri</a>. Aveți întrebări? Scrieți-ne de pe <a href="/ro/contact/" ' + L + '>pagina de contact</a>: vorbim română, rusă și engleză.',
           },
         ],
       },
