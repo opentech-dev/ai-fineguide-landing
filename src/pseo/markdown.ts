@@ -3,7 +3,7 @@
  * `Accept: text/markdown` on the page's own address, apache/fineguide.conf), linked from the page as
  * rel="alternate" type="text/markdown", listed in llms.txt. The same words as the page, links made whole.
  */
-import { SITE, SETS, longDate, pageLabel, type PseoRecord } from './site';
+import { SITE, SETS, longDate, pageLabel, setCopy, ui, type PseoRecord } from './site';
 import { factsOf } from '../changes/data';
 
 const whole = (text: string): string => text.replace(/\]\(\/(?!\/)/g, `](${SITE}/`);
@@ -30,11 +30,12 @@ export function templateMarkdown(t: PseoRecord['template']): string {
  */
 export function stepsAfterSection(r: PseoRecord): number {
   if (r.set !== 'guides') return r.sections.length - 1;
-  const i = r.sections.findIndex((s) => /before you start|you need|what to prepare/i.test(s.h2));
+  const i = r.sections.findIndex((s) => /before you start|you need|what to prepare|înainte s[ăa]|îți trebuie|перед началом|что нужно|понадобится/iu.test(s.h2));
   return i >= 0 ? i : 0;
 }
 
 export async function recordMarkdown(r: PseoRecord): Promise<string> {
+  if (r.lang === 'ro' || r.lang === 'ru') return localMarkdown(r);
   const set = SETS[r.set];
   const related = await Promise.all(r.related.map(async (p) => `- [${await pageLabel(p)}](${SITE}${p})`));
   const facts = factsOf(r);
@@ -81,3 +82,50 @@ export async function recordMarkdown(r: PseoRecord): Promise<string> {
 
 export const markdownResponse = (text: string): Response =>
   new Response(text, { headers: { 'Content-Type': 'text/markdown; charset=utf-8' } });
+
+/** A Romanian or Russian page as Markdown: the same parts with the page's own wording (src/pseo/lang.mjs UI). */
+async function localMarkdown(r: PseoRecord): Promise<string> {
+  const lang = r.lang as 'ro' | 'ru';
+  const U = ui(lang);
+  const set = setCopy(r.set, lang);
+  const date = (iso: string) => longDate(iso, lang);
+  const related = await Promise.all(r.related.map(async (p) => `- [${await pageLabel(p)}](${SITE}${p})`));
+  const facts = factsOf(r);
+  const out: string[] = [
+    `# ${r.h1}`,
+    '',
+    `> ${r.description}`,
+    '',
+    `${set.singular} · ${U.updated.toLowerCase()} ${r.updated}${facts.checked ? ` · ${U.factsChecked.toLowerCase()} ${facts.checked}` : ''} · ${SITE}${r.path}`,
+    '',
+    `**${U.mdShort}:** ${r.answer}`,
+    '',
+    `## ${U.mdTakeaways}`,
+    '',
+    ...r.takeaways.map((t) => `- ${t}`),
+    '',
+  ];
+  if (r.table) out.push(tableMarkdown(r.table), '');
+  const after = stepsAfterSection(r);
+  r.sections.forEach((s, i) => {
+    out.push(`## ${s.h2}`, '', s.md.trim(), '');
+    if (i === after && r.steps?.length) {
+      out.push(`## ${U.steps}`, '');
+      r.steps.forEach((x, n) => out.push(`${n + 1}. **${x.name.replace(/[.:]\s*$/, '')}.** ${x.text}`));
+      out.push('');
+    }
+  });
+  out.push(`## ${U.mdQuestions}`, '');
+  for (const f of r.faq) out.push(`### ${f.q}`, '', f.a, '');
+  out.push(`## ${U.mdRelated}`, '', ...related, `- [${set.label}: ${U.mdAllPages}](${SITE}${set.base})`, '');
+  if (r.sources?.length) {
+    out.push(`## ${U.sources}`, '');
+    r.sources.forEach((s, i) => {
+      const f = facts.perSource[i];
+      out.push(`${i + 1}. [${s.title}](${s.url}), ${U.read} ${date(s.read)}${f?.checked ? `, ${U.checked} ${date(f.checked)}` : ''}${f?.review ? `, ${U.changedSince} (${U.underReview})` : ''}`);
+    });
+    out.push('');
+  }
+  out.push(`${U.mdPricing}: ${SITE}/${lang}/pricing/`, '');
+  return whole(out.join('\n'));
+}

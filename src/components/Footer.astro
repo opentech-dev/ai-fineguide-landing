@@ -2,7 +2,8 @@
 import type { Translations, Lang } from '../i18n/utils';
 import { getLocalizedPath } from '../i18n/utils';
 import { MCP_NAV_LABEL } from '../data/mcp';
-import { pseoRecords } from '../pseo/site';
+import { pseoRecords, setCopy, type SetId } from '../pseo/site';
+import { LOCAL_SETS } from '../pseo/lang.mjs';
 import { HAS_CHANGES } from '../changes/data';
 import { MOLDOVA_CONTACT, MOLDOVA_CONTACT_TEXT } from '../data/local-contact';
 const { t, lang = 'en' } = Astro.props as { t: Translations; lang?: Lang };
@@ -40,6 +41,17 @@ const englishOnly = {
   ro: [['/integrations/', 'Integrări (EN)'], ['/alternatives/', 'Alternative (EN)'], ['/vs/', 'X vs Y (EN)'], ['/industries/', 'Toate domeniile (EN)'], ['/templates/', 'Șabloane (EN)'], ['/guides/', 'Ghiduri pas cu pas (EN)'], ['/changelog/', 'Noutăți (EN)'], ['/changes/', 'Ce s-a schimbat (EN)']],
   ru: [['/integrations/', 'Интеграции (EN)'], ['/alternatives/', 'Альтернативы (EN)'], ['/vs/', 'X против Y (EN)'], ['/industries/', 'Все отрасли (EN)'], ['/templates/', 'Шаблоны (EN)'], ['/guides/', 'Пошаговые руководства (EN)'], ['/changelog/', 'Что нового (EN)'], ['/changes/', 'Что изменилось (EN)']],
 }[lang].filter(([href]) => ['/industries/', '/changelog/'].includes(href) || published.has(href) || (href === '/changes/' && HAS_CHANGES));
+// On the Romanian and Russian pages, the sets written in that language (src/pseo/lang.mjs) link their own hub instead.
+const localHubs: Array<[string, string]> = [];
+if (lang === 'ro' || lang === 'ru') {
+  for (const set of LOCAL_SETS as SetId[]) {
+    if (!(await pseoRecords(set, lang)).length) continue;
+    const c = setCopy(set, lang);
+    localHubs.push([c.base, c.label]);
+    const i = englishOnly.findIndex(([href]) => href === `/${set}/`);
+    if (i >= 0) englishOnly.splice(i, 1);
+  }
+}
 // The Voice AI index (src/pseo/voice-index/): English only, linked from every language's footer.
 englishOnly.push(['/voice-ai-index/', { en: 'Voice AI index', ro: 'Voice AI index (EN)', ru: 'Voice AI index (EN)' }[lang]]);
 // For developers, in every language: "API" (the word stays) is the REST API's public reference that the API serves,
@@ -127,6 +139,9 @@ const localContact = lang === 'ro' || lang === 'ru' ? MOLDOVA_CONTACT_TEXT[lang]
             <a href={getLocalizedPath('/best', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{extras.guides}</a>
             <a href="https://fineguide.ai/api/core/docs" class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors" translate="no">API</a>
             <a href="/docs/" hreflang="en" class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{docsLabel}</a>
+            {localHubs.map(([href, label]) => (
+              <a href={href} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{label}</a>
+            ))}
             {englishOnly.map(([href, label]) => (
               <a href={href} hreflang="en" data-english-only class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{label}</a>
             ))}

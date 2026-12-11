@@ -48,8 +48,11 @@ const checkedOf = (/** @type {any} */ r) =>
   JSON.stringify([(r.sources ?? []).map((/** @type {any} */ s) => checks.sources?.[s.url]?.checked ?? ''), review.filter((/** @type {any} */ x) => x.path === r.path).map((/** @type {any} */ x) => x.date)]);
 for (const r of accepted) now.set(`${SITE}${r.path}`, hash(readFileSync(r.file, 'utf8') + checkedOf(r)));
 for (const id of Object.keys(SETS)) {
-  const rs = accepted.filter((r) => r.set === id);
-  if (rs.length) now.set(`${SITE}${SETS[id].base}`, hash(rs.map((r) => `${r.path}${r.updated}`).join('|')));
+  // Each language's hub of the set (/integrations/, /ro/integrations/, /ru/integrations/: src/pseo/lang.mjs).
+  for (const lang of ['en', 'ro', 'ru']) {
+    const rs = accepted.filter((r) => r.set === id && (r.lang ?? 'en') === lang);
+    if (rs.length) now.set(`${SITE}${lang === 'en' ? '' : `/${lang}`}${SETS[id].base}`, hash(rs.map((r) => `${r.path}${r.updated}`).join('|')));
+  }
 }
 const changelog = readFileSync('src/data/changelog.json', 'utf8');
 now.set(`${SITE}/changelog/`, hash(changelog));

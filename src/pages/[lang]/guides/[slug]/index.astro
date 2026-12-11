@@ -1,0 +1,15 @@
+---
+// /ro/guides/<slug>/ and /ru/guides/<slug>/: the Romanian and Russian records of src/data/pseo/guides/ that pass the quality
+// gate (src/pseo/gate.mjs, src/pseo/lang.mjs), each written natively, at its English twin's address under the prefix.
+import PseoPage from '../../../../components/pseo/PseoPage.astro';
+import { pseoRecords, parts, type PseoRecord } from '../../../../pseo/site';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const lang of ['ro', 'ru'] as const) for (const record of await pseoRecords('guides', lang)) out.push({ params: { lang, slug: parts(record)[0] }, props: { record } });
+  return out;
+}
+const { record } = Astro.props as { record: PseoRecord };
+---
+
+<PseoPage record={record} />

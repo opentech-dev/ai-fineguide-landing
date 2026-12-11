@@ -2,8 +2,9 @@
 /**
  * A set's hub (/integrations/, /alternatives/, /vs/, /templates/, /industries/, /guides/, and /templates/<kind>/): the pages of
  * the set that passed the gate, grouped (by category, industry or kind) with a jump to each group and a filter box,
- * each linked by its own name and summary. CollectionPage + ItemList for search engines. English only. A hub with no
- * published page yet stays out of the index.
+ * each linked by its own name and summary. CollectionPage + ItemList for search engines. In English, and in Romanian
+ * and Russian for the sets that have native pages there (/ro/<set>/, /ru/<set>/; src/pseo/lang.mjs), the hubs naming
+ * each other in hreflang. A hub with no published page yet stays out of the index.
  */
 import '../../styles/pseo.css';
 import Layout from '../../layouts/Layout.astro';
@@ -12,7 +13,7 @@ import Footer from '../Footer.astro';
 import ClosingCta from '../ClosingCta.astro';
 import { useTranslations } from '../../i18n/utils';
 import { LABELS as CL } from '../compare/labels';
-import { SETS, SITE, groupOf, listName, longDate, parts, pseoRecords, type SetId } from '../../pseo/site';
+import { SETS, SITE, groupOf, hubLangs, listName, longDate as longDateEn, parts, pseoRecords, setCopy, ui, type PseoLang, type SetId } from '../../pseo/site';
 import { humanize } from '../../pseo/config.mjs';
 import { HAS_CHANGES } from '../../changes/data';
 
@@ -22,13 +23,20 @@ interface Props {
   kind?: string;
   /** Pages of the site listed first, in a group of their own (the industry overviews on /industries/). */
   extra?: { heading: string; items: Array<{ href: string; name: string; summary: string }> };
+  /** The hub's language (English unless given). */
+  lang?: PseoLang;
 }
-const { set: setId, kind, extra } = Astro.props as Props;
-const t = useTranslations('en');
-const set = SETS[setId];
-const all = await pseoRecords(setId);
+const { set: setId, kind, extra, lang = 'en' } = Astro.props as Props;
+const en = lang === 'en';
+const U = en ? null : ui(lang);
+const t = useTranslations(lang);
+const longDate = (iso: string) => longDateEn(iso, lang);
+const set = { ...SETS[setId], ...setCopy(setId, lang), hub: { ...SETS[setId].hub, ...(en ? {} : setCopy(setId, lang)) } };
+const all = await pseoRecords(setId, lang);
 const records = kind ? all.filter((r) => parts(r)[0] === kind) : all;
 const path = kind ? `${set.base}${kind}/` : set.base;
+// The hub in the other languages it exists in (a template kind's hub is English only).
+const hubCopies: Array<[string, string]> = kind ? [['en', path]] : (await hubLangs(setId)).map((l) => [l, l === 'en' ? SETS[setId].base : `/${l}${SETS[setId].base}`]);
 
 const groups = new Map<string, typeof records>();
 for (const r of records) {
@@ -39,7 +47,7 @@ for (const r of records) {
 const rank = (g: string) => (g === 'More' ? 1e9 : (set.hub.groups?.indexOf(g) ?? -1) >= 0 ? set.hub.groups!.indexOf(g) : 1e6);
 const grouped = [...groups.entries()].sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b));
 const anchor = (g: string) => `g-${g.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
-const industryOverview = (rs: typeof records) => (setId === 'industries' ? extra?.items.find((i) => i.href === `/industries/${parts(rs[0])[0]}/`)?.href : undefined);
+const industryOverview = (rs: typeof records) => (setId === 'industries' ? extra?.items.find((i) => i.href === `${en ? '' : `/${lang}`}/industries/${parts(rs[0])[0]}/`)?.href : undefined);
 
 const kindLabel = kind ? humanize(kind) : '';
 const title = kind ? `${kindLabel} templates | Fineguide` : set.hub.title;
@@ -53,7 +61,7 @@ const jsonLd = {
   '@type': 'CollectionPage',
   name: title.replace(/ \| Fineguide$/, ''),
   url: `${SITE}${path}`,
-  inLanguage: 'en',
+  inLanguage: lang,
   description,
   ...(updated ? { dateModified: updated } : {}),
   publisher: { '@id': `${SITE}/#org` },
@@ -64,15 +72,23 @@ const jsonLd = {
     itemListElement: listed.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: x.url })),
   },
 };
+// The other hubs in this language, the comparisons and the software guides (Romanian and Russian hubs).
+const localHubs: Array<[string, string]> = en
+  ? []
+  : [
+      ...(await Promise.all((['integrations', 'industries', 'alternatives', 'vs', 'guides'] as SetId[]).map(async (s) => ((await hubLangs(s)).includes(lang) && s !== setId ? [[`/${lang}${SETS[s].base}`, setCopy(s, lang).label]] : []) as Array<[string, string]>))).flat(),
+      [`/${lang}/compare/`, { ro: 'Comparații Fineguide', ru: 'Сравнения Fineguide' }[lang as 'ro' | 'ru']],
+      [`/${lang}/best/`, { ro: 'Ghiduri de software', ru: 'Обзоры программ' }[lang as 'ro' | 'ru']],
+    ];
 const crumbs: Array<[string, string]> = kind ? [[set.base, set.label], [path, kindLabel]] : [[path, set.label]];
 ---
 
-<Layout title={title} description={description} lang="en" ogImage={set.og} jsonLd={jsonLd} hreflang={[['en', path]]} breadcrumb={crumbs} noindex={listed.length === 0}>
-  <Navbar t={t} lang="en" />
+<Layout title={title} description={description} lang={lang} ogImage={set.og} jsonLd={jsonLd} hreflang={hubCopies} breadcrumb={crumbs} noindex={listed.length === 0}>
+  <Navbar t={t} lang={lang} langPaths={Object.fromEntries(hubCopies)} />
   <main id="main-content">
     <section class="pt-36 pb-14 md:pt-44 md:pb-16 px-6">
       <div class="max-w-7xl mx-auto">
-        <p class="eyebrow mb-5">{kind ? <a href={set.base} class="hover:underline">{set.label}</a> : set.label}{updated && <><span aria-hidden="true"> · </span>Updated <time datetime={updated}>{longDate(updated)}</time></>}</p>
+        <p class="eyebrow mb-5">{kind ? <a href={set.base} class="hover:underline">{set.label}</a> : set.label}{updated && <><span aria-hidden="true"> · </span>{en ? 'Updated' : U!.updated} <time datetime={updated}>{longDate(updated)}</time></>}</p>
         <h1 class="font-[var(--font-display)] text-[clamp(2.25rem,8vw,3rem)] sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.04] text-[var(--color-foreground)] text-balance">
           {kind ? `${kindLabel} templates` : set.hub.h1}{!kind && <span class="text-[var(--color-primary)]">{set.hub.h1Accent}</span>}
         </h1>
@@ -92,8 +108,8 @@ const crumbs: Array<[string, string]> = kind ? [[set.base, set.label], [path, ki
         )}
         {listed.length > 6 && (
           <div class="mt-6 max-w-md">
-            <label for="pseo-filter" class="sr-only">Filter the list</label>
-            <input id="pseo-filter" type="search" placeholder="Filter by name…" autocomplete="off" class="w-full rounded-lg border border-[var(--color-border)] bg-white px-4 py-2.5 text-base text-[var(--color-foreground)] placeholder:text-[var(--color-muted)]" />
+            <label for="pseo-filter" class="sr-only">{en ? 'Filter the list' : U!.filter}</label>
+            <input id="pseo-filter" type="search" placeholder={en ? 'Filter by name…' : U!.filterPlaceholder} autocomplete="off" class="w-full rounded-lg border border-[var(--color-border)] bg-white px-4 py-2.5 text-base text-[var(--color-foreground)] placeholder:text-[var(--color-muted)]" />
           </div>
         )}
 
@@ -129,7 +145,12 @@ const crumbs: Array<[string, string]> = kind ? [[set.base, set.label], [path, ki
 
         {listed.length === 0 && <p class="mt-4 text-lg text-[var(--color-muted)]">The first pages of this kind are being checked and will be listed here.</p>}
 
-        <p class="mt-14 text-base text-[var(--color-muted)]">
+        {!en && (
+          <p class="mt-14 text-base text-[var(--color-muted)]">
+            {U!.more}: {localHubs.map(([href, label], i) => <>{i > 0 && ' · '}<a href={href} class="font-semibold text-[var(--color-primary)] hover:underline">{label}</a></>)}
+          </p>
+        )}
+        {en && <p class="mt-14 text-base text-[var(--color-muted)]">
           More: <a href="/integrations/" class="font-semibold text-[var(--color-primary)] hover:underline">Integrations</a> ·
           <a href="/alternatives/" class="font-semibold text-[var(--color-primary)] hover:underline">Alternatives</a> ·
           <a href="/vs/" class="font-semibold text-[var(--color-primary)] hover:underline">X vs Y</a> ·
@@ -140,12 +161,16 @@ const crumbs: Array<[string, string]> = kind ? [[set.base, set.label], [path, ki
           <a href="/best/" class="font-semibold text-[var(--color-primary)] hover:underline">Software guides</a> ·
           <a href="/changelog/" class="font-semibold text-[var(--color-primary)] hover:underline">What’s new</a>{HAS_CHANGES && <> ·
           <a href="/changes/" class="font-semibold text-[var(--color-primary)] hover:underline">What changed</a></>}
-        </p>
+        </p>}
       </div>
     </section>
-    <ClosingCta lang="en" rule heading="Try Fineguide on your own customers" body="Start on the Free plan with 200 credits, no card needed, or book a 30-minute walkthrough." ctaPrimary={CL.en.ctaPrimary} ctaSecondary={CL.en.ctaSecondary} />
+    {en ? (
+      <ClosingCta lang="en" rule heading="Try Fineguide on your own customers" body="Start on the Free plan with 200 credits, no card needed, or book a 30-minute walkthrough." ctaPrimary={CL.en.ctaPrimary} ctaSecondary={CL.en.ctaSecondary} />
+    ) : (
+      <ClosingCta lang={lang} rule heading={U!.hubCta} body={U!.ctaBody} ctaPrimary={U!.ctaPrimary} ctaSecondary={U!.ctaSecondary} />
+    )}
   </main>
-  <Footer t={t} lang="en" />
+  <Footer t={t} lang={lang} />
 </Layout>
 
 <script>

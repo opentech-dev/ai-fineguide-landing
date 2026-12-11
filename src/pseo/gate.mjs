@@ -13,6 +13,9 @@
  *   raw HTML in the Markdown;
  * - alternatives and vs: a table and a "Which should you pick?" section, and sources; guides: their steps and at least
  *   three screens of the app;
+ * - Romanian and Russian records (src/pseo/lang.mjs): only in the sets that have them, the same rules in their own
+ *   language (the "which should you pick" heading, headings that list limits, banned words, no money amounts at all),
+ *   related links only to pages in the same language, and near-copies compared within the same language;
  * - every related link is a page of this site that exists (another programmatic page counts only if it passes too);
  * - every screenshot it uses is in the site (public/images/pseo/screens/);
  * - every source answers (from the cache the check command keeps; src/pseo/sources.mjs).
@@ -20,6 +23,7 @@
 import { createHash } from 'node:crypto';
 import { SETS, addressParts, recordId, recordPath } from './config.mjs';
 import { checkMcpRecord } from './mcp-tools/set.mjs';
+import { BANNED_LOCAL, LOCAL_SETS, NEGATIVE_HEADING as NEGATIVE_LOCAL, PICK_HEADING, PRICE_LOCAL, splitLang, undefinedRobotTelefonic } from './lang.mjs';
 
 /** @typedef {{ ok: boolean, status?: number, note?: string }} SourceAnswer */
 /**
@@ -138,7 +142,10 @@ export function checkRecord(r, ctx) {
         : `slug "${r.slug}" does not give /${set.id}/<a>/<b>/: write it as "a/b"${set.id === 'industries' ? ' (industry/solution)' : ' (kind/slug)'}`,
     );
   }
-  if (r.lang !== 'en') errors.push(`lang is "${r.lang}"; these pages are English only`);
+  const lang = r.lang;
+  const local = lang === 'ro' || lang === 'ru';
+  if (local && !LOCAL_SETS.includes(set.id)) errors.push(`lang is "${lang}"; ${set.id} pages are English only`);
+  else if (lang !== 'en' && !local) errors.push(`lang is "${lang}" (en, ro or ru)`);
 
   // Fields.
   if (!str(r.title)) errors.push('title is missing');
@@ -170,8 +177,9 @@ export function checkRecord(r, ctx) {
     if (!Array.isArray(t?.columns) || !t.columns.length || !Array.isArray(t?.rows) || !t.rows.length) errors.push('table needs columns and rows');
     else if (!t.rows.every((row) => Array.isArray(row) && row.length === t.columns.length)) errors.push(`every table row needs ${t.columns.length} cells`);
   } else if (set.table) errors.push('a capability table is required on this set');
-  if (set.pick && Array.isArray(r.sections) && !r.sections.some((s) => /which should you (pick|choose)/i.test(s?.h2 ?? ''))) {
-    errors.push('a "Which should you pick?" section is required on this set');
+  const pick = local ? PICK_HEADING[lang] : PICK_HEADING.en;
+  if (set.pick && Array.isArray(r.sections) && !r.sections.some((s) => pick.test(s?.h2 ?? ''))) {
+    errors.push(`a "Which should you pick?" section is required on this set${local ? ` (${lang === 'ro' ? '"Pe care să-l alegi?"' : '"Что выбрать?"'})` : ''}`);
   }
   if (r.steps !== undefined) {
     if (!Array.isArray(r.steps) || !r.steps.length || !r.steps.every((s) => str(s?.name) && str(s?.text))) errors.push('every step needs name and text');
@@ -193,12 +201,22 @@ export function checkRecord(r, ctx) {
     const m = /** @type {RegExp} */ (re).exec(seen);
     if (m) errors.push(`${why}: "${m[0]}"`);
   }
+  if (local) {
+    for (const [re, why] of BANNED_LOCAL) {
+      const m = re.exec(seen);
+      if (m) errors.push(`${why}: "${m[0]}"`);
+    }
+    if (lang === 'ro' && undefinedRobotTelefonic(seen)) errors.push('"robot telefonic" without defining it as "robot telefonic AI (un agent vocal care …)": read alone it means an answering machine');
+    if (seen.includes('\uFFFD')) errors.push('a broken character (U+FFFD)');
+  }
   for (const s of Array.isArray(r.sections) ? r.sections : []) {
+    if (local && NEGATIVE_LOCAL[lang].test(s?.h2 ?? '')) errors.push(`heading lists limits ("${s.h2}"): say what each product does well and who it suits`);
     if (NEGATIVE_HEADING.test(s?.h2 ?? '')) errors.push(`heading lists limits ("${s.h2}"): say what each product does well and who it suits`);
     if (RAW_HTML.test(String(s?.md ?? '').replace(/```[\s\S]*?```/g, '').replace(/`[^`]*`/g, '').replace(/<https?:[^>]+>/g, ''))) errors.push(`raw HTML in section "${s?.h2}" (Markdown only)`);
   }
-  const price = PRICE.exec(seen);
-  if (price) {
+  const price = PRICE.exec(seen) ?? (local ? PRICE_LOCAL.exec(seen) : null);
+  if (price && local) errors.push(`a money amount ("${price[0]}"): no prices or amounts on Romanian and Russian pages (link /${lang}/pricing/ for ours)`);
+  else if (price) {
     if (set.noPrices) errors.push(`a price ("${price[0]}"): no prices on ${set.id} pages (link https://fineguide.ai/pricing/ for ours)`);
     else warnings.push(`looks like a price ("${price[0]}"): never a competitor's price`);
   }
@@ -226,6 +244,11 @@ export function checkRecord(r, ctx) {
       continue;
     }
     const p = normPath(l);
+    // A Romanian or Russian page links pages in its own language; an English page, English pages.
+    if (splitLang(p).lang !== (local ? lang : 'en') && !p.startsWith('/blog/')) {
+      errors.push(`related ${p} is in another language than the page (${local ? lang : 'en'})`);
+      continue;
+    }
     if (ctx.sitePaths.has(p) || isProgrammatic(p)) continue;
     if (p.startsWith('/blog/') && !ctx.blogKnown) {
       warnings.push(`related ${p}: the blog's posts could not be read, not checked`);
@@ -237,7 +260,7 @@ export function checkRecord(r, ctx) {
 }
 
 /** @param {string} p */
-const isPseoPath = (p) => /^\/(integrations|alternatives|vs|templates|guides)\/./.test(p) || /^\/industries\/[^/]+\/[^/]+\/$/.test(p);
+const isPseoPath = (p) => /^(\/(ro|ru))?\/(integrations|alternatives|vs|templates|guides)\/./.test(p) || /^(\/(ro|ru))?\/industries\/[^/]+\/[^/]+\/$/.test(p);
 /** A programmatic page's address, the MCP tools pages (/mcp/tools/…) included. @param {string} p */
 const isProgrammatic = (p) => isPseoPath(p) || /^\/mcp\/tools\/./.test(p);
 
@@ -290,7 +313,7 @@ export function gate(items, ctx) {
   for (const x of ok) {
     let worst = { share: 0, other: '' };
     for (const y of kept) {
-      if (y.record.set !== x.record.set || !x.shingles.size) continue;
+      if (y.record.set !== x.record.set || y.record.lang !== x.record.lang || !x.shingles.size) continue;
       let common = 0;
       for (const s of x.shingles) if (y.shingles.has(s)) common++;
       const share = common / x.shingles.size;

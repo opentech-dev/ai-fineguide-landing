@@ -3,7 +3,9 @@ import type { Translations, Lang } from '../i18n/utils';
 import { getLocalizedPath } from '../i18n/utils';
 import { MCP_NAV_LABEL } from '../data/mcp';
 import LanguagePicker from './LanguagePicker.astro';
-const { t, lang = 'en' } = Astro.props as { t: Translations; lang?: Lang };
+// langPaths: a page whose copies sit only in some languages (the programmatic pages) names them, so the language
+// switch goes to the copy that exists and every other language to its home page (LanguagePicker).
+const { t, lang = 'en', langPaths } = Astro.props as { t: Translations; lang?: Lang; langPaths?: Partial<Record<Lang, string>> };
 ---
 
 <nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 border-b border-[var(--color-border)] px-6">
@@ -87,7 +89,7 @@ const { t, lang = 'en' } = Astro.props as { t: Translations; lang?: Lang };
     </div>
 
     <div class="flex items-center gap-2 md:gap-3">
-      <LanguagePicker lang={lang} />
+      <LanguagePicker lang={lang} paths={langPaths} />
       <button
         id="mobile-menu-btn"
         class="md:hidden p-2 text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors"

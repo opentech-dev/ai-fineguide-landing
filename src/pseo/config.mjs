@@ -8,6 +8,7 @@
  */
 
 import { MCP_TOOLS_SET } from './mcp-tools/set.mjs';
+import { splitLang } from './lang.mjs';
 
 export const SITE = 'https://fineguide.ai';
 
@@ -172,8 +173,9 @@ Object.assign(SETS, { 'mcp-tools': MCP_TOOLS_SET });
 
 export const SET_IDS = /** @type {Array<keyof typeof SETS>} */ (Object.keys(SETS));
 
-/** The sitemaps of their own (/sitemaps/<name>.xml), listed in /sitemap-index.xml. */
-export const SITEMAP_SETS = ['integrations', 'alternatives', 'vs', 'industries', 'templates', 'guides', 'changelog', 'changes'];
+/** The sitemaps of their own (/sitemaps/<name>.xml), listed in /sitemap-index.xml; pseo-ro and pseo-ru list the
+ *  Romanian and Russian programmatic pages and their hubs (src/pseo/lang.mjs). */
+export const SITEMAP_SETS = ['integrations', 'alternatives', 'vs', 'industries', 'templates', 'guides', 'changelog', 'changes', 'pseo-ro', 'pseo-ru'];
 
 /** Solutions an industry page can be about (the second part of /industries/<industry>/<solution>/). */
 export const INDUSTRY_SOLUTIONS = ['ai-receptionist', 'website-chatbot', 'call-scoring', 'whatsapp-assistant', 'crm'];
@@ -208,10 +210,16 @@ export function addressParts(r) {
   return parts;
 }
 
-/** A record's page address ('/integrations/whatsapp/'), or null. @param {any} r */
+/**
+ * A record's page address ('/integrations/whatsapp/'), or null. A Romanian or Russian record (src/pseo/lang.mjs) has
+ * its English twin's address under the language's prefix ('/ro/integrations/whatsapp/').
+ * @param {any} r
+ */
 export function recordPath(r) {
   const parts = addressParts(r);
-  return parts ? `${SETS[r.set].base}${parts.join('/')}/` : null;
+  if (!parts) return null;
+  const prefix = r.lang === 'ro' || r.lang === 'ru' ? `/${r.lang}` : '';
+  return `${prefix}${SETS[r.set].base}${parts.join('/')}/`;
 }
 
 /** A stable id for a record: its address. @param {any} r */
@@ -233,6 +241,16 @@ export function isEnglishOnly(path) {
   if (p.startsWith('/mcp/tools/')) return true; // the MCP tools pages (src/pseo/mcp-tools/)
   if (/^\/(integrations|alternatives|vs|templates|guides|changelog|changes)\//.test(p)) return true;
   return /^\/industries\/[^/]+\/[^/]+\//.test(p);
+}
+
+/**
+ * Whether an address, in any language, is a programmatic page or a set's hub ('/ro/integrations/whatsapp/',
+ * '/integrations/'): those have copies only where a record exists, never the made languages.
+ * @param {string} path
+ */
+export function isPseoAddress(path) {
+  const p = splitLang(path.endsWith('/') ? path : `${path}/`).path;
+  return isEnglishOnly(p) && !['/changelog/', '/changes/', '/docs/'].includes(p) && !/^\/(changelog|changes|docs)\//.test(p) && !p.startsWith('/voice-ai-index/');
 }
 
 /**

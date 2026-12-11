@@ -10,7 +10,7 @@ import { blogPosts } from '../blog';
 import { guide, bestPath } from '../data/best';
 import { COMPARE_PAGES, comparePath, pick } from '../data/compare';
 import type { Lang } from '../i18n/utils';
-import { listName, pagesLinkingTo, pseoRecords, SETS } from '../pseo/site';
+import { listName, pagesLinkingTo, pseoRecords, setCopy, SETS, type SetId } from '../pseo/site';
 
 interface Props {
   lang: Lang;
@@ -42,12 +42,18 @@ const LABEL = label ?? { en: 'Further reading', ro: 'De citit mai departe', ru: 
 // alternatives and template pages, on the English page (they are in English only; data-english-only keeps them off the
 // made-language copies). The home page lists the hubs that have pages instead.
 const here = Astro.url.pathname;
-const back = lang === 'en' && here !== '/' ? await pagesLinkingTo(here, 8, ['integrations', 'industries', 'alternatives', 'vs', 'templates']) : [];
+// On a Romanian or Russian page, the pages written in that language that name it (src/pseo/lang.mjs).
+const isHomePath = /^\/((ro|ru)\/)?$/.test(here);
+const back = !isHomePath ? await pagesLinkingTo(here, 8, ['integrations', 'industries', 'alternatives', 'vs', 'templates']) : [];
 // The how-to guides that name this page (a job done with it, step by step), then their hub.
-const howTo = lang === 'en' && here !== '/' ? await pagesLinkingTo(here, 6, ['guides']) : [];
+const howTo = !isHomePath ? await pagesLinkingTo(here, 6, ['guides']) : [];
 const isHome = /^\/((ro|ru)\/)?$/.test(here);
 const hubSets = isHome ? [...new Set((await pseoRecords()).map((r) => r.set))] : [];
-const hubLabel = (s: string) => ({ en: `${SETS[s].label}: all pages`, ro: `${SETS[s].label} (EN)`, ru: `${SETS[s].label} (EN)` })[lang];
+// A Romanian or Russian home page links that language's hub where the set has pages in it (src/pseo/lang.mjs).
+const localSets = lang === 'en' ? new Set<string>() : new Set((await pseoRecords(undefined, lang)).map((r) => r.set));
+const hubLocal = (s: string) => localSets.has(s);
+const hubHref = (s: string) => (hubLocal(s) ? `/${lang}${SETS[s].base}` : SETS[s].base);
+const hubLabel = (s: string) => (hubLocal(s) ? setCopy(s as SetId, lang as 'ro' | 'ru').label : { en: `${SETS[s].label}: all pages`, ro: `${SETS[s].label} (EN)`, ru: `${SETS[s].label} (EN)` }[lang]);
 const show = guides.length > 0 || vs.length > 0 || reading.length > 0 || back.length > 0 || howTo.length > 0 || isHome;
 ---
 
@@ -71,19 +77,23 @@ const show = guides.length > 0 || vs.length > 0 || reading.length > 0 || back.le
             <a href={r.path} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{r.title}</a>
           </li>
         ))}
-        {back.map((r) => (
+        {[...back, ...howTo].map((r) => lang === 'en' ? (
           <li class="border-t border-[var(--color-border)] py-4" data-english-only>
             <a href={r.path} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{listName(r)}</a>
           </li>
-        ))}
-        {howTo.map((r) => (
-          <li class="border-t border-[var(--color-border)] py-4" data-english-only>
+        ) : (
+          <li class="border-t border-[var(--color-border)] py-4">
             <a href={r.path} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{listName(r)}</a>
           </li>
         ))}
-        {howTo.length > 0 && (
+        {howTo.length > 0 && lang === 'en' && (
           <li class="border-t border-[var(--color-border)] py-4" data-english-only>
             <a href={SETS.guides.base} class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">All how-to guides</a>
+          </li>
+        )}
+        {howTo.length > 0 && lang !== 'en' && (
+          <li class="border-t border-[var(--color-border)] py-4">
+            <a href={`/${lang}${SETS.guides.base}`} class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{{ ro: 'Toate ghidurile pas cu pas', ru: 'Все пошаговые руководства' }[lang as 'ro' | 'ru']}</a>
           </li>
         )}
         {isHome && (
@@ -91,7 +101,11 @@ const show = guides.length > 0 || vs.length > 0 || reading.length > 0 || back.le
             <a href="/changelog/" hreflang="en" class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{{ en: 'What’s new in Fineguide', ro: 'Ce e nou în Fineguide (EN)', ru: 'Что нового в Fineguide (EN)' }[lang]}</a>
           </li>
         )}
-        {hubSets.map((s) => (
+        {hubSets.map((s) => hubLocal(s) ? (
+          <li class="border-t border-[var(--color-border)] py-4">
+            <a href={hubHref(s)} class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{hubLabel(s)}</a>
+          </li>
+        ) : (
           <li class="border-t border-[var(--color-border)] py-4" data-english-only>
             <a href={SETS[s].base} hreflang="en" class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{hubLabel(s)}</a>
           </li>

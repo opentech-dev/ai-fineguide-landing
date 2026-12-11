@@ -78,7 +78,7 @@ const langHref = (l: Lang) => new URL(withSlash(switchLangPath(path, l)), SITE).
 const hreflangCluster: Array<[string, string]> = Array.isArray(hreflang)
   ? [
       ...hreflang.map(([l, p]): [string, string] => [l, new URL(p, SITE).href]),
-      ['x-default', new URL(hreflang.find(([l]) => l === 'en')![1], SITE).href],
+      ['x-default', new URL((hreflang.find(([l]) => l === 'en') ?? hreflang[0])[1], SITE).href],
     ]
   : hreflang
     ? [

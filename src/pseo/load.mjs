@@ -6,7 +6,8 @@
  */
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { DATA_DIR, SCREENS_DIR, SET_IDS, SOURCE_CACHE } from './config.mjs';
+import { DATA_DIR, SCREENS_DIR, SETS, SET_IDS, SOURCE_CACHE } from './config.mjs';
+import { LOCAL_SETS } from './lang.mjs';
 import { gate } from './gate.mjs';
 import { lookup, readCache, refreshSources, writeCache } from './sources.mjs';
 
@@ -68,6 +69,8 @@ export function staticPaths() {
   walk(pages, '');
   // The blog's own index and feed; the hubs of the sets are pages even before they have records.
   for (const p of ['/blog/', '/blog/rss.xml/', '/changelog/', '/integrations/', '/alternatives/', '/vs/', '/templates/', '/industries/', '/guides/']) out.add(p);
+  // The Romanian and Russian hubs of the sets that have pages in those languages (src/pages/[lang]/<set>/index.astro).
+  for (const lang of ['ro', 'ru']) for (const set of LOCAL_SETS) out.add(`/${lang}${SETS[set].base}`);
   return out;
 }
 

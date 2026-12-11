@@ -11,13 +11,15 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SETS, SET_IDS, SITE } from '../pseo/config.mjs';
 import { runGate } from '../pseo/load.mjs';
+import { LOCAL_SETS, SET_COPY, UI } from '../pseo/lang.mjs';
 
 /** @param {URL} dir @param {{ info: (s: string) => void }} log */
 export async function addPseoToLlms(dir, log) {
   const root = fileURLToPath(dir);
   const file = join(root, 'llms.txt');
   if (!existsSync(file)) return;
-  const { accepted, refused } = await runGate({ refresh: 'none' });
+  const { accepted: every, refused } = await runGate({ refresh: 'none' });
+  const accepted = every.filter((r) => (r.lang ?? 'en') === 'en');
   const changes = JSON.parse(await readFile(join(process.cwd(), 'src', 'data', 'changelog.json'), 'utf8'));
   const out = [
     '',
@@ -54,9 +56,21 @@ export async function addPseoToLlms(dir, log) {
       for (const r of rs) out.push(`- [${String(r.title).replace(/[[\]]/g, '')}](${SITE}${r.path}): ${r.description} Markdown: ${SITE}${r.path}index.md`);
     }
   }
+  // The Romanian and Russian pages (src/pseo/lang.mjs), each language under its own heading, in its own words.
+  for (const lang of /** @type {const} */ (['ro', 'ru'])) {
+    const rs = every.filter((r) => r.lang === lang);
+    if (!rs.length) continue;
+    out.push('', `## ${UI[lang].llmsHeading}`, '', UI[lang].llmsIntro);
+    for (const id of LOCAL_SETS) {
+      const group = rs.filter((r) => r.set === id);
+      if (!group.length) continue;
+      out.push('', `### ${/** @type {any} */ (SET_COPY)[lang][id].label}: ${SITE}/${lang}${SETS[id].base}`, '');
+      for (const r of group) out.push(`- [${String(r.title).replace(/[[\]]/g, '')}](${SITE}${r.path}): ${r.description} Markdown: ${SITE}${r.path}index.md`);
+    }
+  }
   const text = (await readFile(file, 'utf8')).trimEnd();
   await writeFile(file, `${text}\n${out.join('\n')}\n`);
-  log.info(`llms.txt: ${accepted.length} programmatic page(s) listed${refused.length ? `, ${refused.length} record(s) skipped by the quality gate` : ''}`);
+  log.info(`llms.txt: ${accepted.length} programmatic page(s) in English and ${every.length - accepted.length} in Romanian and Russian listed${refused.length ? `, ${refused.length} record(s) skipped by the quality gate` : ''}`);
 }
 
 /** @returns {import('astro').AstroIntegration} */

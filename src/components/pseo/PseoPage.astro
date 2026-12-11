@@ -2,8 +2,9 @@
 /**
  * One programmatic page (src/data/pseo, src/pseo/site.ts), in the frame of the software guides (BestPage): the short
  * answer and the takeaways, the table, the record's sections, the steps with the app's own screenshots, the template,
- * the questions people ask, the links on, and the numbered sources with the date each was read. English only: the
- * page names itself as the English page and x-default, and the build makes no other-language copy of it.
+ * the questions people ask, the links on, and the numbered sources with the date each was read. In English, and in
+ * Romanian and Russian where a native record exists (src/pseo/lang.mjs): the page names its twins that passed the gate
+ * in hreflang (English as x-default) and in the language switch, and the build makes no made-language copy of it.
  */
 import '../../styles/pseo.css';
 import { readFileSync } from 'node:fs';
@@ -14,7 +15,7 @@ import Footer from '../Footer.astro';
 import ClosingCta from '../ClosingCta.astro';
 import { useTranslations } from '../../i18n/utils';
 import { LABELS as CL } from '../compare/labels';
-import { SETS, SITE, listName, longDate, md, pageLabel, parts, type PseoRecord } from '../../pseo/site';
+import { SETS, SITE, groupOf, listName, longDate as longDateEn, md, pageLabel, parts, setCopy, twins, ui, type PseoLang, type PseoRecord } from '../../pseo/site';
 import { SCREENS_DIR, SCREENS_URL, humanize } from '../../pseo/config.mjs';
 import { stepsAfterSection, templateMarkdown } from '../../pseo/markdown';
 import { factsOf } from '../../changes/data';
@@ -23,9 +24,16 @@ interface Props {
   record: PseoRecord;
 }
 const { record: r } = Astro.props as Props;
-const t = useTranslations('en');
-const L = CL.en;
-const set = SETS[r.set];
+const lang = (r.lang ?? 'en') as PseoLang;
+const en = lang === 'en';
+const U = en ? null : ui(lang);
+const t = useTranslations(lang);
+const L = CL[lang];
+const longDate = (iso: string) => longDateEn(iso, lang);
+const set = { ...SETS[r.set], ...setCopy(r.set, lang) };
+// The page's copies in other languages that passed the gate (hreflang and the language switch).
+const copies = await twins(r);
+const langPaths = Object.fromEntries(copies);
 const url = `${SITE}${r.path}`;
 const mdUrl = `${SITE}${r.path}index.md`;
 
@@ -34,7 +42,8 @@ const p = parts(r);
 const trail: Array<[string, string]> = [[set.base, set.label]];
 if (r.set === 'industries') {
   const own = ['real-estate', 'ecommerce', 'clinics', 'education', 'hotels-travel'].includes(p[0]);
-  trail.push([own ? `/industries/${p[0]}/` : `/industries/#${p[0]}`, humanize(p[0])]);
+  const pre = en ? '' : `/${lang}`;
+  trail.push([own ? `${pre}/industries/${p[0]}/` : `${pre}/industries/#${p[0]}`, en ? humanize(p[0]) : groupOf(r)]);
 }
 if (r.set === 'templates') trail.push([`/templates/${p[0]}/`, humanize(p[0])]);
 trail.push([r.path, listName(r)]);
@@ -65,7 +74,7 @@ const table = r.table
   : null;
 const tplText = templateMarkdown(r.template);
 const tplHtml = tplText ? await md(tplText) : '';
-const tplTitle = typeof r.template === 'object' && r.template?.title ? r.template.title : 'The template';
+const tplTitle = typeof r.template === 'object' && r.template?.title ? r.template.title : en ? 'The template' : U!.template;
 const related = await Promise.all(r.related.map(async (path) => ({ path, label: await pageLabel(path) })));
 const sources = r.sources ?? [];
 // The weekly source check (src/changes/data.ts): the page's "Facts checked" date and each source's last check.
@@ -90,7 +99,7 @@ const jsonLd: Record<string, unknown>[] = [
     headline: r.title,
     description: r.description,
     url,
-    inLanguage: 'en',
+    inLanguage: lang,
     datePublished: r.updated,
     dateModified: r.updated,
     author: { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Fineguide.AI', url: `${SITE}/` },
@@ -105,7 +114,7 @@ const jsonLd: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    inLanguage: 'en',
+    inLanguage: lang,
     mainEntity: r.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
 ];
@@ -115,7 +124,7 @@ if (steps.length) {
     '@type': 'HowTo',
     name: r.h1,
     description: r.answer,
-    inLanguage: 'en',
+    inLanguage: lang,
     step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text, url: `${url}#step-${i + 1}`, ...(s.src ? { image: `${SITE}${s.src}` } : {}) })),
   });
 }
@@ -132,14 +141,14 @@ const isFg = (s: string) => /fine\s?guide/i.test(s);
 <Layout
   title={r.title}
   description={r.description}
-  lang="en"
+  lang={lang}
   ogImage={set.og}
   jsonLd={jsonLd}
-  hreflang={[['en', r.path]]}
+  hreflang={copies}
   breadcrumb={trail}
   alternates={[{ type: 'text/markdown', href: mdUrl, title: `${r.title} (Markdown)` }]}
 >
-  <Navbar t={t} lang="en" />
+  <Navbar t={t} lang={lang} langPaths={langPaths} />
 
   <main id="main-content">
     <section class="pt-36 pb-14 md:pt-44 md:pb-16 px-6">
@@ -147,8 +156,8 @@ const isFg = (s: string) => /fine\s?guide/i.test(s);
         <p class="eyebrow mb-5">
           <a href={set.base} class="hover:underline">{set.label}</a>
           <span aria-hidden="true"> · </span>
-          Updated <time datetime={r.updated}>{longDate(r.updated)}</time>
-          {facts.checked && <><span aria-hidden="true"> · </span><a href="#sources" class="hover:underline">Facts checked <time datetime={facts.checked}>{longDate(facts.checked)}</time></a></>}
+          {en ? 'Updated' : U!.updated} <time datetime={r.updated}>{longDate(r.updated)}</time>
+          {facts.checked && <><span aria-hidden="true"> · </span><a href="#sources" class="hover:underline">{en ? 'Facts checked' : U!.factsChecked} <time datetime={facts.checked}>{longDate(facts.checked)}</time></a></>}
         </p>
         <h1 class="font-[var(--font-display)] text-[clamp(2.1rem,7vw,2.75rem)] sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.06] text-[var(--color-foreground)] text-balance max-w-5xl">{r.h1}</h1>
         <div class="mt-10 max-w-4xl rounded-xl border border-[var(--color-border)] band-tint px-6 py-6 md:px-8 md:py-7">
@@ -195,7 +204,8 @@ const isFg = (s: string) => /fine\s?guide/i.test(s);
               </tbody>
             </table>
           </div>
-          {sources.length > 0 && <p class="mt-6 max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed">Facts about other products come from their own pages, listed under <a href="#sources" class="underline underline-offset-4">Sources</a> with the date each was read. No prices: see <a href="/pricing/" class="underline underline-offset-4">Fineguide’s pricing</a>.</p>}
+          {sources.length > 0 && en && <p class="mt-6 max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed">Facts about other products come from their own pages, listed under <a href="#sources" class="underline underline-offset-4">Sources</a> with the date each was read. No prices: see <a href="/pricing/" class="underline underline-offset-4">Fineguide’s pricing</a>.</p>}
+          {sources.length > 0 && !en && <p class="mt-6 max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed">{U!.tableNote} <a href="#sources" class="underline underline-offset-4">{U!.tableNoteSources}</a>, {U!.tableNotePrices} <a href={`/${lang}/pricing/`} class="underline underline-offset-4">{U!.tableNotePricing}</a>.</p>}
         </div>
       </section>
     )}
@@ -211,7 +221,7 @@ const isFg = (s: string) => /fine\s?guide/i.test(s);
         {i === stepsAfter && steps.length > 0 && (
           <section id="steps" class="scroll-mt-24 py-16 md:py-20 px-6 band-tint">
             <div class="max-w-7xl mx-auto">
-              <h2 class={h2}>Step by step</h2>
+              <h2 class={h2}>{en ? 'Step by step' : U!.steps}</h2>
               <ol class="mt-10 max-w-5xl">
                 {steps.map((s, i) => (
                   <li id={`step-${i + 1}`} class="scroll-mt-24 border-t border-[var(--color-border)] py-8">
@@ -237,7 +247,7 @@ const isFg = (s: string) => /fine\s?guide/i.test(s);
     {gallery.length > 0 && (
       <section id="screens" class="scroll-mt-24 py-14 md:py-16 px-6">
         <div class="max-w-7xl mx-auto">
-          <h2 class={h2}>In the app</h2>
+          <h2 class={h2}>{en ? 'In the app' : U!.inApp}</h2>
           <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
             {gallery.map((g) => (
               <figure>
@@ -255,7 +265,7 @@ const isFg = (s: string) => /fine\s?guide/i.test(s);
         <div class="max-w-7xl mx-auto">
           <div class="flex flex-wrap items-end justify-between gap-4">
             <h2 class={h2}>{tplTitle}</h2>
-            <button type="button" data-copy-template data-text={tplText} class="rounded-lg border border-[var(--color-border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-primary)] hover:border-[var(--color-accent-soft)]">Copy as text</button>
+            <button type="button" data-copy-template data-text={tplText} data-copied={en ? undefined : U!.copied} class="rounded-lg border border-[var(--color-border)] bg-white px-4 py-2 text-sm font-semibold text-[var(--color-primary)] hover:border-[var(--color-accent-soft)]">{en ? 'Copy as text' : U!.copy}</button>
           </div>
           <div class="pseo-prose mt-8 max-w-none rounded-xl border border-[var(--color-border)] bg-white px-6 py-6 md:px-8 md:py-8" set:html={tplHtml} />
         </div>
@@ -264,7 +274,7 @@ const isFg = (s: string) => /fine\s?guide/i.test(s);
 
     <section id="faq" class="scroll-mt-24 py-16 md:py-20 px-6">
       <div class="max-w-7xl mx-auto">
-        <h2 class={h2}>{L.faqHeading}</h2>
+        <h2 class={h2}>{en ? L.faqHeading : U!.faq}</h2>
         <dl class="mt-10 max-w-4xl">
           {r.faq.map((f) => (
             <div class="border-t border-[var(--color-border)] py-6">
@@ -278,7 +288,7 @@ const isFg = (s: string) => /fine\s?guide/i.test(s);
 
     <section class="py-16 md:py-20 px-6 border-t border-[var(--color-border)]/60">
       <div class="max-w-7xl mx-auto">
-        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{L.keepReading}</h2>
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{en ? L.keepReading : U!.keepReading}</h2>
         <ul class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-12">
           {related.map((x) => (
             <li class="border-t border-[var(--color-border)] py-4">
@@ -286,10 +296,10 @@ const isFg = (s: string) => /fine\s?guide/i.test(s);
             </li>
           ))}
           <li class="border-t border-[var(--color-border)] py-4">
-            <a href={set.base} class="text-lg font-semibold text-[var(--color-primary)] hover:underline">All {set.label.toLowerCase()}</a>
+            <a href={set.base} class="text-lg font-semibold text-[var(--color-primary)] hover:underline">{en ? `All ${set.label.toLowerCase()}` : U!.all(set.label)}</a>
           </li>
           <li class="border-t border-[var(--color-border)] py-4">
-            <a href="/pricing/" class="text-lg font-semibold text-[var(--color-primary)] hover:underline">Fineguide pricing</a>
+            <a href={en ? '/pricing/' : `/${lang}/pricing/`} class="text-lg font-semibold text-[var(--color-primary)] hover:underline">{en ? 'Fineguide pricing' : U!.pricing}</a>
           </li>
         </ul>
       </div>
@@ -298,36 +308,43 @@ const isFg = (s: string) => /fine\s?guide/i.test(s);
     {sources.length > 0 && (
       <section id="sources" class="scroll-mt-24 py-14 md:py-16 px-6 border-t border-[var(--color-border)]/60">
         <div class="max-w-7xl mx-auto">
-          <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">Sources</h2>
+          <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{en ? 'Sources' : U!.sources}</h2>
           <ol class="mt-8 max-w-4xl space-y-4 text-sm text-[var(--color-muted)] leading-relaxed">
             {sources.map((s, i) => (
               <li id={`source-${i + 1}`} class="scroll-mt-24 flex gap-3">
                 <span class="tabular-nums shrink-0 w-9">[{i + 1}]</span>
                 <span class="min-w-0">
                   <a href={s.url} rel="nofollow noopener" class="text-[var(--color-foreground)] underline decoration-[var(--color-border)] underline-offset-4 hover:text-[var(--color-primary)]">{s.title}</a>
-                  <span class="block text-xs break-all">{s.url.replace(/^https?:\/\//, '')} · read {longDate(s.read)}{facts.perSource[i]?.checked && <> · checked {longDate(facts.perSource[i].checked!)}</>}{facts.perSource[i]?.review && <> · <a href="/changes/" class="underline underline-offset-4">changed since</a>, under review</>}</span>
+                  <span class="block text-xs break-all">{s.url.replace(/^https?:\/\//, '')} · {en ? 'read' : U!.read} {longDate(s.read)}{facts.perSource[i]?.checked && <> · {en ? 'checked' : U!.checked} {longDate(facts.perSource[i].checked!)}</>}{facts.perSource[i]?.review && <> · <a href="/changes/" class="underline underline-offset-4">{en ? 'changed since' : U!.changedSince}</a>, {en ? 'under review' : U!.underReview}</>}</span>
                 </span>
               </li>
             ))}
           </ol>
-          {facts.checked && (
+          {facts.checked && !en && (
+            <p class="mt-10 max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed">{U!.weekly} <a href="/changes/about/" hreflang="en" class="underline underline-offset-4">{U!.howWeCheck}</a></p>
+          )}
+          {facts.checked && en && (
             <p class="mt-10 max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed">
               We read every source again each week; “checked” is the last date its page still said the same.{facts.open > 0 && ` ${facts.open === 1 ? 'One source has' : `${facts.open} sources have`} changed since this page was written, and the page is being reviewed.`}{unreadable > 0 && (unreadable === 1 ? ' One source’s site turns automated readers away, so it keeps the date it was read.' : ` ${unreadable} sources’ sites turn automated readers away, so they keep the date they were read.`)} <a href="/changes/about/" class="underline underline-offset-4">How we check</a>
             </p>
           )}
-          <p class={`${facts.checked ? 'mt-4' : 'mt-10'} max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed`}>{L.correction}</p>
+          <p class={`${facts.checked ? 'mt-4' : 'mt-10'} max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed`}>{en ? L.correction : U!.correction}</p>
         </div>
       </section>
     )}
 
     <p class="px-6 pb-4 max-w-7xl mx-auto text-sm text-[var(--color-muted)]">
-      This page as Markdown: <a href={`${r.path}index.md`} class="underline underline-offset-4" type="text/markdown">{`${r.path}index.md`}</a>
+      {en ? 'This page as Markdown:' : U!.asMarkdown} <a href={`${r.path}index.md`} class="underline underline-offset-4" type="text/markdown">{`${r.path}index.md`}</a>
     </p>
 
-    <ClosingCta lang="en" rule heading="See it on your own customers" body="Start on the Free plan, no card needed, or book a 30-minute walkthrough of Fineguide on your operation." ctaPrimary={L.ctaPrimary} ctaSecondary={L.ctaSecondary} />
+    {en ? (
+      <ClosingCta lang="en" rule heading="See it on your own customers" body="Start on the Free plan, no card needed, or book a 30-minute walkthrough of Fineguide on your operation." ctaPrimary={L.ctaPrimary} ctaSecondary={L.ctaSecondary} />
+    ) : (
+      <ClosingCta lang={lang} rule heading={U!.ctaHeading} body={U!.ctaBody} ctaPrimary={U!.ctaPrimary} ctaSecondary={U!.ctaSecondary} />
+    )}
   </main>
 
-  <Footer t={t} lang="en" />
+  <Footer t={t} lang={lang} />
 </Layout>
 
 <script>
@@ -338,7 +355,7 @@ const isFg = (s: string) => /fine\s?guide/i.test(s);
       try {
         await navigator.clipboard.writeText(text);
         const was = b.textContent;
-        b.textContent = 'Copied';
+        b.textContent = b.dataset.copied ?? 'Copied';
         setTimeout(() => (b.textContent = was), 1600);
       } catch {}
     });

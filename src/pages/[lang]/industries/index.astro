@@ -1,0 +1,17 @@
+---
+// /ro/industries/ and /ru/industries/: the industry overviews (one-level pages) and the Romanian or Russian industry ×
+// solution pages (src/data/pseo/industries/<lang>/).
+import PseoHub from '../../../components/pseo/PseoHub.astro';
+import { solution } from '../../../data/solutions';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'ro' } }, { params: { lang: 'ru' } }];
+}
+const { lang } = Astro.params as { lang: 'ro' | 'ru' };
+const overviews = ['real-estate', 'ecommerce', 'clinics', 'education', 'hotels-travel'].map((slug) => {
+  const s = solution(`industries/${slug}`);
+  return { href: `/${lang}/industries/${slug}/`, name: s.copy[lang].meta.title.replace(/\s*\|\s*Fineguide.*$/, ''), summary: s.copy[lang].meta.description };
+});
+---
+
+<PseoHub set="industries" lang={lang} extra={{ heading: { ro: 'Pe scurt, pe industrii', ru: 'Обзоры по отраслям' }[lang], items: overviews }} />
