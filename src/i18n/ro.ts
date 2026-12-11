@@ -45,7 +45,7 @@ export const ro: Translations = {
   indexMeta: {
     title: 'Fineguide | CRM cu AI și automatizare pentru afaceri',
     description:
-      'CRM cu inteligență artificială: asistenți AI pe site și în mesagerie, oportunități, sarcini, inbox comun, apeluri AI și evaluarea apelurilor. Începe gratuit.',
+      'CRM cu AI pentru afaceri: chatbot AI pe site, WhatsApp și Telegram, agenți vocali AI la telefon, inbox comun și evaluarea apelurilor. Începe gratuit.',
   },
 
   // --- Hero ---
@@ -274,7 +274,7 @@ export const ro: Translations = {
   // --- AI Assistants page ---
   assistantsPage: {
     meta: {
-      title: 'Asistenți AI pentru WhatsApp, Telegram și web | Fineguide',
+      title: 'Asistent virtual AI pentru WhatsApp, Telegram și site | Fineguide',
       description:
         'Asistenți AI care învață din documentele tale, respectă regulile tale și rețin ce contează, pe web, WhatsApp, Telegram, Instagram, Messenger și Slack.',
     },
@@ -411,7 +411,7 @@ export const ro: Translations = {
   // --- CRM page ---
   crmPage: {
     meta: {
-      title: 'CRM construit pe o singură fișă de client | Fineguide.ai',
+      title: 'Program CRM cu AI: o singură fișă de client | Fineguide',
       description:
         'Un CRM organizat în jurul fișei de client: contacte, companii, tranzacții, sarcini și dubluri, cu asistenți care rețin persoana în timpul conversației.',
     },
@@ -786,7 +786,7 @@ export const ro: Translations = {
     // Aceleași afirmații ca în en.ts, verificate în cod; lista a ce produsul NU
     // face este impusă de scripts/verify-claims.mjs.
     meta: {
-      title: 'Telefonie AI: agenți AI care răspund la telefon | Fineguide',
+      title: 'Agent vocal AI care răspunde la telefon | Fineguide',
       description:
         'Agenți AI pe numerele tale, prin SIP. Recunosc apelanții din CRM, fac legătura cu echipa la cerere și sună liste întregi. Plătești doar minutele convorbite.',
     },
@@ -1803,7 +1803,7 @@ export const ro: Translations = {
   contactMeta: {
     // Must differ from the English title - two URLs with the same <title> make
     // Google pick one and drop the other from the index.
-    title: 'Contactează echipa Fineguide.ai',
+    title: 'Contact Fineguide: telefon în Moldova și în SUA',
     description: 'Contactează echipa Fineguide pentru întrebări, suport tehnic sau ca să discutăm cum te poate ajuta platforma noastră AI în afacerea ta.',
   },
   contact: {

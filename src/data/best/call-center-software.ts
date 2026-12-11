@@ -119,11 +119,11 @@ const guide: BestGuide = {
     },
     ro: {
       meta: {
-        title: 'Cel mai bun soft pentru call center cu AI (2026)',
-        description: 'Soft pentru call center comparat pentru 2026: Fineguide, Aircall, Bitrix24, Five9, Salesforce, Talkdesk și Zendesk, după linii, agenți vocali AI și evaluare.',
+        title: 'Cel mai bun software pentru call center cu AI (2026)',
+        description: 'Software pentru call center comparat pentru 2026: Fineguide, Aircall, Bitrix24, Five9, Salesforce, Talkdesk și Zendesk, după linii, agenți vocali AI și evaluare.',
       },
-      crumb: 'Cel mai bun soft pentru call center',
-      h1: 'Cel mai bun soft pentru call center cu AI',
+      crumb: 'Cel mai bun software pentru call center',
+      h1: 'Cel mai bun software pentru call center cu AI',
       h1Accent: ' în 2026',
       shortAnswer:
         'Programele de call center pe care le compară cele mai multe echipe sunt Fineguide, Aircall, Bitrix24, Five9, Salesforce, Talkdesk și Zendesk. Five9, Talkdesk și Salesforce se potrivesc contact centerelor mari; Aircall, echipelor care vor telefonie în cloud; Zendesk, echipelor de suport din helpdeskul lui; Bitrix24 pune telefonia într-un spațiu de lucru al firmei. Fineguide se potrivește echipelor care își păstrează operatorul sau centrala și vor agenți vocali AI, campanii, CRM și evaluarea apelurilor împreună.',

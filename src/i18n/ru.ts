@@ -43,9 +43,9 @@ export const ru: Translations = {
 
   // --- Homepage meta ---
   indexMeta: {
-    title: 'Fineguide | CRM с ИИ и автоматизация бизнеса',
+    title: 'Fineguide | CRM-система с ИИ и автоматизация бизнеса',
     description:
-      'CRM с ИИ: ИИ-ассистенты на сайте и в мессенджерах, сделки и задачи, общий ящик входящих, ИИ-звонки и оценка звонков. Начните бесплатно.',
+      'CRM-система с ИИ: чат-бот для сайта, WhatsApp и Telegram, голосовой робот для звонков, сделки и задачи, общий ящик и оценка звонков. Начните бесплатно.',
   },
 
   // --- Hero ---
@@ -282,7 +282,7 @@ export const ru: Translations = {
   // --- AI Assistants page (custom layout) ---
   assistantsPage: {
     meta: {
-      title: 'ИИ-ассистенты для WhatsApp, Telegram и сайта | Fineguide',
+      title: 'Чат-бот и ИИ-ассистент для WhatsApp, Telegram и сайта | Fineguide',
       description:
         'ИИ-ассистенты опираются на вашу базу знаний, следуют вашим правилам и фиксируют главное: чат на сайте, WhatsApp, Telegram, Instagram и Slack.',
     },
@@ -419,7 +419,7 @@ export const ru: Translations = {
   // --- CRM page (custom layout) ---
   crmPage: {
     meta: {
-      title: 'CRM с единой карточкой клиента | Fineguide.ai',
+      title: 'CRM-система с ИИ и единой карточкой клиента | Fineguide',
       description:
         'CRM, построенная вокруг карточки клиента: контакты, компании, сделки, задачи и проверка дублей, а ассистенты заносят клиента в базу прямо в разговоре.',
     },
@@ -548,12 +548,12 @@ export const ru: Translations = {
     // call summaries, warm or outbound transfer, routing to teams, click-to-call,
     // voice cloning) is enforced in scripts/verify-claims.mjs.
     meta: {
-      title: 'ИИ-телефония: ИИ-агенты отвечают на ваши звонки | Fineguide',
+      title: 'ИИ-телефония: голосовой робот отвечает на звонки | Fineguide',
       description:
-        'ИИ-агенты на ваших номерах через SIP. Узнают звонящих по CRM, по просьбе соединяют с командой и обзванивают целые списки. Оплата за минуты после ответа.',
+        'ИИ-телефония на ваших номерах через SIP: ИИ отвечает на звонки, узнаёт звонящих по CRM, по просьбе соединяет с командой и обзванивает списки. Оплата за минуты.',
     },
     hero: {
-      title: 'Ассистент, который',
+      title: 'ИИ-ассистент, который',
       titleAccent: ' отвечает на ваши звонки.',
       subtitle:
         'Те же ассистенты, что уже работают у вас в чате, — теперь на ваших номерах телефона. Они узнают, кто звонит, по просьбе соединяют с сотрудником и обзванивают целые списки, когда это нужно.',
@@ -1252,7 +1252,7 @@ export const ru: Translations = {
 
   // --- Pricing Page ---
   pricingMeta: {
-    title: 'Цены | Fineguide, CRM с ИИ с бесплатным тарифом',
+    title: 'Цены | Fineguide: CRM-система с ИИ и бесплатный тариф',
     description:
       'Тарифы от €0 до €500 в месяц или на 20% дешевле при оплате за год. Что входит в каждый тариф: кредиты, места в команде, объём базы знаний и поддержка.',
   },
@@ -1810,7 +1810,7 @@ export const ru: Translations = {
 
   // --- Contact Page ---
   contactMeta: {
-    title: 'Контакты Fineguide | CRM с ИИ и автоматизация бизнеса',
+    title: 'Контакты Fineguide: телефоны в Молдове и в США',
     description: 'Свяжитесь с командой Fineguide. Мы ответим на вопросы, поможем с технической поддержкой и расскажем, чем ИИ-платформа может помочь вашему бизнесу.',
   },
   contact: {

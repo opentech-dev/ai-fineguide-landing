@@ -7,10 +7,10 @@ export interface PageFaq { heading: string; definitionHeading: string; definitio
 
 /** "Further reading" under each product page's FAQ: the software guide of its category (src/data/best), then blog
  *  posts by path (titles come from the blog; an unpublished post is skipped). */
-export const PRODUCT_READING: Record<ProductPage, { guide?: string; compares?: string[]; posts: string[] }> = {
+export const PRODUCT_READING: Record<ProductPage, { guide?: string; guides?: string[]; compares?: string[]; posts: string[] }> = {
   crm: { guide: 'ai-crm', compares: ['hubspot', 'kommo-amocrm', 'pipedrive', 'salesforce'], posts: ['/blog/what-is-an-ai-crm/', '/blog/hubspot-kommo-bitrix24-alternative-ai-crm/', '/blog/session-variables-chat-to-crm-data/', '/blog/crm-invoicing-recurring-invoices/'] },
   'ai-assistants': { guide: 'ai-customer-service-software', compares: ['intercom', 'zendesk', 'chatbase'], posts: ['/blog/add-ai-chatbot-to-your-website/', '/blog/train-a-chatbot-on-your-documents/', '/blog/human-handoff-ai-to-live-agent/', '/blog/chatbot-vs-ai-agent/'] },
-  'voice-ai': { guide: 'ai-voice-agents', compares: ['vapi-retell', 'synthflow', 'aircall-talkdesk'], posts: ['/blog/twilio-ai-voice-agent/', '/blog/connect-ai-voice-agent-sip-pbx/', '/blog/ai-phone-assistant-for-small-business/', '/blog/ai-outbound-call-campaigns/'] },
+  'voice-ai': { guide: 'ai-voice-agents', guides: ['call-center-software'], compares: ['vapi-retell', 'synthflow', 'aircall-talkdesk'], posts: ['/blog/twilio-ai-voice-agent/', '/blog/connect-ai-voice-agent-sip-pbx/', '/blog/ai-phone-assistant-for-small-business/', '/blog/ai-outbound-call-campaigns/'] },
   'voice-qa': { guide: 'call-center-qa-software', compares: ['callminer-observe-ai', 'aircall-talkdesk'], posts: ['/blog/what-is-speech-analytics/', '/blog/call-center-qa-checklist/', '/blog/coach-call-center-agents-with-voice-qa/'] },
   automations: { guide: 'ai-business-automation-platforms', compares: ['zapier-make'], posts: ['/blog/zapier-make-n8n-alternative-ai-workflows/', '/blog/workflow-automation-templates-sales-support/', '/blog/ai-assistant-actions-call-your-systems/'] },
   messages: { guide: 'omnichannel-chatbot-platforms', compares: ['respond-io-trengo', 'jivochat', 'freshdesk'], posts: ['/blog/omnichannel-team-inbox/', '/blog/ai-email-assistant-shared-inbox/', '/blog/human-handoff-ai-to-live-agent/'] },
@@ -155,9 +155,9 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
     },
     ro: {
       heading: 'Chatboți și asistenți AI: întrebări frecvente',
-      definitionHeading: 'Ce este un chatbot AI pentru site?',
+      definitionHeading: 'Ce este un asistent virtual AI pentru clienți?',
       definition:
-        'Un chatbot AI pentru site este un program care răspunde singur clienților în chat, din informațiile pe care i le dă firma, și predă conversația unui om când e nevoie. Asistenții AI Fineguide răspund din paginile, documentele și PDF-urile tale în widgetul de chat de pe site, pe WhatsApp, Telegram (bot sau cont de utilizator), Instagram, Messenger, Slack și JivoChat, precum și în amoCRM și Kommo. Un răspuns standard costă 1 credit, iar planul gratuit pornește cu 200.',
+        'Un asistent virtual AI pentru clienți (un chatbot AI) este un program care răspunde singur clienților în chat, din informațiile pe care i le dă firma, și predă conversația unui om când e nevoie. Asistenții AI Fineguide răspund din paginile, documentele și PDF-urile tale în widgetul de chat de pe site, pe WhatsApp, Telegram (bot sau cont de utilizator), Instagram, Messenger, Slack și JivoChat, precum și în amoCRM și Kommo. Un răspuns standard costă 1 credit, iar planul gratuit pornește cu 200.',
       items: [
         {
           q: 'Cum adaug un chatbot AI pe site?',
@@ -187,9 +187,9 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
     },
     ru: {
       heading: 'ИИ чат-боты и ассистенты: частые вопросы',
-      definitionHeading: 'Что такое ИИ чат-бот для сайта?',
+      definitionHeading: 'Что такое ИИ чат-бот для обслуживания клиентов?',
       definition:
-        'ИИ чат-бот для сайта — это программа, которая сама отвечает клиентам в чате по информации, которую дала компания, и передаёт диалог оператору, когда нужно. ИИ-ассистенты Fineguide отвечают по вашим страницам, документам и PDF в чат-виджете на сайте, в WhatsApp, Telegram (бот или личный аккаунт), Instagram, Messenger, Slack и JivoChat, а также внутри amoCRM и Kommo. Обычный ответ стоит 1 кредит, а бесплатный тариф даёт 200 кредитов на старт.',
+        'ИИ чат-бот для обслуживания клиентов — это программа, которая сама отвечает клиентам в чате по информации, которую дала компания, и передаёт диалог оператору, когда нужно. ИИ-ассистенты Fineguide отвечают по вашим страницам, документам и PDF в чат-виджете на сайте, в WhatsApp, Telegram (бот или личный аккаунт), Instagram, Messenger, Slack и JivoChat, а также внутри amoCRM и Kommo. Обычный ответ стоит 1 кредит, а бесплатный тариф даёт 200 кредитов на старт.',
       items: [
         {
           q: 'Как добавить чат-бот на сайт?',

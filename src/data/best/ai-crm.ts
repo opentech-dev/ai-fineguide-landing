@@ -82,6 +82,7 @@ const guide: BestGuide = {
     { path: '/ai-assistants', label: { en: 'AI Assistants that write into the CRM', ro: 'Asistenți AI care scriu în CRM', ru: 'ИИ-ассистенты, которые пишут в CRM' } },
     { path: '/voice-ai', label: { en: 'AI phone calls on your own lines', ro: 'Apeluri AI pe propriile linii', ru: 'ИИ-звонки на ваших линиях' } },
     { path: '/automations', label: { en: 'Workflow automation', ro: 'Automatizarea fluxurilor', ru: 'Автоматизация процессов' } },
+    { path: '/best/ai-chatbots-for-websites', label: { en: 'Best AI chatbots for websites', ro: 'Cele mai bune chatboturi AI pentru site', ru: 'Лучшие ИИ чат-боты для сайта' } },
   ],
   summary: {
     en: 'Fineguide, Bitrix24, HubSpot, Kommo, Odoo, Pipedrive, Salesforce and Zoho CRM: what the AI does in each, which messaging channels it covers and how it handles calls.',
@@ -163,8 +164,8 @@ const guide: BestGuide = {
     },
     ru: {
       meta: {
-        title: 'Лучшие CRM с ИИ (2026) | Fineguide',
-        description: 'CRM с ИИ в сравнении на 2026 год: Fineguide, Bitrix24, HubSpot, Kommo, Odoo, Pipedrive, Salesforce и Zoho CRM — ИИ-агенты, мессенджеры и звонки.',
+        title: 'CRM с ИИ: лучшие CRM-системы 2026 года | Fineguide',
+        description: 'CRM-системы с ИИ в сравнении на 2026 год: Fineguide, Bitrix24, HubSpot, Kommo, Odoo, Pipedrive, Salesforce и Zoho CRM — ИИ-агенты, мессенджеры и звонки.',
       },
       crumb: 'Лучшие CRM с ИИ',
       h1: 'Лучшие CRM с искусственным интеллектом',

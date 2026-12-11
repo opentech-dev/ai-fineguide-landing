@@ -156,11 +156,11 @@ const guide: BestGuide = {
     },
     ru: {
       meta: {
-        title: 'Лучшие ИИ-чат-боты для сайта (2026)',
-        description: 'ИИ-чат-боты для сайта компании в 2026 году: Chatbase, Fineguide, Freshdesk, Intercom, JivoChat, Tidio и Zendesk — факты об ИИ и каналах с источниками.',
+        title: 'Лучший ИИ чат-бот для сайта: обзор 2026 года',
+        description: 'ИИ чат-бот для сайта компании в 2026 году: Chatbase, Fineguide, Freshdesk, Intercom, JivoChat, Tidio и Zendesk — факты об ИИ и каналах с источниками.',
       },
       crumb: 'Лучшие ИИ-чат-боты для сайта',
-      h1: 'Лучшие ИИ-чат-боты для сайта компании',
+      h1: 'Лучшие ИИ чат-боты для сайта компании',
       h1Accent: ' в 2026 году',
       shortAnswer:
         'Чаще всего в 2026 году сравнивают такие ИИ-чат-боты для сайта: Chatbase, Fineguide, Freshdesk, Intercom, JivoChat, Tidio и Zendesk. Intercom, Zendesk и Freshdesk встраивают чат в пакет для поддержки; Tidio и JivoChat — сервисы онлайн-чата для небольших команд; Chatbase обучает агента на ваших материалах. Fineguide отвечает посетителям по вашим страницам и документам, сохраняет лиды в свою CRM и передаёт диалоги команде, а тот же ассистент работает в мессенджерах и на звонках.',
