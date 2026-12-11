@@ -9,6 +9,7 @@
  * - not a near-copy: more than 30% of its five-word runs ("shingles") found in another page of the same set refuses
  *   the later page (the earlier `updated`, then the slug, keeps its place);
  * - banned words: the owner's other products, AI attribution ("made with AI"), the company placed in the wrong country;
+ *   the assistant answering email (removed 2026-12-03);
  *   prices on alternatives and vs pages; headings that list Fineguide's limits ("when not to use", "is stronger");
  *   raw HTML in the Markdown;
  * - alternatives and vs: a table and a "Which should you pick?" section, and sources; guides: their steps and at least
@@ -108,6 +109,11 @@ export const BANNED = [
   [/\b(based|headquartered|located) in (moldova|chi[sș]in[aă]u)\b/i, 'places the company in Moldova (HQ is Delaware, USA)'],
   [/\b(private|secure|confidential)\s+(per[- ]user\s+)?(knowledge|learning)\s+context/i, 'calls per-user knowledge private or secure'],
   [/\banswers?\s+(whatsapp|whats app)[^.]{0,40}\binside\s+kommo\b/i, 'claims Fineguide answers WhatsApp inside Kommo'],
+  // The assistant no longer drafts or sends email replies (removed 2026-12-03): email lands in the shared inbox and
+  // people answer it. Refuses "the assistant answers WhatsApp, Telegram and email" and "assistants that answer email";
+  // "collects name, email and phone" and "email lands in the same inbox" pass.
+  [/\b(?:fine\s?guide(?:['’]s)?|assistants?)\b[^.;!?"\\\n]{0,60}?\b(?:answer(?:s|ing)?|repl(?:y|ies|ying)|respond(?:s|ing)?|handl(?:e|es|ing)|draft(?:s|ing)?|works? on|covers?|across)\b[^.;!?"\\\n]{0,160}?\b(?:whats\s?app|telegram|instagram|messenger|slack|chat|widget|website|sms)\b[^.;!?"\\\n]{0,60}?(?<!\b(?:name|phone|number)\s?)(?:,|\band\b|\bor\b)\s+e-?mails?\b(?!\s+(?:lands|arrives|comes|goes|from|in\b|into))/i, 'claims the Fineguide assistant answers email (it lands in the shared inbox for people to answer)'],
+  [/\b(?:fine\s?guide(?:['’]s)?|assistants?)\b[^.;!?"\\\n]{0,60}?\b(?:answer(?:s|ing)?|repl(?:y|ies|ying)|respond(?:s|ing)?|draft(?:s|ing)?|handl(?:e|es|ing))\s+(?:on\s+|to\s+)?e-?mails?\b/i, 'claims the Fineguide assistant answers email (it lands in the shared inbox for people to answer)'],
 ];
 /** Headings that list Fineguide's misses or limits (marketing promotes; fairness is said positively). */
 const NEGATIVE_HEADING = /\bwhen not to\b|\bnot (the )?right (choice|fit)\b|\bis stronger\b|\bstronger than\b|\blimitations?\b|\bdrawbacks?\b|\bweakness(es)?\b|\bdownsides?\b|\bpros and cons\b|\bcons\b|\bwhere [^?]* (falls short|lacks)\b/i;
