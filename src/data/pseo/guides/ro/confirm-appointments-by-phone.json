@@ -1,0 +1,136 @@
+{
+  "set": "guides",
+  "slug": "confirm-appointments-by-phone",
+  "lang": "ro",
+  "title": "Confirmare programare prin telefon, automat | Fineguide",
+  "description": "Cum suni automat programările de mâine cu un agent vocal AI: importi lista cu ora, faci un segment după etichetă, scrii scenariul și programezi campania.",
+  "h1": "Confirmarea programărilor prin telefon, făcută de un agent vocal AI",
+  "target_phrase": "confirmare programare telefon",
+  "answer": "În fiecare zi importi programările de mâine în CRM → Contacte (nume, telefon și ora într-un câmp personalizat) și le pui o etichetă, de exemplu confirmare-maine. În Telefonie → Segmente faci un segment după acea etichetă. În Campanii de apeluri creezi o campanie de tip Contactare cu un scenariu care citește ora din câmp, alegi intervalul de apel și reîncercările, faci un apel de test și o lansezi.",
+  "takeaways": [
+    "O campanie de tip Contactare te lasă să scrii singur ce spune agentul vocal, cu datele fiecărui contact puse automat în text.",
+    "Un segment după etichetă e dinamic: oricine are eticheta intră în el, deci importul zilnic cu etichetă reîmprospătează lista.",
+    "Ora programării se importă într-un câmp personalizat creat chiar în timpul importului.",
+    "Dacă vrei răspunsurile „vine / nu vine” numărate într-un raport, alegi o campanie de tip Sondaj."
+  ],
+  "sections": [
+    {
+      "h2": "Ce îți trebuie înainte să începi?",
+      "md": "- **Un asistent vocal** cu „Preluarea apelurilor vocale” activat, o voce potrivită și limbile clienților tăi. Apelurile AI din Fineguide merg în 14 limbi, printre care româna și rusa.\n- **Un canal de ieșire** în Telefonie, prin care sună campania: un număr Twilio sau trunk-ul SIP pe care îl ai deja.\n- **Programările de mâine într-un fișier** Excel sau CSV, exportat din programul în care țineți agenda: nume, telefon cu prefixul țării, ora și tot ce trebuie spus la telefon (serviciul, medicul, adresa filialei).\n- **O înțelegere clară despre ce are voie să promită agentul.** Pe apel el nu mută programarea în sistemul vostru: confirmă, preia anularea și spune cum se face reprogramarea sau că recepția revine cu un telefon.\n\nCapturile de ecran de pe pagină arată interfața în engleză; în aplicație alegi limba română și vezi denumirile de mai jos."
+    },
+    {
+      "h2": "De ce să confirmi programările prin telefon?",
+      "md": "Neprezentările costă pe oricine vinde timp: clinici stomatologice, saloane, service-uri auto, meditatori, consultanți. Un interval rezervat și nefolosit nu mai poate fi vândut în ultima clipă, iar un e-mail de reamintire rămâne de multe ori necitit. În Moldova, oamenii răspund mult mai ușor la un telefon scurt cu o zi înainte: „Programarea de mâine la 10:30 rămâne valabilă?”. Așa auzi la timp „da”, „nu” sau „se poate mai târziu?” și ai când să dai locul altcuiva.\n\nSă suni de mână fiecare programare îi ia recepționerei ore întregi pe săptămână, de obicei exact când la recepție e cea mai mare aglomerație. Un agent vocal AI din Fineguide face aceste apeluri dintr-o listă, îi spune fiecărui om ora lui, reîncearcă atunci când nu răspunde nimeni și îi lasă echipei doar apelurile care chiar cer un om: cei care vor să mute programarea."
+    },
+    {
+      "h2": "Cum aduci în Fineguide lista de mâine?",
+      "md": "Folosește **CRM → Contacte → Import / Export**. Importul primește „un fișier Excel (.xlsx) sau CSV”, iar după încărcare asociezi fiecare coloană din fișier cu un câmp al contactului. Asociezi numele și telefonul, iar pentru ora programării alegi prima dată **+ Creați un câmp personalizat…** și faci un câmp de tipul `ora_programarii`. Contactele care există deja sunt actualizate, nu dublate, iar importul rulează în fundal.\n\nApoi selectezi în **CRM → Contacte** programările de mâine și folosești acțiunea în masă **Adăugați o etichetă**, cu eticheta `confirmare-maine`; pe cele de ieri le selectezi și apeși **Eliminați eticheta**. Lista de apel o faci în **Telefonie → Segmente → Segment nou**, cu **Filtrați după etichete**: „Segment dinamic: toate contactele CRM care au cel puțin una dintre etichetele selectate”. Fiindcă segmentul e dinamic, nu-l refaci niciodată; doar muți eticheta de pe lotul de ieri pe cel de azi."
+    },
+    {
+      "h2": "Cum scrii apelul de confirmare?",
+      "md": "În **Telefonie → Campanii de apeluri → Campanie nouă** alegi tipul **Contactare**: „Scrieți singuri scenariul apelului. Aveți control deplin asupra a ceea ce spune asistentul.” Apoi, la pasul **Agent AI**:\n\n- **Asistent AI**: asistentul vocal care face apelurile.\n- **Primul mesaj** (opțional): înlocuiește salutul obișnuit al asistentului doar pentru apelurile acestei campanii.\n- **Scenariu personalizat** (opțional): dacă îl completezi, înlocuiește instrucțiunile asistentului pentru fiecare apel din campanie. Cu **Inserați un câmp al contactului** pui în text numele și `ora_programarii`; fiecare substituent se completează pentru fiecare contact în momentul apelării. **Previzualizare** îți arată textul pentru un contact de exemplu.\n\nUn scenariu bun de confirmare e scurt: cine sună și de ce, ziua și ora, întrebarea dacă rămâne valabil, apoi trei răspunsuri posibile. Da: mulțumește. Nu: preia anularea și spune că locul se eliberează. „Se poate altă oră?”: spune că recepția sună pentru reprogramare sau dă linkul de programare online.\n\nDacă unui contact îi lipsește ora, apelul pleacă oricum: aplicația spune clar că „asistentul află că nu are această informație și se descurcă fără ea”. Mai bine completezi ora pentru toată lista, ca niciun apel să nu sune vag. Iar dacă pacienții tăi vorbesc unii română, alții rusă, fă două etichete și două campanii, fiecare cu scenariul în limba ei."
+    },
+    {
+      "h2": "Ce setări de campanie se potrivesc confirmărilor?",
+      "md": "- **Segmente**: adaugi segmentul `confirmare-maine`.\n- **Reguli de reîncercare**: două reîncercări; la linie ocupată după 15 minute, fără răspuns după 2 ore; la **Fără reîncercare în caz de** bifezi apelul refuzat, conversația încheiată și „Persoana a cerut să nu mai fie contactată”.\n- **Canal de ieșire**: numărul pe care clienții îl cunosc deja și un **Număr maxim de apeluri simultane** mic.\n- **Program**, pe pagina campaniei: intervalul de după-amiază de azi, ultima zi azi, fusul orar al Moldovei.\n\nFă un **Apel de test** pe telefonul tău, bifează „Am verificat programul, fusul orar și apelurile de test.” și apasă **Lansați**. Pentru rutina zilnică nu reconstruiești campania: folosești **Duplicați** („Copiată ca o ciornă nouă. Stabiliți programul înainte de lansare.”).\n\nDacă vrei răspunsurile numărate, nu doar citite, alege o campanie de tip **Sondaj**: după întrebarea obligatorie de acord, o întrebare de tipul **Da sau nu**, „Programarea de mâine rămâne valabilă?”, îți dă un raport pe întrebare."
+    },
+    {
+      "h2": "Exemplu: o clinică stomatologică din Botanica",
+      "md": "*Un exemplu ilustrativ, nu un client real.* O clinică din sectorul Botanica are în jur de 35 de programări pe zi și pierde trei-patru din cauza neprezentărilor. La ora 13:00, recepționera Maria exportă agenda de mâine, o importă cu ora în `ora_programarii` și cu numele medicului într-un al doilea câmp, scoate eticheta de pe lotul de ieri și o pune pe cel de azi.\n\nCampania duplicată sună între 14:00 și 18:30. Scenariul: „Bună ziua, sunt asistentul clinicii. Sun în legătură cu programarea de mâine la ora [ora], la doctorul [medic]. Rămâne valabilă?”. Din 35 de pacienți, majoritatea confirmă, trei anulează, doi cer altă oră. Maria citește rezultatul fiecăruia în fila **Contacte** a campaniei, oferă locurile eliberate celor de pe lista de așteptare și îi sună pe cei doi care vor altă oră. Cei care n-au răspuns sunt reapelați de două ori până la 18:30."
+    },
+    {
+      "h2": "Ce greșeli să eviți la apelurile de confirmare?",
+      "md": "- **Ore scrise în formate diferite.** „14:30”, „14.30” și „2 și jumătate” se citesc diferit cu voce tare. Exportă un singur format.\n- **Un scenariu care încearcă să reprogrameze pe apel.** Agentul preia cererea; recepția sau programarea online mută ora.\n- **Apeluri prea târziu.** O anulare la 19:00 e greu de umplut. Sună devreme, după-amiaza.\n- **Eticheta de ieri uitată.** Segmentul dinamic i-ar suna din nou pe pacienții de ieri.\n- **Niciun apel de test după ce ai schimbat scenariul.** Ascultă-l o dată înainte de lansare."
+    },
+    {
+      "h2": "Cum măsori rezultatul?",
+      "md": "Graficul **Distribuția rezultatelor** al campaniei numără apelurile Finalizat, Fără răspuns, Ocupat, Respins, Neinteresat, Eșuat și Omis, iar fila **Contacte** arată pentru fiecare om starea, reîncercările, durata și rezultatul. Compară rata de neprezentări dintr-o lună înainte și dintr-o lună după: e cifra pentru care există aceste apeluri."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Importă programările de mâine",
+      "text": "În CRM → Contacte → Import / Export încarci fișierul, asociezi numele și telefonul, iar ora o pui în „+ Creați un câmp personalizat…”.",
+      "screen": "media/screens/crm-contacts-list.png"
+    },
+    {
+      "name": "Pune eticheta și fă segmentul",
+      "text": "Etichetează lotul confirmare-maine; în Telefonie → Segmente creezi un segment „Filtrați după etichete”."
+    },
+    {
+      "name": "Creează campania de tip Contactare",
+      "text": "În Telefonie → Campanii de apeluri → Campanie nouă alegi Contactare, apoi asistentul vocal la pasul Agent AI."
+    },
+    {
+      "name": "Scrie primul mesaj și scenariul",
+      "text": "Cu „Inserați un câmp al contactului” pui numele și ora în Primul mesaj și în Scenariu personalizat; verifici Previzualizare."
+    },
+    {
+      "name": "Alege segmentul, reîncercările și canalul",
+      "text": "Adaugi segmentul, completezi Reguli de reîncercare și Fără reîncercare în caz de, alegi Canal de ieșire și apelurile simultane."
+    },
+    {
+      "name": "Programează, testează, lansează",
+      "text": "Pe pagina campaniei setezi intervalul de azi, faci un Apel de test, bifezi lista de verificare și apeși Lansați.",
+      "screen": "media/screens/campaign-report-full.png"
+    },
+    {
+      "name": "Ocupă-te de fiecare rezultat",
+      "text": "În fila Contacte citești starea și rezultatul; eliberezi locurile anulate și suni pe cei care vor altă oră.",
+      "screen": "media/screens/campaign-contacts.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Poate un agent AI să sune pacienții ca să confirme programarea?",
+      "a": "Da. O campanie de apeluri de tip Contactare sună o listă de contacte cu scenariul scris de tine și îi spune fiecăruia ora lui, luată dintr-un câmp al contactului."
+    },
+    {
+      "q": "Poate agentul să mute programarea chiar în timpul apelului?",
+      "a": "Pe apel agentul preia cererea; echipa ta sau pagina ta de programări online schimbă ora."
+    },
+    {
+      "q": "De unde știe agentul ora fiecărui client?",
+      "a": "Importi ora într-un câmp personalizat al contactului și inserezi câmpul în scenariu; se completează pentru fiecare contact în momentul apelului."
+    },
+    {
+      "q": "Ce se întâmplă dacă la un client lipsește ora în fișier?",
+      "a": "Este sunat oricum: agentul află că nu are această informație și se descurcă fără ea. Totuși, merită să completezi ora pentru toată lista."
+    },
+    {
+      "q": "Pot primi un raport cu cine vine și cine nu?",
+      "a": "Da, cu o campanie de tip Sondaj: după întrebarea de acord, o întrebare Da sau nu îți dă un raport pe întrebare."
+    },
+    {
+      "q": "Trebuie să fac campania de la zero în fiecare zi?",
+      "a": "Nu. O duplici ca ciornă nouă și îi setezi programul; segmentul după etichetă ia singur contactele zilei."
+    }
+  ],
+  "related": [
+    "/ro/campaigns/",
+    "/ro/voice-ai/",
+    "/ro/guides/import-contacts-from-a-spreadsheet/",
+    "/ro/guides/answer-business-phone-after-hours/",
+    "/ro/industries/dental-clinics/ai-receptionist/",
+    "/ro/industries/clinics/",
+    "/ro/integrations/sip-trunk/",
+    "/ro/best/ai-voice-agents/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/crm-contacts-list.png",
+    "media/screens/campaign-report-full.png",
+    "media/screens/campaign-contacts.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm-contacts.json importExport.import.description, importExport.mapping.createField (\"+ Create custom field…\"), mapping.required, recent.updated",
+    "FE locales/en/crm-contacts.json list.bulk.addTag/removeTag",
+    "FE locales/en/telephony-segments.json create.mode.tags.* (\"Dynamic segment: every CRM contact carrying one of the selected tags\"), create.csv.tags.*",
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.outreach/survey, step2.firstMessage.*, step2.script.* (Custom script replaces prompt; Insert a contact field; filled per contact at dial time; Preview), step5.*, step6.*",
+    "FE locales/en/telephony-campaigns-wizard.json questions.errors.consentRequired, editor.types.yesno",
+    "FE locales/en/telephony-campaigns.json detail.duplicate.done, checklist.*, detail.tabs.testCall",
+    "SPEC Wave 2: on calls, bookings become a request (no live booking); campaign contacts missing a field are still called",
+    "BRIEF 4.7 Outcome breakdown; screens campaign-contacts.png"
+  ],
+  "updated": "2026-12-11"
+}
