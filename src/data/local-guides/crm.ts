@@ -59,7 +59,7 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Cine are nevoie de un CRM: 8 semne clare',
         blocks: [
           {
-            p: 'Nu mărimea firmei decide, ci felul în care lucrează cu clienții. Un salon cu trei angajați care primește 40 de mesaje pe zi pe Instagram are mai multă nevoie de un CRM decât o fabrică cu cinci clienți mari. Dacă recunoașteți măcar trei dintre semnele de mai jos, CRM-ul se plătește singur.',
+            p: 'Nu mărimea firmei decide, ci felul în care lucrează cu clienții. Un salon cu trei angajați care primește 40 de mesaje pe zi pe Instagram are mai multă nevoie de un CRM decât o fabrică cu cinci clienți mari. Dacă recunoașteți măcar trei dintre semnele de mai jos, CRM-ul se amortizează singur.',
           },
           {
             ol: [
@@ -201,14 +201,14 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           },
           { h3: 'Din Bitrix24, amoCRM sau alt CRM' },
           {
-            p: 'Exportați clienții, companiile și dealurile din sistemul vechi într-un fișier Excel sau CSV și importați-l în Fineguide. Oportunitățile își păstrează pâlnia și etapa (după nume), statusul (deschisă, câștigată, pierdută), responsabilul (după email sau nume complet), datele de câștig sau pierdere și motivul pierderii. Exporturile din Pipedrive sunt recunoscute direct. Coloana cu ID-ul din sistemul vechi se păstrează: dacă importați din nou același fișier, fișele existente se actualizează în loc să se dubleze.',
+            p: 'Exportați clienții, companiile și oportunitățile din sistemul vechi într-un fișier Excel sau CSV și importați-l în Fineguide. Oportunitățile își păstrează pâlnia și etapa (după nume), statusul (deschisă, câștigată, pierdută), responsabilul (după email sau nume complet), datele de câștig sau pierdere și motivul pierderii. Exporturile din Pipedrive sunt recunoscute direct. Coloana cu ID-ul din sistemul vechi se păstrează: dacă importați din nou același fișier, fișele existente se actualizează în loc să se dubleze.',
           },
           { h3: 'Din 1C' },
           {
             p: '1C rămâne programul de contabilitate, iar CRM-ul se leagă de el prin <strong>API-ul REST Fineguide</strong> sau printr-un flux <strong>n8n</strong> (inclus în Fineguide): de exemplu, la o oportunitate câștigată, fluxul trimite datele clientului către 1C, sau aduce zilnic din 1C lista de clienți activi. ID-urile externe fac ca sincronizarea să poată rula din nou fără dubluri.',
           },
           {
-            p: 'Sfat: începeți cu un import mic, de 20 – 30 de rânduri, verificați rezultatul, apoi încărcați restul. Iar înainte de import, curățați coloanele pe care nu le mai folosește nimeni: un CRM nou e ocazia să nu muți dezordinea veche.',
+            p: 'Sfat: începeți cu un import mic, de 20 – 30 de rânduri, verificați rezultatul, apoi încărcați restul. Iar înainte de import, curățați coloanele pe care nu le mai folosește nimeni: un CRM nou e ocazia să nu mutați dezordinea veche.',
           },
         ],
       },
@@ -434,7 +434,7 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             },
           },
           {
-            p: 'Коротко: Excel не помнит переписку, а 1С создавалась не для неё. CRM стоит перед ними, там, где вы общаетесь с клиентом, и может передавать им нужные данные. От 1С отказываться не нужно — её можно связать с CRM (подробнее ниже, в разделе о переносе данных).',
+            p: 'Коротко: Excel не помнит переписку, а 1С создавалась не для неё. CRM работает раньше них — там, где вы общаетесь с клиентом, и может передавать им нужные данные. От 1С отказываться не нужно — её можно связать с CRM (подробнее ниже, в разделе о переносе данных).',
           },
         ],
       },
@@ -574,7 +574,7 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Как выбрать CRM-систему в Молдове: 9 вопросов',
         blocks: [
           {
-            p: 'Сравнения CRM легко утонуть в длинных списках функций. Вопросы ниже — те, что действительно важны для компании в Молдове, какую бы программу вы ни выбрали.',
+            p: 'В сравнениях CRM легко утонуть в длинных списках функций. Вопросы ниже — те, что действительно важны для компании в Молдове, какую бы программу вы ни выбрали.',
           },
           {
             ol: [
@@ -599,7 +599,7 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Внедрение CRM за 7 шагов',
         blocks: [
           {
-            p: 'Внедрение CRM не обязано длиться месяцами. Для малого и среднего бизнеса эти шаги занимают несколько дней, и большую часть ваша команда сделает сама, без программистов.',
+            p: 'Внедрение CRM не обязательно растягивается на месяцы. Для малого и среднего бизнеса эти шаги занимают несколько дней, и большую часть ваша команда сделает сама, без программистов.',
           },
           {
             ol: [

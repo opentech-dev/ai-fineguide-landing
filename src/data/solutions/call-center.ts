@@ -213,7 +213,7 @@ const solution: Solution = {
       meta: {
         title: 'Soft call center cu agenți vocali AI | Fineguide',
         description:
-          'Program de call center cu agenți vocali AI pe numerele dumneavoastră: apeluri primite, campanii, transfer la operator, reveniri ca sarcini CRM și evaluarea apelurilor.',
+          'Program de call center cu agenți vocali AI pe numerele dumneavoastră: apeluri primite, campanii, transfer la operator, reveniri în CRM și evaluarea apelurilor.',
       },
       hero: {
         eyebrow: 'Soft call center',
@@ -374,7 +374,7 @@ const solution: Solution = {
         ],
       },
       closing: {
-        heading: 'Ascultați-vă call center-ul răspunzând.',
+        heading: 'Ascultați cum răspunde call center-ul dumneavoastră.',
         body: 'Conectați un număr, dați-i un asistent și sunați-l chiar dumneavoastră. Sau programați un demo de 30 de minute și vedeți apelurile, campaniile și Voice QA pe operațiunile dumneavoastră.',
       },
     },
@@ -544,7 +544,7 @@ const solution: Solution = {
         ],
       },
       closing: {
-        heading: 'Услышьте, как отвечает ваш колл-центр.',
+        heading: 'Послушайте, как отвечает ваш колл-центр.',
         body: 'Подключите номер, назначьте ему ассистента и позвоните сами. Или запишитесь на 30-минутное демо и посмотрите звонки, кампании и Voice QA на примере своей работы.',
       },
     },

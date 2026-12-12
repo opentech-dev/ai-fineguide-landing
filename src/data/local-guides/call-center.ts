@@ -71,7 +71,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Cine are nevoie de un program de call center în Moldova',
         blocks: [
           {
-            p: 'Nu doar firmele cu o sală plină de operatori. Un program de call center se plătește oriunde telefonul sună mai des decât pot răspunde oamenii sau oriunde fiecare apel ratat înseamnă un client pierdut:',
+            p: 'Nu doar firmele cu o sală plină de operatori. Un program de call center se amortizează oriunde telefonul sună mai des decât pot răspunde oamenii sau oriunde fiecare apel ratat înseamnă un client pierdut:',
           },
           {
             ul: [
@@ -84,7 +84,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             ],
           },
           {
-            p: 'Semnul cel mai clar că aveți nevoie de un astfel de program: nu puteți răspunde cu cifre la întrebarea „câte apeluri am pierdut săptămâna trecută și ce voiau oamenii aceia?”. Al doilea semn: calitatea apelurilor o afli doar din reclamații.',
+            p: 'Semnul cel mai clar că aveți nevoie de un astfel de program: nu puteți răspunde cu cifre la întrebarea „câte apeluri am pierdut săptămâna trecută și ce voiau oamenii aceia?”. Al doilea semn: calitatea apelurilor o aflați doar din reclamații.',
           },
         ],
       },
@@ -223,7 +223,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             h3: 'De la scor la antrenament',
           },
           {
-            p: 'Lista operatorilor arată, pe departamente, scorul fiecăruia, cum s-a schimbat și regula la care să lucreze. Panoul de coaching adună pentru un operator regulile cele mai slabe și ce au sugerat evaluările, ca discuția de luni dimineață să pornească de la fapte. Raportul de progres arată dacă scorul crește după ce ați schimbat regulile sau scriptul, iar raportul „de ce nu s-a încheiat” adună motivele pentru care clienții n-au cumpărat sau nu s-au programat.',
+            p: 'Lista operatorilor arată, pe departamente, scorul fiecăruia, cum s-a schimbat și regula la care să lucreze. Panoul de îndrumare adună pentru un operator regulile cele mai slabe și ce au sugerat evaluările, ca discuția de luni dimineață să pornească de la fapte. Raportul de progres arată dacă scorul crește după ce ați schimbat regulile sau scriptul, iar raportul „de ce nu s-a încheiat” adună motivele pentru care clienții n-au cumpărat sau nu s-au programat.',
           },
           fig(
             'voiceqa-staff-list',
@@ -236,8 +236,8 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             'voiceqa-reports-coaching',
             1600,
             1000,
-            'Raportul Voice QA al unui departament, cu scorurile pe operator și regulă și panoul de coaching pentru un operator',
-            'Panoul de coaching: regulile la care un operator are cel mai mult de câștigat, cu sugestiile din evaluări.',
+            'Raportul Voice QA al unui departament, cu scorurile pe operator și regulă și panoul de îndrumare pentru un operator',
+            'Panoul de îndrumare: regulile la care un operator are cel mai mult de câștigat, cu sugestiile din evaluări.',
           ),
           fig(
             'voiceqa-not-booked',
@@ -451,7 +451,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             ],
           },
           {
-            p: 'Беда четырёх отдельных программ в том, что они не видят друг друга. Оператор не знает, что клиент вчера писал в WhatsApp, специалист по качеству не знает, какая сделка была на кону, а отдел продаж не видит, что разговор прошёл плохо. Fineguide объединяет всё это на одной платформе: голосовые ИИ-агенты на ваших номерах, кампании обзвона, <a href="/ru/voice-qa/" ${A}>Voice QA</a> для оценки звонков, а также CRM и общий инбокс, куда стекаются остальные разговоры с тем же клиентом.',
+            p: 'Беда четырёх отдельных программ в том, что они не видят друг друга. Оператор не знает, что клиент вчера писал в WhatsApp, специалист по качеству не знает, какая сделка была на кону, а отдел продаж не видит, что разговор прошёл плохо. Fineguide объединяет всё это на одной платформе: голосовые ИИ-агенты на ваших номерах, кампании обзвона, <a href="/ru/voice-qa/" ${A}>Voice QA</a> для оценки звонков, а также CRM и общие входящие, куда стекаются остальные разговоры с тем же клиентом.',
           },
           {
             p: 'Телефония остаётся вашей. Номера и минуты остаются у вашего оператора связи или в офисной АТС, которую вы подключаете через стандартную SIP-учётную запись или SIP-транк. Чтобы начать, не нужно переносить номера или менять договор с оператором.',
@@ -494,7 +494,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             ul: [
               '<strong>Говорит на языке звонящего.</strong> ИИ-звонки работают на 14 языках, среди них румынский, русский и английский. Если клиент переходит с румынского на русский, ассистент переходит вслед за ним, в пределах языков, которые вы ему задали.',
               '<strong>Узнаёт клиентов.</strong> Если номер звонящего сохранён в контактах, ассистент здоровается с ним по имени.',
-              '<strong>Учитывает график работы.</strong> В нерабочее время звонок может продолжать звонить, переадресоваться на другой номер или получить сообщение с приёмом заявки на обратный звонок.',
+              '<strong>Учитывает график работы.</strong> В нерабочее время звонок может остаться без ответа, переадресоваться на другой номер или получить сообщение с приёмом заявки на обратный звонок.',
               '<strong>Передаёт звонок человеку.</strong> Когда клиент просит оператора, ассистент переводит его на номер команды — в любое время или только в часы работы команды. Вне этих часов он принимает заявку на обратный звонок.',
               '<strong>Не теряет обратные звонки.</strong> Каждая такая заявка попадает на доску задач в CRM с номером, именем и тем, что нужно клиенту.',
               '<strong>Оставляет расшифровку.</strong> Каждый ИИ-звонок сохраняется в истории разговоров в виде текста, чтобы вы видели, о чём шла речь.',
@@ -527,7 +527,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           },
           {
             ul: [
-              '<strong>Аутрич</strong>: вы звоните лидам или старым клиентам, чтобы узнать, есть ли интерес, и предложить следующий шаг.',
+              '<strong>Привлечение</strong>: вы звоните лидам или старым клиентам, чтобы узнать, есть ли интерес, и предложить следующий шаг.',
               '<strong>Опрос</strong>: вы задаёте одни и те же вопросы всей базе (например, «насколько вы довольны, от 1 до 5?») и получаете ответы, собранные по каждому вопросу.',
               '<strong>Акция</strong>: вы сообщаете о предложении и видите, кому оно интересно.',
             ],
@@ -651,7 +651,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             p: 'Клиенты в Молдове не только звонят. Они пишут в Telegram, WhatsApp, Direct в Instagram, Messenger и в чат на сайте — часто о том же, о чём звонили вчера. Колл-центр, который видит только телефон, видит половину истории.',
           },
           {
-            p: 'В Fineguide одни и те же ИИ-ассистенты отвечают и в чате, и по телефону. Переписка попадает в <strong>Сообщения</strong> — общий инбокс команды с очередью, назначением, отделами, рабочими часами и шаблонами ответов. Когда клиент просит человека, разговор переходит к сотруднику со всей историей, а если двое начинают отвечать в одном чате, появляется предупреждение.',
+            p: 'В Fineguide одни и те же ИИ-ассистенты отвечают и в чате, и по телефону. Переписка попадает в <strong>Сообщения</strong> — общие входящие команды с очередью, назначением, отделами, рабочими часами и шаблонами ответов. Когда клиент просит человека, разговор переходит к сотруднику со всей историей, а если двое начинают отвечать в одном чате, появляется предупреждение.',
           },
           fig(
             'messages-handover-website',
@@ -807,7 +807,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
               '<strong>Слишком много правил качества.</strong> 30 правил — это когда никто не понимает, что важно. Начните с 5–8 на отдел.',
               '<strong>Ассистент без знаний.</strong> Голосовой ИИ-агент хорош ровно настолько, насколько хороша информация, которую вы ему дали. Добавьте цены, условия и точные ответы на частые вопросы до того, как выпускать его на телефон.',
               '<strong>Нет пути к человеку.</strong> Клиент, который хочет оператора, должен до него дозвониться. Настройте перевод и заявки на обратный звонок с первого дня.',
-              '<strong>Кампания без тестового звонка.</strong> Всегда прослушайте первый звонок на своём номере. Неправильно произнесённое название или слишком длинный вопрос исправляются за две минуты.',
+              '<strong>Кампания без тестового звонка.</strong> Всегда прослушивайте первый звонок на своём номере. Неправильно произнесённое название или слишком длинный вопрос исправляются за две минуты.',
               '<strong>Качество как наказание.</strong> Voice QA — инструмент обучения. Команды, которые разбирают баллы, чтобы учиться, растут; те, кто использует их только для штрафов, начинают скрывать проблемы.',
               '<strong>Телефон отдельно от всего остального.</strong> Если звонки не попадают в карточку клиента, оператор каждый раз говорит с незнакомцем.',
             ],

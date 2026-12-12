@@ -413,13 +413,13 @@ export const ro: Translations = {
     meta: {
       title: 'Program CRM cu AI: o singură fișă de client | Fineguide',
       description:
-        'Un CRM organizat în jurul fișei de client: contacte, companii, tranzacții, sarcini și dubluri, cu asistenți care rețin persoana în timpul conversației.',
+        'Un CRM organizat în jurul fișei de client: contacte, companii, oportunități, sarcini și dubluri, cu asistenți care rețin persoana în timpul conversației.',
     },
     hero: {
       title: 'O singură fișă de client. Toate echipele.',
       titleAccent: ' Toate conversațiile.',
       subtitle:
-        'Asistentul reține persoana și programează revenirea. Echipa dumneavoastră duce tranzacția mai departe. Toată lumea citește aceeași fișă, fără dansul exporturilor și importurilor între unelte.',
+        'Asistentul reține persoana și programează revenirea. Echipa dumneavoastră duce oportunitatea mai departe. Toată lumea citește aceeași fișă, fără exporturi și importuri nesfârșite între programe.',
       ctaPrimary: 'Începeți acum',
       ctaSecondary: 'Programați o demonstrație',
     },
@@ -442,12 +442,12 @@ export const ro: Translations = {
           desc: 'Fișe de cont cu adresa lor de email, așa că un mesaj de la billing@ ajunge la companie chiar dacă nimeni de acolo nu este încă un contact. O persoană poate aparține mai multor companii.',
         },
         {
-          name: 'Tranzacții',
-          desc: 'Pipeline-ul dumneavoastră ca tablă sau ca tabel, cu valoare, monedă, probabilitate, dată estimată de închidere și un responsabil. Salvați o vedere și o împărțiți cu echipa.',
+          name: 'Oportunități',
+          desc: 'Pipeline-ul dumneavoastră ca panou sau ca tabel, cu valoare, monedă, probabilitate, dată estimată de închidere și un responsabil. Salvați o vizualizare și o partajați cu echipa.',
         },
         {
           name: 'Sarcini',
-          desc: 'Reveniri și apeluri programate, pe table pe care le denumiți dumneavoastră, ca tabel sau ca un calendar. Fiecare sarcină știe dacă a creat-o un om, un asistent sau o conversație.',
+          desc: 'Reveniri și apeluri programate, pe panouri pe care le denumiți dumneavoastră, ca tabel sau ca un calendar. Fiecare sarcină știe dacă a creat-o un om, un asistent sau o conversație.',
         },
         {
           name: 'Dubluri',
@@ -455,7 +455,7 @@ export const ro: Translations = {
         },
         {
           name: 'Rapoarte',
-          desc: 'Pipeline deschis, prognoză ponderată, rata de câștig, media zilelor până la câștig, tranzacții pe etape și un clasament pe responsabili.',
+          desc: 'Pipeline deschis, prognoză ponderată, rata de câștig, media zilelor până la câștig, oportunități pe etape și un clasament pe responsabili.',
         },
       ],
     },
@@ -466,37 +466,37 @@ export const ro: Translations = {
         'Un client care scrie luni pe WhatsApp și sună marți este același client. Fineguide îl leagă după adresa de email, după numărul de telefon și după identitatea pe care o are în fiecare aplicație de mesagerie, și de acolo ține fișa întreagă.',
       bullets: [
         'Cine scrie de pe Telegram, WhatsApp, Instagram sau Facebook devine automat contact, cu identitatea aceea păstrată lângă celelalte',
-        'Emailul primit așază firul sub fiecare persoană externă din el și creează contactele de care are nevoie',
+        'Fiecare email primit apare pe fișa fiecărei persoane externe din el, iar contactele care lipsesc sunt create automat',
         'Dublurile sunt găsite după asemănarea numelui și după semnale clare, cum ar fi un număr de WhatsApp pe care îl aveți deja, apoi sunt confirmate de un om, niciodată unite pe ascuns',
-        'O unire mută dintr-o dată toate tranzacțiile, sarcinile, conversațiile, etichetele și fișierele, și păstrează fișa înlocuită în loc să o șteargă',
-        'O pagină per client: ce s-a întâmplat, conversațiile lui, emailul, tranzacțiile, sarcinile, fișierele și comentariile echipei',
+        'O comasare mută dintr-o dată toate oportunitățile, sarcinile, conversațiile, etichetele și fișierele, și păstrează fișa înlocuită în loc să o șteargă',
+        'O pagină per client: ce s-a întâmplat, conversațiile lui, emailul, oportunitățile, sarcinile, fișierele și comentariile echipei',
       ],
     },
     work: {
       eyebrow: 'Lucrul pe pipeline',
       heading: 'O structură pe care echipa chiar o respectă.',
       body:
-        'Un pipeline este util doar dacă are câmpurile potrivite felului în care vindeți. Etapele, motivele, tipurile de sarcini și câmpurile proprii le definiți dumneavoastră, iar raportarea urmează ce ați setat.',
+        'Un pipeline este util doar dacă are câmpurile potrivite felului în care vindeți. Etapele, motivele, tipurile de sarcini și câmpurile personalizate le definiți dumneavoastră, iar raportarea urmează ce ați setat.',
       blocks: [
         {
           title: 'Etape și prognoză',
           body:
-            'Fiecare etapă are o probabilitate, iar prognoza ponderează fiecare tranzacție deschisă după etapa în care se află.',
+            'Fiecare etapă are o probabilitate, iar prognoza ponderează fiecare oportunitate deschisă după etapa în care se află.',
         },
         {
-          title: 'De ce se închid tranzacțiile',
+          title: 'De ce se închid oportunitățile',
           body:
             'La câștig sau la pierdere se cere un motiv, din liste definite de organizația dumneavoastră, ca raportul să spună mai mult decât câte.',
         },
         {
-          title: 'Tranzacții care stau pe loc',
+          title: 'Oportunități care stau pe loc',
           body:
-            'Stabiliți cât poate sta o tranzacție într-o etapă. Peste acest termen, tabla o marchează ca neatinsă, în loc să o lase să se stingă în tăcere.',
+            'Stabiliți cât poate sta o oportunitate într-o etapă. Peste acest termen, panoul o marchează ca inactivă, în loc să o lase să se stingă în tăcere.',
         },
         {
           title: 'Câmpurile dumneavoastră',
           body:
-            'Adăugați câmpuri la contacte, companii, tranzacții și sarcini: text, număr, dată, bifă sau o listă din care alegeți. Filtrați și căutați după ele. Câmpurile pe care le adună asistentul apar singure aici, marcate ca munca lui.',
+            'Adăugați câmpuri la contacte, companii, oportunități și sarcini: text, număr, dată, bifă sau o listă din care alegeți. Filtrați și căutați după ele. Câmpurile pe care le adună asistentul apar singure aici, marcate ca munca lui.',
         },
         {
           title: 'Tipuri de sarcini',
@@ -520,12 +520,12 @@ export const ro: Translations = {
         'Importați contacte din CSV, TSV, XLS sau XLSX, potriviți dumneavoastră coloanele și lăsați importul să ruleze în fundal',
         'Exportați în CSV contactele selectate, alegând ce câmpuri și în ce ordine, inclusiv cele proprii',
         'Webhook-urile asistenților trimit fiecare mesaj, tichet și câmp colectat către propriile dumneavoastră sisteme sau către n8n, pe loc',
-        'Un API REST cu cheile dumneavoastră acoperă contacte, companii, tranzacții, sarcini, etichete, comentarii și câmpuri proprii',
+        'Un API REST cu cheile dumneavoastră acoperă contacte, companii, oportunități, sarcini, etichete, comentarii și câmpuri personalizate',
         'Contactele și companiile au un id extern, așa că o sincronizare din ERP-ul sau magazinul dumneavoastră poate rula din nou fără să facă duplicate',
       ],
     },
     finalCta: {
-      heading: 'Gata cu jonglatul între taburi.',
+      heading: 'Gata cu săritul dintr-o filă în alta.',
       body: 'Vedeți cum se compară CRM-ul Fineguide cu setul de unelte pe care îl folosiți azi.',
       ctaPrimary: 'Începeți acum',
       ctaSecondary: 'Programați o demonstrație',
@@ -788,7 +788,7 @@ export const ro: Translations = {
     meta: {
       title: 'Agent vocal AI care răspunde la telefon | Fineguide',
       description:
-        'Agenți AI pe numerele dumneavoastră, prin SIP. Recunosc apelanții din CRM, fac legătura cu echipa la cerere și sună liste întregi. Plătiți doar minutele convorbite.',
+        'Agenți AI pe numerele dumneavoastră, prin SIP. Recunosc apelanții din CRM, fac legătura cu echipa și sună liste întregi. Plătiți doar minutele vorbite.',
     },
     hero: {
       title: 'Asistentul care',
@@ -893,7 +893,7 @@ export const ro: Translations = {
           desc: '10 credite pe minut, oricare ar fi vocea și limba asistentului, dacă planul dumneavoastră nu are tarife proprii.',
         },
         {
-          term: 'Fără facturi surpriză',
+          term: 'Fără costuri neașteptate',
           desc: 'Un apel pornește doar dacă portofelul acoperă primul minut, așa că un sold epuizat oprește apelurile, fără să se acumuleze datorii.',
         },
       ],

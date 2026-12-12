@@ -244,7 +244,7 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
               rows: [
                 ['Numerele dumneavoastră', 'Clienții știu deja numărul', 'Pot păstra numărul și operatorul?', 'Da, prin orice cont SIP standard'],
                 ['Română și rusă', 'Clienții schimbă limba din mers', 'Trece singur dintr-o limbă în alta?', '14 limbi, răspunde în limba apelantului'],
-                ['Aceeași bază ca în chat', 'O singură sursă de adevăr', 'Trebuie să-l învăț separat?', 'Nu, e același asistent'],
+                ['Aceeași bază ca în chat', 'O singură sursă de informații', 'Trebuie să-l învăț separat?', 'Nu, e același asistent'],
                 ['Legătura cu CRM-ul', 'Apelul trebuie să lase urme', 'Unde ajung cererile și transcrierile?', 'În CRM și în istoricul conversațiilor'],
                 ['Transfer la un om', 'Unele apeluri cer un om', 'Poate da apelul unui coleg?', 'Da, la numărul call center-ului, în programul lui'],
                 ['Apeluri efectuate', 'Listele de sunat nu se sună singure', 'Are campanii cu program și reîncercări?', 'Prospectare, sondaj și promoție'],
@@ -303,7 +303,7 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           {
             ul: [
               '<strong>Prea puțină informație.</strong> Un agent fără lista de prețuri și fără program va spune prea des „nu știu”. Încărcați documentele pe care le folosește recepția.',
-              '<strong>Instrucțiuni prea lungi.</strong> La telefon, oamenii vor răspunsuri scurte. Cereți-i asistentului fraze scurte și o singură întrebare odată.',
+              '<strong>Instrucțiuni prea lungi.</strong> La telefon, oamenii vor răspunsuri scurte. Cereți-i asistentului fraze scurte și câte o singură întrebare.',
               '<strong>Fără drum spre un om.</strong> Clienții acceptă un agent AI când știu că pot ajunge la un om. Setați transferul sau cererea de revenire din prima zi.',
               '<strong>Lansare pe numărul principal fără test.</strong> Începeți cu orele de seară sau cu un număr secundar și sunați dumneavoastră de câteva ori.',
               '<strong>Nimeni nu citește transcrierile.</strong> Prima săptămână arată exact ce lipsește din baza de cunoștințe. Zece minute pe zi sunt suficiente.',
@@ -429,7 +429,7 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           fig('number-routing', 1600, 667, 'Страница маршрутизации номеров в Fineguide: четыре номера, три закреплены за ассистентами, один без маршрута', 'На каждый номер отвечает выбранный вами ассистент.'),
           { h3: 'Что происходит в нерабочее время' },
           {
-            p: 'Есть три варианта: звонок продолжает звонить, как раньше, переадресуется на другой номер (например, на дежурный телефон менеджера) или ассистент отвечает сообщением и принимает заявку на обратный звонок. Многие оставляют агента отвечать всегда: ночью в офисе никого нет, но вопросы про график, адрес и услуги всё равно получают ответ.',
+            p: 'Есть три варианта: телефон просто звонит, как раньше, переадресуется на другой номер (например, на дежурный телефон менеджера) или ассистент отвечает сообщением и принимает заявку на обратный звонок. Многие оставляют агента отвечать всегда: ночью в офисе никого нет, но вопросы про график, адрес и услуги всё равно получают ответ.',
           },
           { h3: 'Запись на приём и обратные звонки' },
           {
@@ -566,7 +566,7 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
               '<strong>Дни 1–2: обучите ассистента.</strong> Добавьте сайт, прайс-лист и документ с ответами на эти вопросы. Там, где важна формулировка, напишите точные ответы.',
               '<strong>День 2: напишите инструкции.</strong> Как здороваться, как говорить (дружелюбно, коротко), чего никогда не обещать, когда передавать звонок человеку.',
               '<strong>День 3: подключите номер.</strong> Начните со второстепенного номера или с вечерних часов. Запустите проверку подключения.',
-              '<strong>Дни 3–5: проверьте как трудный клиент.</strong> Позвоните по-румынски, потом по-русски, перебейте его, попросите человека, спросите то, чего он не знает. Исправьте всё, что не понравилось.',
+              '<strong>Дни 3–5: проверьте ассистента, позвонив как трудный клиент.</strong> Позвоните по-румынски, потом по-русски, перебейте его, попросите человека, спросите то, чего он не знает. Исправьте всё, что не понравилось.',
               '<strong>Дни 6–7: запускайте и читайте.</strong> Переведите основной номер, первую неделю каждый день читайте расшифровки и дополняйте базу знаний тем, чего не хватает.',
             ],
           },
@@ -585,7 +585,7 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
               '<strong>Понедельник, 11:15.</strong> Клиентка начинает по-румынски, потом переходит на русский. Спрашивает, сколько длится установка зимних шин и нужно ли записываться заранее. Агент отвечает по-русски, по списку услуг, загруженному как документ.',
               '<strong>Вторник, 16:30.</strong> Недовольный клиент просит: «Дайте человека, пожалуйста». Агент переводит его на номер ресепшена, который в это время работает.',
               '<strong>Воскресенье, 20:00.</strong> Три звонка, в офисе никого. Все получают ответ; двое оставляют заявки на обратный звонок, которые в понедельник утром уже лежат на доске задач.',
-              '<strong>Первая неделя ноября.</strong> Менеджер запускает кампанию обзвона клиентов, которые меняли шины в прошлом году, с именем каждого в сценарии. Звонки идут только с 10:00 до 18:00, с повтором, если занято. Те, кто хочет записаться, появляются задачами для ресепшена.',
+              '<strong>Первая неделя ноября.</strong> Менеджер запускает кампанию обзвона клиентов, которые меняли шины в прошлом году, с именем каждого в сценарии. Звонки идут только с 10:00 до 18:00, с повтором, если занято. На тех, кто хочет записаться, создаются задачи для ресепшена.',
             ],
           },
           fig('campaign-outcome-chart', 1600, 426, 'График итогов кампании звонков в Fineguide: завершённые, без ответа, занято, отклонённые, не заинтересованы, ошибки, пропущенные', 'Итог каждого звонка кампании на одном графике.'),
@@ -619,7 +619,7 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           },
           {
             ul: [
-              '<strong>Звонки, отвеченные в нерабочее время.</strong> Раньше их было ноль. Они видны в истории диалогов.',
+              '<strong>Звонки, принятые в нерабочее время.</strong> Раньше их было ноль. Они видны в истории диалогов.',
               '<strong>Заявки на обратный звонок.</strong> Сколько их попало на доску задач и как быстро команда их закрыла.',
               '<strong>Переводы на человека.</strong> Если их много, агенту не хватает информации; если очень мало, проверьте, находят ли клиенты путь к человеку.',
               '<strong>Итоги кампаний.</strong> График по видам итогов, ответы на опрос по каждому вопросу и воронка акции.',

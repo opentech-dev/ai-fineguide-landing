@@ -82,7 +82,7 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             ul: [
               '<strong>Aceleași 20 de întrebări, zi de zi</strong>: prețul, livrarea, programul, adresa, garanția, actele necesare. Echipa le scrie de mână de zeci de ori.',
               '<strong>Mesaje seara și în weekend</strong>, când nu e nimeni la birou, iar clientul pleacă la concurent până dimineață.',
-              '<strong>Clienți care scriu în română și în rusă</strong>, iar nu toți colegii răspund la fel de bine în ambele limbi.',
+              '<strong>Clienți care scriu în română și în rusă</strong>, și nu toți colegii răspund la fel de bine în ambele limbi.',
               '<strong>Vizitatori care pleacă fără să lase un număr</strong>, deși au citit trei pagini și erau aproape de o comandă.',
               '<strong>Oferte care cer câteva date</strong> (suprafața, data, modelul, numărul de persoane) pe care operatorii le cer pe rând, în zece mesaje.',
               '<strong>Echipă mică</strong> care nu poate ține un om lipit de chat toată ziua.',
@@ -182,12 +182,12 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'De la o întrebare la un client în CRM',
         blocks: [
           {
-            p: 'Un chat care doar răspunde e util. Un chat care aduce clienți plătește pentru el. Vizitatorii de pe site sunt anonimi până lasă datele, iar aici asistentul face diferența: cu colectarea de lead-uri pornită, cere în conversație numele, telefonul, emailul și câmpurile alese de dumneavoastră (bugetul, produsul, orașul, data dorită), fie la început, fie abia când clientul arată interes, după cum setați.',
+            p: 'Un chat care doar răspunde e util. Un chat care aduce clienți se amortizează singur. Vizitatorii de pe site sunt anonimi până lasă datele, iar aici asistentul face diferența: cu colectarea de lead-uri pornită, cere în conversație numele, telefonul, emailul și câmpurile alese de dumneavoastră (bugetul, produsul, orașul, data dorită), fie la început, fie abia când clientul arată interes, după cum setați.',
           },
           {
             p: 'Datele ajung direct în <a href="/ro/crm/" ' + L + '>CRM-ul Fineguide</a>: se creează contactul, iar conversația rămâne legată de el, cu tot ce s-a spus. Câmpurile personalizate se completează singure din discuție. Din acel moment, fluxurile de lucru pot porni automat: la „informație colectată” sau „contact creat dintr-un chat”, un flux poate crea o oportunitate pe etapa potrivită, poate pune o etichetă, poate crea o sarcină pentru vânzător sau poate trimite datele în alt sistem, printr-un webhook.',
           },
-          fig('crm-contacts-list', 1600, 844, 'Lista de contacte din CRM, cu etichete precum Website lead', 'Lead-urile din chat ajung în CRM ca și contacte, cu etichetele lor.'),
+          fig('crm-contacts-list', 1600, 844, 'Lista de contacte din CRM, cu etichete precum Website lead', 'Lead-urile din chat ajung în CRM ca contacte, cu etichetele lor.'),
           {
             p: 'Pentru cererile de suport (o comandă greșită, o reclamație), chatul are și un buton dedicat: cererea intră în inboxul echipei și devine automat o sarcină pe tabla implicită. Nimic nu se pierde între chat și echipă.',
           },
@@ -330,7 +330,7 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
                 ['CRM', 'Unde ajung datele clientului?', 'În CRM-ul inclus, cu conversația legată de contact'],
                 ['Canale', 'Același asistent și pe WhatsApp, Telegram, Instagram?', 'Da, plus Messenger, cu un singur inbox'],
                 ['Acțiuni', 'Poate verifica o comandă sau face o rezervare?', 'Acțiuni din cURL sau n8n, cu secrete și test'],
-                ['Analiză', 'Văd ce întreabă clienții și unde greșește?', 'Funnel-ul butonului, scor, satisfacție, sentiment, intenții'],
+                ['Analiză', 'Văd ce întreabă clienții și unde greșește?', 'Pâlnia butonului, scor, satisfacție, sentiment, intenții'],
               ],
             },
           },
@@ -368,7 +368,7 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             p: '<em>Un exemplu ilustrativ, cu o firmă imaginară.</em> O clinică stomatologică are doi administratori la recepție, un site cu servicii și o pagină de Instagram. Clienții întreabă mereu aceleași lucruri: cât durează un implant, dacă se poate plăti în rate, ce program are un anumit medic, ce trebuie făcut înainte de o extracție. Jumătate scriu în rusă, jumătate în română, iar multe mesaje vin seara.',
           },
           {
-            p: 'Clinica creează un asistent din adresa site-ului, încarcă un PDF cu pregătirea pentru proceduri și scrie 15 răspunsuri exacte (plata, anularea programării, urgențele). Alege modul „doar ce a învățat”, cu răspunsul fix „Pentru asta vă pune în legătură un coleg de la recepție”, și scrie regula de predare: „clientul descrie durere puternică sau umflătură”.',
+            p: 'Clinica creează un asistent din adresa site-ului, încarcă un PDF cu pregătirea pentru proceduri și scrie 15 răspunsuri exacte (plata, anularea programării, urgențele). Alege modul „doar ce a învățat”, cu răspunsul fix „Pentru asta vă pun în legătură cu un coleg de la recepție”, și scrie regula de predare: „clientul descrie durere puternică sau umflătură”.',
           },
           {
             ul: [
@@ -521,7 +521,7 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
               '<strong>Дайте полные источники.</strong> Если цены есть только в PDF, который вы отправляете по почте, у ассистента их нет. Всё, о чём спрашивают клиенты, должно быть на сайте или в документах.',
               '<strong>Напишите точные ответы на чувствительные темы</strong>: деньги, гарантии, сроки, жалобы.',
               '<strong>Включите режим «только по изученному»</strong>, если в вашей сфере приблизительные ответы недопустимы (медицина, право, финансы), и задайте готовый ответ на всё, что выходит за рамки его знаний.',
-              '<strong>Добавьте свои инструкции</strong> на странице личности: чего он никогда не обещает, когда зовёт человека, как говорит о ценах.',
+              '<strong>Добавьте свои инструкции</strong> на странице «Характер»: чего он никогда не обещает, когда зовёт человека, как говорит о ценах.',
               '<strong>Проверьте на реальных вопросах.</strong> Возьмите последние 30 сообщений из WhatsApp или почты и задайте их в предпросмотре. Где ответ слабый — дополните источник.',
               '<strong>Читайте разговоры в первую неделю.</strong> Аналитика показывает, какие разговоры требуют доработки, а оценки посетителей (палец вверх или вниз) подсказывают, с чего начать.',
             ],
@@ -554,9 +554,9 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             p: 'Чат, который просто отвечает, полезен. Чат, который приводит клиентов, окупает себя. Посетители сайта анонимны, пока не оставят контакты, и здесь ассистент решает многое: при включённом сборе лидов он прямо в разговоре спрашивает имя, телефон, email и выбранные вами поля (бюджет, товар, город, желаемую дату) — сразу или только когда клиент проявил интерес, как вы настроите.',
           },
           {
-            p: 'Данные попадают прямо в <a href="/ru/crm/" ' + L + '>CRM Fineguide</a>: создаётся контакт, а разговор остаётся привязан к нему со всем, что было сказано. Пользовательские поля заполняются из беседы сами. Дальше могут автоматически запускаться рабочие процессы: по событию «данные собраны» или «контакт создан из чата» процесс создаст сделку на нужном этапе, поставит метку, создаст задачу менеджеру или передаст данные в другую систему через вебхук.',
+            p: 'Данные попадают прямо в <a href="/ru/crm/" ' + L + '>CRM Fineguide</a>: создаётся контакт, а разговор остаётся привязан к нему со всем, что было сказано. Пользовательские поля заполняются из беседы сами. Дальше могут автоматически запускаться сценарии: по событию «данные собраны» или «контакт создан из чата» сценарий создаст сделку на нужном этапе, поставит тег, создаст задачу менеджеру или передаст данные в другую систему через вебхук.',
           },
-          fig('crm-contacts-list', 1600, 844, 'Список контактов в CRM с метками, например Website lead', 'Лиды из чата попадают в CRM как контакты, со своими метками.'),
+          fig('crm-contacts-list', 1600, 844, 'Список контактов в CRM с метками, например Website lead', 'Лиды из чата попадают в CRM как контакты, со своими тегами.'),
           {
             p: 'Для обращений в поддержку (неправильный заказ, жалоба) в чате есть отдельная кнопка: обращение попадает во входящие команды и автоматически становится задачей на доске по умолчанию. Между чатом и командой ничего не теряется.',
           },
@@ -608,9 +608,9 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           {
             p: 'Клиент сразу чувствует, когда говорит с деревянным роботом. На странице <strong>личности</strong> вы даёте ассистенту имя и фото, роль (продажи, поддержка, ресепшн), приветствие и манеру речи: дружелюбную или официальную, насколько он настойчив, насколько длинные у него ответы и задаёт ли он уточняющие вопросы. Собственные инструкции добавляют правила компании: «не обещай сроки доставки», «при вопросах о крупных суммах предлагай звонок».',
           },
-          fig('assistant-persona', 1600, 1778, 'Страница Persona: имя Mia, роль Customer Support, приветствие, манера речи и собственные инструкции', 'Личность ассистента: имя, роль, тон и инструкции.'),
+          fig('assistant-persona', 1600, 1778, 'Страница Persona: имя Mia, роль Customer Support, приветствие, манера речи и собственные инструкции', 'Характер ассистента: имя, роль, тон и инструкции.'),
           {
-            p: 'Внешний вид чата подстраивается под сайт: четыре стиля чата, фирменный цвет, светлая или тёмная тема, ваш аватар и кнопка чата с выбранным положением и тизером.',
+            p: 'Внешний вид чата подстраивается под сайт: четыре стиля чата, фирменный цвет, светлая или тёмная тема, ваш аватар и кнопка чата с выбранным положением и приветственной подсказкой.',
           },
         ],
       },
@@ -670,7 +670,7 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
       },
       {
         id: 'kontekst-polzovatelya',
-        h2: 'Разные ответы для каждого вошедшего клиента',
+        h2: 'Разные ответы для каждого авторизованного клиента',
         blocks: [
           {
             p: 'Если у вас на сайте есть личный кабинет (платформа курсов, портал для партнёров, онлайн-сервис), можно использовать одного ассистента с отдельными знаниями для каждого пользователя. Когда чат открывается с <code>context_id</code>, ассистент ищет только в контексте этого пользователя плюс в общих вопросах и ответах. Поиск в интернете от этого не зависит. Контексты создаются и обновляются через REST API: для каждого можно загружать, обновлять, перечитывать и удалять документы.',
@@ -742,7 +742,7 @@ export const CHATBOT_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
           {
             ul: [
               '<strong>21:40</strong>: пациентка спрашивает по-русски, делается ли имплант за один визит. Ассистент отвечает по странице услуги и просит имя и телефон для консультации. Контакт появляется в CRM вместе с разговором.',
-              '<strong>08:15</strong>: рабочий процесс, запущенный событием «данные собраны», уже создал задачу для ресепшена: «позвонить и записать на консультацию по имплантации».',
+              '<strong>08:15</strong>: сценарий, запущенный событием «данные собраны», уже создал задачу для ресепшена: «позвонить и записать на консультацию по имплантации».',
               '<strong>11:20</strong>: пациент пишет по-румынски, что со вчерашнего дня у него отёк. Срабатывает правило передачи, администратор получает чат в Сообщениях и предлагает время в тот же день.',
               '<strong>Пятница</strong>: в аналитике разговоры с низкой оценкой показывают, что многие спрашивают о парковке. Клиника добавляет точный ответ, и этот вопрос больше не доходит до ресепшена.',
             ],

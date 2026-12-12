@@ -208,14 +208,14 @@ const solution: Solution = {
       meta: {
         title: 'Chatbot AI pentru site: un agent AI în chat | Fineguide',
         description:
-          'Chatbot AI pentru site: un agent AI în widgetul de chat, în 24 de limbi, care răspunde din conținutul dumneavoastră, vorbește cu vocea, colectează lead-uri și predă chatul echipei.',
+          'Chatbot AI pentru site: un agent AI în 24 de limbi care răspunde din conținutul dumneavoastră, vorbește cu vocea, colectează lead-uri și predă chatul echipei.',
       },
       hero: {
         eyebrow: 'Chatbot AI pentru site',
         title: 'Chatbot AI pentru site:',
         titleAccent: ' un agent AI care vă cunoaște afacerea.',
         subtitle:
-          'Un AI chatbot pentru site care lucrează singur: lipiți două rânduri de cod, iar agentul AI răspunde vizitatorilor din paginile, documentele și întrebările dumneavoastră frecvente, în scris sau cu vocea, le preia datele și predă chatul echipei când e nevoie de un om.',
+          'Un chatbot AI pentru site care lucrează singur: lipiți două rânduri de cod, iar agentul AI răspunde vizitatorilor din paginile, documentele și întrebările dumneavoastră frecvente, în scris sau cu vocea, le preia datele și predă chatul echipei când e nevoie de un om.',
       },
       definition: {
         heading: 'Ce este un chatbot AI pentru site?',
@@ -371,21 +371,21 @@ const solution: Solution = {
       },
       closing: {
         heading: 'Puneți asistentul pe site chiar azi.',
-        body: 'Învățați-l paginile și documentele dumneavoastră, alegeți-i aspectul, lipiți două rânduri de cod și lăsați-l să răspundă, în timp ce echipa se ocupă de ce are nevoie de un om.',
+        body: 'Dați-i paginile și documentele dumneavoastră, alegeți-i aspectul, lipiți două rânduri de cod și lăsați-l să răspundă, în timp ce echipa se ocupă de ce are nevoie de un om.',
       },
     },
     ru: {
       meta: {
-        title: 'ИИ чат-бот для сайта: AI-агент и онлайн-консультант | Fineguide',
+        title: 'ИИ-чат-бот для сайта и онлайн-консультант | Fineguide',
         description:
           'ИИ чат-бот для сайта: онлайн-консультант с ИИ и виджетом на 24 языках отвечает по вашим материалам, говорит голосом, собирает лиды и передаёт чат команде.',
       },
       hero: {
         eyebrow: 'ИИ чат-бот для сайта',
         title: 'ИИ чат-бот для сайта:',
-        titleAccent: ' AI-агент, который знает ваш бизнес.',
+        titleAccent: ' ИИ-агент, который знает ваш бизнес.',
         subtitle:
-          'AI чат-бот для сайта, который работает сам: вставьте две строки кода, и ИИ-агент будет отвечать посетителям по вашим страницам, документам и FAQ, текстом или голосом, собирать их контакты и передавать чат команде, когда нужен человек.',
+          'ИИ-чат-бот для сайта, который работает сам: вставьте две строки кода, и ИИ-агент будет отвечать посетителям по вашим страницам, документам и FAQ, текстом или голосом, собирать их контакты и передавать чат команде, когда нужен человек.',
       },
       definition: {
         heading: 'Что такое ИИ чат-бот для сайта?',
@@ -438,10 +438,10 @@ const solution: Solution = {
         body: 'Для базовой настройки программист не нужен: код одинаковый для любого конструктора сайтов, где можно добавить скрипт.',
         items: [
           'Создайте ассистента и дайте ему сайт, документы и FAQ.',
-          'В разделе Appearance выберите стиль чата, цвет бренда, язык и кнопку чата и проверьте их в предпросмотре.',
-          'В разделе Publish скопируйте две строки кода и вставьте их перед закрывающим тегом body на сайте.',
+          'В разделе «Внешний вид» выберите стиль чата, цвет бренда, язык и кнопку чата и проверьте их в предпросмотре.',
+          'В разделе «Публикация» скопируйте две строки кода и вставьте их перед закрывающим тегом body на сайте.',
           'Выберите подсказки-вопросы, поля для лидов и момент, когда диалог переходит к команде.',
-          'Следите за диалогами в «Сообщениях» и смотрите в Analytics, как часто открывают чат и о чём спрашивают.',
+          'Следите за диалогами в «Сообщениях» и смотрите в «Аналитике», как часто открывают чат и о чём спрашивают.',
         ],
       },
       facts: {
@@ -497,7 +497,7 @@ const solution: Solution = {
           {
             path: '/compare/intercom',
             label: 'Fineguide и Intercom',
-            desc: 'ИИ-чат, каналы и передача оператору, бок о бок.',
+            desc: 'Сравнение ИИ-чата, каналов и передачи оператору.',
           },
           {
             path: '/compare/tidio',

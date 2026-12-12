@@ -57,11 +57,11 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'CRM cu AI: întrebări frecvente',
       definitionHeading: 'Ce este un CRM cu AI?',
       definition:
-        'Un CRM cu AI este un program de gestionare a relațiilor cu clienții în care asistenții AI preiau o parte din muncă: vorbesc cu clienții, îi recunosc și țin fișa la zi. CRM-ul cu AI de la Fineguide păstrează contactele, companiile, dealurile și sarcinile pe o singură fișă de client, comună cu asistenții din chatul de pe site, WhatsApp, Telegram, Instagram, Messenger, email și apeluri telefonice. Pe planurile plătite, asistenții scriu direct în dealurile din CRM datele pe care le colectează, iar lucrul în CRM nu consumă credite.',
+        'Un CRM cu AI este un program de gestionare a relațiilor cu clienții în care asistenții AI preiau o parte din muncă: vorbesc cu clienții, îi recunosc și țin fișa la zi. CRM-ul cu AI de la Fineguide păstrează contactele, companiile, oportunitățile și sarcinile pe o singură fișă de client, comună cu asistenții din chatul de pe site, WhatsApp, Telegram, Instagram, Messenger, email și apeluri telefonice. Pe planurile plătite, asistenții scriu direct în oportunitățile din CRM datele pe care le colectează, iar lucrul în CRM nu consumă credite.',
       items: [
         {
           q: 'Există un CRM gratuit pentru firme mici?',
-          a: 'Da. Planul gratuit Fineguide include CRM-ul pentru dumneavoastră și încă un coleg, fără card, iar lucrul cu contacte, dealuri și sarcini nu consumă credite. Planurile plătite adaugă locuri în echipă, credite lunare, colectarea lead-urilor de către AI și fluxuri de lucru.',
+          a: 'Da. Planul gratuit Fineguide include CRM-ul pentru dumneavoastră și încă un coleg, fără card, iar lucrul cu contacte, oportunități și sarcini nu consumă credite. Planurile plătite adaugă locuri în echipă, credite lunare, colectarea lead-urilor de către AI și fluxuri de lucru.',
         },
         {
           q: 'Se poate lega CRM-ul de WhatsApp și Telegram?',
@@ -69,7 +69,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Cum funcționează gestionarea lead-urilor și pipeline-ul de vânzări?',
-          a: 'Dealurile stau pe o tablă sau într-un tabel, pe etape, fiecare cu valoare, monedă, probabilitate, dată estimată de închidere și responsabil. Prognoza ponderează fiecare deal deschis după etapa lui, la închidere se cere motivul câștigului sau al pierderii, iar un deal care stă prea mult într-o etapă este semnalat pe tablă.',
+          a: 'Oportunitățile stau pe un panou sau într-un tabel, pe etape, fiecare cu valoare, monedă, probabilitate, dată estimată de închidere și responsabil. Prognoza ponderează fiecare oportunitate deschisă după etapa ei, la închidere se cere motivul câștigului sau al pierderii, iar o oportunitate care stă prea mult într-o etapă este semnalată pe panou.',
         },
         {
           q: 'Cum import contactele din Excel în CRM?',
@@ -81,7 +81,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Are CRM-ul Fineguide un API?',
-          a: 'Da. Un API REST cu cheile dumneavoastră acoperă contacte, companii, dealuri, sarcini, etichete, comentarii și câmpuri personalizate, iar ID-urile externe permit ca sincronizarea din magazinul sau ERP-ul dumneavoastră să ruleze din nou fără dubluri. Aplicațiile AI care suportă MCP se pot conecta și ele la spațiul dvs. prin serverul MCP Fineguide.',
+          a: 'Da. Un API REST cu cheile dumneavoastră acoperă contacte, companii, oportunități, sarcini, etichete, comentarii și câmpuri personalizate, iar ID-urile externe permit ca sincronizarea din magazinul sau ERP-ul dumneavoastră să ruleze din nou fără dubluri. Aplicațiile AI care suportă MCP se pot conecta și ele la spațiul dvs. prin serverul MCP Fineguide.',
         },
         {
           q: 'Pot folosi CRM-ul în română și în rusă?',
