@@ -501,7 +501,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Cum automatizez revenirile după o vânzare sau un chat?',
-          a: 'Porniți de la un șablon, de exemplu „Deal won”, „After a chat is resolved” sau „Follow up a new contact”, citiți notițele de pe canvas, schimbați responsabilul sau textul și îl activați. Fiecare șablon devine ciorna dumneavoastră, oprită până o porniți.',
+          a: 'Porniți de la un șablon, de exemplu „Deal won” („Oportunitate câștigată”), „After a chat is resolved” („După rezolvarea unui chat”) sau „Follow up a new contact” („Revenire la un contact nou”), citiți notițele de pe canvas, schimbați responsabilul sau textul și îl activați. Fiecare șablon devine ciorna dumneavoastră, oprită până o porniți.',
         },
         {
           q: 'Poate asistentul AI să apeleze API-ul meu?',
@@ -533,7 +533,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Как автоматизировать работу с клиентом после сделки или чата?',
-          a: 'Начните с шаблона, например «Deal won», «After a chat is resolved» или «Follow up a new contact», прочитайте заметки на холсте, поменяйте ответственного или текст и включите. Каждый шаблон становится вашим черновиком и выключен, пока вы его не запустите.',
+          a: 'Начните с шаблона, например «Deal won» («Сделка выиграна»), «After a chat is resolved» («После завершения чата») или «Follow up a new contact» («Связаться с новым контактом»), прочитайте заметки на холсте, поменяйте ответственного или текст и включите. Каждый шаблон становится вашим черновиком и выключен, пока вы его не запустите.',
         },
         {
           q: 'Может ли ИИ-ассистент обращаться к моему API?',
