@@ -1,0 +1,173 @@
+/**
+ * What each app screenshot shows, in the page's language: the alt text and caption of the "In the app" gallery on the
+ * programmatic pages. Without an entry a screenshot is named after its file ("Crm deal board"), which reads as English
+ * on a Romanian or Russian page, so every screenshot a Romanian or Russian record names needs one (the build stops
+ * otherwise). Labels the app itself shows in English (Human Handoff, Actions, the stage names of the demo pipeline)
+ * stay as the app shows them.
+ */
+import { humanize } from './config.mjs';
+import type { PseoLang } from './site';
+
+type Caption = Record<PseoLang, string>;
+
+const CAPTIONS: Record<string, Caption> = {
+  'assistant-action-edit': {
+    en: 'An assistant action being edited: what it does, the request with its address and headers, and the test',
+    ro: 'Editarea unei acțiuni a asistentului: ce face, cererea cu adresa și antetele ei și testul',
+    ru: 'Редактирование действия ассистента: что оно делает, запрос с адресом и заголовками и проверка',
+  },
+  'assistant-actions': {
+    en: 'An assistant’s Actions page: four actions, three switched on, with the Test, Connect n8n and From a cURL command buttons',
+    ro: 'Pagina Actions a unui asistent: patru acțiuni, trei pornite, cu butoanele Test, Connect n8n și From a cURL command',
+    ru: 'Страница Actions ассистента: четыре действия, три включены, кнопки Test, Connect n8n и From a cURL command',
+  },
+  'assistant-analytics': {
+    en: 'An assistant’s Analytics page: average score by month, sessions analysed, satisfaction and sentiment',
+    ro: 'Pagina Analytics a unui asistent: scorul mediu pe luni, sesiunile analizate, satisfacția și sentimentul',
+    ru: 'Страница Analytics ассистента: средняя оценка по месяцам, проанализированные сессии, удовлетворённость и тональность',
+  },
+  'assistant-connect-apps': {
+    en: 'An assistant’s Connect Apps page with Slack, WhatsApp, Telegram, Facebook, Instagram, amoCRM and Kommo',
+    ro: 'Pagina Conectează aplicații a unui asistent Fineguide, cu Slack, WhatsApp, Telegram, Facebook, Instagram, amoCRM și Kommo',
+    ru: 'Страница подключения приложений ассистента Fineguide: Slack, WhatsApp, Telegram, Facebook, Instagram, amoCRM и Kommo',
+  },
+  'assistant-connect-facebook': {
+    en: 'Facebook connected to an assistant: the connected page and the switches for Messenger conversations and comments',
+    ro: 'Facebook conectat la un asistent: pagina conectată și comutatoarele pentru conversațiile din Messenger și comentarii',
+    ru: 'Facebook, подключённый к ассистенту: подключённая страница и переключатели для разговоров в Messenger и комментариев',
+  },
+  'assistant-connect-instagram': {
+    en: 'Instagram connected to an assistant: the connected account and the switches for direct messages and comments',
+    ro: 'Instagram conectat la un asistent: contul conectat și comutatoarele pentru mesajele directe și comentarii',
+    ru: 'Instagram, подключённый к ассистенту: подключённый аккаунт и переключатели для личных сообщений и комментариев',
+  },
+  'assistant-human-handoff': {
+    en: 'The Human Handoff page: when the assistant hands a conversation over, the message for the visitor and when the assistant answers again',
+    ro: 'Pagina Human Handoff: când predă asistentul conversația, mesajul pentru vizitator și când răspunde din nou asistentul',
+    ru: 'Страница Human Handoff: когда ассистент передаёт разговор, сообщение для посетителя и когда ассистент отвечает снова',
+  },
+  'campaign-contacts': {
+    en: 'A survey call campaign in progress: its contacts with phone, call status, retries and outcome',
+    ro: 'O campanie de apeluri de sondaj în desfășurare: contactele ei, cu telefon, starea apelului, reîncercări și rezultat',
+    ru: 'Кампания обзвона с опросом в процессе: её контакты с телефоном, статусом звонка, повторами и итогом',
+  },
+  'campaign-report-full': {
+    en: 'A completed survey campaign: its steps, schedule, call outcome chart, questions and calling rules',
+    ro: 'Pagina unei campanii de sondaj finalizate în Fineguide: pașii campaniei, programul, graficul rezultatelor, întrebările și regulile de apelare',
+    ru: 'Страница завершённой кампании-опроса в Fineguide: шаги кампании, расписание, график итогов звонков, вопросы и правила обзвона',
+  },
+  'campaign-survey-answers': {
+    en: 'A phone survey report: a rating-scale question with its average and a yes / no question with its percentage',
+    ro: 'Raportul unui sondaj telefonic în Fineguide: o întrebare cu scală de notare și media ei și o întrebare da / nu cu procentul',
+    ru: 'Отчёт телефонного опроса в Fineguide: вопрос со шкалой оценки и средним баллом и вопрос «да / нет» с процентом',
+  },
+  'crm-contacts-list': {
+    en: 'The CRM contact list with name, email, phones, company, tags, deals and tasks',
+    ro: 'Lista de contacte din Fineguide cu nume, email, telefoane, companie, etichete, oportunități și sarcini',
+    ru: 'Список контактов в Fineguide с именем, почтой, телефонами, компанией, тегами, сделками и задачами',
+  },
+  'crm-dashboard': {
+    en: 'The CRM dashboard with won revenue, open pipeline, weighted forecast, win rate and loss reasons',
+    ro: 'Tabloul de bord CRM din Fineguide cu venit câștigat, pâlnie deschisă, prognoză ponderată, rată de câștig și motivele pierderilor',
+    ru: 'Панель управления CRM в Fineguide с выручкой, открытой воронкой, взвешенным прогнозом и причинами проигрыша',
+  },
+  'crm-deal-board': {
+    en: 'The deal board with the stages New, Qualified, Proposal, Negotiation and Won and the deal cards',
+    ro: 'Tabla de oportunități din Fineguide, cu etapele New, Qualified, Proposal, Negotiation și Won și cardurile oportunităților',
+    ru: 'Доска сделок в Fineguide с этапами New, Qualified, Proposal, Negotiation и Won и карточками сделок',
+  },
+  'crm-deal-page': {
+    en: 'A deal’s page with the stage bar, next step, value, probability and the timeline, tasks, emails and chats tabs',
+    ro: 'Pagina unei oportunități în Fineguide, cu bara de etape, pasul următor, valoarea, probabilitatea și filele Cronologie, Sarcini, Emailuri și Chaturi',
+    ru: 'Страница сделки в Fineguide со шкалой этапов, следующим шагом, суммой, вероятностью и вкладками истории',
+  },
+  'crm-tasks-board': {
+    en: 'The CRM task board with To do, In progress and Done columns, and a priority and due date on each card',
+    ro: 'Tabla de sarcini din CRM-ul Fineguide, cu coloanele De făcut, În lucru și Gata, cu prioritate și termen pe fiecare card',
+    ru: 'Доска задач в CRM Fineguide с колонками «К выполнению», «В работе» и «Готово», приоритетом и сроком на каждой карточке',
+  },
+  'get-started': {
+    en: 'The Get started screen: the field for your website address and the Create my assistant button',
+    ro: 'Ecranul Get started: câmpul pentru adresa site-ului și butonul Create my assistant',
+    ru: 'Экран Get started: поле для адреса сайта и кнопка Create my assistant',
+  },
+  'learning-context-documents': {
+    en: 'An assistant’s learning context, Documents tab, with six files ready to use',
+    ro: 'Pagina Context de învățare a unui asistent Fineguide, fila Documente, cu șase fișiere gata de folosit',
+    ru: 'Страница контекста обучения ассистента Fineguide, вкладка «Документы» с шестью готовыми файлами',
+  },
+  'learning-context-faq': {
+    en: 'The Questions and answers tab of a learning context: five exact answers, each with an edit button',
+    ro: 'Fila Questions and answers: cinci răspunsuri exacte, fiecare cu buton de editare',
+    ru: 'Вкладка Questions and answers: пять точных ответов с кнопками редактирования',
+  },
+  'messages-handover-instagram': {
+    en: 'Messages: an Instagram conversation handed over to a colleague, and a Facebook chat waiting in the list',
+    ro: 'Mesaje: o conversație de pe Instagram predată unei colege și un chat de pe Facebook în așteptare',
+    ru: 'Сообщения: разговор из Instagram передан сотруднице, а чат из Facebook ждёт в списке',
+  },
+  'messages-handover-website': {
+    en: 'A website chat the assistant handed over to a colleague, with her replies and an internal note',
+    ro: 'Un chat de pe site predat de asistent unei colege, cu mesajele ei și o notă internă',
+    ru: 'Чат с сайта, переданный ассистентом сотруднице, с её ответами и внутренней заметкой',
+  },
+  'number-routing': {
+    en: 'The Number Routing page: four numbers, three routed to assistants and one not routed',
+    ro: 'Pagina Rutarea numerelor din Fineguide: patru numere, trei rutate către asistenți și unul nerutat',
+    ru: 'Страница маршрутизации номеров в Fineguide: четыре номера, три закреплены за ассистентами, один без маршрута',
+  },
+  'voiceqa-call-evaluation': {
+    en: 'A call’s evaluation in Voice QA: quality score, whether it was booked and why not, sentiment, satisfaction and the recording',
+    ro: 'Evaluarea unui apel în Voice QA: scorul de calitate, dacă s-a făcut rezervarea și de ce nu, sentimentul, satisfacția și înregistrarea',
+    ru: 'Оценка звонка в Voice QA: балл качества, состоялась ли запись и почему нет, тональность, удовлетворённость и запись разговора',
+  },
+  'voiceqa-calls-list-full': {
+    en: 'The Voice QA call list with every filter and column: department, staff member, time, status, sentiment, type and tag',
+    ro: 'Lista de apeluri din Voice QA, cu toate filtrele și coloanele: departament, angajat, perioadă, stare, sentiment, tip și etichetă',
+    ru: 'Список звонков в Voice QA со всеми фильтрами и колонками: отдел, сотрудник, период, статус, тональность, тип и тег',
+  },
+  'voiceqa-dashboard': {
+    en: 'The Voice QA overview: average performance, evaluations, scores by category and the rules that need attention',
+    ro: 'Prezentarea generală Voice QA: performanța medie, evaluările, scorurile pe categorii și regulile care cer atenție',
+    ru: 'Обзор Voice QA: средняя оценка, число проверок, баллы по категориям и правила, которым нужно внимание',
+  },
+  'voiceqa-not-booked': {
+    en: 'The Voice QA report on calls that did not end in a booking: the reasons, such as price, and the calls behind them',
+    ro: 'Raportul Voice QA despre apelurile care nu s-au încheiat cu o rezervare: motivele, de exemplu prețul, și apelurile respective',
+    ru: 'Отчёт Voice QA о звонках, которые не закончились записью: причины, например цена, и сами звонки',
+  },
+  'voiceqa-reports-coaching': {
+    en: 'Voice QA reports for one department: calls scored, average score, bookings and each staff member’s score per rule',
+    ro: 'Rapoartele Voice QA pentru un departament: apeluri evaluate, scorul mediu, rezervările și scorul fiecărui angajat pe fiecare regulă',
+    ru: 'Отчёты Voice QA по отделу: оценённые звонки, средний балл, записи и балл каждого сотрудника по каждому правилу',
+  },
+  'voiceqa-staff-list': {
+    en: 'The Voice QA staff list grouped by department, with each person’s calls, score and trend over eight weeks',
+    ro: 'Lista angajaților din Voice QA, grupată pe departamente, cu apelurile, scorul și evoluția din ultimele opt săptămâni ale fiecăruia',
+    ru: 'Список сотрудников в Voice QA по отделам: звонки, балл и динамика каждого за восемь недель',
+  },
+  'workflow-builder-canvas': {
+    en: 'A workflow in the builder: the trigger, a step that sorts the chat, and the tasks and tags that follow each answer',
+    ro: 'Un flux de lucru în editor: declanșatorul, pasul care sortează conversația și sarcinile și etichetele care urmează fiecărui răspuns',
+    ru: 'Сценарий в конструкторе: триггер, шаг, который сортирует чат, и задачи и теги для каждого варианта',
+  },
+  'workflow-step-settings': {
+    en: 'A workflow step’s settings: the data it receives, the task it creates and the result it passes on',
+    ro: 'Setările unui pas din fluxul de lucru: datele pe care le primește, sarcina pe care o creează și rezultatul pe care îl transmite',
+    ru: 'Настройки шага сценария: какие данные он получает, какую задачу создаёт и какой результат передаёт дальше',
+  },
+  'workflows-list': {
+    en: 'The list of your workflows with each one’s trigger, status and last run',
+    ro: 'Lista fluxurilor de lucru, cu declanșatorul, starea și ultima rulare a fiecăruia',
+    ru: 'Список ваших сценариев с триггером, статусом и последним запуском каждого',
+  },
+};
+
+/** The alt text of a screenshot ('crm-deal-board.png') on a page in `lang`. */
+export function screenCaption(file: string, lang: PseoLang): string {
+  const name = file.replace(/\.[a-z]+$/, '');
+  const c = CAPTIONS[name];
+  if (c) return c[lang];
+  if (lang === 'en') return humanize(name);
+  throw new Error(`screenCaption: no ${lang} caption for the screenshot "${file}" (add it to src/pseo/screens.ts)`);
+}

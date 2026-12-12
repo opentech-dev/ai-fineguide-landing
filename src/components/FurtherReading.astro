@@ -36,7 +36,25 @@ const vs = compares.map((slug) => {
   return { href: comparePath(lang, slug), label: `Fineguide vs ${pick(p.label, lang)}` };
 });
 const all = await blogPosts();
-const reading = posts.map((p) => all.find((x) => x.path === p)).filter((x) => x !== undefined);
+// A post's Russian or Romanian twin: the same subject, written in that language (the blog keeps no link between them).
+const POST_TWINS: Record<string, Partial<Record<'ro' | 'ru', string>>> = {
+  'call-center-qa-checklist': { ru: 'chek-list-otsenki-zvonkov' },
+  'kommo-integration-guide': { ru: 'rukovodstvo-po-integratsii-s-amocrm' },
+  'zendesk-freshdesk-alternative-ai-help-desk': { ru: 'analog-zendesk-ai-helpdesk' },
+  'ai-alternative-to-intercom-crisp-jivochat': { ru: 'analog-jivosite-ai' },
+};
+// On a Romanian or Russian page a post is listed by its twin in that language when there is one; a post that exists
+// only in English keeps its English title, marked (EN), so the reader knows the link changes language.
+const reading = posts
+  .map((p) => all.find((x) => x.path === p))
+  .filter((x) => x !== undefined)
+  .map((post) => {
+    if (lang === 'en' || post.lang === lang) return { path: post.path, title: post.title, english: false };
+    const slug = POST_TWINS[post.slug]?.[lang];
+    const twin = slug ? all.find((x) => x.slug === slug && x.lang === lang) : undefined;
+    return twin ? { path: twin.path, title: twin.title, english: false } : { path: post.path, title: post.title, english: true };
+  })
+  .filter((r, i, list) => list.findIndex((x) => x.path === r.path) === i);
 const LABEL = label ?? { en: 'Further reading', ro: 'De citit mai departe', ru: 'Читать дальше' }[lang];
 // The programmatic pages (src/data/pseo) that name this page among their related links: its integration, industry,
 // alternatives and template pages, on the English page (they are in English only; data-english-only keeps them off the
@@ -74,7 +92,11 @@ const show = guides.length > 0 || vs.length > 0 || reading.length > 0 || back.le
         ))}
         {reading.map((r) => (
           <li class="border-t border-[var(--color-border)] py-4">
-            <a href={r.path} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{r.title}</a>
+            {r.english ? (
+              <a href={r.path} hreflang="en" class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors"><span lang="en">{r.title}</span> (EN)</a>
+            ) : (
+              <a href={r.path} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{r.title}</a>
+            )}
           </li>
         ))}
         {[...back, ...howTo].map((r) => lang === 'en' ? (

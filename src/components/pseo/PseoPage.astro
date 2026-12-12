@@ -17,6 +17,7 @@ import { useTranslations } from '../../i18n/utils';
 import { LABELS as CL } from '../compare/labels';
 import { SETS, SITE, groupOf, listName, longDate as longDateEn, md, pageLabel, parts, setCopy, twins, ui, type PseoLang, type PseoRecord } from '../../pseo/site';
 import { SCREENS_DIR, SCREENS_URL, humanize } from '../../pseo/config.mjs';
+import { screenCaption } from '../../pseo/screens';
 import { stepsAfterSection, templateMarkdown } from '../../pseo/markdown';
 import { factsOf } from '../../changes/data';
 
@@ -59,7 +60,7 @@ function size(file: string): { width?: number; height?: number } {
 }
 const steps = (r.steps ?? []).map((s) => ({ ...s, src: s.screen ? `${SCREENS_URL}/${screenFile(s.screen)}` : undefined, ...(s.screen ? size(screenFile(s.screen)) : {}) }));
 const stepScreens = new Set(steps.map((s) => s.src).filter(Boolean));
-const gallery = (r.screens ?? []).map((s) => ({ src: `${SCREENS_URL}/${screenFile(s)}`, ...size(screenFile(s)), alt: humanize(screenFile(s).replace(/\.[a-z]+$/, '')) })).filter((g) => !stepScreens.has(g.src));
+const gallery = (r.screens ?? []).map((s) => ({ src: `${SCREENS_URL}/${screenFile(s)}`, ...size(screenFile(s)), alt: screenCaption(screenFile(s), lang) })).filter((g) => !stepScreens.has(g.src));
 
 const sections = await Promise.all(r.sections.map(async (s, i) => ({ h2: s.h2, id: `s-${i + 1}`, html: await md(s.md) })));
 // The steps come after the sections, except on a how-to guide: there they follow "what you need before you start"
