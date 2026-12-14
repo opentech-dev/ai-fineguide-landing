@@ -46,10 +46,20 @@ const CAPTIONS: Record<string, Caption> = {
     ro: 'Pagina Human Handoff: când predă asistentul conversația, mesajul pentru vizitator și când răspunde din nou asistentul',
     ru: 'Страница Human Handoff: когда ассистент передаёт разговор, сообщение для посетителя и когда ассистент отвечает снова',
   },
+  'assistant-persona': {
+    en: 'An assistant’s Persona page: its picture, name and company, role and welcome message, manner of speaking and custom instructions',
+    ro: 'Pagina Persona a unui asistent: imaginea, numele și compania, rolul și mesajul de bun venit, felul de a vorbi și instrucțiunile proprii',
+    ru: 'Страница Persona ассистента: аватар, имя и компания, роль и приветствие, манера речи и собственные инструкции',
+  },
   'campaign-contacts': {
     en: 'A survey call campaign in progress: its contacts with phone, call status, retries and outcome',
     ro: 'O campanie de apeluri de sondaj în desfășurare: contactele ei, cu telefon, starea apelului, reîncercări și rezultat',
     ru: 'Кампания обзвона с опросом в процессе: её контакты с телефоном, статусом звонка, повторами и итогом',
+  },
+  'campaign-outcome-chart': {
+    en: 'A campaign’s outcome breakdown: how many calls were completed, not answered, busy, rejected, not interested, failed or skipped',
+    ro: 'Rezultatele unei campanii pe categorii: câte apeluri au fost finalizate, fără răspuns, ocupate, respinse, fără interes, eșuate sau omise',
+    ru: 'Итоги кампании по исходам: сколько звонков завершено, без ответа, занято, отклонено, без интереса, с ошибкой или пропущено',
   },
   'campaign-report-full': {
     en: 'A completed survey campaign: its steps, schedule, call outcome chart, questions and calling rules',
@@ -166,6 +176,11 @@ const CAPTIONS: Record<string, Caption> = {
     ro: 'Lista angajaților din Voice QA, grupată pe departamente, cu apelurile, scorul și evoluția din ultimele opt săptămâni ale fiecăruia',
     ru: 'Список сотрудников в Voice QA по отделам: звонки, балл и динамика каждого за восемь недель',
   },
+  'voiceqa-upload': {
+    en: 'Uploading call recordings for evaluation: the staff member and client filled in from each file name, with tags and the recording date set for all files at once',
+    ro: 'Încărcarea înregistrărilor de apeluri pentru evaluare: operatorul și clientul se completează din numele fiecărui fișier, iar etichetele și data înregistrării se setează pentru toate fișierele odată',
+    ru: 'Загрузка записей звонков на оценку: сотрудник и клиент подставляются из имени файла, а теги и дату записи можно задать сразу для всех файлов',
+  },
   'workflow-ai-extract-step': {
     en: 'The AI Extract step of a workflow: the values to find in the text, each with its name, type and what to look for',
     ro: 'Pasul AI Extract dintr-un flux de lucru: valorile de găsit în text, fiecare cu numele, tipul și ce trebuie căutat',
@@ -180,6 +195,11 @@ const CAPTIONS: Record<string, Caption> = {
     en: 'A workflow step’s settings: the data it receives, the task it creates and the result it passes on',
     ro: 'Setările unui pas din fluxul de lucru: datele pe care le primește, sarcina pe care o creează și rezultatul pe care îl transmite',
     ru: 'Настройки шага сценария: какие данные он получает, какую задачу создаёт и какой результат передаёт дальше',
+  },
+  'workflow-templates': {
+    en: 'Workflow templates: ready-made automations, for example a follow-up task for deals stuck in a stage, coaching after a low-scoring call and the steps after a deal is won',
+    ro: 'Șabloanele de fluxuri de lucru: automatizări gata făcute, de exemplu o sarcină de revenire pentru oportunitățile blocate într-o etapă, coaching după un apel cu scor mic și pașii după o vânzare câștigată',
+    ru: 'Шаблоны сценариев: готовые автоматизации, например задача по сделкам, застрявшим на этапе, разбор звонка с низкой оценкой и шаги после выигранной сделки',
   },
   'workflows-list': {
     en: 'The list of your workflows with each one’s trigger, status and last run',

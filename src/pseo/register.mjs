@@ -44,7 +44,7 @@ const RO_PRONOUN = re('‹(tu|te|îți|iți|tău|tai|tăi|ta|tale|ție|ţie|îţ
 const RO_VERB = re('‹(poți|poţi|ești|eşti|vrei|știi|ştii|vezi|ai (nevoie|deja|putea|vrea|avea|fi|primit|creat|conectat|ales|configurat|un|o|mai|acces|timp|clienți|echipă)|(dacă|când|nu|tu|deja|încă|cât|unde) ai|ai \\p{L}+(at|ut|it|ât|ăsit|şit|șit))›|‹\\p{L}{3,}(ezi|ești|eşti|ăști|ăşti)›');
 const RO_VERB_OK = new Set([
   // Nouns, nationalities, adjectives and place names in -ezi / -ești, not verbs.
-  'dovezi', 'livezi', 'povești', 'fălești', 'hâncești', 'hîncești', 'florești', 'durlești', 'cărpinești', 'ciorești', 'pitești', 'ploiești', 'mărășești',
+  'dovezi', 'livezi', 'povești', 'fălești', 'hâncești', 'hîncești', 'telenești', 'florești', 'durlești', 'cărpinești', 'ciorești', 'pitești', 'ploiești', 'mărășești',
   'chinezi', 'francezi', 'englezi', 'japonezi', 'olandezi', 'polonezi', 'portughezi', 'danezi', 'finlandezi', 'irlandezi', 'libanezi', 'vietnamezi', 'taiwanezi', 'senegalezi', 'milanezi',
   'românești', 'moldovenești', 'firești', 'omenești', 'lumești', 'sufletești', 'pământești', 'bisericești', 'orășești', 'bărbătești', 'femeiești', 'englezești', 'nemțești', 'rusești', 'franțuzești', 'turcești', 'grecești', 'țărănești', 'domnești', 'studențești', 'copilărești', 'muncitorești', 'negustorești', 'frățești', 'părintești', 'prietenești', 'ungurești', 'boierești', 'ostășești', 'împărătești', 'meșteșugărești', 'gospodărești', 'cărturărești', 'oamenești', 'tinerești', 'bucureștii', 'bucurești',
 ]);
