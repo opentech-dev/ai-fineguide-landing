@@ -101,6 +101,16 @@ const CAPTIONS: Record<string, Caption> = {
     ro: 'Fila Questions and answers: cinci răspunsuri exacte, fiecare cu buton de editare',
     ru: 'Вкладка Questions and answers: пять точных ответов с кнопками редактирования',
   },
+  'learning-context-websites': {
+    en: 'The Websites tab of a learning context: the sites the assistant reads, how many pages each has and when it was last read',
+    ro: 'Fila Websites din contextul de învățare: site-urile citite de asistent, câte pagini are fiecare și când au fost citite ultima dată',
+    ru: 'Вкладка Websites в контексте обучения: сайты, которые читает ассистент, число страниц и время последнего чтения',
+  },
+  'shared-inbox': {
+    en: 'The team inbox: conversations grouped by department (Support, Sales, Billing) with their status, waiting time and an internal note that mentions a colleague',
+    ro: 'Inboxul echipei: conversațiile grupate pe departamente (Support, Sales, Billing), cu starea, timpul de așteptare și o notă internă care menționează o colegă',
+    ru: 'Общий ящик команды: обращения по отделам (Support, Sales, Billing) со статусом, временем ожидания и внутренней заметкой с упоминанием коллеги',
+  },
   'messages-handover-instagram': {
     en: 'Messages: an Instagram conversation handed over to a colleague, and a Facebook chat waiting in the list',
     ro: 'Mesaje: o conversație de pe Instagram predată unei colege și un chat de pe Facebook în așteptare',
@@ -121,6 +131,11 @@ const CAPTIONS: Record<string, Caption> = {
     ro: 'Evaluarea unui apel în Voice QA: scorul de calitate, dacă s-a făcut rezervarea și de ce nu, sentimentul, satisfacția și înregistrarea',
     ru: 'Оценка звонка в Voice QA: балл качества, состоялась ли запись и почему нет, тональность, удовлетворённость и запись разговора',
   },
+  'voiceqa-calls-list': {
+    en: 'The Voice QA call list: staff member, client, tags, the recording, score, sentiment and status of each call',
+    ro: 'Lista de apeluri din Voice QA: angajatul, clientul, etichetele, înregistrarea, scorul, sentimentul și starea fiecărui apel',
+    ru: 'Список звонков в Voice QA: сотрудник, клиент, теги, запись разговора, балл, тональность и статус каждого звонка',
+  },
   'voiceqa-calls-list-full': {
     en: 'The Voice QA call list with every filter and column: department, staff member, time, status, sentiment, type and tag',
     ro: 'Lista de apeluri din Voice QA, cu toate filtrele și coloanele: departament, angajat, perioadă, stare, sentiment, tip și etichetă',
@@ -136,6 +151,11 @@ const CAPTIONS: Record<string, Caption> = {
     ro: 'Raportul Voice QA despre apelurile care nu s-au încheiat cu o rezervare: motivele, de exemplu prețul, și apelurile respective',
     ru: 'Отчёт Voice QA о звонках, которые не закончились записью: причины, например цена, и сами звонки',
   },
+  'voiceqa-progress': {
+    en: 'The Voice QA progress report: average score, booking rate, calls under 60, satisfaction and average length over time',
+    ro: 'Raportul de progres din Voice QA: scorul mediu, procentul de programări, apelurile sub 60, satisfacția și durata medie, în timp',
+    ru: 'Отчёт о прогрессе в Voice QA: средний балл, доля записей, звонки ниже 60, удовлетворённость и средняя длительность во времени',
+  },
   'voiceqa-reports-coaching': {
     en: 'Voice QA reports for one department: calls scored, average score, bookings and each staff member’s score per rule',
     ro: 'Rapoartele Voice QA pentru un departament: apeluri evaluate, scorul mediu, rezervările și scorul fiecărui angajat pe fiecare regulă',
@@ -145,6 +165,11 @@ const CAPTIONS: Record<string, Caption> = {
     en: 'The Voice QA staff list grouped by department, with each person’s calls, score and trend over eight weeks',
     ro: 'Lista angajaților din Voice QA, grupată pe departamente, cu apelurile, scorul și evoluția din ultimele opt săptămâni ale fiecăruia',
     ru: 'Список сотрудников в Voice QA по отделам: звонки, балл и динамика каждого за восемь недель',
+  },
+  'workflow-ai-extract-step': {
+    en: 'The AI Extract step of a workflow: the values to find in the text, each with its name, type and what to look for',
+    ro: 'Pasul AI Extract dintr-un flux de lucru: valorile de găsit în text, fiecare cu numele, tipul și ce trebuie căutat',
+    ru: 'Шаг AI Extract в сценарии: какие значения найти в тексте, у каждого имя, тип и что искать',
   },
   'workflow-builder-canvas': {
     en: 'A workflow in the builder: the trigger, a step that sorts the chat, and the tasks and tags that follow each answer',
