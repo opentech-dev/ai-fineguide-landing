@@ -1,0 +1,139 @@
+{
+  "set": "integrations",
+  "slug": "n8n",
+  "lang": "ru",
+  "title": "Интеграция n8n с ИИ чат-ботом: свой n8n или в облаке",
+  "description": "Запустите n8n на серверах Fineguide или подключите свой экземпляр, и любой сценарий n8n, начинающийся с вебхука, станет действием вашего ИИ-ассистента.",
+  "h1": "Fineguide и n8n: размещённый экземпляр или ваш собственный, связанный с ИИ-ассистентами",
+  "target_phrase": "интеграция n8n с чат ботом",
+  "answer": "Fineguide связывается с n8n двумя способами со страницы n8n в левом меню: можно запустить экземпляр n8n, который размещает и обслуживает Fineguide, или подключить уже работающий экземпляр по его адресу и ключу API n8n. После подключения любой сценарий n8n, который начинается с узла Webhook, превращается в действие ассистента и выполняется прямо во время разговора с клиентом.",
+  "takeaways": [
+    "На странице «Настройка n8n» два пути: размещение в Fineguide или «Подключить существующий экземпляр» по URL и токену API.",
+    "Размещённый экземпляр разворачивают за вас, с обновлениями и резервными копиями, а кнопка «Открыть n8n» сразу входит в редактор.",
+    "Ассистент → Действия → «Из n8n» показывает сценарии, начинающиеся с вебхука; выберите нужный, и он станет действием.",
+    "В обратную сторону n8n принимает вебхуки Fineguide и вызывает REST API Fineguide по ключу API."
+  ],
+  "sections": [
+    {
+      "h2": "Зачем связывать n8n и Fineguide?",
+      "md": "n8n — инструмент автоматизации с огромным каталогом узлов для других сервисов. В Fineguide есть свой визуальный конструктор сценариев для событий CRM, чата, почты и звонков, а n8n закрывает всё остальное: систему онлайн-записи клиники, таблицу, которую до сих пор ведёт филиал в Бельцах, внутреннюю программу, у которой есть только HTTP-адрес. Когда они связаны, ИИ-ассистент в Fineguide может дотянуться до всего, до чего дотягивается сценарий n8n, и Fineguide не нужно писать отдельный коннектор под каждую систему.\n\nНастраивает это обычно руководитель по операциям или агентство, которое делает автоматизацию для клиента, — человек, привыкший собирать сценарии из узлов и желающий, чтобы ассистент на сайте, в WhatsApp или Instagram что-то *делал*, а не только отвечал по базе знаний. Например, проверял свободное время у врача, бронировал столик в ресторане или принимал заявку на гарантийный ремонт."
+    },
+    {
+      "h2": "Способ 1: n8n, размещённый в Fineguide",
+      "md": "Откройте **n8n** в левом меню приложения. Страница называется **Настройка n8n**, на ней две карточки. На первой стоит метка **РАЗМЕЩЕНИЕ В FineGuide**: Fineguide разворачивает экземпляр n8n community edition, связанный с вашим аккаунтом, и берёт на себя развёртывание, обновления и резервные копии. Своего сервера держать не нужно.\n\nНажмите **Начать** — откроется **Развернуть новый экземпляр n8n**. В блоке **Учётные данные администратора** укажите **Эл. почта администратора** и **Пароль администратора** (не меньше 8 символов, с заглавной и строчной буквой и цифрой), примите Политику конфиденциальности и Условия n8n и нажмите **Настроить экземпляр n8n**. Статус сначала показывает **Развёртывание**, затем **Активен**, а карточка экземпляра — **URL экземпляра** и почту администратора.\n\nДальше кнопка **Открыть n8n** открывает редактор, в который вы уже вошли. Подключение через API к этому экземпляру Fineguide тоже создаёт сам, поэтому список **Из n8n** в ассистенте работает сразу."
+    },
+    {
+      "h2": "Способ 2: подключить свой экземпляр",
+      "md": "Если n8n у вас уже работает — в n8n Cloud или на собственном сервере, — выберите **Подключить существующий экземпляр**, затем **Подключить n8n**. Форма спрашивает две вещи:\n\n- **URL экземпляра** — полный адрес n8n, начинающийся с http:// или https://. Приложение напоминает, что экземпляр должен быть доступен из интернета, потому что Fineguide обращается к нему сам.\n- **Токен API** — создаётся в n8n. Документация n8n (прочитано 10 декабря 2026) указывает путь **Instance settings → n8n API → Create an API key**, с названием и сроком действия; скопируйте показанный ключ.\n\nНажмите **Подключить n8n**. Читая ваши сценарии, Fineguide передаёт токен в заголовке `X-N8N-API-KEY`, как требует n8n. На экране подключения видны **Подключение через API**, адрес, замаскированный токен и дата. Когда ключ истечёт или вы его смените, **Обновить токен** заменит его без переподключения, а **Обновить** перечитает состояние связи."
+    },
+    {
+      "h2": "Как сценарий n8n превращается в действие ассистента?",
+      "md": "В n8n начните сценарий с узла **Webhook**, соберите шаги и закончите узлом **Respond to Webhook** (или настройкой ответа самого вебхука), чтобы сценарий возвращал результат.\n\nВ Fineguide откройте ассистента, перейдите в **Действия** и нажмите **Из n8n**. Появится список ваших сценариев n8n, которые начинаются с вебхука, у каждого — отметка **Активен** или **Неактивен** и число вебхуков; если узлов Webhook несколько, видны все пути и полные адреса. Выберите нужный и нажмите **Добавить действие**. Fineguide прочитает сценарий и сам опишет действие: название, когда его вызывать и какие данные ждёт вебхук.\n\nПример из стоматологии в Кишинёве: пациентка пишет в чат на сайте «Есть ли окно к ортодонту в субботу утром?». По описанию действия ассистент понимает, что нужно вызвать сценарий, подставляет дату из сообщения, отправляет запрос и строит ответ на том, что вернул n8n: «В субботу свободно 9:30 и 11:00». Перед тем как полагаться на действие, откройте его и нажмите **Проверить**: отправьте запрос с тестовыми данными и посмотрите, что ответил n8n. Если n8n ещё не подключён, на той же панели будет кнопка **Подключить n8n**, ведущая на страницу n8n."
+    },
+    {
+      "h2": "Как передавать события Fineguide в n8n и получать данные обратно?",
+      "md": "Описанная выше связь позволяет ассистенту вызывать n8n. Обратное направление строится на функциях Fineguide, которые не требуют отдельной настройки:\n\n- **Из Fineguide в n8n**: страница **Вебхуки** ассистента отправляет данные на любой адрес, когда в его чатах что-то происходит: сообщение, открытие или закрытие сессии, тикет, оценка, изменение переменной сессии или доставка сообщения. Вставьте туда адрес узла Webhook из n8n. Сценарии Fineguide тоже умеют вызывать n8n шагом **HTTP-запрос**, с сохранёнными секретами.\n- **Из n8n в Fineguide**: узел HTTP Request в n8n вызывает REST API Fineguide с ключом из **Настройки → Ключи API**, переданным в заголовке `x-api-key`, — например, чтобы создать контакт или сделку. Или отправляет данные в сценарий Fineguide с триггером **При POST-запросе к сценарию**, и дальше их обрабатывают ваши шаги."
+    },
+    {
+      "h2": "Как отключить или удалить n8n?",
+      "md": "Кнопка **Отключить** на странице n8n сначала просит подтверждения. Для вашего собственного экземпляра она удаляет только подключение через API, и подключиться снова можно в любой момент. Для размещённого экземпляра она удаляет сам экземпляр со всеми сценариями, безвозвратно, поэтому заранее экспортируйте из n8n то, что хотите сохранить. Действия, уже добавленные ассистентам, остаются в **Действиях**, где их можно выключить или удалить."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Откройте страницу n8n",
+      "text": "В левом меню выберите n8n. На странице «Настройка n8n» два варианта."
+    },
+    {
+      "name": "Выберите размещение или свой n8n",
+      "text": "Нажмите «Начать», чтобы разместить n8n в Fineguide, или «Подключить n8n», чтобы указать URL экземпляра и токен API."
+    },
+    {
+      "name": "Соберите сценарий с вебхуком в n8n",
+      "text": "Начните сценарий с узла Webhook и верните результат узлом Respond to Webhook."
+    },
+    {
+      "name": "Добавьте его ассистенту",
+      "text": "Ассистент → Действия → «Из n8n», выберите вебхук сценария и нажмите «Добавить действие».",
+      "screen": "media/screens/assistant-actions.png"
+    },
+    {
+      "name": "Проверьте действие",
+      "text": "Нажмите «Проверить» у действия, введите тестовые данные и отправьте запрос, чтобы увидеть ответ n8n."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Размещённый n8n — это настоящий n8n?",
+      "a": "Да. Fineguide запускает для вас n8n community edition, связанный с аккаунтом Fineguide, и занимается развёртыванием, обновлениями и резервными копиями. Входите вы с почтой и паролем администратора, которые задали сами."
+    },
+    {
+      "q": "У нас свой n8n на сервере. Его можно подключить?",
+      "a": "Да. Выберите «Подключить существующий экземпляр» и укажите его адрес и ключ API n8n. Экземпляр должен быть доступен из интернета."
+    },
+    {
+      "q": "Почему мой сценарий не виден в списке «Из n8n»?",
+      "a": "В списке только сценарии, которые начинаются с узла Webhook. Добавьте в n8n триггер Webhook, и сценарий появится."
+    },
+    {
+      "q": "Может ли n8n создавать контакты и сделки в Fineguide?",
+      "a": "Да. Вызывайте из n8n REST API Fineguide с ключом из «Настройки → Ключи API» или отправляйте данные в сценарий Fineguide с триггером «При POST-запросе к сценарию»."
+    },
+    {
+      "q": "Чат-бот ждёт, пока сценарий n8n закончит работу?",
+      "a": "Да. Ассистент отправляет запрос, читает ответ сценария и использует его в сообщении клиенту, поэтому сценарий должен возвращать результат."
+    }
+  ],
+  "related": [
+    "/ru/automations/",
+    "/ru/business-automation/",
+    "/ru/compare/zapier-make/",
+    "/ru/integrations/webhooks/",
+    "/ru/integrations/rest-api/",
+    "/ru/integrations/google-calendar/",
+    "/ru/best/ai-business-automation-platforms/",
+    "/ru/industries/dental-clinics/whatsapp-assistant/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.n8n.io/api/authentication/",
+      "title": "n8n Docs: API authentication (create an API key)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.webhook/",
+      "title": "n8n Docs: Webhook node",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.respondtowebhook/",
+      "title": "n8n Docs: Respond to Webhook node",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-actions.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend/apps/ai-workspace/src/routes/routes.tsx:209 (/n8n/:organizationId route); components/layout/nav-items.tsx:156,213 (n8n item in the left rail)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/n8n.json:3-31 (Setup n8n, HOSTED BY FINEGUIDE, community edition, connected to your account, provisioning/updates/backups, Connect Existing Instance)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/n8n.json:33-75 (n8n is connected, Open n8n, Refresh, Update Token, Disconnect; Managed Instance: Instance URL, Admin Email, Active/Provisioning/Error; API Connection)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/n8n.json:51 (remove texts: access removal reconnectable; managed instance deletion permanent with all workflows)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/n8n.json:76-102 (Connect Existing n8n Instance: Instance URL, API Token, must be accessible from the internet, http(s) scheme)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/n8n.json:104-137 (Provision New n8n Instance: Admin Email, Admin Password rules, n8n Privacy Policy and Terms, Setup n8n Instance)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/n8n/n8n-instance.service.ts:287-293 (on completed provisioning an n8nConnection with the instance API token is created)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/n8n/n8n-instance.service.ts:314-345 + n8n.controller.ts:207-251 (Open n8n: auth cookie sign-in to the hosted instance)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/n8n/n8n-api.service.ts:47-49 (calls {instance}/api/v1 with X-N8N-API-KEY)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/n8n/n8n-api.service.ts:243-298 (workflows with webhook trigger nodes; each webhook path with method and full URL)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/agents/actions/N8nPicker.tsx:17-119 (From n8n list: Active/Inactive, webhook count, path + URL, Add action)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-actions.json:7-13,203-222 (toolbar From n8n / Connect n8n / From a cURL command / New action; From n8n texts)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/agents/actions/ActionsPage.tsx:121-128 (Connect n8n navigates to /n8n/{orgId})",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/action/action.controller.ts:211-226 (POST n8n/import: n8n webhook workflow converted into an action schema)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-actions.json:160-184 (Test: Try it with these inputs, Send the request, It answered / Failed)",
+    "ai-gptcrawler/api/action_tools.py:1418-1490 (assistant sends the action request and its result goes back to the model)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-webhooks.json (Webhooks: POST on your own server; events Message, Session Open, Session Closed, Ticket, Rate Message, Variable Update, Lead Form, Message Delivery)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/workflows-elements.json (.triggers.webhook \"On a post to this workflow\"; .http \"HTTP request: Call another system, with your own secrets\")",
+    "answers-2026-12-10.md Question 1 item 9 (REST API key from Settings → API Keys sent as x-api-key)"
+  ],
+  "updated": "2026-12-14"
+}

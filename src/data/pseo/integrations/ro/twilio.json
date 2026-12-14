@@ -1,0 +1,151 @@
+{
+  "set": "integrations",
+  "slug": "twilio",
+  "lang": "ro",
+  "title": "Agent vocal AI pe numerele Twilio | Fineguide",
+  "description": "Conectați un număr Twilio la un asistent Fineguide printr-un Elastic SIP Trunk: apelurile primite preluate de AI, campanii de apeluri și transfer.",
+  "h1": "Integrarea Twilio: un agent vocal AI răspunde la numerele dumneavoastră Twilio",
+  "target_phrase": "agent vocal ai twilio",
+  "answer": "Fineguide se conectează la Twilio printr-un Elastic SIP Trunk. Salvați Account SID și Auth Token în Telefonie → Integrări, puneți ca Origination URI al trunk-ului adresa afișată de Fineguide, atașați numărul Twilio și legați-l de un asistent în Rutarea numerelor. De atunci asistentul răspunde la apelurile către acel număr, iar același trunk poate face apeluri ieșite în campanii.",
+  "takeaways": [
+    "Twilio trimite apelurile către Fineguide printr-un Elastic SIP Trunk; Fineguide afișează exact Origination URI de copiat, cu port cu tot.",
+    "Testați conexiunea citește contul Twilio și verifică datele de acces, trunk-ul, Origination URI și numerele atașate, fără să schimbe nimic.",
+    "Un număr sună la un asistent doar după ce este legat în Telefonie → Rutarea numerelor, și doar de un asistent cu vocea pornită.",
+    "Asistentul salută apelanții, recunoaște numerele salvate în CRM, poate transfera la echipă și preia solicitări de apel înapoi ca sarcini.",
+    "Cu un Termination SIP URI, același cont Twilio face și campanii de apeluri ieșite."
+  ],
+  "sections": [
+    {
+      "h2": "Ce face integrarea Twilio?",
+      "md": "Permite unui asistent AI din Fineguide să preia numerele pe care le închiriați deja de la Twilio. Twilio rămâne operatorul dumneavoastră: deține numerele, conectează apelanții din rețeaua publică și facturează minutele la el. Fineguide este locul în care ajunge apelul. Twilio predă fiecare apel serverului vocal Fineguide printr-un **Elastic SIP Trunk**, Fineguide caută căruia dintre asistenți îi aparține numărul, iar asistentul vorbește cu apelantul în timp real, în limba în care vorbește acesta: apelurile AI merg în 14 limbi, printre care româna și rusa.\n\nÎn aplicație totul se află în **Telefonie**. Contul Twilio se salvează o singură dată ca *integrare* (Telefonie → Avansat → Integrări), fiecare număr devine un *canal* legat de ea (Telefonie → Infrastructură → Canale, tipul **Număr Twilio**), iar fiecare număr este trimis la un asistent pe pagina **Rutarea numerelor** (Telefonie → Apeluri primite). O singură integrare Twilio poate susține câte canale aveți numere."
+    },
+    {
+      "h2": "Cine leagă Twilio de Fineguide și de ce?",
+      "md": "De obicei echipele care își țin deja liniile pe Twilio și nu vor să mute numerele sau să schimbe operatorul doar ca să adauge un recepționer AI. O agenție de turism din Chișinău care are numere locale în Italia și Germania pentru clienții din diaspora, un magazin online cu o linie de suport, o școală online cu numere în mai multe țări: fiecare își păstrează numerele exact unde sunt și decide, număr cu număr, ce asistent Fineguide răspunde.\n\nSe potrivește și celor care vor un singur asistent pe toate canalele. Asistentul care răspunde pe linia Twilio este același care scrie în chatul de pe site și în aplicațiile de mesagerie, cu aceeași personalitate și aceleași cunoștințe (paginile site-ului, documentele, răspunsurile scrise de dumneavoastră). Comportamentul la telefon se setează separat, pe pagina **Voce** a asistentului, ca un apel să fie mai scurt și mai direct decât un chat."
+    },
+    {
+      "h2": "Ce completați în Fineguide?",
+      "md": "Deschideți **Telefonie → Integrări → Conectați integrarea** și alegeți **Twilio** ca furnizor. Formularul cere:\n\n- **Nume**: eticheta dumneavoastră, de exemplu „Twilio – linia pentru diaspora”.\n- **SID cont** și **Token de autentificare**: cele două date din consola Twilio. Ambele sunt obligatorii.\n- **Număr apelant implicit**: opțional, numărul pe care îl afișează implicit apelurile ieșite.\n- **Termination SIP URI (opțional)**: adresa `…pstn.twilio.com` a trunk-ului. Este necesară doar pentru apeluri ieșite; apelurile primite nu o folosesc.\n\nDatele de acces sunt păstrate criptat, iar salvarea nu face niciun apel. După **Conectați**, pagina integrării arată o listă scurtă de pași, *În continuare: finalizați configurarea în Twilio*, cu adresa necesară deja completată și un buton **Copiați** lângă ea."
+    },
+    {
+      "h2": "Ce setați în consola Twilio?",
+      "md": "Lista afișată de Fineguide urmează aceiași pași pe care îi descrie ghidul Twilio pentru Elastic SIP Trunking:\n\n1. **Creați un Elastic SIP Trunk.** În Twilio: Voice → Elastic SIP Trunking → Trunks → Create. Trunk-ul este separat de numărul de telefon.\n2. **Atașați numărul Twilio la trunk**, în fila Numbers a trunk-ului. Dacă ați creat deja canalul în Fineguide, pasul vă numește numerele. Twilio trimite apeluri doar pentru numerele aflate pe un trunk.\n3. **Setați Origination URI** în fila Origination la adresa afișată de Fineguide. Copiați-o întreagă: conține deja portul. Documentația Twilio descrie Origination URI ca locul din rețeaua dumneavoastră unde livrează apelurile primite; Twilio pune numărul format în partea de utilizator a adresei, iar așa află Fineguide ce număr a fost sunat.\n4. **Cereți echipei de suport Fineguide să permită Twilio.** Serverul vocal acceptă trafic SIP doar de la adresele cunoscute. Numiți integrarea, iar echipa adaugă o singură dată intervalele de semnalizare publicate de Twilio.\n5. **Legați numărul de un asistent** pe pagina Rutarea numerelor.\n\nDocumentația Twilio mai spune că echipamentul dumneavoastră nu trebuie să se înregistreze pe un Elastic SIP Trunk. Fineguide respectă asta: un canal Twilio nu se înregistrează niciodată, ci doar primește apeluri pe Origination URI."
+    },
+    {
+      "h2": "Cum verificați că legătura funcționează?",
+      "md": "Folosiți **Testați conexiunea** pe pagina integrării. Testul citește contul Twilio prin API-ul Twilio și nu schimbă nimic în el. Face patru verificări și o arată pe fiecare ca reușită sau nereușită: datele de acces Twilio sunt acceptate, există un Elastic SIP Trunk, Origination URI trimite spre Fineguide și fiecare număr așteptat de canalele dumneavoastră este pe trunk. Când trec toate, starea integrării devine verde. Pentru că un trunk Twilio nu se înregistrează, testul este cel care stabilește starea: rulați-l din nou după orice schimbare în consola Twilio.\n\nUltima dovadă este un apel real. Sunați la numărul Twilio de pe un mobil; asistentul ales în Rutarea numerelor trebuie să vă salute."
+    },
+    {
+      "h2": "Ce face asistentul când sună cineva pe numărul Twilio?",
+      "md": "Fineguide caută numărul format în Rutarea numerelor. Un număr nelegat este ignorat, așa că nu răspunde nimeni până nu decideți ce asistent îl preia. După ce este legat, preiau setările de pe pagina **Voce**:\n\n- **Program de preluare a apelurilor**: **Întotdeauna** sau **Conform unui program**. În afara orelor poate reda un mesaj și prelua o solicitare de apel înapoi, poate lăsa apelul să sune sau îl poate redirecționa la alt număr.\n- **Mesaj de întâmpinare** și voce: prima frază scrisă de dumneavoastră sau de asistent, o voce aleasă și o listă de limbi; răspunde în limba apelantului.\n- **Știe cine sună**: când numărul apelantului este salvat în contactele CRM, asistentul află cine este și de la ce companie și poate saluta pe nume clienții care revin.\n- **Transferați apelul către echipă**: cu un **Numărul echipei** setat, apelantul este conectat la echipa dumneavoastră cât apelul este în desfășurare, oricând sau **Doar în timpul programului echipei**.\n- **Solicitări de apel înapoi**: asistentul notează ce îi trebuie apelantului și numărul lui și adaugă o sarcină în CRM.\n\nPuteți da și **Instrucțiuni pentru apeluri** separate și o **Durata maximă a apelului**, ca o linie uitată deschisă să nu rămână așa."
+    },
+    {
+      "h2": "Poate același cont Twilio să facă apeluri ieșite?",
+      "md": "Da. Completați Termination SIP URI în integrare, iar canalul Twilio devine disponibil în **Campanii de apeluri** (Telefonie → Operațiuni). O campanie este de informare, de sondaj sau de promoție: alegeți asistentul care sună, contactele sau un segment, orele de apel și regulile de reîncercare, apoi alegeți canalul Twilio drept *canal de ieșire*. Fiecare apel folosește ID-ul apelantului al acelui canal, iar **Limita de apeluri simultane** a canalului stabilește câte apeluri duce deodată, în toate campaniile. Documentația Twilio cere numere în format E.164, cu plus în față, și un ID de apelant care este un număr Twilio sau unul verificat, așa că puneți ca Număr apelant implicit un număr din contul dumneavoastră."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Salvați contul Twilio în Fineguide",
+      "text": "Telefonie → Integrări → Conectați integrarea → Twilio. Introduceți un nume, SID cont și Token de autentificare, opțional un Număr apelant implicit și Termination SIP URI, apoi Conectați."
+    },
+    {
+      "name": "Creați Elastic SIP Trunk în Twilio",
+      "text": "În consola Twilio deschideți Voice → Elastic SIP Trunking → Trunks → Create."
+    },
+    {
+      "name": "Atașați numărul și setați Origination URI",
+      "text": "În fila Numbers a trunk-ului atașați numărul; în fila Origination lipiți Origination URI afișat de Fineguide, cu port cu tot."
+    },
+    {
+      "name": "Cereți suportului să permită Twilio",
+      "text": "Scrieți echipei de suport Fineguide și numiți integrarea; ea adaugă o singură dată intervalele de semnalizare Twilio pe serverul vocal."
+    },
+    {
+      "name": "Adăugați canalul și legați numărul",
+      "text": "Creați un canal de tipul Număr Twilio în Telefonie → Canale, apoi legați numărul de un asistent cu vocea pornită în Telefonie → Rutarea numerelor.",
+      "screen": "media/screens/number-routing.png"
+    },
+    {
+      "name": "Testați conexiunea și sunați la număr",
+      "text": "Testați conexiunea verifică datele de acces, trunk-ul, Origination URI și numerele și face starea verde; apoi sunați la număr ca să auziți asistentul."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Trebuie să mut numerele Twilio în Fineguide?",
+      "a": "Nu. Numerele rămân în contul Twilio, iar Twilio rămâne operatorul. Le atașați la un Elastic SIP Trunk al cărui Origination URI trimite spre Fineguide și alegeți un asistent pentru fiecare în Rutarea numerelor."
+    },
+    {
+      "q": "De ce integrarea Twilio apare ca inactivă?",
+      "a": "Un trunk Twilio nu se înregistrează, deci nimic nu schimbă starea singur. Apăsați Testați conexiunea pe pagina integrării: testul verifică datele de acces, trunk-ul, Origination URI și numerele atașate și face starea verde când trec toate."
+    },
+    {
+      "q": "Am sunat la numărul Twilio și nu a răspuns nimeni. Ce verific?",
+      "a": "Verificați că numărul este legat de un asistent în Rutarea numerelor, că asistentul are pornită Preluarea apelurilor vocale, că testul de conexiune trece și că suportul a permis adresele Twilio pentru integrarea dumneavoastră."
+    },
+    {
+      "q": "Poate asistentul să dea apelul unui om?",
+      "a": "Da. Pe pagina Voce a asistentului porniți Transferați apelul către echipă și introduceți numărul echipei cu prefixul țării. Transferul poate fi permis oricând sau doar în timpul programului echipei; în rest asistentul preia solicitări de apel înapoi ca sarcini în CRM."
+    },
+    {
+      "q": "Pot folosi Twilio și pentru apeluri AI ieșite?",
+      "a": "Da. Adăugați Termination SIP URI în integrare, apoi alegeți canalul Twilio drept canal de ieșire al unei campanii de apeluri. Fiecare apel folosește ID-ul apelantului și limita de apeluri simultane ale canalului."
+    }
+  ],
+  "related": [
+    "/ro/voice-ai/",
+    "/ro/call-center/",
+    "/ro/integrations/sip-trunk/",
+    "/ro/integrations/pbx-api/",
+    "/ro/industries/hotels/ai-receptionist/",
+    "/ro/industries/restaurants/ai-receptionist/",
+    "/ro/guides/answer-business-phone-after-hours/",
+    "/ro/guides/confirm-appointments-by-phone/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.twilio.com/docs/sip-trunking/getting-started",
+      "title": "Twilio Docs: Getting started with Elastic SIP Trunking",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.twilio.com/docs/sip-trunking",
+      "title": "Twilio Docs: Elastic SIP Trunking",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.twilio.com/docs/sip-trunking/ip-addresses",
+      "title": "Twilio Docs: Elastic SIP Trunking IP addresses",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/campaign-report-full.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/telephony/TelephonyLayout.tsx:21-42 (Operations: Call Campaigns, Segments; Infrastructure: Channels; Inbound: Number Routing; Advanced: Integrations)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:325-338 (Integrations, Connect integration, one integration can back many channels)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/telephony/integrations/pages/IntegrationNewPage.tsx:39-43 (Twilio fields: accountSid, authToken required; fromNumber)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:370-373 (Account SID, Auth Token, Default From number)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:413-415 (Termination SIP URI optional, only for outbound)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:419 (Credentials are encrypted at rest. Saving does not place a call)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:429-452 (Twilio setup steps 1-5 and statusNote: trunk never registers, Test connection sets status)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/telephony/integrations/components/CarrierSetupGuide.tsx:112,158 (origination URI shown with Copy; step 2 names the channel numbers)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/telephony/integrations/telephony-integration.service.ts:145-158 (originationUri pre-built with port)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/telephony/integrations/telephony-integration.service.ts:69-131 (Test connection is Twilio-only, sets ACTIVE/INACTIVE/ERROR)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/telephony/integrations/twilio-verify.service.ts:70-223 (checks: Twilio credentials, Elastic SIP Trunk, Origination URI points at us, Number attached to the trunk)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:360-365 (Test connection; checks read Twilio account and change nothing)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice/voice.service.ts:2034 (register: provider !== 'TWILIO')",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:45-48,208 (channel kind Twilio number tied to a Twilio integration)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:247-248 (Concurrency limit across all campaigns)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:253-260 (Number Routing: unmapped numbers ignored; only voice-enabled assistants)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice/voice.service.ts:1719-1760 (inbound resolver: DID mapping to assistant, working hours)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-voice.json:5,33,37,54-56,73-95,105-109 (answer voice calls, languages, greet by name, outside hours options, transfer to team, team hours, callback task, call instructions, longest call)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice/voice.service.ts:620-656 (caller context: whether the number is in the CRM and which company)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony-campaigns-wizard.json:249-255 (outbound channel, caller ID per channel)",
+    "features.md: Outbound AI call campaigns of 3 kinds (outreach, survey, promotion); calls can be transferred to a person"
+  ],
+  "updated": "2026-12-14"
+}

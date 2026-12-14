@@ -1,0 +1,138 @@
+{
+  "set": "integrations",
+  "slug": "pbx-api",
+  "lang": "ro",
+  "title": "Integrare API centrală telefonică cu Voice QA | Fineguide",
+  "description": "Importați apelurile din orice centrală telefonică cu API HTTP în Voice QA: descrieți lista de apeluri o dată, testați live și evaluați fiecare apel.",
+  "h1": "Integrare personalizată: apelurile oricărei centrale telefonice, evaluate de AI",
+  "target_phrase": "integrare api centrală telefonică",
+  "answer": "Dacă centrala dumneavoastră telefonică are un API HTTP care listează apelurile, Voice QA le poate importa. Adăugați o Integrare personalizată în Voice QA → Sisteme de telefonie, spuneți unde răspunde API-ul și cum se autentifică, indicați ID-ul, începutul, durata, direcția și rezultatul fiecărui apel și apăsați Testați conexiunea. Apelurile noi sunt citite apoi în fiecare minut sau, cu o adresă push, în câteva secunde.",
+  "takeaways": [
+    "Merge cu orice centrală al cărei API listează apeluri: porniți de la un șablon sau de la zero, după documentația API a centralei.",
+    "Șase moduri de autentificare: cheie în antet, token bearer, cheie în adresă, utilizator și parolă, client OAuth (ID și secret) sau fără autentificare.",
+    "Testați conexiunea citește prima pagină de apeluri de azi (și directorul, dacă există) și le arată într-un tabel, fără să salveze nimic.",
+    "Grupurile centralei devin departamente Voice QA; la fiecare cinci minute oamenii din ele devin sau rămân operatori, cu nume și numere actualizate.",
+    "Apelurile sunt citite în fiecare minut; o centrală care poate trimite un webhook la final de apel folosește o adresă push și ajunge în câteva secunde."
+  ],
+  "sections": [
+    {
+      "h2": "Când aveți nevoie de o integrare personalizată cu centrala?",
+      "md": "Voice QA, evaluarea apelurilor cu AI din Fineguide, are nevoie de apelurile dumneavoastră: înregistrarea plus cine pe cine a sunat, când, cât a durat și cum s-a încheiat. Multe centrale telefonice, virtuale sau instalate la sediu, oferă deja exact aceste date printr-un API HTTP, de obicei sub numele de *istoric apeluri*, *CDR* sau *jurnal de apeluri*. Integrarea personalizată vă permite să conectați o astfel de centrală fără să așteptați ca cineva să construiască un conector dedicat. Descrieți API-ul o singură dată într-un formular, îl verificați pe sistemul real și de atunci Fineguide citește singur apelurile noi.\n\nSe potrivește unui call center din Chișinău care folosește centrala virtuală oferită de operatorul de telefonie, unei firme de curierat cu o centrală scrisă de propriii programatori sau oricui are o centrală al cărei producător documentează un API REST sau JSON. Dacă centrala nu oferă înregistrările prin API, Voice QA are și alte căi: înregistratorul Android pentru telefoanele mobile și încărcarea manuală a fișierelor audio."
+    },
+    {
+      "h2": "Cum porniți o integrare personalizată?",
+      "md": "Deschideți **Voice QA → Avansate → Sisteme de telefonie** și apăsați **Adăugați un sistem telefonic**. Alegeți **Integrare personalizată**: orice sistem telefonic cu API, pornind de la un șablon, în care schimbați ce face altfel centrala dumneavoastră și testați înainte de salvare. Sau alegeți **Începeți de la zero**, unde fiecare adresă și fiecare câmp le completați dumneavoastră din documentația API a centralei.\n\nFormularul are trei părți. **Sistemul telefonic**: cum se numește aici și **Gazdă API**, unde răspunde API-ul. **Date de autentificare**: secretele de care are nevoie autentificarea; la salvare sunt sigilate și nu mai sunt afișate niciodată, se vede doar dacă fiecare este setat. **Configurare**: tot ce ține de cereri și răspunsuri, editabil ca **Formular** sau **Ca text** (un singur obiect JSON, aplicat pe măsură ce scrieți)."
+    },
+    {
+      "h2": "Ce descrie configurarea?",
+      "md": "**Adresa și autentificarea.** O adresă de bază (doar https), o limită de timp pe cerere și modul de autentificare: cheie în antet, token bearer, cheie în adresă, utilizator și parolă, client OAuth cu ID, secret și calea tokenului (fluxul client-credentials definit de standardul OAuth 2.0, RFC 6749) sau fără autentificare. Secretele apar în configurare doar ca substituenți și se introduc la Date de autentificare.\n\n**Apelurile zilei.** Metoda, calea, parametrii, antetele și un corp JSON opțional al cererii care listează apelurile, plus *unde se află lista* în răspuns, scris ca expresie JMESPath (`@` pentru tot răspunsul). Un filtru opțional pe grupuri trimite grupurile alese ca parametru repetat, iar o verificare opțională de succes numește un câmp care trebuie să aibă o anumită valoare.\n\n**Ce apeluri cere fiecare citire.** Dacă centrala primește un interval de la-până la sau doar cuvintele pentru azi și ieri; cum sunt scrise datele (ISO 8601, ora centralei, ziua ei, secunde sau milisecunde de la 1970); fusul orar al centralei; cât de departe în urmă merge fiecare citire și cât de des se recitește toată ziua.\n\n**Paginile.** Totul într-un singur răspuns, pagini numerotate sau înregistrări sărite, cu mărimea paginii și numărul maxim de pagini pe citire.\n\n**Fiecare apel.** JMESPath către ID-ul apelului, început, durată (secunde sau milisecunde), direcție și rezultat, fiecare cu un tabel între ce spune centrala și ce înseamnă. Opțional: interiorul sau login-ul operatorului și numele lui, numărul și numele clientului, adresa sau numele fișierului înregistrării, grupul și alte ID-uri ale aceluiași apel.\n\n**Directorul.** Opțional, cererile pentru grupuri și oameni: ID-ul grupului, membrii fiecărui grup și, pentru fiecare om, login-ul sau interiorul, numele, emailul și telefonul."
+    },
+    {
+      "h2": "Cum vă asigurați că centrala este citită corect?",
+      "md": "Apăsați **Testați conexiunea**. Testul citește prima pagină de apeluri de azi, și directorul dacă există, fără să salveze nimic. Un test reușit spune câte apeluri a citit și arată un eșantion cu coloanele *Început, Direcție, Rezultat, Durată, Operator, Client* și *Înregistrare*, așa că vedeți dintr-o privire dacă fiecare câmp a ajuns în coloana potrivită. Un test nereușit numește tipul problemei: **Autentificare refuzată**, **Inaccesibil**, **Răspuns neașteptat** sau **Configurare**, și numără apelurile care nu au putut fi citite cu câmpurile actuale. Dacă schimbați ceva după test, formularul vă cere să testați din nou înainte de salvare."
+    },
+    {
+      "h2": "Cum sunt tratate grupurile, departamentele și operatorii?",
+      "md": "Când centrala are director, ultimul pas este **Ce grupuri să fie importate**: puneți fiecare grup al centralei într-un departament Voice QA sau alegeți să nu-l importați și puteți include apelurile făcute de pe login-ul de administrator. Fără director, numiți un singur departament, iar pentru fiecare om se creează un operator pe măsură ce îi sosesc apelurile. De exemplu, grupul „Vânzări” al centralei devine departamentul de vânzări, iar grupul „Suport rusă” intră în departamentul de suport.\n\nDupă ce confirmați departamentele, la fiecare cinci minute oamenii pe care centrala îi listează într-un grup plasat devin operatori ai departamentului, cu numele și numerele actualizate; nimeni nu este șters vreodată. **Departamente și personal** marchează grupurile noi în centrală sau dispărute din ea, iar **Sincronizați personalul acum** pornește sincronizarea la cerere. Fiecare operator poate fi legat apoi de un coleg din organizație sau invitat."
+    },
+    {
+      "h2": "Cât de repede sosesc apelurile noi?",
+      "md": "În fiecare minut importul cere centralei apelurile de la ultima citire și, din când în când, recitește toată ziua ca să prindă înregistrările întârziate. Pagina sistemului telefonic arată starea lui, de exemplu că funcționează și când a citit ultima dată, sau că centrala a refuzat autentificarea. Dacă centrala poate trimite un webhook când se încheie un apel, creați o **adresă push** pe aceeași pagină: centrala trimite la ea, iar apelul este citit în câteva secunde, nu la minutul următor. Conținutul trimis nu este citit, apelurile vin tot din API, iar adresa poate fi înlocuită oricând cu **Creați una nouă**.\n\nSunt importate apelurile la care s-a răspuns, cu înregistrare și cu numărul clientului; înregistrările sunt copiate în Fineguide. Voice QA le transcrie și le evaluează după regulile departamentului, iar fluxurile de lucru pot porni **La primirea unui apel**, **La transcrierea unui apel** sau **La evaluarea unui apel**."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Adăugați o Integrare personalizată",
+      "text": "Voice QA → Avansate → Sisteme de telefonie → Adăugați un sistem telefonic → Integrare personalizată (sau Începeți de la zero). Dați-i un nume și introduceți gazda API."
+    },
+    {
+      "name": "Introduceți autentificarea",
+      "text": "Alegeți cum se autentifică API-ul (cheie în antet, token bearer, cheie în adresă, utilizator și parolă, client OAuth sau fără) și introduceți secretele la Date de autentificare."
+    },
+    {
+      "name": "Descrieți lista de apeluri",
+      "text": "Setați cererea care listează apelurile zilei, locul listei în răspuns (JMESPath), intervalul de date, paginarea și unde se află ID-ul, începutul, durata, direcția, rezultatul și înregistrarea fiecărui apel."
+    },
+    {
+      "name": "Testați conexiunea",
+      "text": "Testați conexiunea citește prima pagină de apeluri de azi și arată un tabel-eșantion; corectați orice câmp ajuns în coloana greșită și testați din nou."
+    },
+    {
+      "name": "Puneți grupurile în departamente și salvați",
+      "text": "Alegeți ce grupuri să fie importate și în ce departamente (sau un singur departament fără director), apoi Adăugați sistemul telefonic.",
+      "screen": "media/screens/voiceqa-calls-list.png"
+    },
+    {
+      "name": "Opțional: creați o adresă push",
+      "text": "Pe pagina sistemului telefonic creați o adresă push și adăugați-o la webhookul de final de apel al centralei, ca apelurile să fie citite în câteva secunde."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Ce trebuie să ofere API-ul centralei noastre?",
+      "a": "O cerere care listează apelurile pe o zi sau pe un interval, cu ID, ora de început, durata, direcția și rezultatul fiecărui apel, plus adresa sau numele fișierului înregistrării. Un director de grupuri și oameni este opțional."
+    },
+    {
+      "q": "Centrala noastră folosește OAuth. Merge?",
+      "a": "Da. Alegeți client OAuth (ID și secret), dați calea tokenului și, opțional, scope-ul, apoi introduceți ID-ul și secretul clientului la Date de autentificare."
+    },
+    {
+      "q": "Putem testa configurarea înainte să se importe ceva?",
+      "a": "Da. Testați conexiunea citește prima pagină de apeluri de azi, le arată într-un tabel și nu salvează nimic. Salvarea după o modificare cere un test nou."
+    },
+    {
+      "q": "Cât de des se importă apelurile noi?",
+      "a": "În fiecare minut, iar toată ziua este recitită periodic. Cu o adresă push, un apel este citit în câteva secunde după ce centrala anunță că s-a încheiat."
+    },
+    {
+      "q": "Dispar operatorii când pleacă dintr-un grup al centralei?",
+      "a": "Nu. Oamenii din grupurile plasate devin operatori și sunt actualizați la fiecare cinci minute, dar nimeni nu este șters; grupurile dispărute din centrală sunt marcate, ca să decideți dumneavoastră."
+    }
+  ],
+  "related": [
+    "/ro/voice-qa/",
+    "/ro/call-center/",
+    "/ro/integrations/sip-trunk/",
+    "/ro/integrations/android-call-recorder/",
+    "/ro/integrations/twilio/",
+    "/ro/industries/telecom/call-scoring/",
+    "/ro/guides/score-every-sales-call/",
+    "/ro/industries/call-centers/call-scoring/"
+  ],
+  "sources": [
+    {
+      "url": "https://jmespath.org/specification.html",
+      "title": "JMESPath Specification",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.rfc-editor.org/rfc/rfc6749",
+      "title": "IETF RFC 6749: The OAuth 2.0 Authorization Framework",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-calls-list.png",
+    "media/screens/voiceqa-staff-list.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa.json:272 (Voice QA → Advanced → Phone systems)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:36,45-52 (Add a phone system; Custom integration body; Start from nothing body)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:66-80 (The phone system: name, API host; Credentials sealed when saved and never shown again; Configuration)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:88-96 (Try it: reads today's first page of calls and the directory, nothing saved; Try the connection; stale: try again before saving)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:97-112 (Which groups to import / Where its calls go; department made; include admin login calls; Add the phone system)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:189-200 (connection status: Working, last read; Failing: the PBX refused the login)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:225-240 (push address: within seconds; nothing posted is read; Make a new one; never more often than every 30 seconds)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:241-290 (Departments and staff; Sync staff now; new / no longer in the phone system chips; every five minutes; nobody is ever removed)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:333 (link staff to people or invite)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:366-400 (test kinds: Login refused, Not reached, Unexpected answer, Configuration; sample columns)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json:420-600 (config: Form / As text; login kinds; base address https only; time limit; JMESPath list; group filter; success check; window styles and formats; time zone; overlap; sweep; paging; call fields; directory)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/phone-systems/custom/custom-config.ts (configuration schema checked server-side)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/call-sources/doorbell.ts:8-36 (push doorbell: post not read, 30 s minimum gap, token rolled)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/call-sources/import-rules.ts:64-78 (new source: answered calls, longer than 3 s, recording and client number required, recordings copied)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/phone-systems/presets.ts:67-72 (Custom integration read by the HTTP adapter from its own configuration)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/workflows-elements.json:145-156 (On call received / transcribed / evaluated)",
+    "features.md: Call sources for Voice QA: Android call-recorder app, any PBX with an HTTP API, or a manual upload"
+  ],
+  "updated": "2026-12-14"
+}

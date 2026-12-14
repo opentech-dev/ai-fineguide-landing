@@ -1,0 +1,127 @@
+{
+  "set": "integrations",
+  "slug": "rest-api",
+  "lang": "ro",
+  "title": "API REST pentru CRM și chatbot AI | Fineguide",
+  "description": "API-ul REST Fineguide: asistenți, cunoștințe, chaturi, CRM, mesaje, documente și Voice QA. Creați o cheie în Setări și trimiteți-o în antetul x-api-key.",
+  "h1": "API REST Fineguide: asistenții, CRM-ul și Voice QA din propriul dumneavoastră cod",
+  "target_phrase": "api rest crm chatbot ai",
+  "answer": "Creați o cheie în Setări → Securitate → Chei API, copiați-o cât este afișată și trimiteți-o în antetul x-api-key la adresele https://fineguide.ai/api/core/rest/…. Documentația de la fineguide.ai/api/core/docs descrie 356 de operații în 12 grupuri: asistenți și cunoștințele lor, sesiuni de chat, contacte, companii, oportunități și sarcini din CRM, fire din mesaje, documente și Voice QA. O cheie are acces complet sau doar citire.",
+  "takeaways": [
+    "Un singur antet, x-api-key, autentifică fiecare apel; cheile se creează în Setări → Securitate → Chei API.",
+    "O cheie are Acces complet sau Doar citire și poate fi dezactivată ori ștearsă oricând.",
+    "Documentația de la fineguide.ai/api/core/docs (și ca openapi.json) descrie 356 de operații pe 234 de adrese.",
+    "Cheia lucrează în limitele planului și ale permisiunilor persoanei care a creat-o."
+  ],
+  "sections": [
+    {
+      "h2": "La ce folosește API-ul REST Fineguide unei firme din Moldova?",
+      "md": "API-ul REST permite programelor dumneavoastră să citească și să modifice aceleași lucruri cu care lucrează echipa în aplicație. Cel mai des, el ține Fineguide în pas cu un sistem pe care îl aveți deja: magazinul online, programul de rezervări al unei clinici, un portal pentru clienți sau tabloul de bord intern al conducerii.\n\nUn exemplu concret: un magazin online din Chișinău care livrează în toate raioanele primește o comandă pe site. În loc ca un operator să copieze numele și telefonul în CRM, site-ul cheamă singur Fineguide: caută contactul după telefon, îl creează dacă e nou, deschide o oportunitate în pipeline-ul potrivit și pune o sarcină pentru echipa care confirmă livrarea. Seara, același site citește înapoi din Fineguide ce au scris clienții în chat, ca să vadă de ce s-au anulat comenzile."
+    },
+    {
+      "h2": "Ce grupuri de operații găsiți în documentație?",
+      "md": "Documentația publică grupează adresele astfel:\n\n- **Chatboți**: listați, căutați, creați, modificați și ștergeți asistenți și configurația lor; gestionați acțiunile asistentului; contextele de învățare și documentele din ele; creați sesiuni de chat, citiți mesajele, adăugați mesaje în istoricul unei conversații și citiți sau schimbați datele unei sesiuni; obțineți tokenuri de scurtă durată pentru widget.\n- **CRM: contacte, companii, oportunități și pipeline-uri**: creare, căutare, modificare, import în bloc, export, arhivare și restaurare; istoricul unui contact sau al unei oportunități; legarea contactelor de companii; pipeline-uri, etape, tipuri de oportunități, surse și motive de câștig sau pierdere; mutarea unei oportunități în altă etapă.\n- **CRM: sarcini**: sarcini, panouri, statusuri, tipuri, etichete și comentarii, inclusiv mutări în bloc și legături între sarcini și conversații.\n- **CRM: calitatea datelor, conversații, etichete și fișiere**: duplicate și unificări, câmpuri personalizate, etichete și note pe conversații, răspunsuri salvate, etichete, fișierele CRM și încărcările.\n- **Mesaje primite**: listați firele și numărul lor, citiți un fir și participanții, atribuiți-l sau direcționați-l, marcați-l ca citit, adăugați note interne și etichete.\n- **Spațiu de lucru**: arborele de documente, căutarea, elementele recente, conținutul, atașamentele și coșul.\n- **Voice QA**: departamente, personal, evaluări, apeluri, setări și tablouri de bord."
+    },
+    {
+      "h2": "Cum creați și gestionați cheile API?",
+      "md": "Cheile se află în **Setări → Securitate → Chei API**. Apăsați **Cheie nouă**, apoi **Creați cheia**. Cheia nouă se arată o singură dată: aplicația vă cere s-o copiați imediat, pentru că după 30 de secunde se ascunde, așa că păstrați-o într-un loc pe care serverele dumneavoastră îl pot citi. Orice cheie din listă poate fi arătată din nou pentru scurt timp cu **Afișați cheia**, oprită cu **Dezactivați cheia API** și repornită cu **Activați cheia API**, sau ștearsă cu **Ștergeți cheia**, care o revocă definitiv și oprește toate integrările care o folosesc.\n\nO cheie nouă are **Acces complet**. Treceți-o pe **Doar citire** când nu trebuie să schimbe nimic, de exemplu pentru un tabel de rapoarte sau pentru încărcarea datelor într-un depozit de date. O cheie doar pentru citire care încearcă să creeze, să modifice sau să șteargă primește un refuz clar, nu o operație făcută pe jumătate."
+    },
+    {
+      "h2": "Cum funcționează autentificarea?",
+      "md": "Fiecare cerere poartă cheia într-un singur antet, `x-api-key`. Nu există un schimb separat de tokenuri: cheia identifică organizația dumneavoastră, iar Fineguide verifică la fiecare apel că zona din API folosită este inclusă în plan și în permisiunile persoanei care a creat cheia. Dacă acea persoană pleacă din organizație, cheile ei nu mai funcționează, așa că fiecare integrare are un responsabil real din echipă. Când managerul de vânzări care a legat site-ul pleacă din firmă, colegul care preia proiectul creează o cheie nouă pe numele său.\n\nToate adresele încep cu https://fineguide.ai/api/core/rest/, de exemplu …/rest/crm/contacts pentru contacte sau …/rest/bots/{botId}/contexts pentru contextele de învățare ale unui asistent."
+    },
+    {
+      "h2": "Unde este documentația și cum o folosiți?",
+      "md": "Documentația este publică la **fineguide.ai/api/core/docs**, cu titlul *FineGuide REST API*, iar documentul OpenAPI pentru programe se află la **fineguide.ai/api/core/docs/openapi.json**. Pe 10 decembrie 2026 avea 234 de adrese și 356 de operații în 12 grupuri. Fiind un document OpenAPI standard, îl puteți încărca într-un client API, puteți genera din el o bibliotecă tipizată pentru limbajul echipei sau îl puteți da unui asistent de programare ca să scrie el apelurile. Programatorul freelancer cu care lucrați nu are nevoie de o întâlnire de lămuriri: adresa documentației îi ajunge."
+    },
+    {
+      "h2": "Ce integrări construiesc firmele cu el?",
+      "md": "- **Sincronizarea comenzilor sau a programărilor.** O clinică stomatologică din Botanica primește o programare pe site; sistemul ei găsește contactul după telefon, îl creează dacă lipsește și adaugă o sarcină pentru recepție.\n- **Cunoștințe separate pentru fiecare client al unei platforme.** Un produs SaaS creează câte un context de învățare pentru fiecare client prin …/contexts, îi încarcă documentele, le recitește după schimbări cu resync și deschide chatul de pe site cu context_id-ul acelui client. Folosiți identificatori lungi și aleatorii, de tip UUID, și deschideți chatul doar din aplicația proprie, după autentificare.\n- **Chat de operator în altă aplicație.** Adresa pentru tokenuri de widget emite un token de scurtă durată pentru un client de chat încorporat, așa că cheia organizației rămâne pe server și nu ajunge niciodată în browser.\n- **Rapoarte.** O cheie doar pentru citire aduce oportunitățile și sarcinile într-un tabel sau într-un instrument de analiză, pentru ședința de luni dimineață.\n- **Lucrul cu mesajele.** Un sistem listează firele deschise din Mesaje primite, adaugă o notă internă și o etichetă, iar un om din echipă preia de acolo."
+    },
+    {
+      "h2": "Prin ce diferă API-ul REST de webhookuri și de MCP?",
+      "md": "API-ul REST este pentru apelurile pe care **dumneavoastră** le faceți către Fineguide. Webhookurile merg în sens invers: Fineguide trimite date serverului dumneavoastră când sosește un mesaj în chat, se deschide sau se închide o sesiune ori apare un tichet. Serverul MCP este pentru aplicații AI precum ChatGPT, Claude sau Cursor, care se conectează cu contul Fineguide; aplicațiile fără autentificare pot trimite una dintre cheile API într-un antet. Cele mai multe integrări le combină: un webhook anunță sistemul că s-a întâmplat ceva, iar API-ul REST citește sau scrie detaliile."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Deschideți Chei API",
+      "text": "Mergeți la Setări → Securitate → Chei API."
+    },
+    {
+      "name": "Creați o cheie",
+      "text": "Apăsați Cheie nouă, apoi Creați cheia, și copiați cheia imediat: după 30 de secunde se ascunde."
+    },
+    {
+      "name": "Alegeți nivelul de acces",
+      "text": "Lăsați Acces complet pentru integrările care scriu sau treceți cheia pe Doar citire pentru rapoarte."
+    },
+    {
+      "name": "Apelați API-ul",
+      "text": "Trimiteți cererile la https://fineguide.ai/api/core/rest/… cu antetul x-api-key completat cu cheia dumneavoastră."
+    },
+    {
+      "name": "Folosiți documentația",
+      "text": "Căutați fiecare adresă, câmpurile și răspunsurile ei la fineguide.ai/api/core/docs sau încărcați openapi.json în instrumentele dumneavoastră."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Fineguide are API?",
+      "a": "Da. Un API REST cu 356 de operații documentate acoperă asistenții, cunoștințele și chaturile lor, CRM-ul, mesajele echipei, documentele din spațiul de lucru și Voice QA. Documentația este la fineguide.ai/api/core/docs."
+    },
+    {
+      "q": "Cum autentific cererile către API?",
+      "a": "Creați o cheie în Setări → Securitate → Chei API și trimiteți-o în antetul x-api-key la fiecare cerere. Nu mai trebuie niciun alt pas de autentificare."
+    },
+    {
+      "q": "Pot da contabilului sau unui instrument de rapoarte acces doar la citirea datelor din CRM?",
+      "a": "Da. Setați cheia pe Doar citire. Ea poate citi tot ce are voie să citească persoana care a creat-o, iar orice încercare de a schimba date este refuzată."
+    },
+    {
+      "q": "Pot crea contacte și oportunități direct din site-ul sau magazinul nostru?",
+      "a": "Da. Adresele CRM creează, caută, modifică și importă în bloc contacte, companii și oportunități și pot muta o oportunitate în altă etapă a pipeline-ului."
+    },
+    {
+      "q": "Am pierdut cheia API. O mai pot vedea?",
+      "a": "Din listă puteți afișa o cheie pentru scurt timp cu Afișați cheia. Dacă a fost ștearsă, creați o cheie nouă și actualizați integrarea; o cheie ștearsă este revocată definitiv."
+    }
+  ],
+  "related": [
+    "/ro/mcp/",
+    "/ro/crm/",
+    "/ro/automations/",
+    "/ro/integrations/webhooks/",
+    "/ro/integrations/n8n/",
+    "/ro/integrations/pbx-api/",
+    "/ro/integrations/website-chat-widget/",
+    "/ro/integrations/amocrm/"
+  ],
+  "sources": [
+    {
+      "url": "https://fineguide.ai/api/core/docs",
+      "title": "FineGuide REST API reference",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://spec.openapis.org/oas/latest.html",
+      "title": "OpenAPI Specification",
+      "read": "2026-12-10"
+    }
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend apps/ai-workspace/src/modules/settings/SettingsLayout.tsx:80-88 (Settings → Security → API Keys)",
+    "locales/en/settings.json:228-307 (API Keys: shown once, hidden in 30 s, Full access / Read only, enable/disable, delete revokes)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/rest-api/rest-api.guard.ts:63-80 (read-only key refused for changes; key limited to plan and creator's permissions)",
+    "rest-api.guard.ts:86-90 (x-api-key header); :118-123 (key stops when its holder left the organization)",
+    "ai-backoffice-api apps/backoffice-api/src/setup-docs.ts:5-24 ('FineGuide REST API', apiKey x-api-key), :26-133 (12 tag groups), :136-145 (docs + openapi.json path)",
+    "Live check 2026-12-10: curl https://fineguide.ai/api/core/docs → 200; docs/openapi.json → 234 paths, 356 operations, 12 groups",
+    "modules/rest-api/bot/bot.controller.ts:38-173, bot/action.controller.ts:35-131, bot/context/context.controller.ts:45-203, bot/session/session.controller.ts:59-153, bot/message/message.controller.ts:68-99, bot/metadata/metadata.controller.ts:19-73",
+    "modules/rest-api/crm/contact.controller.ts:33-357, company.controller.ts:28-171, lead.controller.ts:30-266, pipeline.controller.ts:30-218, task.controller.ts:19-224, comment.controller.ts:39-215",
+    "modules/rest-api/inbox/inbox.controller.ts:51-200 (threads, counts, participants, assign/route, read, notes, tags, drafts)",
+    "modules/rest-api/workspace/workspace.controller.ts:36-237; modules/rest-api/voice-qa/*.controller.ts (department, agent, evaluation, conversation, export calls & rule-results, dashboard)",
+    "modules/rest-api/widget-token.controller.ts:7-33 (short-lived widget token; org key stays on server)",
+    "answers-2026-12-10.md Q1 'Safe to claim' (contexts by REST: create, upload, update, resync, delete, list; random ids) and Q3 (apps without sign-in use an API key header)"
+  ],
+  "updated": "2026-12-14"
+}
