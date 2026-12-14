@@ -1,0 +1,131 @@
+{
+  "set": "guides",
+  "slug": "let-customers-book-appointments-in-chat",
+  "lang": "ro",
+  "title": "Programări online prin chatbot | Fineguide",
+  "description": "Cum lăsați asistentul Fineguide să verifice orele libere și să facă programarea direct în sistemul dumneavoastră, în chat, cu două acțiuni sau un flux n8n.",
+  "h1": "Programări online prin chatbot: clientul își alege ora direct în conversație",
+  "target_phrase": "programări online prin chatbot",
+  "answer": "Dați asistentului două acțiuni în meniul Acțiuni: una care cere sistemului de programări orele libere (serviciul și data ca parametri de intrare) și una care rezervă ora aleasă (nume, telefon, oră). Creați-le dintr-o comandă cURL sau dintr-un flux n8n care începe cu un webhook. Scrieți la „Când se folosește” când se aplică fiecare, testați-le și cereți asistentului să confirme detaliile înainte de programare.",
+  "takeaways": [
+    "Programarea în chat înseamnă doi pași pentru asistent: găsește orele libere, apoi rezervă ora aleasă de client.",
+    "Fiecare pas este o acțiune care apelează sistemul dumneavoastră de programări, direct sau printr-un flux n8n.",
+    "Asistentul strânge din conversație datele necesare (serviciul, ziua, numele, telefonul) înainte să trimită cererea.",
+    "La apelurile telefonice, asistentul preia o solicitare de apel înapoi, adăugată ca sarcină în CRM."
+  ],
+  "sections": [
+    {
+      "h2": "De ce să faceți programarea chiar în chat?",
+      "md": "Clientul care scrie pe WhatsApp „Pot veni joi după-amiază?” vrea un „da” și o oră. Dacă îl trimiteți pe o pagină de programări, o ia de la capăt: alege serviciul, derulează calendarul, își scrie din nou datele. Dacă îi dați un număr de telefon la ora 22, când nu răspunde nimeni, se programează în altă parte.\n\nCând asistentul vede orele libere și poate rezerva una, întrebarea devine programare. Fineguide face asta prin **Acțiuni**: „Ce poate face asistentul în celelalte sisteme în timpul chatului: să caute o comandă, să rezerve un interval orar, să deschidă un tichet.” Sistemul dumneavoastră de programări rămâne singura sursă de adevăr: asistentul citește din el și scrie în el, în chat, la orice oră, în română sau în rusă, după limba în care scrie clientul."
+    },
+    {
+      "h2": "Ce vă trebuie înainte să începeți?",
+      "md": "- **Un sistem de programări cu API** (sau unul cu care poate lucra n8n). Multe programe pentru saloane, clinici, service-uri auto și cursuri au unul; cereți documentația furnizorului.\n- **Două cereri**: una care întoarce orele libere pentru un serviciu și o zi, alta care creează programarea. Ideal, cu exemple de comenzi cURL.\n- **O cheie sau un token** care poate citi disponibilitatea și crea programări, și nimic mai mult.\n- **Regulile dumneavoastră scrise pe hârtie**: ce servicii se pot programa online, cu cât timp înainte, care e termenul minim, ce date trebuie să lase clientul."
+    },
+    {
+      "h2": "Cum construiți cele două acțiuni?",
+      "md": "Deschideți **Acțiuni** din meniul asistentului. Pentru fiecare cerere alegeți **„Dintr-o comandă cURL”** (lipiți comanda din documentație) sau **„Din n8n”** („Fluxurile de lucru n8n care încep cu un webhook. Alegeți unul pentru a-l transforma într-o acțiune”).\n\n**Acțiunea 1: orele libere.** Numele: `find_free_slots`. La **„Când se folosește”** puteți scrie: „Găsește orele libere pentru un serviciu într-o anumită zi, când clientul întreabă când poate veni sau vrea să se programeze.” **Parametri de intrare**: `service` și `date`, ambii obligatorii, fiecare cu o descriere ca asistentul să știe ce să întrebe („Serviciul dorit, de exemplu tuns sau vopsit”; „Ziua despre care întreabă clientul, în formatul AAAA-LL-ZZ”).\n\n**Acțiunea 2: programarea.** Numele: `book_slot`. „Când se folosește”: „Rezervă ora aleasă de client, după ce acesta a confirmat ora, serviciul, numele și telefonul.” Parametri: `slot`, `service`, `name`, `phone`, toți obligatorii.\n\nAplicația precizează că „asistentul citește numele și descrierea pentru a decide când să folosească acțiunea”, așa că scrieți atent aceste două fraze: a doua acțiune trebuie să ruleze doar după confirmarea clientului. Țineți cheile în antete, ca secrete salvate (`{{secrets.name}}`): cât timp un secret stă în adresă, asistentul omite acțiunea. Folosiți **Testați** pentru fiecare („Încercați cu acești parametri de intrare”, apoi „Trimiteți cererea”) înainte să le activați."
+    },
+    {
+      "h2": "Când are sens să treceți prin n8n?",
+      "md": "Dacă programul de programări nu are un API simplu sau programarea are mai mulți pași (verificați calendarul, creați programarea, trimiteți o confirmare, adăugați clientul într-o listă), construiți totul ca un flux n8n care începe cu un webhook și întoarce un rezultat scurt. Fineguide vă poate oferi un n8n administrat sau se poate conecta la al dumneavoastră, iar **„Din n8n”** transformă fluxul în acțiune. Asistentul vede o singură acțiune simplă, iar n8n face munca din spate. Tot așa puteți lucra și cu Google Calendar: un flux n8n care pornește dintr-un webhook și citește sau scrie în calendar."
+    },
+    {
+      "h2": "Ce instrucțiuni îi dați asistentului în jurul programării?",
+      "md": "Adăugați câteva rânduri la **Instrucțiuni personalizate**, în **Personalitatea asistentului**:\n\n- „Înainte de programare, repetați serviciul, ziua, ora și numele clientului și rugați-l să confirme.”\n- „Propuneți cel mult trei ore libere odată.”\n- „Dacă nicio oră nu i se potrivește, propuneți următoarea zi disponibilă.”\n- „Adresați-vă clientului cu «dumneavoastră».”\n\nÎn **Variabile de sesiune** puteți colecta din fiecare conversație serviciul și ziua programării, ca fluxurile de lucru și rapoartele să le folosească; iar cu **Colectarea clienților potențiali** pornită, datele clientului se salvează ca contact în CRM-ul Fineguide, cu conversația atașată.\n\nPentru **apelurile telefonice**, pe pagina **Voce** alegeți **„Preluați o solicitare de apel înapoi”** sau **„Preluați și solicitări de apel înapoi”**: „Asistentul notează ce dorește apelantul și numărul acestuia, apoi adaugă în CRM o sarcină pentru a-l suna înapoi.” Echipa face programarea și o confirmă."
+    },
+    {
+      "h2": "Exemplu: un salon de înfrumusețare din Orhei",
+      "md": "*Un exemplu ilustrativ, nu un client real.* Un salon din Orhei are trei meșteri: coafură, manichiură și cosmetică. Folosește un program online de programări cu API, iar cele mai multe mesaje vin seara, pe WhatsApp și Instagram, când salonul e deja închis.\n\nUn programator cu care colaborează salonul adaugă `find_free_slots` și `book_slot` din comenzile cURL din documentație, cu tokenul API salvat ca secret în antetul Authorization. Instrucțiunile spun: vopsitul durează două ore și nu se programează după ora 17; manichiura se poate programa cu cel puțin trei ore înainte; confirmați mereu înainte de programare; nu dați sfaturi despre alergii la vopsea, propuneți un test la salon.\n\nLa 21:40 o clientă, Maria, scrie: „Bună seara, aș vrea manichiură sâmbătă dimineață.” Asistentul întreabă ce tip de manichiură dorește, apelează `find_free_slots` pentru sâmbătă, propune 09:00, 10:30 și 12:00, îi cere numele și telefonul, repetă detaliile și rezervă 10:30 după ce Maria scrie „da”. Programarea apare în programul salonului, iar contactul în CRM-ul Fineguide, cu conversația legată. Duminică, o altă clientă scrie în rusă, și asistentul face același lucru în rusă."
+    },
+    {
+      "h2": "Ce greșeli să evitați?",
+      "md": "- **Programare fără confirmare.** Repetați întotdeauna detaliile și așteptați un „da”. Scrieți asta în Instrucțiunile personalizate și în „Când se folosește” al acțiunii a doua.\n- **Date scrise liber.** „Joia viitoare” nu înseamnă nimic pentru un API. Descrieți formatul în descrierea parametrului, ca asistentul să-l convertească.\n- **Fusul orar.** Dacă se programează și clienți din diaspora, cereți sistemului să întoarcă orele în ora locală și spuneți asta în răspuns.\n- **Toate orele odată.** Zece variante într-un mesaj nu se pot citi. Cereți trei.\n- **Nicio cale de anulare sau mutare.** Clienții vor întreba. Adăugați o a treia acțiune pentru asta sau trimiteți aceste conversații unui om, cu un motiv propriu în **Transfer către un operator**."
+    },
+    {
+      "h2": "Cum verificați că programările funcționează?",
+      "md": "Faceți chiar dumneavoastră trei programări de test în chat: una simplă, una pentru o zi deja plină, una în care vă răzgândiți înainte de confirmare. Verificați fiecare în sistemul de programări. Apoi citiți în prima săptămână conversațiile reale în **Conversații** și urmăriți în **Analiză** conversațiile despre programări care rămân nerezolvate."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Scrieți regulile de programare",
+      "text": "Serviciile care se pot programa online, termenul minim, datele pe care le lasă clientul."
+    },
+    {
+      "name": "Adăugați acțiunea pentru orele libere",
+      "text": "În Acțiuni alegeți „Dintr-o comandă cURL” sau „Din n8n”; numiți-o find_free_slots și adăugați service și date ca parametri de intrare obligatorii.",
+      "screen": "media/screens/assistant-actions.png"
+    },
+    {
+      "name": "Adăugați acțiunea de programare",
+      "text": "Adăugați book_slot cu slot, service, name și phone ca parametri; păstrați cheia într-un antet, ca secret.",
+      "screen": "media/screens/assistant-action-edit.png"
+    },
+    {
+      "name": "Testați ambele acțiuni",
+      "text": "Folosiți Testați → „Trimiteți cererea” cu valori reale și verificați că programarea apare în sistemul dumneavoastră."
+    },
+    {
+      "name": "Adăugați regulile în Instrucțiuni personalizate",
+      "text": "În Personalitatea asistentului cereți confirmarea detaliilor înainte de programare și cel mult trei ore propuse.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Setați apelurile să preia solicitări de apel înapoi",
+      "text": "Pe pagina Voce alegeți „Preluați o solicitare de apel înapoi” (sau „Preluați și solicitări de apel înapoi”), ca programările cerute la telefon să devină sarcini în CRM.",
+      "screen": "media/screens/crm-tasks-board.png"
+    },
+    {
+      "name": "Faceți programări de test și verificați",
+      "text": "Faceți trei programări de test în chat și citiți conversațiile din prima săptămână."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Chatbotul poate face programarea direct în programul nostru de programări?",
+      "a": "Da, în chat, dacă programul are un API (sau n8n poate ajunge la el). Două acțiuni fac asta: una găsește orele libere, cealaltă rezervă ora aleasă."
+    },
+    {
+      "q": "Asistentul AI poate programa clienții și la telefon?",
+      "a": "La apeluri, asistentul preia o solicitare de apel înapoi: notează ce dorește apelantul și numărul lui și adaugă o sarcină în CRM, iar echipa face programarea."
+    },
+    {
+      "q": "Clientul primește o confirmare?",
+      "a": "Asistentul confirmă programarea în chat. Un e-mail sau un mesaj de confirmare îl trimite sistemul dumneavoastră de programări sau fluxul n8n din spatele acțiunii."
+    },
+    {
+      "q": "Pot folosi Google Calendar pentru programări?",
+      "a": "Da, printr-un flux n8n care începe cu un webhook și lucrează cu calendarul, transformat în acțiune cu „Din n8n”."
+    },
+    {
+      "q": "Cum evit două programări la aceeași oră?",
+      "a": "Lăsați sistemul de programări să decidă: asistentul îi cere întâi orele libere și programează tot prin el, deci se aplică regulile lui."
+    }
+  ],
+  "related": [
+    "/ro/guides/set-business-hours-for-ai-assistant/",
+    "/ro/guides/put-ai-chat-on-a-qr-code/",
+    "/ro/guides/add-ai-chatbot-to-wordpress/",
+    "/ro/integrations/n8n/",
+    "/ro/integrations/google-calendar/",
+    "/ro/industries/beauty-salons/whatsapp-assistant/",
+    "/ro/industries/dental-clinics/whatsapp-assistant/",
+    "/ro/guides/confirm-appointments-by-phone/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-action-edit.png",
+    "media/screens/assistant-persona.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-actions.json page.description (\"look up an order, book a slot, open a ticket\"), toolbar (From n8n, From a cURL command), form.what.description (\"reads the name and the description to decide when to use it\"), form.inputs.*, form.request.secretInAddress, test.*, n8n.description",
+    "BRIEF 4.4 n8n managed or your own; BRIEF 0/SPEC Wave 2: booking in the customer's own system confirmed for chat only; on calls → callback task",
+    "FE locales/en/agents-voice.json handoff.callbackOnly.label/hint (\"adds a callback task to your CRM\"), handoff.callback.label",
+    "FE locales/en/agents-variables.json page.description; FE agents-features.json leads.*; lead capture (API modules/crm/lead/lead.service.ts)",
+    "FE locales/en/agents.json persona.instructions"
+  ],
+  "updated": "2026-12-14"
+}
