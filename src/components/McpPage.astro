@@ -12,6 +12,7 @@ import type { Lang } from '../i18n/utils';
 import { MCP_AREA_COUNTS, MCP_COPY, MCP_ENDPOINT, MCP_TOOL_GROUPS, MCP_TOTAL_ACTIONS } from '../data/mcp';
 // Every action by name, as the server's catalog has it (scripts/mcp-actions.mjs): readable before signing in.
 import MCP_ACTIONS from '../data/mcp-actions.json';
+import { productLd } from '../lib/structured-data';
 
 const lang = getLangFromUrl(Astro.url) as Lang;
 const t = useTranslations(lang);
@@ -19,35 +20,9 @@ const c = MCP_COPY[lang];
 const SITE = 'https://fineguide.ai';
 const pageUrl = new URL(getLocalizedPath('/mcp', lang), SITE).href;
 
-// The publisher as the owner states it (2026-11-25): FineGuide, a product of EightCell Labs, Inc. (Delaware, USA).
-const publisher = {
-  '@type': 'Organization',
-  name: 'FineGuide',
-  url: `${SITE}/`,
-  email: 'ops@fineguide.ai',
-  telephone: '+1-408-313-8452',
-  parentOrganization: {
-    '@type': 'Organization',
-    name: 'EightCell Labs, Inc.',
-    address: { '@type': 'PostalAddress', addressRegion: 'DE', addressCountry: 'US' },
-  },
-};
-
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'FineGuide MCP server',
-    applicationCategory: 'BusinessApplication',
-    applicationSubCategory: 'Model Context Protocol server',
-    operatingSystem: 'Web',
-    url: pageUrl,
-    inLanguage: lang,
-    description: c.meta.description,
-    featureList: MCP_TOOL_GROUPS.flatMap((g) => g.tools.map(([name]) => `${name}: ${c.tools.lines[name]}`)),
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-    publisher,
-  },
+  // A Service, not a SoftwareApplication: see src/lib/structured-data.ts.
+  productLd({ name: 'FineGuide MCP server', url: pageUrl, id: `${pageUrl}#service`, description: c.meta.description }),
   {
     '@context': 'https://schema.org',
     '@type': 'HowTo',

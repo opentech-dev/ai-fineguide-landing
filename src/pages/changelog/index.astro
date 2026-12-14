@@ -10,6 +10,7 @@ import ClosingCta from '../../components/ClosingCta.astro';
 import { useTranslations } from '../../i18n/utils';
 import { LABELS as CL } from '../../components/compare/labels';
 import { CHANGES, changeId, changesByMonth } from '../../data/changelog';
+import { fineguideRef } from '../../lib/structured-data';
 
 const SITE = 'https://fineguide.ai';
 const t = useTranslations('en');
@@ -27,7 +28,7 @@ const jsonLd = {
   description,
   dateModified: latest,
   publisher: { '@id': `${SITE}/#org` },
-  about: { '@type': 'SoftwareApplication', name: 'Fineguide', url: `${SITE}/`, applicationCategory: 'BusinessApplication' },
+  about: fineguideRef,
   mainEntity: {
     '@type': 'ItemList',
     itemListOrder: 'https://schema.org/ItemListOrderDescending',

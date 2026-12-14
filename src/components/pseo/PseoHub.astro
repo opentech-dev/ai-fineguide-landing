@@ -16,6 +16,7 @@ import { LABELS as CL } from '../compare/labels';
 import { SETS, SITE, groupOf, hubLangs, listName, longDate as longDateEn, parts, pseoRecords, setCopy, ui, type PseoLang, type SetId } from '../../pseo/site';
 import { humanize } from '../../pseo/config.mjs';
 import { HAS_CHANGES } from '../../changes/data';
+import { fineguideRef } from '../../lib/structured-data';
 
 interface Props {
   set: SetId;
@@ -65,7 +66,7 @@ const jsonLd = {
   description,
   ...(updated ? { dateModified: updated } : {}),
   publisher: { '@id': `${SITE}/#org` },
-  about: { '@type': 'SoftwareApplication', name: 'Fineguide', url: `${SITE}/`, applicationCategory: 'BusinessApplication' },
+  about: fineguideRef,
   mainEntity: {
     '@type': 'ItemList',
     numberOfItems: listed.length,

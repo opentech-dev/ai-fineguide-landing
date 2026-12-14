@@ -13,6 +13,7 @@ import ClosingCta from '../ClosingCta.astro';
 import { useTranslations } from '../../i18n/utils';
 import { LABELS as CL } from '../compare/labels';
 import { SETS, SITE, listName } from '../../pseo/site';
+import { fineguideRef } from '../../lib/structured-data';
 import {
   AREAS, BASE, CORE, GROUPS, GROUP_INFO, TOTAL_ACTIONS, actionPages, actionsOf, callsText, day, groupLabel, groupPages, medianText,
   statOf, successText, usage, windowText,
@@ -39,7 +40,7 @@ const jsonLd = {
   description: set.hub.description,
   ...(updated ? { dateModified: u.day && u.day > updated ? u.day : updated } : {}),
   publisher: { '@id': `${SITE}/#org` },
-  about: { '@type': 'SoftwareApplication', name: 'Fineguide', url: `${SITE}/`, applicationCategory: 'BusinessApplication' },
+  about: fineguideRef,
   mainEntity: {
     '@type': 'ItemList',
     numberOfItems: groups.length + actions.length,

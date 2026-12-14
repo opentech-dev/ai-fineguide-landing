@@ -14,6 +14,7 @@ import { useTranslations, getLocalizedPath, type Lang } from '../../i18n/utils';
 import { COMPETITORS, FINEGUIDE_FACTS, FINEGUIDE_SOURCES, comparePath, pick, sitePath, type CompareLang, type Fact } from '../../data/compare';
 import { LABELS as CL } from '../compare/labels';
 import { guide, bestPath, BEST_LABELS } from '../../data/best';
+import { pageDates, routeFile } from '../../lib/structured-data';
 
 interface Props {
   lang: CompareLang;
@@ -67,8 +68,8 @@ const jsonLd = [
     description: c.meta.description,
     url,
     inLanguage: lang,
-    datePublished: g.updated,
-    dateModified: g.updated,
+    // Published when the route file landed; modified at the newest of this language's copy and the guide's own date.
+    ...pageDates(path, [`src/data/best/${slug}.ts#${lang}`, routeFile(path) ?? ''], [g.updated]),
     author: { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Fineguide.AI', url: `${SITE}/` },
     publisher: { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Fineguide.AI', logo: { '@type': 'ImageObject', url: `${SITE}/images/fineguide-mark-512.png` } },
     image: `${SITE}/images/og-default.png`,

@@ -10,20 +10,25 @@ import ClosingCta from '../components/ClosingCta.astro';
 import ProductAnswers from '../components/ProductAnswers.astro';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import type { Lang } from '../i18n/utils';
+import { pageDates, pageUrl, productLd, webPageLd } from '../lib/structured-data';
 
 const lang = getLangFromUrl(Astro.url) as Lang;
 const t = useTranslations(lang);
 const p = t.voiceQaPage;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Fineguide Voice QA',
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web',
-  description: p.meta.description,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
-};
+// The module as a Service and the page with its dates (src/lib/structured-data.ts explains both).
+const url = pageUrl(Astro.url.pathname);
+const jsonLd = [
+  productLd({ name: 'Fineguide Voice QA', url, id: `${url}#service`, description: p.meta.description }),
+  webPageLd({
+    url,
+    name: p.meta.title,
+    description: p.meta.description,
+    lang,
+    about: { '@id': `${url}#service` },
+    dates: pageDates(Astro.url.pathname, [`src/i18n/${lang}.ts#voiceQaPage`]),
+  }),
+];
 ---
 
 <Layout title={p.meta.title} description={p.meta.description} lang={lang} jsonLd={jsonLd}>

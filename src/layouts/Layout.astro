@@ -5,6 +5,7 @@ import { publishedMadeLanguages } from '../i18n/published.mjs';
 import CookieConsent from '../components/CookieConsent.astro';
 import { founderRef } from '../data/people';
 import { moldovaContactPointLd, moldovaLocationLd } from '../data/local-contact';
+import { pageDates, routeFile, webPageLd } from '../lib/structured-data';
 
 interface Props {
   title: string;
@@ -12,7 +13,7 @@ interface Props {
   lang?: Lang;
   /** Absolute-from-root path to the social card. Defaults to the brand card. */
   ogImage?: string;
-  /** Extra JSON-LD for this page (SoftwareApplication, FAQPage, …). */
+  /** Extra JSON-LD for this page (Service, WebPage, FAQPage, …; shared pieces in src/lib/structured-data.ts). */
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Keep a page out of the index (none currently need it, but thank-you
       pages and the like will). */
@@ -90,6 +91,11 @@ const hreflangCluster: Array<[string, string]> = Array.isArray(hreflang)
     : [];
 
 const ldBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+// Every page says what it is and when it was published and last changed (src/lib/structured-data.ts, dates from git).
+// A page that brings its own page node (a WebPage kind or an Article kind) keeps it; the others get a WebPage here.
+// Not the home pages (their node is the WebSite) and not the blog posts (they bring their own BlogPosting).
+const PAGE_TYPES = new Set(['WebPage', 'AboutPage', 'CollectionPage', 'ContactPage', 'ProfilePage', 'ItemPage', 'QAPage', 'Article', 'TechArticle', 'BlogPosting', 'NewsArticle', 'Report']);
+const hasPageNode = ldBlocks.some((b) => [b, ...((b['@graph'] as Record<string, unknown>[] | undefined) ?? [])].some((n) => [n['@type']].flat().some((t) => PAGE_TYPES.has(String(t)))));
 
 // Site-wide identity. Emitted once per page so any page can be the one a
 // crawler happens to land on first; other blocks point at it by its @id. The
@@ -157,6 +163,9 @@ const organizationLd = {
 // label is the title up to the first separator, which is how these titles are
 // already written ("CRM | … | Fineguide.ai").
 const isHome = path === '/' || path === '/ro/' || path === '/ru/';
+const pageLd = isHome || hasPageNode || article
+  ? null
+  : webPageLd({ url: canonical, name: title.split('|')[0].trim(), description, lang: htmlLang, dates: pageDates(path, [routeFile(path) ?? '']) });
 // The site itself, on its home pages (where Google looks for it).
 const websiteLd = isHome
   ? { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Fineguide.AI', inLanguage: lang, publisher: { '@id': `${SITE}/#org` } }
@@ -230,6 +239,7 @@ const breadcrumbLd = isHome
         <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)} />
       )
     }
+    {pageLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(pageLd)} />}
     {
       ldBlocks.map((block) => (
         <script type="application/ld+json" is:inline set:html={JSON.stringify(block)} />

@@ -35,6 +35,7 @@ import {
 import { BEST_GUIDES, bestPath } from '../../data/best';
 import { LABELS, checkedLine } from './labels';
 import type { CompareCopy, Line } from './types';
+import { fineguideRef, pageDates, rivalRef, routeFile } from '../../lib/structured-data';
 
 interface Props {
   lang: CompareLang;
@@ -117,30 +118,23 @@ const otherComparisons = COMPARE_PAGES.filter((p) => p.slug !== slug).map((p) =>
 }));
 
 const jsonLd = [
+  // A written comparison, so an Article: published when its route file landed, modified at the newest of its copy
+  // in this language and the day the facts were read (src/lib/structured-data.ts). The products it compares are
+  // Service nodes: a SoftwareApplication without ratings fails Google's rich-results check.
   {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: copy.title,
-    url,
-    inLanguage: lang,
+    '@type': 'Article',
+    headline: copy.title,
     description: copy.description,
-    dateModified: CHECKED,
-    isPartOf: { '@type': 'WebSite', name: 'Fineguide.ai', url: `${SITE}/` },
-    about: [
-      {
-        '@type': 'SoftwareApplication',
-        name: 'Fineguide',
-        url: `${SITE}/`,
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web',
-      },
-      ...rivals.map((r) => ({
-        '@type': 'SoftwareApplication',
-        name: r.name,
-        url: r.url,
-        applicationCategory: 'BusinessApplication',
-      })),
-    ],
+    url,
+    mainEntityOfPage: url,
+    inLanguage: lang,
+    ...pageDates(path, [routeFile(path) ?? '', `src/data/compare-pages/${slug}.ts#${lang}`], [CHECKED]),
+    author: { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Fineguide.AI', url: `${SITE}/` },
+    publisher: { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Fineguide.AI', logo: { '@type': 'ImageObject', url: `${SITE}/images/fineguide-mark-512.png` } },
+    image: `${SITE}/images/og-default.png`,
+    isPartOf: { '@id': `${SITE}/#website` },
+    about: [fineguideRef, ...rivals.map((r) => rivalRef(r.name, r.url))],
   },
   {
     '@context': 'https://schema.org',

@@ -18,6 +18,7 @@ import {
   ACTIONS, BASE, CORE, GROUP_INFO, KIND_LABEL, MODULE_LABEL, TOTAL_ACTIONS, actionPages, actionPath, actionsOf, callsText, day, groupLabel,
   groupPath, isActionPage, medianText, statOf, successText, usage, verbOf, windowText, type Action, type McpRecord,
 } from '../../pseo/mcp-tools/data';
+import { fineguideProductLd } from '../../lib/structured-data';
 
 interface Props {
   record: McpRecord;
@@ -72,17 +73,7 @@ const jsonLd: Record<string, unknown>[] = [
     proficiencyLevel: 'Beginner',
     dependencies: 'A Fineguide account and an AI app that connects to remote MCP servers',
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    '@id': `${SITE}/#app`,
-    name: 'Fineguide',
-    url: `${SITE}/`,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
-    publisher: { '@id': `${SITE}/#org` },
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', description: 'Free plan', url: `${SITE}/pricing/` },
-  },
+  fineguideProductLd(),
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',

@@ -36,7 +36,7 @@ export interface Solution {
   image: string;
   /** Alt text per language. */
   imageAlt: { en: string; ro: string; ru: string };
-  /** SoftwareApplication name for JSON-LD, e.g. 'Fineguide Call Center'. */
+  /** The capability's name in JSON-LD (a Service node), e.g. 'Fineguide Call Center'. */
   appName: string;
   /** Date the claims were checked against the code (YYYY-MM-DD). */
   checked: string;

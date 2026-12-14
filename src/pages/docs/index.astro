@@ -16,6 +16,7 @@ import { useTranslations } from '../../i18n/utils';
 import { LABELS as CL } from '../../components/compare/labels';
 import { MCP_ENDPOINT, MCP_TOTAL_ACTIONS } from '../../data/mcp';
 import { groupOf, listName, pseoRecords } from '../../pseo/site';
+import { fineguideRef } from '../../lib/structured-data';
 
 const SITE = 'https://fineguide.ai';
 const t = useTranslations('en');
@@ -41,7 +42,7 @@ const jsonLd = [
     inLanguage: 'en',
     dateModified: '2026-12-10',
     publisher: { '@id': `${SITE}/#org` },
-    about: { '@type': 'SoftwareApplication', name: 'Fineguide', url: `${SITE}/`, applicationCategory: 'BusinessApplication' },
+    about: fineguideRef,
     hasPart: [
       { '@type': 'WebAPI', name: 'Fineguide REST API', documentation: REF, url: `${SITE}/api/core/rest/`, provider: { '@id': `${SITE}/#org` } },
       { '@type': 'WebAPI', name: 'Fineguide MCP server', documentation: `${SITE}/mcp/`, url: MCP_ENDPOINT, provider: { '@id': `${SITE}/#org` } },

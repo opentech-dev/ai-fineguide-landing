@@ -20,6 +20,7 @@ import { SCREENS_DIR, SCREENS_URL, humanize } from '../../pseo/config.mjs';
 import { screenCaption } from '../../pseo/screens';
 import { stepsAfterSection, templateMarkdown } from '../../pseo/markdown';
 import { factsOf } from '../../changes/data';
+import { fineguideProductLd } from '../../lib/structured-data';
 
 interface Props {
   record: PseoRecord;
@@ -82,17 +83,8 @@ const sources = r.sources ?? [];
 const facts = factsOf(r);
 const unreadable = facts.perSource.filter((x) => x.unreadable).length;
 
-const fineguideApp = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  '@id': `${SITE}/#app`,
-  name: 'Fineguide',
-  url: `${SITE}/`,
-  applicationCategory: 'BusinessApplication',
-  operatingSystem: 'Web',
-  publisher: { '@id': `${SITE}/#org` },
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', description: 'Free plan', url: `${SITE}/pricing/` },
-};
+// Fineguide as a Service, not a SoftwareApplication (src/lib/structured-data.ts says why).
+const fineguideApp = fineguideProductLd();
 const jsonLd: Record<string, unknown>[] = [
   {
     '@context': 'https://schema.org',
@@ -109,7 +101,7 @@ const jsonLd: Record<string, unknown>[] = [
     mainEntityOfPage: url,
     about: { '@id': `${SITE}/#app` },
     keywords: r.target_phrase,
-    ...(sources.length ? { citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url, dateRead: s.read })) } : {}),
+    ...(sources.length ? { citation: sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) } : {}),
   },
   fineguideApp,
   {

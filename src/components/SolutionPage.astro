@@ -16,6 +16,7 @@ import ClosingCta from './ClosingCta.astro';
 import { getLangFromUrl, getLocalizedPath, useTranslations, type Lang } from '../i18n/utils';
 import { solution } from '../data/solutions';
 import FurtherReading from './FurtherReading.astro';
+import { pageDates, productLd, routeFile, webPageLd } from '../lib/structured-data';
 
 interface Props {
   slug: string;
@@ -34,21 +35,19 @@ const base = img.replace(/\.(jpg|png)$/, '');
 const DIMS: Record<string, [number, number]> = {"office-golden.jpg": [1584, 672], "partner-handshake.jpg": [1672, 941], "account-review.jpg": [1376, 768], "voice-desk.jpg": [1376, 768], "tablet-review.jpg": [1376, 768], "agent-call.jpg": [1408, 768], "call-review.jpg": [1376, 768], "channels-phone.jpg": [1376, 768], "partner-consultant.jpg": [1200, 800], "partner-call.jpg": [900, 1124], "partner-payout.jpg": [1200, 800], "team-collab.jpg": [1408, 768]};
 const [w, h] = DIMS[s.image] ?? [1376, 768];
 
+// The capability as a Service and the page with its dates (src/lib/structured-data.ts explains both): published when
+// the route file landed, modified at the newest of this language's copy, the route file and the facts-checked date.
+const path = getLocalizedPath(`/${slug}`, lang);
 const jsonLd = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: s.appName,
+  productLd({ name: s.appName, url, id: `${url}#service`, description: c.meta.description }),
+  webPageLd({
     url,
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
+    name: c.meta.title,
     description: c.meta.description,
-    inLanguage: lang,
-    publisher: { '@id': `${SITE}/#org` },
-    dateModified: s.checked,
-    featureList: c.capabilities.items.map((i) => i.term),
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR', description: 'Free plan' },
-  },
+    lang,
+    about: { '@id': `${url}#service` },
+    dates: pageDates(path, [`src/data/solutions/${slug.replace('/', '-')}.ts#${lang}`, routeFile(path) ?? ''], [s.checked]),
+  }),
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
