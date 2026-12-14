@@ -1,0 +1,114 @@
+{
+  "set": "industries",
+  "slug": "telecom/call-scoring",
+  "lang": "ro",
+  "title": "Evaluarea apelurilor pentru operatori telecom | Fineguide",
+  "description": "Evaluarea calității apelurilor pentru operatori telecom: facturare, suport și retenție cu reguli proprii, plus alertă la schimbări SIM riscante.",
+  "h1": "Evaluarea calității apelurilor pentru operatori de telecomunicații",
+  "target_phrase": "evaluare calitate apeluri telecom",
+  "answer": "Evaluarea apelurilor la un operator telecom înseamnă că fiecare apel din call center e transcris și punctat după regulile scrise pentru ghișeul respectiv. În Voice QA din Fineguide fiecare ghișeu e un departament cu reguli ponderate proprii, un rezultat precum Rezolvat sau Păstrat, date ale apelului precum suma contestată și file Necesită atenție care scot în față apelurile riscante, de pildă o schimbare de SIM fără verificare completă.",
+  "takeaways": [
+    "Fiecare ghișeu are departamentul lui în Voice QA: facturarea, suportul tehnic, retenția și schimbările de cont se judecă diferit.",
+    "Verificarea identității înainte de o schimbare de SIM sau o portare are cele mai multe puncte și o filă Necesită atenție proprie.",
+    "Rezultate precum Rezolvat la apel sau Păstrat, cu motive, arată de ce apelurile nu s-au încheiat bine.",
+    "Datele apelului scot în evidență contestațiile de roaming, apelurile din timpul avariilor și concurenții numiți.",
+    "Scorurile mici devin sarcini de coaching cu un șablon de flux de lucru."
+  ],
+  "sections": [
+    {
+      "h2": "Ce apeluri merită evaluate la un operator?",
+      "md": "Toate, pentru că riscul e împrăștiat în fiecare coadă. Un operator de mobil și internet aude zilnic apeluri ca acestea, în română și în rusă:\n\n- „Factura e dublă luna asta. Am fost o săptămână în Turcia, credeam că roamingul e inclus.”\n- „De duminică n-am semnal acasă. E avarie în zonă?”\n- „Internetul cade în fiecare seară pe la opt.”\n- „Mi-am pierdut telefonul. Puteți muta numărul pe o cartelă nouă azi?”\n- „Contractul se termină luna viitoare. Ce-mi oferiți, că altfel plec.”\n- „Mi-ați pus o penalitate de reziliere pe care n-am acceptat-o.”\n- „Mă mut. Vine internetul cu mine și când vine tehnicianul?”\n- „Cineva a comandat un telefon pe contul meu. Nu eu.”\n\nUn supervizor care ascultă câteva apeluri pe operator pe lună vede poate unu-două procente din trafic. Voice QA punctează fiecare apel înregistrat după regulile dumneavoastră, așa că apelul în care un operator a mutat un număr pe o cartelă nouă după o singură întrebare de securitate e găsit în aceeași zi, nu la sfârșitul trimestrului."
+    },
+    {
+      "h2": "Cum împărțiți departamentele în Voice QA?",
+      "md": "Un departament în Voice QA înseamnă un set de reguli, un rezultat, date ale apelului și file **Necesită atenție**. Apelurile de facturare, cele de defecțiuni și cele de retenție reușesc în moduri diferite, deci fiecare ghișeu primește departamentul lui la **Voice QA → Departamente → Adăugați un departament**, cu **Evaluare ponderată**, ca regulile importante să aibă cele mai multe puncte.\n\n| Departament | Cum arată un apel bun | Rezultatul numărat |\n|---|---|---|\n| Facturare și cont | Taxa e explicată sau corectată, titularul e verificat înainte de schimbări | Rezolvat la apel (Da sau nu) |\n| Suport tehnic | Avariile cunoscute se verifică primele, defecțiunea e reparată sau vine un tehnician | Reparat, Tehnician programat, Escaladat, Nereparat |\n| Retenție | Motivul plecării e înțeles, oferta se potrivește, o reziliere fermă e respectată | Păstrat, Abonament mai mic, Reziliat |\n| Vânzări | Nevoile sunt întrebate, costul total pe contract e spus clar | Comandă plasată (Da sau nu) |\n\nÎn interiorul departamentului, regulile din **General** se aplică la fiecare apel. Regulile de situație le puneți într-o categorie proprie, evaluată **Doar la apelurile cărora li se aplică**, cu **Ce acoperă** de tipul „Apelantul cere o cartelă SIM nouă, un eSIM sau mutarea numărului pe alt aparat ori la alt operator”. O regulă care nu se aplică nu intră în scor, deci o simplă întrebare despre sold nu pierde puncte pentru că n-a trecut prin regulile de SIM."
+    },
+    {
+      "h2": "De ce verificarea înainte de schimbarea SIM are cele mai multe puncte?",
+      "md": "Pentru că o schimbare de SIM făcută pentru omul greșit îi dă acestuia apelurile clientului și codurile de confirmare trimise de bancă. Fiecare operator are propriii pași de verificare; scrieți-i exact în criteriul de trecere al regulii.\n\nÎn tabelul de exemplu, „Verificare completă înainte de orice schimbare de SIM sau număr” valorează 25 din 100 de puncte. Doar ponderea nu ajunge, așa că adăugați și o filă **Necesită atenție**, de pildă „Schimbare SIM fără verificare completă”: listează orice apel în care regula a primit zero, cu pasul următor „Verificați contul azi și contactați clientul pe un canal confirmat”. Porniți **Doar citatele găsite în transcriere**, ca fila să arate ce a spus efectiv operatorul."
+    },
+    {
+      "h2": "Ce date ale apelului merită extrase?",
+      "md": "Datele apelului sunt ce citește AI-ul din fiecare apel pe lângă scor, iar fluxurile de lucru pot reacționa la ele. Pentru operatori:\n\n- **legat_de_avarie** (Da sau nu): problema se potrivește cu o avarie cunoscută. Un salt anunță echipa de rețea înaintea cozii de tichete.\n- **taxa_contestata** (O valoare din listă: Roaming, Număr cu tarif special, Penalitate de reziliere, Date peste pachet, Rată aparat, Altceva).\n- **ajustare_acordata** (Număr): corecția de factură acordată, 0 dacă nu e cazul.\n- **concurent_numit** (Text): operatorul la care spune clientul că pleacă.\n- **portare_ceruta** (Da sau nu).\n\nLa ghișeul de facturare, adăugați motive la **Când nu este un succes** pentru rezultatul Rezolvat: „Necesită investigație”, „Clientul contestă regula”, „Așteaptă altă echipă”, „Apelant neverificat”. Rapoartele arată apoi de ce apelurile n-au fost rezolvate, iar un clic pe motiv listează apelurile, începând cu scorul cel mai mic."
+    },
+    {
+      "h2": "Cum ajung apelurile în Voice QA?",
+      "md": "Prin **Integrare personalizată** (orice centrală cu API HTTP, pornind de la un șablon și testată înainte de salvare), din aplicația **Înregistrator Android** pentru agenții din teren și șefii de magazin, sau prin încărcare. În **Procesare** porniți **Evaluați apelurile noi** și **Transcrieți apelurile noi**. La **Numere excluse** adăugați liniile interne, centrul de operare a rețelei și mobilele tehnicienilor.\n\nÎn Moldova cozile sunt aproape mereu bilingve. Regulile pot rămâne într-o limbă, iar apelurile pot fi în alta; setați **Limba raportului** pe limba în care citesc supervizorii. Rapoartele se pot scrie în 30 de limbi. Fiecare apel evaluat arată transcrierea, sentimentul, Trecut, Parțial sau Picat pe fiecare regulă aplicată, citate, o concluzie și sugestii, iar scorul apare și pe contactul clientului din CRM."
+    },
+    {
+      "h2": "Ce fluxuri de lucru transformă scorurile în acțiuni?",
+      "md": "Porniți de la șablonul „Coaching after a low-scoring call” (**Fluxuri de lucru → Șabloane → Folosiți acest șablon**; numele apare în engleză). Rulează **La evaluarea unui apel**: când un apel are sub 60 sau pică regula numită „Greeting”, creează o sarcină de analiză a apelului cu operatorul, cu termen de 2 zile, și notifică responsabilul de calitate. Înainte de activare, înlocuiți „Greeting” cu regula de verificare SIM, puneți pragul dumneavoastră în locul lui 60 și dați sarcina șefului de echipă.\n\nUn al doilea flux păzește banii: **La evaluarea unui apel** → **Dacă / altfel** pe ajustare_acordata peste limita ghișeului → **Notificați** managerul de facturare, cu link la apel. Rulați fiecare flux din **Teste**: testul nu scrie nimic."
+    },
+    {
+      "h2": "Ce cifre citește săptămânal responsabilul de calitate?",
+      "md": "- **Scorul mediu și apelurile sub 60**, pe departament: **Voice QA → Rapoarte → Progres**, cu **Evoluție în timp** și **Ce s-a schimbat** față de perioada anterioară.\n- **Rata Rezolvat la apel** la facturare și **rata Păstrat** la retenție: **Cum s-au încheiat apelurile**, apoi motivele.\n- **Regulile cele mai slabe**: **Rapoarte → Reguli**. Dacă regula de verificare e între ultimele trei, instruiți echipa înainte de orice altceva.\n- **Operatorii sub prag**: lista **Personal**.\n- **Ponderea avariilor**: legat_de_avarie pe zi, comparat cu jurnalul de incidente."
+    },
+    {
+      "h2": "Cum arată o săptămână de apeluri evaluate? Un exemplu",
+      "md": "O ilustrare, nu date reale. Un operator regional cu 40 de operatori și circa 6.000 de apeluri înregistrate pe săptămână:\n\n- **Luni**: o fibră tăiată într-un oraș. legat_de_avarie sare la o treime din apelurile de suport până la 11:00, iar regula „Verifică întâi avariile cunoscute” scade: operatorii depanează routere înainte să se uite pe harta avariilor. Șeful de echipă trimite o atenționare la prânz.\n- **Marți**: fila „Schimbare SIM fără verificare completă” arată două apeluri. Unul e o eroare de context (verificarea s-a făcut înainte de transfer), celălalt e o problemă reală; contul e verificat în aceeași zi.\n- **Miercuri**: motivul principal pentru facturi nerezolvate e „Clientul contestă regula”, aproape mereu despre roaming. Responsabilul de facturare clarifică explicația din scriptul operatorilor.\n- **Vineri**: scorul mediu a crescut cu două puncte, iar regula de verificare a ieșit dintre cele mai slabe trei."
+    }
+  ],
+  "table": {
+    "caption": "Exemplu de reguli Voice QA pentru ghișeul de facturare și cont al unui operator (ponderat, total 100)",
+    "columns": ["Regulă", "Ce înseamnă trecut", "Pondere"],
+    "rows": [
+      ["Verifică titularul înainte de datele contului", "Parcurge pașii de verificare ai operatorului înainte să discute taxe sau date din cont", "15"],
+      ["Verificare completă înainte de orice schimbare de SIM sau număr", "Nicio schimbare de SIM, eSIM sau portare până nu e trecut fiecare pas de verificare; refuzul se face politicos", "25"],
+      ["Explică taxa contestată pe înțeles", "Spune ce e taxa, când a apărut și ce regulă tarifară s-a aplicat", "15"],
+      ["Verifică o eroare cunoscută înainte de refuz", "Verifică dacă taxa poate veni dintr-o problemă de facturare sau de rețea cunoscută", "10"],
+      ["Spune ajustarea și când apare", "Spune corecția și pe ce factură apare sau spune clar că nu se aplică", "10"],
+      ["Propune o prevenire", "Pomenește o limită de consum, o opțiune de roaming sau o blocare unde se potrivește", "10"],
+      ["Recapitulează și dă o referință", "Repetă ce s-a stabilit și dă un număr de caz", "10"],
+      ["Ton respectuos", "Fără vină aruncată pe client, ironie sau întreruperi", "5"]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Putem evalua într-un singur loc apelurile din mai multe call centere sau de la o firmă externă?",
+      "a": "Da. Păstrați câte un departament pe ghișeu și adăugați în el personalul din toate locațiile. Lista Personal arată apoi echipa externă și pe cea internă judecate după aceleași reguli."
+    },
+    {
+      "q": "Operatorii noștri vorbesc română și rusă în aceeași tură. Merge evaluarea?",
+      "a": "Da. Apelurile se transcriu în limba vorbită și se punctează după regulile dumneavoastră, iar limba raportului se setează pe departament, în oricare din cele 30 de limbi."
+    },
+    {
+      "q": "O simplă întrebare despre sold primește scor mic pentru că a sărit regulile de SIM?",
+      "a": "Nu. Puneți regulile de SIM și portare într-o categorie evaluată doar la apelurile cărora li se aplică. Regulile care nu se aplică nu intră în scor."
+    },
+    {
+      "q": "Scorul apare pe fișa clientului?",
+      "a": "Da. Apelurile fiecărui contact din CRM arată scorul Voice QA, deci următorul operator vede cum a decurs apelul anterior."
+    }
+  ],
+  "related": [
+    "/ro/voice-qa/",
+    "/ro/industries/call-centers/call-scoring/",
+    "/ro/industries/banks-lenders/call-scoring/",
+    "/ro/industries/telecom/ai-receptionist/",
+    "/ro/industries/telecom/website-chatbot/",
+    "/ro/industries/insurance/call-scoring/",
+    "/ro/integrations/pbx-api/",
+    "/ro/guides/score-every-sales-call/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/voiceqa-calls-list.png",
+    "media/screens/voiceqa-progress.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*; voiceqa-departments.json nav.*: Departments; Scoring: Rules, Call data, Outcome, Needs attention, Processing; Settings: Excluded numbers, Integrations",
+    "FE locales/en/voiceqa.json add.form.scoringType.*: Add Department, Weighted Scoring",
+    "FE locales/en/voiceqa-departments.json rules.general.*, category.*: General on every call; Only on calls it applies to; What it covers; a rule that does not apply is left out, never zero",
+    "FE locales/en/voiceqa-departments.json outcome.*: Yes or No / One of a few choices, Counts as a success, When it is not a success reasons; voiceqa-reports.json missed.*: Why calls were not <outcome>, click a reason to list its calls, lowest score first",
+    "FE locales/en/voiceqa-departments.json callData.*: Text, Number, Yes or no, One of a list; each value shows on the call, workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: Needs attention tabs, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-integration.json new.choices.*: Custom integration (any phone system with an API, start from a template, try before saving), Android recorder; upload",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language; Excluded numbers never scored",
+    "FEAT: transcript, sentiment, Pass / Partial / Fail, quotes, conclusion, suggestions; reports in 30 languages; each CRM contact's calls show their Voice QA score",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: On call evaluated, under 60 or failed Greeting, task due in 2 days, notify; change Greeting and 60; task goes to account owner",
+    "FE locales/en/workflows-elements.json: On call evaluated, If / else, Notify; API templates stickyNotes: Tests write nothing",
+    "FE locales/en/voiceqa-reports.json progress.*: Average score, Scored under, Over time, negative tone; Rules strongest/weakest; Staff Scoring under 60; voiceqa.json review.*: Well done, To improve, My calls",
+    "RO menu names: ai-backoffice-frontend apps/ai-workspace/src/locales/ro/*.json (same ids as en)"
+  ],
+  "updated": "2026-12-14"
+}

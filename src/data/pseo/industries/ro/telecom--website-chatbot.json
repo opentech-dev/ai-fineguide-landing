@@ -1,0 +1,115 @@
+{
+  "set": "industries",
+  "slug": "telecom/website-chatbot",
+  "lang": "ro",
+  "title": "Chatbot pentru site-ul unui operator telecom | Fineguide",
+  "description": "Chatbot pentru site-ul unui operator telecom: avarii, portarea numărului, roaming și factură, cereri de conectare salvate în CRM ca clienți potențiali.",
+  "h1": "Chatbot pentru site-ul unui operator de telecomunicații",
+  "target_phrase": "chatbot pentru site operator telecom",
+  "answer": "Un chatbot pentru site-ul unui operator telecom răspunde la întrebările care inundă site-ul: e vreo avarie, cum îmi aduc numărul, cât costă roamingul, de ce a crescut factura. Asistentul Fineguide răspunde din paginile și documentele dumneavoastră, verifică avariile sau statusul comenzii printr-o acțiune când sistemele au API, colectează clienți potențiali pentru vânzări și predă echipei schimbările de SIM, frauda și reclamațiile, în Mesaje.",
+  "takeaways": [
+    "Încărcați paginile de acoperire, roaming, portare și facturare, ca chatul să răspundă din condițiile dumneavoastră.",
+    "O acțiune a asistentului poate verifica o avarie sau statusul unei comenzi în timpul chatului.",
+    "Schimbările de SIM, fraudele și contestațiile ajung la un om prin Motive proprii.",
+    "Cererile pentru o linie nouă sau internet fix devin clienți potențiali în CRM, cu adresa și operatorul actual.",
+    "Apelurile echipei de vânzări către acești clienți se evaluează în Voice QA."
+  ],
+  "sections": [
+    {
+      "h2": "Ce scriu abonații în chatul de pe site-ul unui operator?",
+      "md": "Chatul de pe site-ul unui operator e cel mai aglomerat când ceva nu merge și imediat după aceea, când se apropie sfârșitul contractului. Mesajele sunt scurte și grăbite:\n\n- „nu am internet de la 7, Buiucani, e la voi sau la mine?”\n- „Cum îmi mut numărul de la vechiul operator?”\n- „Plătesc în plus dacă folosesc datele în Turcia?”\n- „Factura a crescut și n-am schimbat nimic.”\n- „Aveți fibră la adresa mea din Durlești?”\n- „Ce înseamnă beculețul portocaliu care clipește pe router?” (cu poză)\n- „Pot avea eSIM pe telefonul nou?”\n- „Am pierdut telefonul, blocați-mi cartela.”\n- „Pe contul meu e o comandă de telefon pe care n-am făcut-o.”\n- „Aveți abonamente pentru firme cu 15 numere?”\n\nCele mai multe au răspuns în informațiile pe care le publicați deja: acoperire, tarife, zone de roaming, pașii de portare, ghiduri pentru router. Câteva țin de accesul la cont, iar acelea sunt pentru un om care poate verifica cine scrie."
+    },
+    {
+      "h2": "La ce răspunde chatbotul și ce ajunge la un om?",
+      "md": "**Răspunde** din site și din documentele încărcate în **Context de învățare**: tarife și pachete, zone și opțiuni de roaming, pașii de portare, ghiduri pentru router și setări, activarea eSIM, datele de plată, limitele de consum, cum se citește factura. În **Funcții → La ce răspunde** alegeți **Doar la ceea ce a învățat** și scrieți un **Răspuns la alte întrebări**, de pildă: „Vă pot ajuta cu abonamentele, acoperirea, roamingul și factura. Pentru altceva, cereți un coleg.” Așa nu inventează tarife pe care nu le aveți.\n\n**Verifică statusul** în sistemele dumneavoastră când acestea au API. Adăugați o acțiune a asistentului la **Acțiuni** (dintr-o comandă cURL, prin n8n sau ca acțiune nouă) care primește o adresă și întoarce avariile cunoscute, sau primește un număr de comandă și întoarce data instalării. Asistentul o apelează în chat și răspunde cu statusul real. Cheile API rămân ca `{{secrets.nume}}`; apăsați **Testați** înainte de salvare.\n\n**Predă** tot ce atinge accesul la cont sau bani contestați. În **Transfer către un operator** porniți **Transferați chaturile echipei**; **Vizitatorul solicită un operator** e mereu activ. La **Motive proprii** scrieți:\n\n> Transferă când vizitatorul cere o cartelă SIM sau eSIM nouă pe un număr existent, vrea mutarea numărului acum, anunță un telefon pierdut sau furat, pomenește o comandă, o linie sau o taxă pe care n-a făcut-o, contestă o taxă, vrea să rezilieze sau pomenește un deces în familie.\n\nVizitatorul vede „Vă conectăm la un operator…”, asistentul se oprește, iar conversația așteaptă în **Mesaje → Conversații**, unde un coleg verifică identitatea. Chatul nu e locul în care se face această verificare."
+    },
+    {
+      "h2": "Ce setări din Funcții se potrivesc unui operator?",
+      "md": "În **Asistenți → (asistentul dumneavoastră) → Funcții**:\n\n- **Întrebări sugerate**: „E o avarie lângă mine?”, „Cum îmi păstrez numărul?”, „Cât costă roamingul?”, „De ce a crescut factura?”. Vizitatorii apasă în loc să scrie.\n- **Colectarea clienților potențiali**: porniți **Colectați clienți potențiali**, cu **Când întreabă** pe **Când vizitatorul manifestă interes**, și cereți numele și telefonul. Cine întreabă de fibră la adresa lui e un client potențial; cine anunță că n-are semnal nu e și nu i se cer date mai întâi.\n- **Ce pot trimite vizitatorii**: bifați **Imagini**, pentru poze cu beculețele routerului sau cu un mesaj de eroare.\n- **Buton pentru solicitări de asistență**: clientul descrie defecțiunea, cererea ajunge în **Mesaje primite** și creează o sarcină pe panoul implicit.\n- **Programul chatului**: **Întotdeauna**, pentru că defecțiunile apar și noaptea.\n- Pe pagina **Voce**, **Afișați butonul Apelați în chat** îi lasă pe vizitatori să vorbească cu asistentul, util pentru cine scrie de pe telefon fără internet fix.\n\nPublicați din **Publicați → Pe site-ul dvs.** Varianta **Un link** funcționează și ca cod QR, pe care unii operatori îl tipăresc în cutia routerului sau în vitrina magazinului."
+    },
+    {
+      "h2": "Ce răspunsuri exacte încarcă un operator?",
+      "md": "Paginile acoperă majoritatea întrebărilor. Adăugați răspunsuri exacte în **Context de învățare → Întrebări și răspunsuri** acolo unde formularea nu trebuie să varieze:\n\n1. **Î:** Cât durează mutarea numărului la voi? **R:** Comandați cartela nouă și cereți portarea, cu [actele necesare]. Mutarea se face de obicei în [termen] de la data aleasă. Păstrați serviciul vechi activ până atunci.\n2. **Î:** E inclus roamingul? **R:** La [abonamente], pachetul merge în [zone]. În rest, activați [opțiunea de roaming] din aplicație înainte de plecare.\n3. **Î:** De ce e mai mare prima factură? **R:** Prima factură include zilele de la activare până la [data facturii] și prima lună întreagă.\n4. **Î:** Cum pun o limită de consum? **R:** În aplicația [nume], la [secțiune]. Limita oprește taxele peste pachet după suma aleasă de dumneavoastră.\n5. **Î:** Ce înseamnă beculețele routerului? **R:** Verde înseamnă conectat. Portocaliu care clipește înseamnă [semnificație]; reporniți routerul și așteptați [X] minute."
+    },
+    {
+      "h2": "Cum evaluați apelurile vânzătorilor către clienții din chat?",
+      "md": "Un client potențial pentru fibră sau pentru un abonament de firmă se încheie cu un apel al echipei de vânzări, iar apelul decide dacă chatul a valorat ceva. În **Voice QA → Departamente → Adăugați un departament** creați „Reveniri vânzări” cu **Evaluare ponderată** și puneți regulile din tabel în **Evaluare → Reguli**. Regulile despre ofertele pentru firme se aplică doar acestor clienți, deci le puneți într-o categorie **Doar la apelurile cărora li se aplică**.\n\nAdăugați rezultatul „Comandă plasată” (Da sau nu) cu motive ca „Fără acoperire la adresă”, „Preț”, „Încă în contract la alt operator”, „Vrea să se gândească”. Rapoartele arată dacă pierdeți la acoperire sau la ofertă."
+    },
+    {
+      "h2": "Ce flux de lucru urmărește un client din chat?",
+      "md": "Strângeți datele ca **Variabile de sesiune**: intentie (O valoare dintr-o listă: Linie nouă, Internet fix, Abonament firmă, Schimbare abonament, Defecțiune, Factură), adresa (Text), operator_actual (Text) și numere_necesare (Număr). Variabilele se completează la finalul conversației, iar fluxurile pot reacționa la ele.\n\nPentru firme, porniți de la șablonul „Quote request from a chat” (**Fluxuri de lucru → Șabloane → Folosiți acest șablon**). Rulează **La actualizarea informațiilor colectate**, o dată pe conversație, și creează o sarcină cu termen de 2 ore când intenția cere o ofertă. Schimbați condiția pe „Abonament firmă” și dați sarcina șefului de vânzări pentru firme.\n\nPentru defecțiunile trimise prin butonul de asistență, șablonul gata făcut pentru solicitări de asistență (**Fluxuri de lucru → Șabloane → Activați**) deschide o sarcină de tip tichet pe panoul implicit; mutați-o pe panoul pe care îl urmărește suportul."
+    },
+    {
+      "h2": "Ce cifre arată că chatul își face treaba?",
+      "md": "- **Ce întreabă oamenii**: intențiile din pagina **Analiză** a asistentului. O dimineață cu salt la avarii e un incident, nu o problemă a chatului.\n- **Conversații predate** și cât au așteptat: **Mesaje → Conversații**.\n- **Răspunsuri de îmbunătățit**: lista din **Analiză**; le corectați adăugând o întrebare și un răspuns.\n- **Satisfacție**: **Analiză** și **Sondaj NPS** la finalul chatului.\n- **Clienți din chat**: **CRM → Tablou de bord**, oportunitățile noi după sursă."
+    },
+    {
+      "h2": "Cum arată o zi de chat la un operator? Un exemplu",
+      "md": "O ilustrare, nu date reale. Un furnizor de internet și mobil, într-o zi lucrătoare:\n\n- **07:30–09:00**: 120 de conversații despre lipsa internetului într-un sector. Acțiunea de avarii întoarce defecțiunea cunoscută cu ora de remediere; oamenii pleacă liniștiți. Șase cer un coleg și așteaptă în Mesaje.\n- **10:00**: Elena scrie că pe contul ei a apărut o comandă de telefon. Motivele proprii predau imediat conversația; un coleg o verifică telefonic și blochează comanda.\n- **12:00–14:00**: 40 de conversații despre fibră; 18 devin clienți potențiali cu adresă și operator actual, 3 cereri de firmă pornesc fluxul de oferte.\n- **A doua zi**: apelurile de vânzări sunt evaluate; unul a promis un preț care nu există, iar observația ajunge la operator în **Apelurile mele**."
+    }
+  ],
+  "table": {
+    "caption": "Exemplu de reguli Voice QA pentru apelurile de vânzări către clienții din chat (ponderat, total 100)",
+    "columns": ["Regulă", "Ce înseamnă trecut", "Pondere"],
+    "rows": [
+      ["Revine în aceeași zi", "Pomenește chatul și cererea de azi sau de ieri", "10"],
+      ["Confirmă acoperirea la adresă", "Verifică adresa înainte să propună o viteză sau un abonament", "20"],
+      ["Întreabă de contractul actual", "Întreabă când se termină contractul actual și dacă există penalitate", "15"],
+      ["Spune clar costul total", "Spune abonamentul lunar, taxa de instalare, durata contractului și prețul după reducere", "25"],
+      ["Explică trecerea", "Spune ce face clientul cu vechiul operator și cu numărul", "10"],
+      ["Obține un da sau un pas următor", "Comandă plasată sau o revenire stabilită cu dată", "10"],
+      ["Firme: confirmă numerele și utilizatorii", "Doar la firme, confirmă numerele, utilizatorii și locațiile înainte de ofertă", "10"]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Chatbotul poate spune unui client dacă e avarie la adresa lui?",
+      "a": "Da, dacă sistemul de status al rețelei are API. Îl adăugați ca acțiune a asistentului care primește adresa, iar asistentul o apelează în chat și răspunde cu statusul primit."
+    },
+    {
+      "q": "Chatbotul schimbă cartela SIM sau mută numărul?",
+      "a": "Nu. Aceste cereri merg la un om: le scrieți la Motive proprii, iar conversația ajunge la echipă în Mesaje, unde un coleg verifică cu cine vorbește."
+    },
+    {
+      "q": "Clienții pot trimite o poză cu routerul?",
+      "a": "Da. Bifați Imagini la Funcții → Ce pot trimite vizitatorii, iar pozele și capturile de ecran pot fi atașate mesajului."
+    },
+    {
+      "q": "Răspunde și abonaților care scriu în rusă?",
+      "a": "Da. Interfața chatului există în 24 de limbi, iar asistentul răspunde în limba ultimului mesaj al vizitatorului."
+    }
+  ],
+  "related": [
+    "/ro/website-ai-chatbot/",
+    "/ro/best/ai-chatbots-for-websites/",
+    "/ro/industries/call-centers/call-scoring/",
+    "/ro/industries/telecom/ai-receptionist/",
+    "/ro/industries/telecom/call-scoring/",
+    "/ro/industries/internet-providers/whatsapp-assistant/",
+    "/ro/industries/internet-providers/crm/",
+    "/ro/integrations/website-chat-widget/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/assistant-actions.png",
+    "media/screens/messages-handover-website.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Learning Context Documents, Websites, Questions and answers (Add a question -> Question, Answer)",
+    "FE locales/en/agents-features.json scope.*: What it answers, Only what it has learned, Reply to other questions",
+    "FE modules/agents/actions/ActionsPage.tsx; screens assistant-actions.png, assistant-action-edit.png: From a cURL command, Connect n8n, New action, {{secrets.name}}, Test; BRIEF 0: actions confirmed for chat channels",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team; The visitor asks for a person (Always); Your own reasons; Connecting you to an operator…; chat waits in Messages",
+    "FE locales/en/agents-features.json questions.*, leads.* (Collect leads, When the visitor shows interest, Fields a lead needs), attachments.* (Images), requests.* (Support request button, Inbox, task on default board; Calls and contact requests emailed to the team), hours.* (Always), nps.*",
+    "FE locales/en/agents-voice.json chatCall.*: Show the Call button in the chat, visitors talk to the assistant by voice",
+    "FE locales/en/agents.json publish.*: On your website, A link (QR code)",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; Text, Number, One of a list; workflows act on them",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: On collected info updated, intent contains quote, task due in 2 hours, Notify, Send email if email collected; task to account owner",
+    "API modules/workflow/templates/support-request-task.template.ts: ready to turn on, Ticket-type task on default board titled after the person",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*: Weighted, Only on calls it applies to, outcome Yes or No with reasons; voiceqa-reports.json missed.*",
+    "FEAT: Analytics intents, satisfaction, sentiment, needs-improvement; chat widget in 24 languages, replies in visitor's language",
+    "FE screen crm-dashboard.png: New deals by source, Won revenue; voiceqa.json nav.myCalls",
+    "RO menu names: ai-backoffice-frontend apps/ai-workspace/src/locales/ro/*.json (same ids as en)"
+  ],
+  "updated": "2026-12-14"
+}

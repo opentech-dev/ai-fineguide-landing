@@ -1,0 +1,118 @@
+{
+  "set": "industries",
+  "slug": "dental-clinics/call-scoring",
+  "lang": "ro",
+  "title": "Evaluarea apelurilor în clinica stomatologică | Fineguide",
+  "description": "Voice QA notează fiecare apel al recepției și al coordonatorului de tratament: reguli ponderate, rezultatul „Plan acceptat”, motive de refuz și îndrumare.",
+  "h1": "Evaluarea calității apelurilor în clinica stomatologică",
+  "target_phrase": "evaluare calitate apeluri clinică stomatologică",
+  "answer": "Într-o clinică stomatologică, Voice QA transcrie fiecare apel al recepției și al coordonatorului de tratament și îl notează după regulile dumneavoastră: a explicat corect planul și costul din plan, a propus plata în etape, n-a promis rezultate medicale, a stabilit pasul următor. Fiecare apel primește un scor din 100, un rezultat precum „Plan acceptat”, motivul când pacientul nu acceptă și note de îndrumare pentru cel care a vorbit.",
+  "takeaways": [
+    "Câte un departament Voice QA pentru fiecare echipă: recepția și coordonatorii de tratament.",
+    "Regulile ponderate pun promisiunile medicale și costul corect din plan înaintea politeții.",
+    "Rezultatul „Plan acceptat”, cu motive precum costul sau frica, arată de ce se pierd tratamentele.",
+    "Filele din Necesită atenție și fluxul de îndrumare transformă scorurile mici în discuții concrete cu echipa."
+  ],
+  "sections": [
+    {
+      "h2": "Ce apeluri dintr-o clinică stomatologică merită evaluate?",
+      "md": "O clinică dentară din Chișinău are două feluri de apeluri care hotărăsc venitul și încrederea pacienților:\n\n- **Apelurile recepției**: programări, mutări, pacienți noi, durere acută, rechemări la igienizare. Multe, scurte, aproape la fel.\n- **Apelurile despre planul de tratament**: coordonatorul sau managerul clinicii sună pacientul după consultație, despre implanturi, coroane, gutiere sau un tratament parodontal. Sunt mai puține, dar în fiecare se discută o sumă mare și e loc pentru o promisiune pe care nimeni n-ar trebui s-o facă.\n\nLa al doilea tip, întrebările pacienților sunt precise și grele:\n\n- „De ce implantul e mai scump decât o punte?”\n- „Lucrez în Italia și vin acasă doar în august. Reușim cele două coroane atunci?”\n- „Pot plăti în rate sau pe etape?”\n- „Polița mea acoperă ceva din tratament?”\n- „O să doară? Data trecută m-am speriat rău.”\n- „Ce se întâmplă dacă implantul nu se prinde?”\n- „Chiar am nevoie de adiție osoasă?”\n- „Îmi trimiteți planul în scris, să-l arăt și soțului?”\n- „Mă mai gândesc și vă sun săptămâna viitoare.”\n\nVoice QA notează fiecare apel după regulile clinicii. Aflați astfel care coordonator explică bine planul, care obiecții vă costă tratamente și unde o discuție a alunecat spre promisiuni medicale."
+    },
+    {
+      "h2": "Cum organizați departamentele Voice QA pentru o clinică dentară?",
+      "md": "Deschideți **Voice QA → Departamente → Adăugați un departament** și creați câte un departament pentru fiecare echipă ale cărei apeluri se judecă diferit:\n\n1. **Recepție**: aici ajunge de obicei **Evaluare fixă**, în care fiecare regulă valorează la fel. Regulile țin de programare: salutul, numele pacientului, ora confirmată, adresa filialei.\n2. **Coordonatori de tratament**: alegeți **Evaluare ponderată**, pentru că „n-a promis un rezultat medical” cântărește mult mai mult decât „și-a luat rămas-bun politicos”.\n\nÎn fiecare departament, secțiunea **Evaluare** are cinci pagini:\n\n- **Reguli**, grupate pe categorii. Categoria **General** se notează la fiecare apel. Adăugați o categorie „Urmărirea planului de tratament” cu opțiunea **Doar la apelurile cărora li se aplică**, iar în **Ce acoperă** scrieți că e vorba de apelurile despre un plan deja propus de medic. O regulă care nu se aplică rămâne în afara scorului, nu e numărată ca zero.\n- **Datele apelului**: detaliile pe care AI-ul le scoate din fiecare apel, pe lângă scor.\n- **Rezultat**: ce înseamnă reușita apelului.\n- **Necesită atenție**: listele cu apelurile zilei la care trebuie să se uite cineva.\n- **Procesare**: **Evaluați apelurile noi**, **Transcrieți apelurile noi** și **Limba raportului**. Rapoartele pot fi scrise în 30 de limbi, deci directorul clinicii le citește în română chiar dacă jumătate din apeluri sunt în rusă.\n\nLa **Setări → Numere excluse** opriți numerele care nu trebuie notate niciodată: laboratorul de tehnică dentară, furnizorii de materiale, mobilul proprietarului."
+    },
+    {
+      "h2": "Ce rezultat și ce date ale apelului se potrivesc pentru planurile de tratament?",
+      "md": "La **Evaluare → Rezultat** activați **Înregistrați un rezultat pentru fiecare apel**:\n\n- **Numele**: Plan acceptat\n- **Întrebarea pentru fiecare apel**: „Pacientul a acceptat planul de tratament sau și-a făcut prima programare în acest apel?”\n- **Răspunsul**: **Una dintre câteva opțiuni**: Acceptat, Prima programare făcută, Se mai gândește, Refuzat\n- **Contează ca succes**: Acceptat, Prima programare făcută\n- **Când nu este un succes**, cu **Întrebați de ce**: Costul, Frica de tratament, Vrea o a doua opinie, Neclar ce acoperă polița, Nu e momentul (de exemplu pleacă peste hotare)\n\nÎn rapoarte apare graficul **De ce apelurile nu au avut rezultatul „Plan acceptat”**, cu numărul de apeluri pe fiecare motiv. Dacă „Neclar ce acoperă polița” crește de la o lună la alta, soluția e de obicei o verificare înainte de apel, nu un text mai bun.\n\nLa **Datele apelului** adăugați trei detalii:\n\n- **tip_tratament** (**O valoare din listă**): Implant, Coroană sau punte, Gutiere, Tratament de canal, Parodontologie, Proteză\n- **plata_in_etape_discutata** (**Da sau nu**)\n- **obiectia_principala** (**Text**): grija pacientului spusă cu vorbele lui, gol când n-a fost niciuna\n\nFiecare valoare apare pe apel, iar fluxurile de lucru pot porni de la ea. Un coordonator care vede de trei ori pe săptămână „Frica de tratament” știe ce să pregătească pentru ședința de luni."
+    },
+    {
+      "h2": "Ce vede managerul clinicii în Necesită atenție?",
+      "md": "**Necesită atenție** adună apelurile zilei care corespund condițiilor alese de dumneavoastră. Pentru coordonatori, trei file acoperă aproape tot:\n\n- **Pierdut pe cost**: motivul rezultatului este Costul. Pasul următor: „Verificați dacă s-a propus plata în etape; dacă nu, sunați pacientul înapoi cu variantele clinicii.”\n- **Promisiune medicală**: regula „Fără promisiuni medicale” a picat. Pasul următor: „Ascultați citatul și corectați-l în scris cu pacientul.”\n- **Scor mic**: scorul apelului e sub 60. Pasul următor: „Discutați apelul cu coordonatorul în această săptămână.”\n\nActivați **Doar citatele găsite în transcriere**, ca fiecare apel din listă să vină cu vorbele exacte spuse la telefon. Managerul nu mai caută prin înregistrări: vede direct fraza „implantul vă ține toată viața, garantat” și știe ce are de corectat."
+    },
+    {
+      "h2": "Ce răspunsuri comune țin coordonatorii pe aceeași linie?",
+      "md": "Voice QA vă spune când un coordonator explică ceva prost; remediul e un răspuns comun. Încărcați-le în asistentul clinicii de pe site sau WhatsApp, la **Context de învățare → Întrebări și răspunsuri**, și folosiți aceleași formulări la telefon:\n\n1. **Î:** De ce implantul are alt preț decât puntea? **R:** Sunt tratamente diferite, cu alți pași: [explicația scurtă a medicilor dumneavoastră]. Medicul vă spune la consultație care vi se potrivește.\n2. **Î:** Ce cuprinde planul meu de tratament? **R:** Planul scris enumeră fiecare vizită, ce se face la ea și costul. Dacă l-ați pierdut, cereți o copie la recepție sau pe [WhatsApp-ul clinicii].\n3. **Î:** Pot cere o a doua opinie? **R:** Desigur. La cerere, trimitem radiografiile și planul altui medic.\n4. **Î:** Aveți sedare pentru pacienții care se tem? **R:** [Da, oferim [tipul de sedare] pentru [tratamente] / Nu oferim sedare, dar putem programa vizite mai lungi, cu pauze.]\n5. **Î:** Coroana are garanție? **R:** [Condițiile de garanție ale clinicii.]\n6. **Î:** Pot începe tratamentul înainte să răspundă asigurătorul? **R:** Puteți, dar vă recomandăm să așteptați răspunsul [asigurătorului], care vine de obicei în [X] zile.\n\nPacientul aude astfel aceeași explicație și în chat, și la telefon."
+    },
+    {
+      "h2": "Cum ajung apelurile în Voice QA și ce urmează după notare?",
+      "md": "Apelurile vin din orice centrală telefonică cu API HTTP (**Integrare personalizată**, la Voice QA → **Sisteme de telefonie**), din aplicația **Înregistrator Android**, pentru coordonatorii care sună pacienții de pe mobilul clinicii, sau prin **Apeluri → Încărcați**, unde fișierele se potrivesc cu personalul și cu pacientul. Apelurile fiecărui pacient apar apoi cu scorul Voice QA pe contactul lui din CRM.\n\nDupă notare, îndrumarea pornește chiar de pe apel: scrieți observații **Bine făcut** și **De îmbunătățit** (plus note **Doar pentru manageri**, pe care coordonatorul nu le vede) și trimiteți analiza coordonatorului, care o citește la **Apelurile mele**.\n\n**Exemplu de flux de lucru**: porniți de la șablonul **Coaching after a low-scoring call** (Fluxuri de lucru → Șabloane → **Folosiți acest șablon**). Rulează **La evaluarea unui apel**: când un apel are scor sub 60 sau pică regula „Greeting”, creează sarcina „Review the call with the agent” cu termen în 2 zile, cu concluzia evaluării și regulile picate, și anunță responsabilul de calitate. Pentru coordonatori, înlocuiți „Greeting” cu „Fără promisiuni medicale” și dați sarcina managerului clinicii, cum sugerează notițele din șablon.\n\nLa **Setări → Integrări**, **Alte webhookuri** trimite fiecare apel notat în format JSON, dacă programul clinicii sau un tabel de raportare trebuie să-l primească."
+    },
+    {
+      "h2": "Ce indicatori citește săptămânal managerul clinicii?",
+      "md": "- **Rata de acceptare a planurilor** și tendința ei: **Voice QA → Rapoarte → Progres** (**Cum s-au încheiat apelurile**, **Ce s-a schimbat**).\n- **De ce nu s-au acceptat planurile**: graficul pe motive pentru rezultatul „Plan acceptat”.\n- **Cele mai slabe reguli** la toți coordonatorii: **Rapoarte → Reguli**.\n- **Cine ce regulă ratează**: tabelul **Personal după regulă** din **Prezentare generală**.\n- **Coordonatorii cu scor sub 60**: filtrul **Scor sub 60** din lista **Personal**.\n- **Cum se tratează apelurile de durere acută la recepție**: aceleași rapoarte, filtrate pe departamentul Recepție."
+    },
+    {
+      "h2": "Cum arată o săptămână de apeluri notate într-o clinică din Botanica?",
+      "md": "Un exemplu ilustrativ, nu date reale. Doi coordonatori, Natalia și Andrei, fac în jur de 45 de apeluri despre planuri de tratament pe săptămână, jumătate în română, jumătate în rusă:\n\n- **Luni**: 11 apeluri notate peste noapte. 5 Plan acceptat, 2 Prima programare făcută, 3 Se mai gândește, 1 Refuzat (motiv: Frica de tratament).\n- **Marți dimineață**: în fila „Promisiune medicală” apare un apel în care s-a spus că implantul „sigur ține toată viața”. Managerul trimite analiza cu citatul și o notă De îmbunătățit.\n- **Miercuri**: „Pierdut pe cost” are 4 apeluri; la 3 dintre ele plata_in_etape_discutata este Nu. Managerul adaugă o regulă despre plata în etape, cu pondere 15.\n- **Vineri**: Rapoarte → Reguli arată „Explică următoarea vizită” drept cea mai slabă regulă la amândoi. Ședința de luni începe cu ea.\n\nPacienții din diaspora, care hotărăsc de la distanță, apar separat în motivul „Nu e momentul”, iar clinica le poate pregăti un plan scris înainte de vacanță."
+    }
+  ],
+  "table": {
+    "caption": "Exemplu de reguli Voice QA pentru apelurile de urmărire a planului de tratament (evaluare ponderată, total 100)",
+    "columns": ["Regulă", "Ce înseamnă trecut", "Pondere"],
+    "rows": [
+      ["Confirmă planul discutat", "Coordonatorul numește tratamentul și medicul care l-a propus", "10"],
+      ["Explică pașii și numărul de vizite", "Pacientul află câte vizite are și pe ce perioadă, aproximativ", "15"],
+      ["Spune corect costul din plan", "Costul spus coincide cu planul scris", "15"],
+      ["Propune variante de plată", "Când pacientul ridică problema costului, coordonatorul pomenește plata în etape sau în rate a clinicii", "15"],
+      ["Răspunde grijii principale", "Întreabă de temeri (durere, timp, cost) și răspunde la cea spusă", "15"],
+      ["Fără promisiuni medicale", "Nicio promisiune de rezultat, de durată „pe viață” sau de tratament fără durere", "20"],
+      ["Stabilește pasul următor", "Apelul se încheie cu o programare sau o dată convenită pentru revenire", "10"]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Avem nevoie de setări separate pentru recepție și pentru coordonatori?",
+      "a": "Folosiți două departamente în Voice QA. Fiecare are regulile, datele apelului, rezultatul și filele Necesită atenție proprii, așa că o programare și o discuție despre implanturi sunt judecate după ce contează pentru fiecare."
+    },
+    {
+      "q": "Coordonatorii noștri sună pacienții de pe telefoane mobile. Se pot nota și acele apeluri?",
+      "a": "Da, cu aplicația Înregistrator Android sau încărcând înregistrările la Apeluri → Încărcați, unde se potrivesc cu personalul și cu pacientul."
+    },
+    {
+      "q": "Se poate verifica faptul că nimeni nu a promis un rezultat?",
+      "a": "Da. Scrieți o regulă, de exemplu „Fără promisiuni medicale: coordonatorul nu promite rezultate, durate sau tratament fără durere”, dați-i o pondere mare și adăugați o filă în Necesită atenție pentru apelurile care o pică."
+    },
+    {
+      "q": "Cine vede notele de îndrumare?",
+      "a": "Coordonatorul vede analiza la Apelurile mele. Notele marcate Doar pentru manageri rămân la manageri."
+    },
+    {
+      "q": "Jumătate din pacienți vorbesc rusește, iar directorul citește în română. Merge?",
+      "a": "Da. Alegeți Limba raportului la Procesare; rapoartele pot fi scrise în 30 de limbi, indiferent de limba în care a decurs apelul."
+    }
+  ],
+  "related": [
+    "/ro/voice-qa/",
+    "/ro/industries/clinics/",
+    "/ro/industries/dental-clinics/ai-receptionist/",
+    "/ro/industries/medical-clinics/call-scoring/",
+    "/ro/industries/physiotherapy-clinics/ai-receptionist/",
+    "/ro/integrations/pbx-api/",
+    "/ro/industries/dental-clinics/whatsapp-assistant/",
+    "/ro/best/call-center-qa-software/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-reports-coaching.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*; voiceqa-departments.json nav.*: Departments; Scoring: Rules, Call data, Outcome, Needs attention, Processing; Settings: Excluded numbers, Integrations",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*: General on every call; custom category Only on calls it applies to; rule not applying left out of the score",
+    "FE locales/en/voiceqa.json rulesEditor.*: Fixed (10 points each) vs Weighted scoring; score out of 100",
+    "FE locales/en/voiceqa-departments.json outcome.*: name, What to ask of each call, Yes or No / One of a few choices, Counts as a success, When it is not a success",
+    "FE locales/en/voiceqa-reports.json missed.*: Why calls were not <outcome>",
+    "FE locales/en/voiceqa-departments.json callData.*: Text, Number, Yes or no, One of a list, Several from a list; workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: Needs attention tabs, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*, integrations.*: Score/Transcribe new calls, Report language, Excluded numbers, Other webhooks",
+    "FEAT: reports in 30 languages",
+    "FEAT; FE locales/en/voiceqa-integration.json new.choices.*: Android recorder, Custom integration, Calls -> Upload",
+    "FE locales/en/voiceqa.json review.*, nav.myCalls: Well done, To improve, Managers only; My calls",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: On call evaluated, under 60 or failed Greeting, task due in 2 days, Notify QA lead",
+    "FE locales/en/voiceqa-reports.json; voiceqa.json coaching.*: Overview Staff by rule, Progress, Rules strongest/weakest; Staff list Scoring under 60",
+    "FEAT 'CRM with AI': each CRM contact's calls show their Voice QA score"
+  ],
+  "updated": "2026-12-14"
+}

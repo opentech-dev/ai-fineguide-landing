@@ -1,0 +1,124 @@
+{
+  "set": "industries",
+  "slug": "car-dealerships/call-scoring",
+  "lang": "ro",
+  "title": "Evaluarea apelurilor la dealerii auto | Fineguide",
+  "description": "Voice QA notează fiecare apel de vânzare al dealerului auto: reguli ponderate, rezultatul Programare stabilită cu motive și îndrumare pentru vânzători.",
+  "h1": "Evaluarea apelurilor de vânzare la dealerii auto",
+  "target_phrase": "evaluare calitate apeluri dealer auto",
+  "answer": "Evaluarea apelurilor la un dealer auto înseamnă că Voice QA notează fiecare apel de vânzare după regulile dumneavoastră: vânzătorul a confirmat mașina exactă, a întrebat de mașina la schimb, a vorbit de credit doar în limitele ofertelor publicate și a cerut o vizită cu zi și oră. Fiecare apel primește un scor din 100, un rezultat, de exemplu Programare stabilită, cu motivul când nu s-a reușit, și note de îndrumare.",
+  "takeaways": [
+    "Două departamente Voice QA: Vânzări pentru apelurile primite despre mașini, Revenire pentru apelurile efectuate către clienții potențiali.",
+    "Evaluarea ponderată dă cele mai multe puncte cererii de programare și discuției corecte despre credit, nu politeții.",
+    "Rezultatul Programare stabilită, cu motive precum Prețul sau Mașina vândută, arată unde se pierd vizitele în showroom.",
+    "O filă Necesită atenție prinde fiecare apel în care clientul a cerut să nu mai fie sunat.",
+    "Un flux de lucru pune rezumatul apelului și sarcina de revenire pe contactul clientului din CRM."
+  ],
+  "sections": [
+    {
+      "h2": "De ce un apel despre o mașină decide vânzarea?",
+      "md": "Nimeni nu cumpără o mașină la telefon, dar aproape oricine sună înainte să vină. Clientul a văzut un anunț pe site-ul dumneavoastră sau pe 999.md, a comparat trei mașini la trei dealeri și sună la cel care îi inspiră încredere. Singurul rezultat realist al acestui apel este o vizită cu zi și oră fixate.\n\nLa un dealer auto din Chișinău, apelurile de vânzare sunt de două feluri:\n\n- **Apeluri primite**: un client întreabă de o mașină concretă din stoc. Sunt multe, scurte și au aproape aceeași formă.\n- **Apeluri efectuate**: un vânzător sau un operator dedicat sună înapoi clienții care au lăsat o cerere pe site, pe cei care au făcut un test drive și n-au cumpărat, ori clienții care se gândesc să-și schimbe mașina.\n\nVoice QA ascultă fiecare dintre aceste apeluri, nu doar cele trei pe care managerul de vânzări a apucat să le asculte vineri seara."
+    },
+    {
+      "h2": "Ce întreabă clienții când sună la un dealer auto?",
+      "md": "Întrebările se repetă, și tocmai de aceea pot fi evaluate:\n\n- „Mai aveți Toyota RAV4 albă de pe site?”\n- „Care e ultimul preț?”\n- „Cât îmi dați pe Golf-ul meu din 2014?”\n- „E versiunea cu tracțiune integrală sau nu?”\n- „A fost lovită? Aveți istoricul de service?”\n- „Se poate lua în credit sau în leasing?”\n- „O puteți ține până sâmbătă, dacă las un avans?”\n- „O aveți și în negru?”\n- „Doar mă uit deocamdată, nu cumpăr acum.”\n- „Pot vedea mașina pe video, că sunt din Cahul?”\n- „La alt dealer am găsit aceeași mașină mai ieftin.”\n\nClienții trec ușor de la română la rusă, uneori în același apel. Un vânzător bun transformă aproape fiecare întrebare într-o invitație la showroom. Unul slab răspunde la întrebare și închide. Scorul arată care dintre cele două s-a întâmplat."
+    },
+    {
+      "h2": "Cum configurați Voice QA pentru vânzători și pentru apelurile de revenire?",
+      "md": "Mergeți la **Voice QA → Departamente → Adăugați un departament** și creați două departamente, ambele cu **Evaluare ponderată**:\n\n1. **Vânzări**: apelurile primite la showroom.\n2. **Revenire**: apelurile efectuate către cererile de pe site, test drive-urile fără cumpărare și clienții care pot schimba mașina.\n\nÎn fiecare departament deschideți **Evaluare → Reguli**. Regulile stau în categorii. Categoria **General** se notează la orice apel: salutul, numele și numărul clientului, recapitularea. Adăugați categoria „Întrebare despre o mașină”, notată **Doar la apelurile cărora li se aplică**, cu **Ce acoperă** = „clientul întreabă de o mașină anume din stoc”, și o categorie „Mașina la schimb” pentru apelurile în care apare un trade-in. O regulă care nu se aplică rămâne în afara scorului, nu e numărată zero, deci un apel scurt despre programul de lucru nu e depunctat.\n\nFiecare regulă are un tip: **Primite** pentru apelurile clienților, **Efectuate** pentru revenire, **Toate apelurile** pentru cele generale.\n\nLa **Procesare** porniți **Evaluați apelurile noi** și **Transcrieți apelurile noi** și alegeți **Limba raportului**, de exemplu română, chiar dacă jumătate din apeluri sunt în rusă. La **Setări → Numere excluse** scoateți numerele transportatorilor, ale vămii sau ale partenerului de leasing, ca discuțiile interne să nu strice media unui vânzător."
+    },
+    {
+      "h2": "Ce rezultat și ce date ale apelului urmăriți?",
+      "md": "La **Evaluare → Rezultat**, porniți **Înregistrați un rezultat pentru fiecare apel**:\n\n- **Nume**: Programare stabilită\n- **Ce să se întrebe despre fiecare apel**: „A stabilit clientul în acest apel o zi și o oră pentru vizită, test drive sau ridicarea mașinii, ori a lăsat un avans?”\n- **Răspunsul**: Una dintre câteva opțiuni: Programare stabilită, Avans lăsat, Revenire convenită, Fără programare\n- **Contează ca succes**: Programare stabilită, Avans lăsat\n- **Când nu este un succes**: Prețul, Mașina vândută sau indisponibilă, Valoarea mașinii la schimb, Grija pentru credit, A cumpărat în altă parte, Doar se informează\n\nRapoartele arată apoi graficul „De ce apelurile nu au fost Programare stabilită”, pe motive. O săptămână în care conduce „Mașina vândută” înseamnă, de obicei, că pe site și pe 999.md încă stau anunțuri pentru mașini plecate.\n\nLa **Datele apelului** adăugați câteva detalii pe care AI-ul le scoate din fiecare apel:\n\n- `vehicle_discussed` (Text): marca, modelul, numărul din stoc\n- `trade_in_mentioned` (Da sau nu)\n- `where_they_saw_it` (O valoare din listă): Site-ul nostru, Site de anunțuri, Rețele sociale, A trecut pe lângă, Recomandare, Client vechi\n- `appointment_time` (Text): ziua și ora stabilite\n\nFluxurile de lucru pot folosi fiecare valoare, de exemplu ca sursă a oportunității."
+    },
+    {
+      "h2": "Ce trebuie să prindă pagina Necesită atenție?",
+      "md": "**Necesită atenție** adună apelurile zilei care îndeplinesc condițiile dumneavoastră. Porniți „Doar citatele găsite în transcriere”, ca managerul să citească exact cuvintele clientului. Trei file acoperă nevoile majorității dealerilor:\n\n- **A întrebat de preț, fără programare**: rezultat Fără programare, motiv Prețul. Pasul următor: „Managerul de vânzări sună azi înapoi și dă un motiv concret pentru vizită.”\n- **A cerut să nu mai fie sunat**: regula de revenire „Respectă cererea de a nu mai suna” a picat sau a trecut doar parțial. Pasul următor: „Marcați contactul și verificați ca nimeni altcineva să nu aibă o sarcină de a-l suna.” Verificați și regulile privind apelurile de vânzare din țara în care vindeți.\n- **Scor mic**: scorul apelului sub 60. Pasul următor: „Ascultați apelul împreună cu vânzătorul la următoarea discuție unu la unu.”"
+    },
+    {
+      "h2": "Ce răspunsuri trebuie să sune la fel la toți vânzătorii?",
+      "md": "Evaluarea arată des că doi vânzători răspund diferit la aceeași întrebare. Scrieți răspunsul dealerului o singură dată, încărcați-l în **Context de învățare → Întrebări și răspunsuri** pentru chatul de pe site și asistentul de WhatsApp și folosiți aceeași formulare la telefon:\n\n1. **Î:** Prețul din anunț este cel final? **R:** Prețul include [pregătirea, reviziile făcute, actele]. [Alte costuri sunt trecute pe pagina fiecărei mașini.]\n2. **Î:** De ce oferta pentru mașina mea e mai mică decât în evaluările online? **R:** Cifrele online sunt estimări făcute fără să vadă cineva mașina. Evaluatorul nostru verifică starea, istoricul de service și kilometrajul și vă explică suma pe puncte.\n3. **Î:** Trebuie programare ca să văd mașina? **R:** Puteți veni și fără, dar cu programare mașina vă așteaptă curată și pregătită de test drive.\n4. **Î:** Poate să o conducă și soția sau soțul? **R:** Da, cu permisul de conducere. Spuneți-ne când vă programați.\n5. **Î:** Pot cumpăra fără să vin la Chișinău? **R:** [Da, trimitem actele, primim plata prin transfer și livrăm în raionul dumneavoastră.]"
+    },
+    {
+      "h2": "Cum ajung apelurile în Voice QA și ce se întâmplă după evaluare?",
+      "md": "Apelurile vin de la centrala telefonică a showroomului prin **Integrare personalizată** (orice centrală cu API HTTP), de pe telefoanele de serviciu ale vânzătorilor prin aplicația **Înregistrator Android**, sau prin **Apeluri → Încărcați**, unde înregistrările sunt potrivite cu personalul și cu clientul. Apelurile fiecărui client apar apoi cu scorul Voice QA pe contactul lui din CRM, lângă oportunitate.\n\nDouă șabloane de flux de lucru fac restul:\n\n- **Call summary on the contact** pornește **La transcrierea unui apel**: dacă apelul e legat de un contact, pasul **Rezumați** scrie un rezumat de circa 80 de cuvinte, **Extrageți** caută data promisă pentru revenire, **Adăugați un comentariu** pune rezumatul pe contact, iar **Creați o sarcină** stabilește revenirea pentru aceeași zi. Când vânzătorul spune „vă sun joi cu calculul”, sarcina de joi există înainte să închidă telefonul.\n- **Coaching after a low-scoring call** pornește **La evaluarea unui apel**. Schimbați regula din șablon din „Greeting” în „Cere programarea”: un apel sub 60 sau unul în care nu s-a cerut vizita creează sarcina „Review the call with the agent”, cu termen în 2 zile, și îl anunță pe managerul de vânzări.\n\nÎndrumarea se face direct pe apel: notele **Bine făcut** și **De îmbunătățit** ajung la vânzător, care le citește în **Apelurile mele**, iar notele **Doar pentru manageri** rămân la manageri."
+    },
+    {
+      "h2": "Ce cifre citește managerul de vânzări în fiecare săptămână?",
+      "md": "- **Rata programărilor la apelurile primite**: **Rapoarte → Progres**, „Cum s-au încheiat apelurile”.\n- **De ce nu s-au stabilit programări**: graficul pe motive al rezultatului.\n- **Cine ratează ce regulă**: **Rapoarte → Prezentare generală**, „Personal după regulă”. Vânzătorul care nu întreabă niciodată de mașina la schimb se vede imediat.\n- **Cele mai slabe reguli pe tot showroomul**: **Rapoarte → Reguli** și panoul „Începeți cu aceste aspecte”.\n- **Vânzătorii cu scor sub 60**: lista **Personal**.\n- **Câți vin de fapt**: comparați programările de aici cu test drive-urile din **CRM → Oportunități**."
+    },
+    {
+      "h2": "Cum arată o săptămână de apeluri evaluate? Un exemplu",
+      "md": "Un exemplu ilustrativ, nu date reale: un dealer de mașini rulate din Chișinău, cu patru vânzători și doi operatori care fac apelurile de revenire.\n\n- **Luni dimineață**: 52 de apeluri primite și 90 de apeluri de revenire evaluate peste noapte. Dintre cele primite: 21 Programare stabilită, 2 Avans lăsat, 12 Revenire convenită, 17 Fără programare.\n- **Luni, ora 9**: fila „A întrebat de preț, fără programare” are 7 apeluri. În 5 dintre ele vânzătorul a spus o sumă și n-a invitat clientul la showroom. Managerul sună înapoi 3 dintre ei până la prânz; doi vin miercuri.\n- **Marți**: fila „A cerut să nu mai fie sunat” arată un apel în care clientul, Sergiu din Ialoveni, a cerut de două ori să nu mai fie sunat, iar operatorul a continuat. Contactul este marcat, iar operatorul primește o notă De îmbunătățit cu citatul exact.\n- **Miercuri**: „Personal după regulă” arată că Vlad și Andrei sar peste regula „Întreabă de mașina la schimb” la majoritatea apelurilor. Ședința de joi exersează exact această întrebare, în română și în rusă.\n- **Vineri**: fluxul cu rezumatul apelului a creat 16 sarcini de revenire din promisiunile făcute la telefon; 15 sunt închise."
+    }
+  ],
+  "table": {
+    "caption": "Exemplu de reguli Voice QA pentru apelurile primite despre mașini (evaluare ponderată, total 100)",
+    "columns": ["Regulă", "Ce înseamnă trecut", "Pondere"],
+    "rows": [
+      ["Se prezintă cu numele dealerului și al său", "Începe cu numele dealerului și prenumele vânzătorului", "5"],
+      ["Află devreme numele și numărul", "Cere numele și un număr de telefon în primele două minute, în caz că apelul se întrerupe", "10"],
+      ["Confirmă mașina exactă", "Identifică mașina după numărul din stoc, numărul de înmatriculare sau echipare și confirmă că e disponibilă", "15"],
+      ["Întreabă ce contează pentru client", "Pune cel puțin o întrebare despre folosire, buget sau dotări obligatorii", "10"],
+      ["Întreabă de mașina la schimb", "Întreabă dacă există o mașină la schimb și notează anul, modelul și kilometrajul", "10"],
+      ["Vorbește de credit doar după ofertele publicate", "Spune doar ofertele de credit sau leasing publicate, cu condițiile lor; nu promite aprobarea și nici o dobândă personală", "15"],
+      ["Cere programarea", "Invită clientul la showroom și propune două ore concrete", "25"],
+      ["Recapitulează și confirmă", "Repetă mașina, ziua, ora și cu cine se va întâlni clientul", "10"]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Vânzătorii noștri sună clienții de pe mobil. Se pot evalua și acele apeluri?",
+      "a": "Da. Instalați aplicația Înregistrator Android pe telefoanele de serviciu sau încărcați înregistrările din Apeluri → Încărcați, unde sunt potrivite cu vânzătorul și cu clientul."
+    },
+    {
+      "q": "Putem nota altfel apelurile de revenire decât cele primite?",
+      "a": "Folosiți două departamente, Vânzări și Revenire, fiecare cu regulile, rezultatul și filele Necesită atenție proprii. Și în același departament o regulă poate fi limitată la apelurile primite sau la cele efectuate."
+    },
+    {
+      "q": "Dacă cineva sună doar să afle programul showroomului, iese un scor prost?",
+      "a": "Nu. Puneți regulile de vânzare într-o categorie notată Doar la apelurile cărora li se aplică. Când AI-ul decide că acea categorie nu se aplică apelului, regulile ei rămân în afara scorului."
+    },
+    {
+      "q": "Clienții vorbesc când română, când rusă. Rapoartele pot fi într-o singură limbă?",
+      "a": "Da. Alegeți Limba raportului la Procesare; rapoartele pot fi scrise în 30 de limbi, indiferent de limba în care a fost apelul."
+    },
+    {
+      "q": "Scorurile ajung în CRM?",
+      "a": "Apelurile fiecărui client apar cu scorul Voice QA pe contactul lui din CRM. Din Setări → Integrări, apelurile evaluate pot fi trimise și ca JSON în alt sistem, prin Alte webhookuri."
+    }
+  ],
+  "related": [
+    "/ro/voice-qa/",
+    "/ro/industries/car-dealerships/crm/",
+    "/ro/guides/score-every-sales-call/",
+    "/ro/industries/car-dealerships/website-chatbot/",
+    "/ro/industries/insurance/call-scoring/",
+    "/ro/integrations/android-call-recorder/",
+    "/ro/best/call-center-qa-software/",
+    "/ro/industries/call-centers/call-scoring/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-staff-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa.json nav.*; voiceqa-departments.json nav.*: Departments; Scoring: Rules, Call data, Outcome, Needs attention, Processing; Settings: Excluded numbers, Integrations",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*: General on every call; Only on calls it applies to; What it covers; rule not applying left out of the score; rule type All Calls / Incoming / Outgoing",
+    "FE locales/en/voiceqa.json rulesEditor.*: Weighted scoring; score out of 100",
+    "FE locales/en/voiceqa-departments.json outcome.*: name, What to ask of each call, One of a few choices, Counts as a success, When it is not a success; voiceqa-reports.json missed.*: Why calls were not <outcome>",
+    "FE locales/en/voiceqa-departments.json callData.*: Text, Yes or no, One of a list; workflows can act on it",
+    "FE locales/en/voiceqa-departments.json attention.*, tabEditor.*: Needs attention tabs, What to do, Only quotes found in the transcript",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*, integrations.*: Score new calls, Transcribe new calls, Report language; Excluded numbers; Other webhooks",
+    "FEAT: reports in 30 languages",
+    "FEAT; FE locales/en/voiceqa-integration.json new.choices.*: Custom integration, Android recorder, Calls -> Upload matched to staff and client",
+    "FEAT 'CRM with AI': each CRM contact's calls show their Voice QA score",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: On call transcribed, linked to contact, Summarize 80 words, Extract callbackDate, Add a comment, Create task due that day",
+    "API modules/workflow/templates/coaching-after-low-scoring-call.template.ts: On call evaluated, under 60 or failed Greeting, task Review the call with the agent due in 2 days, Notify",
+    "FE locales/en/voiceqa.json review.*, nav.myCalls: Well done, To improve, Managers only; My calls",
+    "FE locales/en/voiceqa-reports.json; voiceqa.json coaching.*: Progress How calls ended, Overview Staff by rule, Rules, Work on these first; Staff list Scoring under 60"
+  ],
+  "updated": "2026-12-14"
+}

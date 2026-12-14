@@ -1,0 +1,109 @@
+{
+  "set": "industries",
+  "slug": "internet-providers/whatsapp-assistant",
+  "lang": "ro",
+  "title": "Chatbot WhatsApp pentru furnizori de internet | Fineguide",
+  "description": "Chatbot WhatsApp pentru furnizori de internet: verifică avaria la adresa clientului, data instalării, explică routerul și anunță revenirea serviciului.",
+  "h1": "Chatbot WhatsApp pentru furnizori de internet: avarii, instalări și router",
+  "target_phrase": "chatbot whatsapp pentru furnizor de internet",
+  "answer": "Un chatbot WhatsApp pentru un furnizor de internet preia mesajele care vin în timpul avariilor și al instalărilor. Verifică prin acțiuni ale asistentului dacă există o avarie la adresa clientului și când e programată instalarea, explică beculețele routerului și Wi-Fi-ul din ghidurile dumneavoastră și predă echipei defecțiunile critice, vizitele ratate, rezilierile și contestațiile. Un flux de lucru anunță fiecare client afectat când serviciul revine.",
+  "takeaways": [
+    "Verificarea avariilor și a datei de instalare rulează prin acțiuni care întreabă sistemele dumneavoastră în timpul chatului.",
+    "Clienții a căror alarmă sau aparat medical depinde de conexiune ajung imediat la un om.",
+    "Beculețele routerului și Wi-Fi-ul se explică din ghidurile echipamentelor pe care chiar le instalați.",
+    "O etichetă pusă în timpul avariei permite unui flux să trimită fiecărui client afectat mesajul că serviciul a revenit.",
+    "Apelurile de depanare după un transfer au reguli proprii în Voice QA."
+  ],
+  "sections": [
+    {
+      "h2": "Ce scriu abonații unui furnizor de internet pe WhatsApp?",
+      "md": "Un furnizor regional de fibră aude de la clienți în trei momente: cât așteaptă instalarea, când pică legătura și când se schimbă ceva în contract. Pe WhatsApp mesajele sunt scurte și vin în rafale, adesea seara:\n\n- „Nu merge internetul de la 6 dimineața pe strada noastră. E la toți sau doar la mine?”\n- „Beculețul de pe cutia de pe perete e roșu. Ce înseamnă?”\n- „Când vine instalarea? Comanda [număr].”\n- „Tehnicianul vrea să dea gaură în perete. Stau cu chirie, trebuie să întreb proprietarul?”\n- „Wi-Fi-ul nu ajunge la etaj. Vindeți amplificatoare?”\n- „Cum schimb numele și parola rețelei?”\n- „Ne mutăm în martie la Orhei. Putem lua internetul cu noi?”\n- „Plătesc pentru 500 și am 90 la test. De ce?”\n- „Alarma mamei merge prin internet și acum nu merge.”\n\nCele mai multe au un răspuns cunoscut: statusul avariei, data instalării, ghidul routerului, regulile la mutare. Ultimul nu așteaptă pe nimeni: asistentul îl dă imediat unui om."
+    },
+    {
+      "h2": "Cum verifică asistentul avariile și datele de instalare?",
+      "md": "Prin **acțiuni ale asistentului**, care îi permit să întrebe sistemele dumneavoastră în timpul unui chat. În **Asistenți → (asistentul dumneavoastră) → Acțiuni** le adăugați **Dintr-o comandă cURL**, prin **Conectați n8n** sau ca **Acțiune nouă**:\n\n- `verificare_avarie`, cu adresa sau localitatea ca parametru. Se folosește „când clientul spune că internetul sau telefonul nu merge ori merge greu”. Întoarce incidentul cunoscut din zonă, cu cauza și ora estimată.\n- `status_comanda`, cu numărul comenzii și telefonul. Se folosește „când clientul întreabă când vine instalarea sau ce o întârzie”. Întoarce etapa (vizită tehnică, extindere rețea, tehnician programat) și intervalul.\n- `test_linie`, cu numărul de contract, acolo unde sistemul de rețea permite un test la distanță prin API.\n\nCheile se salvează ca secrete și se scriu `{{secrets.nume}}`; **Testați** trimite o cerere reală înainte ca acțiunea să intre în lucru. Când `verificare_avarie` găsește un incident, clientul primește ora de remediere într-un singur mesaj și nu mai stă la coadă.\n\nPentru rest, încărcați paginile de suport la **Context de învățare → Site-uri** (citite cu subpagini și sincronizate) și ghidurile routerelor și ale terminalelor optice la **Documente**. În **Funcții → La ce răspunde**, **Doar la ceea ce a învățat** îl oprește să ghicească despre echipamente pe care nu le furnizați. Numărul se conectează la **Avansat → Conectați aplicații → WhatsApp**: asistentul răspunde pe numărul din aplicația WhatsApp Business, iar aplicația rămâne pe telefonul șefului de suport."
+    },
+    {
+      "h2": "Ce conversații trec la un om?",
+      "md": "În **Transfer către un operator** porniți **Transferați chaturile echipei** și completați **Motive proprii**:\n\n> Transferă imediat când clientul spune că de conexiune depinde o alarmă, un aparat medical sau siguranța cuiva. Transferă și când legătura tot nu merge după pașii de depanare și nu e cunoscută nicio avarie la adresa lui; când tehnicianul n-a venit la programare; când clientul vrea să rezilieze, să plece sau să conteste o factură; când cineva cere schimbarea titularului sau a datelor contractului; când clientul e supărat sau s-a mai plâns înainte.\n\n**Mesaj la transferul către un operator**, trimis o dată pe WhatsApp: „Mulțumim, am transmis colegilor de la suport adresa și ce ați încercat deja. Vă răspund aici.” Asistentul se oprește, conversația așteaptă în **Mesaje → Conversații**, iar colegul vede toți pașii de depanare făcuți.\n\nDefecțiunile apar și noaptea. La **Când răspunde din nou asistentul** porniți **Răspundeți în afara programului de lucru**, ca un chat predat la 23:00 să primească înapoi asistentul, nu tăcere, dacă nu i-a răspuns nimeni din echipă după program. **Când un client așteaptă un răspuns** stabilește cât poate aștepta o conversație predată, în program, până preia din nou asistentul."
+    },
+    {
+      "h2": "Ce întrebări și răspunsuri încarcă un furnizor?",
+      "md": "În **Context de învățare → Întrebări și răspunsuri** (**Adăugați o întrebare**), cu faptele dumneavoastră în paranteze:\n\n1. **Î:** Trebuie să fiu acasă la instalare? **R:** Da, o persoană de peste [18] ani, pe tot intervalul, de obicei [2–4 ore]. Tehnicianul are nevoie de locul pe unde intră cablul și de o priză pentru router.\n2. **Î:** Stau cu chirie. Îmi trebuie acordul proprietarului? **R:** Dacă tehnicianul trebuie să găurească sau să fixeze cablul pe peretele exterior, întrebați întâi proprietarul. Trimiteți-mi numărul comenzii dacă vreți să mutăm data cât vorbiți cu el.\n3. **Î:** Cum schimb parola Wi-Fi? **R:** Deschideți [adresa routerului] în browser, intrați cu parola de pe eticheta routerului, apoi mergeți la [Setări wireless].\n4. **Î:** De ce Wi-Fi-ul e mai lent decât abonamentul? **R:** Viteza abonamentului se măsoară pe cablu, la router. Faceți întâi un test pe cablu. Pereții, distanța și aparatele vechi încetinesc Wi-Fi-ul; [sistemul mesh] ajută în casele mari.\n5. **Î:** Ce înseamnă beculețul roșu pe cutia de fibră? **R:** Cutia nu primește semnal din rețea. Verificați dacă cablul verde de fibră e bine prins, apoi verific dacă e o avarie lângă dumneavoastră.\n6. **Î:** Pot lua internetul cu mine la mutare? **R:** Da, dacă adresa nouă e acoperită. Spuneți-mi localitatea, strada și data mutării, iar echipa aranjează cu cel puțin [2 săptămâni] înainte."
+    },
+    {
+      "h2": "Ce fluxuri de lucru merg cu asistentul?",
+      "md": "Strângeți **Variabile de sesiune**, completate la finalul conversației: `numar_comanda` (Text), `adresa` (Text), `tip_problema` (O valoare dintr-o listă: Fără conexiune, Lent, Acoperire Wi-Fi, Data instalării, Mutare, Factură, Altceva), `avarie_cunoscuta` (Da sau nu) și `dependenta_critica` (Da sau nu: clientul a pomenit o alarmă, un aparat medical sau siguranța).\n\n**Din chat în lucru** (**Fluxuri de lucru → Proprii → Flux de lucru nou**): **La actualizarea informațiilor colectate** (Care asistent: cel de pe WhatsApp) → **Dacă / altfel**: dependenta_critica e Da → **Adăugați sau eliminați etichete** „Prioritate” pe contact → **Notificați** șeful de suport. Apoi **Ramificați traseul**: fără conexiune și fără avarie cunoscută → **Creați o sarcină** „Defecțiune: {adresa}” pe panoul „Defecțiuni”, prioritate mare; avarie cunoscută → eticheta „Avarie [zona]” pe contact; Mutare → **Creați o oportunitate** de tip Mutare.\n\n**Anunțul că serviciul a revenit.** Un al doilea flux pornește **La o cerere POST către acest flux de lucru**, trimisă de monitorizarea rețelei la închiderea incidentului (Conținutul cererii: eticheta zonei). **Găsiți înregistrări**: contactele **Cu oricare dintre aceste etichete**; **Pentru fiecare**, **Trimiteți un șablon WhatsApp** cu șablonul aprobat „serviciu restabilit”, apoi scoateți eticheta. Ambele se încearcă întâi din **Teste**: testul nu scrie nimic."
+    },
+    {
+      "h2": "Cum evaluați apelurile de depanare?",
+      "md": "După transferul unei defecțiuni, un coleg de la suport sună adesea clientul ca s-o rezolve. Evaluați aceste apeluri în **Voice QA → Departamente → Adăugați un departament**: „Reveniri defecțiuni”, cu **Evaluare ponderată**, regulile din tabel la **Evaluare → Reguli**, de tip **Efectuate**. La **Datele apelului** adăugați „Cauza găsită” (O valoare din listă: Rețea, Echipamentul clientului, Cablajul din casă, Doar Wi-Fi, Negăsită) și „Tehnician programat” (Da sau nu). **Rezultatul** e „Rezolvat la telefon” (Da sau nu), cu motive ca „E nevoie de tehnician”, „Clientul nu e acasă”, „Avaria a început după chat”.\n\nCe mai urmăriți: conversațiile despre avarii închise fără om, intențiile de pe pagina **Analiză** (o creștere constantă a întrebărilor despre instalare înseamnă că datele alunecă, nu că oamenii sunt nerăbdători) și ratingul de calitate al numărului pe cardul WhatsApp după fiecare trimitere de șabloane."
+    },
+    {
+      "h2": "Cum arată o noapte cu furtună? Un exemplu",
+      "md": "O ilustrare, nu date reale. Un furnizor de fibră cu câteva mii de case în trei sate din raionul Strășeni:\n\n- **21:10**: un copac căzut rupe un cablu de distribuție. Monitorizarea deschide un incident pentru trei sate.\n- **21:15–23:00**: 410 mesaje pe WhatsApp, în română și rusă. Acțiunea de avarie întoarce incidentul și „restabilire estimată până la 06:00”; asistentul îi anunță pe toți, iar fluxul le pune eticheta zonei. Doisprezece cer un om; conversațiile lor așteaptă echipa de dimineață, iar asistentul răspunde între timp.\n- **22:40**: Maria scrie că alarma tatălui ei merge prin internet. Asistentul predă imediat, iar șeful de tură o sună în câteva minute cu variantele de rezervă pe mobil.\n- **05:50**: incidentul se închide. Al doilea flux trimite mesajul „serviciu restabilit” fiecărui contact etichetat și scoate etichetele.\n- **09:00**: trei clienți tot n-au internet. Apelurile de depanare găsesc două routere de repornit și un cablu de branșament deteriorat."
+    }
+  ],
+  "table": {
+    "caption": "Exemplu de reguli Voice QA pentru apelurile de depanare după un transfer de pe WhatsApp (Efectuate; ponderat, total 100)",
+    "columns": ["Regulă", "Ce înseamnă trecut", "Pondere"],
+    "rows": [
+      ["Folosește istoricul chatului", "Pomenește pașii deja încercați în chat și nu-l pune pe client să-i repete", "15"],
+      ["Reverifică avariile", "Verifică un incident nou în zonă înainte să testeze linia clientului", "10"],
+      ["Separă Wi-Fi-ul de linie", "Cere un test pe cablu sau verifică starea liniei înainte să dea vina pe Wi-Fi", "20"],
+      ["Explică fiecare pas", "Spune la ce folosește fiecare test sau repornire și cât durează", "10"],
+      ["Întreabă de aparatele critice", "Întreabă dacă o alarmă sau un aparat medical depinde de conexiune și oferă variantele de rezervă", "15"],
+      ["Explică clar vizita tehnicianului", "Când e nevoie de vizită, spune intervalul, cine trebuie să fie acasă și dacă defecțiunile din casă se taxează", "20"],
+      ["Dă o referință și următorul contact", "Dă un număr de defecțiune și spune când va afla clientul ceva", "10"]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Asistentul poate spune unui client dacă e avarie la adresa lui?",
+      "a": "Da, printr-o acțiune a asistentului care întreabă sistemul de rețea sau de incidente cu adresa clientului. Fără ea, răspunde din anunțul de avarie pe care îl încărcați și îl actualizați."
+    },
+    {
+      "q": "Cine răspunde la un mesaj despre o defecțiune la 3 noaptea?",
+      "a": "Asistentul, imediat: verifică o avarie la adresa clientului și parcurge ghidul de depanare. Dacă linia tot nu merge, conversația așteaptă echipa de dimineață cu fiecare pas notat."
+    },
+    {
+      "q": "Poate programa vizita unui tehnician?",
+      "a": "Poate prelua cererea cu adresa, defecțiunea și pașii încercați, ca sarcină pentru echipă. Programarea direct în sistemul dumneavoastră cere o acțiune a asistentului care îl apelează."
+    },
+    {
+      "q": "Putem trimite un mesaj tuturor celor afectați de o avarie?",
+      "a": "Da. Un flux de lucru găsește contactele etichetate în timpul avariei și trimite fiecăruia șablonul WhatsApp aprobat când incidentul se închide."
+    }
+  ],
+  "related": [
+    "/ro/whatsapp-ai-chatbot/",
+    "/ro/integrations/whatsapp-business-app/",
+    "/ro/guides/answer-whatsapp-messages-automatically/",
+    "/ro/industries/internet-providers/crm/",
+    "/ro/industries/telecom/website-chatbot/",
+    "/ro/industries/telecom/ai-receptionist/",
+    "/ro/automations/",
+    "/ro/voice-qa/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-connect-apps.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "BRIEF section 0: Assistant Actions confirmed for chat channels",
+    "FE modules/agents/actions/ActionsPage.tsx; FE locales/en/agents-actions.json: From a cURL command, Connect n8n, New action, When to use it, inputs, {{secrets.name}}, Test",
+    "FE locales/en/agents-context.json: Websites (crawled with sub-pages, kept in sync), Documents, Questions and answers",
+    "FE locales/en/agents-features.json scope.*: What it answers, Only what it has learned",
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp, whatsapp.sync.*, whatsapp.chips.*",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person, waits in Messages; handoff.resume.*: When the assistant answers again, Answer outside business hours, When a customer waits for a reply",
+    "FE locales/en/voiceqa.json add.form.*, rulesEditor.types.outgoing; voiceqa-departments.json callData.*, outcome.*",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; Text, One of a list, Yes or no",
+    "FE locales/en/workflows-elements.json: On collected info updated, Which assistant, On these channels, If / else, Split path, Add or remove tags, Notify, Create task, Create deal, On a post to this workflow (What the post carries), Find records (With any of these tags), For each, Send WhatsApp template (From, Template, To); Tests",
+    "API modules/workflow/engine/handlers/send-whatsapp-template.handler.ts: To resolved from the run context",
+    "FEAT: Analytics intents; CRM Dashboard New deals by source; Voice QA Reports Progress",
+    "RO menu names: ai-backoffice-frontend apps/ai-workspace/src/locales/ro/*.json (same ids as en)"
+  ],
+  "updated": "2026-12-14"
+}

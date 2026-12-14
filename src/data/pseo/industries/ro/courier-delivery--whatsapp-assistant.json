@@ -1,0 +1,109 @@
+{
+  "set": "industries",
+  "slug": "courier-delivery/whatsapp-assistant",
+  "lang": "ro",
+  "title": "Chatbot WhatsApp pentru curierat: livrări ratate | Fineguide",
+  "description": "Chatbot WhatsApp pentru firme de curierat: explică scanările coletului, mută livrarea la un vecin sau punct de ridicare, predă coletele dispărute echipei.",
+  "h1": "Chatbot WhatsApp pentru firme de curierat: destinatarii află singuri unde e coletul",
+  "target_phrase": "chatbot whatsapp curierat",
+  "answer": "Un chatbot WhatsApp pentru o firmă de curierat răspunde oamenilor care așteaptă colete. Verifică scanările coletului printr-o acțiune a asistentului, explică avizul lăsat de curier și, unde sistemul dumneavoastră permite, mută livrarea în altă zi, la un vecin sau la un punct de ridicare. Coletele marcate livrate dar negăsite, cele deteriorate și plângerile despre curieri ajung la echipă, în Mesaje, cu numărul de urmărire deja notat.",
+  "takeaways": [
+    "Destinatarii nu v-au ales ei: răspunsurile trebuie să fie rapide și simple, cu scanările explicate în cuvinte, nu în coduri.",
+    "Statusul și schimbările de livrare trec prin acțiuni care întreabă sistemul dumneavoastră în timpul chatului.",
+    "„Livrat, dar nu e aici” urmează întâi câteva verificări fixe, apoi un transfer cu mesaj clar.",
+    "Un șablon trimis după o încercare ratată aduce destinatarul la asistent înainte să sune.",
+    "Apelurile echipei de investigații au reguli proprii în Voice QA."
+  ],
+  "sections": [
+    {
+      "h2": "Ce întreabă destinatarii unui curier pe WhatsApp?",
+      "md": "Un curier de ultimă milă vorbește cu oameni care nu l-au ales: magazinul a ales firma, iar omul de la ușă știe doar că vine un colet sau că n-a venit. Scrie în clipa în care ceva pare în neregulă, cu linkul de urmărire de la magazin deschis în altă aplicație:\n\n- „Curierul a lăsat aviz la 11:14, dar eram acasă toată dimineața. De ce n-a sunat?”\n- „Îl puteți lăsa la vecina de la apartamentul 12?”\n- „Scrie livrat. Aici nu e nimic. Unde e?”\n- „Pot vedea poza pe care a făcut-o curierul?”\n- „Sunt plecat până joi. Îl aduceți vineri?”\n- „Pot să-l ridic de la un punct de lângă serviciu?”\n- „Trebuie semnătură. Poate semna colegul meu de apartament?”\n- „Cât îl țineți la depozit până îl trimiteți înapoi la magazin?”\n- „Curierul nu poate intra în curte. Codul de la poartă e [cod].”\n- „Cutia a venit udă și cu colțul strivit. Ce fac?”\n\nDouă treimi primesc răspuns din istoricul de scanări și din regulile de livrare. Restul cer pe cineva care poate deschide o investigație, poate suna curierul sau poate vorbi cu magazinul."
+    },
+    {
+      "h2": "Cum citește asistentul scanările unui colet?",
+      "md": "Printr-o **acțiune a asistentului**, modul confirmat prin care asistentul verifică ceva în sistemul dumneavoastră în timpul unui chat. În **Asistenți → (asistentul dumneavoastră) → Acțiuni** o adăugați **Dintr-o comandă cURL** (o cerere din documentația API a sistemului de urmărire), prin **Conectați n8n** (dacă datele coletelor trec printr-un flux n8n) sau ca **Acțiune nouă**. Dați-i un nume clar, de exemplu `status_colet`, scrieți când se folosește („omul dă un număr de urmărire sau întreabă unde e coletul”) și cereți doi parametri: numărul de urmărire și telefonul destinatarului. Așa, cine a găsit o etichetă pe jos nu poate citi livrarea altcuiva. Cheile se scriu ca `{{secrets.nume}}`, iar **Testați** trimite o cerere reală înainte să vadă cineva rezultatul.\n\nSistemele de curierat răspund de obicei cu coduri. Încărcați lista codurilor în **Context de învățare → Documente** („AVIZ = încercare de livrare, aviz lăsat”, „RTD = întors la depozit”), ca „RTD 18:42” să devină „coletul s-a întors în această seară la depozitul din [oraș] și pleacă din nou mâine”.\n\nDacă sistemul permite schimbări, adăugați o a doua acțiune, `optiuni_livrare`, care întoarce ce acceptă coletul: altă zi, un vecin, un loc sigur sau un punct de ridicare. Coletele cu semnătură au de obicei mai puține opțiuni, iar răspunsul acțiunii îl oprește pe asistent să promită ceva ce curierul nu poate face."
+    },
+    {
+      "h2": "Ce se întâmplă când scrie „livrat”, dar coletul nu e acolo?",
+      "md": "Aceasta e conversația care decide dacă destinatarul vă mai are încredere, iar prima ei jumătate e mereu aceeași. Scrieți-o în **Instrucțiuni personalizate**, ca asistentul s-o parcurgă înainte de orice: verifică nota din scanare (loc sigur, vecin, cine a semnat), trimite poza sau locația livrării dacă acțiunea le întoarce și roagă omul să se uite la locul indicat, la vecinii de pe palier și la ceilalți din casă. Multe colete „pierdute” apar în cinci minute.\n\nDacă tot lipsește, preia un om. În **Transfer către un operator** porniți **Transferați chaturile echipei** și scrieți **Motive proprii**:\n\n> Transferă când un colet marcat livrat lipsește și după verificarea locului sigur și a vecinilor; când a venit deteriorat, ud sau deschis; când omul se plânge de comportamentul unui curier; când spune că în colet sunt medicamente sau mâncare care se strică; când nu poate ieși din casă; sau când raportează un mesaj ori un apel care îi cere bani și nu vine de la noi.\n\n**Mesaj la transferul către un operator**, trimis o dată: „Am transmis cazul colegilor de la investigații, cu numărul de urmărire. Păstrați ambalajul și pozele. Vă răspunde cineva aici.” Asistentul se oprește, iar conversația așteaptă în **Mesaje → Conversații**, cu scanările deja în fir.\n\nConectarea numărului: **Avansat → Conectați aplicații → WhatsApp**. Asistentul răspunde pe numărul din aplicația WhatsApp Business, iar aplicația rămâne pe telefonul șefului de depozit."
+    },
+    {
+      "h2": "Ce răspunsuri încarcă un curier pentru WhatsApp?",
+      "md": "În **Context de învățare → Întrebări și răspunsuri**, cu datele dumneavoastră în paranteze:\n\n1. **Î:** De ce a lăsat curierul aviz când eram acasă? **R:** Curierii așteaptă cam [un minut] după ce sună. Dacă ați fost acasă, dați-mi numărul de urmărire și semnalez depozitului, ca următoarea încercare să fie verificată.\n2. **Î:** Îl puteți lăsa la un vecin? **R:** Da, pentru coletele fără semnătură. Spuneți-mi apartamentul; curierul lasă un aviz cu locul.\n3. **Î:** De câte ori încercați? **R:** De [două] ori în zile lucrătoare. Apoi coletul stă la [depozit] [5 zile lucrătoare] și se întoarce la expeditor.\n4. **Î:** Cereți vreodată o taxă printr-un mesaj înainte de livrare? **R:** [Nu cerem destinatarilor plăți prin link.] Nu deschideți linkul. Trimiteți-mi numărul de urmărire și verific coletul.\n5. **Î:** Cine poate ridica de la depozit în locul meu? **R:** Oricine are avizul, buletinul propriu și un bilet de la dumneavoastră cu numele lui."
+    },
+    {
+      "h2": "Ce fluxuri de lucru merg cu asistentul?",
+      "md": "Mai întâi, **Variabile de sesiune** completate la finalul conversației: `numar_urmarire` (Text), `tip_cerere` (O valoare dintr-o listă: Unde e, Schimbare livrare, Livrat nerecepționat, Deteriorat, Plângere curier, Mesaj de plată, Altceva) și `livrare_schimbata` (Da sau nu).\n\n**Sortarea în sarcini.** În **Fluxuri de lucru → Proprii → Flux de lucru nou**: **La actualizarea informațiilor colectate** (Care asistent: cel de pe WhatsApp) → **Ramificați traseul**, câte o ramură pe caz: Livrat nerecepționat → **Creați o sarcină** „Investigație {număr}” pe panoul „Investigații”, prioritate mare, termen azi, apoi **Notificați** șeful investigațiilor; Plângere curier → sarcină pentru șeful depozitului și **Adăugați sau eliminați etichete** „Feedback curier” pe contact.\n\n**Anunțul după o încercare ratată.** Unui destinatar care n-a scris în ultimele 24 de ore îi puteți scrie primul doar cu un șablon aprobat. Sistemul de livrare trimite date unui al doilea flux când curierul înregistrează o încercare eșuată: declanșatorul **La o cerere POST către acest flux de lucru** (Conținutul cererii: telefon, număr de urmărire, data următoarei încercări), apoi **Trimiteți un șablon WhatsApp** cu șablonul „livrare ratată”. Răspunsurile ajung la asistent, care oferă opțiunile de livrare. Rulați fiecare flux din **Teste**: nu se scrie nimic."
+    },
+    {
+      "h2": "Cum evaluați apelurile echipei de investigații?",
+      "md": "După transfer, echipa sună de obicei destinatarul și curierul. Apelurile cu destinatarul le evaluați în **Voice QA → Departamente → Adăugați un departament**: „Investigații colete”, cu **Evaluare ponderată**. În **Evaluare → Reguli** puneți regulile din tabel într-o categorie „Livrat, nerecepționat”, cu **Ce acoperă** descriind un apel despre un colet scanat ca livrat pe care omul nu-l are, evaluată **Doar la apelurile cărora li se aplică**.\n\nLa **Datele apelului** adăugați „Poza livrării discutată” (Da sau nu) și „Pasul următor” (O valoare din listă: Găsit în apropiere, Curierul revine, Caz trimis expeditorului, Încă negăsit). Rapoartele arată apoi de ce apelurile nu s-au încheiat cu succes."
+    },
+    {
+      "h2": "Cum arată o zi de luni după un weekend prelungit? Un exemplu",
+      "md": "O ilustrare, nu date reale. Un curier regional cu un depozit și 30 de mașini:\n\n- **07:00–09:00**: 140 de mesaje, mai ales despre colete rămase de vineri. Acțiunea de status răspunde fiecăruia cu ultima scanare și intervalul de azi; 23 de oameni mută livrarea la un vecin sau la un punct de ridicare chiar în chat.\n- **09:40**: Vlad scrie că statusul e „livrat, loc sigur”, dar pragul e gol. Asistentul îi trimite poza livrării: altă ușă. Conversația trece la om, fluxul pune sarcina pe panou, iar curierul recuperează coletul de la casa greșită până la prânz.\n- **11:15**: trei oameni trimit un mesaj fals care cere o plată mică. Asistentul răspunde din întrebarea încărcată.\n- **A doua zi**: Voice QA a evaluat apelurile de investigație și arată regula cea mai slabă."
+    }
+  ],
+  "table": {
+    "caption": "Exemplu de reguli Voice QA pentru apelurile despre colete negăsite (categorie doar unde se aplică; ponderat)",
+    "columns": ["Regulă", "Ce înseamnă trecut", "Pondere"],
+    "rows": [
+      ["Confirmă coletul și adresa", "Citește înapoi numărul de urmărire și adresa înainte să discute cazul", "10"],
+      ["Trece prin dovezile livrării", "Descrie poza, locația sau semnătura și întreabă dacă se potrivesc cu ușa omului", "20"],
+      ["Face o singură dată verificările standard", "Întreabă de locul sigur, vecini și cei din casă, fără să repete ce s-a discutat în chat", "15"],
+      ["Spune pasul următor și când", "Spune ce urmează (curier contactat, revenire, caz la expeditor) și când află omul", "20"],
+      ["Pomenește expeditorul", "Spune că omul poate contacta și magazinul de la care a cumpărat cât timp durează investigația", "15"],
+      ["Fără acuzații și promisiuni", "Nu spune că destinatarul sau curierul mint și nu promite o rambursare pe care curierul nu o poate da", "10"],
+      ["Dă o referință", "Dă un număr de caz și spune că îl va găsi și în chatul de WhatsApp", "10"]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Oamenii din depozit mai pot folosi WhatsApp pe telefon?",
+      "a": "Da. Asistentul răspunde pe numărul din aplicația WhatsApp Business, iar aplicația continuă să funcționeze pe telefon, deci un supervizor poate citi și scrie din depozit."
+    },
+    {
+      "q": "Asistentul poate schimba o livrare fără sistemul nostru de urmărire?",
+      "a": "Poate prelua cererea și o poate preda echipei ca sarcină. Schimbarea direct în chat cere o acțiune a asistentului care apelează sistemul dumneavoastră, direct prin API sau prin n8n."
+    },
+    {
+      "q": "Ce împiedică pe cineva să citească livrarea altui om?",
+      "a": "Construiți acțiunea de status astfel încât să ceară împreună numărul de urmărire și telefonul destinatarului și să nu întoarcă nimic dacă nu se potrivesc amândouă."
+    },
+    {
+      "q": "Destinatarii ne scriu în rusă. Asistentul răspunde la fel?",
+      "a": "Da. Asistentul răspunde în limba ultimului mesaj primit, română, rusă sau alta."
+    }
+  ],
+  "related": [
+    "/ro/whatsapp-ai-chatbot/",
+    "/ro/industries/logistics/whatsapp-assistant/",
+    "/ro/industries/ecommerce/whatsapp-assistant/",
+    "/ro/industries/courier-delivery/ai-receptionist/",
+    "/ro/industries/furniture-stores/whatsapp-assistant/",
+    "/ro/industries/pharmacies/whatsapp-assistant/",
+    "/ro/integrations/whatsapp/",
+    "/ro/guides/answer-whatsapp-messages-automatically/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/messages-handover-website.png"
+  ],
+  "facts_from_code": [
+    "BRIEF section 0: Assistant Actions confirmed for chat channels",
+    "FE modules/agents/actions/ActionsPage.tsx; FE locales/en/agents-actions.json: From a cURL command, Connect n8n, New action, When to use it, inputs, {{secrets.name}}, Test",
+    "FE locales/en/agents-context.json: Learning Context Documents; Questions and answers, Add a question",
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp, whatsapp.sync.*, whatsapp.chips.* (quality rating, daily limit)",
+    "FE locales/en/agents.json persona.* Custom instructions; handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person (sent once on WhatsApp), Connecting you to an operator, waits in Messages",
+    "FE locales/en/voiceqa.json add.form.*; voiceqa-departments.json rules.scoring.weighted.hint, category.settings.covers.label, category.scoring.relevant.label, callData.*, outcome.*",
+    "FE locales/en/voiceqa-reports.json: Progress, Why calls were not <outcome>; Rules strongest/weakest",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; Text, One of a list, Yes or no",
+    "FE locales/en/workflows-elements.json: On collected info updated, Which assistant, On these channels, Split path, Create task, Notify, Add or remove tags, On a post to this workflow (What the post carries), Send WhatsApp template (From, Template, To)",
+    "API modules/workflow/engine/handlers/send-whatsapp-template.handler.ts: template is the message for people outside the 24 hours; To resolved from the run context",
+    "FEAT: Analytics intents, needs-improvement; Messages -> Conversations; replies in the visitor's language; Tests write nothing",
+    "RO menu names: ai-backoffice-frontend apps/ai-workspace/src/locales/ro/*.json (same ids as en)"
+  ],
+  "updated": "2026-12-14"
+}

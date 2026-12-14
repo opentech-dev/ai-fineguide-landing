@@ -1,0 +1,125 @@
+{
+  "set": "industries",
+  "slug": "car-dealerships/website-chatbot",
+  "lang": "ro",
+  "title": "Chatbot pentru site-ul unui dealer auto | Fineguide",
+  "description": "Chatbot AI pentru site-ul dealerului auto: răspunde la orice oră despre stoc, test drive și mașina la schimb și trimite cumpărătorii deciși la vânzători.",
+  "h1": "Chatbot pentru site-ul dealerului auto",
+  "target_phrase": "chatbot pentru site dealer auto",
+  "answer": "Un chatbot pentru site-ul unui dealer auto răspunde cumpărătorilor direct pe paginile mașinilor, la orice oră: dacă mașina mai e în stoc, echiparea și istoricul ei, când se poate face test drive, ce acte trebuie aduse, cum funcționează mașina la schimb și ofertele de credit publicate. Cere numele și telefonul celor interesați, îi salvează în CRM cu mașina despre care au întrebat și lasă negocierea prețului pe seama unui vânzător.",
+  "takeaways": [
+    "Asistentul învață paginile de stoc, fișele de ofertă și regulile dealerului și ține paginile de stoc sincronizate.",
+    "Numele, telefonul și mașina dorită ajung în CRM ca contact, cu o sarcină de revenire.",
+    "Negocierea prețului, suma pentru mașina la schimb și cererile de credit trec la un om prin Transfer către un operator.",
+    "Un cod QR pe parbrizul fiecărei mașini din parcare permite întrebări despre ea și când showroomul e închis.",
+    "Un flux de lucru transformă cererea de test drive din chat într-o sarcină pentru vânzători, cu termen de o oră."
+  ],
+  "sections": [
+    {
+      "h2": "Ce scriu cumpărătorii de mașini în chatul de pe site?",
+      "md": "Cele mai multe conversații încep seara, pe pagina unei mașini, de la cineva care compară trei anunțuri pe trei site-uri. Întrebările sunt scurte și concrete:\n\n- „Mai este disponibilă Skoda Octavia gri din 2019, cu 120 de mii de kilometri?”\n- „Mașina e la showroomul din Botanica sau la celălalt?”\n- „Pot face test drive sâmbătă la ora 10?”\n- „Cât îmi dați pe Logan-ul meu din 2015, un singur proprietar?”\n- „Pot da la schimb o mașină care încă e în credit?”\n- „Oferta de pe site cu rate fără dobândă e valabilă și la modelul acesta?”\n- „A fost lovită? Aveți raportul de istoric?”\n- „Câte chei are și i s-a schimbat cureaua de distribuție?”\n- „Mi-o puteți ține până luni, să ajung din Orhei?”\n- „Livrați și în raioane?”\n- „Prețul de pe site e la plata integrală sau în credit?”\n\nLa ora 22:30 nu e nimeni la biroul de vânzări. Asistentul răspunde imediat la partea de fapte și ia datele clientului pentru partea care cere un om. Clientul scrie în română sau în rusă, iar asistentul îi răspunde în limba în care i s-a scris."
+    },
+    {
+      "h2": "De unde știe chatbotul ce mașini aveți în stoc?",
+      "md": "În **Context de învățare**, fila **Site-uri** citește paginile cu mașini noi și rulate, împreună cu subpaginile lor, și le ține sincronizate: o mașină vândută dispare din răspunsuri după următoarea sincronizare. Fila **Documente** primește fișa ofertelor, lista de prețuri sau lista de pregătire înainte de predare, în PDF, Word, Excel sau CSV. Un export zilnic al stocului în CSV ajută dealerii al căror site rămâne în urmă față de parcare.\n\nPentru starea în timp real a unei mașini, creați o **Acțiune**: în timpul chatului asistentul cheamă API-ul sistemului dumneavoastră de stoc cu numărul din stoc sau numărul de înmatriculare și citește starea. O construiți **Dintr-o comandă cURL** din documentația sistemului, păstrați cheia API ca secret, `{{secrets.dms_key}}`, și apăsați **Testați** înainte s-o porniți. Dacă sistemul nu are API, aceeași verificare se poate face printr-un flux n8n.\n\nPe pagina **Funcții**, trei **Întrebări sugerate** pornesc conversația: „Programare la test drive”, „Evaluați-mi mașina”, „Ofertele lunii”. La **La ce răspunde** alegeți **Doar la ceea ce a învățat**, ca asistentul să nu ghicească niciodată o echipare sau un preț, și scrieți răspunsul fix pentru restul: „Rog un coleg de la vânzări să vă confirme acest lucru.”"
+    },
+    {
+      "h2": "Ce conversații trebuie să ajungă la un vânzător?",
+      "md": "Asistentul acoperă stratul de fapte: disponibilitatea din paginile de stoc, echiparea, kilometrajul, numărul de proprietari, programul, cum decurge un test drive, ce acte se aduc, unde se livrează și condițiile ofertelor exact cum sunt publicate. Tot ce angajează dealerul merge la un om.\n\nPe pagina **Transfer către un operator**, lăsați pornit **Vizitatorul solicită un operator** și scrieți la **Motive proprii**, în cuvinte simple:\n\n> Conversația se transferă la un om când clientul cere un preț mai mic, vrea o sumă pentru mașina lui la schimb, întreabă dacă i s-ar aproba creditul sau ce dobândă ar primi personal, vrea să lase avans sau să rezerve mașina acum, are o problemă cu o mașină cumpărată de la noi sau întreabă de accidente care nu sunt pe pagina mașinii.\n\nAsistentul se oprește, iar conversația așteaptă în **Mesaje**, unde vânzătorul o preia cu tot istoricul deasupra. Dacă nu intră nimeni, asistentul revine implicit după 20 de minute în care nu a scris nimeni, ca un client care se uită la mașini la miezul nopții să nu rămână în tăcere.\n\nCreditul cere grijă. Încărcați fiecare ofertă publicată cu textul ei complet și adăugați o instrucțiune precum: „Ofertele de credit se spun doar așa cum sunt scrise în fișa ofertelor, cu toate condițiile; rata lunară nu se calculează niciodată.” Verificați și regulile privind publicitatea creditelor din țara în care vindeți."
+    },
+    {
+      "h2": "Cum devine o conversație un client potențial în CRM?",
+      "md": "Pe pagina **Funcții** porniți **Colectați clienți potențiali** și setați **Când întreabă** la **Când vizitatorul manifestă interes**: asistentul cere datele de contact abia când clientul vrea un test drive, o evaluare sau să fie sunat, nu la prima întrebare despre kilometraj. Bifați **Câmpuri necesare unui client potențial**, de obicei numele și telefonul, care vin din **Variabile de sesiune**.\n\nContactul este găsit sau creat după e-mail, apoi după telefon, valorile colectate sunt scrise pe el și conversația este legată de contact. Când clientul a arătat interes, se creează și o sarcină de revenire cu termen de 24 de ore. Variabile de sesiune utile pentru un dealer:\n\n- `vehicle_of_interest` (Text): marca, modelul și numărul din stoc, dacă l-a dat\n- `trade_in` (Da sau nu) și `trade_in_details` (Text): anul, modelul, kilometrajul\n- `purchase_timeline` (O valoare din listă): Săptămâna aceasta, Luna aceasta, Doar mă uit\n- `intent` (O valoare din listă): Test drive, Evaluare, Întrebare despre credit, Disponibilitate, Altceva\n\nPermiteți **Imagini** la **Ce pot trimite vizitatorii**, ca oamenii să atașeze poze cu mașina pe care o dau la schimb; evaluatorul le vede înainte ca mașina să ajungă."
+    },
+    {
+      "h2": "Unde puneți chatul pe site și în showroom?",
+      "md": "La **Publicați**, un dealer folosește toate cele trei forme:\n\n1. **Pe site-ul dvs.**: butonul de chat pe fiecare pagină, inclusiv pe pagina fiecărei mașini.\n2. **Un link**, tipărit ca cod QR pe cartonașul de pe parbrizul fiecărei mașini din parcare. Cine trece duminică pe lângă parcarea din Râșcani scanează codul și întreabă despre acea mașină, deși sunteți închis.\n3. **Într-o pagină**: încorporat în pagina „Evaluați-vă mașina” sau „Programare la test drive”.\n\nLa **Programul chatului** lăsați **Întotdeauna**: serile și weekendurile sunt exact momentele în care oamenii caută mașini. Pentru cei care preferă să vorbească, **Solicitări de apel și de contact** le permite să ceară un apel; cererea apare în Mesaje primite și este trimisă echipei pe e-mail. Cu **Afișați butonul Apelați în chat** pornit pe pagina **Voce**, pot vorbi cu asistentul direct din fereastra chatului."
+    },
+    {
+      "h2": "Ce întrebări și răspunsuri încărcați mai întâi?",
+      "md": "Adăugați-le în **Context de învățare → Întrebări și răspunsuri**:\n\n1. **Î:** Îmi puteți trimite mai multe poze cu mașina? **R:** Fiecare mașină de pe site are [număr] fotografii. Pentru detalii anume, lăsați-ne numărul și un vânzător vi le trimite pe [WhatsApp sau Telegram] în aceeași zi.\n2. **Î:** Prețul de pe site e la plata integrală? **R:** Prețul afișat este [prețul la plata integrală / prețul cu oferta noastră de credit]. [Costurile de pregătire sau de acte sunt trecute pe pagina fiecărei mașini.]\n3. **Î:** Țineți cont de oferta altui dealer? **R:** Un vânzător se poate uita la o mașină comparabilă pe care ați găsit-o. Trimiteți linkul aici și îl transmit mai departe.\n4. **Î:** Pot vedea mașina pe un apel video? **R:** Da, facem prezentări video [în zilele lucrătoare, între 9:00 și 17:00]. Spuneți-ne ce oră vă convine.\n5. **Î:** Ce înseamnă „rezervat” la un anunț? **R:** Alt client a lăsat un avans. Dacă vânzarea nu are loc, mașina revine în vânzare și vă putem anunța.\n6. **Î:** Pot face test drive seara sau de acasă? **R:** [Test drive-urile de seară sunt joi, până la 19:00. / Aducem mașina la dumneavoastră în raza de [distanță].]\n7. **Î:** La care showroom e mașina? **R:** Locația e trecută pe pagina mașinii. O putem muta la [celălalt showroom] pentru vizionare, de obicei în [2 zile]."
+    },
+    {
+      "h2": "Cum evaluați apelul prin care sunați înapoi clientul din chat?",
+      "md": "Chatul aduce clientul potențial; apelul care urmează decide dacă el vine la showroom. Dacă vânzătorii sună înapoi clienții veniți din chat, evaluați aceste apeluri în **Voice QA → Departamente → departamentul → Evaluare → Reguli**, cu **Evaluare ponderată**, ca regulile care aduc omul în showroom să conteze cel mai mult. Puneți-le într-o categorie notată **Doar la apelurile cărora li se aplică**, cu **Ce acoperă** = apelurile efectuate după o conversație pe site. Tabelul de mai jos e un punct de plecare."
+    },
+    {
+      "h2": "Ce flux de lucru face dintr-un chat despre test drive o programare?",
+      "md": "Porniți de la **Fluxuri de lucru → Șabloane → Quote request from a chat** și apăsați **Folosiți acest șablon**. Fluxul pornește deja **La actualizarea informațiilor colectate** și citește valoarea `intent`. Modificați-l astfel:\n\n**La actualizarea informațiilor colectate** → **Dacă / altfel** (intenția colectată conține „Test drive”) → **Creați o sarcină** „Sunați pentru confirmarea test drive-ului” (**Termen**: 1 oră, **Persoană responsabilă**: șeful vânzărilor, **Tipul sarcinii**: Apel, **Asociați cu un contact**) → **Notificați** biroul de vânzări → **Dacă / altfel** (e-mail colectat) → **Trimiteți un e-mail** „Mulțumim, un coleg de la vânzări vă sună să confirme test drive-ul.”\n\nÎn **Teste** alegeți conversația de aseară despre un test drive și verificați textul sarcinii înainte să porniți fluxul. O a doua copie a șablonului, cu intenția „Evaluare”, trimite conversațiile despre mașina la schimb direct evaluatorului."
+    },
+    {
+      "h2": "Ce cifre arată că chatul vinde mașini?",
+      "md": "- **Conversații și intenții**: pagina **Analiză** a asistentului arată sesiunile analizate, satisfacția, sentimentul și intențiile cu care au venit clienții. Dacă crește ponderea intenției „Întrebare despre credit”, pagina de oferte are nevoie de lucru.\n- **Clienți potențiali din chat**: **CRM → Tablou de bord → Oportunități noi pe surse**, cu „Chat pe site” configurat ca sursă.\n- **Rata de câștig** și **numărul mediu de zile până la câștig** pentru clienții din chat, comparat cu cei veniți prin telefon sau direct la showroom.\n- **Calitatea apelurilor de revenire**: scorul mediu Voice QA și cea mai slabă regulă din **Rapoarte → Reguli**.\n- **Transferuri fără răspuns**: conversațiile care așteaptă în **Mesaje → Conversații** după deschidere."
+    },
+    {
+      "h2": "Cum arată o sâmbătă cu chatbotul pornit? Un exemplu",
+      "md": "Un exemplu ilustrativ, nu date reale: un dealer de mașini rulate din Chișinău, cu două showroomuri.\n\n- **Vineri, ora 21, până sâmbătă, 8:30**: 38 de conversații. 25 sunt despre disponibilitate, echipare și program și primesc răspuns complet. 8 clienți cer test drive și lasă telefonul, 3 trimit poze cu mașina lor la schimb, 2 cer un preț mai bun și sunt transferați. Natalia scrie în rusă, Ion în română; amândoi primesc răspuns în limba lor.\n- **8:30**: vânzătorii găsesc 8 sarcini „Sunați pentru confirmarea test drive-ului”, fiecare cu mașina, numărul din stoc și ora propusă de client.\n- **9:15**: cele două conversații despre preț sunt preluate din **Mesaje**; unul dintre clienți se programează la vizită.\n- **Luni**: managerul deschide **Oportunități noi pe surse** și vede câte dintre test drive-urile de sâmbătă au început într-un chat."
+    }
+  ],
+  "table": {
+    "caption": "Exemplu de reguli Voice QA pentru apelurile de revenire la clienții veniți din chat (evaluare ponderată)",
+    "columns": ["Regulă", "Ce înseamnă trecut", "Pondere"],
+    "rows": [
+      ["Pomenește conversația din chat", "Numește mașina și întrebarea pe care clientul a pus-o în chat", "15"],
+      ["Confirmă că mașina e disponibilă", "Verifică și spune că mașina e încă de vânzare înainte să invite clientul", "15"],
+      ["Stabilește o programare cu dată", "Convine o zi și o oră pentru test drive sau vizionare, nu „treceți când puteți”", "25"],
+      ["Întreabă de mașina la schimb", "Întreabă dacă există o mașină la schimb și notează anul, modelul și kilometrajul", "15"],
+      ["Vorbește de credit doar după ofertele publicate", "Orice cifră despre credit corespunde unei oferte publicate, cu condițiile ei; nu promite o dobândă personală", "20"],
+      ["Confirmă cum poate fi contactat clientul", "Repetă numărul sau e-mailul și când va primi confirmarea", "10"]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Chatbotul nu le spune oamenilor că mașina e disponibilă când ea deja s-a vândut?",
+      "a": "Răspunde din paginile de stoc pe care le-a învățat și pe care le ține sincronizate, așa că mașinile vândute dispar după următoarea sincronizare. Pentru starea în timp real, legați sistemul de stoc printr-o Acțiune și asistentul verifică numărul din stoc chiar în timpul conversației."
+    },
+    {
+      "q": "Poate evalua mașina pe care clientul o dă la schimb?",
+      "a": "Adună ce îi trebuie evaluatorului: anul, modelul, kilometrajul, numărul de proprietari și pozele trimise în chat. Suma o dă evaluatorul dumneavoastră, care primește conversația cu toate acestea atașate."
+    },
+    {
+      "q": "Ce se întâmplă când clientul vrea să se târguiască?",
+      "a": "Adăugați negocierea prețului la Motive proprii, pe pagina Transfer către un operator. Conversația ajunge la vânzători în Mesaje, iar clientul vede că intră în discuție un om."
+    },
+    {
+      "q": "Clienții noștri scriu și în rusă. Chatbotul se descurcă?",
+      "a": "Da. Interfața chatului există în 24 de limbi, iar asistentul răspunde în limba în care i-a scris clientul, deci același asistent servește și cumpărătorii care scriu în română, și pe cei care scriu în rusă."
+    }
+  ],
+  "related": [
+    "/ro/website-ai-chatbot/",
+    "/ro/industries/car-dealerships/crm/",
+    "/ro/integrations/website-chat-widget/",
+    "/ro/industries/car-dealerships/call-scoring/",
+    "/ro/industries/auto-parts/website-chatbot/",
+    "/ro/industries/furniture-stores/website-chatbot/",
+    "/ro/best/ai-chatbots-for-websites/",
+    "/ro/voice-qa/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/learning-context-websites.png",
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json tabs.*, faq.*: Learning Context tabs Documents, Websites, Questions and answers; FEAT 'Knowledge': websites crawled with sub-pages and kept in sync; document types PDF, Word, Excel, CSV",
+    "FE modules/agents/actions/ActionsPage.tsx: Actions call your systems during a chat; From a cURL command, Connect n8n, New action; {{secrets.name}}; Test button",
+    "FE locales/en/agents-features.json questions.*, scope.*: Suggested questions; What it answers: Only what it has learned + fixed reply",
+    "FE locales/en/agents.json handoff.*: The visitor asks for a person; Your own reasons; Connecting you to an operator…; waits in Messages; assistant answers again after 20 minutes in which nobody writes",
+    "FE locales/en/agents-features.json leads.*: Collect leads; When it asks: When the visitor shows interest; Fields a lead needs come from Session Variables",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked, follow-up task due in 24 hours when interest",
+    "FE locales/en/agents-variables.json: Session Variables types Text, Yes or no, One of a list; lowercase_with_underscores",
+    "FE locales/en/agents-features.json attachments.*: visitors can send Images, Files",
+    "FE locales/en/agents.json publish.*: On your website, A link (QR code), Inside a page",
+    "FE locales/en/agents-features.json hours.*: Chat hours Always / Only during set hours; requests.contactLabel Calls and contact requests (Inbox + email to team)",
+    "FE locales/en/agents-voice.json chatCall.*: Show the Call button in the chat",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: On collected info updated, intent contains, Create task, Notify, Send email if email collected; Tests",
+    "FE locales/en/workflows-elements.json: Create task (Due, Assign to, Type of task, Link to contact), Notify, If / else, Send email",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*: Weighted scoring, category Only on calls it applies to, What it covers",
+    "FEAT 'Team, handoff, analytics'; screen assistant-analytics.png: Analytics sessions analysed, satisfaction, sentiment, intents",
+    "screen crm-dashboard.png: New deals by source, Win rate, Avg. days to win; FE crm-settings.json leadSources.*",
+    "FEAT: chat interface in 24 languages, replies in the visitor's language"
+  ],
+  "updated": "2026-12-14"
+}
