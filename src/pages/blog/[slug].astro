@@ -16,6 +16,7 @@ import PostCard from '../../components/blog/PostCard.astro';
 import BlogCta from '../../components/blog/BlogCta.astro';
 import { getLocalizedPath, LANGS, useTranslations, type Lang } from '../../i18n/utils';
 import { FOUNDER, founderRef } from '../../data/people';
+import { BLOG_TITLE_MAX, blogPageTitle } from '../../data/blog-titles';
 import { absolute, blogPosts, categoryPath, longDate, relatedTo, SITE, tagPath, type RenderedPost } from '../../blog';
 
 export async function getStaticPaths() {
@@ -26,8 +27,9 @@ export async function getStaticPaths() {
 const { post, all } = Astro.props as { post: RenderedPost; all: RenderedPost[] };
 const t = useTranslations('en');
 const url = `${SITE}${post.path}`;
-// A title Google shows whole: the brand only when it still fits in about 60 characters.
-const title = post.title.length + ' | Fineguide Blog'.length <= 62 ? `${post.title} | Fineguide Blog` : post.title;
+// A title Google shows whole (60 characters): a shorter one for long post titles, the brand only when it still fits.
+const title = blogPageTitle(post.slug, post.title);
+if (title.length > BLOG_TITLE_MAX) console.warn(`[blog] title over ${BLOG_TITLE_MAX} characters, add a short one in src/data/blog-titles.ts: ${post.slug} (${title.length})`);
 const cover = post.coverUrl ? absolute(post.coverUrl) : undefined;
 // The contents list the post's top heading level and the one under it (some posts start at ###).
 const top = Math.min(...post.headings.map((h) => h.depth).filter((d) => d >= 2), 9);
