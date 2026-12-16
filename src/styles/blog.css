@@ -197,6 +197,9 @@
 .b-prose pre code { padding: 0; background: none; }
 .b-prose table { width: 100%; border-collapse: collapse; font-size: 0.875rem; display: block; overflow-x: auto; }
 .b-prose :where(th, td) { padding: 12px 16px; border: 1px solid var(--b-line); text-align: start; }
+/* The prose may break a word anywhere, but in a cell that lets a column shrink to one letter on a phone: words stay
+   whole there and a wide table scrolls inside its own box instead. */
+.b-prose :where(th, td) { overflow-wrap: break-word; min-width: 6rem; }
 .b-prose th { background: var(--b-tint); font-weight: 600; }
 .b-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--b-line); }
 .b-tags a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 8px; font-size: 0.8125rem; color: var(--b-accent); background: var(--b-tint); text-decoration: none; }
