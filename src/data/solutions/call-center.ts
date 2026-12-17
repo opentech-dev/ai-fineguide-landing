@@ -168,6 +168,11 @@ const solution: Solution = {
             label: 'Messages & Inbox',
             desc: 'Chat and email in one team inbox, with routing and handover to a person.',
           },
+          {
+            path: '/cloud-contact-center',
+            label: 'Cloud contact center',
+            desc: 'Calls, chats and email for a small team: AI agents first, your people in one shared inbox.',
+          },
         ],
       },
       faq: {
@@ -338,6 +343,11 @@ const solution: Solution = {
             label: 'Mesaje și Inbox',
             desc: 'Chat și email într-un inbox comun al echipei, cu rutare și predare către un coleg.',
           },
+          {
+            path: '/cloud-contact-center',
+            label: 'Contact center în cloud',
+            desc: 'Apeluri, chaturi și email pentru o echipă mică: agenții AI întâi, oamenii într-un inbox comun.',
+          },
         ],
       },
       faq: {
@@ -507,6 +517,11 @@ const solution: Solution = {
             path: '/messages',
             label: 'Сообщения и входящие',
             desc: 'Чаты и почта в общем ящике команды, с маршрутизацией и передачей сотруднику.',
+          },
+          {
+            path: '/cloud-contact-center',
+            label: 'Облачный контакт-центр',
+            desc: 'Звонки, чаты и почта для небольшой команды: сначала ИИ-агенты, потом люди в общем inbox.',
           },
         ],
       },

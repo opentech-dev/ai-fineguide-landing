@@ -146,6 +146,11 @@ const solution: Solution = {
             desc: 'Eight chat channels and your own email in one team inbox, with routing and handover to a person.',
           },
           {
+            path: '/cloud-contact-center',
+            label: 'Cloud contact center',
+            desc: 'Calls, chats and email for a small team: AI agents first, your people in one shared inbox.',
+          },
+          {
             path: '/ai-assistants',
             label: 'AI Assistants',
             desc: 'Assistants that answer on your website, WhatsApp, Telegram, Instagram, Messenger and Slack.',
@@ -316,6 +321,11 @@ const solution: Solution = {
             desc: 'Opt canale de chat și emailul dumneavoastră într-un inbox comun al echipei, cu rutare și preluare de către operator.',
           },
           {
+            path: '/cloud-contact-center',
+            label: 'Contact center în cloud',
+            desc: 'Apeluri, chaturi și email pentru o echipă mică: agenții AI întâi, oamenii într-un inbox comun.',
+          },
+          {
             path: '/ai-assistants',
             label: 'Asistenți AI',
             desc: 'Asistenți care răspund pe site, pe WhatsApp, Telegram, Instagram, Messenger și Slack.',
@@ -484,6 +494,11 @@ const solution: Solution = {
             path: '/messages',
             label: 'Сообщения и входящие',
             desc: 'Восемь каналов чата и ваша почта в общем ящике команды, с маршрутизацией и передачей диалога оператору.',
+          },
+          {
+            path: '/cloud-contact-center',
+            label: 'Облачный контакт-центр',
+            desc: 'Звонки, чаты и почта для небольшой команды: сначала ИИ-агенты, потом люди в общем inbox.',
           },
           {
             path: '/ai-assistants',
