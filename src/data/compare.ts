@@ -28,6 +28,8 @@ import * as p_respond_io_trengo from './compare-pages/respond-io-trengo';
 import * as p_chatbase from './compare-pages/chatbase';
 import * as p_five9 from './compare-pages/five9';
 import * as p_synthflow from './compare-pages/synthflow';
+// Vendors that only a software guide (src/data/best) names, with no /compare/ page of their own.
+import { competitors as GUIDE_ONLY } from './best/vendors';
 
 /** The pages added on 2026-11-25 (and on 2026-11-27: respond.io + Trengo, Chatbase, Five9, Synthflow) (one file each: competitors, hub entry, en/ro/ru copy), facts checked that day. */
 const MORE = [p_aircall_talkdesk, p_callminer_observe_ai, p_freshdesk, p_intercom, p_jivochat, p_salesforce, p_tidio, p_vapi_retell, p_zapier_make, p_zendesk, p_respond_io_trengo, p_chatbase, p_five9, p_synthflow] as unknown as Array<{ competitors: Competitor[]; page: ComparePageMeta; copy: Record<CompareLang, unknown> }>;
@@ -460,6 +462,7 @@ zoho.dataLocation = zoho.facts.data;
 export const COMPETITORS: Record<CompetitorId, Competitor> = {
   kommo, amocrm, hubspot, pipedrive, bitrix24, odoo, zoho,
   ...Object.fromEntries(MORE.flatMap((m) => m.competitors).map((c) => [c.id, c])),
+  ...Object.fromEntries((GUIDE_ONLY as unknown as Competitor[]).map((c) => [c.id, c])),
 };
 
 // ---------------------------------------------------------------------------------------------------------

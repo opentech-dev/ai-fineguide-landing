@@ -63,6 +63,7 @@ const guide: BestGuide = {
   related: [
     { path: '/ai-customer-service', label: { en: 'AI customer service: how Fineguide answers your customers', ro: 'Customer service cu AI: cum răspunde Fineguide clienților dumneavoastră', ru: 'ИИ для обслуживания клиентов: как Fineguide отвечает вашим клиентам' } },
     { path: '/help-desk', label: { en: 'AI help desk and ticketing', ro: 'Helpdesk cu AI și tichete', ru: 'Хелпдеск с ИИ и тикетами' } },
+    { path: '/best/zendesk-alternatives', label: { en: 'The best Zendesk alternatives and competitors', ro: 'Cele mai bune alternative la Zendesk', ru: 'Лучшие альтернативы Zendesk' } },
     { path: '/ai-assistants', label: { en: 'AI Assistants', ro: 'Asistenți AI', ru: 'ИИ-ассистенты' } },
     { path: '/knowledge-base', label: { en: 'AI knowledge base', ro: 'Bază de cunoștințe AI', ru: 'База знаний с ИИ' } },
     { path: '/voice-ai', label: { en: 'AI Telephony on your own phone system', ro: 'Telefonie AI pe propria centrală', ru: 'ИИ-телефония на вашей АТС' } },

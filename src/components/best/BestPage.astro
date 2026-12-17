@@ -130,6 +130,15 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
       <div class="max-w-7xl mx-auto">
         <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{c.definition.heading}</h2>
         <p class="mt-5 max-w-4xl text-lg md:text-xl leading-relaxed text-[var(--color-foreground)] text-pretty">{c.definition.body}</p>
+        {(c.more ?? []).map((m) => (
+          <>
+            <h2 class="mt-14 text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{m.heading}</h2>
+            <p class="mt-5 max-w-4xl text-lg md:text-xl leading-relaxed text-[var(--color-foreground)] text-pretty">{m.body}</p>
+            {m.link && (
+              <a href={getLocalizedPath(m.link.path, lang as Lang)} class="inline-block mt-4 text-base font-semibold text-[var(--color-primary)] hover:underline">{m.link.label}</a>
+            )}
+          </>
+        ))}
       </div>
     </section>
 

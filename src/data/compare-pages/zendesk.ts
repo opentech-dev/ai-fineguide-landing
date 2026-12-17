@@ -184,6 +184,7 @@ export const copy = {
       body: 'Start on the Free plan, no card needed, or book a 30-minute walkthrough on your operation.',
     },
     extraLinks: [
+      { href: '/best/zendesk-alternatives/', label: 'The best Zendesk alternatives and competitors' },
       { href: '/help-desk/', label: 'AI help desk and ticketing' },
       { href: '/voice-ai/', label: 'AI Telephony on your own phone system' },
     ],
@@ -270,6 +271,7 @@ export const copy = {
       body: 'Începeți cu planul Free, fără card, sau programați o prezentare de 30 de minute pe operațiunile dumneavoastră.',
     },
     extraLinks: [
+      { href: '/ro/best/zendesk-alternatives/', label: 'Cele mai bune alternative la Zendesk' },
       { href: '/ro/help-desk/', label: 'Helpdesk cu AI și tichete' },
       { href: '/ro/voice-ai/', label: 'Telefonia AI pe propria centrală' },
     ],
@@ -356,6 +358,7 @@ export const copy = {
       body: 'Начните с тарифа Free без карты или запишитесь на 30-минутную демонстрацию на ваших процессах.',
     },
     extraLinks: [
+      { href: '/ru/best/zendesk-alternatives/', label: 'Лучшие альтернативы Zendesk' },
       { href: '/ru/help-desk/', label: 'Хелпдеск с ИИ и тикетами' },
       { href: '/ru/voice-ai/', label: 'ИИ-телефония на вашей АТС' },
     ],
