@@ -1,6 +1,7 @@
-// Facts checked on 2026-11-25 on the vendors' own pages. (No imports; plain data matching compare.ts / types.ts shapes.)
+// Facts checked on 2026-11-25 on the vendors' own pages; every Aircall and Talkdesk source re-read on 2026-12-17
+// (Aircall now lists call coaching and whispering on Enterprise as well as Professional). (No imports; plain data matching compare.ts / types.ts shapes.)
 // No competitor prices, plans' prices, trials, free plans, minutes allowances or billing terms (owner rule 2026-10-22).
-// Talkdesk's help centre (support.talkdesk.com) answered 403 to every read, so its interface languages and data
+// Talkdesk's help centre (support.talkdesk.com) answered 403 to every read (again on 2026-12-17), so its interface languages and data
 // location are left null rather than taken from anywhere else.
 
 /** Aircall's data row, also its dataLocation. */
@@ -16,7 +17,7 @@ export const competitors = [
     id: 'aircall',
     name: 'Aircall',
     url: 'https://aircall.io/',
-    checked: '2026-11-25',
+    checked: '2026-12-17',
     facts: {
       ai: {
         en: 'AI Voice Agents answer inbound calls, call out when a lead arrives or an appointment approaches, and reply to SMS and WhatsApp, with live handoff to a rep. They work with or without an Aircall phone system and connect natively to HubSpot, Salesforce, Zendesk, Shopify, Stripe and Calendly. AI Assist adds call summaries, sentiment, key topics and call scoring; AI Assist Pro adds real-time coaching on live calls.',
@@ -31,9 +32,9 @@ export const competitors = [
         src: ['facts', 'plans'],
       },
       phone: {
-        en: 'A cloud business phone system: local, toll-free and international numbers in more than 100 countries, IVR, call routing, skills-based routing, queues, a Power Dialer and click-to-dial. Smart routing and queue callback on Professional and Enterprise; call coaching and whispering on Professional.',
-        ro: 'Un sistem telefonic de business în cloud: numere locale, gratuite și internaționale în peste 100 de țări, IVR, rutarea apelurilor, rutare după competențe, cozi de așteptare, Power Dialer și apelare dintr-un clic. Rutare inteligentă și revenire din coadă pe Professional și Enterprise; coaching și „whisper” pe apeluri pe Professional.',
-        ru: 'Облачная бизнес-телефония: местные, бесплатные и международные номера более чем в 100 странах, IVR, маршрутизация звонков, в том числе по навыкам, очереди, Power Dialer и звонок в один клик. Умная маршрутизация и обратный звонок из очереди — на Professional и Enterprise; коучинг и суфлирование на звонке — на Professional.',
+        en: 'A cloud business phone system: local, toll-free and international numbers in more than 100 countries, IVR, call routing, skills-based routing, queues, a Power Dialer and click-to-dial. Smart routing, queue callback, call coaching and call whispering on Professional and Enterprise.',
+        ro: 'Un sistem telefonic de business în cloud: numere locale, gratuite și internaționale în peste 100 de țări, IVR, rutarea apelurilor, rutare după competențe, cozi de așteptare, Power Dialer și apelare dintr-un clic. Rutare inteligentă, revenire din coadă, coaching și „whisper” pe apeluri pe Professional și Enterprise.',
+        ru: 'Облачная бизнес-телефония: местные, бесплатные и международные номера более чем в 100 странах, IVR, маршрутизация звонков, в том числе по навыкам, очереди, Power Dialer и звонок в один клик. Умная маршрутизация, обратный звонок из очереди, коучинг и суфлирование на звонке — на Professional и Enterprise.',
         src: ['facts', 'plans'],
       },
       callScoring: {
@@ -72,7 +73,7 @@ export const competitors = [
     id: 'talkdesk',
     name: 'Talkdesk',
     url: 'https://www.talkdesk.com/',
-    checked: '2026-11-25',
+    checked: '2026-12-17',
     facts: {
       ai: {
         en: 'CXA AI: AI agents (Autopilot) for voice and digital channels in 59+ languages, which hand the customer to a human agent with context; Copilot helps agents during live interactions; Navigator prioritises incoming voice and digital inquiries; AI Gateway adds AI to on-premises contact centers.',
@@ -143,7 +144,7 @@ export const copy = {
     h1: 'Fineguide vs Aircall and Talkdesk:',
     h1Accent: 'AI voice agents on the phone system you have',
     shortAnswer:
-      'Aircall is a cloud phone system for sales and support teams, and Talkdesk a full cloud contact center; both sell numbers, call routing and AI of their own. Fineguide works on the phone line you already have: it puts AI voice agents on your carrier or PBX over SIP, scores recorded calls with Voice QA, and keeps a CRM and a team inbox on the same customer record. Choose Aircall or Talkdesk for the phone system itself; choose Fineguide for the AI, the call scoring and the customer record around your calls.',
+      'Fineguide is an AI CRM and automation platform for small businesses that works on the phone line you already have: it puts AI voice agents on your carrier or PBX over SIP, scores recorded calls with Voice QA, and keeps a CRM and a team inbox on the same customer record. Aircall is a cloud phone system for sales and support teams, and Talkdesk a full cloud contact center; both sell numbers, call routing and AI of their own. Choose Aircall or Talkdesk for the phone system itself; choose Fineguide for the AI, the call scoring and the customer record around your calls.',
     tableHeading: 'Aircall vs Talkdesk vs Fineguide at a glance',
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
@@ -274,7 +275,7 @@ export const copy = {
     h1: 'Fineguide vs Aircall și Talkdesk:',
     h1Accent: 'agenți vocali AI pe centrala pe care o aveți',
     shortAnswer:
-      'Aircall este un sistem telefonic în cloud pentru echipele de vânzări și suport, iar Talkdesk un call center complet în cloud; amândouă oferă numere, rutarea apelurilor și AI propriu. Fineguide lucrează pe linia telefonică pe care o aveți deja: pune agenți vocali AI pe operatorul sau centrala dumneavoastră prin SIP, evaluează apelurile înregistrate cu Voice QA și ține CRM-ul și inboxul echipei pe aceeași fișă de client. Alegeți Aircall sau Talkdesk pentru sistemul telefonic în sine; alegeți Fineguide pentru AI, evaluarea apelurilor și fișa clientului din jurul apelurilor.',
+      'Fineguide este o platformă de CRM cu AI și automatizare pentru afaceri mici, care lucrează pe linia telefonică pe care o aveți deja: pune agenți vocali AI pe operatorul sau centrala dumneavoastră prin SIP, evaluează apelurile înregistrate cu Voice QA și ține CRM-ul și inboxul echipei pe aceeași fișă de client. Aircall este un sistem telefonic în cloud pentru echipele de vânzări și suport, iar Talkdesk un call center complet în cloud; amândouă oferă numere, rutarea apelurilor și AI propriu. Alegeți Aircall sau Talkdesk pentru sistemul telefonic în sine; alegeți Fineguide pentru AI, evaluarea apelurilor și fișa clientului din jurul apelurilor.',
     tableHeading: 'Aircall, Talkdesk și Fineguide, rând cu rând',
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
@@ -405,7 +406,7 @@ export const copy = {
     h1: 'Fineguide vs Aircall и Talkdesk:',
     h1Accent: 'голосовые ИИ-агенты на вашей телефонии',
     shortAnswer:
-      'Aircall — облачная телефония для отделов продаж и поддержки, Talkdesk — полноценный облачный колл-центр; оба продают номера, маршрутизацию звонков и собственный ИИ. Fineguide работает на той линии, что у вас уже есть: подключает голосовых ИИ-агентов к вашему оператору или АТС по SIP, оценивает записанные звонки в Voice QA и держит CRM и общий inbox команды в одной карточке клиента. Выбирайте Aircall или Talkdesk ради самой телефонии; выбирайте Fineguide ради ИИ, оценки звонков и карточки клиента вокруг звонков.',
+      'Fineguide — платформа CRM с ИИ и автоматизацией для малого бизнеса, которая работает на той линии, что у вас уже есть: подключает голосовых ИИ-агентов к вашему оператору или АТС по SIP, оценивает записанные звонки в Voice QA и держит CRM и общий inbox команды в одной карточке клиента. Aircall — облачная телефония для отделов продаж и поддержки, Talkdesk — полноценный облачный колл-центр; оба продают номера, маршрутизацию звонков и собственный ИИ. Выбирайте Aircall или Talkdesk ради самой телефонии; выбирайте Fineguide ради ИИ, оценки звонков и карточки клиента вокруг звонков.',
     tableHeading: 'Aircall, Talkdesk и Fineguide: сравнение по пунктам',
     fineguideStronger: {
       heading: 'В чём сильнее Fineguide',
