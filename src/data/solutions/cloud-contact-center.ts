@@ -154,6 +154,7 @@ const solution: Solution = {
           { path: '/voice-ai', label: 'AI Telephony', desc: 'AI phone answering on your own numbers over SIP.' },
           { path: '/help-desk', label: 'Help desk', desc: 'Tickets, departments and handover for support requests.' },
           { path: '/voice-qa', label: 'Voice QA', desc: 'Every recorded call transcribed and scored against your rules.' },
+          { path: '/guides/call-center-phone-systems-for-small-business', label: 'Call center phone systems', desc: 'A buyer guide: the kinds of phone system, the features that matter and where AI fits.' },
         ],
       },
       faq: {
