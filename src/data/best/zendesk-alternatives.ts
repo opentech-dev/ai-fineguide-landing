@@ -115,7 +115,7 @@ const guide: BestGuide = {
       definition: {
         heading: 'What is Zendesk, and what makes a company a Zendesk competitor?',
         body:
-          'Zendesk is a mature customer service suite: ticketing, help centers that can be localised in 40+ languages, AI agents across messaging, email and voice, Zendesk voice with its own phone numbers and IVR, Zendesk QA as an add-on and more than 1,000 marketplace apps. A Zendesk competitor is any tool a support team can run instead of it for the same job: answering customers on email, chat, messaging apps and the phone from one place, with an AI agent answering first and a person taking over.',
+          'Zendesk is a mature customer service suite: ticketing, multilingual help centers, AI agents across messaging, email and voice, Zendesk voice with its own phone numbers and IVR, Zendesk QA as an add-on and more than 1,000 marketplace apps. A Zendesk competitor is any tool a support team can run instead of it for the same job: answering customers on email, chat, messaging apps and the phone from one place, with an AI agent answering first and a person taking over.',
       },
       more: [
         {
