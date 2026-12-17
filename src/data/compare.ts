@@ -197,7 +197,7 @@ const hubspot: Competitor = {
   id: 'hubspot',
   name: 'HubSpot',
   url: 'https://www.hubspot.com/',
-  checked: CHECKED,
+  checked: '2026-12-17',
   facts: {
     ai: {
       en: 'AI agents: the Customer Agent answers across chat, email, forms and calling; Prospecting and Data agents and Agent Builder are also listed.',
@@ -218,15 +218,15 @@ const hubspot: Competitor = {
       src: ['plans'],
     },
     callScoring: {
-      en: 'Conversation intelligence (call transcription and coaching) on Professional and Enterprise.',
-      ro: 'Conversation intelligence (transcrierea apelurilor și coaching) pe Professional și Enterprise.',
-      ru: 'Conversation intelligence (расшифровка звонков и коучинг) на Professional и Enterprise.',
+      en: 'Call transcription and coaching on Professional and Enterprise; conversation intelligence, with tracked terms, on Enterprise.',
+      ro: 'Transcrierea apelurilor și coaching pe Professional și Enterprise; conversation intelligence, cu termeni urmăriți, pe Enterprise.',
+      ru: 'Расшифровка звонков и коучинг — на Professional и Enterprise; conversation intelligence с отслеживаемыми терминами — на Enterprise.',
       src: ['plans'],
     },
     languages: {
-      en: '17 interface languages; Romanian and Russian are not among them (they appear only as content-creation languages).',
-      ro: '17 limbi de interfață; româna și rusa nu sunt printre ele (apar doar ca limbi pentru crearea de conținut).',
-      ru: '17 языков интерфейса; румынского и русского среди них нет (они есть только как языки создания контента).',
+      en: '17 interface languages; Romanian and Russian are not among them (they appear only as languages for content creation and for call and meeting transcription).',
+      ro: '17 limbi de interfață; româna și rusa nu sunt printre ele (apar doar ca limbi pentru crearea de conținut și pentru transcrierea apelurilor și a întâlnirilor).',
+      ru: '17 языков интерфейса; румынского и русского среди них нет (они есть только как языки создания контента и расшифровки звонков и встреч).',
       src: ['languages'],
     },
     data: {
@@ -248,6 +248,7 @@ const hubspot: Competitor = {
   reviewComplaints: [],
   sources: [
     { id: 'plans', title: 'HubSpot: Sales Hub plans and features', url: 'https://www.hubspot.com/pricing/sales' },
+    { id: 'crm', title: 'HubSpot: CRM (more than 2,000 apps in the HubSpot Marketplace)', url: 'https://www.hubspot.com/products/crm' },
     { id: 'whatsapp', title: 'HubSpot Knowledge Base: Connect WhatsApp to the inbox', url: 'https://knowledge.hubspot.com/inbox/connect-whatsapp-to-the-conversations-inbox' },
     { id: 'languages', title: 'HubSpot Knowledge Base: HubSpot language offerings', url: 'https://knowledge.hubspot.com/help-and-resources/hubspot-language-offerings' },
     { id: 'hosting', title: 'HubSpot Knowledge Base: Cloud infrastructure and data hosting', url: 'https://knowledge.hubspot.com/account-security/hubspot-cloud-infrastructure-and-data-hosting-frequently-asked-questions' },
