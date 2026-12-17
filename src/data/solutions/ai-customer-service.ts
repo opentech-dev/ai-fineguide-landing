@@ -51,7 +51,7 @@ const solution: Solution = {
           },
           {
             term: 'Chat, email and phone',
-            desc: 'One assistant answers on the website chat, WhatsApp, Telegram, Instagram, Messenger and Slack, in your support mailboxes and on inbound phone calls over your own phone system, in the customer’s language.',
+            desc: 'One assistant answers on the website chat, WhatsApp, Telegram, Instagram, Messenger and Slack, and on inbound phone calls over your own phone system, in the customer’s language. Your support mailboxes land in the same shared inbox, where workflows sort each email for your team.',
           },
           {
             term: 'Handover to a person',
@@ -184,6 +184,10 @@ const solution: Solution = {
             a: 'The assistant replies in the language the customer writes in. The chat widget’s interface comes in 24 languages, and AI phone calls in 14, including English, Spanish, French, German, Romanian and Russian.',
           },
           {
+            q: 'What customer support software suits a small business?',
+            a: 'Customer support software, also called customer service software, is where a team receives questions from chat, messaging apps, email and the phone, answers them and tracks each request until it is solved. A small business usually needs it to work without a support team on shift: Fineguide’s AI agent answers chats and phone calls first, email lands in one shared inbox for your team, people take over when needed, and the free plan has 200 credits and no card.',
+          },
+          {
             q: 'Is there free AI customer service software?',
             a: 'Fineguide has a free plan with 200 credits and no card needed, with the AI assistant, handover to a person and the shared inbox. Ticketing, Zendesk and Help Scout come with paid plans, from Starter.',
           },
@@ -220,7 +224,7 @@ const solution: Solution = {
           'Asistentul preia întrebările la care poate răspunde bine și predă restul, așa că echipa își petrece timpul cu conversațiile care chiar au nevoie de un om.',
         items: [
           { term: 'Răspunsuri din cunoștințele dumneavoastră', desc: 'Asistentul răspunde din site-ul dvs., documente, PDF-uri și propriile întrebări și răspunsuri. Îl puteți limita doar la ce a învățat, cu un răspuns stabilit de dvs. pentru rest, sau îl lăsați să caute pe internet când nimic din ce a învățat nu răspunde.' },
-          { term: 'Chat, email și telefon', desc: 'Un singur asistent răspunde în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger și Slack, în căsuțele de suport și la apelurile primite prin propria centrală telefonică, în limba clientului.' },
+          { term: 'Chat, email și telefon', desc: 'Un singur asistent răspunde în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger și Slack, și la apelurile primite prin propria centrală telefonică, în limba clientului. Căsuțele de suport ajung în același inbox comun, unde workflow-urile sortează fiecare email pentru echipă.' },
           { term: 'Preluare de către un om', desc: 'Conversația ajunge la echipă când clientul cere un om, în română, rusă sau engleză, ori când se potrivește cu situații descrise de dumneavoastră, de exemplu o cerere de rambursare. Clientul află că este conectat cu un operator, iar asistentul se oprește.' },
           { term: 'Tichete și inbox comun', desc: 'Butonul de cerere de suport le permite vizitatorilor să lase numele, emailul și problema; fiecare cerere deschide o conversație în inbox, legată de un contact din CRM, și adaugă o sarcină de tip tichet pe tabla echipei. Coada, rutarea, departamentele și programul decid cine răspunde.' },
           { term: 'AI care sortează emailul de suport', desc: 'Fiecare email primit poate porni un workflow: AI-ul îl clasifică sau îl rezumă, iar workflow-ul îl etichetează, creează o sarcină sau anunță colegul potrivit, care răspunde din inboxul comun.' },
@@ -295,6 +299,7 @@ const solution: Solution = {
           { q: 'Cum predă AI-ul clientul unui operator?', a: 'Când clientul cere un om sau conversația se potrivește cu o situație descrisă de dumneavoastră, asistentul îi spune clientului că este conectat cu un operator și se oprește. Echipa preia conversația în Mesaje, cu tot istoricul; dacă nimeni nu răspunde 20 de minute, asistentul preia din nou, dacă nu schimbați asta.' },
           { q: 'Funcționează pe chat, email și telefon?', a: 'Da. Același asistent răspunde în chatul de pe site și în aplicațiile de mesagerie și preia apelurile primite prin propria centrală telefonică, în 14 limbi, iar căsuțele de suport ajung în inboxul comun, unde workflow-urile sortează și direcționează fiecare email.' },
           { q: 'Ce limbi suportă?', a: 'Asistentul răspunde în limba în care scrie clientul. Interfața widgetului de chat este în 24 de limbi, iar apelurile AI în 14, printre care engleza, spaniola, franceza, germana, româna și rusa.' },
+          { q: 'Ce software de suport pentru clienți i se potrivește unei firme mici?', a: 'Software-ul de suport pentru clienți, numit și software de customer service, este locul în care echipa primește întrebările de pe chat, din aplicațiile de mesagerie, pe email și la telefon, le răspunde și urmărește fiecare cerere până la rezolvare. O firmă mică are nevoie, de obicei, ca el să funcționeze fără o echipă de suport de serviciu: agentul AI Fineguide răspunde primul la chaturi și la apeluri, emailurile ajung într-un singur inbox comun pentru echipă, oamenii preiau când e nevoie, iar planul gratuit are 200 de credite, fără card.' },
           { q: 'Există un soft AI gratuit pentru customer service?', a: 'Fineguide are un plan gratuit cu 200 de credite, fără card, cu asistentul AI, preluarea de către un om și inboxul comun. Tichetele, Zendesk și Help Scout vin cu planurile plătite, de la Starter.' },
         ],
       },
@@ -329,7 +334,7 @@ const solution: Solution = {
           'Ассистент берёт вопросы, на которые может хорошо ответить, и передаёт остальное, поэтому команда тратит время на диалоги, где действительно нужен человек.',
         items: [
           { term: 'Ответы по вашим материалам', desc: 'Ассистент отвечает по вашему сайту, документам, PDF и вашим вопросам с ответами. Можно ограничить его только тем, чему он научен, с вашим ответом на всё остальное, или разрешить искать в интернете, когда в материалах ответа нет.' },
-          { term: 'Чат, почта и телефон', desc: 'Один ассистент отвечает в чате на сайте, WhatsApp, Telegram, Instagram, Messenger и Slack, в ящиках поддержки и на входящих звонках через вашу телефонию — на языке клиента.' },
+          { term: 'Чат, почта и телефон', desc: 'Один ассистент отвечает в чате на сайте, WhatsApp, Telegram, Instagram, Messenger и Slack, и на входящих звонках через вашу телефонию — на языке клиента. Ящики поддержки попадают в тот же общий inbox, где сценарии сортируют каждое письмо для команды.' },
           { term: 'Передача человеку', desc: 'Диалог уходит команде, когда клиент просит человека — по-русски, по-румынски или по-английски — или когда разговор подходит под описанные вами ситуации, например запрос возврата. Клиент видит, что подключается оператор, и ассистент замолкает.' },
           { term: 'Тикеты и общий inbox', desc: 'Кнопка обращения в поддержку позволяет посетителю оставить имя, почту и описание проблемы; каждое обращение открывает переписку в inbox, привязанную к контакту в CRM, и добавляет задачу-тикет на доску. Очередь, маршрутизация, отделы и рабочие часы решают, кто ответит.' },
           { term: 'ИИ, который сортирует почту поддержки', desc: 'Каждое полученное письмо может запустить сценарий: ИИ классифицирует или кратко пересказывает его, а сценарий ставит метку, создаёт задачу или уведомляет нужного коллегу, который отвечает из общего ящика входящих.' },
@@ -404,6 +409,7 @@ const solution: Solution = {
           { q: 'Как ИИ передаёт клиента оператору?', a: 'Когда клиент просит человека или разговор подходит под описанную вами ситуацию, ассистент сообщает клиенту, что подключается оператор, и замолкает. Команда подхватывает диалог в «Сообщениях» со всей историей; если 20 минут никто не отвечает, ассистент снова включается, если вы не изменили это.' },
           { q: 'Работает ли это в чатах, почте и по телефону?', a: 'Да. Один ассистент отвечает в чате на сайте и мессенджерах и принимает входящие звонки через вашу телефонию на 14 языках, а ящики поддержки попадают в общий ящик входящих, где сценарии сортируют и направляют каждое письмо.' },
           { q: 'Какие языки поддерживаются?', a: 'Ассистент отвечает на языке, на котором пишет клиент. Интерфейс чат-виджета — на 24 языках, ИИ-звонки — на 14, включая английский, испанский, французский, немецкий, румынский и русский.' },
+          { q: 'Какая программа для поддержки клиентов подойдёт малому бизнесу?', a: 'Программа для поддержки клиентов — её ещё называют системой клиентского сервиса — это место, где команда получает вопросы из чатов, мессенджеров, почты и телефона, отвечает на них и ведёт каждое обращение до решения. Малому бизнесу обычно нужно, чтобы она работала без дежурной службы поддержки: ИИ-агент Fineguide первым отвечает в чатах и на звонках, письма попадают в общий inbox команды, люди подключаются, когда нужно, а на бесплатном тарифе — 200 кредитов без карты.' },
           { q: 'Есть ли бесплатный ИИ для поддержки?', a: 'У Fineguide есть бесплатный тариф: 200 кредитов, без карты, с ИИ-ассистентом, передачей человеку и общим inbox. Тикеты, Zendesk и Help Scout — на платных тарифах, начиная со Starter.' },
         ],
       },
