@@ -10,6 +10,7 @@ import Navbar from '../Navbar.astro';
 import Footer from '../Footer.astro';
 import ClosingCta from '../ClosingCta.astro';
 import Refs from '../compare/Refs.astro';
+import PageExtras from '../PageExtras.astro';
 import { useTranslations, getLocalizedPath, type Lang } from '../../i18n/utils';
 import { COMPETITORS, FINEGUIDE_FACTS, FINEGUIDE_SOURCES, comparePath, pick, sitePath, type CompareLang, type Fact } from '../../data/compare';
 import { LABELS as CL } from '../compare/labels';
@@ -126,6 +127,10 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
       </div>
     </section>
 
+    <!-- Extra answers for this guide's searches (src/data/page-extras.ts): a summary table under the short answer,
+         a section after the definition, another before the method -->
+    <PageExtras page={`best/${slug}`} lang={lang as Lang} position="top" />
+
     <section id="what-is" class="scroll-mt-24 py-16 md:py-20 px-6 border-t border-[var(--color-border)]/60">
       <div class="max-w-7xl mx-auto">
         <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{c.definition.heading}</h2>
@@ -141,6 +146,8 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
         ))}
       </div>
     </section>
+
+    <PageExtras page={`best/${slug}`} lang={lang as Lang} position="middle" />
 
     <!-- Who each tool suits, at a glance -->
     <section id="at-a-glance" class="scroll-mt-24 py-20 md:py-24 px-6 band-tint">
@@ -218,6 +225,8 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
         </ol>
       </div>
     </section>
+
+    <PageExtras page={`best/${slug}`} lang={lang as Lang} position="bottom" />
 
     <!-- How the tools were chosen -->
     <section id="method" class="scroll-mt-24 py-20 md:py-24 px-6 band-tint">

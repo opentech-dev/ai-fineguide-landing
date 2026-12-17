@@ -51,6 +51,14 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
           q: 'Does Fineguide CRM have an API?',
           a: 'Yes. A REST API with your own API keys covers contacts, companies, deals, tasks, tags, comments and custom fields, and external ids let a sync from your shop or ERP run again without making copies. AI apps that support MCP can also connect to your workspace through the Fineguide MCP server.',
         },
+        {
+          q: 'What is the difference between an AI CRM and a traditional CRM?',
+          a: 'A traditional CRM stores what your team types into it. In an AI CRM, AI assistants do part of that work: in Fineguide they answer customers on chat, messaging apps and the phone, recognise people who wrote or called before, and write the details they collect into contacts, deals and tasks.',
+        },
+        {
+          q: 'Is Fineguide a good CRM for real estate agencies?',
+          a: 'It fits agencies that get enquiries on WhatsApp, Instagram, the website and the phone: the assistant asks for budget, area and timing, saves the buyer as a contact, and separate pipelines for sales and lettings, a Viewing task type and Google Calendar sync cover the rest.',
+        },
       ],
     },
     ro: {
@@ -480,6 +488,10 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
           a: 'An assistant can report each message, a session opened or closed, a ticket, a reply rated by the customer, an update to the collected information, and a team reply that a channel refused or later accepted. Each event goes to your address as it happens, with an optional header your endpoint can check.',
         },
         {
+          q: 'What can I automate in Fineguide?',
+          a: 'The work that follows a customer event: routing new email to the right department, escalating an email nobody answered, sorting finished chats and following up, a task for each quote request or web form, a summary on the contact after a call, coaching after a low-scoring call, and a morning list of stale deals. Each starts from a ready template.',
+        },
+        {
           q: 'How much does workflow automation cost?',
           a: 'Each step a workflow runs costs at least one credit, and a loop counts once per record. The workflow builder and n8n come with paid plans, from the Starter plan.',
         },
@@ -682,6 +694,14 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         {
           q: 'Can I test a call campaign before it calls customers?',
           a: 'Yes. Place a test call to your own number and hear exactly what a customer would, before any real contact is dialled.',
+        },
+        {
+          q: 'What is the best outbound calling software for a small team?',
+          a: 'One that dials by itself inside the hours you allow, retries people who did not answer and keeps every outcome, so two or three people can run a campaign beside their usual work. Fineguide does this with an AI voice agent on your own numbers; a large contact center may want predictive dialing, which platforms such as Five9 offer.',
+        },
+        {
+          q: 'Does an AI calling campaign handle callbacks?',
+          a: 'Yes. When someone in a survey asks to be called later, the agent books it and the call comes back at that time, inside your calling hours, continuing where it stopped. A promotion records “callback requested” as an outcome of its own.',
         },
       ],
     },

@@ -16,6 +16,7 @@ import ClosingCta from './ClosingCta.astro';
 import { getLangFromUrl, getLocalizedPath, useTranslations, type Lang } from '../i18n/utils';
 import { solution } from '../data/solutions';
 import FurtherReading from './FurtherReading.astro';
+import PageExtras from './PageExtras.astro';
 import { pageDates, productLd, routeFile, webPageLd } from '../lib/structured-data';
 
 interface Props {
@@ -100,6 +101,9 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
       </div>
     </section>
 
+    <!-- Extra answers for this page's searches (src/data/page-extras.ts) -->
+    <PageExtras page={slug} lang={lang} position="top" />
+
     <Band eyebrow={c.capabilities.eyebrow} heading={c.capabilities.heading} body={c.capabilities.body}>
       <EditorialRows items={c.capabilities.items} />
     </Band>
@@ -140,6 +144,8 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
         </div>
       </section>
     )}
+
+    <PageExtras page={slug} lang={lang} position="bottom" />
 
     <section class={`py-20 md:py-28 px-6${c.alternatives ? ' border-t border-[var(--color-border)]/60' : ''}`}>
       <div class="max-w-7xl mx-auto">

@@ -429,7 +429,7 @@ export const en = {
       title: 'An AI CRM with one customer record.',
       titleAccent: ' Every team. Every conversation.',
       subtitle:
-        'Your assistant captures the person and books the follow-up. Your team works the deal. Everyone reads the same record, without the export-and-import dance between tools.',
+        'Fineguide is an AI CRM for small businesses: AI assistants answer customers on your website, WhatsApp, email and the phone, then fill in the contacts, deals and tasks your team works from, all on one shared customer record.',
       ctaPrimary: 'Get started',
       ctaSecondary: 'Schedule a demo',
     },
@@ -939,10 +939,10 @@ export const en = {
         'A visual workflow builder with AI steps, n8n hosted for you or your own, assistant actions from a cURL command, and webhooks on chats, tickets and leads.',
     },
     hero: {
-      title: 'Connect the conversation',
-      titleAccent: ' to the rest of your business.',
+      title: 'Workflow automation',
+      titleAccent: ' from the first message to the closed deal.',
       subtitle:
-        'Run n8n automations on an instance Fineguide hosts for you, give your assistants actions that call your own systems, and send what happens in a conversation wherever it needs to go.',
+        'Fineguide’s workflow automation runs the routine work around your customers by itself: a visual builder with AI steps, n8n hosted for you or your own, assistant actions that call your systems, and webhooks on every conversation.',
       ctaPrimary: 'Get started',
       ctaSecondary: 'Schedule a demo',
     },
@@ -1191,7 +1191,7 @@ export const en = {
       title: 'Outbound AI calling',
       titleAccent: ' that runs itself.',
       subtitle:
-        'Point a campaign at a list and the assistants dial it at your pace, as many calls at once as you set, with every outcome tracked per contact.',
+        'Fineguide’s outbound calling campaigns put an AI voice agent on your own phone numbers: it dials your list at your pace, only inside your calling hours, retries people who did not answer and tracks every outcome per contact.',
       ctaPrimary: 'Get started',
       ctaSecondary: 'Schedule a demo',
     },

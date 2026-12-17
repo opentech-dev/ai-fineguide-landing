@@ -1,0 +1,109 @@
+---
+/**
+ * Extra answer sections of a page (src/data/page-extras.ts): a block that answers one more question people search
+ * for ("What is an AI call center agent?", "WhatsApp Business API or the app?"), with optional rows, steps, a
+ * comparison table, links and the sources it was read on. A page places them with `position`: 'top' right under
+ * its answer-first block, 'bottom' before its related links. A page or language with none renders nothing.
+ */
+import EditorialRows from './EditorialRows.astro';
+import StepList from './StepList.astro';
+import { getLocalizedPath, type Lang } from '../i18n/utils';
+import { extrasFor, type ExtraPosition } from '../data/page-extras';
+
+interface Props {
+  /** The key in PAGE_EXTRAS, e.g. 'campaigns', 'industries/real-estate', 'best/call-center-software'. */
+  page: string;
+  lang: Lang;
+  position?: ExtraPosition;
+}
+
+const { page, lang, position = 'top' } = Astro.props as Props;
+const sections = extrasFor(page, lang, position);
+const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-balance text-[var(--color-foreground)]';
+const href = (path: string) => (/^https?:/.test(path) || path.startsWith('/blog/') ? path : getLocalizedPath(path, lang));
+---
+
+{sections.map((s) => (
+  <section id={s.id} class={`scroll-mt-24 py-20 md:py-24 px-6 ${s.tone === 'tint' ? 'band-tint' : 'border-t border-[var(--color-border)]/60'}`}>
+    <div class="max-w-7xl mx-auto">
+      {s.eyebrow && <p class="eyebrow mb-5">{s.eyebrow}</p>}
+      <h2 class={h2}>{s.heading}</h2>
+      {(Array.isArray(s.body) ? s.body : s.body ? [s.body] : []).map((p, i) => (
+        <p class={`${i === 0 ? 'mt-6 text-lg md:text-xl text-[var(--color-foreground)]' : 'mt-4 text-base md:text-lg text-[var(--color-muted)]'} max-w-4xl leading-relaxed text-pretty`}>{p}</p>
+      ))}
+
+      {s.table && (
+        <div class="mt-10">
+          <!-- Wide screens: one table. Phones: one block per row, so nothing scrolls sideways. -->
+          <table class="hidden md:table w-full text-left border-collapse">
+            <caption class="sr-only">{s.table.caption}</caption>
+            <thead>
+              <tr class="border-b border-[var(--color-border)]">
+                {s.table.head.map((h) => (
+                  <th scope="col" class="pb-3 pr-6 text-sm font-semibold text-[var(--color-muted)] align-bottom">{h}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {s.table.rows.map((row) => (
+                <tr class="border-b border-[var(--color-border)] align-top">
+                  {row.map((cell, i) => i === 0 ? (
+                    <th scope="row" class={`py-4 pr-6 text-base font-semibold ${cell === s.table!.highlight ? 'text-[var(--color-primary)]' : 'text-[var(--color-foreground)]'}`}>{cell}</th>
+                  ) : (
+                    <td class="py-4 pr-6 text-base leading-relaxed text-[var(--color-foreground)]">{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <div class="md:hidden">
+            {s.table.rows.map((row) => (
+              <dl class="border-t border-[var(--color-border)] py-5">
+                <dt class={`text-lg font-semibold ${row[0] === s.table!.highlight ? 'text-[var(--color-primary)]' : 'text-[var(--color-foreground)]'}`}>{row[0]}</dt>
+                {row.slice(1).map((cell, i) => (
+                  <dd class="mt-2 text-base leading-relaxed text-[var(--color-foreground)]">
+                    <span class="font-semibold text-[var(--color-muted)]">{`${s.table!.head[i + 1]}: `}</span>{cell}
+                  </dd>
+                ))}
+              </dl>
+            ))}
+          </div>
+          {s.table.note && <p class="mt-4 max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed">{s.table.note}</p>}
+        </div>
+      )}
+
+      {s.items && <div class="mt-10"><EditorialRows items={s.items} /></div>}
+
+      {s.steps && (
+        <div class="mt-10">
+          {s.stepsHeading && <h3 class="mb-6 text-xl md:text-2xl font-semibold tracking-tight text-[var(--color-foreground)]">{s.stepsHeading}</h3>}
+          <StepList steps={s.steps} />
+        </div>
+      )}
+
+      {s.links && (
+        <ul class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-x-12">
+          {s.links.map((l) => (
+            <li class="border-t border-[var(--color-border)] py-4">
+              <a href={href(l.path)} class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{l.label}</a>
+              {l.desc && <p class="mt-1 text-base text-[var(--color-muted)] leading-relaxed">{l.desc}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {s.sources && (
+        <p class="mt-8 max-w-4xl text-sm text-[var(--color-muted)] leading-relaxed">
+          {s.sourcesLabel ?? 'Sources'}:{' '}
+          {s.sources.map((src, i) => (
+            <>
+              {i > 0 && '; '}
+              <a href={src.url} rel="noopener" class="underline decoration-[var(--color-border)] underline-offset-4 hover:text-[var(--color-primary)]">{src.title}</a>
+            </>
+          ))}
+          {s.sourcesRead && <> (read {s.sourcesRead})</>}.
+        </p>
+      )}
+    </div>
+  </section>
+))}
