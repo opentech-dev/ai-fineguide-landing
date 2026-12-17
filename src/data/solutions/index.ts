@@ -25,12 +25,13 @@ import omnichannelChatbot from './omnichannel-chatbot';
 import aiCustomerService from './ai-customer-service';
 import chatbotCrm from './chatbot-crm';
 import cloudContactCenter from './cloud-contact-center';
+import crmForSalesReps from './crm-for-sales-reps';
 
 
 export const SOLUTIONS: Solution[] = [
   businessAutomation, omnichannelChatbot, aiCustomerService, callCenter, helpDesk, knowledgeBase,
   whatsappAiChatbot, telegramAiBot, jivochatAiBot, instagramAiChatbot, messengerAiChatbot, websiteAiChatbot, aiEmailAssistant, industriesRealEstate, industriesEcommerce, industriesClinics, industriesEducation, industriesHotelsTravel,
-  chatbotCrm, cloudContactCenter,
+  chatbotCrm, cloudContactCenter, crmForSalesReps,
 ];
 
 export function solution(slug: string): Solution {

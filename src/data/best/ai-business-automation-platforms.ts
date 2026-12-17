@@ -64,6 +64,7 @@ const guide: BestGuide = {
     { path: '/business-automation', label: { en: 'AI business automation platform: what Fineguide automates', ro: 'Platformă de automatizare a afacerii cu AI: ce automatizează Fineguide', ru: 'Платформа автоматизации бизнеса с ИИ: что автоматизирует Fineguide' } },
     { path: '/automations', label: { en: 'Automations: the workflow builder and n8n', ro: 'Automatizări: constructorul de fluxuri și n8n', ru: 'Автоматизации: конструктор сценариев и n8n' } },
     { path: '/crm', label: { en: 'CRM with AI', ro: 'CRM cu AI', ru: 'CRM с ИИ' } },
+    { path: '/crm-for-sales-reps', label: { en: 'CRM for sales reps', ro: 'CRM pentru agenți de vânzări', ru: 'CRM для менеджеров по продажам' } },
     { path: '/ai-assistants', label: { en: 'AI Assistants', ro: 'Asistenți AI', ru: 'ИИ-ассистенты' } },
     { path: '/voice-ai', label: { en: 'AI Telephony on your own phone system', ro: 'Telefonie AI pe propria centrală', ru: 'ИИ-телефония на вашей АТС' } },
   ],

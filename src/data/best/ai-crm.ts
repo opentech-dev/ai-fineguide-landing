@@ -80,6 +80,7 @@ const guide: BestGuide = {
   related: [
     { path: '/crm', label: { en: 'Fineguide CRM', ro: 'CRM-ul Fineguide', ru: 'CRM Fineguide' } },
     { path: '/chatbot-crm', label: { en: 'Chatbot CRM: a CRM with a built-in AI chatbot', ro: 'CRM cu chatbot AI inclus', ru: 'CRM со встроенным ИИ-чат-ботом' } },
+    { path: '/crm-for-sales-reps', label: { en: 'CRM for sales reps', ro: 'CRM pentru agenți de vânzări', ru: 'CRM для менеджеров по продажам' } },
     { path: '/ai-assistants', label: { en: 'AI Assistants that write into the CRM', ro: 'Asistenți AI care scriu în CRM', ru: 'ИИ-ассистенты, которые пишут в CRM' } },
     { path: '/voice-ai', label: { en: 'AI phone calls on your own lines', ro: 'Apeluri AI pe propriile linii', ru: 'ИИ-звонки на ваших линиях' } },
     { path: '/automations', label: { en: 'Workflow automation', ro: 'Automatizarea fluxurilor', ru: 'Автоматизация процессов' } },

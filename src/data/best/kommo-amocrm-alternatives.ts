@@ -82,6 +82,7 @@ const guide: BestGuide = {
   related: [
     { path: '/compare/kommo-amocrm', label: { en: 'Kommo and amoCRM vs Fineguide, row by row', ro: 'Kommo și amoCRM vs Fineguide, rând cu rând', ru: 'Kommo и amoCRM против Fineguide: построчное сравнение' } },
     { path: '/crm', label: { en: 'Fineguide CRM', ro: 'CRM-ul Fineguide', ru: 'CRM Fineguide' } },
+    { path: '/crm-for-sales-reps', label: { en: 'CRM for sales reps', ro: 'CRM pentru agenți de vânzări', ru: 'CRM для менеджеров по продажам' } },
     { path: '/whatsapp-ai-chatbot', label: { en: 'WhatsApp AI chatbot', ro: 'Chatbot AI pentru WhatsApp', ru: 'ИИ-чат-бот для WhatsApp' } },
     { path: '/best/ai-crm', label: { en: 'The best AI CRM software', ro: 'Cele mai bune CRM-uri cu AI', ru: 'Лучшие CRM с ИИ' } },
   ],
