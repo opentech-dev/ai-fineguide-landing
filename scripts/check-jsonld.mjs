@@ -14,7 +14,7 @@
  *   --dist <d>   another build folder (default dist)
  *   --langs a,b  only these language folders (default: en (the root), ro, ru)
  */
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { MADE_LANGUAGES } from '../src/i18n/languages.mjs';
 
@@ -96,6 +96,19 @@ function errors(nodes) {
           if (!it.name) errs.push(`${path}: crumb ${i} without name`);
           if (i < all.length - 1 && !it.item) errs.push(`${path}: crumb ${i} without item`);
         });
+      }
+      // Google's Dataset: a name and a description of 50 to 5,000 characters (a nested Dataset too); a download of
+      // ours must be in the build, or its contentUrl answers 404.
+      if (t === 'Dataset') {
+        if (!n.name) errs.push(`${path}: Dataset without name`);
+        const len = typeof n.description === 'string' ? n.description.length : 0;
+        if (len < 50 || len > 5000) errs.push(`${path}: Dataset description must be 50 to 5,000 characters (${len})`);
+      }
+      if (t === 'DataDownload') {
+        if (!n.contentUrl) errs.push(`${path}: DataDownload without contentUrl`);
+        else if (String(n.contentUrl).startsWith('https://fineguide.ai/') && !existsSync(join(dist, decodeURI(new URL(n.contentUrl).pathname)))) {
+          errs.push(`${path}: DataDownload ${n.contentUrl} is not in the build (404)`);
+        }
       }
       if (['Article', 'TechArticle', 'BlogPosting', 'NewsArticle'].includes(t) && !n.headline) errs.push(`${path}: ${t} without headline`);
     }
