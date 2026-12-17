@@ -1,6 +1,8 @@
-// Facts checked on 2026-11-25 on the vendors' own pages. (No imports; plain data matching compare.ts / types.ts shapes.)
+// Facts checked on 2026-12-17 on the vendors' own pages (first read 2026-11-25). (No imports; plain data matching compare.ts / types.ts shapes.)
 //
-// Freshdesk facts: freshworks.com and support.freshdesk.com only, read 2026-11-25 (see `sources`). No prices, plan
+// Freshdesk facts: freshworks.com and support.freshdesk.com only, read again 2026-12-17 (see `sources`). Changed that
+// day: the Freddy AI Agent page now names email, web chat, WhatsApp and social channels (was chat and email); the rest
+// read the same. No prices, plan
 // prices, trials, free plans, discounts or billing terms; plan NAMES only where a feature sits. callScoring is null:
 // no Freshworks page read today lists call scoring for Freshdesk (the voice add-on list names call metrics and
 // post-call transcription; the QA page at freshworks.com/customer-service/ai/quality-assurance/ is a generic guide).
@@ -15,12 +17,12 @@ export const competitors = [
     id: 'freshdesk',
     name: 'Freshdesk',
     url: 'https://www.freshworks.com/freshdesk/',
-    checked: '2026-11-25',
+    checked: '2026-12-17',
     facts: {
       ai: {
-        en: 'Freddy AI Agent on Growth, Pro and Enterprise: chat and email AI agents that take actions in backend systems and transfer conversations with full context, in 60+ languages. Freddy AI Copilot (reply drafts, summaries, live translation, sentiment) is an add-on on Pro and Enterprise; Freddy AI Insights is on Enterprise.',
-        ro: 'Freddy AI Agent pe Growth, Pro și Enterprise: agenți AI pentru chat și email, care acționează în sistemele din spate și transferă conversația cu tot contextul, în peste 60 de limbi. Freddy AI Copilot (ciorne de răspuns, rezumate, traducere live, sentiment) este add-on pe Pro și Enterprise; Freddy AI Insights este pe Enterprise.',
-        ru: 'Freddy AI Agent на Growth, Pro и Enterprise: ИИ-агенты для чата и почты, которые выполняют действия во внутренних системах и передают диалог с полным контекстом, на 60+ языках. Freddy AI Copilot (черновики ответов, саммари, живой перевод, тональность) — дополнение на Pro и Enterprise; Freddy AI Insights — на Enterprise.',
+        en: 'Freddy AI Agent on Growth, Pro and Enterprise: AI agents on email, web chat, WhatsApp and social channels that take actions in backend systems (refunds, order updates) and transfer conversations with full context, in 60+ languages. Freddy AI Copilot (reply drafts, summaries, live translation, sentiment) is an add-on on Pro and Enterprise; Freddy AI Insights is on Enterprise.',
+        ro: 'Freddy AI Agent pe Growth, Pro și Enterprise: agenți AI pe email, chat web, WhatsApp și rețele sociale, care acționează în sistemele din spate (rambursări, actualizarea comenzilor) și transferă conversația cu tot contextul, în peste 60 de limbi. Freddy AI Copilot (ciorne de răspuns, rezumate, traducere live, sentiment) este add-on pe Pro și Enterprise; Freddy AI Insights este pe Enterprise.',
+        ru: 'Freddy AI Agent на Growth, Pro и Enterprise: ИИ-агенты в почте, веб-чате, WhatsApp и соцсетях, которые выполняют действия во внутренних системах (возвраты, обновление заказов) и передают диалог с полным контекстом, на 60+ языках. Freddy AI Copilot (черновики ответов, саммари, живой перевод, тональность) — дополнение на Pro и Enterprise; Freddy AI Insights — на Enterprise.',
         src: ['plans', 'ai-agent', 'copilot', 'omni'],
       },
       channels: {

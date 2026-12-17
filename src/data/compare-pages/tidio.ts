@@ -1,6 +1,7 @@
-// Facts checked on 2026-11-25 on the vendors' own pages. (No imports; plain data matching compare.ts / types.ts shapes.)
+// Facts checked on 2026-12-17 on the vendors' own pages (first read 2026-11-25). (No imports; plain data matching compare.ts / types.ts shapes.)
 //
-// Every Tidio fact below was read on 2026-11-25 on tidio.com or help.tidio.com and is linked in `sources`.
+// Every Tidio fact below was read again on 2026-12-17 on tidio.com or help.tidio.com and is linked in `sources`; nothing
+// had changed since 2026-11-25.
 // Capabilities only: no prices, plans' prices, trials, free plans, discounts or billing terms. Plan NAMES appear
 // only to say where a feature sits, as in src/data/compare.ts.
 // Fineguide refs ('fg:…') use the ids already in FINEGUIDE_SOURCES (src/data/compare.ts).
@@ -17,7 +18,7 @@ export const competitors = [
     id: 'tidio',
     name: 'Tidio',
     url: 'https://www.tidio.com/',
-    checked: '2026-11-25',
+    checked: '2026-12-17',
     facts: {
       ai: {
         en: 'Lyro AI agent for chat and email from Starter. It answers from your support content, hands off to your team by your rules, and runs Smart Actions (order updates, lead qualification, ticket routing, now with MCP). Lyro analytics from Growth; Lyro Connect, which adds Lyro to Zendesk, Intercom, Salesforce and 20+ other platforms, on Plus and Premium.',

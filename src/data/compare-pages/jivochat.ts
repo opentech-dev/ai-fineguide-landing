@@ -1,4 +1,6 @@
-// Facts checked on 2026-11-25 on the vendors' own pages. (No imports; plain data matching compare.ts / types.ts shapes.)
+// Facts checked on 2026-12-17 on the vendors' own pages (first read 2026-11-25). (No imports; plain data matching
+// compare.ts / types.ts shapes.) Re-read on 2026-12-17: jivochat.com, its help centre and jivo.ru say the same as before;
+// the help centre now also lists a MercadoLivre channel.
 //
 // Fineguide inside Jivo: ai-backoffice-api apps/chat-api/src/integrations/jivo/jivo.ts (origin/main) and
 // controllers/omni.jivochat.ts + router.ts `/jivo/message/:botId`. Jivo posts each CLIENT_MESSAGE to Fineguide, the
@@ -12,7 +14,7 @@ export const competitors = [
     id: 'jivo',
     name: 'JivoChat (Jivo)',
     url: 'https://www.jivochat.com/',
-    checked: '2026-11-25',
+    checked: '2026-12-17',
     facts: {
       ai: {
         en: 'AI Agent module: answers from your website and up to 5 files, on website chat, messaging apps, social media and email, hands the chat to an operator and saves contacts, tags and an AI summary; up to 15 agents per account. A separate AI Assistant helps operators draft, rephrase and summarise replies.',
@@ -21,9 +23,9 @@ export const competitors = [
         src: ['ai-agent', 'ai-agent-setup', 'ai-assistant', 'ru-home'],
       },
       channels: {
-        en: 'Website live chat, WhatsApp Business, Telegram, Instagram Direct, Facebook, Viber, Apple Messages for Business and email. The Russian service (jivo.ru) also lists MAX, VK, Avito and AliExpress.',
-        ro: 'Chat live pe site, WhatsApp Business, Telegram, Instagram Direct, Facebook, Viber, Apple Messages for Business și email. Serviciul rusesc (jivo.ru) listează în plus MAX, VK, Avito și AliExpress.',
-        ru: 'Онлайн-чат на сайте, WhatsApp Business, Telegram, Instagram Direct, Facebook, Viber, Apple Messages for Business и почта. На jivo.ru также указаны MAX, VK, Авито и AliExpress.',
+        en: 'Website live chat, WhatsApp Business, Telegram, Instagram Direct, Facebook, Viber, Apple Messages for Business, email and MercadoLivre. The Russian service (jivo.ru) also lists MAX, VK, Avito and AliExpress.',
+        ro: 'Chat live pe site, WhatsApp Business, Telegram, Instagram Direct, Facebook, Viber, Apple Messages for Business, email și MercadoLivre. Serviciul rusesc (jivo.ru) listează în plus MAX, VK, Avito și AliExpress.',
+        ru: 'Онлайн-чат на сайте, WhatsApp Business, Telegram, Instagram Direct, Facebook, Viber, Apple Messages for Business, почта и MercadoLivre. На jivo.ru также указаны MAX, VK, Авито и AliExpress.',
         src: ['help', 'home', 'ru-home'],
       },
       phone: {
