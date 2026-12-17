@@ -145,6 +145,11 @@ const solution: Solution = {
             desc: 'Contacts, deals and tasks, with the Telegram handle on every record.',
           },
           {
+            path: '/chatbot-crm',
+            label: 'Chatbot CRM',
+            desc: 'How a chat becomes a contact, a lead and a follow-up task, without copying.',
+          },
+          {
             path: '/knowledge-base',
             label: 'Knowledge base',
             desc: 'The pages, documents and FAQ your assistant answers from.',
@@ -307,6 +312,11 @@ const solution: Solution = {
             desc: 'Contacte, oportunități și sarcini, cu contul de Telegram pe fiecare fișă.',
           },
           {
+            path: '/chatbot-crm',
+            label: 'CRM cu chatbot',
+            desc: 'Cum devine un chat contact, lead și sarcină de revenire, fără copiere manuală.',
+          },
+          {
             path: '/knowledge-base',
             label: 'Bază de cunoștințe',
             desc: 'Paginile, documentele și întrebările frecvente din care răspunde asistentul.',
@@ -467,6 +477,11 @@ const solution: Solution = {
             path: '/crm',
             label: 'CRM',
             desc: 'Контакты, сделки и задачи с аккаунтом Telegram в каждой карточке.',
+          },
+          {
+            path: '/chatbot-crm',
+            label: 'CRM с чат-ботом',
+            desc: 'Как переписка становится контактом, лидом и задачей — без ручного копирования.',
           },
           {
             path: '/knowledge-base',
