@@ -68,7 +68,7 @@ const th = 'pb-3 pr-5 text-sm font-semibold text-[var(--color-muted)] align-bott
 const td = 'py-3 pr-5 text-base text-[var(--color-foreground)] tabular-nums whitespace-nowrap';
 ---
 
-<Frame title={title} description={description} h1={title} path={path} answer={answer} day={v.last} trail={[[BASE, 'Voice AI index'], [path, `${l.name} ${kindName(kind).toLowerCase()}`]]} jsonLd={jsonLd}>
+<Frame title={title} description={description} h1={`${l.name} ${kindName(kind).toLowerCase()} APIs, measured every day`} path={path} answer={answer} day={v.last} trail={[[BASE, 'Voice AI index'], [path, `${l.name} ${kindName(kind).toLowerCase()}`]]} jsonLd={jsonLd}>
   <Section id="results" title={`Results on ${longDate(v.last)}`} tint intro={stt
     ? `Each model transcribed the same ${set?.clips.length ?? 10} FLEURS clips of read ${l.name} (${(set?.clips ?? []).reduce((s, c) => s + c.seconds, 0).toFixed(0)} seconds of audio). ${unit}: ${unitName(unitOf(l.code))}, lower is better. Times from sending the request, median (p50) and 90th percentile (p90).`
     : `Each engine spoke the day's FLEURS sentences in ${l.name}; ${modelLabel(d, d.roundTripModel)} then transcribed the audio. Round-trip ${unit}: how far that transcript is from the sentence, lower is better.`}>
