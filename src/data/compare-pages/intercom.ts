@@ -1,7 +1,9 @@
-// Facts checked on 2026-11-25 on the vendors' own pages. (No imports; plain data matching compare.ts / types.ts shapes.)
+// Facts checked on 2026-12-17 on the vendors' own pages. (No imports; plain data matching compare.ts / types.ts shapes.)
 //
-// Every Intercom fact below was read on 2026-11-25 on intercom.com or fin.ai (Intercom's own site for Fin) and is
-// linked in `sources`. Capabilities only: no prices, plans' prices, trials, free plans, discounts or billing terms.
+// Every Intercom fact below was read again on 2026-12-17 (first read 2026-11-25) on intercom.com or fin.ai (Intercom's
+// own site for Fin) and is linked in `sources`. Changed on 2026-12-17: Fin also calls systems over APIs or MCP and works
+// inside Zendesk (fin.ai); the channels article adds Discord and Microsoft Teams; the Fin Voice article now gives SIP
+// guides for Amazon Connect, Dialpad, Five9 and NICE CXone and lists the other platforms as telephony integrations. Capabilities only: no prices, plans' prices, trials, free plans, discounts or billing terms.
 // Plan NAMES appear only to say where a feature sits, as in src/data/compare.ts.
 // Fineguide refs ('fg:…') use the ids already in FINEGUIDE_SOURCES (src/data/compare.ts).
 
@@ -17,24 +19,24 @@ export const competitors = [
     id: 'intercom',
     name: 'Intercom',
     url: 'https://www.intercom.com/',
-    checked: '2026-11-25',
+    checked: '2026-12-17',
     facts: {
       ai: {
-        en: 'Fin AI Agent on every plan (Essential, Advanced, Expert). It answers from help articles, documents, snippets, public URLs and connected sources (Zendesk, Salesforce, Guru, Confluence, Notion, Box), calls your systems through data connectors and hands off to your team. Fin also works inside Salesforce, HubSpot and Freshdesk. Copilot for agents is an add-on.',
-        ro: 'Fin AI Agent pe toate planurile (Essential, Advanced, Expert). Răspunde din articolele de ajutor, documente, fragmente, URL-uri publice și surse conectate (Zendesk, Salesforce, Guru, Confluence, Notion, Box), apelează sistemele dumneavoastră prin data connectors și predă conversația echipei. Fin funcționează și în Salesforce, HubSpot și Freshdesk. Copilot pentru operatori este un add-on.',
-        ru: 'Fin AI Agent на всех тарифах (Essential, Advanced, Expert). Отвечает по статьям справки, документам, сниппетам, публичным ссылкам и подключённым источникам (Zendesk, Salesforce, Guru, Confluence, Notion, Box), обращается к вашим системам через data connectors и передаёт диалог команде. Fin работает и внутри Salesforce, HubSpot и Freshdesk. Copilot для операторов — отдельное дополнение.',
+        en: 'Fin AI Agent on every plan (Essential, Advanced, Expert). It answers from help articles, documents, snippets, public URLs and connected sources (Zendesk, Salesforce, Guru, Confluence, Notion, Box), calls your systems through data connectors, APIs or MCP and hands off to your team. Fin also works inside Salesforce, HubSpot, Zendesk and Freshdesk. Copilot for agents is an add-on.',
+        ro: 'Fin AI Agent pe toate planurile (Essential, Advanced, Expert). Răspunde din articolele de ajutor, documente, fragmente, URL-uri publice și surse conectate (Zendesk, Salesforce, Guru, Confluence, Notion, Box), apelează sistemele dumneavoastră prin data connectors, API-uri sau MCP și predă conversația echipei. Fin funcționează și în Salesforce, HubSpot, Zendesk și Freshdesk. Copilot pentru operatori este un add-on.',
+        ru: 'Fin AI Agent на всех тарифах (Essential, Advanced, Expert). Отвечает по статьям справки, документам, сниппетам, публичным ссылкам и подключённым источникам (Zendesk, Salesforce, Guru, Confluence, Notion, Box), обращается к вашим системам через data connectors, API или MCP и передаёт диалог команде. Fin работает и внутри Salesforce, HubSpot, Zendesk и Freshdesk. Copilot для операторов — отдельное дополнение.',
         src: ['plans', 'fin', 'fin-faq', 'data-connectors'],
       },
       channels: {
-        en: 'Messenger (web, iOS, Android), email, phone, WhatsApp, SMS, Slack, Facebook Messenger and Instagram, and Fin can answer on each; the channels page also lists Telegram. A shared inbox and ticketing on every plan.',
-        ro: 'Messenger (web, iOS, Android), email, telefon, WhatsApp, SMS, Slack, Facebook Messenger și Instagram, iar Fin poate răspunde pe fiecare; pagina canalelor listează și Telegram. Inbox comun și tichete pe toate planurile.',
-        ru: 'Messenger (веб, iOS, Android), почта, телефон, WhatsApp, SMS, Slack, Facebook Messenger и Instagram, и Fin может отвечать в каждом; на странице каналов указан и Telegram. Общий inbox и тикеты на всех тарифах.',
+        en: 'Messenger (web, iOS, Android), email, phone, WhatsApp, SMS, Slack, Facebook Messenger and Instagram, and Fin can answer on each; the channels page also lists Telegram, Discord and Microsoft Teams. A shared inbox and ticketing on every plan.',
+        ro: 'Messenger (web, iOS, Android), email, telefon, WhatsApp, SMS, Slack, Facebook Messenger și Instagram, iar Fin poate răspunde pe fiecare; pagina canalelor listează și Telegram, Discord și Microsoft Teams. Inbox comun și tichete pe toate planurile.',
+        ru: 'Messenger (веб, iOS, Android), почта, телефон, WhatsApp, SMS, Slack, Facebook Messenger и Instagram, и Fin может отвечать в каждом; на странице каналов указаны также Telegram, Discord и Microsoft Teams. Общий inbox и тикеты на всех тарифах.',
         src: ['channels', 'fin-channels', 'plans'],
       },
       phone: {
-        en: 'Intercom Phone, and Fin Voice on calls: buy an Intercom number, forward calls from your current provider, or connect over SIP with platforms such as Aircall, Amazon Connect, Five9, Genesys, NICE CXone, Talkdesk, Twilio Flex, Zendesk Talk and Zoom.',
-        ro: 'Intercom Phone, iar Fin Voice la apeluri: cumpărați un număr Intercom, redirecționați apelurile de la furnizorul actual sau conectați prin SIP platforme ca Aircall, Amazon Connect, Five9, Genesys, NICE CXone, Talkdesk, Twilio Flex, Zendesk Talk și Zoom.',
-        ru: 'Intercom Phone и Fin Voice на звонках: можно купить номер Intercom, переадресовать звонки от текущего провайдера или подключить по SIP платформы вроде Aircall, Amazon Connect, Five9, Genesys, NICE CXone, Talkdesk, Twilio Flex, Zendesk Talk и Zoom.',
+        en: 'Intercom Phone, and Fin Voice on calls: buy an Intercom number, forward calls from your current provider, or connect over SIP, with step-by-step guides for Amazon Connect, Dialpad, Five9 and NICE CXone; the article also lists telephony integrations such as Aircall, Genesys, Talkdesk, Twilio Flex, Zendesk Talk and Zoom.',
+        ro: 'Intercom Phone, iar Fin Voice la apeluri: cumpărați un număr Intercom, redirecționați apelurile de la furnizorul actual sau conectați-vă prin SIP, cu ghiduri pas cu pas pentru Amazon Connect, Dialpad, Five9 și NICE CXone; articolul listează și integrări de telefonie precum Aircall, Genesys, Talkdesk, Twilio Flex, Zendesk Talk și Zoom.',
+        ru: 'Intercom Phone и Fin Voice на звонках: можно купить номер Intercom, переадресовать звонки от текущего провайдера или подключиться по SIP — есть пошаговые инструкции для Amazon Connect, Dialpad, Five9 и NICE CXone; в статье перечислены и интеграции с телефонией вроде Aircall, Genesys, Talkdesk, Twilio Flex, Zendesk Talk и Zoom.',
         src: ['fin-voice', 'channels'],
       },
       callScoring: {
@@ -96,7 +98,7 @@ export const copy = {
     h1: 'Fineguide vs Intercom:',
     h1Accent: 'AI on chat, email and your own phone lines',
     shortAnswer:
-      'Intercom is a mature customer-service platform: Fin answers on chat, email, phone, WhatsApp, SMS, social channels and Slack in 65 languages and regional variants, and also works inside Salesforce, HubSpot and Freshdesk. Fineguide is an AI-first platform where AI assistants, a sales CRM, a team inbox with your own email, AI phone calls over your own phone system and Voice QA call scoring share one customer record. Choose Intercom for a support help desk at scale; choose Fineguide when sales, support and calls belong together.',
+      'Intercom is a mature customer-service platform: its Fin AI agent answers on chat, email, phone, WhatsApp, SMS, social channels and Slack in 65 languages and regional variants, and also works inside Salesforce, HubSpot, Zendesk and Freshdesk. Fineguide is an AI CRM and automation platform for small businesses: AI assistants, a sales CRM, a team inbox with your own email, AI phone calls over your own phone system and Voice QA call scoring share one customer record. Choose Intercom for a support help desk at scale; choose Fineguide when sales, support and calls belong together.',
     tableHeading: 'Intercom (with Fin) vs Fineguide at a glance',
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
@@ -167,6 +169,7 @@ export const copy = {
       body: 'Start on the Free plan, no card needed, or book a 30-minute walkthrough on your operation.',
     },
     extraLinks: [
+      { href: '/alternatives/intercom/', label: 'Intercom alternatives: five options compared' },
       { href: '/help-desk/', label: 'AI help desk and ticketing' },
       { href: '/voice-ai/', label: 'AI Telephony on your own phone system' },
     ],
@@ -179,7 +182,7 @@ export const copy = {
     h1: 'Fineguide vs Intercom:',
     h1Accent: 'AI pe chat, email și pe propriile linii telefonice',
     shortAnswer:
-      'Intercom este o platformă de customer service matură: Fin răspunde pe chat, email, telefon, WhatsApp, SMS, rețele sociale și Slack, în 65 de limbi și variante regionale, și funcționează și în Salesforce, HubSpot și Freshdesk. Fineguide este o platformă construită pe AI, în care asistenții AI, un CRM de vânzări, un inbox de echipă cu emailul dvs., apelurile AI prin propria centrală și evaluarea apelurilor cu Voice QA folosesc aceeași fișă de client. Alegeți Intercom pentru un help desk de suport la scară mare; alegeți Fineguide când vânzările, suportul și apelurile trebuie să stea împreună.',
+      'Intercom este o platformă de customer service matură: agentul AI Fin răspunde pe chat, email, telefon, WhatsApp, SMS, rețele sociale și Slack, în 65 de limbi și variante regionale, și funcționează și în Salesforce, HubSpot, Zendesk și Freshdesk. Fineguide este o platformă de CRM și automatizare cu AI pentru firme mici, în care asistenții AI, un CRM de vânzări, un inbox de echipă cu emailul dumneavoastră, apelurile AI prin propria centrală și evaluarea apelurilor cu Voice QA folosesc aceeași fișă de client. Alegeți Intercom pentru un help desk de suport la scară mare; alegeți Fineguide când vânzările, suportul și apelurile trebuie să stea împreună.',
     tableHeading: 'Intercom (cu Fin) și Fineguide, rând cu rând',
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
@@ -267,7 +270,7 @@ export const copy = {
     h1: 'Fineguide vs Intercom:',
     h1Accent: 'ИИ в чатах, почте и на ваших телефонных линиях',
     shortAnswer:
-      'Intercom — зрелая платформа поддержки клиентов: Fin отвечает в чате, почте, по телефону, в WhatsApp, SMS, соцсетях и Slack на 65 языках и региональных вариантах и работает также внутри Salesforce, HubSpot и Freshdesk. Fineguide — платформа, изначально построенная на ИИ: ИИ-ассистенты, CRM для продаж, общий inbox с вашей почтой, ИИ-звонки через вашу телефонию и оценка звонков в Voice QA работают с одной карточкой клиента. Выбирайте Intercom ради службы поддержки большого масштаба; выбирайте Fineguide, когда продажи, поддержка и звонки должны быть вместе.',
+      'Intercom — зрелая платформа поддержки клиентов: ИИ-агент Fin отвечает в чате, почте, по телефону, в WhatsApp, SMS, соцсетях и Slack на 65 языках и региональных вариантах и работает также внутри Salesforce, HubSpot, Zendesk и Freshdesk. Fineguide — CRM с ИИ и платформа автоматизации для малого бизнеса: ИИ-ассистенты, CRM для продаж, общий inbox с вашей почтой, ИИ-звонки через вашу телефонию и оценка звонков в Voice QA работают с одной карточкой клиента. Выбирайте Intercom ради службы поддержки большого масштаба; выбирайте Fineguide, когда продажи, поддержка и звонки должны быть вместе.',
     tableHeading: 'Intercom (с Fin) и Fineguide: сравнение по пунктам',
     fineguideStronger: {
       heading: 'В чём сильнее Fineguide',
