@@ -9,6 +9,10 @@
  * confirm on a vendor page is `null` and the table says so. It is never guessed. When a vendor page changes,
  * fix the text here and update CHECKED (and `checked` on the competitor).
  *
+ * Each competitor carries its own `checked`, and a page prints the newest one of its competitors (`checkedOf`).
+ * HubSpot, Kommo and amoCRM were re-read on 2026-12-17 (their `checked`); Pipedrive, Bitrix24, Odoo and Zoho
+ * are still on CHECKED.
+ *
  * Fineguide's own column is built from public/llms.txt and the product pages; the one line about Fineguide's
  * own plans under the table comes from src/data/pricing.ts (`fineguidePlansFrom`). It never says where
  * Fineguide is hosted or which providers it runs on.
@@ -91,7 +95,7 @@ const kommo: Competitor = {
   id: 'kommo',
   name: 'Kommo',
   url: 'https://www.kommo.com/',
-  checked: CHECKED,
+  checked: '2026-12-17',
   facts: {
     ai: {
       en: 'AI reply suggestions, summaries and writing help on every plan. AI agents: up to 3 on Advanced, up to 50 on Pro. Agents reply to incoming messages only and cannot start a conversation.',
@@ -100,9 +104,9 @@ const kommo: Competitor = {
       src: ['plans', 'ai-agent'],
     },
     channels: {
-      en: 'WhatsApp, Instagram, TikTok, Facebook Messenger and Telegram, live chat and two-way email sync. Base: 1 WhatsApp number and 1 Instagram account; Advanced: 3 of each; Pro: unlimited channels.',
-      ro: 'WhatsApp, Instagram, TikTok, Facebook Messenger și Telegram, chat live și email sincronizat în ambele sensuri. Base: 1 număr WhatsApp și 1 cont Instagram; Advanced: câte 3; Pro: canale nelimitate.',
-      ru: 'WhatsApp, Instagram, TikTok, Facebook Messenger и Telegram, онлайн-чат и двусторонняя синхронизация почты. Base: 1 номер WhatsApp и 1 аккаунт Instagram; Advanced: по 3; Pro: без ограничения каналов.',
+      en: 'WhatsApp, Instagram, TikTok, Facebook Messenger and Telegram, live chat and two-way email sync. Base: 1 WhatsApp number and 1 Instagram account; Advanced: 3 of each (on both, plus one per added user); Pro: unlimited WhatsApp numbers and Instagram accounts. TikTok: one account on every plan.',
+      ro: 'WhatsApp, Instagram, TikTok, Facebook Messenger și Telegram, chat live și email sincronizat în ambele sensuri. Base: 1 număr WhatsApp și 1 cont Instagram; Advanced: câte 3 (pe ambele, plus câte unul pentru fiecare utilizator adăugat); Pro: numere WhatsApp și conturi Instagram nelimitate. TikTok: un singur cont pe toate planurile.',
+      ru: 'WhatsApp, Instagram, TikTok, Facebook Messenger и Telegram, онлайн-чат и двусторонняя синхронизация почты. Base: 1 номер WhatsApp и 1 аккаунт Instagram; Advanced: по 3 (на обоих тарифах плюс по одному на каждого добавленного пользователя); Pro: без ограничения номеров WhatsApp и аккаунтов Instagram. TikTok: один аккаунт на всех тарифах.',
       src: ['plans'],
     },
     phone: {
@@ -119,9 +123,9 @@ const kommo: Competitor = {
       src: ['languages'],
     },
     data: {
-      en: 'Kommo’s privacy policy (revised 3 July 2026) says it may store personal information anywhere in the world, including the United States.',
-      ro: 'Politica de confidențialitate Kommo (revizuită pe 3 iulie 2026) spune că poate stoca datele personale oriunde în lume, inclusiv în Statele Unite.',
-      ru: 'Политика конфиденциальности Kommo (редакция от 3 июля 2026) допускает хранение персональных данных в любой стране мира, включая США.',
+      en: 'Kommo’s privacy policy (revised 8 December 2026) says it may store personal information anywhere in the world, including the United States.',
+      ro: 'Politica de confidențialitate Kommo (revizuită pe 8 decembrie 2026) spune că poate stoca datele personale oriunde în lume, inclusiv în Statele Unite.',
+      ru: 'Политика конфиденциальности Kommo (редакция от 8 декабря 2026) допускает хранение персональных данных в любой стране мира, включая США.',
       src: ['privacy'],
     },
   },
@@ -147,12 +151,12 @@ const amocrm: Competitor = {
   id: 'amocrm',
   name: 'amoCRM',
   url: 'https://www.amocrm.ru/',
-  checked: CHECKED,
+  checked: '2026-12-17',
   facts: {
     ai: {
-      en: 'amoAI text processing, reply suggestions and conversation summaries. The AI agent is on Профессиональный, Enterprise and Enterprise Lite; you connect your own OpenAI or YandexGPT API key, and the provider cannot be changed afterwards.',
-      ro: 'amoAI: procesare de text, sugestii de răspuns și rezumate ale conversațiilor. Agentul AI este pe Профессиональный, Enterprise și Enterprise Lite; conectați propria cheie API OpenAI sau YandexGPT, iar furnizorul nu mai poate fi schimbat după aceea.',
-      ru: 'amoAI: обработка текста, предложение ответов и резюме бесед. ИИ-агент доступен на «Профессиональном», Enterprise и Enterprise Lite; подключается ваш собственный API-ключ OpenAI или YandexGPT, сменить провайдера после подключения нельзя.',
+      en: 'amoAI text processing, reply suggestions and conversation summaries. The AI agent, on Профессиональный, Enterprise and Enterprise Lite, answers incoming messages on the channels and pipeline stages you pick, from URLs, DOC, DOCX and PDF files, text and a product catalogue; it can create tasks, move deals and fill fields, and replies in Russian, English or the language of the message.',
+      ro: 'amoAI: procesare de text, sugestii de răspuns și rezumate ale conversațiilor. Agentul AI, pe Профессиональный, Enterprise și Enterprise Lite, răspunde la mesajele primite pe canalele și etapele din pâlnie pe care le alegeți, din URL-uri, fișiere DOC, DOCX și PDF, texte și un catalog de produse; poate crea sarcini, muta tranzacții și completa câmpuri și răspunde în rusă, engleză sau în limba mesajului.',
+      ru: 'amoAI: обработка текста, предложение ответов и резюме бесед. ИИ-агент на «Профессиональном», Enterprise и Enterprise Lite отвечает на входящие сообщения в выбранных вами каналах и на выбранных этапах воронки, по URL-страницам, файлам DOC, DOCX и PDF, текстам и каталогу товаров; он может создавать задачи, переводить сделки по этапам и заполнять поля и отвечает на русском, английском или на языке сообщения.',
       src: ['plans', 'ai-agent'],
     },
     channels: {
