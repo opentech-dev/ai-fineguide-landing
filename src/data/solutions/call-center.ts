@@ -173,6 +173,11 @@ const solution: Solution = {
             label: 'Cloud contact center',
             desc: 'Calls, chats and email for a small team: AI agents first, your people in one shared inbox.',
           },
+          {
+            path: '/call-center-crm',
+            label: 'Call center CRM',
+            desc: 'Every caller on one record: transcripts, callbacks as tasks and call scores.',
+          },
         ],
       },
       faq: {
@@ -348,6 +353,11 @@ const solution: Solution = {
             label: 'Contact center în cloud',
             desc: 'Apeluri, chaturi și email pentru o echipă mică: agenții AI întâi, oamenii într-un inbox comun.',
           },
+          {
+            path: '/call-center-crm',
+            label: 'CRM pentru call center',
+            desc: 'Fiecare apelant pe o singură fișă: transcrieri, apeluri înapoi ca sarcini și scoruri.',
+          },
         ],
       },
       faq: {
@@ -522,6 +532,11 @@ const solution: Solution = {
             path: '/cloud-contact-center',
             label: 'Облачный контакт-центр',
             desc: 'Звонки, чаты и почта для небольшой команды: сначала ИИ-агенты, потом люди в общем inbox.',
+          },
+          {
+            path: '/call-center-crm',
+            label: 'CRM для колл-центра',
+            desc: 'Каждый звонящий в одной карточке: расшифровки, перезвоны задачами и оценки звонков.',
           },
         ],
       },

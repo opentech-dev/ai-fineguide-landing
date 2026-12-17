@@ -72,6 +72,7 @@ const guide: BestGuide = {
   related: [
     { path: '/call-center', label: { en: 'Fineguide call center software', ro: 'Soft pentru call center Fineguide', ru: 'Программа для колл-центра Fineguide' } },
     { path: '/cloud-contact-center', label: { en: 'Cloud contact center for small teams', ro: 'Contact center în cloud pentru echipe mici', ru: 'Облачный контакт-центр для небольших команд' } },
+    { path: '/call-center-crm', label: { en: 'Call center CRM software', ro: 'Soft CRM pentru call center', ru: 'CRM для колл-центра' } },
     { path: '/voice-ai', label: { en: 'AI Telephony on your own phone system', ro: 'AI Telephony pe propria centrală', ru: 'AI Telephony через вашу телефонию' } },
     { path: '/campaigns', label: { en: 'Outbound call campaigns', ro: 'Campanii de apeluri', ru: 'Исходящие обзвоны' } },
     { path: '/voice-qa', label: { en: 'Voice QA call scoring', ro: 'Evaluarea apelurilor cu Voice QA', ru: 'Оценка звонков Voice QA' } },

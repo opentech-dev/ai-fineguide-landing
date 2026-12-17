@@ -27,13 +27,14 @@ import aiReceptionist from './ai-receptionist';
 import chatbotCrm from './chatbot-crm';
 import cloudContactCenter from './cloud-contact-center';
 import crmForSalesReps from './crm-for-sales-reps';
+import callCenterCrm from './call-center-crm';
 
 
 export const SOLUTIONS: Solution[] = [
   businessAutomation, omnichannelChatbot, aiCustomerService, callCenter, helpDesk, knowledgeBase,
   whatsappAiChatbot, telegramAiBot, jivochatAiBot, instagramAiChatbot, messengerAiChatbot, websiteAiChatbot, aiEmailAssistant, industriesRealEstate, industriesEcommerce, industriesClinics, industriesEducation, industriesHotelsTravel,
   aiReceptionist,
-  chatbotCrm, cloudContactCenter, crmForSalesReps,
+  chatbotCrm, cloudContactCenter, crmForSalesReps, callCenterCrm,
 ];
 
 export function solution(slug: string): Solution {
