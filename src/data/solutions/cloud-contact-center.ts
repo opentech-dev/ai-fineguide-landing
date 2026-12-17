@@ -155,6 +155,7 @@ const solution: Solution = {
           { path: '/help-desk', label: 'Help desk', desc: 'Tickets, departments and handover for support requests.' },
           { path: '/voice-qa', label: 'Voice QA', desc: 'Every recorded call transcribed and scored against your rules.' },
           { path: '/guides/call-center-phone-systems-for-small-business', label: 'Call center phone systems', desc: 'A buyer guide: the kinds of phone system, the features that matter and where AI fits.' },
+          { path: '/guides/what-is-a-contact-center', label: 'What is a contact center?', desc: 'The parts of a contact center, the numbers to watch and how a small team runs one.' },
         ],
       },
       faq: {
