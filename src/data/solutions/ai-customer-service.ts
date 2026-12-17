@@ -154,6 +154,7 @@ const solution: Solution = {
           { path: '/ai-email-assistant', label: 'AI email assistant', desc: 'AI on your support mailbox, with a person in charge.' },
           { path: '/omnichannel-chatbot', label: 'Omnichannel AI chatbot', desc: 'One assistant on every channel, one record per customer.' },
           { path: '/voice-ai', label: 'AI Telephony', desc: 'The same assistant answering phone calls.' },
+          { path: '/best/ai-customer-support-agents-for-saas', label: 'AI support agents for SaaS', desc: 'Six AI agents for software support teams, compared with sources.' },
         ],
       },
       faq: {

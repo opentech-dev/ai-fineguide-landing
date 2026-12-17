@@ -67,6 +67,7 @@ const guide: BestGuide = {
     { path: '/ai-assistants', label: { en: 'AI Assistants', ro: 'Asistenți AI', ru: 'ИИ-ассистенты' } },
     { path: '/knowledge-base', label: { en: 'AI knowledge base', ro: 'Bază de cunoștințe AI', ru: 'База знаний с ИИ' } },
     { path: '/voice-ai', label: { en: 'AI Telephony on your own phone system', ro: 'Telefonie AI pe propria centrală', ru: 'ИИ-телефония на вашей АТС' } },
+    { path: '/best/ai-customer-support-agents-for-saas', label: { en: 'Best AI customer support agents for SaaS', ro: 'Cei mai buni agenți AI de suport pentru SaaS', ru: 'Лучшие ИИ-агенты поддержки для SaaS' } },
   ],
   summary: {
     en: 'Fineguide, Freshdesk, Intercom, Salesforce, Tidio and Zendesk: what each AI agent does, on which channels, whether it answers calls and in how many languages.',
