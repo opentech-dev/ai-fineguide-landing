@@ -9,7 +9,7 @@ const solution: Solution = {
     ru: 'Рука держит смартфон с открытой лентой Instagram над деревянным столом с кружкой у окна',
   },
   appName: 'Fineguide for hotels and travel',
-  checked: '2026-11-25',
+  checked: '2026-12-17',
   reading: [
     '/blog/ai-customer-service-for-hotels-and-travel/',
     '/blog/ai-assistant-actions-call-your-systems/',
@@ -45,7 +45,7 @@ const solution: Solution = {
         title: 'Guests write at 2 a.m.',
         titleAccent: ' Your assistant answers.',
         subtitle:
-          'An AI concierge answers guests and travellers on your website, WhatsApp, Instagram and the phone in their own language, checks availability in your booking system, and saves group and event requests in your CRM for your team.',
+          'Fineguide is an AI agent for hotel guest communication: it answers guests and travellers on your website, WhatsApp, Instagram and the phone in their own language, checks availability in your booking system, and saves group and event requests in your CRM for your team.',
       },
       definition: {
         heading: 'What is an AI chatbot for hotels?',
@@ -194,6 +194,10 @@ const solution: Solution = {
           {
             q: 'Do we need to change our booking software or phone system?',
             a: 'No. The assistant works with your booking system through an action and with your existing number over SIP.',
+          },
+          {
+            q: 'What is the best AI agent for hotel guest communication?',
+            a: 'One that answers guests on the channels they already use, in their language, from your own room pages and policies, and passes changes and complaints to staff. Fineguide does this on chat, WhatsApp, Instagram, Messenger and your phone number, and keeps every guest request on a CRM contact.',
           },
         ],
       },

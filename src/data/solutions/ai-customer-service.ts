@@ -9,7 +9,7 @@ const solution: Solution = {
     ru: 'Офисный телефон и блокнот на деревянной стойке, за ней офис и сотрудники за работой',
   },
   appName: 'Fineguide AI Customer Service',
-  checked: '2026-11-27',
+  checked: '2026-12-17',
   reading: ['/blog/human-handoff-ai-to-live-agent/', '/blog/train-a-chatbot-on-your-documents/', '/blog/zendesk-freshdesk-alternative-ai-help-desk/', '/blog/ai-email-assistant-shared-inbox/', '/blog/chatbot-analytics-metrics/', '/blog/ai-customer-service-for-telecom-operators/'],
   sources: [
     'ai-fineguide-landing src/data/solutions/help-desk.ts (verified 2026-11-25: AI answers first on the chat channels, limited to what it learned; handover when the customer asks for a person in English, Romanian or Russian or a described situation comes up, back to the assistant after 20 minutes of silence unless changed; queue, routing, departments, out-of-hours message; support request button → Inbox thread + CRM contact + Ticket task; Zendesk / Help Scout; reports: conversations, escalation rate, median first response, median resolution; analytics: satisfaction, sentiment, resolution, intent; ticketing from Starter)',
@@ -32,7 +32,7 @@ const solution: Solution = {
         title: 'Customers answered first,',
         titleAccent: ' people where it counts.',
         subtitle:
-          'An AI support agent answers from your own knowledge on chat, email and phone calls, passes the conversations that need a person to your team, and keeps every request on the customer’s record.',
+          'Fineguide’s AI customer service puts an AI support agent on chat, email and phone calls: it answers from your own knowledge, passes the conversations that need a person to your team, and keeps every request on the customer’s record.',
       },
       definition: {
         heading: 'What is AI customer service software?',
@@ -191,6 +191,10 @@ const solution: Solution = {
           {
             q: 'Is there free AI customer service software?',
             a: 'Fineguide has a free plan with 200 credits and no card needed, with the AI assistant, handover to a person and the shared inbox. Ticketing, Zendesk and Help Scout come with paid plans, from Starter.',
+          },
+          {
+            q: 'What is AI chat customer service?',
+            a: 'Customer service in a chat window or a messaging app where an AI agent answers first, from the company’s own knowledge, and a person takes over when needed. In Fineguide the same agent answers on your website chat, WhatsApp, Telegram, Instagram and Messenger, and your team replies in the same chat from one inbox.',
           },
         ],
       },

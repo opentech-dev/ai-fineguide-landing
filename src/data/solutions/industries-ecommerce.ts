@@ -9,7 +9,7 @@ const solution: Solution = {
     ru: 'Рука держит телефон с открытой лентой Instagram, рядом на деревянном столе чашка кофе',
   },
   appName: 'Fineguide for online stores',
-  checked: '2026-11-25',
+  checked: '2026-12-17',
   reading: [
     '/blog/ai-chatbot-for-online-store/',
     '/blog/ai-assistant-actions-call-your-systems/',
@@ -48,7 +48,7 @@ const solution: Solution = {
         title: 'Shoppers get answers,',
         titleAccent: ' your team gets the customers.',
         subtitle:
-          'An AI assistant answers questions about products, delivery and returns on your store, WhatsApp, Instagram and Messenger, looks up orders in your own system, and hands damaged parcels and refunds to your team with the whole conversation.',
+          'Fineguide’s AI chatbot for online stores answers questions about products, delivery and returns on your store, WhatsApp, Instagram and Messenger, looks up orders in your own system, and hands damaged parcels and refunds to your team with the whole conversation.',
       },
       definition: {
         heading: 'What is an AI chatbot for an online store?',
@@ -203,6 +203,10 @@ const solution: Solution = {
           {
             q: 'Is there a free plan for online stores?',
             a: 'Yes. Start on the free plan with 200 credits and no card, with the assistant, the website chat and the CRM. Lead collection, support requests and workflows come with paid plans, from the Starter plan.',
+          },
+          {
+            q: 'How do I add an AI chatbot to my online store?',
+            a: 'Create an assistant, give it your product, delivery and returns pages and a product spreadsheet, and paste the two-line chat script into your store’s theme. Connect WhatsApp, Instagram and Messenger if you sell there, and add an action that looks up orders in your shop system.',
           },
         ],
       },

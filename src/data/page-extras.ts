@@ -130,6 +130,105 @@ export const PAGE_EXTRAS: Record<string, Partial<Record<Lang, ExtraSection[]>>> 
       },
     ],
   },
+
+  // ── /industries/real-estate/ ─ the page's own sources (lead.service createInternal, facebook-lead-ads.service, inbox
+  // rules, workflow create_task, Google Calendar two-way sync) + campaigns (retries, calling hours).
+  'industries/real-estate': {
+    en: [
+      {
+        id: 'examples',
+        tone: 'tint',
+        eyebrow: 'Real estate examples',
+        heading: 'From a listing enquiry to a viewing and a follow-up call.',
+        body: 'Three jobs every agency does by hand today, and how they run in Fineguide: taking in leads from listings, booking viewings, and calling back buyers who went quiet.',
+        items: [
+          { term: 'Lead intake from listings', desc: 'Enquiries from listing sites arrive by email in the shared inbox, where rules route them by sender or subject to the right team. Messages on the website chat, WhatsApp, Instagram and Messenger are answered by the assistant from your listings, and Facebook lead forms create a contact and a deal holding every answer.' },
+          { term: 'Qualifying the buyer', desc: 'The assistant asks the questions you set, such as sale or rent, budget, area, rooms and move-in date, and writes each answer into the field of the same name on the contact. A buyer who wrote on Instagram and later on WhatsApp stays one contact.' },
+          { term: 'Booking the viewing', desc: 'On paid plans, a workflow turns a qualified enquiry into a deal and a Viewing task for the agent, due the next day. The task syncs to the agent’s Google Calendar, and a change made in the calendar comes back to the CRM. An agency with an online booking system can let the assistant book in it through an action.' },
+          { term: 'Follow-up calls', desc: 'An outbound campaign calls back buyers who went quiet, inside the hours you allow and with retries on no answer. Calls to the office number are answered by the AI voice agent, which transfers the caller to the office or saves a callback request as a task.' },
+          { term: 'Deals that do not stall', desc: 'Set how long a deal may sit in a stage; past that, the board flags it, and a weekday-morning workflow can give its agent a follow-up task.' },
+        ],
+      },
+    ],
+  },
+
+  // ── /industries/ecommerce/ ─ the page's own sources (assistant actions to an order system, handover, lead
+  // collection, Instagram/Messenger comments, the free plan).
+  'industries/ecommerce': {
+    en: [
+      {
+        id: 'online-store-chatbot',
+        tone: 'tint',
+        eyebrow: 'AI chatbot for an online store',
+        heading: 'What an AI chatbot does for an online store.',
+        body: [
+          'An AI chatbot for an online store answers shoppers’ questions about products, sizes, delivery, payment and returns at any hour, checks where an order is, and hands refunds and complaints to a person. Fineguide’s store assistant does this on your website chat, WhatsApp, Instagram, Messenger and Telegram, and keeps every shopper in a CRM that comes with it.',
+        ],
+        items: [
+          { term: 'Before the sale', desc: 'Answers about products, stock, sizes and delivery times from your product pages, a catalogue spreadsheet and your policies, in the shopper’s language.' },
+          { term: '“Where is my order?”', desc: 'An assistant action asks your shop or order system for the status during the chat and answers with what it returns. Set it up from a cURL command in your platform’s API documentation or from an n8n workflow.' },
+          { term: 'Returns and complaints', desc: 'A damaged parcel or a refund request goes to your team with the whole conversation, in the shared inbox, so nobody asks the customer to start again.' },
+          { term: 'Shoppers you can reach again', desc: 'On paid plans the assistant asks undecided shoppers for an email or phone number and saves them as contacts with what they were looking for.' },
+        ],
+        stepsHeading: 'How to add one to your store',
+        steps: [
+          'Create an assistant and give it your product, delivery and returns pages, plus a product spreadsheet.',
+          'Paste the two-line chat script into your store’s theme, and connect WhatsApp, Instagram and Messenger if you sell there.',
+          'Add an action that looks up an order in your shop system, and try it in the test panel.',
+          'Choose when a conversation goes to your team, then ask the assistant what your customers ask.',
+        ],
+        links: [
+          { path: '/website-ai-chatbot/', label: 'AI chatbot for your website', desc: 'The chat widget, its languages and how to publish it.' },
+          { path: '/best/ai-chatbots-for-websites/', label: 'Best AI chatbots for websites', desc: 'Tidio, Intercom, Chatbase and others compared, with sources.' },
+        ],
+      },
+    ],
+  },
+
+  // ── /whatsapp-ai-chatbot/ ─ ai-backoffice-api docs/WHATSAPP-COEXISTENCE-STATUS.md (both ways to connect, every plan,
+  // a Business-app number never registered again, a reply from the phone pauses the assistant, contacts and six months
+  // of chats imported) + src/data/pseo/integrations/whatsapp-business-app.json (app 2.24.17 or newer).
+  'whatsapp-ai-chatbot': {
+    en: [
+      {
+        id: 'api-vs-app',
+        position: 'bottom',
+        tone: 'tint',
+        eyebrow: 'WhatsApp Business API vs the app',
+        heading: 'WhatsApp Business API or the WhatsApp Business app for a chatbot?',
+        body: [
+          'An AI chatbot on WhatsApp always runs through the WhatsApp Business Platform, the API that software uses. You do not have to give up the WhatsApp Business app for it: Meta lets a number stay in the app on your phone and connect to the API at the same time. Fineguide connects both ways.',
+          'The WhatsApp Business app is the phone app Meta built “with the small business owner in mind”, with greeting and away messages. The Business Platform is Meta’s API for “automated conversational flows” and for connecting back-end systems such as a CRM. Which one you start from decides the steps.',
+        ],
+        table: {
+          caption: 'Connecting a WhatsApp chatbot: a new API number or your WhatsApp Business app number',
+          head: ['', 'A number on the API only', 'Your WhatsApp Business app number'],
+          rows: [
+            ['Good for', 'A new number, or one that is not in the WhatsApp Business app', 'The number customers already have, which you keep answering from your phone'],
+            ['In Fineguide', 'Connect WhatsApp, then pick the number and register it with a six-digit PIN', 'Choose “My WhatsApp Business app number” and confirm in the app with a QR code; it is never registered again'],
+            ['Your phone', 'The number lives on the API; your team answers in Fineguide’s Messages', 'The app keeps working; a reply typed on the phone pauses the assistant in that chat'],
+            ['History', 'Starts empty', 'Contacts from the app and chats from the last six months come in'],
+            ['Needs', 'A WhatsApp Business account in Meta Business Suite and admin access', 'WhatsApp Business app 2.24.17 or newer'],
+          ],
+          note: 'Both ways are on every Fineguide plan, the free plan included. Meta bills your own WhatsApp account for API messages at its own rates.',
+        },
+        stepsHeading: 'Connect your WhatsApp Business app number',
+        steps: [
+          'Update the WhatsApp Business app on the phone to version 2.24.17 or newer.',
+          'In Fineguide, open the assistant’s Connect Apps, choose WhatsApp, then “My WhatsApp Business app number”.',
+          'In Meta’s window, choose your business, enter the number and scan the QR code with the app; agree to share chats and contacts if you want your history.',
+          'Back in Fineguide, the WhatsApp card says the number is connected and shows contacts and chats coming in.',
+        ],
+        links: [{ path: '/integrations/whatsapp-business-app/', label: 'Full guide: an AI assistant on your WhatsApp Business app number', desc: 'What comes over, who answers when you reply from the phone, and what Meta does not sync.' }],
+        sources: [
+          { title: 'WhatsApp Business app', url: 'https://whatsappbusiness.com/products/business-app/' },
+          { title: 'WhatsApp Business Platform', url: 'https://whatsappbusiness.com/products/business-platform/' },
+          { title: 'Meta for Developers: onboarding WhatsApp Business app users', url: 'https://developers.facebook.com/docs/whatsapp/embedded-signup/custom-flows/onboarding-business-app-users/' },
+        ],
+        sourcesRead: READ,
+      },
+    ],
+  },
 };
 
 export function extrasFor(page: string, lang: Lang, position: ExtraPosition): ExtraSection[] {

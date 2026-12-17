@@ -9,7 +9,7 @@ const solution: Solution = {
     ru: 'Двое коллег за общим столом улыбаются, склонившись над блокнотом, перед ними открытый ноутбук, светлый офис',
   },
   appName: 'Fineguide AI email',
-  checked: '2026-12-10',
+  checked: '2026-12-17',
   guide: 'ai-customer-service-software',
   reading: [
     '/blog/ai-email-assistant-shared-inbox/',
@@ -48,7 +48,7 @@ const solution: Solution = {
         title: 'Customer emails,',
         titleAccent: ' sorted and answered from one shared inbox.',
         subtitle:
-          'Connect the support mailbox you already use. Workflows read each new email with AI, sort it, summarise it and send it to the right person, your team answers from your own address, and every email lands on the right contact in your CRM.',
+          'Fineguide’s AI email assistant works in the support mailbox you already use: workflows read each new email with AI, sort it, summarise it and send it to the right person, your team answers from your own address, and every email lands on the right CRM contact.',
       },
       definition: {
         heading: 'What is an AI email assistant?',
@@ -203,6 +203,10 @@ const solution: Solution = {
           {
             q: 'Is there a free plan?',
             a: 'Yes. Start on the free plan with 200 credits and no card: connect a mailbox and work the shared inbox. Reading and sending email use no credits; workflows come with paid plans, from the Starter plan.',
+          },
+          {
+            q: 'Can an AI email assistant handle a shared mailbox like support@?',
+            a: 'Yes. Connect the mailbox over IMAP and SMTP and it becomes a shared inbox for the team. Rules route each new email by sender, subject or mailbox, a workflow can classify and summarise it with AI, and replies go out from that same address.',
           },
         ],
       },

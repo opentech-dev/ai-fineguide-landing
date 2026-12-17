@@ -9,7 +9,7 @@ const solution: Solution = {
     ru: 'Рука держит смартфон с открытым мессенджером над деревянным столом, рядом чашка кофе',
   },
   appName: 'Fineguide for WhatsApp',
-  checked: '2026-11-25',
+  checked: '2026-12-17',
   guide: 'omnichannel-chatbot-platforms',
   reading: [
     '/blog/whatsapp-business-api-ai-assistant/',
@@ -49,7 +49,7 @@ const solution: Solution = {
         title: 'Your WhatsApp number,',
         titleAccent: ' answered by AI.',
         subtitle:
-          'Connect your WhatsApp Business number with a Meta sign-in. An AI assistant answers customers from your knowledge, every chat lands on a CRM contact, and your team takes over in the same chat when a person is needed.',
+          'Fineguide puts an AI chatbot on your WhatsApp Business number through Meta’s official API, or on the number you already use in the WhatsApp Business app. It answers customers from your knowledge, saves each chat on a CRM contact, and your team takes over in the same chat.',
       },
       definition: {
         heading: 'What is a WhatsApp AI chatbot?',
@@ -200,6 +200,14 @@ const solution: Solution = {
           {
             q: 'How much does a WhatsApp AI chatbot cost?',
             a: 'You can start on the free plan with 200 credits and no card. Each AI reply is 1 credit, and replies your team writes in Messages use none; the pricing page lists the plans.',
+          },
+          {
+            q: 'Should I use the WhatsApp Business API or the WhatsApp Business app for a chatbot?',
+            a: 'A chatbot always runs through the WhatsApp Business API, but you can keep the app: Fineguide connects either a number on the API only, registered with a six-digit PIN, or the number you already use in the WhatsApp Business app, which keeps working on your phone.',
+          },
+          {
+            q: 'Can I keep the WhatsApp Business app and add an AI chatbot?',
+            a: 'Yes. Choose “My WhatsApp Business app number” in Fineguide, confirm in the app with a QR code, and the assistant answers on the same number. Contacts and six months of chats come in, and a reply typed on the phone pauses the assistant in that chat. It needs app version 2.24.17 or newer.',
           },
         ],
       },

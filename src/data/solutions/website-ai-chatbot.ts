@@ -9,7 +9,7 @@ const solution: Solution = {
     ru: 'Двое коллег за столом в светлом офисе с улыбкой смотрят в блокнот, перед ними открыт ноутбук',
   },
   appName: 'Fineguide website chat',
-  checked: '2026-11-25',
+  checked: '2026-12-17',
   guide: 'ai-chatbots-for-websites',
   reading: [
     '/blog/add-ai-chatbot-to-your-website/',
@@ -45,7 +45,7 @@ const solution: Solution = {
         title: 'A chat on your website',
         titleAccent: ' that knows your business.',
         subtitle:
-          'Paste two lines of code, and an AI assistant answers your visitors from your pages, documents and FAQ, by text or by voice, collects their details and hands the chat to your team when a person is needed.',
+          'Fineguide’s AI chatbot for websites goes on your site with two lines of code: an AI assistant answers visitors from your pages, documents and FAQ, by text or by voice, collects their details and hands the chat to your team when a person is needed.',
       },
       definition: {
         heading: 'What is an AI chatbot for a website?',
@@ -196,6 +196,10 @@ const solution: Solution = {
           {
             q: 'Is there a free AI chatbot for websites?',
             a: 'You can start on the free plan with 200 credits and no card, with the chat widget, the knowledge base and handover to your team. An AI reply costs 1 credit.',
+          },
+          {
+            q: 'What is the best AI chatbot for a website?',
+            a: 'It depends on what sits behind the chat. Intercom, Zendesk and Freshdesk put the chat inside a support suite, Tidio and JivoChat are live-chat tools for small teams, Chatbase trains an agent on your content, and Fineguide adds a CRM and the same assistant on messaging apps and calls. Our guide to the best AI chatbots for websites compares them with sources.',
           },
         ],
       },

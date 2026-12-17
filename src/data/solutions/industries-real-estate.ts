@@ -9,7 +9,7 @@ const solution: Solution = {
     ru: 'Агент рисует план на листе бумаги для клиентки за деревянным столом, рядом открыт ноутбук',
   },
   appName: 'Fineguide for real estate',
-  checked: '2026-11-25',
+  checked: '2026-12-17',
   reading: [
     '/blog/ai-crm-for-real-estate-agencies/',
     '/blog/session-variables-chat-to-crm-data/',
@@ -46,7 +46,7 @@ const solution: Solution = {
         title: 'Every property enquiry,',
         titleAccent: ' answered and in your CRM.',
         subtitle:
-          'An AI assistant answers buyers and tenants on your website, WhatsApp, Instagram, Messenger and the phone, asks the questions an agent would ask, and puts the answers on the contact in your CRM with a follow-up task for the agent.',
+          'Fineguide is a CRM for real estate agencies with an AI assistant built in: it answers buyers and tenants on your website, WhatsApp, Instagram, Messenger and the phone, asks what an agent would ask, and puts the answers on the CRM contact with a follow-up task.',
       },
       definition: {
         heading: 'What is a CRM for real estate agencies?',
@@ -201,6 +201,14 @@ const solution: Solution = {
           {
             q: 'Is there a free plan for real estate agencies?',
             a: 'Yes. Start on the free plan with 200 credits and no card, with the AI assistant, the CRM and the shared inbox. Lead collection and workflows come with paid plans, from the Starter plan.',
+          },
+          {
+            q: 'How does a real estate CRM capture leads from listing sites?',
+            a: 'Listing-site enquiries that arrive by email land in the shared inbox, where rules send them to the right team and each sender becomes a contact. Chats on your site and messaging apps are answered and saved by the assistant, and Facebook lead forms create a contact and a deal with every answer.',
+          },
+          {
+            q: 'Can an AI make follow-up calls to buyers?',
+            a: 'Yes. An outbound campaign calls a list of buyers inside the hours you allow, retries people who did not answer, and keeps each call as a transcript. A buyer who calls the office back is answered by the AI voice agent, which can transfer them to an agent.',
           },
         ],
       },
