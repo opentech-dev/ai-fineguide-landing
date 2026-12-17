@@ -39,9 +39,9 @@ Disallow: /node_modules/
 Disallow: /api/
 # The REST API's public reference is a page to read (the footer's "API").
 Allow: /api/core/docs
-
-# Yandex: addresses that differ only by a tracking parameter (directory and campaign links such as /?ref=… or
-# ?utm_source=…) are the same page; Yandex reads this and indexes the clean address. Other crawlers ignore it.
+# Yandex only, inside the group that names YandexBot (a line between groups is malformed for other parsers):
+# addresses that differ only by a tracking parameter (/?ref=, ?utm_source=) are the same page, and Yandex indexes
+# the clean address. Google and the other crawlers skip a rule they do not know.
 Clean-param: ref&via&fr&utm_source&utm_medium&utm_campaign&utm_content&utm_term
 
 Sitemap: https://fineguide.ai/sitemap-index.xml
