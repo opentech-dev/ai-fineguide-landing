@@ -156,6 +156,7 @@ const solution: Solution = {
           { path: '/website-ai-chatbot', label: 'Website AI chatbot', desc: 'The chat on your site: styles, languages, voice and leads.' },
           { path: '/whatsapp-ai-chatbot', label: 'WhatsApp AI chatbot', desc: 'An AI agent on the official WhatsApp Business Platform, saving each person as a contact.' },
           { path: '/omnichannel-chatbot', label: 'Omnichannel AI chatbot', desc: 'One assistant on every channel, one record per customer.' },
+          { path: '/guides/what-is-a-conversational-ai-assistant', label: 'What is a conversational AI assistant?', desc: 'How the chatbot half understands and answers, explained plainly.' },
         ],
       },
       faq: {

@@ -154,6 +154,7 @@ const solution: Solution = {
           { path: '/whatsapp-ai-chatbot', label: 'WhatsApp AI chatbot', desc: 'An AI agent on the official WhatsApp Business Platform.' },
           { path: '/telegram-ai-bot', label: 'Telegram AI bot', desc: 'A bot or your own Telegram account, answering with AI.' },
           { path: '/chatbot-crm', label: 'Chatbot CRM', desc: 'Every chat saved as a contact, with leads and tasks in the same CRM.' },
+          { path: '/guides/what-is-a-conversational-ai-assistant', label: 'What is a conversational AI assistant?', desc: 'What it is, how it works and how businesses use one.' },
           { path: '/voice-ai', label: 'AI Telephony', desc: 'The same assistant on inbound and outbound phone calls.' },
         ],
       },

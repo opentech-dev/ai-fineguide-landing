@@ -158,6 +158,11 @@ const solution: Solution = {
             label: 'Guide: add knowledge to your assistant',
             desc: 'Which pages and documents to add first, and how to set the reply for questions outside them.',
           },
+          {
+            path: '/guides/what-is-a-conversational-ai-assistant',
+            label: 'What is a conversational AI assistant?',
+            desc: 'How an assistant understands, answers from your knowledge and hands over to a person.',
+          },
         ],
       },
       faq: {
