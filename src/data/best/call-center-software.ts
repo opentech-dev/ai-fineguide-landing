@@ -3,7 +3,7 @@ import type { BestGuide } from './types';
 // Facts per tool come from src/data/compare.ts (vendor pages, dated per tool). This file only says who each tool suits.
 const guide: BestGuide = {
   slug: 'call-center-software',
-  updated: '2026-11-27',
+  updated: '2026-12-17',
   rows: ['phone', 'ai', 'callScoring'],
   picks: [
     {
@@ -116,6 +116,8 @@ const guide: BestGuide = {
         { q: 'Which call center software works with my own SIP trunk or PBX?', a: 'Fineguide connects to your own carrier or PBX over a standard SIP account or trunk (UDP, TCP or TLS), so your numbers and carrier stay as they are. Bitrix24 has a SIP connector for office or cloud PBXs, Zendesk offers SIP-IN lines to bring your own carrier, and Talkdesk lets you port numbers.' },
         { q: 'What are good Aircall and Talkdesk alternatives?', a: 'For teams that want to keep their carrier, run AI agents on inbound and outbound calls and score every call against their own rules, Fineguide; for a large contact center with predictive dialing and a global voice network, Five9; for support teams on a help desk, Zendesk; for a company workspace with telephony, Bitrix24.' },
         { q: 'Can AI score every call in a call center?', a: 'Yes. Five9, Talkdesk and Salesforce say they review 100% of interactions, Zendesk AutoQA reviews every conversation including voice, and Fineguide’s Voice QA transcribes and scores every recorded call against each department’s rules, with quotes from the call.' },
+        { q: 'What is an AI call center agent?', a: 'Software that answers and places phone calls in a natural voice, handles routine requests from start to finish and hands the rest to a person. Aircall, Five9, Salesforce, Talkdesk and Zendesk offer AI agents on calls; Fineguide runs its AI voice agents on your own lines over SIP, on inbound calls and in outbound campaigns.' },
+        { q: 'Can an AI agent run a call center on its own?', a: 'It can take the routine and after-hours calls, but people still handle the calls that need judgment. In Fineguide the AI voice agent transfers a caller who asks for a person to your team, or saves a callback request as a CRM task, and Voice QA scores the recorded calls of both.' },
       ],
       closing: { heading: 'Run your call center on one platform', body: 'Start Fineguide on the Free plan, no card needed, connect a line over SIP and place a test call, or book a 30-minute walkthrough.' },
     },

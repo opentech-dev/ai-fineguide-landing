@@ -3,7 +3,7 @@ import type { BestGuide } from './types';
 // Facts per tool come from src/data/compare.ts (vendor pages, dated per tool). This file only says who each tool suits.
 const guide: BestGuide = {
   slug: 'call-center-qa-software',
-  updated: '2026-11-27',
+  updated: '2026-12-17',
   rows: ['callScoring', 'phone', 'languages'],
   picks: [
     {
@@ -124,6 +124,9 @@ const guide: BestGuide = {
         { q: 'What are good CallMiner and Observe.AI alternatives for a small call center?', a: 'For a smaller team that wants AI call scoring without a full analytics platform, Fineguide Voice QA scores calls per department against your own rules and charges per minute of audio in credits; teams already on Talkdesk, Zendesk or Aircall can use the QA built into those.' },
         { q: 'Can AI call scoring work in languages other than English?', a: 'Yes. CallMiner transcribes in hundreds of languages, Aircall verifies scoring in 7 languages with 17 more on a best-effort basis, and Fineguide Voice QA writes its reports in 30 languages.' },
         { q: 'How does AI call scoring work?', a: 'The recording is transcribed, then an AI model checks the conversation against each rule of your checklist and gives a score. In Fineguide each mark comes with the reasoning, three to five quotes from the call and a suggestion, and the scores roll up into agent scorecards and dashboards by department, agent and rule.' },
+        { q: 'What is call scoring software?', a: 'Software that checks recorded calls against a checklist, such as the greeting, finding the need and closing, and gives each call and each agent a score. AI call scoring does it from the transcript without anyone listening first; every tool in this guide scores calls, inside its own platform or from your recordings.' },
+        { q: 'Which call center coaching software has auto QA?', a: 'Five9’s Agentic Quality Management surfaces coaching opportunities, Talkdesk pairs Quality Management with coaching, and Aircall’s AI Assist Pro adds real-time coaching on live calls. Fineguide emails each agent their scorecard as soon as a call is scored, and a ready workflow gives the QA lead a review task for any call under 60.' },
+        { q: 'Can call center agent scoring be automated?', a: 'Yes. In Fineguide you turn on automatic scoring per department, and every call that arrives from your phone system, the Android recording app, an upload or the API is scored against that department’s rules, then rolled up into agent scorecards and dashboards by agent and rule.' },
       ],
       closing: { heading: 'Score every call, not a sample', body: 'Start Fineguide on the Free plan, no card needed, upload a few recordings and see them scored against your own rules.' },
     },

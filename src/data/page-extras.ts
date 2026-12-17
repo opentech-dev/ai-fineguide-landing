@@ -229,6 +229,87 @@ export const PAGE_EXTRAS: Record<string, Partial<Record<Lang, ExtraSection[]>>> 
       },
     ],
   },
+
+  // ── /best/call-center-software/ ─ summary cells condensed from the sourced facts in src/data/compare.ts and
+  // src/data/compare-pages (aircall-talkdesk, five9, salesforce, zendesk, read on the dates shown per tool on the page).
+  'best/call-center-software': {
+    en: [
+      {
+        id: 'summary',
+        position: 'top',
+        heading: 'Call center software compared at a glance',
+        body: 'How each platform connects phone lines, what its AI agent does on calls and how it scores them, in one line each. The full facts, with a source for each, are further down.',
+        table: {
+          caption: 'Call center software compared: phone lines, AI agents on calls and call scoring',
+          head: ['Software', 'Phone lines', 'AI agent on calls', 'Call scoring'],
+          highlight: 'Fineguide',
+          rows: [
+            ['Aircall', 'Its own numbers in 100+ countries; IVR, queues, Power Dialer', 'AI Voice Agents answer, call out and hand off to a rep', 'Scorecards; automated scoring with AI Assist Pro'],
+            ['Bitrix24', 'Rented virtual numbers, or your PBX through its SIP connector', 'Not stated as an agent on calls; CoPilot AI for everyday work', 'CoPilot gives each analysed call a script-match score'],
+            ['Fineguide', 'Your own carrier or PBX over SIP', 'AI voice agents on inbound and outbound calls in 14 languages; outbound campaigns', 'Voice QA scores every recorded call against your own rules'],
+            ['Five9', 'Its own voice network in 140+ countries; predictive and progressive dialing', 'Agentic AI agents and virtual agents on voice and digital channels', 'Agentic Quality Management scores 100% of interactions'],
+            ['Salesforce', 'Native voice on the Max edition; other telephony through partners', 'Agentforce Voice agents, handing over with the history', 'The contact center reviews 100% of interactions'],
+            ['Talkdesk', 'Numbers in 160+ countries, or ported; outbound dialer', 'Autopilot AI agents on voice and digital, 59+ languages', 'Quality Management evaluates 100% of interactions'],
+            ['Zendesk', 'Zendesk numbers, digital lines or your carrier over SIP-IN', 'Voice AI agents answer incoming calls and hand off', 'Zendesk QA add-on scores calls with AutoQA'],
+          ],
+          note: 'Condensed from each vendor’s own pages; the date each tool’s facts were read is under its entry below. No prices: they change too often to keep right.',
+        },
+      },
+      {
+        id: 'ai-call-center-agent',
+        position: 'middle',
+        tone: 'tint',
+        eyebrow: 'AI call center agents',
+        heading: 'What is an AI call center agent?',
+        body: [
+          'An AI call center agent is software that answers and places phone calls in a natural voice, handles routine requests from start to finish and passes the rest to a person with the context. In Fineguide, AI voice agents answer your own numbers over SIP, call lists in outbound campaigns, and every recorded call can be scored in Voice QA.',
+          'It does not replace the team; it takes the repetitive calls and the after-hours ones, so people spend their time on the calls that need judgment.',
+        ],
+        items: [
+          { term: 'Answers inbound calls', desc: 'Greets callers it knows from the CRM by first name, answers from your knowledge base and the actions you gave it, in 14 languages, and lets callers interrupt it like a person.' },
+          { term: 'Hands off', desc: 'Transfers a caller who asks for a person to your call-center number, inside its hours if you set them, or saves a callback request as a CRM task.' },
+          { term: 'Calls out', desc: 'Works through outreach, survey and promotion campaigns inside your calling hours, with retries and callbacks.' },
+          { term: 'Is checked like a person', desc: 'Voice QA transcribes and scores recorded calls against each department’s rules, with quotes from the call behind every mark.' },
+        ],
+        links: [
+          { path: '/voice-ai/', label: 'AI phone answering on your own numbers' },
+          { path: '/campaigns/', label: 'Outbound calling campaigns' },
+          { path: '/voice-qa/', label: 'Voice QA call scoring' },
+          { path: '/call-center/', label: 'Fineguide for call centers' },
+        ],
+      },
+    ],
+  },
+
+  // ── /best/call-center-qa-software/ ─ Voice QA (voiceQaPage: rules per department, up to 50, weights, scorecards
+  // emailed to the agent, quotes + suggestion per rule, dashboards by rule and agent) + the workflow template
+  // "Coaching after a low-scoring call".
+  'best/call-center-qa-software': {
+    en: [
+      {
+        id: 'auto-qa-coaching',
+        position: 'middle',
+        tone: 'tint',
+        eyebrow: 'Call scoring and coaching',
+        heading: 'Call scoring software, auto QA and coaching: how they fit together.',
+        body: [
+          'Call scoring software checks each recorded call against a checklist and gives the call and the agent a score. Auto QA does that for every call instead of a sample, and coaching software turns the low scores into reviews with the agent. In Fineguide all three run on one platform: Voice QA scores, scorecards and workflows schedule the coaching.',
+        ],
+        items: [
+          { term: 'Your checklist', desc: 'Write the rules per department, up to 50, grouped into categories such as the opening, discovery and compliance, scored equally or with your own weights. A rule the call never gave a chance to apply is left out of the total.' },
+          { term: 'Automatic agent scoring', desc: 'Turn on automatic scoring per department and every call that arrives from your phone system, the Android recording app, an upload or the API is scored without anyone opening it.' },
+          { term: 'Evidence for each mark', desc: 'Each rule gets a score, the reasoning, three to five quotes from the call and one suggestion, so a coaching talk starts from what was said.' },
+          { term: 'Coaching on autopilot', desc: 'The agent’s scorecard can be emailed to them as soon as the call is scored, and a ready workflow gives the QA lead a task to review any call under 60, or one that fails the rule you pick.' },
+          { term: 'Where to coach', desc: 'Dashboards by department, agent and rule show which rules the team keeps failing and who is furthest behind, so training goes where it is needed.' },
+        ],
+        links: [
+          { path: '/voice-qa/', label: 'Voice QA: AI call scoring' },
+          { path: '/automations/', label: 'Workflow automation' },
+          { path: '/blog/coach-call-center-agents-with-voice-qa/', label: 'How to coach call center agents with Voice QA' },
+        ],
+      },
+    ],
+  },
 };
 
 export function extrasFor(page: string, lang: Lang, position: ExtraPosition): ExtraSection[] {
