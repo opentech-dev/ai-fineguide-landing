@@ -550,12 +550,12 @@ export const en = {
     // call summaries, warm or outbound transfer, routing to teams, click-to-call,
     // voice cloning) is enforced in scripts/verify-claims.mjs.
     meta: {
-      title: 'AI Phone Answering and AI Receptionist | Fineguide',
+      title: 'AI Phone Answering on Your Own Numbers | Fineguide',
       description:
         'AI telephony on your own numbers: an AI phone agent answers calls over SIP, knows callers from the CRM, transfers to your team and calls whole lists.',
     },
     hero: {
-      title: 'The AI receptionist that',
+      title: 'The assistant that',
       titleAccent: ' answers your phone.',
       subtitle:
         'The assistants you already run on chat, on your own phone numbers. They recognise who is calling, put a person on the line when asked, and call whole lists when you need them to.',
@@ -571,6 +571,7 @@ export const en = {
       heading: 'Your numbers, answered by the assistant you choose.',
       body:
         'Nothing moves to a number we rent you. Connect the phone system you already have, decide which assistant owns each number, and decide what happens when the office is closed.',
+      linkLabel: 'See the AI receptionist for small business',
       items: [
         {
           name: 'Your own numbers',

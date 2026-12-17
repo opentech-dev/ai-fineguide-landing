@@ -164,9 +164,9 @@ const solution: Solution = {
             desc: 'Contacts, companies, deals and tasks behind every caller.',
           },
           {
-            path: '/messages',
-            label: 'Messages & Inbox',
-            desc: 'Chat and email in one team inbox, with routing and handover to a person.',
+            path: '/ai-receptionist',
+            label: 'AI receptionist',
+            desc: 'For a small business that needs its phone answered: callers greeted, questions answered, callbacks saved.',
           },
           {
             path: '/cloud-contact-center',
@@ -339,9 +339,9 @@ const solution: Solution = {
             desc: 'Contacte, companii, oportunități și sarcini în spatele fiecărui apelant.',
           },
           {
-            path: '/messages',
-            label: 'Mesaje și Inbox',
-            desc: 'Chat și email într-un inbox comun al echipei, cu rutare și predare către un coleg.',
+            path: '/ai-receptionist',
+            label: 'Recepționist AI',
+            desc: 'Pentru o firmă mică ce are nevoie să i se răspundă la telefon: apelanți salutați, întrebări lămurite, cereri de apel înapoi salvate.',
           },
           {
             path: '/cloud-contact-center',
@@ -514,9 +514,9 @@ const solution: Solution = {
             desc: 'Контакты, компании, сделки и задачи за каждым звонящим.',
           },
           {
-            path: '/messages',
-            label: 'Сообщения и входящие',
-            desc: 'Чаты и почта в общем ящике команды, с маршрутизацией и передачей сотруднику.',
+            path: '/ai-receptionist',
+            label: 'ИИ-администратор',
+            desc: 'Для малого бизнеса, которому нужно отвечать на звонки: приветствие, ответы на вопросы, заявки на перезвон.',
           },
           {
             path: '/cloud-contact-center',

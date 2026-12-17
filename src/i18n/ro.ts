@@ -807,6 +807,7 @@ export const ro: Translations = {
       heading: 'La numerele dumneavoastră răspunde asistentul pe care îl alegeți.',
       body:
         'Nu trebuie să treceți pe un număr închiriat de la noi. Conectați sistemul telefonic pe care îl aveți, alegeți ce asistent răspunde la fiecare număr și ce se întâmplă când biroul e închis.',
+      linkLabel: 'Vedeți recepționistul AI pentru firme mici',
       items: [
         {
           name: 'Numerele dumneavoastră',
