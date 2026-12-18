@@ -17,7 +17,7 @@ export const callScoringPage = {
   meta: {
     title: 'Call Scoring for Sales and Service Teams: Score 20 Calls Free | Fineguide',
     description:
-      'Every sales and service call scored against your own rules, the AI agent’s calls too, with a daily list of the calls that need a look. Score 20 of your calls free.',
+      'Every sales and service call scored against your own rules, the AI agent’s calls too, with a daily list of the calls that need a look. Score 20 calls free in your first 14 days, up to 10 minutes each.',
   },
   hero: {
     eyebrow: 'Call scoring for sales and service teams',
@@ -81,7 +81,7 @@ export const callScoringPage = {
     steps: [
       'Create your Fineguide account. It is free and needs no card.',
       'Start from a ready scorecard for sales or service calls, or write your own rules. Change any rule in plain words.',
-      'Add 20 of your calls: upload the recordings, or connect your phone system so new calls come in on their own.',
+      'Add your calls, 20 calls free in your first 14 days, up to 10 minutes each. Upload the recordings, or connect your phone system so new calls come in on their own.',
       'Read each call’s score, its summary and the rules it missed, and see which calls Needs attention picks out.',
       'If it helps, choose a plan for your team. If not, you have paid nothing.',
     ],
@@ -89,7 +89,7 @@ export const callScoringPage = {
   offer: {
     eyebrow: 'The offer',
     heading: 'Score 20 of your calls free.',
-    body: 'Twenty real calls tell you more than any demo. Sign up, add your calls, and read what your team does well and what it misses.',
+    body: 'Twenty real calls tell you more than any demo. You get 20 calls free in your first 14 days, up to 10 minutes each. Sign up, add your calls, and read what your team does well and what it misses.',
     items: [
       { term: 'Your calls', desc: 'Real recordings from your own team, not a sample somebody picked for you.' },
       { term: 'Your rules', desc: 'Start from a ready scorecard or write your own, and change it as often as you like.' },
@@ -123,7 +123,7 @@ export const callScoringPage = {
   },
   closing: {
     heading: 'See your own calls scored.',
-    body: 'Twenty of your calls, scored against your rules. The account is free and needs no card.',
+    body: 'Your calls, scored against your rules: 20 calls free in your first 14 days, up to 10 minutes each. The account is free and needs no card.',
     ctaPrimary: 'Score 20 of your calls free',
     ctaSecondary: 'Score one call now',
   },
@@ -175,7 +175,7 @@ export const callScoreTool = {
     missed: 'missed',
     ctaHeading: 'Now score 20 calls against your own rules.',
     ctaBody:
-      'This call was checked against a general scorecard. With an account, you write the rules your team works to, and your first 20 calls are scored free.',
+      'This call was checked against a general scorecard. With an account, you write the rules your team works to, and you get 20 calls free in your first 14 days, up to 10 minutes each.',
     cta: 'Score 20 of your calls free',
     again: 'Score another call',
   },
@@ -212,7 +212,7 @@ export const callScoreTool = {
       'Upload one recording of a sales or service call.',
       'The call is transcribed and checked against a general scorecard of plain rules for inbound sales and service calls.',
       'You see the score, a summary and each rule with a short comment.',
-      'Want this on every call, against your own rules? Score 20 of your calls free.',
+      'Want this on every call, against your own rules? Score 20 calls free in your first 14 days, up to 10 minutes each.',
     ],
   },
   questions: {
@@ -220,7 +220,7 @@ export const callScoreTool = {
     heading: 'Before you upload.',
     items: [
       { term: 'Which calls work?', desc: 'A recording of a phone call between someone on your team and a customer, as an audio file of up to 25 MB and 10 minutes.' },
-      { term: 'Can I use my own rules?', desc: 'Not here. This tool uses one general scorecard. With an account, you write your own rules, and your first 20 calls are scored free.' },
+      { term: 'Can I use my own rules?', desc: 'Not here. This tool uses one general scorecard. With an account, you write your own rules, and you get 20 calls free in your first 14 days, up to 10 minutes each.' },
       { term: 'Is there a limit?', desc: 'Yes, a daily one, so the tool stays free for everybody. If you reach it, the page tells you when to try again.' },
     ],
   },
