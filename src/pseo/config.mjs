@@ -229,6 +229,13 @@ export const recordId = (r) => recordPath(r) ?? `${r?.set ?? '?'}:${r?.slug ?? '
 export const ENGLISH_ONLY_HUBS = ['/integrations/', '/alternatives/', '/vs/', '/templates/', '/industries/', '/guides/', '/changelog/', '/changes/', '/docs/'];
 
 /**
+ * Hand-written pages not translated yet: the call-scoring offer and the free call score tool. English only (no /ro/ or
+ * /ru/ twin and no made-language copy, so the first-visit language redirect leaves them alone), listed in /sitemap.xml
+ * with no alternates. A page leaves this list the day its Romanian and Russian copies are written.
+ */
+export const ENGLISH_ONLY_PAGES = ['/call-scoring/', '/tools/call-score/'];
+
+/**
  * Whether an address is one of the English-only pages: the set hubs, everything under /integrations/, /alternatives/,
  * /vs/, /templates/, /guides/, /changelog/ and /changes/ ("What changed"), and the industry pages two levels deep (/industries/<industry>/<solution>/). The
  * older industry pages one level deep (/industries/clinics/) are in every language and stay as they are.
@@ -236,7 +243,7 @@ export const ENGLISH_ONLY_HUBS = ['/integrations/', '/alternatives/', '/vs/', '/
  */
 export function isEnglishOnly(path) {
   const p = path.endsWith('/') ? path : `${path}/`;
-  if (ENGLISH_ONLY_HUBS.includes(p)) return true;
+  if (ENGLISH_ONLY_HUBS.includes(p) || ENGLISH_ONLY_PAGES.includes(p)) return true;
   if (p.startsWith('/voice-ai-index/')) return true; // the Voice AI index (src/pseo/voice-index/)
   if (p.startsWith('/mcp/tools/')) return true; // the MCP tools pages (src/pseo/mcp-tools/)
   if (/^\/(integrations|alternatives|vs|templates|guides|changelog|changes)\//.test(p)) return true;
@@ -250,7 +257,7 @@ export function isEnglishOnly(path) {
  */
 export function isPseoAddress(path) {
   const p = splitLang(path.endsWith('/') ? path : `${path}/`).path;
-  return isEnglishOnly(p) && !['/changelog/', '/changes/', '/docs/'].includes(p) && !/^\/(changelog|changes|docs)\//.test(p) && !p.startsWith('/voice-ai-index/');
+  return isEnglishOnly(p) && !['/changelog/', '/changes/', '/docs/', ...ENGLISH_ONLY_PAGES].includes(p) && !/^\/(changelog|changes|docs)\//.test(p) && !p.startsWith('/voice-ai-index/');
 }
 
 /**

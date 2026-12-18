@@ -1,0 +1,233 @@
+/**
+ * Copy for the call-scoring offer (/call-scoring/) and the free call score tool (/tools/call-score/).
+ *
+ * English only for now (src/pseo/config.mjs, ENGLISH_ONLY_PAGES): there is no Romanian or Russian copy yet and no
+ * made-language copy, so the text lives here rather than in src/i18n/en.ts, whose sections every language must have.
+ *
+ * What the pages say the product does is what the Voice QA page already says (src/i18n/en.ts, voiceQaPage) or what
+ * the app does today (Needs attention). The example call in the hero is marked as an example on the page.
+ */
+
+/** The sign-up that starts the call-scoring trial (the app reads `start`). */
+export const CALL_SCORING_SIGNUP = 'https://app.fineguide.ai/register?start=call-scoring';
+export const CALL_SCORING_PATH = '/call-scoring/';
+export const CALL_SCORE_TOOL_PATH = '/tools/call-score/';
+
+export const callScoringPage = {
+  meta: {
+    title: 'Call Scoring for Sales and Service Teams: Score 20 Calls Free | Fineguide',
+    description:
+      'Every sales and service call scored against your own rules, the AI agent’s calls too, with a daily list of the calls that need a look. Score 20 of your calls free.',
+  },
+  hero: {
+    eyebrow: 'Call scoring for sales and service teams',
+    title: 'Every call scored against',
+    titleAccent: ' your own rules.',
+    subtitle:
+      'For teams of 10 to 200 people who sell or help customers on the phone. Fineguide transcribes every call, scores it against the rules you write, and shows you each day which calls need a look.',
+    ctaPrimary: 'Score 20 of your calls free',
+    ctaSecondary: 'Score one call now',
+  },
+  example: {
+    label: 'Example',
+    title: 'Inbound sales call',
+    meta: '6 min 40 s · scored against 5 rules',
+    score: 72,
+    rules: [
+      { name: 'Greeted the caller and said who they are', passed: true, comment: 'Gave the company name and their own in the first line.' },
+      { name: 'Asked what the caller needs before naming a price', passed: true, comment: 'Asked about timing and budget first.' },
+      { name: 'Explained the price clearly', passed: true, comment: 'Said what is included and what costs extra.' },
+      { name: 'Confirmed how to reach the caller', passed: false, comment: 'Did not check the email the offer goes to.' },
+      { name: 'Agreed the next step', passed: false, comment: 'The call ended without a time to follow up.' },
+    ],
+    footnote: 'Every mark comes with the lines from the call behind it.',
+  },
+  what: {
+    eyebrow: 'What it does',
+    heading: 'Every call, the same rules, every day.',
+    body:
+      'A manager can listen to a few calls a day. Fineguide scores all of them the same way, so you see what really happens on the phone, not only the calls somebody had time for.',
+    items: [
+      {
+        term: 'Every call',
+        desc: 'Calls come in from your phone system, the Fineguide call recording app for Android, the API or an upload. Each one is transcribed and scored. Nobody has to pick which calls to hear.',
+      },
+      {
+        term: 'Your own rules',
+        desc: 'Write what a good call sounds like, in plain words: how to open, what to ask, how to answer a price question, what to agree before hanging up. Each team has its own rules, up to 50.',
+      },
+      {
+        term: 'The reason for every mark',
+        desc: 'Each rule comes back with a score, the reasoning, direct quotes from the call and one suggestion for the agent. A coaching talk starts from what was said, not from opinion.',
+      },
+      {
+        term: 'The AI’s calls too',
+        desc: 'If an AI voice agent answers some of your calls, its recordings are scored against the same rules as your people. You see where it does well and where it does not, with the same evidence.',
+      },
+      {
+        term: 'What needs attention today',
+        desc: 'Each day, Needs attention lists the calls that meet the conditions you set: a low score, a rule that lost points, an outcome you care about. A manager starts there, not at the top of a call log.',
+      },
+      {
+        term: 'In your language',
+        desc: 'Scores, reasoning and suggestions come back in the language you choose, whatever language the call was in.',
+      },
+    ],
+  },
+  trial: {
+    eyebrow: 'How the trial works',
+    heading: 'Your calls, your rules, before you decide anything.',
+    body: 'The trial runs on real calls from your own team, so what you see is your team, not a demo.',
+    steps: [
+      'Create your Fineguide account. It is free and needs no card.',
+      'Start from a ready scorecard for sales or service calls, or write your own rules. Change any rule in plain words.',
+      'Add 20 of your calls: upload the recordings, or connect your phone system so new calls come in on their own.',
+      'Read each call’s score, its summary and the rules it missed, and see which calls Needs attention picks out.',
+      'If it helps, choose a plan for your team. If not, you have paid nothing.',
+    ],
+  },
+  offer: {
+    eyebrow: 'The offer',
+    heading: 'Score 20 of your calls free.',
+    body: 'Twenty real calls tell you more than any demo. Sign up, add your calls, and read what your team does well and what it misses.',
+    items: [
+      { term: 'Your calls', desc: 'Real recordings from your own team, not a sample somebody picked for you.' },
+      { term: 'Your rules', desc: 'Start from a ready scorecard or write your own, and change it as often as you like.' },
+      { term: 'No card', desc: 'The account is free and needs no card. You choose a plan only if you want to go on.' },
+    ],
+    cta: 'Score 20 of your calls free',
+    toolLink: 'Or score one call now, without an account',
+  },
+  travel: {
+    eyebrow: 'For travel sales teams',
+    heading: 'Get ready for the January and February peak.',
+    body:
+      'For many travel agencies, January and February bring the busiest booking weeks of the year. New seasonal agents start, the phones ring all day, and nobody has time to listen back. Set up call scoring now, while it is quieter, and every call in the peak is checked against your rules.',
+    items: [
+      { term: 'Before the quote', desc: 'Asked for the dates, how many people are travelling and the budget before naming a price.' },
+      { term: 'Extras', desc: 'Offered travel insurance and transfers where they fit the trip.' },
+      { term: 'Documents', desc: 'Checked that the names match the passports and said which documents the customer needs.' },
+      { term: 'The next step', desc: 'Agreed when the offer will be sent and when to call back.' },
+      { term: 'New agents', desc: 'Read the first calls of each new agent the same day, and coach them on the rule they missed.' },
+    ],
+    note: 'These are examples of rules travel teams write. Yours are your own.',
+    link: 'How travel businesses use Fineguide',
+    linkHref: '/industries/hotels-travel/',
+  },
+  tool: {
+    eyebrow: 'Free tool',
+    heading: 'Not ready to sign up? Score one call now.',
+    body:
+      'Upload one recording and get its score, a short summary and how it did on a general scorecard for sales and service calls. No account needed.',
+    cta: 'Score one call free',
+  },
+  closing: {
+    heading: 'See your own calls scored.',
+    body: 'Twenty of your calls, scored against your rules. The account is free and needs no card.',
+    ctaPrimary: 'Score 20 of your calls free',
+    ctaSecondary: 'Score one call now',
+  },
+} as const;
+
+export const callScoreTool = {
+  meta: {
+    title: 'Free Call Score: Upload a Call Recording, Get Its Score | Fineguide',
+    description:
+      'Upload one sales or service call and get a score out of 100, a short summary and a rule by rule check against a general scorecard. Free, no account needed.',
+  },
+  hero: {
+    eyebrow: 'Free call score',
+    title: 'Upload a call.',
+    titleAccent: ' See how it scored.',
+    subtitle:
+      'Fineguide transcribes the recording and checks it against a general scorecard for inbound sales and service calls. You get a score out of 100, a short summary and each rule with a comment. No account needed.',
+    more: 'Want this on every call, against your own rules?',
+    moreLink: 'See call scoring',
+  },
+  form: {
+    fileLabel: 'Call recording',
+    fileChoose: 'Choose an audio file',
+    fileDrop: 'or drop it here',
+    fileHint: 'MP3, WAV, M4A or another audio file. Up to 25 MB and 10 minutes.',
+    fileChange: 'Choose another file',
+    emailLabel: 'Your email',
+    emailHint: 'So we can stop misuse and send you one follow-up email.',
+    consent: 'I agree to the',
+    consentLink: 'privacy policy',
+    consentRest: 'and to one follow-up email about this result.',
+    honeypot: 'Website',
+    submit: 'Score my call',
+    rights: 'Only upload a call you are allowed to share.',
+  },
+  progress: {
+    heading: 'Scoring your call',
+    upload: 'Uploading',
+    scoring: 'Listening and scoring',
+    result: 'Your result',
+    note: 'A long call can take a few minutes. Keep this page open.',
+  },
+  result: {
+    heading: 'Your call scored',
+    outOf: 'out of 100',
+    summary: 'Summary',
+    rules: 'Rule by rule',
+    met: 'met',
+    missed: 'missed',
+    ctaHeading: 'Now score 20 calls against your own rules.',
+    ctaBody:
+      'This call was checked against a general scorecard. With an account, you write the rules your team works to, and your first 20 calls are scored free.',
+    cta: 'Score 20 of your calls free',
+    again: 'Score another call',
+  },
+  errors: {
+    noFile: 'Choose a recording first.',
+    empty: 'That file is empty. Choose another recording.',
+    tooBig: 'That file is larger than 25 MB. Save the call as MP3 or cut it, then try again.',
+    notAudio: 'That does not look like an audio file. Choose an MP3, WAV, M4A or another audio file.',
+    tooLong: 'That call is longer than 10 minutes. Choose a shorter call.',
+    email: 'Enter your email.',
+    consent: 'Tick the box to agree to the privacy policy and one follow-up email.',
+    bad: 'Something in the form is not right. Check the file and your email, then try again.',
+    limited: 'You have scored as many calls as the free tool allows for now.',
+    tryAgain: 'Try again',
+    network: 'We could not reach the scorer. Check your connection and try again.',
+    server: 'The scorer is not answering right now. Try again in a few minutes.',
+    failed: 'We could not score this call. Try another recording.',
+    lost: 'We could not find this result any more. Score the call again.',
+    slow: 'This is taking longer than it should. Try again later, or with a shorter call.',
+  },
+  what: {
+    eyebrow: 'What you get',
+    heading: 'A score, a summary and the reasons.',
+    items: [
+      { term: 'A score out of 100', desc: 'How the call did on a general scorecard for inbound sales and service calls.' },
+      { term: 'A short summary', desc: 'What the call was about and how it went, in a few sentences.' },
+      { term: 'Rule by rule', desc: 'Each rule of the scorecard, met or missed, with a short comment on why.' },
+    ],
+  },
+  how: {
+    eyebrow: 'How it works',
+    heading: 'Four steps, one call.',
+    steps: [
+      'Upload one recording of a sales or service call.',
+      'The call is transcribed and checked against a general scorecard of plain rules for inbound sales and service calls.',
+      'You see the score, a summary and each rule with a short comment.',
+      'Want this on every call, against your own rules? Score 20 of your calls free.',
+    ],
+  },
+  questions: {
+    eyebrow: 'Questions',
+    heading: 'Before you upload.',
+    items: [
+      { term: 'Which calls work?', desc: 'A recording of a phone call between someone on your team and a customer, as an audio file of up to 25 MB and 10 minutes.' },
+      { term: 'Can I use my own rules?', desc: 'Not here. This tool uses one general scorecard. With an account, you write your own rules, and your first 20 calls are scored free.' },
+      { term: 'Is there a limit?', desc: 'Yes, a daily one, so the tool stays free for everybody. If you reach it, the page tells you when to try again.' },
+    ],
+  },
+  closing: {
+    heading: 'Every call, against your own rules.',
+    body: 'One call shows how scoring works. Twenty of your own calls show what your team does on the phone.',
+    ctaPrimary: 'Score 20 of your calls free',
+    ctaSecondary: 'How call scoring works',
+  },
+} as const;

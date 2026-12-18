@@ -5,7 +5,7 @@
 // date is worse than none, and IndexNow tells Bing and Yandex when something changes.
 import type { APIRoute } from 'astro';
 import { publishedMadeLanguages } from '../i18n/published.mjs';
-import { isEnglishOnly } from '../pseo/config.mjs';
+import { ENGLISH_ONLY_PAGES, isEnglishOnly } from '../pseo/config.mjs';
 
 const SITE = 'https://fineguide.ai';
 const files = Object.keys(import.meta.glob('./**/*.astro'));
@@ -17,6 +17,8 @@ const toPath = (file: string): string => {
 // pages (the programmatic sets' hubs, /changelog/) are in their own sitemaps (/sitemaps/<set>.xml), with no copies.
 const pages = files.filter((f) => !f.startsWith('./blog/') && !f.includes('[') && f !== './404.astro').map(toPath).filter((p) => !isEnglishOnly(p));
 const has = new Set(pages);
+// The hand-written pages not translated yet (src/pseo/config.mjs): here, in English alone, with no made-language copies.
+const englishOnlyPages = files.map(toPath).filter((p) => ENGLISH_ONLY_PAGES.includes(p));
 
 // The languages made from every English page after the build (src/integrations/translate-pages.mjs).
 const made = publishedMadeLanguages();
@@ -30,7 +32,7 @@ const alt = (en: string, ro: string, ru: string) =>
 
 export const GET: APIRoute = () => {
   const english = pages.filter((p) => !/^\/(ro|ru)\//.test(p));
-  const all = [...pages, ...made.flatMap((l) => english.map((p) => `/${l.path}${p}`))];
+  const all = [...pages, ...englishOnlyPages, ...made.flatMap((l) => english.map((p) => `/${l.path}${p}`))];
   const urls = all.sort().map((p) => {
     const en = p.replace(new RegExp(`^/(ro|ru${made.map((l) => `|${l.path}`).join('')})(?=/)`), '');
     const ro = `/ro${en}`;

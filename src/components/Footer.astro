@@ -62,6 +62,13 @@ const legal = {
   ro: { rights: '#drepturile-tale', dataProtection: 'Protecția datelor', cookies: 'Setări cookie' },
   ru: { rights: '#your-rights', dataProtection: 'Защита данных', cookies: 'Настройки cookie' },
 }[lang];
+// The call-scoring offer and the free call score tool: English only for now (src/pseo/config.mjs, ENGLISH_ONLY_PAGES),
+// linked from every language's footer to the English page and left off the made-language copies, as above.
+const callScoringLinks = {
+  en: [['/call-scoring/', 'Call scoring'], ['/tools/call-score/', 'Free call score']],
+  ro: [['/call-scoring/', 'Scorarea apelurilor (EN)'], ['/tools/call-score/', 'Scor gratuit pentru un apel (EN)']],
+  ru: [['/call-scoring/', 'Оценка звонков (EN)'], ['/tools/call-score/', 'Бесплатная оценка звонка (EN)']],
+}[lang];
 // The company behind Fineguide, said the same way on every product (owner, 2026-12-07); the name stays untranslated.
 const productOf = {
   en: 'A product of EightCell Labs, Inc.',
@@ -111,6 +118,9 @@ const localContact = lang === 'ro' || lang === 'ru' ? MOLDOVA_CONTACT_TEXT[lang]
           <div class="flex flex-col gap-2">
             {solutions.items.map(([href, label]) => (
               <a href={getLocalizedPath(href, lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{label}</a>
+            ))}
+            {callScoringLinks.map(([href, label]) => (
+              <a href={href} hreflang="en" data-english-only class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{label}</a>
             ))}
           </div>
         </div>
