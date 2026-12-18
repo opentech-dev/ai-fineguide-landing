@@ -32,4 +32,4 @@ export async function englishPages(dist) {
 }
 
 /** The legal pages: a made language says on them that the English text is the one that counts. */
-export const LEGAL_PAGES = new Set(['/privacy-policy/', '/terms-of-service/', '/data-deletion/']);
+export const LEGAL_PAGES = new Set(['/privacy-policy/', '/terms-of-service/', '/data-deletion/', '/delete-account/']);
