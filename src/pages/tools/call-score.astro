@@ -30,7 +30,8 @@ const jsonLd = [
   },
   webPageLd({ url, name: c.meta.title, description: c.meta.description, lang: 'en', about: { '@id': `${url}#tool` }, dates: pageDates(CALL_SCORE_TOOL_PATH, []) }),
 ];
-const accept = 'audio/*,.mp3,.wav,.m4a,.mp4,.aac,.ogg,.oga,.opus,.webm,.flac,.amr,.wma,.3gp,.caf,.aiff';
+// MP3 and WAV only: the scorer counts their real length from the audio (src/lib/call-score.mjs).
+const accept = '.mp3,.wav,audio/mpeg,audio/wav,audio/x-wav';
 const button = 'inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold rounded-lg transition-all';
 ---
 
@@ -316,6 +317,7 @@ const button = 'inline-flex items-center justify-center px-7 py-3.5 text-base fo
     sizeText,
   } from '../../lib/call-score.mjs';
   import { callScoreTool } from '../../data/call-scoring';
+  import { apiBotCheckHeaders, isBotCheckRefusal } from '../../lib/bot-check';
 
   type Status = NonNullable<ReturnType<typeof readStatus>>;
   type Done = Extract<Status, { status: 'done' }>;
@@ -493,12 +495,13 @@ const button = 'inline-flex items-center justify-center px-7 py-3.5 text-base fo
   }
 
   /** The upload, with its progress; status 0 when nothing answered. */
-  function upload(body: FormData): Promise<{ status: number; body: unknown; retryAfter: string | null }> {
+  function upload(body: FormData, headers: Record<string, string>): Promise<{ status: number; body: unknown; retryAfter: string | null }> {
     return new Promise((resolve) => {
       const xhr = new XMLHttpRequest();
       xhr.open('POST', `${API}/public/call-score`);
       xhr.timeout = 10 * 60_000;
       xhr.setRequestHeader('Accept', 'application/json');
+      for (const [name, value] of Object.entries(headers)) xhr.setRequestHeader(name, value);
       xhr.upload.onprogress = (e) => e.lengthComputable && uploadShown(e.loaded / e.total);
       xhr.onload = () => {
         let parsed: unknown = null;
@@ -527,6 +530,16 @@ const button = 'inline-flex items-center justify-center px-7 py-3.5 text-base fo
       (problem === 'email' ? email : problem === 'consent' ? consent : fileInput).focus();
       return;
     }
+    // The robot check (Cloudflare Turnstile): nothing to see for most people; a box at the bottom of the page for one
+    // Cloudflare is unsure about. Nothing while the API has the check off.
+    let check: Record<string, string>;
+    try {
+      check = await apiBotCheckHeaders('call-score', API);
+    } catch (err) {
+      submit.disabled = false;
+      showError(isBotCheckRefusal(err) ? E.botCheck : E.network);
+      return;
+    }
     const body = new FormData();
     body.append('file', file!, file!.name);
     body.append('email', email.value.trim());
@@ -544,7 +557,7 @@ const button = 'inline-flex items-center justify-center px-7 py-3.5 text-base fo
     // The form is taller than the progress, so on a phone the progress would sit above the screen.
     $('call-score').scrollIntoView({ block: 'start', behavior: 'smooth' });
 
-    const answer = await upload(body);
+    const answer = await upload(body, check);
     const id = answer.status === 202 || answer.status === 200 || answer.status === 201 ? acceptedId(answer.body) : null;
     if (id) {
       const startedAt = Date.now();

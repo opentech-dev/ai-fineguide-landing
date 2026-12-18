@@ -1,15 +1,17 @@
 /**
- * Cloudflare Turnstile on the website's contact form (chat-api lib/bot-check.ts checks the token, on the tickets
- * route the form posts to). "Managed" and rendered `interaction-only`: a visitor sees nothing, and only one Cloudflare
- * suspects is a bot gets the challenge, in a small box at the bottom of the page. chat-api says whether the check is
- * on (`GET /api/chat/bot-check` → its site key, null while off), so the page never sends a token nobody reads.
+ * Cloudflare Turnstile on the website's forms: the contact form (chat-api lib/bot-check.ts checks the token, on the
+ * tickets route the form posts to) and the free call scorer (the backoffice API's src/common/bot-check.ts, action
+ * `call-score`). "Managed" and rendered `interaction-only`: a visitor sees nothing, and only one Cloudflare suspects
+ * is a bot gets the challenge, in a small box at the bottom of the page. The service that checks the token says
+ * whether its check is on (chat-api `GET /api/chat/bot-check`, the API `GET /api/core/auth/bot-check` → its site key,
+ * null while off), so the page never sends a token nobody reads.
  */
 
 /** The header the token rides in — chat-api's BOT_CHECK_HEADER. */
 export const BOT_CHECK_HEADER = 'x-turnstile-token';
 
 /** What a token is made for; chat-api refuses one made for another form. */
-export type BotCheckAction = 'contact';
+export type BotCheckAction = 'contact' | 'call-score';
 
 interface Turnstile {
   render(el: HTMLElement, opts: Record<string, unknown>): string | undefined;
@@ -20,15 +22,21 @@ const SCRIPT = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=exp
 /** How long a person may take over a challenge they were shown. */
 const CHALLENGE_MS = 3 * 60_000;
 
-let siteKey: Promise<string | null> | null = null;
+/** Each checking service's site key, by the address that answers it. */
+const siteKeys = new Map<string, Promise<string | null>>();
 let script: Promise<Turnstile> | null = null;
 
-function askSiteKey(chatApi: string): Promise<string | null> {
-  return fetch(`${chatApi}/bot-check`)
-    .then((r) => (r.ok ? (r.json() as Promise<{ data?: { siteKey?: string | null } }>) : Promise.reject(new Error(String(r.status)))))
-    .then((d) => d.data?.siteKey ?? null)
+/** chat-api answers `{data: {siteKey}}`, the API `{siteKey}`. */
+function askSiteKey(url: string): Promise<string | null> {
+  return fetch(url)
+    .then((r) =>
+      r.ok
+        ? (r.json() as Promise<{ siteKey?: string | null; data?: { siteKey?: string | null } }>)
+        : Promise.reject(new Error(String(r.status))),
+    )
+    .then((d) => d.siteKey ?? d.data?.siteKey ?? null)
     .catch(() => {
-      siteKey = null; // asked again next time
+      siteKeys.delete(url); // asked again next time
       return null;
     });
 }
@@ -68,9 +76,14 @@ export function onBotChallenge(cb: (showing: boolean) => void): () => void {
 }
 const challenge = (showing: boolean): void => { for (const w of watchers) w(showing); };
 
-/** A fresh token for [action], or null while the check is off. */
-export async function botCheckToken(action: BotCheckAction, chatApi: string): Promise<string | null> {
-  const key = await (siteKey ??= askSiteKey(chatApi));
+/** A fresh token for [action], or null while the check is off. [siteKeyUrl] is the checking service's site key address. */
+async function tokenFrom(action: BotCheckAction, siteKeyUrl: string): Promise<string | null> {
+  let asked = siteKeys.get(siteKeyUrl);
+  if (!asked) {
+    asked = askSiteKey(siteKeyUrl);
+    siteKeys.set(siteKeyUrl, asked);
+  }
+  const key = await asked;
   if (!key) return null;
   const turnstile = await (script ??= loadScript()).catch(() => { throw failed(); });
   const box = document.createElement('div');
@@ -103,8 +116,19 @@ export async function botCheckToken(action: BotCheckAction, chatApi: string): Pr
   });
 }
 
+/** A fresh token for [action] checked by chat-api, or null while its check is off. */
+export function botCheckToken(action: BotCheckAction, chatApi: string): Promise<string | null> {
+  return tokenFrom(action, `${chatApi}/bot-check`);
+}
+
 /** The header to send with the form's request: the token, or nothing while the check is off. */
 export async function botCheckHeaders(action: BotCheckAction, chatApi: string): Promise<Record<string, string>> {
   const token = await botCheckToken(action, chatApi);
+  return token ? { [BOT_CHECK_HEADER]: token } : {};
+}
+
+/** The same header for a form the backoffice API checks; [api] is its base (`/api/core`). */
+export async function apiBotCheckHeaders(action: BotCheckAction, api: string): Promise<Record<string, string>> {
+  const token = await tokenFrom(action, `${api}/auth/bot-check`);
   return token ? { [BOT_CHECK_HEADER]: token } : {};
 }

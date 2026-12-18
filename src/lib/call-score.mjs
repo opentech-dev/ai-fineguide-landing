@@ -15,8 +15,12 @@ export const MAX_SECONDS = 10 * 60;
 /** Where the result's sign-up button goes when the API names nothing we trust. */
 export const SIGNUP_FALLBACK = 'https://app.fineguide.ai/register?start=call-scoring';
 
-/** Audio by extension, for the browsers and systems that give a recording no type or a generic one. */
-const AUDIO_EXT = /\.(mp3|wav|m4a|mp4|aac|ogg|oga|opus|webm|flac|amr|wma|3gp|3gpp|caf|aif|aiff|mpga|mpeg)$/i;
+/**
+ * The recordings the scorer takes: MP3 and WAV, the two whose real length it can count from the audio (a header can
+ * understate it). By type, or by extension for the browsers and systems that give a recording no type or a generic one.
+ */
+const AUDIO_TYPE = /^audio\/(mpeg|mp3|mpeg3|x-mpeg|x-mp3|wav|x-wav|wave|vnd\.wave)$/;
+const AUDIO_EXT = /\.(mp3|wav)$/i;
 
 /**
  * What is wrong with the chosen file, as the key of the page's error text; null when it may be sent.
@@ -30,8 +34,7 @@ export function fileProblem(file, seconds = null) {
   if (file.size === 0) return 'empty';
   if (file.size > MAX_BYTES) return 'tooBig';
   const type = (file.type ?? '').toLowerCase();
-  const audioType = type.startsWith('audio/') || type === 'video/mp4' || type === 'video/webm' || type === 'video/3gpp';
-  if (!audioType && !AUDIO_EXT.test(file.name ?? '')) return 'notAudio';
+  if (!AUDIO_TYPE.test(type) && !AUDIO_EXT.test(file.name ?? '')) return 'notAudio';
   if (typeof seconds === 'number' && Number.isFinite(seconds) && seconds > MAX_SECONDS) return 'tooLong';
   return null;
 }
@@ -153,8 +156,11 @@ export function refusal(status, body, retryAfter = null, now = Date.now()) {
  */
 export const pollDelay = (elapsedMs) => (elapsedMs < 60_000 ? 2_500 : 5_000);
 
-/** After this long without a result the page stops asking and says so. */
-export const GIVE_UP_MS = 20 * 60_000;
+/**
+ * After this long without a result the page stops asking and says so: a minute past the scorer's own 30 minutes, after
+ * which it fails the call itself and gives the visitor's try back, so a slow call that does finish is still shown.
+ */
+export const GIVE_UP_MS = 31 * 60_000;
 
 /**
  * "1:05" for 65 seconds.
