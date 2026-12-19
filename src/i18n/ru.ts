@@ -1622,7 +1622,7 @@ export const ru: Translations = {
       items: [
         { title: 'ИИ-ассистенты', body: 'Отвечают клиентам на сайте, в WhatsApp, Telegram, Instagram, Messenger и Slack.', href: '/ai-assistants', image: '/images/photos/channels-phone.jpg' },
         { title: 'CRM', body: 'Разговоры, лиды и задачи в единой общей карточке клиента.', href: '/crm', image: '/images/photos/account-review.jpg' },
-        { title: 'Voice QA', body: 'Каждый звонок расшифровывается и оценивается по критериям, которые задаёт каждый отдел.', href: '/voice-qa', image: '/images/photos/call-review.jpg' },
+        { title: 'Voice QA', body: 'Каждый звонок расшифровывается и оценивается по критериям, которые задаёт каждый отдел.', href: '/call-scoring', image: '/images/photos/call-review.jpg' },
         { title: 'ИИ-телефония', body: 'ИИ-агенты, которые ведут живые входящие и исходящие телефонные звонки.', href: '/voice-ai', image: '/images/photos/agent-call.jpg' },
       ],
       linkLabel: 'Посмотреть платформу',

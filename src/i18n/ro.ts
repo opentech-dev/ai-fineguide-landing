@@ -1612,7 +1612,7 @@ export const ro: Translations = {
       items: [
         { title: 'Asistenți AI', body: 'Răspund clienților pe web, WhatsApp, Telegram, Instagram, Messenger și Slack.', href: '/ai-assistants', image: '/images/photos/channels-phone.jpg' },
         { title: 'CRM', body: 'Conversațiile, lead-urile și sarcinile pe aceeași fișă de client.', href: '/crm', image: '/images/photos/account-review.jpg' },
-        { title: 'Voice QA', body: 'Fiecare apel transcris și evaluat după criteriile stabilite de fiecare departament.', href: '/voice-qa', image: '/images/photos/call-review.jpg' },
+        { title: 'Voice QA', body: 'Fiecare apel transcris și evaluat după criteriile stabilite de fiecare departament.', href: '/call-scoring', image: '/images/photos/call-review.jpg' },
         { title: 'Telefonie AI', body: 'Agenți AI în apeluri live, primite și inițiate.', href: '/voice-ai', image: '/images/photos/agent-call.jpg' },
       ],
       linkLabel: 'Descoperiți platforma',

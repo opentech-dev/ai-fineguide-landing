@@ -8,6 +8,20 @@
  * the app does today (Needs attention). The example call in the hero is marked as an example on the page.
  */
 
+/**
+ * Whether the free call scorer (/tools/call-score/) answers. Until it is switched on, the call-scoring page and the
+ * footer leave out every link to it; the page itself stays reachable at its address. Set to true when it is on.
+ */
+export const CALL_SCORE_TOOL_LIVE = false;
+
+/** The product's page in each hand-written language: English here, Romanian and Russian the Voice QA copy moved to
+ *  /ro/call-scoring/ and /ru/call-scoring/ (apache/fineguide.conf sends /voice-qa/ in every language here). */
+export const CALL_SCORING_ALTERNATES: Array<[string, string]> = [
+  ['en', '/call-scoring/'],
+  ['ro', '/ro/call-scoring/'],
+  ['ru', '/ru/call-scoring/'],
+];
+
 /** The sign-up that starts the call-scoring trial (the app reads `start`). */
 export const CALL_SCORING_SIGNUP = 'https://app.fineguide.ai/register?start=call-scoring';
 export const CALL_SCORING_PATH = '/call-scoring/';
@@ -15,9 +29,9 @@ export const CALL_SCORE_TOOL_PATH = '/tools/call-score/';
 
 export const callScoringPage = {
   meta: {
-    title: 'Call Scoring for Sales and Service Teams: Score 20 Calls Free | Fineguide',
+    title: 'AI Call Scoring Software: Score 20 Calls Free | Fineguide',
     description:
-      'Every sales and service call scored against your own rules, the AI agent’s calls too, with a daily list of the calls that need a look. Score 20 calls free in your first 14 days, up to 10 minutes each.',
+      'Every sales and service call scored against your own rules, the AI agent’s calls too, with a daily list of the calls that need a look. 20 calls free.',
   },
   hero: {
     eyebrow: 'Call scoring for sales and service teams',
@@ -114,6 +128,33 @@ export const callScoringPage = {
     link: 'How travel businesses use Fineguide',
     linkHref: '/industries/hotels-travel/',
   },
+  // Carried from the Voice QA page when it was merged into this one (src/i18n/en.ts, voiceQaPage: sources and
+  // reporting). Phone systems named are the ones Voice QA imports from today; Aircall is left out until it has been
+  // tried against a real account.
+  sources: {
+    eyebrow: 'Getting calls in',
+    heading: 'Upload them, connect your phone system, or post them.',
+    body: 'Nothing is scored until you ask for it, or until you switch on automatic scoring for a team.',
+    items: [
+      { term: 'Upload', desc: 'Drop in one recording or a batch: MP3, WAV, M4A or MP4, up to 50 MB each.' },
+      { term: 'Your phone system', desc: 'Connect Twilio, 3CX, Asterisk, FreePBX or another SIP system that keeps recordings, and new calls arrive on their own.' },
+      { term: 'Mobile phones', desc: 'Teams that call from their own phones record with the Fineguide app for Android, and the calls arrive the same way.' },
+      { term: 'API', desc: 'Post a recording, a link to one, or a transcript you already have, and read back the scores and transcripts.' },
+    ],
+  },
+  managers: {
+    eyebrow: 'What managers see',
+    heading: 'One call is an incident. Ten is a pattern.',
+    body: 'Each score tells an agent how they did. The views above them show where the team is losing customers.',
+    items: [
+      { term: 'By team and agent', desc: 'Average score, how it compares with last month, and who is furthest ahead and furthest behind.' },
+      { term: 'By rule', desc: 'Which rules the team passes and which they keep failing, so training goes where it is needed.' },
+      { term: 'Over time', desc: 'Score, minutes scored and call volume, day by day.' },
+      { term: 'Into your systems', desc: 'Every finished call can be sent to your own webhook, or to AmoCRM or Kommo.' },
+    ],
+  },
+  /** The second button of the hero and the closing while the free scorer is off (CALL_SCORE_TOOL_LIVE). */
+  demo: 'Schedule a demo',
   tool: {
     eyebrow: 'Free tool',
     heading: 'Not ready to sign up? Score one call now.',

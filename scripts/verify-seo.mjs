@@ -88,7 +88,7 @@ for (const file of list) {
   if (alts.en && alts['x-default'] && alts.en !== alts['x-default'])
     bad(route, 'x-default does not match the en alternate');
   // the pair must be reciprocal: this page's own url has to be one of them
-  if (canon.v && alts.en && alts.ro && canon.v !== alts.en && canon.v !== alts.ro)
+  if (canon.v && alts.en && alts.ro && canon.v !== alts.en && canon.v !== alts.ro && canon.v !== alts.ru)
     bad(route, 'canonical is not among its own hreflang alternates');
 
   // --- social card, and the file it points at must actually exist ---

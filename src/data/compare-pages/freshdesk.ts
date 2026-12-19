@@ -170,7 +170,7 @@ export const copy = {
     },
     extraLinks: [
       { href: '/help-desk/', label: 'AI help desk and ticketing' },
-      { href: '/voice-qa/', label: 'Voice QA: every recorded call scored' },
+      { href: '/call-scoring/', label: 'Voice QA: every recorded call scored' },
     ],
   },
 
@@ -256,7 +256,7 @@ export const copy = {
     },
     extraLinks: [
       { href: '/ro/help-desk/', label: 'Helpdesk cu AI și tichete' },
-      { href: '/ro/voice-qa/', label: 'Voice QA: fiecare apel înregistrat, evaluat' },
+      { href: '/ro/call-scoring/', label: 'Voice QA: fiecare apel înregistrat, evaluat' },
     ],
   },
 
@@ -342,7 +342,7 @@ export const copy = {
     },
     extraLinks: [
       { href: '/ru/help-desk/', label: 'Хелпдеск с ИИ и тикетами' },
-      { href: '/ru/voice-qa/', label: 'Voice QA: оценка каждого записанного звонка' },
+      { href: '/ru/call-scoring/', label: 'Voice QA: оценка каждого записанного звонка' },
     ],
   },
 };

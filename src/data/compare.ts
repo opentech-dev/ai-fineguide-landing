@@ -568,7 +568,7 @@ export const FINEGUIDE_SOURCES: Source[] = [
   { id: 'fg-messages', title: 'Fineguide: Messages & Inbox', url: '/messages/' },
   { id: 'fg-voice-ai', title: 'Fineguide: AI Telephony', url: '/voice-ai/' },
   { id: 'fg-campaigns', title: 'Fineguide: Campaigns', url: '/campaigns/' },
-  { id: 'fg-voice-qa', title: 'Fineguide: Voice QA', url: '/voice-qa/' },
+  { id: 'fg-voice-qa', title: 'Fineguide: Voice QA', url: '/call-scoring/' },
   { id: 'fg-crm', title: 'Fineguide: CRM', url: '/crm/' },
   { id: 'fg-enterprise', title: 'Fineguide: Enterprise', url: '/enterprise/' },
   { id: 'fg-privacy', title: 'Fineguide: Privacy Policy', url: '/privacy-policy/' },

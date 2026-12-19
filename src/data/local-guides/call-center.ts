@@ -59,7 +59,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             ],
           },
           {
-            p: 'Problema cu patru programe separate este că nu se văd între ele. Operatorul nu știe că clientul a scris ieri pe WhatsApp, managerul de calitate nu știe ce oportunitate era în joc, iar vânzările nu văd că apelul a ieșit prost. Fineguide le pune pe toate pe aceeași platformă: agenți vocali AI pe numerele dumneavoastră, campanii de apeluri, <a href="/ro/voice-qa/" ${A}>Voice QA</a> pentru evaluarea apelurilor, plus CRM-ul și inboxul de mesaje în care se adună restul conversațiilor cu același client.',
+            p: 'Problema cu patru programe separate este că nu se văd între ele. Operatorul nu știe că clientul a scris ieri pe WhatsApp, managerul de calitate nu știe ce oportunitate era în joc, iar vânzările nu văd că apelul a ieșit prost. Fineguide le pune pe toate pe aceeași platformă: agenți vocali AI pe numerele dumneavoastră, campanii de apeluri, <a href="/ro/call-scoring/" ${A}>Voice QA</a> pentru evaluarea apelurilor, plus CRM-ul și inboxul de mesaje în care se adună restul conversațiilor cu același client.',
           },
           {
             p: 'Partea de telefonie rămâne a dumneavoastră. Numerele și minutele rămân la operatorul dvs. sau în centrala biroului, pe care le conectați printr-un cont SIP standard sau un trunk SIP. Nu mutați numerele și nu schimbați contractul cu operatorul ca să începeți.',
@@ -179,7 +179,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Controlul calității: fiecare apel evaluat, nu un eșantion',
         blocks: [
           {
-            p: 'Într-un call center clasic, un supervizor ascultă câteva apeluri pe săptămână din sutele sau miile care au avut loc. Concluziile ies din noroc. Cu <a href="/ro/voice-qa/" ${A}>Voice QA</a>, fiecare înregistrare trimisă este transcrisă și evaluată de AI după regulile dumneavoastră.',
+            p: 'Într-un call center clasic, un supervizor ascultă câteva apeluri pe săptămână din sutele sau miile care au avut loc. Concluziile ies din noroc. Cu <a href="/ro/call-scoring/" ${A}>Voice QA</a>, fiecare înregistrare trimisă este transcrisă și evaluată de AI după regulile dumneavoastră.',
           },
           {
             h3: 'Regulile sunt ale dumneavoastră, pe departamente',
@@ -451,7 +451,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             ],
           },
           {
-            p: 'Беда четырёх отдельных программ в том, что они не видят друг друга. Оператор не знает, что клиент вчера писал в WhatsApp, специалист по качеству не знает, какая сделка была на кону, а отдел продаж не видит, что разговор прошёл плохо. Fineguide объединяет всё это на одной платформе: голосовые ИИ-агенты на ваших номерах, кампании обзвона, <a href="/ru/voice-qa/" ${A}>Voice QA</a> для оценки звонков, а также CRM и общие входящие, куда стекаются остальные разговоры с тем же клиентом.',
+            p: 'Беда четырёх отдельных программ в том, что они не видят друг друга. Оператор не знает, что клиент вчера писал в WhatsApp, специалист по качеству не знает, какая сделка была на кону, а отдел продаж не видит, что разговор прошёл плохо. Fineguide объединяет всё это на одной платформе: голосовые ИИ-агенты на ваших номерах, кампании обзвона, <a href="/ru/call-scoring/" ${A}>Voice QA</a> для оценки звонков, а также CRM и общие входящие, куда стекаются остальные разговоры с тем же клиентом.',
           },
           {
             p: 'Телефония остаётся вашей. Номера и минуты остаются у вашего оператора связи или в офисной АТС, которую вы подключаете через стандартную SIP-учётную запись или SIP-транк. Чтобы начать, не нужно переносить номера или менять договор с оператором.',
@@ -571,7 +571,7 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
         h2: 'Контроль качества: оценивается каждый звонок, а не выборка',
         blocks: [
           {
-            p: 'В классическом колл-центре супервайзер прослушивает несколько звонков в неделю из сотен или тысяч. Выводы получаются случайными. С <a href="/ru/voice-qa/" ${A}>Voice QA</a> каждая переданная запись расшифровывается и оценивается ИИ по вашим правилам — это и есть речевая аналитика на практике.',
+            p: 'В классическом колл-центре супервайзер прослушивает несколько звонков в неделю из сотен или тысяч. Выводы получаются случайными. С <a href="/ru/call-scoring/" ${A}>Voice QA</a> каждая переданная запись расшифровывается и оценивается ИИ по вашим правилам — это и есть речевая аналитика на практике.',
           },
           {
             h3: 'Правила — ваши, по отделам',

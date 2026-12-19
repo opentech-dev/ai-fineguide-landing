@@ -154,7 +154,7 @@ const solution: Solution = {
             desc: 'Outbound call campaigns of three kinds: outreach, survey and promotion.',
           },
           {
-            path: '/voice-qa',
+            path: '/call-scoring',
             label: 'Voice QA',
             desc: 'Transcription and scoring of recorded calls against per-department rules.',
           },
@@ -334,7 +334,7 @@ const solution: Solution = {
             desc: 'Campanii de apeluri de trei tipuri: prospectare, sondaj și promoție.',
           },
           {
-            path: '/voice-qa',
+            path: '/call-scoring',
             label: 'Voice QA',
             desc: 'Transcrierea și evaluarea apelurilor înregistrate, după regulile fiecărui departament.',
           },
@@ -514,7 +514,7 @@ const solution: Solution = {
             desc: 'Кампании обзвона трёх типов: привлечение, опрос и промо.',
           },
           {
-            path: '/voice-qa',
+            path: '/call-scoring',
             label: 'Voice QA',
             desc: 'Расшифровка и оценка записей звонков по правилам каждого отдела.',
           },

@@ -274,7 +274,7 @@ export const PAGE_EXTRAS: Record<string, Partial<Record<Lang, ExtraSection[]>>> 
         links: [
           { path: '/voice-ai/', label: 'AI phone answering on your own numbers' },
           { path: '/campaigns/', label: 'Outbound calling campaigns' },
-          { path: '/voice-qa/', label: 'Voice QA call scoring' },
+          { path: '/call-scoring/', label: 'Voice QA call scoring' },
           { path: '/call-center/', label: 'Fineguide for call centers' },
         ],
       },
@@ -303,7 +303,7 @@ export const PAGE_EXTRAS: Record<string, Partial<Record<Lang, ExtraSection[]>>> 
           { term: 'Where to coach', desc: 'Dashboards by department, agent and rule show which rules the team keeps failing and who is furthest behind, so training goes where it is needed.' },
         ],
         links: [
-          { path: '/voice-qa/', label: 'Voice QA: AI call scoring' },
+          { path: '/call-scoring/', label: 'Voice QA: AI call scoring' },
           { path: '/automations/', label: 'Workflow automation' },
           { path: '/blog/coach-call-center-agents-with-voice-qa/', label: 'How to coach call center agents with Voice QA' },
         ],

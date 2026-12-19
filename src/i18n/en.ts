@@ -1676,7 +1676,7 @@ export const en = {
       items: [
         { title: 'AI Assistants', body: 'Answer customers on the web, WhatsApp, Telegram, Instagram, Messenger and Slack.', href: '/ai-assistants', image: '/images/photos/channels-phone.jpg' },
         { title: 'CRM', body: 'Conversations, leads and tasks on one shared customer record.', href: '/crm', image: '/images/photos/account-review.jpg' },
-        { title: 'Voice QA', body: 'Every call transcribed and scored against the criteria each department sets.', href: '/voice-qa', image: '/images/photos/call-review.jpg' },
+        { title: 'Voice QA', body: 'Every call transcribed and scored against the criteria each department sets.', href: '/call-scoring', image: '/images/photos/call-review.jpg' },
         { title: 'AI Telephony', body: 'AI agents on live inbound and outbound phone calls.', href: '/voice-ai', image: '/images/photos/agent-call.jpg' },
       ],
       linkLabel: 'See the platform',

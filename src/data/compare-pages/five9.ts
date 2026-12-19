@@ -139,7 +139,7 @@ export const copy = {
     extraLinks: [
       { href: '/call-center/', label: 'Call center software' },
       { href: '/voice-ai/', label: 'AI Telephony on your own phone system' },
-      { href: '/voice-qa/', label: 'Voice QA call scoring' },
+      { href: '/call-scoring/', label: 'Voice QA call scoring' },
     ],
   },
 
@@ -202,7 +202,7 @@ export const copy = {
     extraLinks: [
       { href: '/ro/call-center/', label: 'Soft pentru call center' },
       { href: '/ro/voice-ai/', label: 'Telefonie AI pe propria centrală' },
-      { href: '/ro/voice-qa/', label: 'Evaluarea apelurilor cu Voice QA' },
+      { href: '/ro/call-scoring/', label: 'Evaluarea apelurilor cu Voice QA' },
     ],
   },
 
@@ -265,7 +265,7 @@ export const copy = {
     extraLinks: [
       { href: '/ru/call-center/', label: 'Программа для колл-центра' },
       { href: '/ru/voice-ai/', label: 'ИИ-телефония на вашей АТС' },
-      { href: '/ru/voice-qa/', label: 'Оценка звонков Voice QA' },
+      { href: '/ru/call-scoring/', label: 'Оценка звонков Voice QA' },
     ],
   },
 };

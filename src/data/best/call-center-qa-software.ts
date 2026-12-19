@@ -79,7 +79,7 @@ const guide: BestGuide = {
     },
   ],
   related: [
-    { path: '/voice-qa', label: { en: 'Voice QA: AI call scoring against your own rules', ro: 'Voice QA: evaluarea apelurilor după regulile dumneavoastră', ru: 'Voice QA: оценка звонков по вашим правилам' } },
+    { path: '/call-scoring', label: { en: 'Voice QA: AI call scoring against your own rules', ro: 'Voice QA: evaluarea apelurilor după regulile dumneavoastră', ru: 'Voice QA: оценка звонков по вашим правилам' } },
     { path: '/call-center', label: { en: 'Call center software with AI voice agents', ro: 'Soft pentru call center cu agenți vocali AI', ru: 'Программа для колл-центра с голосовыми ИИ-агентами' } },
     { path: '/call-center-crm', label: { en: 'Call center CRM with call scores on each contact', ro: 'CRM pentru call center, cu scorul apelurilor pe fiecare contact', ru: 'CRM для колл-центра с оценками звонков в карточке' } },
     { path: '/voice-ai', label: { en: 'AI Telephony', ro: 'AI Telephony', ru: 'AI Telephony' } },

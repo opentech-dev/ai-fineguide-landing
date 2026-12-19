@@ -74,7 +74,7 @@ const guide: BestGuide = {
     { path: '/campaigns', label: { en: 'Outbound call campaigns with AI', ro: 'Campanii de apeluri cu AI', ru: 'Исходящие обзвоны с ИИ' } },
     { path: '/ai-receptionist', label: { en: 'AI receptionist for small business', ro: 'Recepționist AI pentru firme mici', ru: 'ИИ-администратор для малого бизнеса' } },
     { path: '/call-center', label: { en: 'Call center software with AI voice agents', ro: 'Soft pentru call center cu agenți vocali AI', ru: 'Программа для колл-центра с голосовыми ИИ-агентами' } },
-    { path: '/voice-qa', label: { en: 'Voice QA: every recorded call scored', ro: 'Voice QA: fiecare apel înregistrat evaluat', ru: 'Voice QA: оценка каждого записанного звонка' } },
+    { path: '/call-scoring', label: { en: 'Voice QA: every recorded call scored', ro: 'Voice QA: fiecare apel înregistrat evaluat', ru: 'Voice QA: оценка каждого записанного звонка' } },
   ],
   summary: {
     en: 'Fineguide, Aircall, Intercom, Retell AI, Synthflow, Talkdesk and Vapi: what each AI voice agent does on calls, how it connects to phone lines and which languages it speaks.',

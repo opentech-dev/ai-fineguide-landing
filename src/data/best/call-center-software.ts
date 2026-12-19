@@ -75,7 +75,7 @@ const guide: BestGuide = {
     { path: '/call-center-crm', label: { en: 'Call center CRM software', ro: 'Soft CRM pentru call center', ru: 'CRM для колл-центра' } },
     { path: '/voice-ai', label: { en: 'AI Telephony on your own phone system', ro: 'AI Telephony pe propria centrală', ru: 'AI Telephony через вашу телефонию' } },
     { path: '/campaigns', label: { en: 'Outbound call campaigns', ro: 'Campanii de apeluri', ru: 'Исходящие обзвоны' } },
-    { path: '/voice-qa', label: { en: 'Voice QA call scoring', ro: 'Evaluarea apelurilor cu Voice QA', ru: 'Оценка звонков Voice QA' } },
+    { path: '/call-scoring', label: { en: 'Voice QA call scoring', ro: 'Evaluarea apelurilor cu Voice QA', ru: 'Оценка звонков Voice QA' } },
   ],
   summary: {
     en: 'Fineguide, Aircall, Bitrix24, Five9, Salesforce, Talkdesk and Zendesk: how each handles phone lines, where its AI agents work and how calls are scored.',

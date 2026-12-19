@@ -153,7 +153,7 @@ const solution: Solution = {
           { path: '/messages', label: 'Messages & Inbox', desc: 'Eight chat channels and your own email in one team inbox, with routing and handover.' },
           { path: '/voice-ai', label: 'AI Telephony', desc: 'AI phone answering on your own numbers over SIP.' },
           { path: '/help-desk', label: 'Help desk', desc: 'Tickets, departments and handover for support requests.' },
-          { path: '/voice-qa', label: 'Voice QA', desc: 'Every recorded call transcribed and scored against your rules.' },
+          { path: '/call-scoring', label: 'Voice QA', desc: 'Every recorded call transcribed and scored against your rules.' },
           { path: '/guides/call-center-phone-systems-for-small-business', label: 'Call center phone systems', desc: 'A buyer guide: the kinds of phone system, the features that matter and where AI fits.' },
           { path: '/guides/what-is-a-contact-center', label: 'What is a contact center?', desc: 'The parts of a contact center, the numbers to watch and how a small team runs one.' },
         ],
@@ -329,7 +329,7 @@ const solution: Solution = {
           { path: '/messages', label: 'Mesaje și Inbox', desc: 'Opt canale de chat și emailul dumneavoastră într-un singur inbox, cu rutare și predare.' },
           { path: '/voice-ai', label: 'Telefonie AI', desc: 'Răspuns AI la telefon pe propriile numere, prin SIP.' },
           { path: '/help-desk', label: 'Helpdesk', desc: 'Tichete, departamente și predare pentru cererile de suport.' },
-          { path: '/voice-qa', label: 'Voice QA', desc: 'Fiecare apel înregistrat, transcris și evaluat după regulile dumneavoastră.' },
+          { path: '/call-scoring', label: 'Voice QA', desc: 'Fiecare apel înregistrat, transcris și evaluat după regulile dumneavoastră.' },
         ],
       },
       faq: {
@@ -503,7 +503,7 @@ const solution: Solution = {
           { path: '/messages', label: 'Сообщения и входящие', desc: 'Восемь чат-каналов и ваша почта в одном inbox команды, с распределением и передачей.' },
           { path: '/voice-ai', label: 'ИИ-телефония', desc: 'ИИ отвечает на звонки на ваших номерах через SIP.' },
           { path: '/help-desk', label: 'Хелпдеск', desc: 'Тикеты, отделы и передача для обращений в поддержку.' },
-          { path: '/voice-qa', label: 'Voice QA', desc: 'Каждый записанный звонок расшифрован и оценён по вашим правилам.' },
+          { path: '/call-scoring', label: 'Voice QA', desc: 'Каждый записанный звонок расшифрован и оценён по вашим правилам.' },
         ],
       },
       faq: {

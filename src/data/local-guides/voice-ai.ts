@@ -325,7 +325,7 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
               '<strong>Cereri de revenire.</strong> Câte au ajuns pe tabla de sarcini și cât de repede le-a rezolvat echipa.',
               '<strong>Transferuri la un om.</strong> Dacă sunt multe, agentul are nevoie de mai multe informații; dacă sunt foarte puține, verificați dacă nu cumva clienții nu găsesc drumul spre un om.',
               '<strong>Rezultatele campaniilor.</strong> Graficul pe tipuri de rezultat, răspunsurile la sondaj pe fiecare întrebare și pâlnia de promoție.',
-              `<strong>Calitatea apelurilor echipei.</strong> Pentru apelurile pe care le fac oamenii dumneavoastră există ${a('/ro/voice-qa/', 'Voice QA')}, care notează fiecare apel după regulile dvs.`,
+              `<strong>Calitatea apelurilor echipei.</strong> Pentru apelurile pe care le fac oamenii dumneavoastră există ${a('/ro/call-scoring/', 'Voice QA')}, care notează fiecare apel după regulile dvs.`,
             ],
           },
           {
@@ -623,7 +623,7 @@ export const VOICE_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
               '<strong>Заявки на обратный звонок.</strong> Сколько их попало на доску задач и как быстро команда их закрыла.',
               '<strong>Переводы на человека.</strong> Если их много, агенту не хватает информации; если очень мало, проверьте, находят ли клиенты путь к человеку.',
               '<strong>Итоги кампаний.</strong> График по видам итогов, ответы на опрос по каждому вопросу и воронка акции.',
-              `<strong>Качество звонков сотрудников.</strong> Для звонков, которые ведут ваши люди, есть ${a('/ru/voice-qa/', 'Voice QA')}: он оценивает каждый звонок по вашим правилам.`,
+              `<strong>Качество звонков сотрудников.</strong> Для звонков, которые ведут ваши люди, есть ${a('/ru/call-scoring/', 'Voice QA')}: он оценивает каждый звонок по вашим правилам.`,
             ],
           },
           {

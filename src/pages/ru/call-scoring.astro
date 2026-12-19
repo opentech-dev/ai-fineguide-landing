@@ -11,6 +11,7 @@ import ProductAnswers from '../../components/ProductAnswers.astro';
 import { getLangFromUrl, useTranslations } from '../../i18n/utils';
 import type { Lang } from '../../i18n/utils';
 import { pageDates, pageUrl, productLd, webPageLd } from '../../lib/structured-data';
+import { CALL_SCORING_ALTERNATES } from '../../data/call-scoring';
 
 const lang = getLangFromUrl(Astro.url) as Lang;
 const t = useTranslations(lang);
@@ -31,7 +32,9 @@ const jsonLd = [
 ];
 ---
 
-<Layout title={p.meta.title} description={p.meta.description} lang={lang} jsonLd={jsonLd}>
+{/* Call scoring in this language: the Voice QA page, moved here from /ru/voice-qa/ (apache/fineguide.conf redirects it).
+    Its twins are the English call-scoring page and the other hand-written language. */}
+<Layout title={p.meta.title} description={p.meta.description} lang={lang} jsonLd={jsonLd} hreflang={CALL_SCORING_ALTERNATES}>
   <Navbar t={t} lang={lang} />
 
   <main id="main-content">
