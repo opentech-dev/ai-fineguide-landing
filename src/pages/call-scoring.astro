@@ -13,6 +13,8 @@ import EditorialRows from '../components/EditorialRows.astro';
 import StepList from '../components/StepList.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 import ProductAnswers from '../components/ProductAnswers.astro';
+import VideoPlayer from '../components/VideoPlayer.astro';
+import { CALL_COACHING_PATH, deepDiveVideo as video } from '../data/call-coaching';
 import { useTranslations } from '../i18n/utils';
 import { pageDates, pageUrl, productLd, webPageLd } from '../lib/structured-data';
 import {
@@ -103,6 +105,16 @@ const second = CALL_SCORE_TOOL_LIVE ? { href: CALL_SCORE_TOOL_PATH } : { href: u
 
     <Band tone="tint" eyebrow={p.managers.eyebrow} heading={p.managers.heading} body={p.managers.body}>
       <EditorialRows items={p.managers.items} />
+    </Band>
+
+    <Band id="coaching" eyebrow={p.coaching.eyebrow} heading={p.coaching.heading} body={p.coaching.body}>
+      <div class="mt-12 max-w-5xl">
+        <VideoPlayer id={video.id} title={video.title} poster={video.poster} playLabel={video.playLabel} />
+        <a href={CALL_COACHING_PATH} class="mt-6 inline-flex items-center gap-2 text-base font-semibold text-[var(--color-primary)] underline underline-offset-4 hover:opacity-80">
+          {p.coaching.link}
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+        </a>
+      </div>
     </Band>
 
     <Band tone="dark" id="offer" eyebrow={p.offer.eyebrow} heading={p.offer.heading} body={p.offer.body}>

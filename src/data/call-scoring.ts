@@ -153,6 +153,13 @@ export const callScoringPage = {
       { term: 'Into your systems', desc: 'Every finished call can be sent to your own webhook, or to AmoCRM or Kommo.' },
     ],
   },
+  // Deep dive, the coaching half of the product: the tutorial and the way to /call-coaching/ (src/data/call-coaching.ts).
+  coaching: {
+    eyebrow: 'Then coach',
+    heading: 'Coach on the exact moment the call went wrong.',
+    body: 'Open any scored call in Deep dive: the whole call on one timeline, every lost point where it was lost, a score you can correct, and notes your agent listens to on their own call.',
+    link: 'How call coaching works',
+  },
   /** The second button of the hero and the closing while the free scorer is off (CALL_SCORE_TOOL_LIVE). */
   demo: 'Schedule a demo',
   tool: {

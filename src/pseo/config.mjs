@@ -233,7 +233,7 @@ export const ENGLISH_ONLY_HUBS = ['/integrations/', '/alternatives/', '/vs/', '/
  * /ru/ twin and no made-language copy, so the first-visit language redirect leaves them alone), listed in /sitemap.xml
  * with no alternates. A page leaves this list the day its Romanian and Russian copies are written.
  */
-export const ENGLISH_ONLY_PAGES = ['/call-scoring/', '/tools/call-score/'];
+export const ENGLISH_ONLY_PAGES = ['/call-scoring/', '/call-coaching/', '/tools/call-score/'];
 
 /**
  * Whether an address is one of the English-only pages: the set hubs, everything under /integrations/, /alternatives/,

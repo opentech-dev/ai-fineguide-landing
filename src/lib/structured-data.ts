@@ -38,6 +38,50 @@ export function productLd(o: { name: string; url: string; description?: string; 
 /** Fineguide as the whole product, for the home pages and the programmatic pages. */
 export const fineguideProductLd = (description?: string) => productLd({ name: 'Fineguide', url: `${SITE}/`, description, id: `${SITE}/#app` });
 
+/**
+ * A YouTube video shown on the page (src/components/VideoPlayer.astro), with its chapters as `Clip`s, which is what
+ * lets search show its "key moments". The facts are the video's own on YouTube: its title, description, upload day
+ * and length; the thumbnail is our copy of its still frame.
+ */
+export function videoLd(o: {
+  id: string;
+  name: string;
+  description: string;
+  /** the day it went up on YouTube, YYYY-MM-DD */
+  uploadDate: string;
+  /** its length in seconds */
+  seconds: number;
+  /** our copy of the still frame, a path on this site */
+  thumbnail: string;
+  chapters?: Array<{ at: number; label: string }>;
+}): Record<string, unknown> {
+  const watch = `https://www.youtube.com/watch?v=${o.id}`;
+  const chapters = o.chapters ?? [];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: o.name,
+    description: o.description,
+    thumbnailUrl: [`${SITE}${o.thumbnail}`],
+    uploadDate: o.uploadDate,
+    duration: `PT${Math.floor(o.seconds / 60)}M${o.seconds % 60}S`,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${o.id}`,
+    contentUrl: watch,
+    publisher: ORG,
+    ...(chapters.length
+      ? {
+          hasPart: chapters.map((c, i) => ({
+            '@type': 'Clip',
+            name: c.label,
+            startOffset: c.at,
+            endOffset: chapters[i + 1]?.at ?? o.seconds,
+            url: `${watch}&t=${c.at}s`,
+          })),
+        }
+      : {}),
+  };
+}
+
 /** A short reference to Fineguide inside another node (`about`, `mentions`). */
 export const fineguideRef = { '@type': 'Service', '@id': `${SITE}/#app`, name: 'Fineguide', url: `${SITE}/` };
 

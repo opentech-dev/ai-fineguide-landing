@@ -65,13 +65,14 @@ const legal = {
 }[lang];
 // The call-scoring offer and the free call score tool: English only for now (src/pseo/config.mjs, ENGLISH_ONLY_PAGES),
 // linked from every language's footer to the English page and left off the made-language copies, as above.
-// The call-scoring page itself is the product link above (Voice QA was merged into it). The free tool is held back
-// until the free call scorer answers (CALL_SCORE_TOOL_LIVE in src/data/call-scoring.ts).
-const callScoringLinks = !CALL_SCORE_TOOL_LIVE ? [] : {
-  en: [['/tools/call-score/', 'Free call score']],
-  ro: [['/tools/call-score/', 'Scor gratuit pentru un apel (EN)']],
-  ru: [['/tools/call-score/', 'Бесплатная оценка звонка (EN)']],
-}[lang];
+// The call-scoring page itself is the product link above (Voice QA was merged into it). Call coaching (Deep dive) is
+// English only; the free tool is held back until the free call scorer answers (CALL_SCORE_TOOL_LIVE in
+// src/data/call-scoring.ts).
+const callScoringLinks = {
+  en: [['/call-coaching/', 'Call coaching'], ['/tools/call-score/', 'Free call score']],
+  ro: [['/call-coaching/', 'Coaching pe apeluri (EN)'], ['/tools/call-score/', 'Scor gratuit pentru un apel (EN)']],
+  ru: [['/call-coaching/', 'Коучинг по звонкам (EN)'], ['/tools/call-score/', 'Бесплатная оценка звонка (EN)']],
+}[lang].filter(([href]) => CALL_SCORE_TOOL_LIVE || href !== '/tools/call-score/');
 // The company behind Fineguide, said the same way on every product (owner, 2026-12-07); the name stays untranslated.
 const productOf = {
   en: 'A product of EightCell Labs, Inc.',
