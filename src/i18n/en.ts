@@ -5,7 +5,7 @@ export const en = {
     platform: 'Platform',
     assistants: 'AI Assistants',
     crm: 'AI CRM',
-    voiceQa: 'Voice QA',
+    voiceQa: 'Call scoring',
     voiceAi: 'AI Telephony',
     workspace: 'Workspace',
     // Sections on the homepage, not pages of their own. Linked from the footer
@@ -41,9 +41,9 @@ export const en = {
 
   // --- Homepage meta ---
   indexMeta: {
-    title: 'Fineguide | AI-first CRM and business automation platform',
+    title: 'Fineguide | AI call scoring and AI phone agents for sales and service teams',
     description:
-      'An AI-first CRM: AI assistants on your website and messaging apps, deals and tasks, a shared inbox, AI phone calls and call scoring. Start free.',
+      'Every sales and service call scored against your own scorecard, with the reason for each mark and a daily list of calls to review. AI phone agents scored the same way. 20 calls free.',
   },
 
   // --- Hero ---

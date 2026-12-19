@@ -7,7 +7,7 @@ export const ru: Translations = {
     platform: 'Платформа',
     assistants: 'ИИ-ассистенты',
     crm: 'CRM',
-    voiceQa: 'Voice QA',
+    voiceQa: 'Оценка звонков',
     voiceAi: 'ИИ-телефония',
     workspace: 'Workspace',
     // Sections on the homepage, not pages of their own. Linked from the footer
@@ -43,9 +43,9 @@ export const ru: Translations = {
 
   // --- Homepage meta ---
   indexMeta: {
-    title: 'Fineguide | CRM-система с ИИ и автоматизация бизнеса',
+    title: 'Fineguide | Оценка звонков с ИИ и ИИ-агенты для звонков',
     description:
-      'CRM-система с ИИ: чат-бот для сайта, WhatsApp и Telegram, голосовой робот для звонков, сделки и задачи, общий ящик и оценка звонков. Начните бесплатно.',
+      'Каждый звонок продаж и поддержки оценён по вашему чек-листу, с причиной каждой оценки и ежедневным списком звонков для разбора. ИИ-агенты оцениваются так же. 20 звонков бесплатно.',
   },
 
   // --- Hero ---

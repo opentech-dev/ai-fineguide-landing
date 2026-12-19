@@ -1,0 +1,193 @@
+---
+/**
+ * The home page in English, Romanian and Russian (src/pages/index.astro, ro/index.astro, ru/index.astro).
+ * Copy: src/data/home.ts. It leads with call scoring, then the AI phone agent scored the same way, then the rest of the
+ * platform as links; the reasons are in that file's header.
+ */
+import Layout from '../layouts/Layout.astro';
+import Navbar from './Navbar.astro';
+import Footer from './Footer.astro';
+import PageHero from './PageHero.astro';
+import Band from './Band.astro';
+import EditorialRows from './EditorialRows.astro';
+import StepList from './StepList.astro';
+import ClosingCta from './ClosingCta.astro';
+import SecurityStrip from './SecurityStrip.astro';
+import FurtherReading from './FurtherReading.astro';
+import VideoPlayer from './VideoPlayer.astro';
+import ScoredCallExample from './ScoredCallExample.astro';
+import Price from './Price.astro';
+import { BEST_GUIDES } from '../data/best';
+import { CALL_SCORING_SIGNUP } from '../data/call-scoring';
+import { deepDiveVideo } from '../data/call-coaching';
+import { EURO_COUNTRIES, planTokens } from '../data/pricing';
+import { homeFor } from '../data/home';
+import { useTranslations, getLocalizedPath, type Lang } from '../i18n/utils';
+import { fineguideProductLd } from '../lib/structured-data';
+
+interface Props {
+  lang: Lang;
+  /** the comparisons linked at the foot of the page, most searched first in that language */
+  compares: string[];
+}
+const { lang, compares } = Astro.props as Props;
+const t = useTranslations(lang);
+const h = homeFor(lang);
+const ex = h.example;
+const met = ex.rules.filter((r) => r.passed).length;
+const firstPaid = planTokens(1).price;
+const allowUsd = lang !== 'ro';
+const link = (path: string) => getLocalizedPath(path, lang);
+---
+
+<Layout title={t.indexMeta.title} description={t.indexMeta.description} lang={lang} jsonLd={fineguideProductLd(t.indexMeta.description)}>
+  {/* Euros in Europe, dollars elsewhere, as the pricing page decides (src/components/PricingPlans.astro). */}
+  <script is:inline define:vars={{ allowUsd, euroCountries: EURO_COUNTRIES }}>
+    (function () {
+      if (!allowUsd) return;
+      var c = null;
+      try { c = localStorage.getItem('fg-cur'); } catch (e) {}
+      var country = (document.cookie.match(/(?:^|;\s*)fg-country=([A-Za-z]{2})(?:;|$)/) || [])[1];
+      var usd = c === 'usd' || (c !== 'eur' && country && euroCountries.indexOf(country.toUpperCase()) < 0);
+      document.documentElement.setAttribute('data-currency', usd ? 'usd' : 'eur');
+    })();
+  </script>
+  <Navbar t={t} lang={lang} />
+  <main id="main-content">
+    <PageHero
+      eyebrow={h.hero.eyebrow}
+      title={h.hero.title}
+      titleAccent=""
+      subtitle={h.hero.subtitle}
+      ctaPrimary={h.hero.ctaPrimary}
+      ctaSecondary={h.hero.ctaSecondary}
+      primaryHref={CALL_SCORING_SIGNUP}
+      lang={lang}
+    >
+      <ScoredCallExample
+        label={ex.label}
+        title={ex.title}
+        meta={ex.meta}
+        score={ex.score}
+        outOf={ex.outOf(met, ex.rules.length)}
+        rules={ex.rules}
+        footnote={ex.footnote}
+        mark={ex.mark}
+      />
+    </PageHero>
+
+    <section class="px-6 pb-20 md:pb-28">
+      <dl class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-[1fr_1fr_1.6fr] gap-x-12 gap-y-8 border-t border-[var(--color-border)] pt-10">
+        {
+          h.facts.map((f) => (
+            <div>
+              <dt class="font-[var(--font-display)] text-4xl md:text-5xl font-semibold tracking-tight tabular-nums text-[var(--color-foreground)]">{f.value}</dt>
+              <dd class="mt-3 text-base md:text-lg text-[var(--color-muted)] leading-relaxed">{f.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <Band tone="tint" eyebrow={h.manager.eyebrow} heading={h.manager.heading} body={h.manager.body}>
+      <EditorialRows items={h.manager.items} />
+      <a href={link('/call-scoring')} class="mt-10 inline-flex items-center gap-2 text-base font-semibold text-[var(--color-primary)] underline underline-offset-4 hover:opacity-80">
+        {h.manager.link}
+        <span aria-hidden="true">&rarr;</span>
+      </a>
+    </Band>
+
+    <Band tone="dark" id="coaching" eyebrow={h.coaching.eyebrow} heading={h.coaching.heading} body={h.coaching.body}>
+      <div class="max-w-5xl">
+        <VideoPlayer id={deepDiveVideo.id} title={deepDiveVideo.title} poster={deepDiveVideo.poster} playLabel={h.coaching.playLabel} />
+        <a href={link('/call-coaching')} class="mt-8 inline-flex items-center gap-2 text-base font-semibold text-white underline underline-offset-4 hover:opacity-80">
+          {h.coaching.link}
+          <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </Band>
+
+    <Band eyebrow={h.agent.eyebrow} heading={h.agent.heading} body={h.agent.body}>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-8">
+        {
+          h.agent.items.map((i) => (
+            <div class="border-t border-[var(--color-border)] pt-6">
+              <p class="text-lg md:text-xl font-semibold text-[var(--color-foreground)]">{i.term}</p>
+              <p class="mt-3 text-base md:text-lg text-[var(--color-muted)] leading-relaxed">{i.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-10 flex flex-col sm:flex-row gap-4 sm:gap-10">
+        <a href={link('/voice-ai')} class="inline-flex items-center gap-2 text-base font-semibold text-[var(--color-primary)] underline underline-offset-4 hover:opacity-80">
+          {h.agent.link}<span aria-hidden="true">&rarr;</span>
+        </a>
+        <a href={link('/campaigns')} class="inline-flex items-center gap-2 text-base font-semibold text-[var(--color-primary)] underline underline-offset-4 hover:opacity-80">
+          {h.agent.linkCampaigns}<span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </Band>
+
+    <Band tone="tint" id="start" eyebrow={h.start.eyebrow} heading={h.start.heading} body={h.start.body}>
+      <div class="grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-20 items-start">
+        <StepList steps={h.start.steps} />
+        <div class="lg:pt-6">
+          <p class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)] text-balance">
+            {h.start.priceBefore}<Price money={firstPaid} lang={lang} />{h.start.priceAfter}
+          </p>
+          <a href={link('/pricing')} class="mt-4 inline-flex items-center gap-2 text-base font-semibold text-[var(--color-primary)] underline underline-offset-4 hover:opacity-80">
+            {h.start.priceLink}<span aria-hidden="true">&rarr;</span>
+          </a>
+          <div data-cta="start" class="mt-10">
+            <a
+              href={CALL_SCORING_SIGNUP}
+              class="inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold text-white bg-[var(--color-primary)] hover:opacity-90 rounded-lg transition-all"
+            >
+              {h.hero.ctaPrimary}
+            </a>
+          </div>
+        </div>
+      </div>
+    </Band>
+
+    <Band eyebrow={h.more.eyebrow} heading={h.more.heading}>
+      <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12">
+        {
+          h.more.items.map((m) => (
+            <li class="border-t border-[var(--color-border)]">
+              <a href={link(m.href)} class="group block py-6">
+                <span class="flex items-center gap-2 text-lg font-semibold text-[var(--color-foreground)] group-hover:text-[var(--color-primary)]">
+                  {m.title}
+                  <span aria-hidden="true" class="text-[var(--color-primary)]">&rarr;</span>
+                </span>
+                <span class="mt-2 block text-base text-[var(--color-muted)] leading-relaxed">{m.desc}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </Band>
+
+    <SecurityStrip t={t} lang={lang} />
+
+    <ClosingCta
+      heading={h.closing.heading}
+      body={h.closing.body}
+      ctaPrimary={h.closing.ctaPrimary}
+      ctaSecondary={h.closing.ctaSecondary}
+      primaryHref={CALL_SCORING_SIGNUP}
+      lang={lang}
+    />
+
+    {/* Every software guide and the comparisons people search for most: the home page is the most-linked page, and
+        without these links Google had found the guides but never fetched them (Search Console, 2026-12-10). After the
+        closing call to action, so they do not stand between a visitor and the trial. */}
+    <FurtherReading
+      lang={lang}
+      label={{ en: 'Software guides', ro: 'Ghiduri de software', ru: 'Обзоры программ' }[lang as 'en' | 'ro' | 'ru'] ?? 'Software guides'}
+      guideSlugs={BEST_GUIDES.map((g) => g.slug)}
+      compares={compares}
+    />
+  </main>
+  <Footer t={t} lang={lang} />
+</Layout>

@@ -1,0 +1,59 @@
+---
+/**
+ * What a scored call looks like: the score, then each scorecard point with its verdict and the reason. Marked as an
+ * example on the page; the numbers are not a customer's. Used by the home page.
+ */
+interface Rule {
+  name: string;
+  passed: boolean;
+  comment: string;
+}
+interface Props {
+  label: string;
+  title: string;
+  meta: string;
+  score: number;
+  /** the line under the score, given how many points were met and how many there are */
+  outOf: string;
+  rules: readonly Rule[];
+  footnote: string;
+  mark?: { met: string; missed: string };
+}
+const { label, title, meta, score, outOf, rules, footnote, mark = { met: 'Met', missed: 'Missed' } } = Astro.props as Props;
+---
+
+<figure class="panel-frame p-5 sm:p-7 lg:ml-auto lg:max-w-xl">
+  <figcaption class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[var(--color-border)]">
+    <div>
+      <p class="inline-flex items-center rounded-full bg-[var(--color-tint)] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)]">{label}</p>
+      <p class="mt-3 text-lg font-semibold tracking-tight text-[var(--color-foreground)]">{title}</p>
+      <p class="mt-1 text-sm text-[var(--color-muted)]">{meta}</p>
+    </div>
+    <p class="sm:text-right">
+      <span class="font-[var(--font-display)] text-5xl font-semibold tabular-nums text-[var(--color-primary)]">{score}</span>
+      <span class="block text-sm text-[var(--color-muted)]">{outOf}</span>
+    </p>
+  </figcaption>
+  <ul class="divide-y divide-[var(--color-border)]">
+    {
+      rules.map((r) => (
+        <li class="flex gap-3 py-3.5">
+          {r.passed ? (
+            <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" viewBox="0 0 20 20" fill="currentColor" aria-label={mark.met} role="img">
+              <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z" clip-rule="evenodd" />
+            </svg>
+          ) : (
+            <svg class="mt-0.5 h-5 w-5 shrink-0 text-rose-700" viewBox="0 0 20 20" fill="currentColor" aria-label={mark.missed} role="img">
+              <path fill-rule="evenodd" d="M5.3 5.3a1 1 0 0 1 1.4 0L10 8.6l3.3-3.3a1 1 0 1 1 1.4 1.4L11.4 10l3.3 3.3a1 1 0 0 1-1.4 1.4L10 11.4l-3.3 3.3a1 1 0 0 1-1.4-1.4L8.6 10 5.3 6.7a1 1 0 0 1 0-1.4Z" clip-rule="evenodd" />
+            </svg>
+          )}
+          <span>
+            <span class="block text-base font-medium text-[var(--color-foreground)]">{r.name}</span>
+            <span class="block text-sm text-[var(--color-muted)] leading-relaxed">{r.comment}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="pt-4 border-t border-[var(--color-border)] text-sm text-[var(--color-muted)]">{footnote}</p>
+</figure>

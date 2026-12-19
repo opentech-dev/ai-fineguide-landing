@@ -7,7 +7,7 @@ export const ro: Translations = {
     platform: 'Platformă',
     assistants: 'Asistenți AI',
     crm: 'CRM',
-    voiceQa: 'Voice QA',
+    voiceQa: 'Evaluarea apelurilor',
     voiceAi: 'Telefonie AI',
     workspace: 'Workspace',
     // Secțiuni pe pagina principală, nu pagini separate. Legate din footer ca
@@ -43,9 +43,9 @@ export const ro: Translations = {
 
   // --- Homepage meta ---
   indexMeta: {
-    title: 'Fineguide | CRM cu AI și automatizare pentru afaceri',
+    title: 'Fineguide | Evaluarea apelurilor cu AI și agenți telefonici AI',
     description:
-      'CRM cu AI pentru afaceri: chatbot AI pe site, WhatsApp și Telegram, agenți vocali AI la telefon, inbox comun și evaluarea apelurilor. Începeți gratuit.',
+      'Fiecare apel de vânzări și suport evaluat după grila dumneavoastră, cu motivul fiecărei note și lista zilnică de apeluri de revăzut. Agenți telefonici AI evaluați la fel. 20 de apeluri gratuit.',
   },
 
   // --- Hero ---
