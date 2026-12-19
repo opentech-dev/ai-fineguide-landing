@@ -27,7 +27,7 @@ export const ro: Translations = {
 
   // --- Footer ---
   footer: {
-    tagline: 'Platforma de nouă generație care reunește conversațiile, CRM-ul, apelurile și workspace-ul pe o singură fundație, construită nativ pe AI.',
+    tagline: 'O singură platformă pentru fiecare conversație cu clienții: asistenți AI pe chat și telefon, un inbox comun, un CRM și evaluarea apelurilor.',
     product: 'Produs',
     company: 'Companie',
     about: 'Despre noi',
@@ -43,9 +43,9 @@ export const ro: Translations = {
 
   // --- Homepage meta ---
   indexMeta: {
-    title: 'Fineguide | Evaluarea apelurilor cu AI și agenți telefonici AI',
+    title: 'Fineguide | Asistenți AI, CRM și evaluarea apelurilor într-o platformă',
     description:
-      'Fiecare apel de vânzări și suport evaluat după grila dumneavoastră, cu motivul fiecărei note și lista zilnică de apeluri de revăzut. Agenți telefonici AI evaluați la fel. 20 de apeluri gratuit.',
+      'AI care răspunde la chaturi și apeluri, un inbox comun, un CRM care se completează singur și o notă pentru fiecare apel. O platformă pentru fiecare conversație cu clienții. Începeți gratuit.',
   },
 
   // --- Hero ---

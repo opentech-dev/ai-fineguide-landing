@@ -1,27 +1,21 @@
 ---
 /**
  * The home page in English, Romanian and Russian (src/pages/index.astro, ro/index.astro, ru/index.astro).
- * Copy: src/data/home.ts. It leads with call scoring, then the AI phone agent scored the same way, then the rest of the
- * platform as links; the reasons are in that file's header.
+ * Copy and the reasons behind it: src/data/home.ts.
+ *
+ * Order: what Fineguide does, with a tour of the product's real screens as the first picture; the figures; one
+ * conversation moving through the platform; the tools it replaces; the plans; security; the closing call to action;
+ * the software guides (kept for search, see below).
  */
 import Layout from '../layouts/Layout.astro';
 import Navbar from './Navbar.astro';
 import Footer from './Footer.astro';
-import PageHero from './PageHero.astro';
-import Band from './Band.astro';
-import EditorialRows from './EditorialRows.astro';
-import StepList from './StepList.astro';
 import ClosingCta from './ClosingCta.astro';
-import SecurityStrip from './SecurityStrip.astro';
 import FurtherReading from './FurtherReading.astro';
-import VideoPlayer from './VideoPlayer.astro';
-import ScoredCallExample from './ScoredCallExample.astro';
 import Price from './Price.astro';
 import { BEST_GUIDES } from '../data/best';
-import { CALL_SCORING_SIGNUP } from '../data/call-scoring';
-import { deepDiveVideo } from '../data/call-coaching';
 import { EURO_COUNTRIES, planTokens } from '../data/pricing';
-import { homeFor } from '../data/home';
+import { homeFor, type Shot } from '../data/home';
 import { useTranslations, getLocalizedPath, type Lang } from '../i18n/utils';
 import { fineguideProductLd } from '../lib/structured-data';
 
@@ -33,11 +27,15 @@ interface Props {
 const { lang, compares } = Astro.props as Props;
 const t = useTranslations(lang);
 const h = homeFor(lang);
-const ex = h.example;
-const met = ex.rules.filter((r) => r.passed).length;
-const firstPaid = planTokens(1).price;
-const allowUsd = lang !== 'ro';
 const link = (path: string) => getLocalizedPath(path, lang);
+const signup = 'https://app.fineguide.ai/register';
+const allowUsd = lang !== 'ro';
+// The same plan the pricing page marks as most popular (src/components/PricingPlans.astro).
+const plans = t.pricingPlans.plans.map((p, i) => ({ ...p, price: planTokens(i).price, free: i === 0, popular: i === 2 }));
+// The 800-wide copy beside each 1600-wide screenshot.
+const srcset = (s: Shot) => `${s.src}-800.webp 800w, ${s.src}-1600.webp 1600w`;
+// A zoomed part of a screenshot: the image is widened past its frame and moved so the part sits at the top left.
+const cropStyle = (s: Shot) => (s.crop ? `width:${100 / s.crop.w}%;max-width:none;transform:translate(-${s.crop.x * 100}%,-${s.crop.y * 100}%)` : undefined);
 ---
 
 <Layout title={t.indexMeta.title} description={t.indexMeta.description} lang={lang} jsonLd={fineguideProductLd(t.indexMeta.description)}>
@@ -54,140 +52,279 @@ const link = (path: string) => getLocalizedPath(path, lang);
   </script>
   <Navbar t={t} lang={lang} />
   <main id="main-content">
-    <PageHero
-      eyebrow={h.hero.eyebrow}
-      title={h.hero.title}
-      titleAccent=""
-      subtitle={h.hero.subtitle}
-      ctaPrimary={h.hero.ctaPrimary}
-      ctaSecondary={h.hero.ctaSecondary}
-      primaryHref={CALL_SCORING_SIGNUP}
-      lang={lang}
-    >
-      <ScoredCallExample
-        label={ex.label}
-        title={ex.title}
-        meta={ex.meta}
-        score={ex.score}
-        outOf={ex.outOf(met, ex.rules.length)}
-        rules={ex.rules}
-        footnote={ex.footnote}
-        mark={ex.mark}
-      />
-    </PageHero>
+    {/* What Fineguide does, then the product itself. The lower half of the tour sits on the tint the figures use. */}
+    <section class="relative pt-28 md:pt-36 px-6 overflow-hidden">
+      <div aria-hidden="true" class="absolute inset-x-0 bottom-0 h-[38%] band-tint"></div>
+      <div class="relative max-w-4xl mx-auto text-center">
+        <h1 class="font-[var(--font-display)] text-[clamp(2.4rem,8vw,3.2rem)] sm:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.04] text-[var(--color-foreground)] text-balance">
+          {h.hero.title}
+        </h1>
+        <p class="mt-6 mx-auto max-w-3xl text-lg md:text-xl text-[var(--color-muted)] leading-relaxed text-pretty">{h.hero.subtitle}</p>
+        <div data-cta="hero" class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+          <a href={signup} class="inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold text-white bg-[var(--color-primary)] hover:opacity-90 rounded-lg transition-all">
+            {h.hero.ctaPrimary}
+          </a>
+          <a href={link('/schedule-demo')} class="inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold text-[var(--color-foreground)] bg-white border border-[var(--color-border)] hover:border-[var(--color-foreground)] rounded-lg transition-all">
+            {h.hero.ctaSecondary}
+          </a>
+        </div>
+        <p class="mt-4 text-base text-[var(--color-muted)]">{h.hero.note}</p>
+      </div>
 
-    <section class="px-6 pb-20 md:pb-28">
-      <dl class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-[1fr_1fr_1.6fr] gap-x-12 gap-y-8 border-t border-[var(--color-border)] pt-10">
+      <div aria-hidden="true" class="pointer-events-none absolute left-1/2 top-[52%] h-[46rem] w-[78rem] max-w-[140vw] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(124,58,237,0.16),rgba(48,34,111,0.06)_55%,transparent)] blur-2xl"></div>
+      <div class="relative max-w-7xl mx-auto mt-14 md:mt-16 pb-16 md:pb-24" data-tour>
+        <p id="tour-label" class="text-center text-base font-semibold text-[var(--color-foreground)]">{h.tour.label}</p>
+        <div role="tablist" aria-labelledby="tour-label" class="mt-4 flex flex-wrap justify-center gap-2">
+          {
+            h.tour.tabs.map((tab, i) => (
+              <button
+                type="button"
+                role="tab"
+                id={`tour-tab-${i}`}
+                aria-controls={`tour-panel-${i}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                class="shrink-0 rounded-full px-4 py-2 text-[15px] font-semibold whitespace-nowrap transition-colors text-[var(--color-muted)] hover:text-[var(--color-foreground)] border border-[var(--color-border)] bg-white aria-selected:border-[var(--color-primary)] aria-selected:bg-[var(--color-primary)] aria-selected:text-white"
+              >
+                {tab.tab}
+              </button>
+            ))
+          }
+        </div>
         {
-          h.facts.map((f) => (
-            <div>
-              <dt class="font-[var(--font-display)] text-4xl md:text-5xl font-semibold tracking-tight tabular-nums text-[var(--color-foreground)]">{f.value}</dt>
-              <dd class="mt-3 text-base md:text-lg text-[var(--color-muted)] leading-relaxed">{f.label}</dd>
+          h.tour.tabs.map((tab, i) => (
+            <div role="tabpanel" id={`tour-panel-${i}`} aria-labelledby={`tour-tab-${i}`} hidden={i !== 0} class="mt-5">
+              <div
+                class="relative overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white shadow-[0_30px_80px_-30px_rgba(48,34,111,0.35)] max-md:aspect-[4/3]"
+                style={tab.shot.crop ? `--x:${tab.shot.crop.x};--y:${tab.shot.crop.y};--w:${tab.shot.crop.w}` : undefined}
+              >
+                <img
+                  src={`${tab.shot.src}-1600.webp`}
+                  srcset={srcset(tab.shot)}
+                  sizes="(min-width: 1280px) 1232px, 100vw"
+                  width={tab.shot.width}
+                  height={tab.shot.height}
+                  alt={tab.shot.alt}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  fetchpriority={i === 0 ? 'high' : undefined}
+                  class="block w-full aspect-[16/10] object-cover object-top max-md:absolute max-md:left-0 max-md:top-0 max-md:aspect-auto max-md:max-w-none max-md:w-[calc(100%/var(--w,1))] max-md:[transform:translate(calc(var(--x,0)*-100%),calc(var(--y,0)*-100%))]"
+                />
+              </div>
+              <div class="mt-6 flex flex-col md:flex-row md:items-start md:justify-between gap-3 md:gap-10">
+                <p class="max-w-3xl text-lg text-[var(--color-foreground)] leading-relaxed">{tab.caption}</p>
+                <a href={link(tab.href)} class="shrink-0 inline-flex items-center gap-2 text-base font-semibold text-[var(--color-primary)] underline underline-offset-4 hover:opacity-80">
+                  {tab.link}<span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
             </div>
           ))
         }
-      </dl>
+      </div>
     </section>
 
-    <Band tone="tint" eyebrow={h.manager.eyebrow} heading={h.manager.heading} body={h.manager.body}>
-      <EditorialRows items={h.manager.items} />
-      <a href={link('/call-scoring')} class="mt-10 inline-flex items-center gap-2 text-base font-semibold text-[var(--color-primary)] underline underline-offset-4 hover:opacity-80">
-        {h.manager.link}
-        <span aria-hidden="true">&rarr;</span>
-      </a>
-    </Band>
-
-    <Band tone="dark" id="coaching" eyebrow={h.coaching.eyebrow} heading={h.coaching.heading} body={h.coaching.body}>
-      <div class="max-w-5xl">
-        <VideoPlayer id={deepDiveVideo.id} title={deepDiveVideo.title} poster={deepDiveVideo.poster} playLabel={h.coaching.playLabel} />
-        <a href={link('/call-coaching')} class="mt-8 inline-flex items-center gap-2 text-base font-semibold text-white underline underline-offset-4 hover:opacity-80">
-          {h.coaching.link}
-          <span aria-hidden="true">&rarr;</span>
-        </a>
+    <section class="band-tint px-6 pb-20 md:pb-28">
+      <div class="max-w-7xl mx-auto">
+        <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-10 border-t border-[var(--color-border)] pt-12">
+          {
+            h.facts.map((f) => (
+              <div>
+                <dt class="font-[var(--font-display)] text-4xl md:text-5xl font-semibold tracking-tight tabular-nums text-[var(--color-primary)]">{f.value}</dt>
+                <dd class="mt-3 text-base text-[var(--color-muted)] leading-relaxed">{f.label}</dd>
+              </div>
+            ))
+          }
+        </dl>
       </div>
-    </Band>
+    </section>
 
-    <Band eyebrow={h.agent.eyebrow} heading={h.agent.heading} body={h.agent.body}>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-8">
-        {
-          h.agent.items.map((i) => (
-            <div class="border-t border-[var(--color-border)] pt-6">
-              <p class="text-lg md:text-xl font-semibold text-[var(--color-foreground)]">{i.term}</p>
-              <p class="mt-3 text-base md:text-lg text-[var(--color-muted)] leading-relaxed">{i.desc}</p>
-            </div>
-          ))
-        }
+    <section class="bg-[#0f1117] text-white dark-grain py-24 md:py-32 px-6">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="max-w-4xl text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-balance">{h.flow.heading}</h2>
+        <p class="mt-6 max-w-3xl text-lg md:text-xl leading-relaxed text-gray-300 text-pretty">{h.flow.body}</p>
+        <ol class="mt-16 grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-16">
+          {
+            h.flow.steps.map((s, i) => {
+              // The last step runs the full width: its picture is a wide screen, shown whole beside the text.
+              const last = i === h.flow.steps.length - 1;
+              return (
+                <li class={last ? 'md:col-span-2 grid lg:grid-cols-[1.7fr_1fr] gap-8 lg:gap-14 items-center' : ''}>
+                  <div class={`relative overflow-hidden rounded-xl bg-white ring-1 ring-white/10 ${s.shot.crop ? 'aspect-[16/10]' : ''}`}>
+                    <img
+                      src={`${s.shot.src}-1600.webp`}
+                      width={s.shot.width}
+                      height={s.shot.height}
+                      alt={s.shot.alt}
+                      loading="lazy"
+                      style={cropStyle(s.shot)}
+                      class={`block h-auto w-full ${s.shot.crop ? 'absolute left-0 top-0 origin-top-left' : ''}`}
+                    />
+                  </div>
+                  <div class={`flex gap-5 ${last ? '' : 'mt-7'}`}>
+                    <span class="font-[var(--font-display)] text-2xl font-semibold tabular-nums text-[var(--color-accent-soft)]">{String(i + 1).padStart(2, '0')}</span>
+                    <div>
+                      <h3 class="text-xl md:text-2xl font-semibold tracking-tight">{s.title}</h3>
+                      <p class="mt-3 text-base md:text-lg leading-relaxed text-gray-300">{s.body}</p>
+                      {last && (
+                        <a data-cta="flow" href={signup} class="mt-8 inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold text-[var(--color-primary)] bg-white hover:bg-gray-100 rounded-lg transition-colors">
+                          {h.hero.ctaPrimary}
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </li>
+              );
+            })
+          }
+        </ol>
       </div>
-      <div class="mt-10 flex flex-col sm:flex-row gap-4 sm:gap-10">
-        <a href={link('/voice-ai')} class="inline-flex items-center gap-2 text-base font-semibold text-[var(--color-primary)] underline underline-offset-4 hover:opacity-80">
-          {h.agent.link}<span aria-hidden="true">&rarr;</span>
-        </a>
-        <a href={link('/campaigns')} class="inline-flex items-center gap-2 text-base font-semibold text-[var(--color-primary)] underline underline-offset-4 hover:opacity-80">
-          {h.agent.linkCampaigns}<span aria-hidden="true">&rarr;</span>
-        </a>
-      </div>
-    </Band>
+    </section>
 
-    <Band tone="tint" id="start" eyebrow={h.start.eyebrow} heading={h.start.heading} body={h.start.body}>
-      <div class="grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-20 items-start">
-        <StepList steps={h.start.steps} />
-        <div class="lg:pt-6">
-          <p class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)] text-balance">
-            {h.start.priceBefore}<Price money={firstPaid} lang={lang} />{h.start.priceAfter}
-          </p>
-          <a href={link('/pricing')} class="mt-4 inline-flex items-center gap-2 text-base font-semibold text-[var(--color-primary)] underline underline-offset-4 hover:opacity-80">
-            {h.start.priceLink}<span aria-hidden="true">&rarr;</span>
-          </a>
-          <div data-cta="start" class="mt-10">
-            <a
-              href={CALL_SCORING_SIGNUP}
-              class="inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold text-white bg-[var(--color-primary)] hover:opacity-90 rounded-lg transition-all"
-            >
-              {h.hero.ctaPrimary}
-            </a>
-          </div>
+    <section class="band-tint py-24 md:py-32 px-6">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-[0.9fr_1.4fr] gap-12 lg:gap-20 items-center">
+        <div>
+          <h2 class="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-[var(--color-foreground)] text-balance">{h.replaces.heading}</h2>
+          <p class="mt-6 text-lg md:text-xl leading-relaxed text-[var(--color-muted)] text-pretty">{h.replaces.body}</p>
         </div>
+        <table class="w-full text-left">
+          <thead>
+            <tr class="text-sm font-semibold uppercase tracking-wider text-[var(--color-muted)]">
+              <th scope="col" class="pb-4 pr-6 font-semibold">{h.replaces.insteadOf}</th>
+              <th scope="col" class="pb-4 font-semibold">{h.replaces.inFineguide}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              h.replaces.rows.map((r) => (
+                <tr class="border-t border-[var(--color-border)]">
+                  <td class="py-5 pr-6 text-base md:text-lg text-[var(--color-muted)]">{r.instead}</td>
+                  <td class="py-5">
+                    <a href={link(r.href)} class="group inline-flex items-center gap-2 text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)]">
+                      {r.part}
+                      <span aria-hidden="true" class="text-[var(--color-primary)] transition-transform group-hover:translate-x-0.5">&rarr;</span>
+                    </a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
       </div>
-    </Band>
+    </section>
 
-    <Band eyebrow={h.more.eyebrow} heading={h.more.heading}>
-      <ul class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12">
-        {
-          h.more.items.map((m) => (
-            <li class="border-t border-[var(--color-border)]">
-              <a href={link(m.href)} class="group block py-6">
-                <span class="flex items-center gap-2 text-lg font-semibold text-[var(--color-foreground)] group-hover:text-[var(--color-primary)]">
-                  {m.title}
-                  <span aria-hidden="true" class="text-[var(--color-primary)]">&rarr;</span>
-                </span>
-                <span class="mt-2 block text-base text-[var(--color-muted)] leading-relaxed">{m.desc}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </Band>
+    <section id="plans" class="pt-24 md:pt-32 pb-16 md:pb-20 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <div class="max-w-3xl">
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-[var(--color-foreground)] text-balance">{h.pricing.heading}</h2>
+            <p class="mt-6 text-lg md:text-xl leading-relaxed text-[var(--color-muted)] text-pretty">{h.pricing.body}</p>
+          </div>
+          <a href={link('/pricing')} class="shrink-0 inline-flex items-center gap-2 text-base font-semibold text-[var(--color-primary)] underline underline-offset-4 hover:opacity-80">
+            {h.pricing.compare}<span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <ul data-cta="plans" class="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-12">
+          {
+            plans.map((p) => (
+              <li class="flex flex-col border-t-2 border-[var(--color-primary)] pt-6">
+                <p class="flex items-center gap-3 text-lg font-semibold text-[var(--color-foreground)]">
+                  {p.name}
+                  {p.popular && <span class="rounded-full bg-[var(--color-primary)] px-2.5 py-0.5 text-xs font-semibold text-white">{t.pricingPlans.mostPopular}</span>}
+                </p>
+                <p class="mt-3 font-[var(--font-display)] text-4xl font-semibold tracking-tight tabular-nums text-[var(--color-foreground)]">
+                  <Price money={p.price} lang={lang} />
+                  <span class="text-base font-normal text-[var(--color-muted)]">{h.pricing.perMonth}</span>
+                </p>
+                <p class="mt-4 text-base text-[var(--color-muted)] leading-relaxed">{p.desc}</p>
+                <p class="mt-5 text-base font-semibold text-[var(--color-foreground)]">{p.credits}</p>
+                <p class="mt-1 text-base text-[var(--color-muted)] leading-relaxed">{p.creditsNote}</p>
+                <div class="mt-auto pt-8"><a
+                  href={signup}
+                  class={`inline-flex w-full items-center justify-center rounded-lg px-5 py-3 text-base font-semibold transition-all ${p.free ? 'border border-[var(--color-primary)] bg-[var(--color-primary)] text-white hover:opacity-90' : 'border border-[var(--color-border)] bg-white text-[var(--color-foreground)] hover:border-[var(--color-foreground)]'}`}
+                >
+                  {p.free ? t.pricingPlans.ctaFree : t.pricingPlans.ctaPaid}
+                </a></div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
 
-    <SecurityStrip t={t} lang={lang} />
+    <section id="security" class="band-tint py-20 md:py-24 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+          <h2 class="text-3xl md:text-4xl font-semibold tracking-tight leading-tight text-[var(--color-foreground)] text-balance">{h.security.heading}</h2>
+          <a href={link('/enterprise')} class="shrink-0 inline-flex items-center gap-2 text-base font-semibold text-[var(--color-primary)] underline underline-offset-4 hover:opacity-80">
+            {h.security.link}<span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <dl class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-10">
+          {
+            h.security.items.map((i) => (
+              <div class="border-t border-[var(--color-border)] pt-6">
+                <dt class="text-lg font-semibold text-[var(--color-foreground)]">{i.term}</dt>
+                <dd class="mt-3 text-base text-[var(--color-muted)] leading-relaxed">{i.desc}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </section>
 
-    <ClosingCta
-      heading={h.closing.heading}
-      body={h.closing.body}
-      ctaPrimary={h.closing.ctaPrimary}
-      ctaSecondary={h.closing.ctaSecondary}
-      primaryHref={CALL_SCORING_SIGNUP}
-      lang={lang}
-    />
+    <ClosingCta heading={h.closing.heading} body={h.closing.body} ctaPrimary={h.closing.ctaPrimary} ctaSecondary={h.closing.ctaSecondary} lang={lang} />
 
     {/* Every software guide and the comparisons people search for most: the home page is the most-linked page, and
         without these links Google had found the guides but never fetched them (Search Console, 2026-12-10). After the
-        closing call to action, so they do not stand between a visitor and the trial. */}
-    <FurtherReading
-      lang={lang}
-      label={{ en: 'Software guides', ro: 'Ghiduri de software', ru: 'Обзоры программ' }[lang as 'en' | 'ro' | 'ru'] ?? 'Software guides'}
-      guideSlugs={BEST_GUIDES.map((g) => g.slug)}
-      compares={compares}
-    />
+        closing call to action and folded, so they do not stand between a visitor and starting; folded links are still read. */}
+    <details class="group px-6 pb-16">
+      <summary class="max-w-7xl mx-auto flex cursor-pointer list-none items-center gap-2 text-base font-semibold text-[var(--color-muted)] hover:text-[var(--color-foreground)] [&::-webkit-details-marker]:hidden">
+        {h.guides}
+        <span aria-hidden="true" class="transition-transform group-open:rotate-90">&rsaquo;</span>
+      </summary>
+      <div class="-mx-6 mt-8">
+        <FurtherReading
+          lang={lang}
+          label={h.guides}
+          guideSlugs={BEST_GUIDES.map((g) => g.slug)}
+          compares={compares}
+        />
+      </div>
+    </details>
   </main>
   <Footer t={t} lang={lang} />
+
+  {/* The tour's tabs: click, or the arrow keys, Home and End once a tab has focus. Without JavaScript the first part shows. */}
+  <script is:inline>
+    (function () {
+      var root = document.querySelector('[data-tour]');
+      if (!root) return;
+      var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
+      function show(i, focus) {
+        tabs.forEach(function (t, j) {
+          var on = j === i;
+          t.setAttribute('aria-selected', String(on));
+          t.tabIndex = on ? 0 : -1;
+          var panel = document.getElementById(t.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !on;
+        });
+        if (focus) tabs[i].focus();
+        tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(i, false); });
+        t.addEventListener('keydown', function (e) {
+          var n = tabs.length, k = e.key;
+          if (k === 'ArrowRight') show((i + 1) % n, true);
+          else if (k === 'ArrowLeft') show((i - 1 + n) % n, true);
+          else if (k === 'Home') show(0, true);
+          else if (k === 'End') show(n - 1, true);
+          else return;
+          e.preventDefault();
+        });
+      });
+      // Load the other screens once the page is idle, so switching tabs shows them at once.
+      var warm = function () { root.querySelectorAll('img[loading="lazy"]').forEach(function (img) { img.loading = 'eager'; }); };
+      if ('requestIdleCallback' in window) requestIdleCallback(warm); else setTimeout(warm, 1500);
+    })();
+  </script>
 </Layout>

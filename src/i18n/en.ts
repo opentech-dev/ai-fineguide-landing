@@ -25,7 +25,7 @@ export const en = {
 
   // --- Footer ---
   footer: {
-    tagline: 'The next-generation platform for business operations, bringing conversations, CRM, voice, and workspace onto one AI-native spine.',
+    tagline: 'One platform for every customer conversation: AI assistants on chat and phone, a team inbox, a CRM and call scoring.',
     product: 'Product',
     company: 'Company',
     about: 'About',
@@ -41,9 +41,9 @@ export const en = {
 
   // --- Homepage meta ---
   indexMeta: {
-    title: 'Fineguide | AI call scoring and AI phone agents for sales and service teams',
+    title: 'Fineguide | AI assistants, CRM and call scoring in one platform',
     description:
-      'Every sales and service call scored against your own scorecard, with the reason for each mark and a daily list of calls to review. AI phone agents scored the same way. 20 calls free.',
+      'AI that answers your chats and calls, one inbox for your team, a CRM that fills itself and a score on every call. One platform for every customer conversation. Start free.',
   },
 
   // --- Hero ---

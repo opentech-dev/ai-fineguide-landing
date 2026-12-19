@@ -1,322 +1,418 @@
 /**
  * Copy for the home page (/, /ro/, /ru/). The made languages are translated from the built English page.
  *
- * The page leads with call scoring for sales and service teams of about 10 to 200 people, then the AI phone agent
- * scored the same way, then the rest of the platform as links: call scoring is where clients spend nearly all their
- * usage (growth research, 2026-12-18, ai-fineguide-project docs/marketing/GROWTH-RESEARCH-2026-12.md).
+ * The page explains Fineguide as one platform: what it does for a business (the hero and a tour of the product's real
+ * screens), how one customer conversation moves through it, which tools it replaces, and what it costs. Every screen
+ * shown is a real screenshot of the product from public/images/guide/ (sample data, already public in the guides).
  *
- * Every figure is a fact, read where the comment beside it says. The example call in the hero is marked as an example.
+ * Figures: 10 channels (eight messaging channels, email and phone, as the home page's JSON-LD lists them); 1,500+
+ * conversations in November 2026 (counted 2026-12-10, the figure the old home page carried, src/i18n/en.ts numbers);
+ * 26,000+ calls (VoiceQaConversation rows transcribed or scored, production, 2026-12-19: 25,994); 24 and 14 languages
+ * (the old home page's numbers band). Plan names and prices come from the pricing page's own data.
  */
 import type { Lang } from '../i18n/utils';
 
-type Rule = { name: string; passed: boolean; comment: string };
+/** `crop` shows part of a screenshot, zoomed: its left and top edge and its width, as fractions of the image. */
+export type Shot = { src: string; width: number; height: number; alt: string; crop?: { x: number; y: number; w: number } };
+
+const shot = (name: string, width: number, height: number, alt: string, crop?: Shot['crop']): Shot => ({
+  src: `/images/guide/${name}`,
+  width,
+  height,
+  alt,
+  crop,
+});
 
 export interface HomeCopy {
-  hero: { eyebrow: string; title: string; subtitle: string; ctaPrimary: string; ctaSecondary: string };
-  example: {
-    label: string;
+  hero: {
     title: string;
-    meta: string;
-    score: number;
-    /** "out of 100 · 3 of 5 points met" */
-    outOf: (met: number, total: number) => string;
-    rules: Rule[];
-    footnote: string;
-    mark: { met: string; missed: string };
+    subtitle: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
+    note: string;
   };
+  tour: { label: string; tabs: { tab: string; caption: string; href: string; link: string; shot: Shot }[] };
   facts: { value: string; label: string }[];
-  manager: { eyebrow: string; heading: string; body: string; items: { term: string; desc: string }[]; link: string };
-  coaching: { eyebrow: string; heading: string; body: string; link: string; playLabel: string };
-  agent: { eyebrow: string; heading: string; body: string; items: { term: string; desc: string }[]; link: string; linkCampaigns: string };
-  start: { eyebrow: string; heading: string; body: string; steps: string[]; priceBefore: string; priceAfter: string; priceLink: string };
-  more: { eyebrow: string; heading: string; items: { href: string; title: string; desc: string }[] };
+  flow: { heading: string; body: string; steps: { title: string; body: string; shot: Shot }[] };
+  replaces: { heading: string; body: string; insteadOf: string; inFineguide: string; rows: { instead: string; part: string; href: string }[] };
+  pricing: { heading: string; body: string; perMonth: string; compare: string };
+  security: { heading: string; link: string; items: { term: string; desc: string }[] };
+  guides: string;
   closing: { heading: string; body: string; ctaPrimary: string; ctaSecondary: string };
 }
 
+// Image sizes are the 1600-wide files' own (an 800-wide copy sits beside each).
+const S = {
+  // The tour's screens are shown whole on a wide screen; `crop` is the part a phone shows, zoomed.
+  inbox: (alt: string) => shot('messages-handover-website', 1600, 1412, alt, { x: 0.42, y: 0.15, w: 0.5 }),
+  dashboard: (alt: string) => shot('crm-dashboard', 1600, 1428, alt, { x: 0.165, y: 0.04, w: 0.5 }),
+  coaching: (alt: string) => shot('voiceqa-reports-coaching', 1600, 1000, alt, { x: 0.14, y: 0.08, w: 0.5 }),
+  campaign: (alt: string) => shot('campaign-report-full', 1600, 1500, alt, { x: 0, y: 0.0, w: 0.52 }),
+  // The story's four pictures are zoomed on the part each step is about.
+  instagram: (alt: string) => shot('messages-handover-instagram', 1600, 1245, alt, { x: 0.415, y: 0.16, w: 0.585 }),
+  deal: (alt: string) => shot('crm-deal-page', 1600, 1000, alt, { x: 0, y: 0, w: 0.76 }),
+  call: (alt: string) => shot('voiceqa-call-evaluation', 1600, 1000, alt, { x: 0.145, y: 0, w: 0.62 }),
+  calling: (alt: string) => shot('campaign-contacts', 1600, 1989, alt, { x: 0, y: 0, w: 0.62 }),
+  // Shown whole, across the full width of the last step.
+  workflows: (alt: string) => shot('workflow-templates', 1600, 590, alt),
+};
+
 const en: HomeCopy = {
   hero: {
-    eyebrow: 'Call scoring for sales and service teams',
-    title: 'Know how every call went.',
+    title: 'Answer every customer. Win more of them.',
     subtitle:
-      'For teams of 10 to 200 on the phone. Fineguide scores every call against your scorecard and shows which calls need a manager today.',
-    ctaPrimary: 'Score 20 of your calls free',
-    ctaSecondary: 'Schedule a demo',
+      'For sales, support and call-centre teams: AI that answers chats and calls, one inbox, a CRM that fills itself and a score on every call.',
+    ctaPrimary: 'Start free',
+    ctaSecondary: 'Book a demo',
+    note: 'Free plan, no card needed.',
   },
-  example: {
-    label: 'Example',
-    title: 'Inbound sales call',
-    meta: '6 min 40 s · scorecard of 5 points',
-    score: 72,
-    outOf: (met, total) => `out of 100 · ${met} of ${total} points met`,
-    rules: [
-      { name: 'Greeted the caller and said who they are', passed: true, comment: 'Gave the company name and their own in the first line.' },
-      { name: 'Asked what the caller needs before naming a price', passed: true, comment: 'Asked about timing and budget first.' },
-      { name: 'Explained the price clearly', passed: true, comment: 'Said what is included and what costs extra.' },
-      { name: 'Confirmed how to reach the caller', passed: false, comment: 'Did not check the email the offer goes to.' },
-      { name: 'Agreed the next step', passed: false, comment: 'The call ended without a time to follow up.' },
+  tour: {
+    label: 'What do you want to do first?',
+    tabs: [
+      {
+        tab: 'Answer chats',
+        caption:
+          'The assistant answers on your website, WhatsApp, Instagram, Telegram and more, and brings in a colleague when a person should take over. One thread, nothing lost.',
+        href: '/ai-assistants',
+        link: 'About AI assistants',
+        shot: S.inbox('The Messages inbox: an assistant answers a customer about a damaged delivery, then hands the chat to a colleague'),
+      },
+      {
+        tab: 'Run sales',
+        caption: 'Contacts, companies, deals and tasks, filled in from the conversations. Revenue, pipeline and why deals were lost, on one screen.',
+        href: '/crm',
+        link: 'About the CRM',
+        shot: S.dashboard('The CRM dashboard: won revenue, open pipeline by stage, deals won and lost, tasks and deals that need attention'),
+      },
+      {
+        tab: 'Score calls',
+        caption: 'Every call scored against your own scorecard. See each agent point by point, and what to coach first.',
+        href: '/call-scoring',
+        link: 'About call scoring',
+        shot: S.coaching('Call scoring reports: each staff member scored by scorecard point, with what to work on first'),
+      },
+      {
+        tab: 'Call with AI',
+        caption: 'Your AI agent answers your numbers and calls a list for you: it asks your questions, passes the call to a person when it should, and reports what came of every call.',
+        href: '/voice-ai',
+        link: 'About AI calls',
+        shot: S.campaign('A finished survey campaign: 128 people called, the outcome of each call and the questions asked'),
+      },
     ],
-    footnote: 'Every mark comes with the lines from the call behind it.',
-    mark: { met: 'Met', missed: 'Missed' },
   },
   facts: [
-    // VoiceQaConversation rows transcribed or scored, production, 2026-12-19: 25,994.
-    { value: '26,000+', label: 'client calls transcribed and analysed in Fineguide' },
-    // The same figure the old home page gave: languages a call-quality report can be written in.
-    { value: '30', label: 'languages for scores and coaching notes' },
-    // The sources Voice QA imports from today (src/data/call-scoring.ts, sources). Aircall waits for a real account.
-    { value: 'Any recording', label: 'Twilio, 3CX, Asterisk, FreePBX, SIP, the Android app, the API or an upload' },
+    { value: '10', label: 'channels, from website chat and WhatsApp to email and phone' },
+    { value: '1,500+', label: 'customer conversations answered by our assistants in November' },
+    { value: '26,000+', label: 'client calls transcribed and analysed to date' },
+    { value: '24', label: 'languages in chat, and 14 on AI phone calls' },
   ],
-  manager: {
-    eyebrow: 'What a manager gets',
-    heading: 'Every call, scored the same way, every day.',
-    body: 'A manager can listen to a few calls a day. Fineguide scores all of them, so you see what really happens on the phone.',
-    items: [
-      { term: 'Your own scorecard', desc: 'Write what a good call sounds like, in plain words, or start from a ready scorecard for sales or service. Each team has its own.' },
-      { term: 'The reason for every mark', desc: 'Each point comes back with the lines from the call that earned it and one suggestion for the agent.' },
-      { term: 'What needs attention today', desc: 'Each morning, the calls with a low score or a missed point you care about, so you start there and not at the top of a call log.' },
-      { term: 'Where the team loses customers', desc: 'Scores by team, agent and scorecard point, over time, so training goes where it is needed.' },
-    ],
-    link: 'How call scoring works',
-  },
-  coaching: {
-    eyebrow: 'Then coach',
-    heading: 'Coach on the exact moment the call went wrong.',
-    body: 'Open any scored call in Deep dive: the whole call on one timeline, every lost point where it was lost, and notes your agent hears on their own call.',
-    link: 'How call coaching works',
-    playLabel: 'Play the 7-minute tour of Deep dive',
-  },
-  agent: {
-    eyebrow: 'AI phone agent',
-    heading: 'Put an AI agent on the calls your team cannot take, and score it like your people.',
-    body: 'The same scorecard checks the AI’s calls next to your agents’, with the same evidence, so you know whether it is good enough before customers tell you.',
-    items: [
-      { term: 'Inbound and outbound', desc: 'Answers on your number over SIP, and calls a list for you in an outbound campaign you can pause at any time.' },
-      { term: 'In 14 languages', desc: 'It answers in the caller’s language and hands the call to a person when it should.' },
-      { term: 'Scored like a person', desc: 'Its recordings go through the same scorecard and the same Needs attention list as everyone else’s.' },
-    ],
-    link: 'About the AI phone agent',
-    linkCampaigns: 'About outbound campaigns',
-  },
-  start: {
-    eyebrow: 'Start this week',
-    heading: 'Twenty of your own calls say more than any demo.',
-    body: 'The trial runs on real calls from your team, so what you see is your team.',
+  flow: {
+    heading: 'One conversation, from first message to follow-up.',
+    body: 'Because it is one platform, what a customer says on Monday is in front of whoever talks to them on Friday.',
     steps: [
-      'Create your account. It is free and needs no card.',
-      'Pick a ready scorecard for sales or service calls, or write your own.',
-      'Add 20 calls in your first 14 days: upload them, or connect your phone system.',
-      'Read the scores and the calls Needs attention picks out. Choose a plan only if it helps.',
+      {
+        title: 'Answered, day or night',
+        body: 'The assistant answers on any channel from your own documents and prices, and hands the thread to a colleague when a person should step in.',
+        shot: S.instagram('An Instagram chat: the assistant answers, then a colleague takes over and settles the refund'),
+      },
+      {
+        title: 'Called by your AI agent',
+        body: 'Your AI agent works through a call list in each person’s language, tries again when nobody answers, and records what came of every call.',
+        shot: S.calling('A campaign in progress: 54 of 128 people called, each with the call’s status, a retry when nobody answered, and the recording'),
+      },
+      {
+        title: 'Recorded in the CRM',
+        body: 'The contact, the deal and what they asked for go into the CRM, so the next person starts from the whole story.',
+        shot: S.deal('A deal page: stage, value, next step, what the customer asked for and the team’s comments'),
+      },
+      {
+        title: 'Every call checked',
+        body: 'Sales and support calls are transcribed and scored against your scorecard, with the lines from the call behind each mark.',
+        shot: S.call('A scored call: the quality score, how the customer’s mood moved, and a summary of what happened'),
+      },
+      {
+        title: 'Followed up on time',
+        body: 'Workflows raise the task, route the email or send the follow-up, so nothing waits on somebody remembering.',
+        shot: S.workflows('Workflow templates: route a new email, escalate an unanswered one, act after a resolved chat, coach after a low-scoring call, chase stale deals, follow up a won deal'),
+      },
     ],
-    priceBefore: 'Paid plans start at ',
-    priceAfter: ' a month.',
-    priceLink: 'See all plans',
   },
-  more: {
-    eyebrow: 'Also in Fineguide',
-    heading: 'One account for the rest of your customer work.',
+  replaces: {
+    heading: 'One platform instead of seven tools.',
+    body: 'Most teams join these up with exports and copy and paste. In Fineguide they share one customer record and one bill.',
+    insteadOf: 'Instead of',
+    inFineguide: 'In Fineguide',
+    rows: [
+      { instead: 'A website chatbot', part: 'AI assistants on 10 channels', href: '/ai-assistants' },
+      { instead: 'A shared inbox', part: 'Messages and inbox', href: '/messages' },
+      { instead: 'A CRM', part: 'AI CRM', href: '/crm' },
+      { instead: 'A call quality tool', part: 'Call scoring and coaching', href: '/call-scoring' },
+      { instead: 'An AI voice agent', part: 'AI telephony', href: '/voice-ai' },
+      { instead: 'An outbound dialer', part: 'Campaigns', href: '/campaigns' },
+      { instead: 'An automation tool', part: 'Automations and MCP connectors', href: '/automations' },
+    ],
+  },
+  pricing: {
+    heading: 'One price for the whole platform.',
+    body: 'Credits pay for the AI work, chat replies, AI calls and call scoring, and your team shares them. Start free and move up when you need more.',
+    perMonth: '/month',
+    compare: 'Compare plans',
+  },
+  security: {
+    heading: 'Your customers’ data, handled with care.',
+    link: 'Enterprise deployment',
     items: [
-      { href: '/ai-assistants', title: 'AI assistants', desc: 'Answer customers on your website, WhatsApp, Telegram, Instagram and Messenger.' },
-      { href: '/crm', title: 'AI CRM', desc: 'Contacts, companies, deals and tasks, filled in from calls and chats.' },
-      { href: '/messages', title: 'Messages and inbox', desc: 'Chat and email in one team inbox, with routing and departments.' },
-      { href: '/campaigns', title: 'Campaigns', desc: 'Outbound calls run by your AI agent over a list you choose.' },
-      { href: '/automations', title: 'Automations', desc: 'Workflows, webhooks and n8n, so a scored call can start the next step.' },
-      { href: '/mcp', title: 'MCP connectors', desc: 'Work with your calls and your CRM from ChatGPT or Claude.' },
+      { term: 'Encrypted', desc: 'Every connection is encrypted, and the passwords, tokens and API keys you save are encrypted at rest.' },
+      { term: 'Only what each person needs', desc: 'Give each teammate the parts of Fineguide and the departments they work in, and nothing else.' },
+      { term: 'GDPR', desc: 'Our privacy terms follow the GDPR and the UK GDPR, and we report a data breach within 72 hours.' },
+      { term: 'On your own servers', desc: 'Under an enterprise contract, Fineguide runs on your infrastructure, so you decide what leaves your network.' },
     ],
   },
+  guides: 'Software guides and comparisons',
   closing: {
-    heading: 'See your own calls scored.',
-    body: '20 calls free in your first 14 days, up to 10 minutes each. The account is free and needs no card.',
-    ctaPrimary: 'Score 20 of your calls free',
-    ctaSecondary: 'Schedule a demo',
+    heading: 'Start with one job. Grow into the rest.',
+    body: 'Create a free account, connect one channel or upload a few calls, and see it work on your own customers.',
+    ctaPrimary: 'Start free',
+    ctaSecondary: 'Book a demo',
   },
 };
 
 const ro: HomeCopy = {
   hero: {
-    eyebrow: 'Evaluarea apelurilor pentru echipe de vânzări și suport',
-    title: 'Aflați cum a decurs fiecare apel.',
+    title: 'Răspundeți fiecărui client. Câștigați mai mulți.',
     subtitle:
-      'Pentru echipe de 10 până la 200 de oameni la telefon. Fineguide evaluează fiecare apel după grila dumneavoastră și arată ce apeluri cer atenția unui manager azi.',
-    ctaPrimary: 'Evaluați gratuit 20 de apeluri',
+      'Pentru echipe de vânzări, suport și call-center: AI care răspunde la chaturi și apeluri, un inbox comun, un CRM care se completează singur și o notă pentru fiecare apel.',
+    ctaPrimary: 'Începeți gratuit',
     ctaSecondary: 'Programați o demonstrație',
+    note: 'Plan gratuit, fără card.',
   },
-  example: {
-    label: 'Exemplu',
-    title: 'Apel de vânzări primit',
-    meta: '6 min 40 s · grilă de 5 puncte',
-    score: 72,
-    outOf: (met, total) => `din 100 · ${met} din ${total} puncte îndeplinite`,
-    rules: [
-      { name: 'A salutat și s-a prezentat', passed: true, comment: 'A spus numele companiei și pe al său din prima frază.' },
-      { name: 'A aflat ce îi trebuie clientului înainte de preț', passed: true, comment: 'A întrebat întâi de termen și buget.' },
-      { name: 'A explicat clar prețul', passed: true, comment: 'A spus ce este inclus și ce costă în plus.' },
-      { name: 'A confirmat datele de contact', passed: false, comment: 'Nu a verificat adresa de email pentru ofertă.' },
-      { name: 'A stabilit pasul următor', passed: false, comment: 'Apelul s-a încheiat fără o oră pentru revenire.' },
+  tour: {
+    label: 'Cu ce vreți să începeți?',
+    tabs: [
+      {
+        tab: 'Răspunsuri pe chat',
+        caption:
+          'Asistentul răspunde pe site, WhatsApp, Instagram, Telegram și nu numai și cheamă un coleg când trebuie să preia un om. Un singur fir, nimic pierdut.',
+        href: '/ai-assistants',
+        link: 'Despre asistenții AI',
+        shot: S.inbox('Inboxul Messages: un asistent răspunde unui client despre o livrare deteriorată, apoi predă chatul unui coleg'),
+      },
+      {
+        tab: 'Vânzări',
+        caption: 'Contacte, companii, oportunități și sarcini, completate din conversații. Venituri, pipeline și motivele pierderilor, pe un singur ecran.',
+        href: '/crm',
+        link: 'Despre CRM',
+        shot: S.dashboard('Panoul CRM: venituri câștigate, pipeline pe etape, oportunități câștigate și pierdute, sarcini'),
+      },
+      {
+        tab: 'Evaluarea apelurilor',
+        caption: 'Fiecare apel evaluat după grila dumneavoastră. Vedeți fiecare operator punct cu punct și ce să antrenați întâi.',
+        href: '/call-scoring',
+        link: 'Despre evaluarea apelurilor',
+        shot: S.coaching('Rapoarte: fiecare operator evaluat pe punctele grilei, cu ce are de lucrat întâi'),
+      },
+      {
+        tab: 'Apeluri cu AI',
+        caption: 'Agentul AI răspunde la numerele dumneavoastră și sună o listă: pune întrebările dumneavoastră, transferă apelul unui om când trebuie și raportează rezultatul fiecărui apel.',
+        href: '/voice-ai',
+        link: 'Despre apelurile AI',
+        shot: S.campaign('O campanie de sondaj încheiată: 128 de persoane sunate și rezultatul fiecărui apel'),
+      },
     ],
-    footnote: 'Fiecare notă vine cu replicile din apel care o justifică.',
-    mark: { met: 'Îndeplinit', missed: 'Ratat' },
   },
   facts: [
-    { value: '26.000+', label: 'apeluri ale clienților transcrise și analizate în Fineguide' },
-    { value: '30', label: 'de limbi pentru evaluări și note de coaching' },
-    { value: 'Orice înregistrare', label: 'Twilio, 3CX, Asterisk, FreePBX, SIP, aplicația Android, API-ul sau o încărcare' },
+    { value: '10', label: 'canale, de la chatul de pe site și WhatsApp la email și telefon' },
+    { value: '1.500+', label: 'conversații cu clienți la care au răspuns asistenții noștri în noiembrie' },
+    { value: '26.000+', label: 'apeluri ale clienților transcrise și analizate până acum' },
+    { value: '24', label: 'de limbi în chat și 14 în apelurile AI' },
   ],
-  manager: {
-    eyebrow: 'Ce primește managerul',
-    heading: 'Fiecare apel, evaluat la fel, în fiecare zi.',
-    body: 'Un manager poate asculta câteva apeluri pe zi. Fineguide le evaluează pe toate, ca să vedeți ce se întâmplă cu adevărat la telefon.',
-    items: [
-      { term: 'Grila dumneavoastră', desc: 'Scrieți în cuvinte simple cum sună un apel bun sau porniți de la o grilă gata făcută pentru vânzări ori suport. Fiecare echipă are grila ei.' },
-      { term: 'Motivul fiecărei note', desc: 'Fiecare punct vine cu replicile din apel care l-au adus și o sugestie pentru operator.' },
-      { term: 'Ce cere atenție azi', desc: 'În fiecare dimineață, apelurile cu notă mică sau cu un punct ratat care contează pentru dumneavoastră.' },
-      { term: 'Unde pierde echipa clienți', desc: 'Note pe echipă, operator și punct din grilă, în timp, ca instruirea să meargă unde e nevoie.' },
-    ],
-    link: 'Cum funcționează evaluarea apelurilor',
-  },
-  coaching: {
-    eyebrow: 'Apoi coaching',
-    heading: 'Faceți coaching pe momentul exact în care apelul a mers prost.',
-    body: 'Deschideți orice apel evaluat în Deep dive: tot apelul pe o linie a timpului, fiecare punct pierdut acolo unde s-a pierdut și note pe care operatorul le aude pe propriul apel.',
-    link: 'Cum funcționează coachingul',
-    playLabel: 'Porniți turul de 7 minute al Deep dive',
-  },
-  agent: {
-    eyebrow: 'Agent telefonic AI',
-    heading: 'Puneți un agent AI pe apelurile la care echipa nu ajunge și evaluați-l ca pe oamenii dumneavoastră.',
-    body: 'Aceeași grilă verifică apelurile AI-ului alături de ale operatorilor, cu aceleași dovezi, ca să știți dacă e destul de bun înainte să v-o spună clienții.',
-    items: [
-      { term: 'Apeluri primite și date', desc: 'Răspunde pe numărul dumneavoastră prin SIP și sună o listă într-o campanie pe care o puteți opri oricând.' },
-      { term: 'În 14 limbi', desc: 'Vorbește în limba celui care sună și transferă apelul unui om atunci când trebuie.' },
-      { term: 'Evaluat ca un om', desc: 'Înregistrările lui trec prin aceeași grilă și aceeași listă Needs attention ca ale tuturor.' },
-    ],
-    link: 'Despre agentul telefonic AI',
-    linkCampaigns: 'Despre campaniile de apeluri',
-  },
-  start: {
-    eyebrow: 'Începeți săptămâna aceasta',
-    heading: 'Douăzeci de apeluri proprii spun mai mult decât orice demonstrație.',
-    body: 'Perioada de probă rulează pe apeluri reale ale echipei, deci vedeți echipa dumneavoastră.',
+  flow: {
+    heading: 'O conversație, de la primul mesaj până la revenire.',
+    body: 'Fiind o singură platformă, ce spune clientul luni este în fața oricui vorbește cu el vineri.',
     steps: [
-      'Creați contul. Este gratuit și nu cere card.',
-      'Alegeți o grilă gata făcută pentru vânzări sau suport, ori scrieți-o pe a dumneavoastră.',
-      'Adăugați 20 de apeluri în primele 14 zile: încărcați-le sau conectați centrala telefonică.',
-      'Citiți notele și apelurile alese de Needs attention. Alegeți un plan doar dacă vă ajută.',
+      {
+        title: 'Răspuns zi și noapte',
+        body: 'Asistentul răspunde pe orice canal din documentele și prețurile dumneavoastră și predă firul unui coleg când trebuie să intervină un om.',
+        shot: S.instagram('Un chat pe Instagram: asistentul răspunde, apoi un coleg preia și rezolvă rambursarea'),
+      },
+      {
+        title: 'Sunat de agentul AI',
+        body: 'Agentul AI parcurge o listă de apeluri în limba fiecărei persoane, încearcă din nou când nu răspunde nimeni și înregistrează rezultatul fiecărui apel.',
+        shot: S.calling('O campanie în desfășurare: 54 din 128 de persoane sunate, fiecare cu starea apelului, o reîncercare când nu a răspuns nimeni și înregistrarea'),
+      },
+      {
+        title: 'Înregistrat în CRM',
+        body: 'Contactul, oportunitatea și ce a cerut clientul ajung în CRM, așa că următorul om pornește de la toată povestea.',
+        shot: S.deal('Pagina unei oportunități: etapa, valoarea, pasul următor și comentariile echipei'),
+      },
+      {
+        title: 'Fiecare apel verificat',
+        body: 'Apelurile de vânzări și suport sunt transcrise și evaluate după grila dumneavoastră, cu replicile din apel în spatele fiecărei note.',
+        shot: S.call('Un apel evaluat: nota de calitate, starea clientului pe parcursul apelului și un rezumat'),
+      },
+      {
+        title: 'Revenire la timp',
+        body: 'Fluxurile creează sarcina, direcționează emailul sau trimit revenirea, ca nimic să nu depindă de memoria cuiva.',
+        shot: S.workflows('Șabloane de fluxuri: rutarea emailurilor noi, escaladarea celor fără răspuns, coaching după un apel slab, revenire după o vânzare'),
+      },
     ],
-    priceBefore: 'Planurile plătite încep de la ',
-    priceAfter: ' pe lună.',
-    priceLink: 'Vedeți toate planurile',
   },
-  more: {
-    eyebrow: 'Tot în Fineguide',
-    heading: 'Un singur cont pentru restul lucrului cu clienții.',
+  replaces: {
+    heading: 'O platformă în loc de șapte instrumente.',
+    body: 'Majoritatea echipelor le leagă cu exporturi și copy-paste. În Fineguide au o singură fișă de client și o singură factură.',
+    insteadOf: 'În loc de',
+    inFineguide: 'În Fineguide',
+    rows: [
+      { instead: 'Un chatbot pentru site', part: 'Asistenți AI pe 10 canale', href: '/ai-assistants' },
+      { instead: 'Un inbox comun', part: 'Mesaje și inbox', href: '/messages' },
+      { instead: 'Un CRM', part: 'CRM cu AI', href: '/crm' },
+      { instead: 'Un instrument de calitate a apelurilor', part: 'Evaluarea apelurilor și coaching', href: '/call-scoring' },
+      { instead: 'Un agent vocal AI', part: 'Telefonie AI', href: '/voice-ai' },
+      { instead: 'Un dialer pentru apeluri ieșite', part: 'Campanii', href: '/campaigns' },
+      { instead: 'Un instrument de automatizare', part: 'Automatizări și conectori MCP', href: '/automations' },
+    ],
+  },
+  pricing: {
+    heading: 'Un singur preț pentru toată platforma.',
+    body: 'Creditele plătesc munca AI, răspunsurile pe chat, apelurile AI și evaluarea apelurilor, iar echipa le folosește împreună. Începeți gratuit și treceți mai sus când aveți nevoie.',
+    perMonth: '/lună',
+    compare: 'Comparați planurile',
+  },
+  security: {
+    heading: 'Datele clienților, tratate cu grijă.',
+    link: 'Instalare enterprise',
     items: [
-      { href: '/ai-assistants', title: 'Asistenți AI', desc: 'Răspund clienților pe site, WhatsApp, Telegram, Instagram și Messenger.' },
-      { href: '/crm', title: 'CRM cu AI', desc: 'Contacte, companii, oportunități și sarcini, completate din apeluri și chaturi.' },
-      { href: '/messages', title: 'Mesaje și inbox', desc: 'Chat și email într-un inbox comun, cu rutare și departamente.' },
-      { href: '/campaigns', title: 'Campanii', desc: 'Apeluri ieșite făcute de agentul AI pe o listă aleasă de dumneavoastră.' },
-      { href: '/automations', title: 'Automatizări', desc: 'Fluxuri, webhookuri și n8n, ca un apel evaluat să pornească pasul următor.' },
-      { href: '/mcp', title: 'Conectori MCP', desc: 'Lucrați cu apelurile și CRM-ul din ChatGPT sau Claude.' },
+      { term: 'Criptat', desc: 'Fiecare conexiune este criptată, iar parolele, tokenurile și cheile API salvate sunt criptate și în repaus.' },
+      { term: 'Doar ce îi trebuie fiecăruia', desc: 'Dați fiecărui coleg doar părțile din Fineguide și departamentele în care lucrează.' },
+      { term: 'GDPR', desc: 'Politica noastră de confidențialitate urmează GDPR și GDPR-ul britanic, iar o încălcare a securității datelor o raportăm în 72 de ore.' },
+      { term: 'Pe serverele dumneavoastră', desc: 'Printr-un contract enterprise, Fineguide rulează pe infrastructura dumneavoastră și decideți ce iese din rețea.' },
     ],
   },
+  guides: 'Ghiduri de software și comparații',
   closing: {
-    heading: 'Vedeți propriile apeluri evaluate.',
-    body: '20 de apeluri gratuite în primele 14 zile, de până la 10 minute fiecare. Contul este gratuit și nu cere card.',
-    ctaPrimary: 'Evaluați gratuit 20 de apeluri',
+    heading: 'Începeți cu un lucru. Creșteți spre restul.',
+    body: 'Creați un cont gratuit, conectați un canal sau încărcați câteva apeluri și vedeți cum funcționează cu clienții dumneavoastră.',
+    ctaPrimary: 'Începeți gratuit',
     ctaSecondary: 'Programați o demonstrație',
   },
 };
 
 const ru: HomeCopy = {
   hero: {
-    eyebrow: 'Оценка звонков для отделов продаж и поддержки',
-    title: 'Знайте, как прошёл каждый звонок.',
+    title: 'Отвечайте каждому клиенту. Выигрывайте больше.',
     subtitle:
-      'Для команд от 10 до 200 человек на телефоне. Fineguide оценивает каждый звонок по вашему чек-листу и показывает, какие звонки руководителю стоит разобрать сегодня.',
-    ctaPrimary: 'Оценить 20 звонков бесплатно',
+      'Для отделов продаж, поддержки и колл-центров: ИИ, который отвечает в чатах и на звонки, общий ящик, CRM, которая заполняется сама, и оценка каждого звонка.',
+    ctaPrimary: 'Начать бесплатно',
     ctaSecondary: 'Записаться на демо',
+    note: 'Бесплатный тариф, карта не нужна.',
   },
-  example: {
-    label: 'Пример',
-    title: 'Входящий звонок отдела продаж',
-    meta: '6 мин 40 с · чек-лист из 5 пунктов',
-    score: 72,
-    outOf: (met, total) => `из 100 · выполнено ${met} из ${total} пунктов`,
-    rules: [
-      { name: 'Поздоровался и представился', passed: true, comment: 'Назвал компанию и себя в первой фразе.' },
-      { name: 'Выяснил потребность до цены', passed: true, comment: 'Сначала спросил о сроках и бюджете.' },
-      { name: 'Понятно объяснил цену', passed: true, comment: 'Сказал, что входит в цену и что оплачивается отдельно.' },
-      { name: 'Уточнил контакты клиента', passed: false, comment: 'Не проверил email, на который уйдёт предложение.' },
-      { name: 'Договорился о следующем шаге', passed: false, comment: 'Звонок закончился без времени следующего контакта.' },
+  tour: {
+    label: 'С чего хотите начать?',
+    tabs: [
+      {
+        tab: 'Отвечать в чатах',
+        caption:
+          'Ассистент отвечает на сайте, в WhatsApp, Instagram, Telegram и других каналах и зовёт коллегу, когда нужен человек. Одна переписка, ничего не теряется.',
+        href: '/ai-assistants',
+        link: 'Об ИИ-ассистентах',
+        shot: S.inbox('Общий ящик: ассистент отвечает клиенту о повреждённой доставке и передаёт чат коллеге'),
+      },
+      {
+        tab: 'Вести продажи',
+        caption: 'Контакты, компании, сделки и задачи, заполненные из разговоров. Выручка, воронка и причины проигрышей на одном экране.',
+        href: '/crm',
+        link: 'О CRM',
+        shot: S.dashboard('Дашборд CRM: выручка, воронка по этапам, выигранные и проигранные сделки, задачи'),
+      },
+      {
+        tab: 'Оценивать звонки',
+        caption: 'Каждый звонок оценён по вашему чек-листу. Видно каждого оператора по пунктам и чему учить в первую очередь.',
+        href: '/call-scoring',
+        link: 'Об оценке звонков',
+        shot: S.coaching('Отчёты: каждый оператор по пунктам чек-листа и над чем работать в первую очередь'),
+      },
+      {
+        tab: 'Звонить с ИИ',
+        caption: 'ИИ-агент отвечает на ваши номера и обзванивает список: задаёт ваши вопросы, передаёт звонок человеку, когда нужно, и сообщает итог каждого звонка.',
+        href: '/voice-ai',
+        link: 'Об ИИ-звонках',
+        shot: S.campaign('Завершённый опрос: 128 человек обзвонено, итог каждого звонка и заданные вопросы'),
+      },
     ],
-    footnote: 'За каждой оценкой стоят реплики из звонка.',
-    mark: { met: 'Выполнено', missed: 'Не выполнено' },
   },
   facts: [
-    { value: '26 000+', label: 'звонков клиентов расшифровано и проанализировано в Fineguide' },
-    { value: '30', label: 'языков для оценок и заметок для обучения' },
-    { value: 'Любая запись', label: 'Twilio, 3CX, Asterisk, FreePBX, SIP, приложение для Android, API или загрузка файла' },
+    { value: '10', label: 'каналов, от чата на сайте и WhatsApp до почты и телефона' },
+    { value: '1 500+', label: 'разговоров с клиентами, на которые ответили наши ассистенты в ноябре' },
+    { value: '26 000+', label: 'звонков клиентов расшифровано и проанализировано на сегодня' },
+    { value: '24', label: 'языка в чате и 14 в ИИ-звонках' },
   ],
-  manager: {
-    eyebrow: 'Что получает руководитель',
-    heading: 'Каждый звонок оценён одинаково, каждый день.',
-    body: 'Руководитель успевает прослушать несколько звонков в день. Fineguide оценивает все, и вы видите, что на самом деле происходит на линии.',
-    items: [
-      { term: 'Ваш чек-лист', desc: 'Опишите простыми словами, каким должен быть хороший звонок, или начните с готового чек-листа для продаж или поддержки. У каждой команды свой.' },
-      { term: 'Причина каждой оценки', desc: 'К каждому пункту приложены реплики из звонка и один совет оператору.' },
-      { term: 'Что разобрать сегодня', desc: 'Каждое утро звонки с низкой оценкой или с пропущенным важным для вас пунктом.' },
-      { term: 'Где команда теряет клиентов', desc: 'Оценки по командам, операторам и пунктам чек-листа во времени, чтобы обучать там, где нужно.' },
-    ],
-    link: 'Как работает оценка звонков',
-  },
-  coaching: {
-    eyebrow: 'Потом обучение',
-    heading: 'Разбирайте именно тот момент, где звонок пошёл не так.',
-    body: 'Откройте любой оценённый звонок в Deep dive: весь звонок на одной шкале времени, каждый потерянный балл там, где он потерян, и заметки, которые оператор слышит на своём звонке.',
-    link: 'Как работает обучение операторов',
-    playLabel: 'Смотреть 7-минутный обзор Deep dive',
-  },
-  agent: {
-    eyebrow: 'ИИ-агент для звонков',
-    heading: 'Поставьте ИИ-агента на звонки, до которых не доходит команда, и оценивайте его как сотрудника.',
-    body: 'Тот же чек-лист проверяет звонки ИИ рядом со звонками операторов, с теми же доказательствами, и вы знаете, хорош ли он, раньше, чем скажут клиенты.',
-    items: [
-      { term: 'Входящие и исходящие', desc: 'Отвечает на ваш номер через SIP и обзванивает список в кампании, которую можно остановить в любой момент.' },
-      { term: 'На 14 языках', desc: 'Говорит на языке звонящего и передаёт звонок человеку, когда это нужно.' },
-      { term: 'Оценивается как человек', desc: 'Его записи проходят тот же чек-лист и тот же список Needs attention, что и у всех.' },
-    ],
-    link: 'Об ИИ-агенте для звонков',
-    linkCampaigns: 'Об исходящих кампаниях',
-  },
-  start: {
-    eyebrow: 'Начните на этой неделе',
-    heading: 'Двадцать ваших звонков скажут больше любого демо.',
-    body: 'Пробный период идёт на реальных звонках вашей команды, поэтому вы видите свою команду.',
+  flow: {
+    heading: 'Один разговор, от первого сообщения до следующего шага.',
+    body: 'Это одна платформа, поэтому то, что клиент сказал в понедельник, видит любой, кто говорит с ним в пятницу.',
     steps: [
-      'Создайте аккаунт. Это бесплатно, карта не нужна.',
-      'Выберите готовый чек-лист для продаж или поддержки или напишите свой.',
-      'Добавьте 20 звонков за первые 14 дней: загрузите их или подключите АТС.',
-      'Прочитайте оценки и звонки из Needs attention. Выбирайте тариф, только если это помогает.',
+      {
+        title: 'Ответ днём и ночью',
+        body: 'Ассистент отвечает в любом канале по вашим документам и ценам и передаёт переписку коллеге, когда нужен человек.',
+        shot: S.instagram('Чат в Instagram: ассистент отвечает, затем коллега подключается и оформляет возврат'),
+      },
+      {
+        title: 'Звонок от ИИ-агента',
+        body: 'ИИ-агент обзванивает список на языке каждого человека, перезванивает, если никто не ответил, и записывает итог каждого звонка.',
+        shot: S.calling('Идущая кампания: обзвонено 54 из 128 человек, у каждого статус звонка, повтор, если никто не ответил, и запись'),
+      },
+      {
+        title: 'Записано в CRM',
+        body: 'Контакт, сделка и то, что просил клиент, попадают в CRM, и следующий сотрудник начинает со всей истории.',
+        shot: S.deal('Страница сделки: этап, сумма, следующий шаг и комментарии команды'),
+      },
+      {
+        title: 'Каждый звонок проверен',
+        body: 'Звонки продаж и поддержки расшифровываются и оцениваются по вашему чек-листу, с репликами из звонка за каждой оценкой.',
+        shot: S.call('Оценённый звонок: оценка качества, настроение клиента по ходу звонка и итог'),
+      },
+      {
+        title: 'Следующий шаг вовремя',
+        body: 'Сценарии ставят задачу, направляют письмо или отправляют напоминание, и ничего не зависит от чьей-то памяти.',
+        shot: S.workflows('Шаблоны сценариев: маршрутизация новых писем, эскалация неотвеченных, обучение после слабого звонка, работа с выигранной сделкой'),
+      },
     ],
-    priceBefore: 'Платные тарифы от ',
-    priceAfter: ' в месяц.',
-    priceLink: 'Все тарифы',
   },
-  more: {
-    eyebrow: 'Ещё в Fineguide',
-    heading: 'Один аккаунт для остальной работы с клиентами.',
+  replaces: {
+    heading: 'Одна платформа вместо семи сервисов.',
+    body: 'Обычно их связывают выгрузками и копированием. В Fineguide у них одна карточка клиента и один счёт.',
+    insteadOf: 'Вместо',
+    inFineguide: 'В Fineguide',
+    rows: [
+      { instead: 'Чат-бот для сайта', part: 'ИИ-ассистенты в 10 каналах', href: '/ai-assistants' },
+      { instead: 'Общий ящик', part: 'Сообщения и общий ящик', href: '/messages' },
+      { instead: 'CRM', part: 'CRM с ИИ', href: '/crm' },
+      { instead: 'Сервис контроля качества звонков', part: 'Оценка звонков и обучение', href: '/call-scoring' },
+      { instead: 'Голосовой ИИ-агент', part: 'ИИ-телефония', href: '/voice-ai' },
+      { instead: 'Автообзвон', part: 'Кампании', href: '/campaigns' },
+      { instead: 'Сервис автоматизации', part: 'Автоматизации и коннекторы MCP', href: '/automations' },
+    ],
+  },
+  pricing: {
+    heading: 'Одна цена за всю платформу.',
+    body: 'Кредиты оплачивают работу ИИ: ответы в чатах, ИИ-звонки и оценку звонков, и команда расходует их вместе. Начните бесплатно и переходите выше, когда понадобится.',
+    perMonth: '/мес',
+    compare: 'Сравнить тарифы',
+  },
+  security: {
+    heading: 'Данные ваших клиентов под защитой.',
+    link: 'Развёртывание для enterprise',
     items: [
-      { href: '/ai-assistants', title: 'ИИ-ассистенты', desc: 'Отвечают клиентам на сайте, в WhatsApp, Telegram, Instagram и Messenger.' },
-      { href: '/crm', title: 'CRM с ИИ', desc: 'Контакты, компании, сделки и задачи, заполненные по звонкам и чатам.' },
-      { href: '/messages', title: 'Сообщения и общий ящик', desc: 'Чат и почта в одном ящике команды, с маршрутизацией и отделами.' },
-      { href: '/campaigns', title: 'Кампании', desc: 'Исходящие звонки ИИ-агента по выбранному вами списку.' },
-      { href: '/automations', title: 'Автоматизации', desc: 'Сценарии, вебхуки и n8n, чтобы оценённый звонок запускал следующий шаг.' },
-      { href: '/mcp', title: 'Коннекторы MCP', desc: 'Работайте со звонками и CRM из ChatGPT или Claude.' },
+      { term: 'Шифрование', desc: 'Все соединения зашифрованы, а сохранённые пароли, токены и API-ключи хранятся в зашифрованном виде.' },
+      { term: 'Только нужный доступ', desc: 'Каждому сотруднику доступны только те части Fineguide и те отделы, с которыми он работает.' },
+      { term: 'GDPR', desc: 'Наша политика конфиденциальности следует GDPR и британскому GDPR, а об утечке данных мы сообщаем в течение 72 часов.' },
+      { term: 'На ваших серверах', desc: 'По enterprise-договору Fineguide работает на вашей инфраструктуре, и вы решаете, что покидает вашу сеть.' },
     ],
   },
+  guides: 'Обзоры программ и сравнения',
   closing: {
-    heading: 'Посмотрите оценки своих звонков.',
-    body: '20 звонков бесплатно за первые 14 дней, до 10 минут каждый. Аккаунт бесплатный, карта не нужна.',
-    ctaPrimary: 'Оценить 20 звонков бесплатно',
+    heading: 'Начните с одной задачи. Добавьте остальное потом.',
+    body: 'Создайте бесплатный аккаунт, подключите один канал или загрузите несколько звонков и посмотрите, как это работает с вашими клиентами.',
+    ctaPrimary: 'Начать бесплатно',
     ctaSecondary: 'Записаться на демо',
   },
 };
