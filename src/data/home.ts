@@ -59,7 +59,7 @@ const S = {
 
 const en: HomeCopy = {
   hero: {
-    title: 'Answer every customer. Win more of them.',
+    title: 'Every customer conversation, in one place.',
     subtitle:
       'For sales, support and call-centre teams: AI that answers chats and calls, one inbox, a CRM that fills itself and a score on every call.',
     ctaPrimary: 'Start free',
@@ -179,7 +179,7 @@ const en: HomeCopy = {
 
 const ro: HomeCopy = {
   hero: {
-    title: 'Răspundeți fiecărui client. Câștigați mai mulți.',
+    title: 'Fiecare conversație cu clienții, într-un singur loc.',
     subtitle:
       'Pentru echipe de vânzări, suport și call-center: AI care răspunde la chaturi și apeluri, un inbox comun, un CRM care se completează singur și o notă pentru fiecare apel.',
     ctaPrimary: 'Începeți gratuit',
@@ -299,7 +299,7 @@ const ro: HomeCopy = {
 
 const ru: HomeCopy = {
   hero: {
-    title: 'Отвечайте каждому клиенту. Выигрывайте больше.',
+    title: 'Все разговоры с клиентами в одном месте.',
     subtitle:
       'Для отделов продаж, поддержки и колл-центров: ИИ, который отвечает в чатах и на звонки, общий ящик, CRM, которая заполняется сама, и оценка каждого звонка.',
     ctaPrimary: 'Начать бесплатно',
