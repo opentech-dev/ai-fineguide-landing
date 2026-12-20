@@ -695,7 +695,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Where does the call list come from?',
-          a: 'Upload a CSV, pick existing contacts, select by tag, or combine all three. Save a filter as a segment and point later campaigns at it.',
+          a: 'Upload a CSV, pick existing contacts, select by tag, or combine all three. Save the list as a segment and point later campaigns at it; a segment keeps the contacts it was saved with.',
         },
         {
           q: 'Can I test a call campaign before it calls customers?',
@@ -735,7 +735,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'De unde vine lista de apelat?',
-          a: 'Încărcați un CSV, alegeți contacte existente, selectați după etichetă sau le combinați pe toate trei. Salvați un filtru ca segment și îndreptați spre el campaniile următoare.',
+          a: 'Încărcați un CSV, alegeți contacte existente, selectați după etichetă sau le combinați pe toate trei. Salvați lista ca segment și îndreptați spre el campaniile următoare; un segment păstrează contactele cu care a fost salvat.',
         },
         {
           q: 'Pot testa o campanie de apeluri înainte să sune clienții?',
