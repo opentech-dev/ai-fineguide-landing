@@ -23,8 +23,9 @@ export const VOICE_AI_SIGNUP = 'https://app.fineguide.ai/register?start=phone-ag
 
 const S = {
   // Zoomed on the part each step is about (`crop`, src/data/home.ts), so the screen reads at the width it is shown.
-  // The hero is inbound: each of the business's numbers and the AI assistant that answers it.
-  answers: (alt: string) => guideShot('number-routing', 1600, 667, alt, { x: 0.18, y: 0.1, w: 0.66 }),
+  // The hero is the assistant's own Voice page, captured from the app's preview with made-up details: the languages it
+  // answers in, its greeting, and returning callers greeted by name from Contacts.
+  answers: (alt: string) => guideShot('voice-settings', 1600, 770, alt),
   // Captured from the app's preview (telephony-integration-new) with made-up details, cut above the setup steps.
   connect: (alt: string) => guideShot('telephony-connect-sip', 1600, 672, alt),
   knows: (alt: string) => guideShot('learning-context-documents', 1600, 923, alt, { x: 0.2, y: 0.06, w: 0.78 }),
@@ -46,7 +47,7 @@ const en: LandingCopy = {
       'An AI agent on the numbers you already have. It answers in 14 languages, knows callers from your CRM, puts a person on the line when the caller asks, and turns every missed chance into a callback task.',
     ctaPrimary: 'Start free',
     ctaSecondary: 'Book a demo',
-    shot: S.answers('Number routing: four of the business’s own phone numbers, three answered by an AI assistant'),
+    shot: S.answers('The assistant’s voice settings: seven languages, its greeting, and returning callers greeted by name'),
   },
   how: {
     eyebrow: 'How it works',
@@ -129,7 +130,7 @@ const ro: LandingCopy = {
       'Un agent AI pe numerele pe care le aveți deja. Răspunde în 14 limbi, recunoaște apelanții din CRM, face legătura cu un om când apelantul cere și transformă fiecare apel pierdut într-o sarcină de revenire.',
     ctaPrimary: 'Începeți gratuit',
     ctaSecondary: 'Programați o demonstrație',
-    shot: S.answers('Rutarea numerelor: patru numere de telefon ale firmei, trei dintre ele preluate de un asistent AI'),
+    shot: S.answers('Setările de voce ale asistentului: șapte limbi, salutul și apelanții cunoscuți salutați pe nume'),
   },
   how: {
     eyebrow: 'Cum funcționează',
@@ -212,7 +213,7 @@ const ru: LandingCopy = {
       'ИИ-агент на номерах, которые у вас уже есть. Он отвечает на 14 языках, узнаёт звонящих по CRM, соединяет с сотрудником, когда его просят, и превращает каждый упущенный звонок в задачу перезвонить.',
     ctaPrimary: 'Начать бесплатно',
     ctaSecondary: 'Записаться на демо',
-    shot: S.answers('Маршрутизация номеров: четыре собственных номера компании, на три из них отвечает ИИ-ассистент'),
+    shot: S.answers('Голосовые настройки ассистента: семь языков, приветствие и приветствие постоянных клиентов по имени'),
   },
   how: {
     eyebrow: 'Как это работает',
@@ -285,90 +286,3 @@ export function voiceAiLanding(lang: Lang): LandingCopy {
   return lang === 'ro' ? ro : lang === 'ru' ? ru : en;
 }
 
-/**
- * The hero's call card (src/components/landing/CallCard.astro): one after-hours call, drawn, not a screenshot. It shows
- * only what the hero says the agent does: it answers when nobody is free, knows the caller from the CRM and leaves a
- * callback task. It books nothing and promises no time, since the agent does not read anybody's calendar.
- */
-export interface CallCardCopy {
-  label: string;
-  status: string;
-  number: string;
-  when: string;
-  answering: string;
-  initials: string;
-  caller: string;
-  callerShort: string;
-  known: string;
-  aiName: string;
-  lines: { ai: boolean; text: string }[];
-  taskTitle: string;
-  taskDetail: string;
-}
-
-const callEn: CallCardCopy = {
-  label: 'Illustration of a call: after hours, the AI agent answers, knows the caller from the CRM and leaves a callback task',
-  status: 'Incoming call',
-  number: '+44 20 7946 0321',
-  when: '21:42, office closed',
-  answering: 'AI agent answering',
-  initials: 'DP',
-  caller: 'Daniel Price',
-  callerShort: 'Daniel',
-  known: 'Known from your CRM · customer since 2025',
-  aiName: 'AI agent',
-  lines: [
-    { ai: true, text: 'Good evening, Bellmont Dental. How can I help?' },
-    { ai: false, text: 'Hi, I need to move my appointment on Thursday.' },
-    { ai: true, text: 'Of course, Daniel. I’ll ask the clinic to call you tomorrow morning with a new time. Is this number best?' },
-    { ai: false, text: 'Yes, this one. Thank you.' },
-  ],
-  taskTitle: 'Callback task created',
-  taskDetail: 'Call Daniel Price to move Thursday’s appointment · due tomorrow, 09:00',
-};
-
-const callRo: CallCardCopy = {
-  label: 'Ilustrația unui apel: după program, agentul AI răspunde, recunoaște apelantul din CRM și lasă o sarcină de revenire',
-  status: 'Apel primit',
-  number: '+44 20 7946 0321',
-  when: '21:42, după program',
-  answering: 'Răspunde agentul AI',
-  initials: 'DP',
-  caller: 'Daniel Price',
-  callerShort: 'Daniel',
-  known: 'Cunoscut din CRM · client din 2025',
-  aiName: 'Agent AI',
-  lines: [
-    { ai: true, text: 'Bună seara, Bellmont Dental. Cu ce vă pot ajuta?' },
-    { ai: false, text: 'Bună, aș vrea să mut programarea de joi.' },
-    { ai: true, text: 'Desigur, Daniel. Rog clinica să vă sune mâine dimineață cu o oră nouă. Vă sunăm la acest număr?' },
-    { ai: false, text: 'Da, la acesta. Mulțumesc.' },
-  ],
-  taskTitle: 'Sarcină de revenire creată',
-  taskDetail: 'Sunați-l pe Daniel Price pentru a muta programarea de joi · termen mâine, 09:00',
-};
-
-const callRu: CallCardCopy = {
-  label: 'Иллюстрация звонка: в нерабочее время ИИ-агент отвечает, узнаёт звонящего по CRM и создаёт задачу перезвонить',
-  status: 'Входящий звонок',
-  number: '+44 20 7946 0321',
-  when: '21:42, офис закрыт',
-  answering: 'Отвечает ИИ-агент',
-  initials: 'DP',
-  caller: 'Daniel Price',
-  callerShort: 'Daniel',
-  known: 'Известен по CRM · клиент с 2025 года',
-  aiName: 'ИИ-агент',
-  lines: [
-    { ai: true, text: 'Добрый вечер, Bellmont Dental. Чем могу помочь?' },
-    { ai: false, text: 'Здравствуйте, мне нужно перенести запись на четверг.' },
-    { ai: true, text: 'Конечно, Дэниел. Попрошу клинику перезвонить вам завтра утром и предложить новое время. Звонить на этот номер?' },
-    { ai: false, text: 'Да, на этот. Спасибо.' },
-  ],
-  taskTitle: 'Задача перезвонить создана',
-  taskDetail: 'Позвонить Daniel Price, перенести запись на четверг · срок завтра, 09:00',
-};
-
-export function voiceAiCall(lang: Lang): CallCardCopy {
-  return lang === 'ro' ? callRo : lang === 'ru' ? callRu : callEn;
-}
