@@ -47,6 +47,7 @@ const S = {
   inbox: (alt: string) => shot('messages-handover-website', 1600, 1412, alt, { x: 0.42, y: 0.15, w: 0.5 }),
   dashboard: (alt: string) => shot('crm-dashboard', 1600, 1428, alt, { x: 0.165, y: 0.04, w: 0.5 }),
   coaching: (alt: string) => shot('voiceqa-reports-coaching', 1600, 1000, alt, { x: 0.14, y: 0.08, w: 0.5 }),
+  deepDive: (alt: string) => shot('voiceqa-deep-dive', 1600, 1000, alt, { x: 0.095, y: 0.04, w: 0.56 }),
   campaign: (alt: string) => shot('campaign-report-full', 1600, 1500, alt, { x: 0, y: 0.0, w: 0.52 }),
   // The story's four pictures are zoomed on the part each step is about.
   instagram: (alt: string) => shot('messages-handover-instagram', 1600, 1245, alt, { x: 0.415, y: 0.16, w: 0.585 }),
@@ -86,10 +87,10 @@ const en: HomeCopy = {
       },
       {
         tab: 'Score calls',
-        caption: 'Every call scored against your own scorecard. See each agent point by point, and what to coach first.',
+        caption: 'Every call scored against your own scorecard. Open one in Deep dive to see where it went wrong and coach the exact moment.',
         href: '/call-scoring',
         link: 'About call scoring',
-        shot: S.coaching('Call scoring reports: each staff member scored by scorecard point, with what to work on first'),
+        shot: S.deepDive('Deep dive on a scored call: the timeline with the customer’s mood and every lost point, the transcript, and coaching notes on the moments that mattered'),
       },
       {
         tab: 'Call with AI',
@@ -206,10 +207,10 @@ const ro: HomeCopy = {
       },
       {
         tab: 'Evaluarea apelurilor',
-        caption: 'Fiecare apel evaluat după grila dumneavoastră. Vedeți fiecare operator punct cu punct și ce să antrenați întâi.',
+        caption: 'Fiecare apel evaluat după grila dumneavoastră. Deschideți unul în Deep dive ca să vedeți unde a mers prost și să antrenați exact acel moment.',
         href: '/call-scoring',
         link: 'Despre evaluarea apelurilor',
-        shot: S.coaching('Rapoarte: fiecare operator evaluat pe punctele grilei, cu ce are de lucrat întâi'),
+        shot: S.deepDive('Deep dive pe un apel evaluat: cronologia cu starea clientului și fiecare punct pierdut, transcrierea și notițele de antrenament pe momentele importante'),
       },
       {
         tab: 'Apeluri cu AI',
@@ -326,10 +327,10 @@ const ru: HomeCopy = {
       },
       {
         tab: 'Оценивать звонки',
-        caption: 'Каждый звонок оценён по вашему чек-листу. Видно каждого оператора по пунктам и чему учить в первую очередь.',
+        caption: 'Каждый звонок оценён по вашему чек-листу. Откройте его в Deep dive, чтобы увидеть, где разговор пошёл не так, и разобрать именно этот момент.',
         href: '/call-scoring',
         link: 'Об оценке звонков',
-        shot: S.coaching('Отчёты: каждый оператор по пунктам чек-листа и над чем работать в первую очередь'),
+        shot: S.deepDive('Deep dive по оценённому звонку: шкала с настроением клиента и каждым потерянным баллом, расшифровка и заметки для разбора на важных моментах'),
       },
       {
         tab: 'Звонить с ИИ',
