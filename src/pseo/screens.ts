@@ -136,6 +136,11 @@ const CAPTIONS: Record<string, Caption> = {
     ro: 'Pagina Rutarea numerelor din Fineguide: patru numere, trei rutate către asistenți și unul nerutat',
     ru: 'Страница маршрутизации номеров в Fineguide: четыре номера, три закреплены за ассистентами, один без маршрута',
   },
+  'voiceqa-deep-dive': {
+    en: 'A scored call in Voice QA’s Deep dive: the score, the customer’s mood over the call, every lost point on the timeline, the transcript and the coaching notes',
+    ro: 'Un apel evaluat în Deep dive din Voice QA: scorul, starea clientului pe parcursul apelului, fiecare punct pierdut pe cronologie, transcrierea și notițele de antrenament',
+    ru: 'Оценённый звонок в Deep dive в Voice QA: балл, настроение клиента по ходу звонка, каждый потерянный балл на шкале, расшифровка и заметки для разбора',
+  },
   'voiceqa-call-evaluation': {
     en: 'A call’s evaluation in Voice QA: quality score, whether it was booked and why not, sentiment, satisfaction and the recording',
     ro: 'Evaluarea unui apel în Voice QA: scorul de calitate, dacă s-a făcut rezervarea și de ce nu, sentimentul, satisfacția și înregistrarea',

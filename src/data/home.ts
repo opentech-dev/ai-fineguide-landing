@@ -47,12 +47,12 @@ const S = {
   inbox: (alt: string) => shot('messages-handover-website', 1600, 1412, alt, { x: 0.42, y: 0.15, w: 0.5 }),
   dashboard: (alt: string) => shot('crm-dashboard', 1600, 1428, alt, { x: 0.165, y: 0.04, w: 0.5 }),
   coaching: (alt: string) => shot('voiceqa-reports-coaching', 1600, 1000, alt, { x: 0.14, y: 0.08, w: 0.5 }),
-  deepDive: (alt: string) => shot('voiceqa-deep-dive', 1600, 1000, alt, { x: 0.095, y: 0.04, w: 0.56 }),
+  deepDive: (alt: string) => shot('voiceqa-deep-dive', 1600, 1000, alt, { x: 0.123, y: 0.012, w: 0.56 }),
   campaign: (alt: string) => shot('campaign-report-full', 1600, 1500, alt, { x: 0, y: 0.0, w: 0.52 }),
   // The story's four pictures are zoomed on the part each step is about.
   instagram: (alt: string) => shot('messages-handover-instagram', 1600, 1245, alt, { x: 0.415, y: 0.16, w: 0.585 }),
   deal: (alt: string) => shot('crm-deal-page', 1600, 1000, alt, { x: 0, y: 0, w: 0.76 }),
-  call: (alt: string) => shot('voiceqa-call-evaluation', 1600, 1000, alt, { x: 0.145, y: 0, w: 0.62 }),
+  call: (alt: string) => shot('voiceqa-deep-dive', 1600, 1000, alt, { x: 0.123, y: 0.5, w: 0.62 }),
   calling: (alt: string) => shot('campaign-contacts', 1600, 1989, alt, { x: 0, y: 0, w: 0.62 }),
   // Shown whole, across the full width of the last step.
   workflows: (alt: string) => shot('workflow-templates', 1600, 590, alt),
@@ -129,7 +129,7 @@ const en: HomeCopy = {
       {
         title: 'Every call checked',
         body: 'Sales and support calls are transcribed and scored against your scorecard, with the lines from the call behind each mark.',
-        shot: S.call('A scored call: the quality score, how the customer’s mood moved, and a summary of what happened'),
+        shot: S.call('A scored call in Deep dive: the transcript line by line beside the manager’s notes on what went well and what to improve'),
       },
       {
         title: 'Followed up on time',
@@ -249,7 +249,7 @@ const ro: HomeCopy = {
       {
         title: 'Fiecare apel verificat',
         body: 'Apelurile de vânzări și suport sunt transcrise și evaluate după grila dumneavoastră, cu replicile din apel în spatele fiecărei note.',
-        shot: S.call('Un apel evaluat: nota de calitate, starea clientului pe parcursul apelului și un rezumat'),
+        shot: S.call('Un apel evaluat în Deep dive: transcrierea replică cu replică, lângă notițele managerului despre ce a mers bine și ce e de îmbunătățit'),
       },
       {
         title: 'Revenire la timp',
@@ -369,7 +369,7 @@ const ru: HomeCopy = {
       {
         title: 'Каждый звонок проверен',
         body: 'Звонки продаж и поддержки расшифровываются и оцениваются по вашему чек-листу, с репликами из звонка за каждой оценкой.',
-        shot: S.call('Оценённый звонок: оценка качества, настроение клиента по ходу звонка и итог'),
+        shot: S.call('Оценённый звонок в Deep dive: расшифровка по репликам рядом с заметками руководителя о том, что получилось и что улучшить'),
       },
       {
         title: 'Следующий шаг вовремя',

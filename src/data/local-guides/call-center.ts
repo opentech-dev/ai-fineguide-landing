@@ -188,11 +188,11 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             p: 'Recepția unei clinici nu are aceleași reguli ca vânzările. În Voice QA, fiecare departament are regulile lui: „s-a prezentat cu numele firmei”, „a confirmat data și ora”, „a propus o alternativă când data nu era liberă”, „n-a promis ceva ce nu putem livra”. Pentru fiecare regulă, evaluarea spune dacă a fost respectată, parțial sau deloc, cu citatul din apel și o sugestie concretă.',
           },
           fig(
-            'voiceqa-call-evaluation',
+            'voiceqa-deep-dive',
             1600,
             1000,
-            'Evaluarea unui apel în Voice QA: scorul de calitate, rezultatul apelului și motivul, sentimentul, satisfacția și regulile respectate sau nu',
-            'Evaluarea unui apel: scorul, rezultatul și motivul, tonul clientului de-a lungul apelului și fiecare regulă.',
+            'Un apel evaluat în Deep dive din Voice QA: scorul, starea clientului pe parcursul apelului, fiecare punct pierdut pe cronologie, transcrierea și notițele de antrenament',
+            'Un apel evaluat în Deep dive: unde a pierdut puncte, ce s-a spus și ce are agentul de îmbunătățit.',
           ),
           {
             h3: 'Ce vedeți la fiecare apel',
@@ -580,11 +580,11 @@ export const CALL_CENTER_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
             p: 'У регистратуры клиники другие правила, чем у отдела продаж. В Voice QA у каждого отдела свой набор: «представился с названием компании», «подтвердил дату и время», «предложил альтернативу, когда дата занята», «не пообещал того, что мы не можем выполнить». По каждому правилу оценка показывает, выполнено оно полностью, частично или нет, с цитатой из разговора и конкретной подсказкой.',
           },
           fig(
-            'voiceqa-call-evaluation',
+            'voiceqa-deep-dive',
             1600,
             1000,
-            'Оценка звонка в Voice QA: балл качества, итог звонка и его причина, настроение, удовлетворённость и результат по каждому правилу',
-            'Оценка звонка: балл, итог и причина, тон клиента по ходу разговора и каждое правило.',
+            'Оценённый звонок в Deep dive в Voice QA: балл, настроение клиента по ходу звонка, каждый потерянный балл на шкале, расшифровка и заметки для разбора',
+            'Оценённый звонок в Deep dive: где потеряны баллы, что было сказано и что сотруднику улучшить.',
           ),
           {
             h3: 'Что видно по каждому звонку',

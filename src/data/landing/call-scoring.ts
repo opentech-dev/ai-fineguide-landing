@@ -33,7 +33,7 @@ export { CALL_SCORING_SIGNUP } from '../call-scoring';
 
 const S = {
   // Zoomed on the part each picture is about (`crop`, src/data/home.ts), so the screen reads at the width it is shown.
-  evaluation: (alt: string) => guideShot('voiceqa-call-evaluation', 1600, 1000, alt, { x: 0.155, y: 0.075, w: 0.72 }),
+  evaluation: (alt: string) => guideShot('voiceqa-deep-dive', 1600, 1000, alt, { x: 0.123, y: 0.012, w: 0.7 }),
   scorecard: (alt: string) => guideShot('voiceqa-reports-coaching', 1600, 1000, alt, { x: 0.145, y: 0.4, w: 0.55 }),
   upload: (alt: string) => guideShot('voiceqa-upload', 1600, 875, alt, { x: 0, y: 0, w: 0.65 }),
   staff: (alt: string) => guideShot('voiceqa-staff-list', 1600, 1000, alt, { x: 0.145, y: 0.125, w: 0.72 }),
@@ -58,7 +58,7 @@ const en: LandingCopy = {
     ctaPrimary: p.hero.ctaPrimary,
     ctaSecondary: p.hero.ctaSecondary,
     shot: S.evaluation(
-      'A scored call: 38 out of 100, not booked because of price, the client and the agent, and the customer’s tone over the call',
+      'A scored call in Deep dive: 63 out of 100, not booked, the customer’s mood over the call, every lost point on the timeline and the coaching notes',
     ),
   },
   how: {
@@ -143,7 +143,7 @@ const ro: LandingCopy = {
     ctaPrimary: 'Evaluați gratuit 20 de apeluri',
     ctaSecondary: 'Programați o demonstrație',
     shot: S.evaluation(
-      'Un apel evaluat: 38 din 100, fără rezervare din cauza prețului, clientul și agentul, și starea clientului pe parcursul apelului',
+      'Un apel evaluat în Deep dive: 63 din 100, fără rezervare, starea clientului pe parcursul apelului, fiecare punct pierdut pe cronologie și notițele de antrenament',
     ),
   },
   how: {
@@ -228,7 +228,7 @@ const ru: LandingCopy = {
     ctaPrimary: 'Оценить 20 звонков бесплатно',
     ctaSecondary: 'Записаться на демо',
     shot: S.evaluation(
-      'Оценённый звонок: 38 из 100, без бронирования из-за цены, клиент и сотрудник и настроение клиента по ходу звонка',
+      'Оценённый звонок в Deep dive: 63 из 100, без бронирования, настроение клиента по ходу звонка, каждый потерянный балл на шкале и заметки для разбора',
     ),
   },
   how: {
