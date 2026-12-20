@@ -50,12 +50,12 @@ const S = {
   deepDive: (alt: string) => shot('voiceqa-deep-dive', 1600, 1000, alt, { x: 0.123, y: 0.012, w: 0.56 }),
   campaign: (alt: string) => shot('campaign-calling-live', 1600, 1000, alt, { x: 0, y: 0.15, w: 0.7 }),
   // The story's four pictures are zoomed on the part each step is about.
-  instagram: (alt: string) => shot('messages-handover-instagram', 1600, 1245, alt, { x: 0.415, y: 0.16, w: 0.585 }),
-  deal: (alt: string) => shot('crm-deal-page', 1600, 1000, alt, { x: 0, y: 0, w: 0.76 }),
-  call: (alt: string) => shot('voiceqa-deep-dive', 1600, 1000, alt, { x: 0.123, y: 0.5, w: 0.62 }),
-  calling: (alt: string) => shot('campaign-contacts', 1600, 1989, alt, { x: 0, y: 0, w: 0.62 }),
+  instagram: (alt: string) => shot('flow-chat', 1600, 1000, alt, { x: 0, y: 0, w: 1 }),
+  deal: (alt: string) => shot('flow-deal', 1600, 1000, alt, { x: 0, y: 0, w: 1 }),
+  call: (alt: string) => shot('flow-coaching', 1600, 1000, alt, { x: 0, y: 0, w: 1 }),
+  calling: (alt: string) => shot('flow-calling', 1600, 1000, alt, { x: 0, y: 0, w: 1 }),
   // Shown whole, across the full width of the last step.
-  workflows: (alt: string) => shot('workflow-templates', 1600, 590, alt),
+  workflows: (alt: string) => shot('flow-workflow', 1600, 676, alt),
 };
 
 const en: HomeCopy = {
@@ -114,27 +114,27 @@ const en: HomeCopy = {
       {
         title: 'Answered, day or night',
         body: 'The assistant answers on any channel from your own documents and prices, and hands the thread to a colleague when a person should step in.',
-        shot: S.instagram('An Instagram chat: the assistant answers, then a colleague takes over and settles the refund'),
+        shot: S.instagram('An Instagram chat: the customer asks for a refund, the assistant passes the chat to a colleague, and she settles it'),
       },
       {
         title: 'Called by your AI agent',
         body: 'Your AI agent works through a call list in each person’s language, tries again when nobody answers, and records what came of every call.',
-        shot: S.calling('A campaign in progress: 54 of 128 people called, each with the call’s status, a retry when nobody answered, and the recording'),
+        shot: S.calling('The calling list: three calls in progress, finished calls, and a number waiting to be tried again'),
       },
       {
         title: 'Recorded in the CRM',
         body: 'The contact and what they asked for go into the CRM, and a workflow can open the deal, so the next person starts from the whole story.',
-        shot: S.deal('A deal page: stage, value, next step, what the customer asked for and the team’s comments'),
+        shot: S.deal('A deal page: stage, next step, value, probability and what the customer asked for'),
       },
       {
         title: 'Every call checked',
         body: 'Sales and support calls are transcribed and scored against your scorecard, with the lines from the call behind each mark.',
-        shot: S.call('A scored call in Deep dive: the transcript line by line beside the manager’s notes on what went well and what to improve'),
+        shot: S.call('A coaching note on a scored call: what the agent did well, with the line from the call'),
       },
       {
         title: 'Followed up on time',
         body: 'Workflows raise the task, route the email or send the follow-up, so nothing waits on somebody remembering.',
-        shot: S.workflows('Workflow templates: route a new email, escalate an unanswered one, act after a resolved chat, coach after a low-scoring call, chase stale deals, follow up a won deal'),
+        shot: S.workflows('Workflow templates: escalate an unanswered email, follow up after a resolved chat, chase stale deals every weekday morning, and act when a deal is won'),
       },
     ],
   },
@@ -234,27 +234,27 @@ const ro: HomeCopy = {
       {
         title: 'Răspuns zi și noapte',
         body: 'Asistentul răspunde pe orice canal din documentele și prețurile dumneavoastră și predă firul unui coleg când trebuie să intervină un om.',
-        shot: S.instagram('Un chat pe Instagram: asistentul răspunde, apoi un coleg preia și rezolvă rambursarea'),
+        shot: S.instagram('Un chat pe Instagram: clientul cere o rambursare, asistentul predă chatul unei colege, iar ea rezolvă cererea'),
       },
       {
         title: 'Sunat de agentul AI',
         body: 'Agentul AI parcurge o listă de apeluri în limba fiecărei persoane, încearcă din nou când nu răspunde nimeni și înregistrează rezultatul fiecărui apel.',
-        shot: S.calling('O campanie în desfășurare: 54 din 128 de persoane sunate, fiecare cu starea apelului, o reîncercare când nu a răspuns nimeni și înregistrarea'),
+        shot: S.calling('Lista de apeluri: trei apeluri în curs, apeluri încheiate și un număr care așteaptă să fie sunat din nou'),
       },
       {
         title: 'Înregistrat în CRM',
         body: 'Contactul și ce a cerut clientul ajung în CRM, iar un flux automat poate deschide oportunitatea, așa că următorul om pornește de la toată povestea.',
-        shot: S.deal('Pagina unei oportunități: etapa, valoarea, pasul următor și comentariile echipei'),
+        shot: S.deal('Pagina unei oportunități: etapa, pasul următor, valoarea, probabilitatea și ce a cerut clientul'),
       },
       {
         title: 'Fiecare apel verificat',
         body: 'Apelurile de vânzări și suport sunt transcrise și evaluate după grila dumneavoastră, cu replicile din apel în spatele fiecărei note.',
-        shot: S.call('Un apel evaluat în Deep dive: transcrierea replică cu replică, lângă notițele managerului despre ce a mers bine și ce e de îmbunătățit'),
+        shot: S.call('O notiță de antrenament pe un apel evaluat: ce a făcut bine agentul, cu replica din apel'),
       },
       {
         title: 'Revenire la timp',
         body: 'Fluxurile creează sarcina, direcționează emailul sau trimit revenirea, ca nimic să nu depindă de memoria cuiva.',
-        shot: S.workflows('Șabloane de fluxuri: rutarea emailurilor noi, escaladarea celor fără răspuns, coaching după un apel slab, revenire după o vânzare'),
+        shot: S.workflows('Șabloane de fluxuri: escaladarea emailurilor fără răspuns, revenirea după un chat rezolvat, oportunitățile blocate în fiecare dimineață și ce urmează după o vânzare câștigată'),
       },
     ],
   },
@@ -354,27 +354,27 @@ const ru: HomeCopy = {
       {
         title: 'Ответ днём и ночью',
         body: 'Ассистент отвечает в любом канале по вашим документам и ценам и передаёт переписку коллеге, когда нужен человек.',
-        shot: S.instagram('Чат в Instagram: ассистент отвечает, затем коллега подключается и оформляет возврат'),
+        shot: S.instagram('Чат в Instagram: клиент просит вернуть деньги, ассистент передаёт чат сотруднице, и она всё решает'),
       },
       {
         title: 'Звонок от ИИ-агента',
         body: 'ИИ-агент обзванивает список на языке каждого человека, перезванивает, если никто не ответил, и записывает итог каждого звонка.',
-        shot: S.calling('Идущая кампания: обзвонено 54 из 128 человек, у каждого статус звонка, повтор, если никто не ответил, и запись'),
+        shot: S.calling('Список обзвона: три звонка идут, завершённые звонки и номер, который ждёт повторного звонка'),
       },
       {
         title: 'Записано в CRM',
         body: 'Контакт и то, что просил клиент, попадают в CRM, автоматизация может открыть сделку, и следующий сотрудник начинает со всей истории.',
-        shot: S.deal('Страница сделки: этап, сумма, следующий шаг и комментарии команды'),
+        shot: S.deal('Страница сделки: этап, следующий шаг, сумма, вероятность и что просил клиент'),
       },
       {
         title: 'Каждый звонок проверен',
         body: 'Звонки продаж и поддержки расшифровываются и оцениваются по вашему чек-листу, с репликами из звонка за каждой оценкой.',
-        shot: S.call('Оценённый звонок в Deep dive: расшифровка по репликам рядом с заметками руководителя о том, что получилось и что улучшить'),
+        shot: S.call('Заметка для разбора оценённого звонка: что сотрудник сделал хорошо, с репликой из звонка'),
       },
       {
         title: 'Следующий шаг вовремя',
         body: 'Сценарии ставят задачу, направляют письмо или отправляют напоминание, и ничего не зависит от чьей-то памяти.',
-        shot: S.workflows('Шаблоны сценариев: маршрутизация новых писем, эскалация неотвеченных, обучение после слабого звонка, работа с выигранной сделкой'),
+        shot: S.workflows('Шаблоны сценариев: эскалация писем без ответа, связь после закрытого чата, зависшие сделки каждое утро и действия после выигранной сделки'),
       },
     ],
   },
