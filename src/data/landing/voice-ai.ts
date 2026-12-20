@@ -23,8 +23,10 @@ export const VOICE_AI_SIGNUP = 'https://app.fineguide.ai/register?start=phone-ag
 
 const S = {
   // Zoomed on the part each step is about (`crop`, src/data/home.ts), so the screen reads at the width it is shown.
-  calling: (alt: string) => guideShot('campaign-contacts', 1600, 1989, alt, { x: 0, y: 0, w: 0.62 }),
-  numbers: (alt: string) => guideShot('number-routing', 1600, 667, alt, { x: 0.18, y: 0.1, w: 0.66 }),
+  // The hero is inbound: each of the business's numbers and the AI assistant that answers it.
+  answers: (alt: string) => guideShot('number-routing', 1600, 667, alt, { x: 0.18, y: 0.1, w: 0.66 }),
+  // Captured from the app's preview (telephony-integration-new) with made-up details, cut above the setup steps.
+  connect: (alt: string) => guideShot('telephony-connect-sip', 1600, 672, alt),
   knows: (alt: string) => guideShot('learning-context-documents', 1600, 923, alt, { x: 0.2, y: 0.06, w: 0.78 }),
   tasks: (alt: string) => guideShot('crm-tasks-board', 1600, 934, alt, { x: 0.17, y: 0.1, w: 0.56 }),
   campaign: (alt: string) => guideShot('campaign-report-full', 1600, 1500, alt, { x: 0, y: 0, w: 0.52 }),
@@ -44,7 +46,7 @@ const en: LandingCopy = {
       'An AI agent on the numbers you already have. It answers in 14 languages, knows callers from your CRM, puts a person on the line when the caller asks, and turns every missed chance into a callback task.',
     ctaPrimary: 'Start free',
     ctaSecondary: 'Book a demo',
-    shot: S.calling('A calling campaign in progress: 54 of 128 people called, each with the call’s status, retries and the recording'),
+    shot: S.answers('Number routing: four of the business’s own phone numbers, three answered by an AI assistant'),
   },
   how: {
     eyebrow: 'How it works',
@@ -54,7 +56,7 @@ const en: LandingCopy = {
       {
         title: 'Connect your numbers',
         body: 'Add the SIP account your carrier or PBX already gives you, then give each number to the assistant that should answer it. Your numbers and caller ID stay with your carrier.',
-        shot: S.numbers('Number routing: each phone number and the assistant that answers it'),
+        shot: S.connect('Connecting a phone system: Twilio, Asterisk, FreePBX, 3CX or any SIP account, with its host, port and username'),
       },
       {
         title: 'Teach it your business',
@@ -127,7 +129,7 @@ const ro: LandingCopy = {
       'Un agent AI pe numerele pe care le aveți deja. Răspunde în 14 limbi, recunoaște apelanții din CRM, face legătura cu un om când apelantul cere și transformă fiecare apel pierdut într-o sarcină de revenire.',
     ctaPrimary: 'Începeți gratuit',
     ctaSecondary: 'Programați o demonstrație',
-    shot: S.calling('O campanie de apeluri în desfășurare: 54 din 128 de persoane sunate, fiecare cu starea apelului, reîncercările și înregistrarea'),
+    shot: S.answers('Rutarea numerelor: patru numere de telefon ale firmei, trei dintre ele preluate de un asistent AI'),
   },
   how: {
     eyebrow: 'Cum funcționează',
@@ -137,7 +139,7 @@ const ro: LandingCopy = {
       {
         title: 'Conectați numerele',
         body: 'Adăugați contul SIP pe care vi-l dă deja operatorul sau centrala, apoi dați fiecare număr asistentului care trebuie să răspundă. Numerele și ID-ul de apelant rămân la operatorul dumneavoastră.',
-        shot: S.numbers('Rutarea numerelor: fiecare număr de telefon și asistentul care îi răspunde'),
+        shot: S.connect('Conectarea unei centrale telefonice: Twilio, Asterisk, FreePBX, 3CX sau orice cont SIP, cu host, port și utilizator'),
       },
       {
         title: 'Învățați-l afacerea dumneavoastră',
@@ -210,7 +212,7 @@ const ru: LandingCopy = {
       'ИИ-агент на номерах, которые у вас уже есть. Он отвечает на 14 языках, узнаёт звонящих по CRM, соединяет с сотрудником, когда его просят, и превращает каждый упущенный звонок в задачу перезвонить.',
     ctaPrimary: 'Начать бесплатно',
     ctaSecondary: 'Записаться на демо',
-    shot: S.calling('Кампания обзвона в процессе: 54 из 128 человек обзвонено, у каждого статус звонка, повторы и запись'),
+    shot: S.answers('Маршрутизация номеров: четыре собственных номера компании, на три из них отвечает ИИ-ассистент'),
   },
   how: {
     eyebrow: 'Как это работает',
@@ -220,7 +222,7 @@ const ru: LandingCopy = {
       {
         title: 'Подключите номера',
         body: 'Добавьте SIP-аккаунт, который уже даёт ваш оператор или АТС, и закрепите каждый номер за ассистентом, который должен на нём отвечать. Номера и определитель остаются у вашего оператора.',
-        shot: S.numbers('Маршрутизация номеров: каждый номер и ассистент, который на нём отвечает'),
+        shot: S.connect('Подключение телефонии: Twilio, Asterisk, FreePBX, 3CX или любой SIP-аккаунт, с хостом, портом и логином'),
       },
       {
         title: 'Расскажите ему о вашем бизнесе',
