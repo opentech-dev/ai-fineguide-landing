@@ -5,10 +5,15 @@
  * screens), how one customer conversation moves through it, which tools it replaces, and what it costs. Every screen
  * shown is a real screenshot of the product from public/images/guide/ (sample data, already public in the guides).
  *
- * Figures: 10 channels (eight messaging channels, email and phone, as the home page's JSON-LD lists them); 1,500+
- * conversations in November 2026 (counted 2026-12-10, the figure the old home page carried, src/i18n/en.ts numbers);
- * 26,000+ calls (VoiceQaConversation rows transcribed or scored, production, 2026-12-19: 25,994); 24 and 14 languages
- * (the old home page's numbers band). Plan names and prices come from the pricing page's own data.
+ * Figures are all-time totals, so they only grow and never go stale: no month or date is shown beside them. Counted
+ * read-only in production on 2026-12-20, leaving out deleted workspaces and our own and test ones (FineGuide,
+ * Fineguide Dev, LM Personal, Tesseract, Meta_Test, opentech demo, Test, My Organization, Northwind Dental Clinic,
+ * Impact Academies Demo, Suport Clienti), then rounded down:
+ *   - 200,000+ replies: BotSessionMessage rows with role ASSISTANT on those workspaces' assistants (206,325);
+ *   - 25,000+ calls: VoiceQaConversation rows TRANSCRIBED or COMPLETED (25,371);
+ *   - 200+ companies: workspaces with at least one Usage row (227);
+ *   - 30,000+ customers: Contact rows not deleted (32,758).
+ * Script: homepage-review/totals5.js. Recount only to raise a figure. Plan names and prices come from the pricing page.
  */
 import type { Lang } from '../i18n/utils';
 
@@ -102,10 +107,10 @@ const en: HomeCopy = {
     ],
   },
   facts: [
-    { value: '10', label: 'channels, from website chat and WhatsApp to email and phone' },
-    { value: '1,500+', label: 'customer conversations answered by our assistants in November' },
-    { value: '26,000+', label: 'client calls transcribed and analysed to date' },
-    { value: '24', label: 'languages in chat, and 14 on AI phone calls' },
+    { value: '200,000+', label: 'replies our AI assistants have sent to customers' },
+    { value: '25,000+', label: 'client calls transcribed and scored' },
+    { value: '200+', label: 'companies have put Fineguide to work' },
+    { value: '30,000+', label: 'customers kept in our clients’ CRMs' },
   ],
   flow: {
     heading: 'One conversation, from first message to follow-up.',
@@ -222,10 +227,10 @@ const ro: HomeCopy = {
     ],
   },
   facts: [
-    { value: '10', label: 'canale, de la chatul de pe site și WhatsApp la email și telefon' },
-    { value: '1.500+', label: 'conversații cu clienți la care au răspuns asistenții noștri în noiembrie' },
-    { value: '26.000+', label: 'apeluri ale clienților transcrise și analizate până acum' },
-    { value: '24', label: 'de limbi în chat și 14 în apelurile AI' },
+    { value: '200.000+', label: 'de răspunsuri trimise clienților de asistenții noștri AI' },
+    { value: '25.000+', label: 'de apeluri ale clienților transcrise și evaluate' },
+    { value: '200+', label: 'de companii lucrează deja cu Fineguide' },
+    { value: '30.000+', label: 'de clienți ținuți în CRM-urile clienților noștri' },
   ],
   flow: {
     heading: 'O conversație, de la primul mesaj până la revenire.',
@@ -342,10 +347,10 @@ const ru: HomeCopy = {
     ],
   },
   facts: [
-    { value: '10', label: 'каналов, от чата на сайте и WhatsApp до почты и телефона' },
-    { value: '1 500+', label: 'разговоров с клиентами, на которые ответили наши ассистенты в ноябре' },
-    { value: '26 000+', label: 'звонков клиентов расшифровано и проанализировано на сегодня' },
-    { value: '24', label: 'языка в чате и 14 в ИИ-звонках' },
+    { value: '200 000+', label: 'ответов клиентам отправили наши ИИ-ассистенты' },
+    { value: '25 000+', label: 'звонков клиентов расшифровано и оценено' },
+    { value: '200+', label: 'компаний уже работают с Fineguide' },
+    { value: '30 000+', label: 'клиентов в CRM наших клиентов' },
   ],
   flow: {
     heading: 'Один разговор, от первого сообщения до следующего шага.',

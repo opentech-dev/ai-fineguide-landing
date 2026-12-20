@@ -206,8 +206,8 @@ export const ro: Translations = {
     eyebrow: 'În cifre',
     items: [
       {
-        figure: '1.500+',
-        prose: 'de conversații în noiembrie 2026 în care un client a scris unei firme și asistentul ei Fineguide i-a răspuns. Conturile noastre de test nu sunt numărate.',
+        figure: '200.000+',
+        prose: 'de răspunsuri trimise până acum de asistenții Fineguide clienților firmelor. Conturile noastre de test nu sunt numărate.',
       },
       {
         figure: '24/7',

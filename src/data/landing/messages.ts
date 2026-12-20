@@ -16,7 +16,7 @@
  * reply costs 1 credit (UsageService.DRAFT_REPLY_CREDITS, backend .claude/rules/inbox.md). Seats from pricingPlans:
  * Free "You + 1 teammate" with 200 one-time credits, Starter "You + 3", Business "You + 5", Premium "You + 10".
  *
- * Proof: 1,500+ conversations answered by assistants in November 2026 (src/data/home.ts header); 8 chat channels
+ * Proof: 200,000+ assistant replies to customers, all time (src/data/home.ts header); 8 chat channels
  * (the list above); 24 languages of the website chat's interface (messagesPage.channels, home.ts header); 0 credits
  * for your team's own replies (pricing copy above).
  */
@@ -84,7 +84,7 @@ const en: LandingCopy = {
     eyebrow: 'In use',
     heading: 'Real conversations, in one queue.',
     facts: [
-      { value: '1,500+', label: 'conversations answered by our assistants in November 2026' },
+      { value: '200,000+', label: 'replies our AI assistants have sent to customers' },
       { value: '8', label: 'chat channels in one queue, with your email beside them' },
       { value: '24', label: 'languages for the website chat’s interface' },
       { value: '0', label: 'credits for the replies your team writes' },
@@ -162,7 +162,7 @@ const ro: LandingCopy = {
     eyebrow: 'În uz',
     heading: 'Conversații reale, într-o singură coadă.',
     facts: [
-      { value: '1.500+', label: 'conversații la care au răspuns asistenții noștri în noiembrie 2026' },
+      { value: '200.000+', label: 'de răspunsuri trimise clienților de asistenții noștri AI' },
       { value: '8', label: 'canale de chat într-o singură coadă, cu emailul alături' },
       { value: '24', label: 'de limbi pentru interfața chatului de pe site' },
       { value: '0', label: 'credite pentru răspunsurile scrise de echipă' },
@@ -240,7 +240,7 @@ const ru: LandingCopy = {
     eyebrow: 'В работе',
     heading: 'Настоящие разговоры в одной очереди.',
     facts: [
-      { value: '1 500+', label: 'разговоров, на которые ответили наши ассистенты в ноябре 2026' },
+      { value: '200 000+', label: 'ответов клиентам отправили наши ИИ-ассистенты' },
       { value: '8', label: 'каналов чата в одной очереди, а рядом ваша почта' },
       { value: '24', label: 'языка интерфейса чата на сайте' },
       { value: '0', label: 'кредитов за ответы, которые пишет ваша команда' },

@@ -203,13 +203,12 @@ export const en = {
   numbers: {
     eyebrow: 'By the numbers',
     items: [
-      // Counted in the production database (read-only), 2026-12-10: conversations started in November 2026 in which a
-      // customer wrote at least one message and the business's assistant replied at least once, in workspaces that are
-      // not deleted, minus our own test workspaces (1,753 in all, 1,700 without ours), rounded down. Recount before
-      // changing the month; ro.ts and ru.ts carry the same figure.
+      // All-time, so it only grows and needs no update: assistant replies to customers in workspaces not deleted,
+      // minus our own and test workspaces, counted read-only in production on 2026-12-20 (206,325), rounded down.
+      // The method is in src/data/home.ts's header; ro.ts and ru.ts carry the same figure.
       {
-        figure: '1500+',
-        prose: 'conversations in November 2026 where a customer wrote to a business and its Fineguide assistant replied. Our own test workspaces are not counted.',
+        figure: '200,000+',
+        prose: 'replies Fineguide assistants have sent to businesses’ customers so far. Our own test workspaces are not counted.',
       },
       {
         figure: '24/7',

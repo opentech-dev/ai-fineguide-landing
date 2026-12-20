@@ -16,7 +16,7 @@
  * monthly per plan (amounts left to the pricing page, which shows them in the visitor's currency). Plan credits 3,000 /
  * 8,000 / 25,000, about one AI reply each (pricingPlans creditsNote).
  *
- * Proof: 1,500+ conversations answered by assistants in November 2026 and 10 channels (src/data/home.ts header);
+ * Proof: 30,000+ customers in clients' CRMs, all time and 10 channels (src/data/home.ts header);
  * 6 screens is the CRM's own menu (Contacts, Companies, Deals, Tasks, Duplicates, Reports, crmPage.surfaces);
  * 0 credits from the pricing copy above.
  */
@@ -90,7 +90,7 @@ const en: LandingCopy = {
     eyebrow: 'In use',
     heading: 'One record, fed by every channel.',
     facts: [
-      { value: '1,500+', label: 'conversations answered by our assistants in November 2026' },
+      { value: '30,000+', label: 'customers kept in our clients’ CRMs' },
       { value: '10', label: 'channels a customer can reach you on, chat, email and phone included' },
       { value: '6', label: 'screens on the same data: contacts, companies, deals, tasks, duplicates and reports' },
       { value: '0', label: 'credits to use the CRM, however much your team works in it' },
@@ -173,7 +173,7 @@ const ro: LandingCopy = {
     eyebrow: 'În uz',
     heading: 'O singură fișă, alimentată de fiecare canal.',
     facts: [
-      { value: '1.500+', label: 'conversații la care au răspuns asistenții noștri în noiembrie 2026' },
+      { value: '30.000+', label: 'de clienți ținuți în CRM-urile clienților noștri' },
       { value: '10', label: 'canale prin care vă poate contacta un client, inclusiv chat, email și telefon' },
       { value: '6', label: 'ecrane pe aceleași date: contacte, companii, oportunități, sarcini, dubluri și rapoarte' },
       { value: '0', label: 'credite pentru folosirea CRM-ului, oricât ar lucra echipa în el' },
@@ -256,7 +256,7 @@ const ru: LandingCopy = {
     eyebrow: 'В работе',
     heading: 'Одна карточка, которую наполняет каждый канал.',
     facts: [
-      { value: '1 500+', label: 'разговоров, на которые ответили наши ассистенты в ноябре 2026' },
+      { value: '30 000+', label: 'клиентов в CRM наших клиентов' },
       { value: '10', label: 'каналов, по которым с вами может связаться клиент, включая чат, почту и телефон' },
       { value: '6', label: 'экранов на одних данных: контакты, компании, сделки, задачи, дубли и отчёты' },
       { value: '0', label: 'кредитов за работу в CRM, сколько бы команда в ней ни работала' },
