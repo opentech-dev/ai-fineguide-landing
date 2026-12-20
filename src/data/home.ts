@@ -71,14 +71,6 @@ const en: HomeCopy = {
     label: 'What do you want to do first?',
     tabs: [
       {
-        tab: 'Answer chats',
-        caption:
-          'The assistant answers on your website, WhatsApp, Instagram, Telegram and more, and brings in a colleague when a person should take over. One thread, nothing lost.',
-        href: '/ai-assistants',
-        link: 'About AI assistants',
-        shot: S.inbox('The Messages inbox: an assistant answers a customer about a damaged delivery, then hands the chat to a colleague'),
-      },
-      {
         tab: 'Run sales',
         caption: 'Contacts, companies, deals and tasks, with every conversation on the customer’s record. Revenue, pipeline and why deals were lost, on one screen.',
         href: '/crm',
@@ -98,6 +90,14 @@ const en: HomeCopy = {
         href: '/voice-ai',
         link: 'About AI calls',
         shot: S.campaign('An AI calling campaign in progress: three calls live, finished calls with their length, recording and result, and unanswered numbers waiting to be tried again'),
+      },
+      {
+        tab: 'Answer chats',
+        caption:
+          'The assistant answers on your website, WhatsApp, Instagram, Telegram and more, and brings in a colleague when a person should take over. One thread, nothing lost.',
+        href: '/ai-assistants',
+        link: 'About AI assistants',
+        shot: S.inbox('The Messages inbox: an assistant answers a customer about a damaged delivery, then hands the chat to a colleague'),
       },
     ],
   },
@@ -191,14 +191,6 @@ const ro: HomeCopy = {
     label: 'Cu ce vreți să începeți?',
     tabs: [
       {
-        tab: 'Răspunsuri pe chat',
-        caption:
-          'Asistentul răspunde pe site, WhatsApp, Instagram, Telegram și nu numai și cheamă un coleg când trebuie să preia un om. Un singur fir, nimic pierdut.',
-        href: '/ai-assistants',
-        link: 'Despre asistenții AI',
-        shot: S.inbox('Inboxul Messages: un asistent răspunde unui client despre o livrare deteriorată, apoi predă chatul unui coleg'),
-      },
-      {
         tab: 'Vânzări',
         caption: 'Contacte, companii, oportunități și sarcini, cu fiecare conversație pe fișa clientului. Venituri, pipeline și motivele pierderilor, pe un singur ecran.',
         href: '/crm',
@@ -218,6 +210,14 @@ const ro: HomeCopy = {
         href: '/voice-ai',
         link: 'Despre apelurile AI',
         shot: S.campaign('O campanie de apeluri AI în desfășurare: trei apeluri în curs, apelurile încheiate cu durata, înregistrarea și rezultatul, și numerele care n-au răspuns, programate din nou'),
+      },
+      {
+        tab: 'Răspunsuri pe chat',
+        caption:
+          'Asistentul răspunde pe site, WhatsApp, Instagram, Telegram și nu numai și cheamă un coleg când trebuie să preia un om. Un singur fir, nimic pierdut.',
+        href: '/ai-assistants',
+        link: 'Despre asistenții AI',
+        shot: S.inbox('Inboxul Messages: un asistent răspunde unui client despre o livrare deteriorată, apoi predă chatul unui coleg'),
       },
     ],
   },
@@ -311,14 +311,6 @@ const ru: HomeCopy = {
     label: 'С чего хотите начать?',
     tabs: [
       {
-        tab: 'Отвечать в чатах',
-        caption:
-          'Ассистент отвечает на сайте, в WhatsApp, Instagram, Telegram и других каналах и зовёт коллегу, когда нужен человек. Одна переписка, ничего не теряется.',
-        href: '/ai-assistants',
-        link: 'Об ИИ-ассистентах',
-        shot: S.inbox('Общий ящик: ассистент отвечает клиенту о повреждённой доставке и передаёт чат коллеге'),
-      },
-      {
         tab: 'Вести продажи',
         caption: 'Контакты, компании, сделки и задачи, и каждый разговор в карточке клиента. Выручка, воронка и причины проигрышей на одном экране.',
         href: '/crm',
@@ -338,6 +330,14 @@ const ru: HomeCopy = {
         href: '/voice-ai',
         link: 'Об ИИ-звонках',
         shot: S.campaign('Обзвон ИИ в процессе: три звонка идут прямо сейчас, завершённые звонки с длительностью, записью и итогом, а неответившие номера ждут повторного звонка'),
+      },
+      {
+        tab: 'Отвечать в чатах',
+        caption:
+          'Ассистент отвечает на сайте, в WhatsApp, Instagram, Telegram и других каналах и зовёт коллегу, когда нужен человек. Одна переписка, ничего не теряется.',
+        href: '/ai-assistants',
+        link: 'Об ИИ-ассистентах',
+        shot: S.inbox('Общий ящик: ассистент отвечает клиенту о повреждённой доставке и передаёт чат коллеге'),
       },
     ],
   },
