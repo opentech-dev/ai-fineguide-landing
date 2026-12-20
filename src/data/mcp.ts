@@ -84,13 +84,14 @@ export const MCP_TOOL_GROUPS: Array<{ key: string; tools: Array<[name: string, k
 /** Every action the server reaches, by area (335 in all). */
 export const MCP_AREA_COUNTS: Array<[key: string, count: number]> = [
   ['crm', 183],
-  ['assistants', 46],
+  ['assistants', 42],
   ['workflows', 26],
   ['voiceqa', 26],
   ['campaigns', 17],
   ['inbox', 16],
   ['billing', 12],
   ['team', 7],
+  ['phonesystems', 4],
   ['profile', 2],
 ];
 
@@ -218,7 +219,7 @@ const en: McpCopy = {
       { title: 'Your own account', body: 'Sign in with your Fineguide account through OAuth 2.1 with PKCE. The AI app never sees your password.' },
       { title: 'Your permissions, your plan', body: 'Every action runs with your role and module permissions, your plan’s modules and your credits. The app lists only the tools you may use.' },
       { title: 'One organization, read-only if you like', body: 'You pick the organization when you connect, and can turn off changes so the app only reads.' },
-      { title: 'Disconnect any time', body: 'Settings → AI connectors in the app lists every connected app; disconnecting ends its access within a minute.' },
+      { title: 'Disconnect any time', body: 'Remove Fineguide in your AI app’s own connector settings, or revoke access in Fineguide: an app signed in with your account is cut off when you revoke it, and an API key stops working once deleted, which can take up to an hour to take effect.' },
     ],
   },
   tools: {
@@ -289,6 +290,7 @@ const en: McpCopy = {
       inbox: 'Inbox: threads, mailboxes and views',
       billing: 'Plan, usage and invoices',
       team: 'Team and departments',
+      phonesystems: 'Phone systems: connections and the SIP address',
       profile: 'Your profile',
     },
     total: 'In all',
@@ -301,7 +303,7 @@ const en: McpCopy = {
     },
     {
       q: 'Can the AI see or change more than I can?',
-      a: 'No. Every action runs as you, in the organization you chose, with your role, your module permissions and your plan, exactly as in the app. You can make a connection read-only, and disconnect it any time in Settings → AI connectors.',
+      a: 'No. Every action runs as you, in the organization you chose, with your role, your module permissions and your plan, exactly as in the app. You can make a connection read-only, and disconnect it any time from your AI app’s own connector settings, or by revoking its API key in Fineguide.',
     },
     {
       q: 'Which AI apps work with it?',
@@ -431,7 +433,7 @@ const ro: McpCopy = {
       { title: 'Contul dumneavoastră', body: 'Vă autentificați cu contul Fineguide prin OAuth 2.1 cu PKCE. Aplicația AI nu vă vede niciodată parola.' },
       { title: 'Permisiunile și planul dumneavoastră', body: 'Fiecare acțiune rulează cu rolul și permisiunile dvs. pe module, cu modulele planului și cu creditele dumneavoastră. Aplicația vede doar instrumentele pe care le puteți folosi.' },
       { title: 'O organizație, doar citire dacă vreți', body: 'Alegeți organizația când vă conectați și puteți opri modificările, ca aplicația doar să citească.' },
-      { title: 'Deconectare oricând', body: 'Settings → AI connectors din aplicație listează fiecare aplicație conectată; deconectarea îi oprește accesul în cel mult un minut.' },
+      { title: 'Deconectare oricând', body: 'Eliminați Fineguide din setările de conectori ale aplicației AI sau revocați accesul în Fineguide: o aplicație conectată cu contul dumneavoastră pierde accesul când îl revocați, iar o cheie API nu mai funcționează după ce o ștergeți, ceea ce poate dura până la o oră.' },
     ],
   },
   tools: {
@@ -502,6 +504,7 @@ const ro: McpCopy = {
       inbox: 'Inbox: fire, căsuțe și vizualizări',
       billing: 'Plan, consum și facturi',
       team: 'Echipa și departamentele',
+      phonesystems: 'Sisteme telefonice: conexiuni și adresa SIP',
       profile: 'Profilul dumneavoastră',
     },
     total: 'În total',
@@ -514,7 +517,7 @@ const ro: McpCopy = {
     },
     {
       q: 'Poate AI-ul să vadă sau să modifice mai mult decât mine?',
-      a: 'Nu. Fiecare acțiune rulează în numele dumneavoastră, în organizația aleasă, cu rolul, permisiunile pe module și planul dvs., exact ca în aplicație. Puteți face conexiunea doar pentru citire și o puteți deconecta oricând din Settings → AI connectors.',
+      a: 'Nu. Fiecare acțiune rulează în numele dumneavoastră, în organizația aleasă, cu rolul, permisiunile pe module și planul dvs., exact ca în aplicație. Puteți face conexiunea doar pentru citire și o puteți deconecta oricând din setările de conectori ale aplicației AI sau revocând cheia API în Fineguide.',
     },
     {
       q: 'Cu ce aplicații AI funcționează?',
@@ -644,7 +647,7 @@ const ru: McpCopy = {
       { title: 'Ваш собственный аккаунт', body: 'Вход через аккаунт Fineguide по OAuth 2.1 с PKCE. ИИ-приложение никогда не видит ваш пароль.' },
       { title: 'Ваши права и ваш тариф', body: 'Каждое действие выполняется с вашей ролью и правами на модули, модулями вашего тарифа и вашими кредитами. Приложение видит только те инструменты, которые вам доступны.' },
       { title: 'Одна организация, при желании только чтение', body: 'Вы выбираете организацию при подключении и можете запретить изменения, чтобы приложение только читало.' },
-      { title: 'Отключение в любой момент', body: 'В приложении Settings → AI connectors показывает все подключённые приложения; после отключения доступ прекращается в течение минуты.' },
+      { title: 'Отключение в любой момент', body: 'Удалите Fineguide в настройках коннекторов самого ИИ-приложения или отзовите доступ в Fineguide: приложение, вошедшее через ваш аккаунт, теряет доступ при отзыве, а API-ключ перестаёт работать после удаления, на что может уйти до часа.' },
     ],
   },
   tools: {
@@ -715,6 +718,7 @@ const ru: McpCopy = {
       inbox: 'Почта: переписки, ящики и представления',
       billing: 'Тариф, расход и счета',
       team: 'Команда и отделы',
+      phonesystems: 'Телефония: подключения и SIP-адрес',
       profile: 'Ваш профиль',
     },
     total: 'Всего',
@@ -727,7 +731,7 @@ const ru: McpCopy = {
     },
     {
       q: 'Может ли ИИ видеть или менять больше, чем я?',
-      a: 'Нет. Каждое действие выполняется от вашего имени, в выбранной организации, с вашей ролью, правами на модули и вашим тарифом — точно как в приложении. Подключение можно сделать только для чтения и отключить в любой момент в Settings → AI connectors.',
+      a: 'Нет. Каждое действие выполняется от вашего имени, в выбранной организации, с вашей ролью, правами на модули и вашим тарифом — точно как в приложении. Подключение можно сделать только для чтения и отключить в любой момент в настройках коннекторов самого ИИ-приложения или отозвав API-ключ в Fineguide.',
     },
     {
       q: 'С какими ИИ-приложениями это работает?',

@@ -332,7 +332,7 @@ export const ro: Translations = {
         {
           title: 'Variabile de sesiune',
           body:
-            'Definiți câmpurile pe care asistentul le extrage din conversație (nume, intenție, buget, problemă) și ele ajung automat în lead-urile din CRM.',
+            'Definiți câmpurile pe care asistentul le extrage din conversație (nume, intenție, buget, problemă) și ele ajung automat pe contactul clientului din CRM.',
         },
         {
           title: 'Acțiuni',
@@ -354,18 +354,18 @@ export const ro: Translations = {
       steps: [
         'Clientul începe o conversație pe orice canal conectat',
         'Asistentul identifică intenția, extrage câmpurile pe care le-ați definit și răspunde pe baza informațiilor dumneavoastră',
-        'Un lead este creat în CRM, sau fuzionat cu un contact existent, fără introducere manuală',
-        'Câmpurile personalizate completează lead-ul, așa că datele pot fi căutate, segmentate și folosite în automatizări',
+        'Persoana devine contact în CRM, sau este recunoscută în contactul pe care îl aveți deja, fără introducere manuală',
+        'Câmpurile personalizate completează contactul, așa că datele pot fi căutate, segmentate și folosite în automatizări',
         'Conversațiile în desfășurare se adună într-un singur loc, iar rapoartele se grupează pe asistent, canal și perioadă',
       ],
     },
     leadAnatomy: {
-      eyebrow: 'Anatomia unui lead',
-      heading: 'Un lead înseamnă mai mult decât un nume și un număr de telefon.',
+      eyebrow: 'Anatomia unui contact',
+      heading: 'Un contact înseamnă mai mult decât un nume și un număr de telefon.',
       body:
-        'Asistenții rețin automat informațiile care contează pentru dumneavoastră, pe fiecare canal. Datele de identificare sunt incluse. Câmpurile personalizate, precum bugetul, serviciul solicitat sau data mutării, le definiți dumneavoastră, pentru afacerea dvs.',
+        'Asistenții scriu automat pe contactul clientului informațiile care contează pentru dumneavoastră, pe fiecare canal. Datele de identificare sunt incluse. Câmpurile personalizate, precum bugetul, serviciul solicitat sau data mutării, le definiți dumneavoastră, pentru afacerea dvs.',
       card: {
-        title: 'Lead #4218',
+        title: 'Contact',
         meta: 'WhatsApp · acum 2 minute',
         fields: [
           { label: 'Nume', value: 'Maria Popescu', ai: false },
@@ -374,12 +374,11 @@ export const ro: Translations = {
           { label: 'Serviciu solicitat', value: 'Voice QA · 5 agenți', ai: true },
           { label: 'Buget', value: '€2.000 - €4.000 / lună', ai: true },
           { label: 'Intenție', value: 'Prețuri și demo', ai: true },
-          { label: 'Etapă', value: 'Calificat', ai: false },
-          { label: 'Următoarea acțiune', value: 'Programare apel', ai: false },
+          { label: 'Conversație', value: 'Chat WhatsApp, atașat', ai: false },
         ],
         footerLabel: 'AI',
         footerNote:
-          'Câmpurile marcate AI sunt completate de asistent pe baza conversației. Le puteți defini pe ale dumneavoastră în configurarea asistentului.',
+          'Câmpurile marcate AI sunt completate pe contact de asistent, pe baza conversației. Le puteți defini pe ale dumneavoastră în configurarea asistentului.',
       },
       industries: {
         heading: 'Fiecare afacere, alte câmpuri.',
@@ -466,7 +465,7 @@ export const ro: Translations = {
         'Un client care scrie luni pe WhatsApp și sună marți este același client. Fineguide îl leagă după adresa de email, după numărul de telefon și după identitatea pe care o are în fiecare aplicație de mesagerie, și de acolo ține fișa întreagă.',
       bullets: [
         'Cine scrie de pe Telegram, WhatsApp, Instagram sau Facebook devine automat contact, cu identitatea aceea păstrată lângă celelalte',
-        'Fiecare email primit apare pe fișa fiecărei persoane externe din el, iar contactele care lipsesc sunt create automat',
+        'Din fiecare email primit, persoanele externe devin contacte, iar conversația este pusă pe fișa expeditorului sau a companiei lui',
         'Dublurile sunt găsite după asemănarea numelui și după semnale clare, cum ar fi un număr de WhatsApp pe care îl aveți deja, apoi sunt confirmate de un om, niciodată unite pe ascuns',
         'O comasare mută dintr-o dată toate oportunitățile, sarcinile, conversațiile, etichetele și fișierele, și păstrează fișa înlocuită în loc să o șteargă',
         'O pagină per client: ce s-a întâmplat, conversațiile lui, emailul, oportunitățile, sarcinile, fișierele și comentariile echipei',
@@ -486,7 +485,7 @@ export const ro: Translations = {
         {
           title: 'De ce se închid oportunitățile',
           body:
-            'La câștig sau la pierdere se cere un motiv, din liste definite de organizația dumneavoastră, ca raportul să spună mai mult decât câte.',
+            'La câștig sau la pierdere puteți înregistra un motiv, din liste definite de organizația dumneavoastră, ca raportul să spună mai mult decât câte.',
         },
         {
           title: 'Oportunități care stau pe loc',
@@ -496,7 +495,7 @@ export const ro: Translations = {
         {
           title: 'Câmpurile dumneavoastră',
           body:
-            'Adăugați câmpuri la contacte, companii, oportunități și sarcini: text, număr, dată, bifă sau o listă din care alegeți. Filtrați și căutați după ele. Câmpurile pe care le adună asistentul apar singure aici, marcate ca munca lui.',
+            'Adăugați câmpuri la contacte, companii, oportunități și sarcini: text, număr, dată, bifă sau o listă din care alegeți. Filtrați și căutați după ele. Câmpurile pe care le adună asistentul apar singure pe contact, marcate ca munca lui.',
         },
         {
           title: 'Tipuri de sarcini',
@@ -716,7 +715,7 @@ export const ro: Translations = {
     meta: {
       title: 'Workspace: documente lângă clienții dumneavoastră | Fineguide.ai',
       description:
-        'Editor pe blocuri pentru playbook-uri, brief-uri și cunoștințele echipei, cu foldere, favorite, legături între documente și dosare legate de contacte.',
+        'Editor pe blocuri pentru playbook-uri, brief-uri și cunoștințele echipei, cu foldere, favorite, căutare după titlu, coș din care puteți restaura și dosare legate de contacte.',
     },
     hero: {
       title: 'Documentele echipei,',
@@ -741,7 +740,7 @@ export const ro: Translations = {
         {
           title: 'Structură pe blocuri',
           body:
-            'Titluri, paragrafe, liste, liste de bifat, citate, cod și tabele. Trageți ca să reordonați, indentați ca să imbricați și adăugați imagini și fișiere direct în pagină.',
+            'Titluri, paragrafe, liste, liste de bifat, citate, cod și tabele. Indentați ca să imbricați și adăugați imagini și fișiere direct în pagină.',
         },
         {
           title: 'Comenzi slash',
@@ -749,9 +748,9 @@ export const ro: Translations = {
             'Tastați „/” și aveți la îndemână toate tipurile de blocuri și scurtăturile. Fără căutat prin meniuri, fără pauze de formatare.',
         },
         {
-          title: 'Legături între documente',
+          title: 'Imagini și fișiere',
           body:
-            'Trimiteți către alt document direct din text. Un clic îl deschide, așa că un playbook duce imediat la brief-ul sau lista de verificare de care depinde.',
+            'Puneți o imagine sau un fișier în pagină și rămân în document lângă text, așa că un brief și materialele la care trimite stau împreună.',
         },
       ],
     },
@@ -911,9 +910,9 @@ export const ro: Translations = {
   // Aceleași afirmații ca în en.ts, inclusiv editorul vizual de fluxuri (planurile plătite).
   automationsPage: {
     meta: {
-      title: 'Automatizarea fluxurilor de lucru cu AI și n8n | Fineguide',
+      title: 'Editor vizual de fluxuri cu pași AI, n8n și webhook-uri | Fineguide',
       description:
-        'Editor vizual de fluxuri cu pași AI, n8n găzduit pentru dumneavoastră sau propriul n8n, acțiuni pentru asistenți dintr-o comandă cURL și webhook-uri pentru conversații.',
+        'Editor vizual de fluxuri cu pași AI și șabloane gata făcute, apoi n8n găzduit pentru dumneavoastră sau propriul n8n, acțiuni pentru asistenți dintr-o comandă cURL și webhook-uri.',
     },
     hero: {
       title: 'Legați conversația',
@@ -939,7 +938,7 @@ export const ro: Translations = {
         },
         {
           name: 'Pași',
-          desc: 'Dacă / altfel, căi separate, „pentru fiecare” și așteptare; creați, modificați sau ștergeți contacte, dealuri, companii și sarcini, căutați înregistrări, mutați un deal în altă etapă, adăugați etichete și comentarii; rutați o conversație de email, trimiteți un email, anunțați un coleg; clasificați, rezumați și extrageți date din text cu AI; și faceți cereri HTTP către alte sisteme.',
+          desc: 'Dacă / altfel, căi separate, „pentru fiecare” și așteptare; creați, modificați sau ștergeți contacte, dealuri, companii și sarcini, căutați înregistrări, mutați un deal în altă etapă, adăugați etichete și comentarii; rutați o conversație de email, trimiteți un email, trimiteți un șablon WhatsApp, anunțați un coleg; clasificați, rezumați și extrageți date din text cu AI; și faceți cereri HTTP către alte sisteme.',
         },
         {
           name: 'Șabloane',
@@ -955,7 +954,7 @@ export const ro: Translations = {
         },
         {
           name: 'Rulări și credite',
-          desc: 'Fiecare rulare se păstrează cu ce a primit fiecare pas, ce a produs și cât a costat. Pașii pot reîncerca și pot lua o cale de rezervă când eșuează, modificările unui flux activ așteaptă până le publicați, iar fiecare pas executat costă cel puțin un credit.',
+          desc: 'Fiecare rulare se păstrează 30 de zile după ce se termină, cu ce a primit fiecare pas, ce a produs și cât a costat. Pașii pot reîncerca și pot lua o cale de rezervă când eșuează, modificările unui flux activ așteaptă până le publicați, iar fiecare pas executat costă cel puțin un credit.',
         },
       ],
     },

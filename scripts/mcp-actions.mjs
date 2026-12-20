@@ -17,7 +17,7 @@ const start = src.indexOf('= [', src.indexOf('MCP_CATALOG')) + 2;
 const json = src.slice(start, src.lastIndexOf(']') + 1);
 /** @type {Array<{ name: string, kind: string, description: string, path: string }>} */
 const catalog = JSON.parse(json);
-const AREA = { crm: 'crm', agents: 'assistants', telephony: 'assistants', workflows: 'workflows', voiceqa: 'voiceqa', campaigns: 'campaigns', inbox: 'inbox', billing: 'billing', org: 'team', me: 'profile', support: 'profile' };
+const AREA = { crm: 'crm', agents: 'assistants', telephony: 'phonesystems', workflows: 'workflows', voiceqa: 'voiceqa', campaigns: 'campaigns', inbox: 'inbox', billing: 'billing', org: 'team', me: 'profile', support: 'profile' };
 const out = catalog
   .filter((a) => !a.name.startsWith('admin_'))
   .map((a) => {

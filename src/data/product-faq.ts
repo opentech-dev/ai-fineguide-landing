@@ -25,7 +25,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'AI CRM: common questions',
       definitionHeading: 'What is an AI CRM?',
       definition:
-        'An AI CRM is customer relationship management software in which AI assistants take on part of the work: they talk to customers, recognise who they are and keep the record up to date. Fineguide’s AI CRM keeps contacts, companies, deals and tasks on one customer record shared with its assistants on the website chat, WhatsApp, Telegram, Instagram, Messenger, email and phone calls. On paid plans the assistants write the details they collect straight into CRM deals, and working in the CRM itself uses no credits.',
+        'An AI CRM is customer relationship management software in which AI assistants take on part of the work: they talk to customers, recognise who they are and keep the record up to date. Fineguide’s AI CRM keeps contacts, companies, deals and tasks on one customer record shared with its assistants on the website chat, WhatsApp, Telegram, Instagram, Messenger, email and phone calls. On paid plans the assistants write the details they collect straight onto the customer’s contact, and working in the CRM itself uses no credits.',
       items: [
         {
           q: 'Is there a free CRM for small business?',
@@ -37,7 +37,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'How does lead and pipeline management work in Fineguide?',
-          a: 'Deals sit on a board or a table by stage, each with a value, currency, probability, expected close date and owner. The forecast weights every open deal by its stage, closing a deal asks for a win or loss reason, and a deal left too long in one stage is flagged on the board.',
+          a: 'Deals sit on a board or a table by stage, each with a value, currency, probability, expected close date and owner. The forecast weights every open deal by its stage, closing a deal can record a win or loss reason, and a deal left too long in one stage is flagged on the board.',
         },
         {
           q: 'How do I import contacts from Excel into a CRM?',
@@ -53,7 +53,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'What is the difference between an AI CRM and a traditional CRM?',
-          a: 'A traditional CRM stores what your team types into it. In an AI CRM, AI assistants do part of that work: in Fineguide they answer customers on chat, messaging apps and the phone, recognise people who wrote or called before, and write the details they collect into contacts, deals and tasks.',
+          a: 'A traditional CRM stores what your team types into it. In an AI CRM, AI assistants do part of that work: in Fineguide they answer customers on chat, messaging apps and the phone, recognise people who wrote or called before, and write the details they collect onto the contact. Deals and tasks come from your team, from workflows and from Facebook lead forms.',
         },
         {
           q: 'Is Fineguide a good CRM for real estate agencies?',
@@ -65,7 +65,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'CRM cu AI: întrebări frecvente',
       definitionHeading: 'Ce este un CRM cu AI?',
       definition:
-        'Un CRM cu AI este un program de gestionare a relațiilor cu clienții în care asistenții AI preiau o parte din muncă: vorbesc cu clienții, îi recunosc și țin fișa la zi. CRM-ul cu AI de la Fineguide păstrează contactele, companiile, oportunitățile și sarcinile pe o singură fișă de client, comună cu asistenții din chatul de pe site, WhatsApp, Telegram, Instagram, Messenger, email și apeluri telefonice. Pe planurile plătite, asistenții scriu direct în oportunitățile din CRM datele pe care le colectează, iar lucrul în CRM nu consumă credite.',
+        'Un CRM cu AI este un program de gestionare a relațiilor cu clienții în care asistenții AI preiau o parte din muncă: vorbesc cu clienții, îi recunosc și țin fișa la zi. CRM-ul cu AI de la Fineguide păstrează contactele, companiile, oportunitățile și sarcinile pe o singură fișă de client, comună cu asistenții din chatul de pe site, WhatsApp, Telegram, Instagram, Messenger, email și apeluri telefonice. Pe planurile plătite, asistenții scriu direct pe contactul clientului datele pe care le colectează, iar lucrul în CRM nu consumă credite.',
       items: [
         {
           q: 'Există un CRM gratuit pentru firme mici?',
@@ -77,7 +77,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Cum funcționează gestionarea lead-urilor și pipeline-ul de vânzări?',
-          a: 'Oportunitățile stau pe un panou sau într-un tabel, pe etape, fiecare cu valoare, monedă, probabilitate, dată estimată de închidere și responsabil. Prognoza ponderează fiecare oportunitate deschisă după etapa ei, la închidere se cere motivul câștigului sau al pierderii, iar o oportunitate care stă prea mult într-o etapă este semnalată pe panou.',
+          a: 'Oportunitățile stau pe un panou sau într-un tabel, pe etape, fiecare cu valoare, monedă, probabilitate, dată estimată de închidere și responsabil. Prognoza ponderează fiecare oportunitate deschisă după etapa ei, la închidere puteți înregistra motivul câștigului sau al pierderii, iar o oportunitate care stă prea mult într-o etapă este semnalată pe panou.',
         },
         {
           q: 'Cum import contactele din Excel în CRM?',
@@ -113,7 +113,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'CRM с ИИ: частые вопросы',
       definitionHeading: 'Что такое AI CRM?',
       definition:
-        'AI CRM — это система управления клиентами, в которой часть работы берут на себя ИИ-ассистенты: они общаются с клиентами, узнают их и сами поддерживают карточку в актуальном виде. CRM с ИИ от Fineguide хранит контакты, компании, сделки и задачи в одной карточке клиента, общей с ассистентами в чате на сайте, WhatsApp, Telegram, Instagram, Messenger, почте и телефонных звонках. На платных тарифах ассистенты сами записывают собранные данные в сделки CRM, а работа в самой CRM не расходует кредиты.',
+        'AI CRM — это система управления клиентами, в которой часть работы берут на себя ИИ-ассистенты: они общаются с клиентами, узнают их и сами поддерживают карточку в актуальном виде. CRM с ИИ от Fineguide хранит контакты, компании, сделки и задачи в одной карточке клиента, общей с ассистентами в чате на сайте, WhatsApp, Telegram, Instagram, Messenger, почте и телефонных звонках. На платных тарифах ассистенты сами записывают собранные данные в карточку контакта, а работа в самой CRM не расходует кредиты.',
       items: [
         {
           q: 'Есть ли бесплатная CRM для малого бизнеса?',
@@ -125,7 +125,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Как устроены воронка продаж и управление лидами?',
-          a: 'Сделки видны на доске или в таблице по этапам, у каждой есть сумма, валюта, вероятность, ожидаемая дата закрытия и ответственный. Прогноз взвешивает открытые сделки по этапу, при закрытии CRM спрашивает причину выигрыша или проигрыша, а сделка, которая слишком долго стоит на одном этапе, помечается на доске.',
+          a: 'Сделки видны на доске или в таблице по этапам, у каждой есть сумма, валюта, вероятность, ожидаемая дата закрытия и ответственный. Прогноз взвешивает открытые сделки по этапу, при закрытии можно указать причину выигрыша или проигрыша, а сделка, которая слишком долго стоит на одном этапе, помечается на доске.',
         },
         {
           q: 'Как загрузить контакты из Excel в CRM?',
@@ -185,7 +185,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Can an AI chatbot qualify leads and save them in the CRM?',
-          a: 'Yes, on paid plans. You define the fields to collect, such as name, budget or intent, and the assistant fills them in during the conversation and creates or updates the lead in the CRM.',
+          a: 'Yes, on paid plans. You define the fields to collect, such as name, budget or intent, and the assistant fills them in during the conversation and saves them on the customer’s contact in the CRM.',
         },
         {
           q: 'Can the assistant check orders or book appointments in my own system?',
@@ -217,7 +217,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Poate un chatbot AI să califice lead-uri și să le salveze în CRM?',
-          a: 'Da, pe planurile plătite. Definiți câmpurile de colectat, cum ar fi numele, bugetul sau intenția, iar asistentul le completează în timpul conversației și creează sau actualizează lead-ul în CRM.',
+          a: 'Da, pe planurile plătite. Definiți câmpurile de colectat, cum ar fi numele, bugetul sau intenția, iar asistentul le completează în timpul conversației și le salvează pe contactul clientului din CRM.',
         },
         {
           q: 'Poate asistentul să verifice comenzi sau să facă programări în sistemul meu?',
@@ -249,7 +249,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Может ли чат-бот квалифицировать лиды и сохранять их в CRM?',
-          a: 'Да, на платных тарифах. Вы задаёте поля для сбора, например имя, бюджет или цель обращения, ассистент заполняет их по ходу диалога и создаёт или обновляет лид в CRM.',
+          a: 'Да, на платных тарифах. Вы задаёте поля для сбора, например имя, бюджет или цель обращения, ассистент заполняет их по ходу диалога и сохраняет в карточке контакта в CRM.',
         },
         {
           q: 'Может ли ассистент проверить заказ или записать клиента в моей системе?',
@@ -475,7 +475,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       items: [
         {
           q: 'Does Fineguide have a visual workflow builder?',
-          a: 'Yes, on paid plans. You pick a trigger, add steps on a canvas (CRM updates, tasks, emails, team notifications, AI steps that classify, summarize or extract text, and HTTP requests) and test the workflow on a real record before turning it on.',
+          a: 'Yes, on paid plans. You pick a trigger, add steps on a canvas (CRM updates, tasks, emails, WhatsApp templates, team notifications, AI steps that classify, summarize or extract text, and HTTP requests) and test the workflow on a real record before turning it on.',
         },
         {
           q: 'Can I use n8n with my CRM?',
@@ -511,7 +511,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       items: [
         {
           q: 'Are Fineguide un editor vizual de fluxuri de lucru?',
-          a: 'Da, pe planurile plătite. Alegeți declanșatorul, adăugați pași pe canvas (modificări în CRM, sarcini, emailuri, notificări pentru echipă, pași AI care clasifică, rezumă sau extrag date din text și cereri HTTP) și testați fluxul pe o înregistrare reală înainte să-l porniți.',
+          a: 'Da, pe planurile plătite. Alegeți declanșatorul, adăugați pași pe canvas (modificări în CRM, sarcini, emailuri, șabloane WhatsApp, notificări pentru echipă, pași AI care clasifică, rezumă sau extrag date din text și cereri HTTP) și testați fluxul pe o înregistrare reală înainte să-l porniți.',
         },
         {
           q: 'Pot folosi n8n cu CRM-ul?',
@@ -543,7 +543,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       items: [
         {
           q: 'Есть ли в Fineguide визуальный конструктор сценариев?',
-          a: 'Да, на платных тарифах. Вы выбираете триггер, добавляете шаги на холсте (изменения в CRM, задачи, письма, уведомления команде, ИИ-шаги, которые классифицируют, кратко пересказывают или извлекают данные из текста, и HTTP-запросы) и проверяете сценарий на реальной записи до включения.',
+          a: 'Да, на платных тарифах. Вы выбираете триггер, добавляете шаги на холсте (изменения в CRM, задачи, письма, шаблоны WhatsApp, уведомления команде, ИИ-шаги, которые классифицируют, кратко пересказывают или извлекают данные из текста, и HTTP-запросы) и проверяете сценарий на реальной записи до включения.',
         },
         {
           q: 'Есть ли интеграция n8n с CRM?',
@@ -783,11 +783,11 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'Team workspace: common questions',
       definitionHeading: 'What is a team workspace?',
       definition:
-        'A team workspace is a shared place for a company’s documents, such as playbooks, briefs, procedures and notes, organised so everyone finds the current version. Fineguide Workspace is a block-based editor with slash commands, folders, favourites and links between documents, built into the same product as the CRM, so a case document can carry the contacts it is about.',
+        'A team workspace is a shared place for a company’s documents, such as playbooks, briefs, procedures and notes, organised so everyone finds the current version. Fineguide Workspace is a block-based editor with slash commands, folders, favourites and title search, built into the same product as the CRM, so a case document can carry the contacts it is about.',
       items: [
         {
           q: 'What can I write in Fineguide Workspace?',
-          a: 'Anything built from blocks: headings, paragraphs, lists, checklists, quotes, code, tables, images and files. Type “/” to add any block, drag blocks to reorder them and indent to nest them.',
+          a: 'Anything built from blocks: headings, paragraphs, lists, checklists, quotes, code, tables, images and files. Type “/” to add any block and indent to nest them.',
         },
         {
           q: 'How do I organise documents for my team?',
@@ -796,10 +796,6 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         {
           q: 'Can I link documents to customers in the CRM?',
           a: 'Yes. A case document carries the contacts it concerns and its own properties, so whoever opens it sees who it is about, with the notes, files and decisions in one place.',
-        },
-        {
-          q: 'Can one document link to another?',
-          a: 'Yes. Insert a link to another document inside the text, and one click opens it, so a playbook can lead straight to the checklist it depends on.',
         },
         {
           q: 'What happens if I delete a document by mistake?',
@@ -811,11 +807,11 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'Spațiu de lucru pentru echipă: întrebări frecvente',
       definitionHeading: 'Ce este un spațiu de lucru pentru echipă?',
       definition:
-        'Un spațiu de lucru pentru echipă este locul comun pentru documentele firmei, cum ar fi ghiduri, briefuri, proceduri și notițe, organizat astfel încât oricine să găsească versiunea actuală. Workspace de la Fineguide este un editor pe blocuri, cu comenzi „/”, dosare, favorite și linkuri între documente, construit în același produs ca CRM-ul, așa că un document de caz poate purta contactele la care se referă.',
+        'Un spațiu de lucru pentru echipă este locul comun pentru documentele firmei, cum ar fi ghiduri, briefuri, proceduri și notițe, organizat astfel încât oricine să găsească versiunea actuală. Workspace de la Fineguide este un editor pe blocuri, cu comenzi „/”, dosare, favorite și căutare după titlu, construit în același produs ca CRM-ul, așa că un document de caz poate purta contactele la care se referă.',
       items: [
         {
           q: 'Ce pot scrie în Workspace?',
-          a: 'Orice se construiește din blocuri: titluri, paragrafe, liste, liste de verificare, citate, cod, tabele, imagini și fișiere. Tastați „/” ca să adăugați orice bloc, trageți blocurile ca să le reordonați și le indentați ca să le imbricați.',
+          a: 'Orice se construiește din blocuri: titluri, paragrafe, liste, liste de verificare, citate, cod, tabele, imagini și fișiere. Tastați „/” ca să adăugați orice bloc și indentați blocurile ca să le imbricați.',
         },
         {
           q: 'Cum organizez documentele echipei?',
@@ -824,10 +820,6 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         {
           q: 'Pot lega documente de clienții din CRM?',
           a: 'Da. Un document de caz poartă contactele la care se referă și proprietățile lui, așa că oricine îl deschide vede despre cine este vorba, cu notițele, fișierele și deciziile într-un singur loc.',
-        },
-        {
-          q: 'Poate un document să trimită la altul?',
-          a: 'Da. Inserați în text un link către alt document și îl deschideți dintr-un clic, așa că un ghid poate duce direct la lista de verificare de care depinde.',
         },
         {
           q: 'Ce se întâmplă dacă șterg un document din greșeală?',
@@ -839,11 +831,11 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
       heading: 'Рабочее пространство команды: частые вопросы',
       definitionHeading: 'Что такое рабочее пространство для команды?',
       definition:
-        'Рабочее пространство команды — это общее место для документов компании: регламентов, брифов, инструкций и заметок, устроенное так, чтобы каждый находил актуальную версию. Workspace от Fineguide — блочный редактор с командами через «/», папками, избранным и ссылками между документами, встроенный в тот же продукт, что и CRM, поэтому документ по делу может хранить контакты, к которым он относится.',
+        'Рабочее пространство команды — это общее место для документов компании: регламентов, брифов, инструкций и заметок, устроенное так, чтобы каждый находил актуальную версию. Workspace от Fineguide — блочный редактор с командами через «/», папками, избранным и поиском по названиям, встроенный в тот же продукт, что и CRM, поэтому документ по делу может хранить контакты, к которым он относится.',
       items: [
         {
           q: 'Что можно создавать в Workspace?',
-          a: 'Всё, что собирается из блоков: заголовки, абзацы, списки, чек-листы, цитаты, код, таблицы, изображения и файлы. Наберите «/», чтобы добавить любой блок, перетаскивайте блоки, чтобы менять порядок, и делайте отступ, чтобы вкладывать их.',
+          a: 'Всё, что собирается из блоков: заголовки, абзацы, списки, чек-листы, цитаты, код, таблицы, изображения и файлы. Наберите «/», чтобы добавить любой блок, и делайте отступ, чтобы вкладывать блоки друг в друга.',
         },
         {
           q: 'Как организовать документы команды?',
@@ -852,10 +844,6 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         {
           q: 'Можно ли привязать документ к клиенту в CRM?',
           a: 'Да. Документ по делу хранит связанные контакты и свои свойства, поэтому любой, кто его откроет, видит, о ком речь, а заметки, файлы и решения собраны в одном месте.',
-        },
-        {
-          q: 'Можно ли ссылаться из одного документа на другой?',
-          a: 'Да. Вставьте в текст ссылку на другой документ, и он откроется одним кликом, так что регламент может вести прямо к нужному чек-листу.',
         },
         {
           q: 'Что будет, если случайно удалить документ?',

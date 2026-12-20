@@ -342,7 +342,7 @@ export const en = {
         {
           title: 'Session Variables',
           body:
-            'Define the fields the assistant extracts mid-conversation, such as name, intent, budget, and pain point, and they flow into CRM leads automatically.',
+            'Define the fields the assistant extracts mid-conversation, such as name, intent, budget, and pain point, and they land on the customer’s CRM contact automatically.',
         },
         {
           title: 'Actions',
@@ -364,18 +364,18 @@ export const en = {
       steps: [
         'Customer starts a conversation on any connected channel',
         'Assistant identifies intent, extracts the fields you defined, and answers from your knowledge',
-        'A CRM lead is created, or merged with an existing contact, without manual entry',
-        'Custom fields populate the lead so the data is searchable, segmentable, and automation-ready',
+        'The person becomes a CRM contact, or is matched to the contact you already have, without manual entry',
+        'Custom fields fill in the contact so the data is searchable, segmentable, and automation-ready',
         'Live conversations roll up in the workspace; analytics aggregate by assistant, channel, and time',
       ],
     },
     leadAnatomy: {
-      eyebrow: 'Anatomy of a lead',
-      heading: 'A lead is more than a name and a phone number.',
+      eyebrow: 'Anatomy of a contact',
+      heading: 'A contact is more than a name and a phone number.',
       body:
-        'Assistants capture the fields you care about, automatically, on every channel. Identity comes built in. Custom fields like budget, required service, or move-in date are the ones you define for your business.',
+        'Assistants write the fields you care about onto the customer’s contact, automatically, on every channel. Identity comes built in. Custom fields like budget, required service, or move-in date are the ones you define for your business.',
       card: {
-        title: 'Lead #4218',
+        title: 'Contact',
         meta: 'WhatsApp · 2 minutes ago',
         fields: [
           { label: 'Name', value: 'Maria Popescu', ai: false },
@@ -384,12 +384,11 @@ export const en = {
           { label: 'Required service', value: 'Voice QA · 5 agents', ai: true },
           { label: 'Budget', value: '€2,000 - €4,000 / month', ai: true },
           { label: 'Intent', value: 'Pricing & demo', ai: true },
-          { label: 'Stage', value: 'Qualified', ai: false },
-          { label: 'Next action', value: 'Schedule call', ai: false },
+          { label: 'Conversation', value: 'WhatsApp chat, linked', ai: false },
         ],
         footerLabel: 'AI',
         footerNote:
-          'Fields tagged AI are populated by the assistant based on the conversation. Define your own in the assistant configuration.',
+          'Fields tagged AI are filled in on the contact by the assistant, from the conversation. Define your own in the assistant configuration.',
       },
       industries: {
         heading: 'Different business, different fields.',
@@ -423,13 +422,13 @@ export const en = {
     meta: {
       title: 'AI CRM with AI Assistants, Deals and Tasks | Fineguide',
       description:
-        'An AI CRM where AI assistants answer customers and fill in the record: contacts, companies, deals, tasks, duplicate review and sales reports. Start free.',
+        'An AI CRM where AI assistants answer customers and fill in the contact record, with companies, deals, tasks, duplicate review and sales reports. Start free.',
     },
     hero: {
       title: 'An AI CRM with one customer record.',
       titleAccent: ' Every team. Every conversation.',
       subtitle:
-        'Fineguide is an AI CRM for small businesses: AI assistants answer customers on your website, WhatsApp, email and the phone, then fill in the contacts, deals and tasks your team works from, all on one shared customer record.',
+        'Fineguide is an AI CRM for small businesses: AI assistants answer customers on your website, WhatsApp, email and the phone, then fill in the contact record, so your team works its deals and tasks from one shared customer record.',
       ctaPrimary: 'Get started',
       ctaSecondary: 'Schedule a demo',
     },
@@ -476,7 +475,7 @@ export const en = {
         'A customer who writes on WhatsApp on Monday and calls on Tuesday is the same customer. Fineguide links them by email address, by phone number, and by the identity they carry on each messaging app, and keeps the record whole from there.',
       bullets: [
         'Someone who writes from Telegram, WhatsApp, Instagram or Facebook becomes a contact automatically, with that handle stored alongside the others',
-        'Inbound email files the thread under every external person on it, creating the contacts it needs',
+        'Inbound email makes a contact of every external person on the thread, and files the thread under the sender or their company',
         'Duplicates are found by name similarity and by hard signals, such as a WhatsApp number you already have on file, then confirmed by a person, never merged behind your back',
         'A merge moves every deal, task, conversation, tag and file across in one go, and keeps the record it replaced rather than deleting it',
         'One page per customer: what happened, their conversations, email, deals, tasks, files and your team comments',
@@ -496,7 +495,7 @@ export const en = {
         {
           title: 'Why deals close',
           body:
-            'Winning or losing a deal asks for a reason, from lists your organisation defines, so the report says more than how many.',
+            'Winning or losing a deal can record a reason, from lists your organisation defines, so the report says more than how many.',
         },
         {
           title: 'Deals going stale',
@@ -506,7 +505,7 @@ export const en = {
         {
           title: 'Your own fields',
           body:
-            'Add fields to contacts, companies, deals and tasks: text, number, date, checkbox, or a list to pick from. Filter and search on them. Fields your assistant collects appear here on their own, marked as its work.',
+            'Add fields to contacts, companies, deals and tasks: text, number, date, checkbox, or a list to pick from. Filter and search on them. Fields your assistant collects appear on the contact on their own, marked as its work.',
         },
         {
           title: 'Task types',
@@ -676,7 +675,7 @@ export const en = {
     meta: {
       title: 'Workspace: Documents Beside Your Customers | Fineguide',
       description:
-        'A block-based editor for playbooks, briefs and team knowledge, with folders, favourites, links between documents and case files tied to your contacts.',
+        'A block-based editor for playbooks, briefs and team knowledge, with folders, favourites, title search, a trash you can restore from and case files tied to your contacts.',
     },
     hero: {
       title: 'Documents that live',
@@ -701,7 +700,7 @@ export const en = {
         {
           title: 'Block-based structure',
           body:
-            'Headings, paragraphs, lists, checklists, quotes, code and tables. Drag to reorder, indent to nest, and drop images and files straight into the page.',
+            'Headings, paragraphs, lists, checklists, quotes, code and tables. Indent to nest, and drop images and files straight into the page.',
         },
         {
           title: 'Slash commands',
@@ -709,9 +708,9 @@ export const en = {
             'Type a slash to pull up every block type and shortcut. No menu hunting, no formatting interruptions.',
         },
         {
-          title: 'Links between documents',
+          title: 'Images and files',
           body:
-            'Point to another document from inside the text. One click opens it, so a playbook can lead straight to the brief or the checklist it depends on.',
+            'Drop an image or a file into the page and it stays in the document beside the text, so a brief and what it refers to are kept together.',
         },
       ],
     },
@@ -934,9 +933,9 @@ export const en = {
   // send_email); none may appear here.
   automationsPage: {
     meta: {
-      title: 'Workflow Automation with AI, n8n and Webhooks | Fineguide',
+      title: 'Visual Workflow Builder with AI Steps, n8n and Webhooks | Fineguide',
       description:
-        'A visual workflow builder with AI steps, n8n hosted for you or your own, assistant actions from a cURL command, and webhooks on chats, tickets and leads.',
+        'A visual workflow builder with AI steps and ready templates, then n8n hosted for you or your own, assistant actions from a cURL command, and webhooks.',
     },
     hero: {
       title: 'Workflow automation',
@@ -962,7 +961,7 @@ export const en = {
         },
         {
           name: 'Steps',
-          desc: 'If / else, Split path, For each and Wait; create, update or delete contacts, deals, companies and tasks, find records, move a deal’s stage, add tags and comments; route an email thread, send an email, notify a teammate; Classify, Summarize and Extract text with AI; and HTTP requests to other systems.',
+          desc: 'If / else, Split path, For each and Wait; create, update or delete contacts, deals, companies and tasks, find records, move a deal’s stage, add tags and comments; route an email thread, send an email, send a WhatsApp template, notify a teammate; Classify, Summarize and Extract text with AI; and HTTP requests to other systems.',
         },
         {
           name: 'Templates',
@@ -978,7 +977,7 @@ export const en = {
         },
         {
           name: 'Runs and credits',
-          desc: 'Every run is kept with what each step was given, what it produced and what it cost. Steps can retry and take a fallback path when they fail, edits to a live workflow wait until you publish them, and each step that runs costs at least one credit.',
+          desc: 'Each run is kept for 30 days after it finishes, with what each step was given, what it produced and what it cost. Steps can retry and take a fallback path when they fail, edits to a live workflow wait until you publish them, and each step that runs costs at least one credit.',
         },
       ],
     },

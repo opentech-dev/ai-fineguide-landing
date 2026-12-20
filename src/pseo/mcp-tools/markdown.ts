@@ -88,7 +88,7 @@ export async function mcpRecordMarkdown(r: McpRecord): Promise<string> {
     '- Connecting an app opens Fineguide’s own consent page: you pick the organization and leave "Allow changes" on or switch it off. Off, the connection only reads.',
     '- Every call runs as you, with your role’s permissions in that organization and your plan; the organization is never an input.',
     '- Passwords, API keys and other secrets are entered on their Fineguide page, never through the AI app.',
-    '- Up to 120 calls a minute per connection; disconnect any app in Settings → AI connectors.',
+    '- Up to 120 calls a minute per connection; disconnect any app from its own connector settings, or revoke its API key in Fineguide.',
     '',
     '## Questions people ask',
     '',
