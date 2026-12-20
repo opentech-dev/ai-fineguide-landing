@@ -1,0 +1,93 @@
+---
+// Call coaching: Deep dive in Voice QA, told the way its tutorial tells it (src/data/call-coaching.ts names the video).
+// English only for now (src/pseo/config.mjs, ENGLISH_ONLY_PAGES); the video plays only when asked for
+// (src/components/VideoPlayer.astro), and its facts are in the JSON-LD so search can show it and its chapters.
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import PageHero from '../components/PageHero.astro';
+import Band from '../components/Band.astro';
+import EditorialRows from '../components/EditorialRows.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import FurtherReading from '../components/FurtherReading.astro';
+import VideoPlayer from '../components/VideoPlayer.astro';
+import { useTranslations } from '../i18n/utils';
+import { pageDates, pageUrl, productLd, videoLd, webPageLd } from '../lib/structured-data';
+import { CALL_COACHING_PATH, CALL_SCORING_PATH, callCoachingPage as p, deepDiveVideo as v } from '../data/call-coaching';
+import { CALL_SCORING_SIGNUP } from '../data/call-scoring';
+
+const t = useTranslations('en');
+const url = pageUrl(CALL_COACHING_PATH);
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: p.faq.items.map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
+};
+const jsonLd = [
+  productLd({ name: 'Fineguide Voice QA: Deep dive', url, id: `${url}#service`, description: p.meta.description }),
+  webPageLd({ url, name: p.meta.title, description: p.meta.description, lang: 'en', about: { '@id': `${url}#service` }, dates: pageDates(CALL_COACHING_PATH, []) }),
+  videoLd({ id: v.id, name: v.title, description: v.description, uploadDate: v.uploadDate, seconds: v.seconds, thumbnail: v.poster, chapters: [...v.chapters] }),
+  faqLd,
+];
+---
+
+<Layout title={p.meta.title} description={p.meta.description} lang="en" jsonLd={jsonLd} hreflang={[['en', CALL_COACHING_PATH]]}>
+  <Navbar t={t} lang="en" />
+
+  <main id="main-content">
+    <PageHero
+      eyebrow={p.hero.eyebrow}
+      title={p.hero.title}
+      titleAccent={p.hero.titleAccent}
+      subtitle={p.hero.subtitle}
+      ctaPrimary={p.hero.ctaPrimary}
+      ctaSecondary={p.hero.ctaSecondary}
+      primaryHref={CALL_SCORING_SIGNUP}
+      secondaryHref={CALL_SCORING_PATH}
+      lang="en"
+    >
+      <VideoPlayer id={v.id} title={v.title} poster={v.poster} playLabel={v.playLabel} chapters={[...v.chapters]} chaptersLabel={v.chaptersLabel} />
+    </PageHero>
+
+    <Band eyebrow={p.glance.eyebrow} heading={p.glance.heading} body={p.glance.body}>
+      <EditorialRows items={[...p.glance.items]} />
+    </Band>
+
+    <Band tone="tint" eyebrow={p.missed.eyebrow} heading={p.missed.heading} body={p.missed.body}>
+      <EditorialRows items={[...p.missed.items]} />
+    </Band>
+
+    <Band eyebrow={p.check.eyebrow} heading={p.check.heading} body={p.check.body} />
+
+    <Band tone="dark" eyebrow={p.notes.eyebrow} heading={p.notes.heading} body={p.notes.body}>
+      <EditorialRows variant="dark" items={[...p.notes.items]} />
+    </Band>
+
+    <Band eyebrow={p.agent.eyebrow} heading={p.agent.heading} body={p.agent.body}>
+      <EditorialRows items={[...p.agent.items]} />
+    </Band>
+
+    <Band tone="tint" eyebrow={p.loop.eyebrow} heading={p.loop.heading} body={p.loop.body} />
+
+    <section id="faq" class="scroll-mt-24 py-20 md:py-28 px-6">
+      <div class="max-w-7xl mx-auto">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leading-tight text-balance text-[var(--color-foreground)]">{p.faq.heading}</h2>
+        <dl class="mt-12 max-w-4xl">
+          {
+            p.faq.items.map((i) => (
+              <div class="border-t border-[var(--color-border)] py-6">
+                <dt class="text-lg md:text-xl font-semibold text-[var(--color-foreground)]">{i.q}</dt>
+                <dd class="mt-3 text-base text-[var(--color-muted)] leading-relaxed">{i.a}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <FurtherReading lang="en" posts={[...p.faq.reading]} bare />
+      </div>
+    </section>
+
+    <ClosingCta lang="en" {...p.closing} primaryHref={CALL_SCORING_SIGNUP} secondaryHref={CALL_SCORING_PATH} />
+  </main>
+
+  <Footer t={t} lang="en" />
+</Layout>

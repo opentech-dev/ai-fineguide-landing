@@ -21,7 +21,7 @@ export interface SolutionCopy {
   /** How it compares with the usual alternatives (category pages): capabilities only, no prices; each row may link to
       the comparison or "best" guide that carries the vendor-sourced facts. Rendered after the facts. */
   alternatives?: { eyebrow: string; heading: string; body: string; items: { term: string; desc: string; path?: string; label?: string }[] };
-  /** Internal links to related pages. `path` is the English path WITHOUT language prefix, e.g. '/voice-qa' or '/blog/kommo-integration-guide/'. 3–5 links. */
+  /** Internal links to related pages. `path` is the English path WITHOUT language prefix, e.g. '/call-scoring' or '/blog/kommo-integration-guide/'. 3–5 links. */
   related: { eyebrow: string; heading: string; links: { path: string; label: string; desc: string }[] };
   /** 5–7 questions in the words people type into Google or ask ChatGPT; answers 1–3 sentences, factual. Rendered visibly AND as FAQPage. */
   faq: { heading: string; items: { q: string; a: string }[] };
@@ -36,13 +36,16 @@ export interface Solution {
   image: string;
   /** Alt text per language. */
   imageAlt: { en: string; ro: string; ru: string };
-  /** SoftwareApplication name for JSON-LD, e.g. 'Fineguide Call Center'. */
+  /** The capability's name in JSON-LD (a Service node), e.g. 'Fineguide Call Center'. */
   appName: string;
   /** Date the claims were checked against the code (YYYY-MM-DD). */
   checked: string;
   /** Blog posts to read next (paths like '/blog/call-center-qa-checklist/'); titles come from the blog itself, and a
       post that is not published is skipped. */
   reading?: string[];
+  /** Slug of the software guide (src/data/best) for this page's category, linked first under "Further reading".
+      Leave it out on a page that already links its guide in the text. */
+  guide?: string;
   /** Code paths / site sources that back the claims (kept for reviewers; never printed on the page). */
   sources: string[];
   copy: { en: SolutionCopy; ro: SolutionCopy; ru: SolutionCopy };

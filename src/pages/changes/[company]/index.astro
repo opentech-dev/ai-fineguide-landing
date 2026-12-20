@@ -1,0 +1,88 @@
+---
+/**
+ * /changes/<company>/ — one company's (or public body's) recorded changes, newest first, and our pages about it. Only
+ * companies with at least one change have a page (src/changes/data.ts companies()).
+ */
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+import ClosingCta from '../../../components/ClosingCta.astro';
+import ChangeList from '../../../components/changes/ChangeList.astro';
+import { useTranslations } from '../../../i18n/utils';
+import { LABELS as CL } from '../../../components/compare/labels';
+import { SITE, companies, pagesAboutCompany, type Company } from '../../../changes/data';
+import { longDate } from '../../../pseo/site';
+
+export function getStaticPaths() {
+  return companies().map((company) => ({ params: { company: company.slug }, props: { company } }));
+}
+const { company: c } = Astro.props as { company: Company };
+const t = useTranslations('en');
+const path = `/changes/${c.slug}/`;
+const ours = await pagesAboutCompany(c.slug, [...new Set(c.events.map((e) => e.url))]);
+const latest = c.events[0]?.date;
+const title = `${c.name}: changes on its official pages`.length <= 60 ? `${c.name}: changes on its official pages` : `${c.name}: what changed`;
+const description = `What changed on ${c.name}’s official pages that Fineguide cites, found by a weekly re-check: ${c.events.length} ${c.events.length === 1 ? 'change' : 'changes'}, the latest on ${longDate(latest)}, one neutral sentence each.`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title,
+  url: `${SITE}${path}`,
+  inLanguage: 'en',
+  description,
+  dateModified: latest,
+  publisher: { '@id': `${SITE}/#org` },
+  about: { '@type': 'Organization', name: c.name },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListOrder: 'https://schema.org/ItemListOrderDescending',
+    numberOfItems: c.events.length,
+    itemListElement: c.events.map((e, i) => ({ '@type': 'ListItem', position: i + 1, name: e.summary, url: `${SITE}${path}#${e.id}` })),
+  },
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang="en"
+  ogImage="/images/og/pseo-changes.png"
+  jsonLd={jsonLd}
+  hreflang={[['en', path]]}
+  breadcrumb={[['/changes/', 'What changed'], [path, c.name]]}
+  alternates={[{ type: 'text/markdown', href: `${SITE}${path}index.md`, title: `${title} (Markdown)` }]}
+>
+  <Navbar t={t} lang="en" />
+  <main id="main-content">
+    <section class="pt-36 pb-14 md:pt-44 md:pb-16 px-6">
+      <div class="max-w-7xl mx-auto">
+        <p class="eyebrow mb-5"><a href="/changes/" class="hover:underline">What changed</a><span aria-hidden="true"> · </span>Latest <time datetime={latest}>{longDate(latest)}</time></p>
+        <h1 class="font-[var(--font-display)] text-[clamp(2.1rem,7vw,2.75rem)] sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.06] text-[var(--color-foreground)] text-balance max-w-5xl">{c.name}<span class="text-[var(--color-primary)]">: what changed on its pages</span></h1>
+        <p class="mt-8 max-w-4xl text-lg md:text-xl text-[var(--color-muted)] leading-relaxed">
+          The changes our weekly check found on the {c.name} pages our comparisons cite, newest first. Each links to the page itself; prices are never repeated here. <a href="/changes/about/" class="font-semibold text-[var(--color-primary)] hover:underline">How it works</a>
+        </p>
+      </div>
+    </section>
+    <section class="py-14 md:py-16 px-6 border-t border-[var(--color-border)]/60">
+      <div class="max-w-7xl mx-auto">
+        <ChangeList events={c.events} companyLinks={false} />
+      </div>
+    </section>
+    {ours.length > 0 && (
+      <section class="py-14 md:py-16 px-6 border-t border-[var(--color-border)]/60">
+        <div class="max-w-7xl mx-auto">
+          <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">Our pages about {c.name}</h2>
+          <ul class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-12">
+            {ours.map((p) => (
+              <li class="border-t border-[var(--color-border)] py-4"><a href={p.path} class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{p.label}</a></li>
+            ))}
+          </ul>
+          <p class="mt-10 text-sm text-[var(--color-muted)]">Something here wrong or unclear? Write to <a href="mailto:ops@fineguide.ai" class="underline underline-offset-4">ops@fineguide.ai</a> and we will correct it.</p>
+        </div>
+      </section>
+    )}
+    <p class="px-6 pb-4 max-w-7xl mx-auto text-sm text-[var(--color-muted)]">This page as Markdown: <a href={`${path}index.md`} class="underline underline-offset-4" type="text/markdown">{`${path}index.md`}</a></p>
+    <ClosingCta lang="en" rule heading="Try Fineguide on your own customers" body="Start on the Free plan with 200 credits, no card needed, or book a 30-minute walkthrough." ctaPrimary={CL.en.ctaPrimary} ctaSecondary={CL.en.ctaSecondary} />
+  </main>
+  <Footer t={t} lang="en" />
+</Layout>

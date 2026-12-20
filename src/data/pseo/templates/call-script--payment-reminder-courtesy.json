@@ -1,0 +1,126 @@
+{
+  "set": "templates",
+  "slug": "call-script/payment-reminder-courtesy",
+  "lang": "en",
+  "title": "Courtesy Payment Reminder Call Script for AI Calls",
+  "description": "An AI call script that reminds your own customers of an invoice due: right person first, no pressure, already-paid and dispute answers, an opt-out.",
+  "h1": "Courtesy payment reminder call script",
+  "target_phrase": "payment reminder call script",
+  "answer": "This script lets an AI voice assistant phone your own customers a few days before or after an invoice is due. It names your company first, speaks only to the customer, mentions the invoice, amount and date, and asks whether it is paid, will be paid, needs more time or looks wrong. It never pressures, never mentions consequences and never takes payment. It runs as a survey with an opt-out.",
+  "takeaways": [
+    "For a business reminding its own customers in its own name, never for collecting someone else's debts.",
+    "The amount is said only to the customer; anyone else hears just the company name and number.",
+    "Four answers to Q1 sort the list: paid, will pay, needs time, looks wrong.",
+    "No consequences, no card details, no payment on the call.",
+    "One retry the next day; never after a refusal, a finished call or an opt-out."
+  ],
+  "sections": [
+    {
+      "h2": "The courtesy payment reminder script",
+      "md": "Copy each block into the campaign wizard as the steps show, and replace the [brackets].\n\n```text\nCAMPAIGN DETAILS\nName:           Courtesy payment reminders - [month]\nCampaign type:  Survey (ask a set of questions; answers extracted per call into a report)\nDescription:    Our own customers with an invoice due in the next [3] days or [7] days\n                overdue. A friendly reminder; find out who has paid, who will, and who\n                needs a word with billing.\n\nAI AGENT\nAssistant:      [your billing assistant with voice calls on]\nFirst message:  Hello, this is the automated assistant from [Company registered name].\n                May I speak with {{firstName}}, please?\nPrompt:\n  You call customers of [Company registered name] with a courtesy reminder about an\n  invoice. You are an automated assistant and you said so in your first sentence.\n  - Speak only to {{firstName}}. If someone else answers, say: \"Could you ask\n    {{firstName}} to call [Company] on [billing number]? Thank you.\" Mention no invoice,\n    amount or reason for the call, and end the call.\n  - Be warm and brief. This is a reminder, not a demand.\n  - Never mention late fees, debt collectors, legal steps or any other\n    consequence. Never ask for card or bank details and never take a payment.\n  - If the invoice number, amount or due date is missing, do not guess: say the billing\n    team will send the details.\n  - If the customer is upset, has lost their job, is unwell or bereaved, or disputes the\n    invoice, thank them, say a person from billing will call, and move on.\n  - Before ending, give the billing number: [billing number], open [days and hours].\n\nSURVEY QUESTIONS\nConsent question (required first; a refusal ends the call):\n  \"I'm calling with a quick reminder about your account. Is now an OK time? It takes\n   under a minute.\"\n\nQ1  Our records show invoice {{invoice_number}} for {{amount_due}}, due on {{due_date}}.\n    Have you already paid it?\n    Answer type: One of the options you write\n    Options:     Yes, already paid / Not yet, I'll pay by the due date /\n                 I need more time / That doesn't look right\n    Follow-up on \"I need more time\":\n                 \"Would you like someone from billing to call you to agree a date?\"\n    Follow-up on \"That doesn't look right\":\n                 \"What doesn't look right? I'll pass it to billing exactly as you say it.\"\n    Required:    on\nQ2  Would you like us to email the invoice and the payment link again to the address\n    we have for you?\n    Answer type: They say yes or no\n    Required:    off\nQ3  Would you rather not get automated reminder calls from us in future?\n    Answer type: They say yes or no\n    Required:    on\n\nContact-field placeholders: {{firstName}} (built in); {{invoice_number}},\n{{amount_due}}, {{due_date}} (contact custom fields, filled from your billing system)\n\nRETRY LOGIC\nMax retry attempts:  1\nRetry on:            No answer - after 1440 min (next day)\n                     Busy      - after 30 min\n                     Failed    - after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nMaximum parallel calls: [2] (billing must be free for the call-backs)\n\nSCHEDULE (campaign page)\nCalling hours: Mon-Fri 10:00-12:30 and 14:00-18:00 in the customers' time zone\n```"
+    },
+    {
+      "h2": "When should a business use reminder calls?",
+      "md": "Use it where customers pay you directly and a missed due date is usually forgetfulness: service invoices from a clinic, an accountant or an IT support firm, school or course fees, memberships, equipment rental, subscriptions paid by bank transfer. A call three days before the due date catches people before anything is late; a call a week after catches the ones who missed it.\n\nIt is a **Survey** campaign because the answers need counting. After each batch the report shows, per question, how many customers have already paid (often a payment that has not reached your records yet), how many will pay on time, how many asked for a call about a date, and how many said something looks wrong. Billing starts the next morning with two short lists instead of a long one.\n\nWhat the script leaves out is as deliberate as what it says. There is no mention of late fees, collection agencies or legal steps, and the assistant never takes card details. A customer who wants to pay is given the usual way to do it; a customer in difficulty is passed to a person."
+    },
+    {
+      "h2": "Why is it only for your own customers?",
+      "md": "Because collecting debts for someone else is regulated differently. In the US, Regulation F defines a debt collector as a person who regularly collects or attempts to collect debts owed to another; the definition also covers a creditor that, while collecting its own debts, uses any name other than its own that would indicate a third person is collecting, and it excludes an officer or employee of a creditor collecting in the creditor's name (12 CFR 1006.2(i), CFPB, read 10 December 2026). That is why the first message uses your registered company name and the script never borrows another name.\n\nAutomated calls have their own rules. The US Federal Communications Commission confirmed in its February 2024 declaratory ruling that the Telephone Consumer Protection Act's restrictions on \"artificial or prerecorded voice\" encompass current AI technologies that generate human voices, so such calls require the prior express consent of the called party absent an emergency purpose or exemption (FCC 24-17, read 10 December 2026). The FCC's rule at 47 CFR 64.1200(b) adds that such messages must state clearly at the beginning the identity of the business responsible for the call, using the name under which it is registered, and state a telephone number for it during or after the message (govinfo.gov, read 10 December 2026). The first message, the closing line with the billing number and Q3 follow from those rules. Call only customers whose consent your records support, and check the rules for your own country."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Contact fields**: create `invoice_number`, `amount_due` and `due_date` under **CRM → Settings → Custom fields** and fill them from your billing system or a CSV or XLSX import. A contact with an empty field is still called; the assistant is told it does not have that detail, which is why the prompt tells it not to guess.\n- **Who to call**: build a segment of customers with an invoice in the window under **Telephony → Segments**, leaving out anyone on a payment plan or with an open query.\n- **Before or after**: run two campaigns, one three days before the due date and one seven days after, with Q1 worded to fit each.\n- **Languages**: override **Call languages** in the AI agent step to call customers in the language they use with you.\n- **Opt-outs**: after each batch, export the report and tag everyone who said yes to Q3, so the next segment leaves them out."
+    },
+    {
+      "h2": "How do you read the results?",
+      "md": "The campaign report shows the outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) and the answers to each question. Work through it in this order:\n\n1. **\"That doesn't look right\"**: the follow-up holds the customer's words. Billing checks the invoice before anyone mentions it again.\n2. **\"I need more time\"**: a person from billing calls each one who said yes to a call and agrees a date.\n3. **\"Yes, already paid\"**: match against incoming payments; the unmatched ones usually point to a missing reference.\n4. **Q2 yes**: email the invoice and payment link from your usual billing mailbox.\n5. **No answer after the retry**: send your normal written reminder.\n\nIf billing's own follow-up calls are recorded, score them in **Voice QA** with a short set of rules: confirms the right person, listens before proposing a date, offers the options your policy allows, recaps."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start a survey campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. In Campaign details, name it after the month and choose the Survey campaign type."
+    },
+    {
+      "name": "Set the assistant, first message and prompt",
+      "text": "In AI agent, choose your billing assistant with voice calls on, paste the First message and the Prompt, and insert {{firstName}} with the field buttons."
+    },
+    {
+      "name": "Write the consent question and three questions",
+      "text": "In Survey questions, write the consent question first. Add Q1 as One of the options you write with four options and two follow-ups, then Q2 and Q3 as They say yes or no, with Q3 required."
+    },
+    {
+      "name": "Add the customers",
+      "text": "In Segments, pick the segment of customers with an invoice due or overdue, or import a CSV or XLSX with the three invoice fields.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the outbound channel",
+      "text": "In Retry logic, set Max retry attempts to 1 with the delays shown and tick all three Do not retry on reasons. In Outbound channel, choose your Twilio or SIP number and Maximum parallel calls, then save on Review."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "On the campaign page, set the calling hours per weekday and the time zone, place a test call to your own phone with a sample contact, then Launch.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the assistant take the payment during the call?",
+      "a": "No, and the prompt tells it so. It reminds the customer, offers to email the invoice and payment link again, and gives the billing number."
+    },
+    {
+      "q": "What happens if a family member answers the phone?",
+      "a": "The assistant asks them to have the customer call your billing number, mentions no invoice or amount, and ends the call."
+    },
+    {
+      "q": "Can a debt collection agency use this script for its clients' accounts?",
+      "a": "No. It is written for a business reminding its own customers in its own name. Calls about debts owed to someone else follow different rules."
+    },
+    {
+      "q": "What if the customer says they cannot afford to pay?",
+      "a": "The assistant thanks them and says a person from billing will call. Choosing I need more time also records whether they want that call."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/debt-collection-agencies/ai-receptionist/",
+    "/templates/call-script/membership-renewal-reminder/",
+    "/templates/voice-qa-scorecard/debt-collection-calls/",
+    "/voice-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1006/2/",
+      "title": "§ 1006.2 Definitions (Regulation F) - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "title": "Implications of Artificial Intelligence Technologies on Protecting Consumers from Unwanted Robocalls and Robotexts, Declaratory Ruling FCC 24-17 - FCC",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title47-vol3/xml/CFR-2024-title47-vol3-sec64-1200.xml",
+      "title": "47 CFR 64.1200 Delivery restrictions (2024 edition) - govinfo.gov",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-survey-answers.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.survey: Ask a set of questions; answers are extracted per call into a report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant with voice on, First message, Call languages override, Prompt replaces the assistant's prompt for this campaign; Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName; custom-field codes from contact custom fields",
+    "FE locales/en/telephony-campaigns-wizard.json questions.*, editor.*: consent required first, a refusal ends the call; One of the options you write, They say yes or no; Required; follow-up on chosen options",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: segments; BRIEF 4.7 CSV/XLSX import; FE locales/en/telephony.json layout.items.segments",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed with a delay in minutes, Do not retry on declined / finished / asked not to be contacted again; step6.*: Outbound channel, Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json; BRIEF 4.7: calling hours per weekday, one time zone; test calls before Launch; outcome breakdown; survey answers per question; Export",
+    "FE locales/en/crm-settings.json customFields.*: contact custom fields",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail"
+  ],
+  "updated": "2026-12-10"
+}

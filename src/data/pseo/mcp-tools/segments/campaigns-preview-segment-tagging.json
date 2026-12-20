@@ -1,0 +1,88 @@
+{
+ "set": "mcp-tools",
+ "slug": "segments/campaigns-preview-segment-tagging",
+ "action": "campaigns_preview_segment_tagging",
+ "lang": "en",
+ "category": "Call campaigns",
+ "title": "campaigns_preview_segment_tagging: check a segment's tag",
+ "description": "campaigns_preview_segment_tagging tells an AI app how many of a Fineguide segment's contacts already carry its tag and how many would get it.",
+ "h1": "campaigns_preview_segment_tagging: counting before tagging",
+ "target_phrase": "contact segment tag preview",
+ "answer": "campaigns_preview_segment_tagging tells how many of a segment's contacts already carry the segment's tag and how many would get it if the tag were applied. It takes the segment's id and tags nobody. It only reads, needs read permission for campaigns in the CRM module, and is a quick way to see whether a segment's tag is up to date.",
+ "takeaways": [
+  "Counts only; nobody is tagged by this action.",
+  "Shows the size of a tagging change before it is made.",
+  "The segment's id comes from campaigns_list_segments.",
+  "Read-only."
+ ],
+ "examples": [
+  {
+   "ask": "Is the VIP tag up to date with the VIP segment?",
+   "does": "The app reads the preview and answers how many VIP contacts already have the tag and how many do not yet."
+  },
+  {
+   "ask": "How many contacts would get the lapsed tag?",
+   "does": "It reads the preview for the Lapsed customers segment and gives the number that would be tagged."
+  },
+  {
+   "ask": "Check every segment's tag before the campaign",
+   "does": "It reads the preview for each segment and lists the ones whose tag is out of date."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Why a preview",
+   "md": "Segments and tags often describe the same group of people: the VIP segment and the vip tag, the lapsed segment and the lapsed tag. Over time they drift apart as contacts join or leave the segment. Applying the segment's tag brings them back together, and a preview shows how big that change would be before anyone makes it. This action is that preview."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`id` is the segment's id, from campaigns_list_segments."
+  },
+  {
+   "h2": "What it answers",
+   "md": "Two counts: how many of the segment's contacts already carry its tag, and how many would get it. A large second number means the tag is out of date; zero means the tag and the segment agree. Either way, nothing changes: the action only counts."
+  },
+  {
+   "h2": "Using the answer",
+   "md": "When the tag is out of date, applying it is done in the app, or an AI app can tag the missing contacts itself with the CRM's bulk tagging action, after finding them by listing the segment's contacts and checking their tags. Either way, the preview is the step that tells you whether it is worth doing and how many records it touches."
+  },
+  {
+   "h2": "Before a campaign",
+   "md": "A call campaign can add contacts by segment or by tag. If a campaign is planned around a tag, checking that the tag matches its segment first avoids calling an incomplete list. An app can read the preview for every segment involved, report which tags are behind, and leave the decision with you."
+  },
+  {
+   "h2": "A worked example",
+   "md": "Before a winback campaign built on the lapsed tag, the marketing lead asks: \"Is our lapsed tag complete?\" The app reads the Lapsed customers segment and its preview: most of the segment's contacts already carry the tag, but a few dozen joined the segment since it was last applied and would get it now. It reports both numbers, notes that the campaign would miss those contacts if built on the tag alone, and offers two options: apply the segment's tag in the app first, or add the segment itself to the campaign."
+  },
+  {
+   "h2": "Permissions",
+   "md": "The preview needs read permission for campaigns in the CRM module and works on a read-only connection."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does the preview tag anyone?",
+   "a": "No. It only counts."
+  },
+  {
+   "q": "What does a high \"would get it\" number mean?",
+   "a": "Many of the segment's contacts do not carry its tag yet."
+  },
+  {
+   "q": "Where does the segment's id come from?",
+   "a": "From campaigns_list_segments."
+  }
+ ],
+ "related": [
+  "/mcp/tools/segments/",
+  "/mcp/tools/tags/",
+  "/mcp/tools/tags/crm-tag-contacts/",
+  "/mcp/tools/campaigns/",
+  "/campaigns/",
+  "/crm/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts campaigns_preview_segment_tagging, campaigns_list_segments, campaigns_get_segment"
+ ],
+ "updated": "2026-12-10"
+}

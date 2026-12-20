@@ -1,6 +1,7 @@
-// Facts checked on 2026-11-25 on the vendors' own pages. (No imports; plain data matching compare.ts / types.ts shapes.)
+// Facts checked on 2026-11-25 on the vendors' own pages; every Aircall and Talkdesk source re-read on 2026-12-17
+// (Aircall now lists call coaching and whispering on Enterprise as well as Professional). (No imports; plain data matching compare.ts / types.ts shapes.)
 // No competitor prices, plans' prices, trials, free plans, minutes allowances or billing terms (owner rule 2026-10-22).
-// Talkdesk's help centre (support.talkdesk.com) answered 403 to every read, so its interface languages and data
+// Talkdesk's help centre (support.talkdesk.com) answered 403 to every read (again on 2026-12-17), so its interface languages and data
 // location are left null rather than taken from anywhere else.
 
 /** Aircall's data row, also its dataLocation. */
@@ -16,7 +17,7 @@ export const competitors = [
     id: 'aircall',
     name: 'Aircall',
     url: 'https://aircall.io/',
-    checked: '2026-11-25',
+    checked: '2026-12-17',
     facts: {
       ai: {
         en: 'AI Voice Agents answer inbound calls, call out when a lead arrives or an appointment approaches, and reply to SMS and WhatsApp, with live handoff to a rep. They work with or without an Aircall phone system and connect natively to HubSpot, Salesforce, Zendesk, Shopify, Stripe and Calendly. AI Assist adds call summaries, sentiment, key topics and call scoring; AI Assist Pro adds real-time coaching on live calls.',
@@ -31,9 +32,9 @@ export const competitors = [
         src: ['facts', 'plans'],
       },
       phone: {
-        en: 'A cloud business phone system: local, toll-free and international numbers in more than 100 countries, IVR, call routing, skills-based routing, queues, a Power Dialer and click-to-dial. Smart routing and queue callback on Professional and Enterprise; call coaching and whispering on Professional.',
-        ro: 'Un sistem telefonic de business în cloud: numere locale, gratuite și internaționale în peste 100 de țări, IVR, rutarea apelurilor, rutare după competențe, cozi de așteptare, Power Dialer și apelare dintr-un clic. Rutare inteligentă și revenire din coadă pe Professional și Enterprise; coaching și „whisper” pe apeluri pe Professional.',
-        ru: 'Облачная бизнес-телефония: местные, бесплатные и международные номера более чем в 100 странах, IVR, маршрутизация звонков, в том числе по навыкам, очереди, Power Dialer и звонок в один клик. Умная маршрутизация и обратный звонок из очереди — на Professional и Enterprise; коучинг и суфлирование на звонке — на Professional.',
+        en: 'A cloud business phone system: local, toll-free and international numbers in more than 100 countries, IVR, call routing, skills-based routing, queues, a Power Dialer and click-to-dial. Smart routing, queue callback, call coaching and call whispering on Professional and Enterprise.',
+        ro: 'Un sistem telefonic de business în cloud: numere locale, gratuite și internaționale în peste 100 de țări, IVR, rutarea apelurilor, rutare după competențe, cozi de așteptare, Power Dialer și apelare dintr-un clic. Rutare inteligentă, revenire din coadă, coaching și „whisper” pe apeluri pe Professional și Enterprise.',
+        ru: 'Облачная бизнес-телефония: местные, бесплатные и международные номера более чем в 100 странах, IVR, маршрутизация звонков, в том числе по навыкам, очереди, Power Dialer и звонок в один клик. Умная маршрутизация, обратный звонок из очереди, коучинг и суфлирование на звонке — на Professional и Enterprise.',
         src: ['facts', 'plans'],
       },
       callScoring: {
@@ -72,7 +73,7 @@ export const competitors = [
     id: 'talkdesk',
     name: 'Talkdesk',
     url: 'https://www.talkdesk.com/',
-    checked: '2026-11-25',
+    checked: '2026-12-17',
     facts: {
       ai: {
         en: 'CXA AI: AI agents (Autopilot) for voice and digital channels in 59+ languages, which hand the customer to a human agent with context; Copilot helps agents during live interactions; Navigator prioritises incoming voice and digital inquiries; AI Gateway adds AI to on-premises contact centers.',
@@ -128,7 +129,7 @@ export const page = {
   label: { en: 'Aircall and Talkdesk', ro: 'Aircall și Talkdesk', ru: 'Aircall и Talkdesk' },
   summary: {
     en: 'A cloud phone system and a full cloud contact center, against AI voice agents, call scoring, a CRM and a team inbox on the phone system you already have.',
-    ro: 'Un sistem telefonic în cloud și un call center complet în cloud, față de agenți vocali AI, evaluarea apelurilor, CRM și inbox de echipă pe centrala telefonică pe care o ai deja.',
+    ro: 'Un sistem telefonic în cloud și un call center complet în cloud, față de agenți vocali AI, evaluarea apelurilor, CRM și inbox de echipă pe centrala telefonică pe care o aveți deja.',
     ru: 'Облачная телефония и полноценный облачный колл-центр против голосовых ИИ-агентов, оценки звонков, CRM и общего inbox на той телефонии, что у вас уже есть.',
   },
   langs: ['en', 'ro', 'ru'],
@@ -136,40 +137,15 @@ export const page = {
 
 export const copy = {
   en: {
-    title: 'Aircall and Talkdesk alternative with AI voice agents',
+    title: 'Aircall vs Talkdesk vs Fineguide: AI voice agents compared',
     description:
-      'An Aircall alternative and Talkdesk alternative, compared fact by fact: AI voice agents, call scoring, CRM, inbox and languages, from vendor pages.',
+      'Aircall vs Talkdesk, and an alternative to both, compared fact by fact: AI voice agents, call scoring, CRM, inbox and languages, from the vendors’ own pages.',
     crumb: 'Aircall and Talkdesk',
     h1: 'Fineguide vs Aircall and Talkdesk:',
     h1Accent: 'AI voice agents on the phone system you have',
     shortAnswer:
-      'Aircall is a cloud phone system for sales and support teams, and Talkdesk a full cloud contact center; both sell numbers, call routing and AI of their own. Fineguide works on the phone line you already have: it puts AI voice agents on your carrier or PBX over SIP, scores recorded calls with Voice QA, and keeps a CRM and a team inbox on the same customer record. Choose Aircall or Talkdesk for the phone system itself; choose Fineguide for the AI, the call scoring and the customer record around your calls.',
+      'Fineguide is an AI CRM and automation platform for small businesses that works on the phone line you already have: it puts AI voice agents on your carrier or PBX over SIP, scores recorded calls with Voice QA, and keeps a CRM and a team inbox on the same customer record. Aircall is a cloud phone system for sales and support teams, and Talkdesk a full cloud contact center; both sell numbers, call routing and AI of their own. Choose Aircall or Talkdesk for the phone system itself; choose Fineguide for the AI, the call scoring and the customer record around your calls.',
     tableHeading: 'Aircall vs Talkdesk vs Fineguide at a glance',
-    competitorStronger: {
-      heading: 'Where Aircall and Talkdesk are stronger',
-      items: [
-        {
-          text: 'A phone system of their own. Aircall provides local, toll-free and international numbers in more than 100 countries, with IVR, smart routing, queue callback and a Power Dialer; Talkdesk provisions numbers in more than 160 countries, with no-code voice flows in Studio, intelligent routing, an outbound dialer and apps for agents. Fineguide connects to the carrier or PBX you already have.',
-          refs: ['aircall:facts', 'aircall:plans', 'talkdesk:voice', 'talkdesk:reliability', 'fg:fg-voice-ai'],
-        },
-        {
-          text: 'More AI voice languages. Aircall’s AI Voice Agents speak 38 languages and Talkdesk’s AI agents 59 and more; Fineguide’s AI calls run in 14.',
-          refs: ['aircall:voice-agent', 'talkdesk:autopilot', 'fg:fg-llms'],
-        },
-        {
-          text: 'Help for human agents on live calls. Aircall has call coaching and whispering on Professional and real-time AI coaching with AI Assist Pro; Talkdesk Copilot helps agents answer during live interactions.',
-          refs: ['aircall:plans', 'aircall:assist-pro', 'talkdesk:ai'],
-        },
-        {
-          text: 'Contact-center operations at scale. Talkdesk lists workforce management, performance management and screen recording on Elite, industry editions for sectors such as financial services, insurance and healthcare, and a 99.999% uptime SLA on Elite and the industry clouds.',
-          refs: ['talkdesk:plans', 'talkdesk:reliability'],
-        },
-        {
-          text: 'Integrations and a hosting choice. Aircall counts more than 250 integrations and can keep recordings and transcriptions in the EU or Australia; Talkdesk lists more than 60, including Salesforce, Zendesk, HubSpot, ServiceNow and Microsoft Dynamics 365.',
-          refs: ['aircall:plans', 'aircall:hosting', 'talkdesk:integrations'],
-        },
-      ],
-    },
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
@@ -182,11 +158,11 @@ export const copy = {
           refs: ['fg:fg-voice-qa', 'fg:fg-llms', 'aircall:scoring'],
         },
         {
-          text: 'A CRM and a team inbox on the same record. Contacts, companies, deals and tasks live in Fineguide, next to one team inbox for nine chat channels and your own email. Aircall and Talkdesk connect to CRMs such as HubSpot and Salesforce.',
+          text: 'A CRM and a team inbox on the same record. Contacts, companies, deals and tasks live in Fineguide, next to one team inbox for eight chat channels and your own email. Aircall and Talkdesk connect to CRMs such as HubSpot and Salesforce.',
           refs: ['fg:fg-crm', 'fg:fg-messages', 'aircall:voice-agent', 'talkdesk:integrations'],
         },
         {
-          text: 'One assistant on every channel. The assistant that answers the phone also answers in the website chat widget, on WhatsApp, Telegram, Instagram, Messenger, Slack and Discord, and inside JivoChat, amoCRM and Kommo, from the same knowledge. Aircall’s AI Messaging Agents cover SMS and WhatsApp.',
+          text: 'One assistant on every channel. The assistant that answers the phone also answers in the website chat widget, on WhatsApp, Telegram, Instagram, Messenger and Slack, and inside JivoChat, amoCRM and Kommo, from the same knowledge. Aircall’s AI Messaging Agents cover SMS and WhatsApp.',
           refs: ['fg:fg-assistants', 'fg:fg-llms', 'aircall:plans'],
         },
         {
@@ -202,8 +178,7 @@ export const copy = {
         items: [
           'you need a business phone system with new numbers, IVR, queues and routing for a team of human agents;',
           'you run a large contact center that needs workforce management, screen recording or an industry edition (Talkdesk);',
-          'your agents want live coaching or call whispering during calls;',
-          'you need AI voice agents in more than 14 languages.',
+          'your agents want live coaching or call whispering during calls.',
         ],
       },
       fineguide: {
@@ -272,7 +247,7 @@ export const copy = {
       },
       {
         q: 'Which languages can AI phone calls use?',
-        a: 'Fineguide’s AI calls run in 14 languages: English, Spanish, French, German, Italian, Portuguese, Polish, Turkish, Arabic, Japanese, Korean, Chinese, Romanian and Russian, and Voice QA reports come in 30. Aircall lists 38 languages for its AI Voice Agents, and Talkdesk 59 and more for its AI agents.',
+        a: 'Fineguide’s AI calls run in 14 languages: English, Spanish, French, German, Italian, Portuguese, Polish, Turkish, Arabic, Japanese, Korean, Chinese, Romanian and Russian, and Voice QA reports come in 30.',
         refs: ['fg:fg-llms', 'aircall:voice-agent', 'talkdesk:autopilot'],
       },
       {
@@ -298,114 +273,88 @@ export const copy = {
       'Alternativă la Aircall și Talkdesk, comparată punct cu punct: agenți vocali AI, evaluarea apelurilor, CRM, inbox și limbi, verificate pe site-urile lor.',
     crumb: 'Aircall și Talkdesk',
     h1: 'Fineguide vs Aircall și Talkdesk:',
-    h1Accent: 'agenți vocali AI pe centrala pe care o ai',
+    h1Accent: 'agenți vocali AI pe centrala pe care o aveți',
     shortAnswer:
-      'Aircall este un sistem telefonic în cloud pentru echipele de vânzări și suport, iar Talkdesk un call center complet în cloud; amândouă oferă numere, rutarea apelurilor și AI propriu. Fineguide lucrează pe linia telefonică pe care o ai deja: pune agenți vocali AI pe operatorul sau centrala ta prin SIP, evaluează apelurile înregistrate cu Voice QA și ține CRM-ul și inboxul echipei pe aceeași fișă de client. Alege Aircall sau Talkdesk pentru sistemul telefonic în sine; alege Fineguide pentru AI, evaluarea apelurilor și fișa clientului din jurul apelurilor.',
+      'Fineguide este o platformă de CRM cu AI și automatizare pentru afaceri mici, care lucrează pe linia telefonică pe care o aveți deja: pune agenți vocali AI pe operatorul sau centrala dumneavoastră prin SIP, evaluează apelurile înregistrate cu Voice QA și ține CRM-ul și inboxul echipei pe aceeași fișă de client. Aircall este un sistem telefonic în cloud pentru echipele de vânzări și suport, iar Talkdesk un call center complet în cloud; amândouă oferă numere, rutarea apelurilor și AI propriu. Alegeți Aircall sau Talkdesk pentru sistemul telefonic în sine; alegeți Fineguide pentru AI, evaluarea apelurilor și fișa clientului din jurul apelurilor.',
     tableHeading: 'Aircall, Talkdesk și Fineguide, rând cu rând',
-    competitorStronger: {
-      heading: 'Unde Aircall și Talkdesk sunt mai puternice',
-      items: [
-        {
-          text: 'Un sistem telefonic propriu. Aircall oferă numere locale, gratuite și internaționale în peste 100 de țări, cu IVR, rutare inteligentă, revenire din coadă și Power Dialer; Talkdesk oferă numere în peste 160 de țări, cu fluxuri vocale fără cod în Studio, rutare inteligentă, apelare automată și aplicații pentru agenți. Fineguide se conectează la operatorul sau centrala pe care le ai deja.',
-          refs: ['aircall:facts', 'aircall:plans', 'talkdesk:voice', 'talkdesk:reliability', 'fg:fg-voice-ai'],
-        },
-        {
-          text: 'Mai multe limbi pentru vocea AI. AI Voice Agents de la Aircall vorbesc 38 de limbi, iar agenții AI Talkdesk peste 59; apelurile AI Fineguide merg în 14.',
-          refs: ['aircall:voice-agent', 'talkdesk:autopilot', 'fg:fg-llms'],
-        },
-        {
-          text: 'Ajutor pentru operatori în timpul apelului. Aircall are coaching și „whisper” pe apeluri pe Professional și coaching AI în timp real cu AI Assist Pro; Talkdesk Copilot îi ajută pe agenți să răspundă în timpul interacțiunilor în direct.',
-          refs: ['aircall:plans', 'aircall:assist-pro', 'talkdesk:ai'],
-        },
-        {
-          text: 'Operațiuni de call center la scară mare. Talkdesk listează pe Elite managementul forței de muncă, managementul performanței și înregistrarea ecranului, ediții pe industrii (servicii financiare, asigurări, sănătate și altele) și un SLA de disponibilitate de 99,999% pe Elite și pe edițiile de industrie.',
-          refs: ['talkdesk:plans', 'talkdesk:reliability'],
-        },
-        {
-          text: 'Integrări și regiune de găzduire la alegere. Aircall numără peste 250 de integrări și poate păstra înregistrările și transcrierile în UE sau în Australia; Talkdesk listează peste 60, printre care Salesforce, Zendesk, HubSpot, ServiceNow și Microsoft Dynamics 365.',
-          refs: ['aircall:plans', 'aircall:hosting', 'talkdesk:integrations'],
-        },
-      ],
-    },
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
         {
-          text: 'Agenți vocali AI pe centrala pe care o ai. Fineguide se conectează la operatorul sau centrala ta prin SIP standard, așa că numerele rămân unde sunt; agenții vocali AI răspund la apelurile primite, derulează campanii de apeluri, îi salută pe apelanții cunoscuți pe prenume din CRM, transferă apelul la echipă la cerere și salvează cererile de revenire ca sarcini în CRM. (Aircall spune că AI Voice Agent funcționează și fără sistemul telefonic Aircall.)',
+          text: 'Agenți vocali AI pe centrala pe care o aveți. Fineguide se conectează la operatorul sau centrala dumneavoastră prin SIP standard, așa că numerele rămân unde sunt; agenții vocali AI răspund la apelurile primite, derulează campanii de apeluri, îi salută pe apelanții cunoscuți pe prenume din CRM, transferă apelul la echipă la cerere și salvează cererile de revenire ca sarcini în CRM. (Aircall spune că AI Voice Agent funcționează și fără sistemul telefonic Aircall.)',
           refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'aircall:voice-agent'],
         },
         {
-          text: 'Evaluarea apelurilor după regulile tale, cu rapoarte în 30 de limbi. Voice QA notează fiecare apel înregistrat după regulile și ponderile fiecărui departament, cu argumentarea, citate din apel și o sugestie pentru fiecare regulă, iar rapoartele vin în 30 de limbi. Evaluarea Aircall este verificată în 7 limbi, iar întrebările AI proprii și evaluarea automată cer AI Assist Pro.',
+          text: 'Evaluarea apelurilor după regulile dumneavoastră, cu rapoarte în 30 de limbi. Voice QA notează fiecare apel înregistrat după regulile și ponderile fiecărui departament, cu argumentarea, citate din apel și o sugestie pentru fiecare regulă, iar rapoartele vin în 30 de limbi. Evaluarea Aircall este verificată în 7 limbi, iar întrebările AI proprii și evaluarea automată cer AI Assist Pro.',
           refs: ['fg:fg-voice-qa', 'fg:fg-llms', 'aircall:scoring'],
         },
         {
-          text: 'CRM și inbox de echipă pe aceeași fișă. Contactele, companiile, tranzacțiile și sarcinile sunt în Fineguide, lângă un singur inbox de echipă pentru nouă canale de chat și emailul tău. Aircall și Talkdesk se conectează la CRM-uri precum HubSpot și Salesforce.',
+          text: 'CRM și inbox de echipă pe aceeași fișă. Contactele, companiile, tranzacțiile și sarcinile sunt în Fineguide, lângă un singur inbox de echipă pentru opt canale de chat și emailul dvs. Aircall și Talkdesk se conectează la CRM-uri precum HubSpot și Salesforce.',
           refs: ['fg:fg-crm', 'fg:fg-messages', 'aircall:voice-agent', 'talkdesk:integrations'],
         },
         {
-          text: 'Același asistent pe toate canalele. Asistentul care răspunde la telefon răspunde și în widgetul de chat de pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack și Discord, precum și în JivoChat, amoCRM și Kommo, din aceleași cunoștințe. AI Messaging Agents de la Aircall acoperă SMS și WhatsApp.',
+          text: 'Același asistent pe toate canalele. Asistentul care răspunde la telefon răspunde și în widgetul de chat de pe site, pe WhatsApp, Telegram, Instagram, Messenger și Slack, precum și în JivoChat, amoCRM și Kommo, din aceleași cunoștințe. AI Messaging Agents de la Aircall acoperă SMS și WhatsApp.',
           refs: ['fg:fg-assistants', 'fg:fg-llms', 'aircall:plans'],
         },
         {
-          text: 'Începi singur. Fineguide pornește cu planul Free, fără card, iar aceleași credite plătesc răspunsurile pe chat, apelurile AI și evaluarea apelurilor.',
+          text: 'Începeți singuri. Fineguide pornește cu planul Free, fără card, iar aceleași credite plătesc răspunsurile pe chat, apelurile AI și evaluarea apelurilor.',
           refs: ['fg:fg-pricing'],
         },
       ],
     },
     choose: {
-      heading: 'Pe cine alegi',
+      heading: 'Pe care să-l alegeți?',
       competitor: {
-        label: 'Alege Aircall sau Talkdesk dacă…',
+        label: 'Alegeți Aircall sau Talkdesk dacă…',
         items: [
-          'ai nevoie de un sistem telefonic de business cu numere noi, IVR, cozi și rutare pentru o echipă de operatori;',
-          'ai un call center mare care cere managementul forței de muncă, înregistrarea ecranului sau o ediție pe industrie (Talkdesk);',
-          'operatorii au nevoie de coaching în direct sau de „whisper” în timpul apelurilor;',
-          'ai nevoie de agenți vocali AI în mai mult de 14 limbi.',
+          'aveți nevoie de un sistem telefonic de business cu numere noi, IVR, cozi și rutare pentru o echipă de operatori;',
+          'aveți un call center mare care cere managementul forței de muncă, înregistrarea ecranului sau o ediție pe industrie (Talkdesk);',
+          'operatorii au nevoie de coaching în direct sau de „whisper” în timpul apelurilor.',
         ],
       },
       fineguide: {
-        label: 'Alege Fineguide dacă…',
+        label: 'Alegeți Fineguide dacă…',
         items: [
-          'ai deja un operator sau o centrală telefonică și vrei agenți vocali AI pe ea;',
-          'vrei ca fiecare apel înregistrat să fie evaluat după regulile tale, cu rapoarte în limba managerilor tăi;',
-          'vrei apelurile, chaturile și emailul pe o singură fișă de client, cu CRM inclus.',
+          'aveți deja un operator sau o centrală telefonică și doriți agenți vocali AI pe ea;',
+          'doriți ca fiecare apel înregistrat să fie evaluat după regulile dumneavoastră, cu rapoarte în limba managerilor dvs.;',
+          'doriți apelurile, chaturile și emailul pe o singură fișă de client, cu CRM inclus.',
         ],
       },
     },
     switching: {
-      heading: 'Cum muți apelurile în Fineguide',
+      heading: 'Cum mutați apelurile în Fineguide',
       intro:
-        'Poți începe cu o singură linie. Fiecare număr sună la asistentul căruia i-l dai, așa că restul telefoniei funcționează în continuare cât timp testezi.',
+        'Puteți începe cu o singură linie. Fiecare număr sună la asistentul căruia i-l dați, așa că restul telefoniei funcționează în continuare cât timp testați.',
       steps: [
         {
-          title: 'Începe cu planul Free',
-          body: 'Creează un cont Fineguide (fără card), dă-i unui asistent site-ul și documentele tale și testează-l în widgetul de chat.',
+          title: 'Începeți cu planul Free',
+          body: 'Creați un cont Fineguide (fără card), dați-i unui asistent site-ul și documentele dumneavoastră și testați-l în widgetul de chat.',
         },
         {
-          title: 'Conectează centrala telefonică',
+          title: 'Conectați centrala telefonică',
           body: {
-            text: 'Adaugă operatorul sau centrala cu un cont ori un trunchi SIP standard și fiecare linie ca un canal, apoi dă fiecare număr unui asistent și setează limbile, programul, transferul și opțiunile de revenire.',
+            text: 'Adăugați operatorul sau centrala cu un cont ori un trunchi SIP standard și fiecare linie ca un canal, apoi dați fiecare număr unui asistent și setați limbile, programul, transferul și opțiunile de revenire.',
             refs: ['fg:fg-voice-ai'],
           },
         },
         {
-          title: 'Evaluează apelurile înregistrate',
+          title: 'Evaluați apelurile înregistrate',
           body: {
-            text: 'Creează departamente cu reguli și ponderi proprii, apoi trimite înregistrările prin încărcare, prin API, de la o centrală conectată sau din aplicația Fineguide de înregistrare a apelurilor pentru Android.',
+            text: 'Creați departamente cu reguli și ponderi proprii, apoi trimiteți înregistrările prin încărcare, prin API, de la o centrală conectată sau din aplicația Fineguide de înregistrare a apelurilor pentru Android.',
             refs: ['fg:fg-voice-qa', 'fg:fg-llms'],
           },
         },
         {
-          title: 'Adu-ți contactele',
+          title: 'Aduceți-vă contactele',
           body: {
-            text: 'Importă contactele din CSV, TSV, XLS sau XLSX în CRM-ul Fineguide, potrivește coloanele cu câmpurile personalizate și verifică duplicatele: fiecare unire o confirmă un om.',
+            text: 'Importați contactele din CSV, TSV, XLS sau XLSX în CRM-ul Fineguide, potriviți coloanele cu câmpurile personalizate și verificați duplicatele: fiecare unire o confirmă un om.',
             refs: ['fg:fg-llms'],
           },
         },
         {
-          title: 'Pornește campanii de apeluri',
+          title: 'Porniți campanii de apeluri',
           body: {
-            text: 'Construiește o audiență dintr-un CSV, din contactele CRM sau din etichete, fă un apel de test pe propriul număr, apoi lansează o campanie de prospectare, sondaj sau promoție.',
+            text: 'Construiți o audiență dintr-un CSV, din contactele CRM sau din etichete, faceți un apel de test pe propriul număr, apoi lansați o campanie de prospectare, sondaj sau promoție.',
             refs: ['fg:fg-campaigns'],
           },
         },
@@ -414,12 +363,12 @@ export const copy = {
     faq: [
       {
         q: 'Care este o alternativă la Aircall cu agenți vocali AI?',
-        a: 'Depinde dacă ai nevoie de un sistem telefonic nou. Dacă da, Aircall și Talkdesk îl oferă, cu AI propriu. Dacă ai deja un operator sau o centrală, Fineguide pune pe ea agenți vocali AI prin SIP și adaugă evaluarea apelurilor, CRM și inbox de echipă.',
+        a: 'Depinde dacă aveți nevoie de un sistem telefonic nou. Dacă da, Aircall și Talkdesk îl oferă, cu AI propriu. Dacă aveți deja un operator sau o centrală, Fineguide pune pe ea agenți vocali AI prin SIP și adaugă evaluarea apelurilor, CRM și inbox de echipă.',
         refs: ['aircall:facts', 'talkdesk:voice', 'fg:fg-voice-ai'],
       },
       {
         q: 'Poate un AI să răspundă la apeluri pe centrala mea actuală?',
-        a: 'Da. Fineguide se conectează la operatorul sau centrala ta cu un cont ori un trunchi SIP standard, iar agenții vocali AI răspund la apelurile primite și sună în campanii, în 14 limbi. Și Aircall spune că AI Voice Agent funcționează cu sau fără sistemul telefonic Aircall.',
+        a: 'Da. Fineguide se conectează la operatorul sau centrala dumneavoastră cu un cont ori un trunchi SIP standard, iar agenții vocali AI răspund la apelurile primite și sună în campanii, în 14 limbi. Și Aircall spune că AI Voice Agent funcționează cu sau fără sistemul telefonic Aircall.',
         refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'aircall:voice-agent'],
       },
       {
@@ -429,18 +378,18 @@ export const copy = {
       },
       {
         q: 'În ce limbi pot vorbi apelurile AI?',
-        a: 'Apelurile AI Fineguide merg în 14 limbi: engleză, spaniolă, franceză, germană, italiană, portugheză, poloneză, turcă, arabă, japoneză, coreeană, chineză, română și rusă, iar rapoartele Voice QA vin în 30. Aircall listează 38 de limbi pentru AI Voice Agents, iar Talkdesk peste 59 pentru agenții săi AI.',
+        a: 'Apelurile AI Fineguide merg în 14 limbi: engleză, spaniolă, franceză, germană, italiană, portugheză, poloneză, turcă, arabă, japoneză, coreeană, chineză, română și rusă, iar rapoartele Voice QA vin în 30.',
         refs: ['fg:fg-llms', 'aircall:voice-agent', 'talkdesk:autopilot'],
       },
       {
         q: 'Îmi pot păstra numerele de telefon?',
-        a: 'Da. Fineguide lucrează prin SIP cu operatorul sau centrala pe care le folosești deja, așa că numerele și minutele rămân la operatorul tău.',
+        a: 'Da. Fineguide lucrează prin SIP cu operatorul sau centrala pe care le folosiți deja, așa că numerele și minutele rămân la operatorul dumneavoastră.',
         refs: ['fg:fg-voice-ai'],
       },
     ],
     closing: {
-      heading: 'Pune un agent vocal AI pe una dintre liniile tale',
-      body: 'Începe cu planul Free, fără card, sau programează o prezentare de 30 de minute pe apelurile tale.',
+      heading: 'Puneți un agent vocal AI pe una dintre liniile dumneavoastră',
+      body: 'Începeți cu planul Free, fără card, sau programați o prezentare de 30 de minute pe apelurile dumneavoastră.',
     },
     extraLinks: [
       { href: '/ro/voice-ai/', label: 'Telefonia AI pe propria centrală' },
@@ -457,33 +406,8 @@ export const copy = {
     h1: 'Fineguide vs Aircall и Talkdesk:',
     h1Accent: 'голосовые ИИ-агенты на вашей телефонии',
     shortAnswer:
-      'Aircall — облачная телефония для отделов продаж и поддержки, Talkdesk — полноценный облачный колл-центр; оба продают номера, маршрутизацию звонков и собственный ИИ. Fineguide работает на той линии, что у вас уже есть: подключает голосовых ИИ-агентов к вашему оператору или АТС по SIP, оценивает записанные звонки в Voice QA и держит CRM и общий inbox команды в одной карточке клиента. Выбирайте Aircall или Talkdesk ради самой телефонии; выбирайте Fineguide ради ИИ, оценки звонков и карточки клиента вокруг звонков.',
+      'Fineguide — платформа CRM с ИИ и автоматизацией для малого бизнеса, которая работает на той линии, что у вас уже есть: подключает голосовых ИИ-агентов к вашему оператору или АТС по SIP, оценивает записанные звонки в Voice QA и держит CRM и общий inbox команды в одной карточке клиента. Aircall — облачная телефония для отделов продаж и поддержки, Talkdesk — полноценный облачный колл-центр; оба продают номера, маршрутизацию звонков и собственный ИИ. Выбирайте Aircall или Talkdesk ради самой телефонии; выбирайте Fineguide ради ИИ, оценки звонков и карточки клиента вокруг звонков.',
     tableHeading: 'Aircall, Talkdesk и Fineguide: сравнение по пунктам',
-    competitorStronger: {
-      heading: 'В чём сильнее Aircall и Talkdesk',
-      items: [
-        {
-          text: 'Собственная телефония. Aircall даёт местные, бесплатные и международные номера более чем в 100 странах, с IVR, умной маршрутизацией, обратным звонком из очереди и Power Dialer; Talkdesk подключает номера более чем в 160 странах, с голосовыми сценариями без кода в Studio, интеллектуальной маршрутизацией, автодозвоном и приложениями для операторов. Fineguide подключается к оператору или АТС, которые у вас уже есть.',
-          refs: ['aircall:facts', 'aircall:plans', 'talkdesk:voice', 'talkdesk:reliability', 'fg:fg-voice-ai'],
-        },
-        {
-          text: 'Больше языков для голосового ИИ. AI Voice Agents от Aircall говорят на 38 языках, ИИ-агенты Talkdesk — на 59 и более; ИИ-звонки Fineguide — на 14.',
-          refs: ['aircall:voice-agent', 'talkdesk:autopilot', 'fg:fg-llms'],
-        },
-        {
-          text: 'Помощь операторам на живом звонке. У Aircall есть коучинг и суфлирование на звонке на Professional и ИИ-подсказки в реальном времени с AI Assist Pro; Talkdesk Copilot помогает операторам отвечать во время живых обращений.',
-          refs: ['aircall:plans', 'aircall:assist-pro', 'talkdesk:ai'],
-        },
-        {
-          text: 'Колл-центр большого масштаба. Talkdesk указывает на Elite управление персоналом (WFM), управление эффективностью и запись экрана, отраслевые редакции (финансы, страхование, здравоохранение и другие) и SLA доступности 99,999% на Elite и отраслевых редакциях.',
-          refs: ['talkdesk:plans', 'talkdesk:reliability'],
-        },
-        {
-          text: 'Интеграции и выбор региона хранения. У Aircall более 250 интеграций, а записи и расшифровки можно хранить в ЕС или Австралии; Talkdesk указывает более 60 интеграций, среди них Salesforce, Zendesk, HubSpot, ServiceNow и Microsoft Dynamics 365.',
-          refs: ['aircall:plans', 'aircall:hosting', 'talkdesk:integrations'],
-        },
-      ],
-    },
     fineguideStronger: {
       heading: 'В чём сильнее Fineguide',
       items: [
@@ -496,11 +420,11 @@ export const copy = {
           refs: ['fg:fg-voice-qa', 'fg:fg-llms', 'aircall:scoring'],
         },
         {
-          text: 'CRM и общий inbox в одной карточке. Контакты, компании, сделки и задачи ведутся в Fineguide, рядом с общим inbox команды для девяти чат-каналов и вашей почты. Aircall и Talkdesk подключаются к внешним CRM, например HubSpot и Salesforce.',
+          text: 'CRM и общий inbox в одной карточке. Контакты, компании, сделки и задачи ведутся в Fineguide, рядом с общим inbox команды для восьми чат-каналов и вашей почты. Aircall и Talkdesk подключаются к внешним CRM, например HubSpot и Salesforce.',
           refs: ['fg:fg-crm', 'fg:fg-messages', 'aircall:voice-agent', 'talkdesk:integrations'],
         },
         {
-          text: 'Один ассистент во всех каналах. Ассистент, который отвечает по телефону, отвечает и в чат-виджете на сайте, в WhatsApp, Telegram, Instagram, Messenger, Slack и Discord, а также внутри JivoChat, amoCRM и Kommo, по тем же материалам. AI Messaging Agents от Aircall работают в SMS и WhatsApp.',
+          text: 'Один ассистент во всех каналах. Ассистент, который отвечает по телефону, отвечает и в чат-виджете на сайте, в WhatsApp, Telegram, Instagram, Messenger и Slack, а также внутри JivoChat, amoCRM и Kommo, по тем же материалам. AI Messaging Agents от Aircall работают в SMS и WhatsApp.',
           refs: ['fg:fg-assistants', 'fg:fg-llms', 'aircall:plans'],
         },
         {
@@ -516,8 +440,7 @@ export const copy = {
         items: [
           'вам нужна бизнес-телефония с новыми номерами, IVR, очередями и маршрутизацией для команды операторов;',
           'у вас большой колл-центр, которому нужны WFM, запись экрана или отраслевая редакция (Talkdesk);',
-          'операторам нужны живые подсказки или суфлирование во время звонка;',
-          'вам нужны голосовые ИИ-агенты больше чем на 14 языках.',
+          'операторам нужны живые подсказки или суфлирование во время звонка.',
         ],
       },
       fineguide: {
@@ -586,7 +509,7 @@ export const copy = {
       },
       {
         q: 'На каких языках говорят ИИ-звонки?',
-        a: 'ИИ-звонки Fineguide работают на 14 языках: английский, испанский, французский, немецкий, итальянский, португальский, польский, турецкий, арабский, японский, корейский, китайский, румынский и русский; отчёты Voice QA — на 30. Aircall указывает 38 языков для AI Voice Agents, Talkdesk — 59 и более для своих ИИ-агентов.',
+        a: 'ИИ-звонки Fineguide работают на 14 языках: английский, испанский, французский, немецкий, итальянский, португальский, польский, турецкий, арабский, японский, корейский, китайский, румынский и русский; отчёты Voice QA — на 30.',
         refs: ['fg:fg-llms', 'aircall:voice-agent', 'talkdesk:autopilot'],
       },
       {

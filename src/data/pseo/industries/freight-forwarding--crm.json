@@ -1,0 +1,160 @@
+{
+  "set": "industries",
+  "slug": "freight-forwarding/crm",
+  "lang": "en",
+  "title": "CRM for Freight Forwarders: Quotes, Incoterms, Bookings",
+  "description": "A CRM setup for freight forwarders: spot and tender pipelines, deal types per mode, Incoterm fields, lost reasons, rate-expiry workflows and QA rules.",
+  "h1": "CRM for freight forwarders",
+  "target_phrase": "crm for freight forwarders",
+  "answer": "A CRM for a freight forwarder tracks quotes, not just customers. In FineGuide you run spot quotes and annual tenders as separate pipelines, give each mode its own deal type and fields (container type, chargeable weight, pallets), store the Incoterm and rate validity on every deal, record why quotes are lost, and let workflows remind sales before rates expire and hand won bookings to operations.",
+  "takeaways": [
+    "Separate pipelines for spot quotes and tenders; deal types for FCL, LCL, air, road and customs-only work.",
+    "An Incoterm field on every deal shows who pays for which leg and which terms you win on.",
+    "Lost reasons such as expired rates and transit time make the dashboard useful.",
+    "Workflows: a task before rates expire, the stale-deals template, and the Deal won template pointed at your TMS.",
+    "Score bad-news calls to shippers in Voice QA."
+  ],
+  "sections": [
+    {
+      "h2": "What makes a freight forwarder's CRM different?",
+      "md": "A forwarder quotes far more than it books. One shipper asks for rates on five lanes, books one of them in March and another in June, and the rest of the quotes expire quietly. Each quote carries a validity date set by the carrier's rate, a mode (sea, air, road), an Incoterm, cargo details and a ready date. Each booking involves at least three parties: the shipper, the consignee and an overseas agent, sometimes a customs broker too.\n\nA generic sales CRM loses most of that. The questions a forwarder's sales team actually asks are specific:\n\n- Which quotes expire this week, and has anyone called the shipper?\n- Which lanes do we lose most often, and why: price, transit time or no space?\n- Who is the paying customer on this shipment, the seller or the buyer?\n- Which shippers asked for air rates last quarter but booked nothing?\n- Which overseas agents bring us the most nominated cargo?\n- How long does it take from enquiry to booking on FCL compared with LCL?\n\nFineGuide's CRM answers these when deals, companies and fields are set up the way a forwarder works."
+    },
+    {
+      "h2": "How should pipelines, stages and deal types be set up?",
+      "md": "**Two pipelines.** Spot business and contract business move at different speeds, so give each its own pipeline under **CRM → Deals**:\n\n- **Spot quotes**: Enquiry received → Rates requested from carriers → Quote sent → Negotiating → Booked. Most deals close or die within two weeks.\n- **Tenders and contracts**: Tender received → Lanes priced → Submitted → Shortlisted → Awarded. A deal here is a shipper's annual tender, often worth many bookings.\n\n**Deal types with their own fields.** Under **CRM → Settings → Deal types**, create one per product. Each deal type asks for its own fields on top of what every deal has, so a sea quote never asks for an airport:\n\n| Deal type | Its own fields |\n|---|---|\n| Sea FCL | Container type (dropdown: 20' / 40' / 40' HC / Reefer), Number of containers, Port of loading, Port of discharge |\n| Sea LCL | Volume in cubic metres, Gross weight, Stackable (checkbox) |\n| Air freight | Chargeable weight, Origin airport, Destination airport |\n| Road | Pallets or loading metres, Tail-lift needed (checkbox) |\n| Customs only | Entries per month, Ports of clearance |\n\n**Fields on every deal** under **CRM → Settings → Custom fields**: Incoterm (a dropdown of the 11 rules), Cargo ready date (date), Rates valid until (date), Commodity (text), Dangerous goods (checkbox).\n\n**Lost reasons** under **CRM → Settings → Lost reasons**, offered when a deal is closed as lost: Rate too high, Transit time too long, No space on the sailing, Rates expired before the shipper decided, Shipper used its own carrier contract, Cargo not ready. **Lead sources**: Website chat, Existing shipper, Overseas agent nomination, Tender portal, Referral."
+    },
+    {
+      "h2": "Why store the Incoterm on every quote?",
+      "md": "Because it tells you who your customer is for each leg and which costs belong in your price. The International Chamber of Commerce describes the Incoterms rules as the global standard for defining key responsibilities, costs and risks of buyers and sellers in B2B contracts for the sale of goods, and names Incoterms 2020 as the latest edition (ICC, read 10 December 2026). Under EXW the seller makes the goods available at its premises and the buyer handles everything else; under DDP the seller bears all costs and risks of bringing the goods to the named destination, including import clearance and duties.\n\nSo an enquiry from a seller on DDP terms needs an all-in quote including destination clearance, while the same lane on FCA is a different quote to a different payer. The ICC also says the rules are not a contract of sale: they do not cover when ownership passes, the price or method of payment, or which law governs the contract, and parties should state which version they use. Write the version into the field's choices (\"FCA (Incoterms 2020)\") so nobody guesses, and leave contract questions to the shipper and its advisers.\n\nOnce the field is filled on every deal, an export of last quarter's won and lost deals shows which terms you win on and which you lose. A forwarder that loses most DDP quotes, for example, may be pricing destination duties too cautiously."
+    },
+    {
+      "h2": "How do companies, contacts and agents fit together?",
+      "md": "Use **CRM → Companies** for every organisation: shippers, consignees, overseas agents, customs brokers and carriers. Link each deal to the shipper's company and contact; mention the consignee and agent in the deal's notes or comments with **@mentions** for colleagues who handle them.\n\nFor US trades, add a company field for the agent's licence. The Federal Maritime Commission says ocean freight forwarders and US-based non-vessel-operating common carriers must obtain an FMC licence (46 CFR 515.3) and submit proof of financial responsibility before offering services in the US trades, and NVOCCs must publish a tariff (FMC, read 10 December 2026). A licence number field on the company makes it quick to check a co-loader before you book through it.\n\nBringing your existing list across is one step: **Import** on the Deals page takes a Pipedrive export or any spreadsheet with a column per field, and shows what the file will do before anything is written. **Duplicates** finds the same shipper entered twice, which happens often when one company books from several branches."
+    },
+    {
+      "h2": "Which workflows keep quotes from going stale?",
+      "md": "**A reminder before the rates expire.** In **Workflows → Yours → New workflow**:\n\n- Trigger **On a record changing** (Which record: deal; Which field: stage; Only when it becomes: left empty).\n- **If / else**: Deal › Stage › Name is Quote sent. The trigger catches every stage change; this keeps only quotes. Under Yes, the next two steps:\n- **Create task** \"Re-confirm rates with {shipper}\", Due in [5] days, Link to deal, Assign to the deal's owner, Type of task: a call.\n- **Add a comment** on the deal: \"Quote sent; rates valid until [date in the field].\"\n\n**Deals nobody touched.** Start from **Workflows → Templates → Stale deals, weekday mornings** and choose **Use this template**. At 9:00 on weekdays it finds open deals that have sat in their stage for more than 7 days with no open task, makes a follow-up task for each deal's owner due tomorrow, and tells the sales manager how many there were. For spot freight, change 7 days to 3 before you turn it on, and change the sales manager from the account owner to your sales lead.\n\n**A booking handed to operations.** The **Deal won** template runs when a deal is marked won: it sends the deal to your own system over an **HTTP request** with your key saved as a secret, makes three tasks for the owner (kickoff tomorrow, setup in 3 days, check-in in 14 days), tags the company \"Customer\" and emails a welcome. For a forwarder, point the request at your transport management system, rename the tasks \"Send booking confirmation\", \"Check documents with the shipper\" and \"Confirm arrival with the consignee\", and rewrite the welcome email. Use **Tests** on a real deal first; a test sends and writes nothing.\n\nQuote requests from your website chat can arrive the same way: the [Quote request from a chat](/templates/workflow/quote-request-from-chat/) template makes a 2-hour task from each chat that asks for a price."
+    },
+    {
+      "h2": "How should delay calls to shippers be scored?",
+      "md": "The calls that keep shippers loyal are often bad-news calls: a container rolled to the next sailing, a flight offloaded, a truck held at the border. Record your customer service team's outgoing calls through an Android recorder, your phone system's custom integration or manual upload, and score them in **Voice QA**. Create a department \"Shipment updates\" under **Voice QA → Departments → Add Department** with **Weighted Scoring** and add the rules in the table under **Scoring → Rules**, type **Outgoing**.\n\nUnder **Scoring → Call data**, add \"Delay cause\" (One of a list: Rolled booking, Port congestion, Weather, Customs hold, Missing documents, Carrier schedule change) and \"New date given\" (Yes or no). A workflow on **On call evaluated** can then add a comment to the shipper's contact whenever the cause was Missing documents, so sales knows before the next quote."
+    },
+    {
+      "h2": "Which numbers should a forwarder watch?",
+      "md": "All on **CRM → Dashboard**, filtered by pipeline:\n\n- **Win rate** on Spot quotes, and how it moves month to month.\n- **Why deals were lost**: if \"Rates expired before the shipper decided\" is near the top, the reminder workflow needs a shorter delay.\n- **Avg. days to win** per pipeline: spot quotes should close in days, tenders in months.\n- **New deals by source**: how much comes from agent nominations compared with the website chat.\n- **Open pipeline** and **Weighted forecast** on the Tenders pipeline before the annual tender season.\n- **Deals needing attention**, the dashboard's own list, every Monday morning.\n\nIn **Voice QA → Reports**, the Shipment updates department's weakest rule shows what the team forgets on bad-news calls."
+    },
+    {
+      "h2": "What does one day look like for a sales coordinator?",
+      "md": "An illustration, not data from a real company. A forwarder with sea, air and road desks, on a Wednesday:\n\n- **08:30**: the coordinator opens **CRM → Tasks**. Six \"Re-confirm rates\" tasks are due; two shippers have not answered in five days. The stale-deals workflow has added three follow-ups from last week.\n- **10:00**: a shipper accepts an FCL quote on FCA terms. The coordinator moves the deal to Booked and marks it won; the Deal won workflow posts it to the transport management system and creates the three operations tasks.\n- **11:30**: a quote for air freight is lost. The coordinator picks \"Transit time too long\" from the lost reasons; it is the third this month on the same lane.\n- **14:00**: an annual tender arrives from a manufacturer. The coordinator adds it to the Tenders pipeline with its value and 40 lanes in an attached file.\n- **16:30**: customer service phones a shipper about a rolled container. Voice QA scores the call that evening; it passed every rule except offering an alternative routing, which appears in the coaching list."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for outgoing delay and exception calls to shippers (Weighted, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Calls before the shipper finds out",
+        "Agent says the call is about a change the shipper has not been told about yet, or refers to the alert just received",
+        "10"
+      ],
+      [
+        "States what changed",
+        "Agent names the shipment, the original date and what changed (sailing, flight, border crossing)",
+        "20"
+      ],
+      [
+        "Explains the cause plainly",
+        "Agent gives the cause in one or two sentences without carrier jargon",
+        "10"
+      ],
+      [
+        "Gives the new date or when it will be known",
+        "Agent gives a new estimated date, or says when a firm date will be available",
+        "20"
+      ],
+      [
+        "Offers options",
+        "Agent offers an alternative where one exists: another sailing, another airline, splitting the shipment",
+        "15"
+      ],
+      [
+        "Checks the consignee's needs",
+        "Agent asks whether the delay affects a production line, a store opening or a customer order",
+        "15"
+      ],
+      [
+        "Confirms in writing",
+        "Agent says an email with the new details will follow today",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can one shipper have several quotes open at once?",
+      "a": "Yes. Each quote is its own deal linked to the same company and contact, each with its own deal type, Incoterm and validity date."
+    },
+    {
+      "q": "Can we keep the overseas agent on the deal?",
+      "a": "Link the deal to the shipper and record the agent as a company of its own; mention it in comments or notes on the deal, where colleagues can be @mentioned."
+    },
+    {
+      "q": "Will the CRM tell us when rates are about to expire?",
+      "a": "A workflow can create a task a set number of days after a deal moves to Quote sent, and the stale-deals template catches any quote nobody followed up."
+    },
+    {
+      "q": "Can we bring our deals over from a spreadsheet?",
+      "a": "Yes. Import on the Deals page takes a Pipedrive export or any spreadsheet with a column per field, and shows what it will create before anything is written."
+    },
+    {
+      "q": "Can the CRM send a won booking to our operations system?",
+      "a": "Yes. The Deal won workflow template sends the deal to an address you choose with an HTTP request, using a key saved as a workflow secret."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/freight-forwarding/call-scoring/",
+    "/industries/logistics/website-chatbot/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/templates/workflow/deal-won/",
+    "/templates/voice-qa-scorecard/freight-quote-calls/",
+    "/blog/what-is-an-ai-crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://iccwbo.org/business-solutions/incoterms-rules/",
+      "title": "Incoterms rules (International Chamber of Commerce)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.fmc.gov/resources-services/ocean-transportation-intermediaries/",
+      "title": "Ocean Transportation Intermediaries (Federal Maritime Commission)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-dashboard.png",
+    "media/screens/crm-companies-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm.json nav.*: Dashboard, Contacts, Companies, Duplicates, Tasks, Deals, Reports, Settings",
+    "FE locales/en/crm-deals.json stageBand.switchPipeline, lostReason; crm-pipelines.json: Deals, Pipeline Settings, Import (Pipedrive export or any spreadsheet, see what the file will do before anything is written), Type filter",
+    "FE locales/en/crm-settings.json: Deal types (fields of this deal type, asked for on top of what every deal has; Revenue class), Custom fields, Lost reasons, Lead sources",
+    "FE apps/ai-workspace/src/modules/crm/types.ts CustomFieldType: TEXT, TEXTAREA, NUMBER, DATE, URL, CHECKBOX, SINGLE_SELECT, MULTI_SELECT; CustomFieldEntity CONTACT, LEAD, COMPANY, TASK",
+    "FE locales/en/crm-dashboard.json kpis: Won revenue, Open pipeline, Weighted forecast, Win rate, Avg. days to win; filters All pipelines; screen crm-dashboard.png (New deals by source, Why deals were lost, Deals needing attention)",
+    "FEAT: comments with @mentions, duplicates, import/export",
+    "FE locales/en/workflows-elements.json: On a record changing (Which record, Which field, Only when it becomes left empty), If / else (Deal › Stage › Name), Create task (Due, Link to deal, Assign to, Type of task), Add a comment, HTTP request, On call evaluated",
+    "API modules/workflow/templates/stale-deals-weekday-mornings.template.ts: 9:00 weekdays, open deals >7 days in stage with no open task, task due tomorrow, notify sales manager (account owner until changed)",
+    "API modules/workflow/templates/deal-won.template.ts: on WON, HTTP to billing with secret billing_key, kickoff tomorrow / setup in 3 days / check-in in 14 days, company tagged Customer, welcome email",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: task due in 2 hours",
+    "BRIEF section 0: Voice QA call sources Android recorder, Custom integration, manual upload",
+    "FE locales/en/voiceqa.json add.form.*, rulesEditor.types.outgoing; voiceqa-departments.json rules.scoring.weighted.*, callData.*",
+    "Stage checked by name (Quote sent): a stage move is announced with the stage's stored id (API apps/backoffice-api/src/modules/crm/events/record-changed.ts:36-71) and Only when it becomes compares that stored value (API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:701-722), so the box is left empty and the first step is If / else Deal › Stage › Name is <stage>: API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:680-702 (the run's deal as the CRM holds it now), :135-145 (named records: id and name); API prisma/schema.prisma Deal @wf expose Stage; FE locales/en/workflows-elements.json condition.* (If / else)"
+  ],
+  "updated": "2026-12-10"
+}

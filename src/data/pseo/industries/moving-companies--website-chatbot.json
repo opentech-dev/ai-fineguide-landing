@@ -1,0 +1,155 @@
+{
+  "set": "industries",
+  "slug": "moving-companies/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Moving Companies: Surveys and Quotes",
+  "description": "A website chatbot for movers: collects move date, addresses, home size and access details, books the survey behind your estimate, answers packing questions",
+  "h1": "Website chatbot for moving companies",
+  "target_phrase": "website chatbot for moving companies",
+  "answer": "A website chatbot for a moving company answers the questions people ask before they request a quote, such as packing, storage, insurance options and what the crew will not carry, and collects what the estimator needs: move date, both addresses, home size and access details. It books the survey your written estimate is based on and saves each lead in your CRM, routed by move type.",
+  "takeaways": [
+    "Lead collection asks for date, addresses, home size, stairs, lifts and parking before anyone calls.",
+    "The chat books the survey instead of guessing a price; the written estimate comes from your estimator.",
+    "Interstate customers can be pointed to the federal booklets movers must provide in the US.",
+    "A Split path workflow sends local, long-distance and office moves to different people.",
+    "An assistant action can check crew availability on a date in your scheduling system during the chat."
+  ],
+  "sections": [
+    {
+      "h2": "What do people ask a moving company's website?",
+      "md": "People planning a move open three or four movers' websites the same evening, usually after a completion or lease date has just been fixed. What they type into the chat:\n\n- \"Roughly how much for a three-bed house, 40 miles, on the 28th?\"\n- \"Can you give me a fixed price, or will it change on the day?\"\n- \"Do you need to come and see the house first?\"\n- \"Can you pack the kitchen for us and bring boxes?\"\n- \"Our new flat is on the fourth floor with a small lift. Is that a problem?\"\n- \"Can you move a piano, a gun safe or a hot tub?\"\n- \"Is my stuff insured if something breaks?\"\n- \"Can you store our furniture for three weeks between houses?\"\n- \"Do you take plants, paint or gas bottles?\"\n- \"Are you licensed for moves to another state?\"\n- \"We get the keys at 2 pm. Can you load in the morning and deliver after that?\"\n- \"How much is the deposit, and when do we pay the rest?\"\n\nThese fall into two groups. Service and policy questions (packing, storage, what you will not carry, deposits) have fixed answers and the chat should give them at once. Price questions depend on volume, distance, access and date, and the honest answer is \"let us survey it\"."
+    },
+    {
+      "h2": "Why should the chat book a survey rather than quote a price?",
+      "md": "Because the price that matters is the written estimate, and in the US the rules say what it must be based on. For interstate household goods moves, 49 CFR 375.401 says the mover must conduct a physical survey of the household goods and give the individual shipper a written estimate based on it; the shipper may waive the survey only in a written agreement signed before the shipment is loaded (govinfo, 2024 edition, read 10 December 2026). The same rule asks the mover to state whether the estimate is binding or non-binding.\n\nThe rules also cover what a moving company's website shows. Under 49 CFR 375.213, when the mover gives the written estimate it must also give the customer two federal publications, \"Ready to Move?\" and \"Your Rights and Responsibilities When You Move\", as copies or as links to the FMCSA website; and a mover with a website must prominently display a link to \"Ready to Move?\" or a true copy of it (govinfo, 2024 edition, read 10 December 2026).\n\nSo the assistant gives a broad range only if you publish one, explains that the written estimate follows the survey, and offers to book it. When a customer asks about their rights on an interstate move, a **Questions and answers** entry with the FMCSA links answers in one line. Local moves within one state and moves in other countries follow other rules; load the ones that apply to you."
+    },
+    {
+      "h2": "What should the chat collect for the estimator?",
+      "md": "Open **Features → Lead collection**, turn on **Collect leads**, set **When it asks** to **When the visitor shows interest**, and create these **Session Variables** to tick under **Fields a lead needs**:\n\n- `move_type` (One of a list: Local, Long distance, Interstate, International, Office or commercial)\n- `move_date` (Text) and `date_flexible` (Yes or no)\n- `from_address` and `to_address` (Text)\n- `home_size` (One of a list: Studio, 1 bedroom, 2 bedrooms, 3 bedrooms, 4 or more bedrooms)\n- `access_notes` (Text): stairs, lifts, parking distance, narrow streets\n- `packing_needed` (One of a list: Full packing, Fragile items only, No packing)\n- `special_items` (Text): piano, safe, artwork, hot tub\n- plus Name, Phone and Email\n\nA saved lead finds the contact by email, then phone, or creates it; writes these values on it; links the chat; and adds a follow-up task due in 24 hours when the chat showed interest. **CRM → Settings → Custom fields** → \"Create or refresh contact fields from what your assistants collect\" puts move date and addresses on the contact card.\n\n**Dates in the chat.** End-of-month Fridays sell out first. If your scheduling software has an API, an **assistant action** can check whether crews are free on a date while the visitor is chatting. Set it up under **Actions** with **From a cURL command**, the key as `{{secrets.name}}`, and **When to use it**: \"Checks whether a crew and truck are free on a date when the visitor asks about availability.\" Use **Test** before turning it on."
+    },
+    {
+      "h2": "Which questions and answers should a mover's chat load?",
+      "md": "Add these under **Learning Context → Questions and answers**, with your own terms in the [brackets]:\n\n1. **Q:** Do you supply boxes? **A:** Yes. [Our packing kit has [20] boxes, tape and paper.] We deliver it [a week] before the move.\n2. **Q:** Will you take apart beds and wardrobes? **A:** Yes, flat-pack and beds are dismantled and rebuilt [at no extra charge]. Tell the surveyor about any large items.\n3. **Q:** What won't you carry? **A:** Anything flammable or explosive (paint, fuel, gas bottles, fireworks), [perishable food], plants on long-distance moves, and cash or jewellery, which you should carry yourself.\n4. **Q:** What if something is damaged? **A:** [Our liability and the protection options are explained in your estimate.] Report damage to us in writing [within 7 days] of delivery.\n5. **Q:** Where can I read my rights on an interstate move? **A:** In the federal booklets \"Ready to Move?\" and \"Your Rights and Responsibilities When You Move\", on the FMCSA website [link]. We give you both with your estimate.\n6. **Q:** Can you move us on a Sunday? **A:** [Yes, at our weekend rate.] Ask in your survey.\n7. **Q:** Do you charge for stairs? **A:** [Stairs above the second floor and long carries from the truck are priced in your estimate after the survey.]\n8. **Q:** How long does the survey take? **A:** [About 30 minutes for a three-bedroom home.] We walk through every room, the loft and the garage.\n\nQuestions people ask the crew on the phone before moving day are covered in the [moving day confirmation call script](/templates/call-script/moving-day-confirmation/)."
+    },
+    {
+      "h2": "Where should the chat appear?",
+      "md": "**Publish** has three ways in:\n\n- **On your website**, with **Suggested questions**: \"Book a survey\", \"What does packing cost?\", \"Can you store our things?\".\n- **Inside a page**: the chat embedded at a set width and height as the main element of the \"Get a quote\" page, instead of a long form.\n- **A link** that works as a QR code: print it on the side of the vans and on the packing-kit boxes. Neighbours watching a move are future customers.\n\nSet **Chat hours** to **Always**. Turn on **Show the Call button in the chat** on the **Voice** page for visitors who would rather explain their house out loud, and **Calls and contact requests** on **Features**, which opens each request in your Inbox and emails it to your team."
+    },
+    {
+      "h2": "Which workflow sends each move to the right person?",
+      "md": "Local, long-distance and office moves are often priced by different people. Build this in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: your website assistant)\n- → **Split path**, checked top to bottom:\n  - *Office*: `move_type` is Office or commercial → **Create deal** in your Commercial pipeline → **Notify** the commercial estimator\n  - *Interstate*: `move_type` is Interstate → **Create task** \"Book survey and send estimate pack\", **Due** in 2 hours, with the addresses, date and special items in **Notes**, **Assign to** the long-distance coordinator\n  - *Home move*: `move_type` is Local or Long distance → **Create task** \"Call to book survey\", **Due** in 1 hour, for the sales desk\n- → after the split, **If / else**: `packing_needed` is Full packing → **Add or remove tags**: add \"Packing\", so the packing team sees its future work\n\nA Split path needs a rule on every path; for anything that matches none, put an **If / else** before it. Run it in **Tests** on recent chats; a test writes nothing."
+    },
+    {
+      "h2": "How should survey-booking calls be scored?",
+      "md": "The first call back after a chat decides whether the survey is booked. Score the sales desk's calls in **Voice QA → Departments → Add Department** (\"Sales desk\", **Weighted Scoring**) with the rules in the table, type **Outgoing**. Add an **Outcome** \"Survey booked\" (**Yes or No**, Yes counts as a success) with reasons when it is not: Date not available, Price expectations, Booked another mover, Not moving yet, No reply. The estimate visit itself is scored with the [moving estimate call scorecard](/templates/voice-qa-scorecard/moving-estimate-calls/)."
+    },
+    {
+      "h2": "Which numbers show the chat is bringing moves?",
+      "md": "- **New deals by source** on the **CRM Dashboard**: website chat against phone, referrals and comparison sites.\n- **Win rate** and **Why deals were lost** once estimates are sent; a lot of \"Date not available\" in summer is a crew-planning issue.\n- **Open \"Call to book survey\" tasks past their hour** in **CRM → Tasks**.\n- **Intents** on the assistant's **Analytics** page: storage, packing and interstate questions as shares of all chats.\n- **Survey booked** outcome and its reasons in **Voice QA → Reports → Progress**."
+    },
+    {
+      "h2": "What does a busy month-end look like? An example",
+      "md": "An illustration for a mover with six crews, not measured data:\n\n- **Sunday 21:40**: a couple completing on the 29th asks for a price. The chat collects a three-bedroom house, both addresses, a fourth-floor flat with a small lift and a piano; the crew-availability action shows the 29th is still free. A task to book the survey is created for Monday 9:00.\n- **Monday 9:15**: the sales desk calls and books the survey for Tuesday evening.\n- **Monday 13:00**: an office manager asks about moving 40 desks over a weekend. The Split path creates a commercial deal and notifies the commercial estimator.\n- **Monday 16:20**: a visitor moving to another state asks what rights they have. The assistant answers with the two FMCSA booklets and collects the lead.\n- **Tuesday**: Voice QA scores Monday's calls; one call never asked about the lift, so the manager plays it back in Wednesday's huddle."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for survey-booking calls on chat leads (type Outgoing)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Uses the chat details",
+        "Mentions the date, addresses and home size from the chat without asking again",
+        "15"
+      ],
+      [
+        "Checks the date is firm",
+        "Asks whether the move date is fixed and whether there are key-collection times",
+        "15"
+      ],
+      [
+        "Asks about access",
+        "Asks about stairs, lifts, parking and distance from the door at both addresses",
+        "20"
+      ],
+      [
+        "Explains the survey",
+        "Says what the survey covers, how long it takes and that the written estimate follows it",
+        "20"
+      ],
+      [
+        "Books a time",
+        "Offers two survey times and books one",
+        "20"
+      ],
+      [
+        "Confirms in writing",
+        "Says a confirmation with the surveyor's name and time will be sent",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot give an exact moving quote?",
+      "a": "It gives the price ranges you publish, if any, and books the survey your written estimate is based on. The estimator sends the estimate after the survey."
+    },
+    {
+      "q": "Can it tell customers about their rights on an interstate move?",
+      "a": "Yes. Add a question and answer with the links to the two FMCSA booklets, and the assistant gives them whenever a customer asks."
+    },
+    {
+      "q": "Can visitors check if we're free on their date?",
+      "a": "Yes, through an assistant action that calls your scheduling system during the chat, when it has an API."
+    },
+    {
+      "q": "Where do the chat leads go?",
+      "a": "Into your CRM with the date, addresses, home size and access notes, a linked chat and a follow-up task; the Split path workflow sends each move type to the right person."
+    },
+    {
+      "q": "Will the chat answer people planning their move late at night?",
+      "a": "Yes. Set Chat hours to Always; the assistant answers and collects the lead, and your sales desk finds a survey task waiting in the morning."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/moving-companies/crm/",
+    "/industries/moving-companies/call-scoring/",
+    "/templates/voice-qa-scorecard/moving-estimate-calls/",
+    "/industries/logistics/website-chatbot/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol5/xml/CFR-2024-title49-vol5-sec375-401.xml",
+      "title": "49 CFR 375.401 Must I estimate charges? (2024 edition) - govinfo",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol5/xml/CFR-2024-title49-vol5-sec375-213.xml",
+      "title": "49 CFR 375.213 What information must I provide to a prospective individual shipper? (2024 edition) - govinfo",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-action-edit.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-features.json leads.*: Collect leads, When it asks (When the visitor shows interest), Fields a lead needs; questions.title Suggested questions; hours.* Chat hours Always; requests.contactLabel Calls and contact requests (Inbox + emailed)",
+    "FE locales/en/agents-variables.json: One of a list, Text, Yes or no; presets Name, Phone, Email",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked, follow-up task due in 24 hours when interest shown",
+    "FE locales/en/crm-settings.json customFields.sync.title: Create or refresh contact fields from what your assistants collect",
+    "FE modules/agents/actions/ActionsPage.tsx; FE locales/en/agents-actions.json: From a cURL command, {{secrets.name}}, When to use it, Test (chat channels)",
+    "FE locales/en/agents-context.json: Questions and answers",
+    "FE locales/en/agents.json publish.*: On your website, Inside a page (width/height), A link (QR code); FE locales/en/agents-voice.json chatCall.*",
+    "FE locales/en/workflows-elements.json: On collected info updated (Which assistant), split.* Split path (Take this path when, checked top to bottom, every path needs a rule, use If / else for a fallback), Create deal, Create task (Due, Notes, Assign to), Notify, Add or remove tags; Tests write nothing",
+    "FE locales/en/voiceqa-departments.json rules.*, outcome.*: Weighted Scoring, Outgoing, Outcome Yes or No, Counts as a success, reasons; voiceqa-reports.json missed.*",
+    "screen crm-dashboard.png: New deals by source, Win rate, Why deals were lost; FEAT Analytics intents"
+  ],
+  "updated": "2026-12-10"
+}

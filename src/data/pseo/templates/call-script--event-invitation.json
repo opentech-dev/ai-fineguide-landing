@@ -1,0 +1,121 @@
+{
+  "set": "templates",
+  "slug": "call-script/event-invitation",
+  "lang": "en",
+  "title": "Event Invitation Call Script (AI Promotion Campaign)",
+  "description": "An event invitation call script for AI promotion campaigns: a clear invite, guest count, practical answers, and a report that becomes the guest list.",
+  "h1": "Event invitation call script",
+  "target_phrase": "event invitation call script",
+  "answer": "This script invites customers and prospects to an in-person event by AI phone call, run as a promotion campaign. The reserved place is the Offer, so each reached call is counted as accepted, declined or call back. The assistant names the company, gives when, where and why in three facts, asks about a guest, answers practical questions from a fixed list, and never invents scarcity.",
+  "takeaways": [
+    "The reserved place is the Offer, so the conversion report becomes the guest list.",
+    "Only contacts who agreed to automated calls are invited, from a line people can call back.",
+    "Practical answers come from a fixed list: parking, access, food, length.",
+    "Scarcity is only mentioned when it is true and updated daily.",
+    "The maybe group gets a second, shorter campaign two days before."
+  ],
+  "sections": [
+    {
+      "h2": "The event invitation call script",
+      "md": "These blocks go into **Telephony → Call Campaigns → New campaign** in wizard order. Replace each [bracket] with your event's facts.\n\n```text\nCAMPAIGN DETAILS\nName:           Invite - [event name] [date]\nCampaign type:  Promotion (each call is sorted into accepted / declined / callback\n                in a conversion report)\nDescription:    Customers and prospects in [area] who agreed to automated calls.\n                Invite them to [event]; an accepted call is a reserved place.\n\nAI AGENT\nAssistant:      [your voice assistant]\nFirst message:  Hello {{firstName}}, this is the automated assistant at [Company], on\n                [number you show as caller ID]. I'm calling to invite you to\n                [event name] on [day and date]. Do you have a moment?\n\nOffer:\n  A reserved place for the customer (and [one guest]) at [event name], [day, date,\n  start-end time], at [venue and town]. Free to attend. Includes [what happens:\n  demonstrations / talks / tasting / first look at the new range].\n\nPitch script:\nYou invite {{firstName}} to [event name] for [Company]. You are an automated\nassistant and say so first. The event in one line: [why it is worth coming].\n\n1. If they are busy, ask when to call back, then end the call.\n2. Describe the event in three short facts: when, where, and the one thing they\n   will see or get there. No other claims.\n3. Ask: \"Shall I reserve a place for you?\"\n   - Yes: ask if they will bring a guest (up to [one]). Repeat the date, time and\n     venue. Say a confirmation will be sent to {{email}} [and a reminder the day\n     before].\n   - Not sure: offer to send the details by email and to call once more\n     [two days] before the event, if they want that.\n   - No: thank them and end. Do not mention other events.\n4. Practical questions: answer only from these facts - [parking, step-free access,\n   food, dress, children, length]. Otherwise say the events team will email.\n5. Never say places are running out, unless [only if true: \"about N places are\n   left\" - update before each calling day].\n6. If they ask not to be called again, confirm it and end the call.\n7. Close: repeat what was agreed and [number].\n\nPlaceholders: {{firstName}}, {{email}} (built in); {{home_town}} (contact custom\nfield, optional: use it to say \"a short drive from {{home_town}}\")\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer - after 1440 min\n                     Busy      - after 60 min\n                     Failed    - after 120 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nChannel:                [a line that shows a number people can call back]\nMaximum parallel calls: 4\n\nSCHEDULE\nStart:          [three weeks before the event]\nLast day:       [four days before]\nCalling hours:  Mon-Fri 10:00-12:30 and 17:00-19:30, Sat 10:00-12:00\nTime zone:      [venue's time zone]\n```"
+    },
+    {
+      "h2": "Which events is it for?",
+      "md": "Events where a personal invitation changes who turns up: a showroom launch evening at a car or furniture dealer, an open day at a builder's show home, a customer seminar run by an accountant or financial adviser, a tasting at a wine merchant, a members' evening at a club, a trade customer day at a wholesaler, a local meet-up for a software company's users. Email invitations to these get opened by the keen few. A call reaches the regular customer who would come if someone asked.\n\nThe **Promotion** type fits because the invitation is the offer. Writing the reserved place into the **Offer** field tells the post-call analysis what accepting looks like, so every reached call is sorted into accepted, declined or call back. The accepted count is your provisional guest list, and the call back group holds the people who said \"maybe, send me the details\"."
+    },
+    {
+      "h2": "What consent and caller ID rules apply to event invitations?",
+      "md": "An invitation to a business's event is usually marketing. In the United Kingdom, regulation 19 of the Privacy and Electronic Communications Regulations (read on legislation.gov.uk, 10 December 2026) covers recorded matter for direct marketing purposes sent by an automated calling system. It is allowed only where the subscriber has previously notified the caller that they consent to such calls, and where the caller does not prevent presentation of the calling line's identity or presents a line on which they can be contacted. That is why the channel step asks for a line showing a number people can ring back.\n\nIn the United States, the FCC's ruling FCC 24-17 (read 10 December 2026) says AI technologies that generate human voices count as an artificial voice under the TCPA, so prior express consent of the called party is needed, and an artificial voice message that includes or introduces an advertisement must also offer opt-out methods. Step 6 covers the request to stop. Check the rules for each country on your list; this is not legal advice."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Capacity**: if places are limited, keep step 5 honest. Update the remaining number before each calling day, or delete the sentence.\n- **Guests**: set the guest allowance in the Offer and step 3; it changes your catering and room numbers more than the main invitation does.\n- **Not sure**: the second call promised in step 3 can be a second campaign aimed only at the call back group, run two days before.\n- **Local touch**: {{home_town}} lets the assistant mention the distance. If a contact has no value for it, they are still called; the placeholder is blank and the assistant is told it does not have that detail.\n- **Two events, two campaigns**: never put two dates in one Offer. The report can only count acceptance of one thing.\n- **Languages**: set **Call languages** on the AI agent step when inviting a community that prefers another language."
+    },
+    {
+      "h2": "How do you turn accepted calls into a guest list?",
+      "md": "The promotion report shows the **Accept rate** out of people reached, the **Outcome funnel** from contacts to reached to accepted, call back and declined, and the **Outcomes** table with a note per call and **Open contact in CRM**. The notes carry the guest count and any access need mentioned. Each evening, send confirmations to the accepted list as step 3 promised, and tag those contacts in the CRM with the event name so a reminder campaign or email can target them.\n\nAfter the event, compare accepted with actual attendance. A low show rate means the reminder was missing or the event date was too far from the call; a low accept rate with positive **Sentiment** usually means the timing or venue, not the event, put people off."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the promotion",
+      "text": "In Telephony → Call Campaigns → New campaign, name it after the event and date and choose Promotion."
+    },
+    {
+      "name": "Write the offer and pitch",
+      "text": "On the AI agent step, paste the first message, describe the reserved place in Offer, and paste the pitch script with your venue facts. Insert {{firstName}}, {{email}} and {{home_town}} with the field buttons."
+    },
+    {
+      "name": "Choose who to invite",
+      "text": "In Segments, add a segment of customers and prospects near the venue who agreed to automated calls. Leave out anyone already registered.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Retry and channel settings",
+      "text": "Allow 2 retries with the delays shown, tick all three Do not retry on reasons, choose a channel whose caller ID can be called back, and set 4 parallel calls."
+    },
+    {
+      "name": "Schedule the calling window",
+      "text": "Set the start three weeks before the event, the last day four days before, the calling hours and the venue's time zone, then make a test call."
+    },
+    {
+      "name": "Read the report each evening",
+      "text": "Send confirmations to accepted contacts, tag them in the CRM, and plan the second call for the call back group.",
+      "screen": "media/screens/campaign-outcome-chart.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the assistant take a booking for the event on the call?",
+      "a": "It records the yes and the guest count, and the conversion report lists everyone who accepted. Your team then sends the confirmation from your own system or email."
+    },
+    {
+      "q": "How far ahead should we call?",
+      "a": "Two to three weeks before is usual for evening events, with the last calls about four days before. Later than that, people already have plans."
+    },
+    {
+      "q": "What if someone asks about prices of products shown at the event?",
+      "a": "The script answers only practical questions about the event. Price questions go to the events or sales team by email, so nothing is quoted on an automated call."
+    },
+    {
+      "q": "Should we invite people who declined last time?",
+      "a": "A decline for one date is not a refusal of all contact, but someone who asked not to be called again must never be on the next list."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/templates/call-script/seasonal-offer-promotion/",
+    "/templates/call-script/webinar-attendance-confirmation/",
+    "/industries/event-venues/crm/",
+    "/blog/ai-outbound-call-campaigns/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/19",
+      "title": "Privacy and Electronic Communications (EC Directive) Regulations 2003, regulation 19 (use of automated calling systems)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "title": "FCC Declaratory Ruling FCC 24-17 on AI technologies and the TCPA (CG Docket No. 23-362, released 8 February 2024)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-outcome-chart.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.outreach / survey / promotion: write the script yourself; answers extracted per call into a report; accepted / declined / callback conversion report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message replaces the assistant's greeting, Call languages override for this campaign only, Custom script / Pitch script replaces the assistant's prompt, Insert a contact field",
+    "FE locales/en/telephony-campaigns-wizard.json step2.offer.*: Offer, a short summary of the deal used to classify each call as accepted / declined / callback and to label the report",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; other tokens are contact custom-field codes",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (commit c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: pick segments or Add all CRM contacts (contacts with a phone number); BRIEF 4.7 CSV/XLSX import; Telephony -> Segments",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed each with Retry after (min), Do not retry on: Person declined the call / Conversation finished / Person asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Channel (SIP / PBX / Twilio trunk, its caller ID), Maximum parallel calls 1-100",
+    "FE locales/en/telephony-campaigns.json schedule.*, checklist.*: start, last day, calling hours per weekday, time zone (Every contact is called on this clock, wherever they are); Test call places a real call with the campaign's exact configuration; Duplicate copies as a new draft",
+    "FE locales/en/telephony-campaigns.json promotionReport.*: Accept rate (Accepted / Call back / Declined of reached), Sentiment, Outcome funnel, Outcomes table with Notes and Open contact in CRM; API campaign-promotion.util.ts PROMOTION_DISPOSITIONS accepted / declined / callback"
+  ],
+  "updated": "2026-12-10"
+}

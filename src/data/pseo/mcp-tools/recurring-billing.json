@@ -1,0 +1,95 @@
+{
+ "set": "mcp-tools",
+ "slug": "recurring-billing",
+ "lang": "en",
+ "category": "Invoices and billing plans",
+ "title": "Billing plans MCP tools: recurring invoices from AI apps",
+ "description": "The 7 MCP actions for Fineguide billing plans: invoice a client on a schedule, choose approve-first or automatic sending, pause, resume, invoice now.",
+ "h1": "Recurring invoices on a schedule, set up from an AI app",
+ "target_phrase": "recurring invoices mcp",
+ "answer": "Seven actions run billing plans, which invoice one client on a schedule. An AI app can list plans and read one whole, create a plan with its lines, schedule and how each invoice is sent, change it, pause and resume it, and make the next invoice now. Each plan sends either with approval, where a teammate gets a task to check and send each invoice, or automatically.",
+ "takeaways": [
+  "Approve-first sending is the safe default: the responsible teammate gets a task for each invoice.",
+  "Schedules run weekly, monthly, quarterly, yearly or every few months, on a day of the month or a weekday.",
+  "Resuming a paused plan bills from today; periods missed while paused are not billed.",
+  "A change is refused when the plan was changed by someone else since the app read it."
+ ],
+ "examples": [
+  {
+   "ask": "Bill Nordwind the support retainer on the 1st of every month, I approve each one",
+   "does": "crm_create_billing_plan makes a monthly plan starting on the next 1st, with the retainer as its line (unit price in cents) and sendMode APPROVE, so the responsible person gets a task to check and send each invoice."
+  },
+  {
+   "ask": "What recurring billing do we have for Baltic Freight?",
+   "does": "crm_list_billing_plans for that company returns each plan's amount, schedule, next invoice date, sending mode and who is responsible."
+  },
+  {
+   "ask": "Pause the Nordwind retainer during their shutdown",
+   "does": "crm_pause_billing_plan stops it making invoices until it is resumed."
+  },
+  {
+   "ask": "They need this month's invoice early",
+   "does": "crm_invoice_billing_plan_now makes the next invoice now as a draft, refused if that period already has one."
+  },
+  {
+   "ask": "Raise the retainer from next month",
+   "does": "The app reads the plan with crm_get_billing_plan and sends it back changed with crm_update_billing_plan, naming the version it read; invoices already made keep their amount."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "What a billing plan is",
+   "md": "A billing plan is a standing arrangement to invoice one client on a schedule: a retainer, a subscription, a maintenance contract. It has a name, the client it bills (a company or contact, with the email it goes to and the person greeted), a currency, the lines each invoice carries, a schedule, how invoices are sent, the mailbox they come from, a responsible teammate, and the subject and message of the email. On each date in its schedule, the plan makes an invoice.\n\n`crm_list_billing_plans` lists plans with who each bills, how much per invoice, how often, the next invoice date, how it is sent and who is responsible, optionally for one company or contact. `crm_get_billing_plan` returns one plan whole, including its updatedAt, which any change must name."
+  },
+  {
+   "h2": "Schedules",
+   "md": "The schedule says how often: every week, month, quarter or year, or every few months. A monthly plan bills on a day of the month from 1 to 28, or on the last day; a weekly plan on a weekday. It starts on a first invoice date, may have an end date, and carries payment terms in days, which set each invoice's due date. That covers the common cases (\"the 1st of every month\", \"every quarter\", \"every Monday\") without anyone keeping a calendar reminder."
+  },
+  {
+   "h2": "Approve first, or send automatically",
+   "md": "Every plan chooses how its invoices go out. With APPROVE, the default an app should pick unless asked otherwise, the responsible teammate gets a task to check and send each invoice; nothing reaches the client until a person has looked. With AUTO, each invoice is emailed to the client on its date with nobody looking. The server describes AUTO in exactly those words to the AI app, so the choice is made knowingly.\n\nFor a new client or a plan whose amounts change, approve-first is the comfortable start. Once a plan has run correctly for a few cycles, switching it to automatic saves the monthly check."
+  },
+  {
+   "h2": "Changing, pausing and invoicing early",
+   "md": "`crm_update_billing_plan` sends the whole plan back with the change and the updatedAt the app last read. A plan changed by someone else in the meantime is refused, so two people (or a person and an AI app) never overwrite each other's edits. Invoices already made keep what they say.\n\n`crm_pause_billing_plan` stops a plan making invoices; `crm_resume_billing_plan` starts it again from today, and periods missed while paused are not billed. `crm_invoice_billing_plan_now` makes the plan's next invoice right away as a draft instead of on its date, and is refused when that period already has an invoice. On an automatic plan, the early invoice is then emailed to the client."
+  },
+  {
+   "h2": "Reading plans before money talks",
+   "md": "Billing plans also answer questions that come up in account reviews. \"How much do we bill Baltic Freight every month?\" is the plan list for that company. \"Which plans send without anyone checking?\" is the same list read for its sending mode. \"When does the Nordwind contract end?\" is the plan's end date. Because each plan's invoices are ordinary invoices once made, the invoices list can also be narrowed to one plan's invoices to see what it has produced so far and which of them are paid."
+  },
+  {
+   "h2": "The same care as one-off invoices",
+   "md": "A plan's invoices follow the same rules as invoices drafted by hand: line prices in cents, amounts in different currencies never added together, the client's name, tax id and address read from the CRM, and the email's subject and message able to carry the invoice's number, total and due date. Setting the client's billing address on the company before creating the plan means every invoice the plan makes prints it."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI set up a monthly retainer invoice?",
+   "a": "Yes, with crm_create_billing_plan: client, lines, a monthly schedule and how each invoice is sent."
+  },
+  {
+   "q": "What is the difference between APPROVE and AUTO?",
+   "a": "APPROVE gives the responsible teammate a task to check and send each invoice. AUTO emails each invoice to the client on its date with nobody checking."
+  },
+  {
+   "q": "If I pause a plan for two months, are those months billed later?",
+   "a": "No. Resuming bills from today on; periods missed while paused are not billed."
+  },
+  {
+   "q": "Why was my change to a plan refused?",
+   "a": "The plan changed since the app read it. The app reads it again and redoes the change, so nobody's edit is overwritten."
+  }
+ ],
+ "related": [
+  "/mcp/tools/invoices/",
+  "/mcp/tools/companies/",
+  "/mcp/tools/tasks/",
+  "/mcp/tools/invoices/crm-send-invoice/",
+  "/crm/",
+  "/integrations/claude/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_*billing_plan* entries"
+ ],
+ "updated": "2026-12-10"
+}

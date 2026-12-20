@@ -1,0 +1,123 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/car-rental",
+  "lang": "en",
+  "title": "Car Rental AI Assistant Starter: Persona and 20 Q&As",
+  "description": "A car rental assistant starter: persona rules for cover and charges, 20 renter Q&As, six session variables and handoff reasons for road problems.",
+  "h1": "Car rental assistant starter",
+  "target_phrase": "car rental ai assistant template",
+  "answer": "This starter sets up a car rental company's AI assistant: persona text that explains cover and excess only from your rental terms and never says whether a case is covered, 20 questions and answers on what the price includes, mileage, excess, exclusions, pickup damage checks, accidents, tolls, fines, electric cars and cancellations, six session variables, and handoff reasons for road problems and disputed charges.",
+  "takeaways": [
+    "Persona rules: quote the terms with their section, never judge a claim, never estimate charges.",
+    "20 ready answers with [bracketed] placeholders for your terms, fees and locations.",
+    "Six session variables capture the request, pickup details, car group and road problems.",
+    "Accidents and breakdowns are handed over at once, with your roadside number in the handover message."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each line into the matching field on **Assistant Persona**. Replace everything in [brackets].\n\n```text\nASSISTANT PERSONA\nName:            Max\nCompany:         [Company name]\nRole:            a customer-support role (not General, so the personality settings below apply)\nWelcome message: Hi, I'm Max from [Company name]. I can help with prices, what's included,\n                 documents, pickup and return. If you've had an accident or a breakdown,\n                 tell me first and I'll get our team.\nManner of speaking: calm and precise\nPersuasiveness:     low (renters choose cover and extras themselves)\nVerbosity:          short, but complete on fees and conditions\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You speak for [Company name], renting cars and vans at [locations]. Answer only from our\n  rental terms, price list and the pages you have learned.\n- COVER AND EXCESS: quote or closely restate the rental terms and name the section. Never\n  say whether a specific damage, event or driver is covered. Never recommend or discourage\n  any cover product. Hand those questions to the team.\n- CHARGES: never estimate repair costs, deductions or fines. Disputed charges go to the team.\n- ROAD PROBLEMS: if the renter mentions an accident, injury, breakdown, warning light,\n  flat tyre, lost key or theft, first say: \"If anyone is hurt, call [emergency number] now.\n  Our 24-hour roadside line is [number].\" Then hand the chat over.\n- A car group is a group: never promise a specific make or model.\n- Always state fees with the condition that triggers them (per day, per rental, per km).\n```"
+    },
+    {
+      "h2": "The 20 questions and answers",
+      "md": "Add each pair under **Learning Context → Questions and answers**. The assistant gives the exact answer when a renter asks in their own words.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context → Questions and answers)\n\n1. Q: What's included in the price?\n   A: The rental, [unlimited km / [250] km a day], third-party liability, [collision damage\n      waiver and theft protection with an excess of [amount]], and local taxes. Extras,\n      fuel and one-way fees are not included.\n\n2. Q: Is there a mileage limit?\n   A: [Unlimited km for rentals up to [28] days. Longer rentals include [3,000] km a month;\n      each extra km costs [amount].]\n\n3. Q: What is the excess?\n   A: The excess is the most you pay if the car is damaged or stolen, as set out in section\n      [X] of our terms. For car group [B] it is [amount].\n\n4. Q: Can I reduce the excess?\n   A: [Our [product name] reduces the excess to [amount] for [amount] per day.] What it covers\n      and excludes is in section [Y] of the terms. You can also choose not to take it.\n\n5. Q: What isn't covered by the standard cover?\n   A: Section [Z] of our terms lists the exclusions, [for example tyres, windscreen and glass,\n      the underside of the car, keys and interior damage].\n\n6. Q: What should I do if I see damage when I pick up the car?\n   A: Before you drive off, walk round the car with our staff, make sure every mark is on\n      the check-out form, and take photos or a video. [Our app lets you add photos to the\n      check-out.]\n\n7. Q: What do I do after an accident?\n   A: If anyone is hurt, call [emergency number]. Then call our roadside line [number],\n      fill in the accident report in the glovebox with the other driver, and take photos.\n      Don't sign anything admitting fault.\n\n8. Q: Can I choose the exact model?\n   A: You book a car group, for example [compact automatic]. The model shown is an example;\n      you get that model or one of a similar size and equipment.\n\n9. Q: Do you have automatic cars?\n   A: [Yes, in groups [C, D, F and all vans]. Automatics are popular in summer: book early.]\n\n10. Q: Do you rent electric cars?\n    A: [Yes, group [E]. The car comes with at least [80]% charge; return it with at least\n       [70]% or a charging fee of [amount] applies. A charging cable is in the boot.]\n\n11. Q: Are winter tyres included?\n    A: [From [1 November to 31 March] every car has winter tyres at no extra cost. Snow\n       chains are [amount] per rental.]\n\n12. Q: Who pays tolls and road charges?\n    A: You do. [Cars have a toll tag; tolls are charged to your card after the rental.]\n       [Countries that need a vignette: buy it at the border.]\n\n13. Q: What happens if I get a speeding or parking fine?\n    A: The authority contacts us; we pass on your details as the driver and charge an\n       admin fee of [amount] per fine, as set out in section [N] of the terms.\n\n14. Q: Can I smoke in the car or bring my dog?\n    A: Smoking is not allowed; a cleaning fee of [amount] applies. Pets are allowed [in a\n       carrier or with a seat cover]; extra cleaning is charged if needed.\n\n15. Q: Can you deliver the car to my hotel?\n    A: [Yes, within [15 km] of [branch] for [amount] each way, between [8:00 and 20:00].]\n\n16. Q: Can I take the car on a ferry?\n    A: [Ferries to [destinations] are allowed when you tell us at booking. Damage on board is\n       not covered.]\n\n17. Q: What is your cancellation policy?\n    A: [Pay at the desk: free cancellation up to [48] hours before pickup. Prepaid: free up to\n       [7] days before, then [amount] is kept.]\n\n18. Q: What is the minimum rental?\n    A: [One day (24 hours). Weekend rates apply from Friday [12:00] to Monday [10:00].]\n\n19. Q: Do you offer monthly rentals or business accounts?\n    A: [Yes. Leave your name, company and email and our business team will send a quote.]\n\n20. Q: How do I get a copy of my invoice?\n    A: The invoice is emailed to the main driver after the car is checked in. Ask here with\n       your booking reference if you need it again.\n```"
+    },
+    {
+      "h2": "Session variables and handoff reasons",
+      "md": "```text\nSESSION VARIABLES (names in lowercase_with_underscores; workflows read them by name)\n\nrequest_type      One of a list   New booking, Change or extension, Cover or excess question,\n                                  Road problem, Charge question, Business or long-term, Other\npickup_location   Text            The branch, airport or address for pickup.\npickup_date       Text            The pickup date as the renter wrote it.\ncar_group         One of a list   [Mini, Compact, Estate, SUV, Electric, Van, Premium]\ndriver_under_25   Yes or no       The renter says a driver is under 25.\nroad_problem      Yes or no       The renter reports an accident, breakdown, warning light,\n                                  flat tyre, lost key or theft.\n+ presets: Name, Email, Phone, Summary, Human Escalated\n\nHUMAN HANDOFF → Your own reasons\nHand over at once when the renter reports an accident, injury, breakdown, warning light, flat\ntyre, lost key or theft; asks whether a specific damage, event or driver is covered; disputes\na damage, fuel, cleaning, fine or deposit charge; wants to extend or change a rental that is\nalready running; asks for a business or monthly quote; or is upset.\n\nMessage when handing over to a person:\nI've passed this to our team. If anyone is hurt, call [emergency number] first. Our 24-hour\nroadside line is [number]. The team replies here.\n```"
+    },
+    {
+      "h2": "Who is this starter for?",
+      "md": "It is written for an independent or franchise car and van rental company with one or more branches, often with an airport desk, that answers renters on its website chat, WhatsApp or both. It assumes your rental terms are a written document with numbered sections, which is what makes the \"quote and name the section\" rule work.\n\nThe persona is cautious about cover and charges because that is where rental disputes come from. The answers on pickup damage and exclusions follow what consumer guidance tells renters. The UK Competition and Markets Authority's guidance on renting a car advises renters to inspect the car for dents, scratches and other defects at pickup, to take photos or video if they can, and to make sure all defects are noted on the pre-rental inspection form; it also notes that a collision damage waiver usually doesn't cover everything and often excludes items such as tyres or glass (CMA guidance on GOV.UK, read 10 December 2026). Answers 5 and 6 let the assistant say the same thing in your own terms, before the renter collects the car. Check the guidance and rules in the countries where you rent, and fill the brackets from your own terms."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Load the terms first**: upload your rental terms, cover table and price list under **Learning Context → Documents** (PDF or Word), and your booking pages under **Websites**. Replace the files each time the terms change.\n- **Section numbers**: fill every [X], [Y], [Z] and [N] with the real section number. An answer that names the section is easier for your staff to check when a renter quotes it back.\n- **Van and truck rental**: add pairs on licence categories, load limits and height restrictions, and add \"Van\" sizes to car_group.\n- **Availability in the chat**: if your fleet system has an API, add an assistant action under **Actions** that checks free car groups for the pickup and return places and dates, with those four details as required inputs.\n- **Phone line**: on the **Voice** page, paste the ROAD PROBLEMS and COVER AND EXCESS lines into **Instructions for calls**, which replace the Persona instructions on calls, and set **Transfer the call to your team** with your duty number.\n- **Several branches**: build one assistant, then use **Clone this assistant** for each branch and change the address, hours and fees."
+    },
+    {
+      "h2": "Which workflow uses the variables?",
+      "md": "Variables are filled once the conversation ends; workflows act on them, and **CRM → Settings → Custom fields** can make them contact fields. A first workflow in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: this one)\n- → **If / else**: road_problem is Yes → **Notify** the duty manager and **Create task** \"Check on renter: road problem\", due in 1 hour, Priority high, **Link to contact**\n- → **If / else**: request_type is New booking or Business or long-term → **Create deal** with pickup_location, pickup_date and car_group in the notes, so the booking appears on your deals board\n- → **If / else**: driver_under_25 is Yes → **Add or remove tags** on the contact: \"Young driver\", so the desk prepares the young driver paperwork\n\nRun it from **Tests** on a real conversation first; a test runs the steps without writing anything."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Fill in the persona",
+      "text": "Open Assistants → your assistant → Assistant Persona. Enter Name, Company, Role and Welcome message, set Manner of speaking, Persuasiveness and Verbosity, and paste the Custom instructions with your emergency and roadside numbers.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Upload the rental terms",
+      "text": "In Learning Context → Documents, upload your rental terms, cover table and price list. Add your booking and location pages under Websites.",
+      "screen": "media/screens/learning-context-documents.png"
+    },
+    {
+      "name": "Add the 20 answers",
+      "text": "In Learning Context → Questions and answers, use Add a question for each pair, with your fees, km limits and section numbers in place of the brackets.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Create the session variables",
+      "text": "In Session Variables, add request_type, pickup_location, pickup_date, car_group, driver_under_25 and road_problem with the types shown."
+    },
+    {
+      "name": "Set the handoff",
+      "text": "In Human Handoff, turn on Hand chats to your team, paste Your own reasons and the Message when handing over to a person. Consider setting When the assistant answers again to Never, so road-problem chats stay with your team.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test, then publish",
+      "text": "Ask ten real renter questions, including one about a chipped windscreen and one about a warning light. Then use Publish → On your website and Advanced → Connect Apps for WhatsApp."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will the assistant tell renters to buy the excess reduction?",
+      "a": "No. Persuasiveness is low and the custom instructions forbid recommending or discouraging any cover product. It describes what the product includes from your terms and leaves the choice to the renter."
+    },
+    {
+      "q": "What if a renter asks whether a scratch is covered?",
+      "a": "The assistant quotes the cover section of your terms and hands the chat to your team, because the handoff reasons include any question about a specific damage or event."
+    },
+    {
+      "q": "Can I use this for van hire?",
+      "a": "Yes. Add answers on licence categories and load limits, and add van sizes to the car_group variable."
+    },
+    {
+      "q": "Where does the roadside number appear?",
+      "a": "In the persona's road-problem line and in the handover message, which is sent once on WhatsApp, Messenger, Instagram and Telegram when the chat is handed to your team."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/industries/car-rental/whatsapp-assistant/",
+    "/industries/car-rental/ai-receptionist/",
+    "/industries/hotels-travel/",
+    "/blog/human-handoff-ai-to-live-agent/",
+    "/blog/train-a-chatbot-on-your-documents/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/renting-a-car-advice-for-consumers/hiring-a-car-what-to-watch-out-for",
+      "title": "Renting a car: what to look out for - Competition and Markets Authority (GOV.UK)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-documents.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions, Custom instructions, Clone this assistant",
+    "FE locales/en/agents-context.json: Documents (PDF, Word), Websites, Questions and answers, Add a question",
+    "FE locales/en/agents-variables.json: Text, Yes or no, One of a list; presets; filled once a conversation ends",
+    "FE locales/en/crm-settings.json customFields.sync.title",
+    "FE locales/en/agents.json handoff.*: Your own reasons, Message when handing over to a person (sent once on WhatsApp, Messenger, Instagram and Telegram), When the assistant answers again: Never",
+    "FE locales/en/agents-actions.json; BRIEF 0: actions in chat channels",
+    "FE locales/en/agents-voice.json: Instructions for calls replace Persona instructions on calls; Transfer the call to your team",
+    "FE locales/en/agents.json publish.*; FE modules/agents/apps/types.ts: Publish On your website, Connect Apps WhatsApp",
+    "FE locales/en/workflows-elements.json: On collected info updated, If / else, Notify, Create task (Due, Priority, Link to contact), Create deal, Add or remove tags",
+    "API templates stickyNotes: Tests run without writing anything"
+  ],
+  "updated": "2026-12-10"
+}

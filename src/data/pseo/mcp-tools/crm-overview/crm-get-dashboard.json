@@ -1,0 +1,81 @@
+{
+ "set": "mcp-tools",
+ "slug": "crm-overview/crm-get-dashboard",
+ "action": "crm_get_dashboard",
+ "lang": "en",
+ "category": "CRM",
+ "title": "crm_get_dashboard: the CRM home screen for AI apps",
+ "description": "crm_get_dashboard gives an AI app the Fineguide CRM home for a period: deals won and lost, open pipeline value, new deals, and what needs attention.",
+ "h1": "crm_get_dashboard: what the CRM home shows, for any period",
+ "target_phrase": "crm dashboard api for ai",
+ "answer": "crm_get_dashboard returns everything the Fineguide CRM home screen shows for a period: deals won and lost, the open pipeline value, new deals, and the deals and tasks that need attention. It can narrow to one pipeline or one owner. It only reads, it is listed as a tool on every connection, and it needs read permission in the CRM module.",
+ "takeaways": [
+  "One call answers \"how are sales going\" for any dates you name.",
+  "Optional filters: a pipeline, an owner's user id, a start and an end.",
+  "The attention lists point to the deals and tasks to open next.",
+  "Safe on a read-only connection."
+ ],
+ "examples": [
+  {
+   "ask": "How did this week go compared with last week?",
+   "does": "The app calls crm_get_dashboard twice, once per week's dates, and compares won, lost and new deals and the open pipeline value."
+  },
+  {
+   "ask": "What needs my attention today?",
+   "does": "With your own user id as owner, the dashboard's attention lists give the deals and tasks to look at, which the app lists with their numbers."
+  },
+  {
+   "ask": "Sales summary for the renewals pipeline in Q3",
+   "does": "With the renewals pipeline's id and the quarter's dates, the app gets that pipeline's figures alone."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "When an AI app reaches for it",
+   "md": "This is the action for questions that start with \"how\": how is the month going, how did the team do last week, how much is in the pipeline. It is one of the actions every connection lists as a tool of its own, so a client like ChatGPT or Claude can call it without searching first. Its answer is what a sales manager sees on opening the CRM, but for any period the request names rather than only the current one.\n\nBecause it changes nothing, it is a good first action to try after connecting an app: ask for last month's summary and compare the answer with the CRM home in Fineguide."
+  },
+  {
+   "h2": "The inputs",
+   "md": "All four inputs are optional. `from` and `to` set the period, as ISO 8601 dates; an app should turn \"last week\" or \"Q3\" into exact dates before calling and say which dates it used. `pipelineId` keeps the figures to one pipeline, taken from the pipelines list. `ownerId` keeps them to one person's deals, by user id; for \"my numbers\" that is the signed-in person's own id from the profile action.\n\nLeaving everything out gives the organization's dashboard across pipelines, the same starting view the app opens with."
+  },
+  {
+   "h2": "What comes back, and how to read it",
+   "md": "The answer holds the period's deals won and lost, the open pipeline value, the new deals, and two lists of things needing attention: deals and tasks. The figures are a snapshot of the CRM at the moment of the call. Run the same request tomorrow and late updates are included.\n\nOpen pipeline value is a sum of open deals' values as stored. When deals carry different currencies, the sum mixes them, so for money decisions the app should read the deals behind the figure, which carry their currencies."
+  },
+  {
+   "h2": "Pairing it with other actions",
+   "md": "The dashboard says what; other actions say why. A drop in won deals leads to the deal reports (crm_get_deal_forecast) for the funnel and speed by stage. A long attention list leads to the task and deal actions to open the records and act on them. A good app moves from the overview to the details only as far as the question needs."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does crm_get_dashboard change anything?",
+   "a": "No. It only reads, and works on a read-only connection."
+  },
+  {
+   "q": "Can it show one salesperson's dashboard?",
+   "a": "Yes: pass their user id as ownerId."
+  },
+  {
+   "q": "What period does it use if I give none?",
+   "a": "Leaving from and to out gives the dashboard as the CRM home shows it."
+  },
+  {
+   "q": "Is it the same as the deal reports?",
+   "a": "No. The dashboard is the home screen's summary; crm_get_deal_forecast adds the weighted forecast, funnel, speed and top closers."
+  }
+ ],
+ "related": [
+  "/mcp/tools/crm-overview/",
+  "/mcp/tools/crm-overview/crm-get-deal-forecast/",
+  "/mcp/tools/deals/",
+  "/mcp/tools/tasks/",
+  "/crm/",
+  "/integrations/chatgpt/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_get_dashboard",
+  "mcp-core-tools.ts (core)"
+ ],
+ "updated": "2026-12-10"
+}

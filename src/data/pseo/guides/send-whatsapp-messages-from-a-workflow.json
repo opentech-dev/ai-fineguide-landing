@@ -1,0 +1,138 @@
+{
+  "set": "guides",
+  "slug": "send-whatsapp-messages-from-a-workflow",
+  "lang": "en",
+  "title": "How to send WhatsApp messages automatically",
+  "description": "Send approved WhatsApp templates from a FineGuide workflow, like a delivery reminder or a deal update, only to contacts who agreed.",
+  "h1": "How to send WhatsApp template messages from a workflow with FineGuide",
+  "target_phrase": "send whatsapp template automatically",
+  "answer": "Create and get the template approved in Meta's WhatsApp Manager. In FineGuide, build a workflow on the event that should send it (a deal reaching a stage, a schedule, a new contact) and add the \"Send WhatsApp template\" step: From (an assistant with WhatsApp connected), Template, and To (left empty, the run's contact). FineGuide sends only to contacts who agreed and have not opted out.",
+  "takeaways": [
+    "Meta allows only approved templates outside the 24-hour customer service window; the step exists for exactly those messages.",
+    "Left empty, \"To\" is the run's contact: the WhatsApp number they wrote from, else their phone number with its country code.",
+    "Each contact shows a WhatsApp consent status; templates go only to contacts who agreed and have not opted out.",
+    "A step that fails for consent or a refused template stops with a readable reason, and a retried run never writes to the same person twice."
+  ],
+  "sections": [
+    {
+      "h2": "Why send WhatsApp messages from a workflow?",
+      "md": "Many useful WhatsApp messages are not replies: \"Your order has been dispatched\", \"Your appointment is tomorrow at 10:00\", \"Your quote is ready\", \"We haven't heard from you about the sofa you liked\". They depend on something happening in your business (a deal moving, a date arriving, a task coming due), and someone has to remember to send them.\n\nWhatsApp has a rule for these. Meta's developer documentation says a 24-hour \"customer service window\" opens when a customer writes to you, and \"When the window closes, you can only send pre-approved template messages.\" So a message sent the next day, or to someone who has not written recently, must be an approved template. FineGuide's **\"Send WhatsApp template\"** workflow step sends exactly that, at the moment your workflow decides."
+    },
+    {
+      "h2": "What do you need before you start?",
+      "md": "- **WhatsApp connected to an assistant** (Advanced → Connect Apps → WhatsApp). The step sends \"From\" that assistant's number.\n- **An approved template.** Templates are created in Meta's WhatsApp Manager. Meta says each template must be categorised as authentication, marketing or utility, and \"Templates must have a status of APPROVED before they can be sent.\" Order updates and appointment reminders are usually utility templates.\n- **Consent from the people you write to.** Each contact in FineGuide has a WhatsApp consent status (more below).\n- **The event that should send it**: a deal stage, a task due date, a schedule, a new contact."
+    },
+    {
+      "h2": "How does FineGuide decide who may receive a template?",
+      "md": "On a contact's page, the WhatsApp account shows its **Consent** status:\n\n- \"Agreed …, they wrote to you\": the customer wrote to your WhatsApp number;\n- \"Agreed …, recorded by your team\": someone used **\"Record consent\"** (\"Record that they agreed to get WhatsApp messages from you? Templates can then be sent to them.\");\n- \"Agreed …, from the WhatsApp Business app chats\": brought in when you connected your Business app number;\n- \"Opted out …\" or \"Not recorded\".\n\nThere is also **\"Withdraw\"** (\"Templates are refused until they agree again or write to you\"), **\"Mark opted out\"** (\"No template is sent to them until this is lifted\") and **\"Lift opt-out\"** (\"Do this only if they asked for messages again\").\n\nThe step goes through the same door as every WhatsApp message FineGuide sends, so consent, opt-out and whether the number is connected are checked there and a workflow cannot get around them. A contact without consent fails the step with a sentence that says why, instead of receiving a message."
+    },
+    {
+      "h2": "How do you set up the step?",
+      "md": "In **Workflows**, choose **New workflow** and a trigger. Good ones for template messages:\n\n- **\"On a record changing\"** with \"Which record\" set to a deal, \"Which field\" the stage or status, and \"Only when it becomes\" the value that should send a message (for example WON);\n- **\"On a schedule\"** with **Find records** and **For each**, for reminders such as \"appointments tomorrow\";\n- **\"On contact created from chat\"**, for a welcome message after a first conversation.\n\nAdd **\"Send WhatsApp template\"** (\"Start or reopen a WhatsApp conversation with an approved template\"):\n\n- **From**: \"An assistant with WhatsApp connected\".\n- **Template**: the approved template to send. If it has variables (a name, a date, an order number), fill each from the run: the contact's name, the deal's title, a date field. WhatsApp refuses a template with an empty value, so make sure each variable has something to read.\n- **To**: \"Left empty, the contact this run is about (in a loop over deals, the deal's contact): the WhatsApp number they wrote from, else their phone number. A number needs its country code.\"\n\nThe step outputs **Sent**, the **Conversation** it was filed on, the **Message** and the **WhatsApp message id**. The message lands in that customer's conversation in Messages, so when they reply, your assistant or your team carries on from there.\n\nBefore you turn it on, use the builder's **Tests** tab, which runs the steps on a real record without writing anything."
+    },
+    {
+      "h2": "A worked example: delivery-day messages for a furniture shop",
+      "md": "*An illustration, not a customer.* A furniture shop wants customers to get a WhatsApp message the evening before delivery. Meta approves its utility template `delivery_tomorrow`: \"Hi {{1}}, your {{2}} will be delivered tomorrow between {{3}}. Reply here if you need to change anything.\"\n\nWhen the dispatcher plans the next day's route each afternoon, she tags those deals `deliver-tomorrow` and fills the time window in a custom field. The workflow runs **\"On a schedule\"** at 18:00 Monday to Saturday, uses **Find records** for deals \"With any of these tags\" `deliver-tomorrow`, and **For each** deal sends `delivery_tomorrow` from the shop's assistant with the contact's first name, the deal title and the time window, then removes the tag with **Add or remove tags**. **To** is left empty, so each deal's contact is used.\n\nMost customers first wrote on WhatsApp, so their consent shows \"they wrote to you\". Two customers who ordered in the shop get consent recorded by the team at the till, after agreeing. One run fails for a customer who had opted out; the run history shows why, and nobody was messaged against their wishes."
+    },
+    {
+      "h2": "Mistakes to avoid with automatic WhatsApp messages",
+      "md": "- **Marketing dressed as utility.** Meta categorises templates; a promotion submitted as an update may be refused or recategorised. Write each template for what it is.\n- **Variables that can be empty.** A deal without a delivery time cannot fill {{3}}. Filter those records out with If / else first.\n- **Recording consent nobody gave.** Use \"Record consent\" only when the customer really agreed, and \"Mark opted out\" as soon as someone asks to stop.\n- **Too many messages.** Customers who block or report messages lower the number's quality rating, and Meta may then lower its daily limit. Send what customers would want to receive.\n- **No plan for replies.** Customers answer templates. Make sure the assistant knows the topic, or that someone watches Messages."
+    },
+    {
+      "h2": "How do you check it works?",
+      "md": "Run the workflow in **Tests** on a deal whose contact is you, then let it run for real once with your own phone. Each live run appears in the workflow's **Runs** tab with the result of every step; a failed send shows its reason there. Check the number's status chips on the WhatsApp card (quality and daily limit) after the first weeks of sending."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Get the template approved by Meta",
+      "text": "Create the template in WhatsApp Manager and wait for its status to be APPROVED."
+    },
+    {
+      "name": "Check consent on your contacts",
+      "text": "On each contact's page the WhatsApp Consent shows Agreed, Opted out or Not recorded; use \"Record consent\" only when they agreed.",
+      "screen": "media/screens/crm-contacts-list.png"
+    },
+    {
+      "name": "Create the workflow and its trigger",
+      "text": "In Workflows choose New workflow and a trigger such as \"On a record changing\" or \"On a schedule\".",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Add \"Send WhatsApp template\"",
+      "text": "Choose From (an assistant with WhatsApp connected), the Template, its variables, and leave To empty to use the run's contact.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Filter out records that cannot fill the template",
+      "text": "Add If / else before the step so records missing a value are skipped.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Test without sending",
+      "text": "Run the workflow in the Tests tab on a real record; nothing is written."
+    },
+    {
+      "name": "Turn it on and watch the runs",
+      "text": "Turn the workflow on and check the Runs tab for sends and reasons for any failure."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can FineGuide send WhatsApp messages without the customer writing first?",
+      "a": "Yes, with an approved template through the \"Send WhatsApp template\" step, to contacts who agreed to get WhatsApp messages and have not opted out."
+    },
+    {
+      "q": "How do I record that a customer agreed to WhatsApp messages?",
+      "a": "Customers who wrote to you are marked as agreed. For others, use \"Record consent\" on the contact once they have agreed."
+    },
+    {
+      "q": "What happens if a customer opted out?",
+      "a": "The template is not sent: the step fails with the reason, visible in the run history."
+    },
+    {
+      "q": "Can a workflow send the same message twice by mistake?",
+      "a": "The step sends each run's message once; a run retried after a crash or a timeout is answered with the message already sent."
+    },
+    {
+      "q": "Where do customer replies go?",
+      "a": "Into that customer's WhatsApp conversation in Messages, where the assistant or your team continues."
+    }
+  ],
+  "related": [
+    "/integrations/whatsapp/",
+    "/whatsapp-ai-chatbot/",
+    "/automations/",
+    "/blog/whatsapp-business-api-ai-assistant/",
+    "/templates/workflow/deal-won/",
+    "/blog/workflow-automation-templates-sales-support/"
+  ],
+  "sources": [
+    {
+      "url": "https://developers.facebook.com/docs/whatsapp/cloud-api/guides/send-messages",
+      "title": "Meta for Developers: WhatsApp Cloud API, Send messages (customer service window; only pre-approved templates once it closes)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates",
+      "title": "Meta for Developers: Message templates (authentication, marketing or utility; must be APPROVED)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-contacts-list.png",
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-step-settings.png",
+    "media/screens/workflow-builder-canvas.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/workflows-elements.json sendWhatsapp.* (label, description, From placeholder, Template, To help, outputs Sent/Conversation/Message/WhatsApp message id)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/send-whatsapp-template.handler.ts:1-25 (through chat-api; consent and connection decided there; never writes twice via idempotency key; refusal fails the step with a readable reason), :216-219 (empty value refused, variables and to required)",
+    "API apps/chat-api/src/_v2/channels/whatsapp/templates.ts:26-33,163-171 (consent required; no_consent / opted_out; opting out wins)",
+    "FE locales/en/app-components.json consent.* (Agreed: wrote to you / recorded by your team / from the WhatsApp Business app chats; Record consent, Withdraw, Mark opted out, Lift opt-out)",
+    "API apps/backoffice-api/src/modules/bot/session/channel-contact.service.ts:524,779 (consent sources inbound, operator, coexistence_sync)",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.* (Only when it becomes, WON), triggers.schedule.*, triggers.contactCreated, findMany.* (Where rules, With any of these tags), forEach.*, addTags.*, condition.*; BRIEF 4.4 Tests, Runs",
+    "FE locales/en/agents-apps.json whatsapp.chips.qualityMediumTitle (Meta may lower the daily limit)"
+  ],
+  "updated": "2026-12-10"
+}

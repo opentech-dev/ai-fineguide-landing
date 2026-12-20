@@ -19,9 +19,12 @@ interface Props {
   ctaPrimary: string;
   ctaSecondary: string;
   lang: Lang;
+  /** Where the two buttons go; by default the sign-up page and the demo booking. */
+  primaryHref?: string;
+  secondaryHref?: string;
 }
 
-const { eyebrow, title, titleAccent, subtitle, ctaPrimary, ctaSecondary, lang } = Astro.props as Props;
+const { eyebrow, title, titleAccent, subtitle, ctaPrimary, ctaSecondary, lang, primaryHref = 'https://app.fineguide.ai/register', secondaryHref } = Astro.props as Props;
 ---
 
 <section class="pt-36 pb-16 md:pt-44 md:pb-24 px-6 overflow-hidden">
@@ -39,13 +42,13 @@ const { eyebrow, title, titleAccent, subtitle, ctaPrimary, ctaSecondary, lang } 
       </p>
       <div data-cta="hero" class="mt-12 flex flex-col sm:flex-row gap-4">
         <a
-          href="https://app.fineguide.ai/register"
+          href={primaryHref}
           class="inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold text-white bg-[var(--color-primary)] hover:opacity-90 rounded-lg transition-all"
         >
           {ctaPrimary}
         </a>
         <a
-          href={getLocalizedPath('/schedule-demo', lang)}
+          href={secondaryHref ?? getLocalizedPath('/schedule-demo', lang)}
           class="inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold text-[var(--color-foreground)] border border-[var(--color-border)] hover:border-[var(--color-foreground)] rounded-lg transition-all"
         >
           {ctaSecondary}

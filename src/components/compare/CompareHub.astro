@@ -15,6 +15,7 @@ import { CATEGORY_ORDER, COMPARE_PAGES, checkedOf, comparePath, pick, type Compa
 import { LABELS, checkedLine } from './labels';
 import type { HubCopy } from './types';
 import { BEST_GUIDES, BEST_LABELS, bestPath } from '../../data/best';
+import { fineguideRef } from '../../lib/structured-data';
 
 interface Props {
   lang: CompareLang;
@@ -30,7 +31,7 @@ const L = LABELS[lang];
 const path = comparePath(lang);
 const url = new URL(path, SITE).href;
 
-const CHECKED = checkedOf();
+const CHECKED = checkedOf(COMPARE_PAGES.flatMap((p) => p.competitors));
 const items = COMPARE_PAGES.map((p) => ({
   category: p.category ?? 'crm',
   href: comparePath(lang, p.slug),
@@ -46,7 +47,7 @@ const jsonLd = {
   inLanguage: lang,
   description: copy.description,
   dateModified: CHECKED,
-  about: { '@type': 'SoftwareApplication', name: 'Fineguide', url: `${SITE}/`, applicationCategory: 'BusinessApplication' },
+  about: fineguideRef,
   mainEntity: {
     '@type': 'ItemList',
     itemListOrder: 'https://schema.org/ItemListOrderAscending',

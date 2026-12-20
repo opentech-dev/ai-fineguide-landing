@@ -1,0 +1,153 @@
+{
+  "set": "industries",
+  "slug": "courier-delivery/whatsapp-assistant",
+  "lang": "en",
+  "title": "WhatsApp Assistant for Courier Companies: Missed Deliveries",
+  "description": "A WhatsApp assistant for couriers: parcel status through an action, redelivery and safe-place changes, missing-parcel handoff, workflows and QA rules.",
+  "h1": "WhatsApp assistant for courier and parcel delivery companies",
+  "target_phrase": "whatsapp assistant for courier companies",
+  "answer": "A WhatsApp assistant for a courier company answers the people waiting for parcels. It checks a parcel's scans through an assistant action, explains the card the driver left, and takes another day, a safe place or a pickup point where your system allows it. Parcels shown as delivered but missing, damage and driver complaints go to your team in Messages with the tracking number already there.",
+  "takeaways": [
+    "Recipients are not your paying customers, so answers must be quick and plain: scans explained in words, not codes.",
+    "Status and delivery changes run through assistant actions that call your own system during the chat.",
+    "\"Delivered but not here\" follows fixed checks first, then a handoff with a clear message.",
+    "A template message after a failed attempt brings recipients to the assistant before they call.",
+    "Investigation callbacks get their own Voice QA rules."
+  ],
+  "sections": [
+    {
+      "h2": "What do parcel recipients ask a courier on WhatsApp?",
+      "md": "A last-mile courier answers people who never chose it. The shop chose the courier; the person at the door only knows that a parcel is coming, or that it did not come. They write the moment something looks wrong, often with the tracking link from the shop's email open in another app:\n\n- \"Your driver left a card at 11:14 but I was home all morning. Why didn't he knock?\"\n- \"Can you leave it in the porch / the green bin / with number 12 next door?\"\n- \"Tracking says delivered. There is nothing here. Where is it?\"\n- \"Can I see the photo the driver took?\"\n- \"I'm away until Thursday. Can you bring it on Friday instead?\"\n- \"Can I collect it from a pickup point near work?\"\n- \"It needs a signature. Can my flatmate sign for it?\"\n- \"There's an age check on this parcel. What ID does the driver accept?\"\n- \"How long do you keep it at the depot before it goes back to the shop?\"\n- \"The driver can't get in. The gate code is [code]. Can you tell him?\"\n- \"I got a text saying I owe a fee before you deliver. Is that really you?\"\n- \"The box is soaked and the corner is crushed. What do I do?\"\n\nTwo thirds of these are answered from the parcel's own scan history and your delivery rules. The rest need someone who can open an investigation, call a driver or talk to the shop."
+    },
+    {
+      "h2": "How does the assistant read a parcel's scans during the chat?",
+      "md": "Through an **assistant action**, the confirmed way for an assistant to check something in your own system during a chat. Under **Assistants → (your assistant) → Actions**, add one with **From a cURL command** (paste a request from your tracking system's API documentation), **Connect n8n** (if your parcel data sits behind an n8n flow) or **New action**. Give it a plain name such as `parcel_status`, a **When to use it** line (\"the person gives a tracking number or asks where a parcel is\"), and two inputs: the tracking number and the delivery postcode, so a stranger who found a label cannot read someone else's delivery details. Keys go in as `{{secrets.name}}`, and **Test** sends a real request before anyone sees it.\n\nMost courier systems answer with scan codes, not sentences. Upload your scan-code list under **Learning Context → Documents** (\"CARD = delivery attempted, card left\"; \"RTD = returned to depot\"; \"RTS = going back to the sender\") so the assistant explains \"RTD 18:42\" as \"the parcel came back to the [town] depot this evening and goes out again tomorrow\".\n\nWhere your system lets recipients change a delivery, add a second action, for example `delivery_options`, that returns what this parcel allows: another day, a safe place, a neighbour or a pickup point. Parcels with a signature or an age check usually allow fewer options, and the action's answer keeps the assistant from offering one your driver cannot honour.\n\nTo connect, go to **Advanced → Connect Apps → WhatsApp**. The assistant answers on your WhatsApp Business **app** number while the app keeps working on the depot supervisor's phone, and chats from the last six months and your contacts can be brought in when you connect, so a recipient who wrote last week is not a stranger today."
+    },
+    {
+      "h2": "What should happen when tracking says delivered but nothing arrived?",
+      "md": "This is the chat that decides whether a recipient trusts you, and it has a fixed first half. Write it into the persona's **Custom instructions** so the assistant works through it before anything else: check the delivery note in the scan (safe place, neighbour, signed by), share the delivery photo or location if your action returns one, and ask the recipient to check the place named, the neighbours on both sides and anyone else in the household. Many \"missing\" parcels turn up in those five minutes.\n\nIf the parcel is still missing, a person takes over. Under **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**, which the assistant checks against each message:\n\n> Hand over when a parcel shown as delivered is still missing after the recipient has checked the safe place and the neighbours; when the parcel arrived damaged, wet or opened; when the recipient complains about a driver's behaviour or driving; when the recipient says the parcel holds medicine or food that will spoil; when they say they cannot leave home to collect it; or when they report a text or call asking them to pay that did not come from us.\n\nAdd a **Message when handing over to a person**, sent once on WhatsApp: \"I've passed this to our parcel investigations team with your tracking number. Please keep any packaging and photos. Someone will reply in this chat.\" The recipient sees that a person is coming, the assistant stops replying, and the chat waits in **Messages → Conversations** with the scans already in the thread.\n\nOne legal point changes what the team says next. In the UK, section 29 of the Consumer Rights Act 2015 says goods bought by a consumer stay at the trader's risk until they come into the physical possession of the consumer or a person the consumer identified to take them, unless the consumer chose a carrier the trader did not offer (legislation.gov.uk, read 10 December 2026). So a UK recipient whose parcel went missing after a \"delivered\" scan can also take it up with the shop they bought from, and your answer can say so while your investigation runs. Check the rule for each country you deliver in."
+    },
+    {
+      "h2": "Which questions and answers should a courier load for WhatsApp?",
+      "md": "Add these under **Learning Context → Questions and answers** (Add a question → Question, Answer). Each is an exact answer the assistant gives when someone asks in their own words. Replace the [brackets]. The [courier assistant starter](/templates/assistant-starter/courier-company/) has a longer set written for all channels.\n\n1. **Q:** Why did the driver leave a card when I was in? **A:** Drivers wait about [60 seconds] after knocking. If you were home, tell me the tracking number and I'll report it to the depot so the next attempt is checked.\n2. **Q:** Can you leave it with a neighbour? **A:** Yes, for parcels without a signature or age check. Tell me the house number; the driver leaves a card saying where it is.\n3. **Q:** What counts as a safe place? **A:** A porch, a shed or a bin you name that cannot be seen from the street. The driver takes a photo. A parcel left in a safe place you chose is counted as delivered.\n4. **Q:** How many times do you try? **A:** [Two] attempts on working days. After that the parcel waits at [depot] for [5 working days], then goes back to the sender.\n5. **Q:** What ID do I need for an age-checked parcel? **A:** A photo card driving licence, passport or [national ID card]. The driver cannot leave it with anyone under 18 or in a safe place.\n6. **Q:** Can someone else collect it from the depot? **A:** Yes, with the card, their own photo ID and a note from you naming them.\n7. **Q:** Do you ever ask for a fee by text before delivering? **A:** [We never ask recipients to pay by text or by a link.] If you received one, don't click it. Send me the tracking number and I'll check the parcel.\n8. **Q:** What are the depot's opening hours? **A:** [Depot address], [Monday to Friday 08:00–19:00, Saturday 09:00–13:00]. Bring the card and photo ID."
+    },
+    {
+      "h2": "How should the investigations team's callbacks be scored?",
+      "md": "When a missing-parcel chat is handed over, the investigations team often phones the recipient and the driver. Score the recipient calls in **Voice QA**. Go to **Voice QA → Departments → Add Department**, name it \"Parcel investigations\" and choose **Weighted Scoring**, where a rule worth 20 counts twice as much as one worth 10. Open the department and go to **Scoring → Rules**: add the rules in the table to a category called \"Delivered, not received\", with **What it covers** describing a call about a parcel scanned as delivered that the recipient does not have, and set it to **Only on calls it applies to**. A rule that does not apply is left out of the score, never counted as zero.\n\nUnder **Scoring → Call data**, add \"Delivery photo discussed\" (Yes or no) and \"Next step agreed\" (One of a list: Found nearby, Driver revisit, Case passed to the sender, No trace yet). Under **Scoring → Outcome**, ask \"Was the parcel found or a next step agreed?\" (Yes or No) and list reasons for a no, such as \"Photo did not show the address\" or \"Driver not reached\". **Reports → Progress** then charts why calls were not a success."
+    },
+    {
+      "h2": "Which workflows go with the WhatsApp assistant?",
+      "md": "First, collect the facts as **Session Variables**, filled once a conversation ends: `tracking_number` (Text), `request_type` (One of a list: Where is it, Change delivery, Delivered not received, Damaged, Driver complaint, Payment text, Other) and `delivery_changed` (Yes or no, true when the change action succeeded).\n\n**Sorting chats into work.** In **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: the WhatsApp assistant; On these channels: WhatsApp)\n- → **Split path**, one path per case:\n  - request_type is Delivered not received → **Create task** \"Investigate {tracking number}\" on an \"Investigations\" board, Priority high, due today, Link to contact, with the summary in Notes → **Notify** the investigations lead\n  - request_type is Driver complaint → **Create task** for the depot manager, due tomorrow → **Add or remove tags**: \"Driver feedback\" on the contact\n  - request_type is Payment text → **Notify** whoever keeps your fraud warnings up to date\n\n**Telling recipients after a failed attempt.** A recipient who has not written in the last 24 hours can only be messaged first with an approved template. Let your delivery system post to a second workflow when a driver records a failed attempt: trigger **On a post to this workflow** (What the post carries: phone, tracking number, next attempt date), then **Send WhatsApp template** (From your number, Template: your approved \"missed delivery\" template, To: the phone from the post). Replies to that message come back to the assistant, which can then offer the delivery options.\n\nRun each workflow from **Tests** first: a test runs the steps on real data without writing anything."
+    },
+    {
+      "h2": "Which numbers show it is working?",
+      "md": "- **Chats closed without a person**: conversations that never reached **Messages**, against all WhatsApp conversations. Intents on the assistant's **Analytics** page show how many were status questions.\n- **Delivery changes made in the chat**: the share of conversations where `delivery_changed` is Yes. Each one is a second attempt your drivers do not waste.\n- **Open investigations**: the Investigations board in **CRM → Tasks**, and how many are older than [3] days.\n- **Callback quality**: average score and the weakest rule for the Parcel investigations department in **Voice QA → Reports → Rules**.\n- **Number health**: quality rating and daily limit on the WhatsApp card under **Connect Apps**. A drop after a run of missed-delivery templates means people are blocking them; reword the template.\n- **Unanswered questions**: conversations marked as needing improvement on **Analytics**. Each points to a question and answer worth adding."
+    },
+    {
+      "h2": "What does a Monday after a bank holiday look like?",
+      "md": "An illustration, not data from a real company. A regional courier with one depot and 30 vans, the Monday after a three-day weekend:\n\n- **07:00–09:00**: 140 WhatsApp messages, most about parcels that missed Friday's last run. The status action answers each with the last scan and today's delivery window; 23 recipients move delivery to a neighbour or a pickup point in the chat.\n- **09:40**: a recipient writes that tracking says \"delivered, safe place\" but the porch is empty. The assistant shares the delivery photo the action returned; it shows a different front door. The chat is handed over, the workflow puts an investigation task on the board and the depot calls the driver, who collects the parcel from the wrong house before lunch.\n- **11:15**: three recipients forward a text asking for a small redelivery payment. The assistant answers from the loaded \"do you ask for fees\" answer, and the workflow notifies the person who posts fraud warnings on your website.\n- **14:00**: a pharmacy parcel is reported damaged. Handed over at once; the team arranges a replacement with the sender.\n- **Next morning**: Voice QA has scored the investigation callbacks. Two missed the rule on telling the recipient they can also contact the shop, and that rule tops the coaching list."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for missing-parcel investigation calls (category scored only on calls it applies to; Weighted)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the parcel and address",
+        "Agent reads back the tracking number and the delivery address before discussing the case",
+        "10"
+      ],
+      [
+        "Goes through the delivery evidence",
+        "Agent describes the delivery photo, location or signature and asks whether it matches the recipient's door",
+        "20"
+      ],
+      [
+        "Asks the standard checks once",
+        "Agent asks about the safe place, both neighbours and other household members, without repeating what the chat already covered",
+        "15"
+      ],
+      [
+        "States the next step and when",
+        "Agent says what happens next (driver contacted, revisit, case to the sender) and when the recipient will hear",
+        "20"
+      ],
+      [
+        "Mentions the sender",
+        "Agent tells the recipient they can also contact the shop they bought from while the investigation runs",
+        "15"
+      ],
+      [
+        "Avoids blame and promises",
+        "Agent does not say the recipient or the driver is lying and does not promise a refund the courier cannot give",
+        "10"
+      ],
+      [
+        "Gives a case reference",
+        "Agent gives a reference number and says it will be in the WhatsApp chat",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will our depot staff still be able to use WhatsApp on their phones?",
+      "a": "Yes. The assistant answers on your WhatsApp Business app number and the app keeps working on the phone, so a supervisor can still read chats and write from the depot."
+    },
+    {
+      "q": "Can the assistant change a delivery without our tracking system?",
+      "a": "It can take the request and pass it to your team as a task. Changing the delivery in the chat needs an assistant action that calls your system, which needs an API, directly or through n8n."
+    },
+    {
+      "q": "What stops someone reading another person's delivery details?",
+      "a": "Design the status action to ask for the tracking number and the delivery postcode together, and to return nothing unless both match. The assistant can only use what the action returns."
+    },
+    {
+      "q": "Can it message recipients before they write to us?",
+      "a": "Yes, with an approved WhatsApp template sent by the Send WhatsApp template step in a workflow, for example when your system reports a failed attempt."
+    },
+    {
+      "q": "Can it reply in the recipient's language?",
+      "a": "Yes. The assistant answers in the language the person writes in, which helps with recipients who moved recently and with tourists waiting for a parcel at a hotel."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/industries/logistics/whatsapp-assistant/",
+    "/templates/assistant-starter/courier-company/",
+    "/industries/courier-delivery/ai-receptionist/",
+    "/blog/whatsapp-business-app-coexistence-ai/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/blog/human-handoff-ai-to-live-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.legislation.gov.uk/ukpga/2015/15/section/29",
+      "title": "Consumer Rights Act 2015, section 29: Passing of risk (legislation.gov.uk)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/messages-handover-website.png"
+  ],
+  "facts_from_code": [
+    "BRIEF section 0: Assistant Actions confirmed for chat channels",
+    "FE modules/agents/actions/ActionsPage.tsx; FE locales/en/agents-actions.json: From a cURL command, Connect n8n, New action, When to use it, inputs, {{secrets.name}}, Test",
+    "FE locales/en/agents-context.json: Learning Context Documents; Questions and answers, Add a question",
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp, whatsapp.sync.*, whatsapp.chips.* (quality rating, daily limit)",
+    "FE locales/en/agents.json persona.* Custom instructions; handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person (sent once on WhatsApp), Connecting you to an operator, waits in Messages",
+    "FE locales/en/voiceqa.json add.form.*; voiceqa-departments.json rules.scoring.weighted.hint, category.settings.covers.label, category.scoring.relevant.label, callData.*, outcome.*",
+    "FE locales/en/voiceqa-reports.json: Progress, Why calls were not <outcome>; Rules strongest/weakest",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; Text, One of a list, Yes or no",
+    "FE locales/en/workflows-elements.json: On collected info updated, Which assistant, On these channels, Split path, Create task, Notify, Add or remove tags, On a post to this workflow (What the post carries), Send WhatsApp template (From, Template, To)",
+    "API modules/workflow/engine/handlers/send-whatsapp-template.handler.ts: template is the message for people outside the 24 hours; To resolved from the run context",
+    "FEAT: Analytics intents, needs-improvement; Messages -> Conversations; replies in the visitor's language; Tests write nothing"
+  ],
+  "updated": "2026-12-10"
+}

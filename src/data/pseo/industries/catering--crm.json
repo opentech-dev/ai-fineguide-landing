@@ -1,0 +1,160 @@
+{
+  "set": "industries",
+  "slug": "catering/crm",
+  "lang": "en",
+  "title": "CRM for Catering Companies: Events and Office Contracts",
+  "description": "A CRM for caterers: events and recurring office catering as deal types, production and delivery tasks, weekly billing plans and lost reasons.",
+  "h1": "CRM for catering companies",
+  "target_phrase": "crm for catering companies",
+  "answer": "A CRM for a catering company keeps two kinds of business apart: one-off events, priced per head for a date, and recurring office catering, billed every week or month. Each event deal carries the date, guest count, service style and venue; production, staffing, delivery and equipment collection become tasks with deadlines; corporate clients are companies with several contacts; and lost reasons show whether you lose on price, dates or capacity.",
+  "takeaways": [
+    "Deal types separate events from recurring office contracts, each asking for its own fields.",
+    "Task types cover the kitchen side: production sheet, staff rota, delivery run, equipment collection.",
+    "Corporate clients are companies with several bookers, so repeat orders are easy to see.",
+    "Weekly or monthly billing plans invoice office contracts on schedule from the CRM.",
+    "The CRM dashboard shows won revenue, win rate and why quotes were lost."
+  ],
+  "sections": [
+    {
+      "h2": "What does a caterer need a CRM to remember?",
+      "md": "A catering booking is not finished when the client says yes. Between the quote and the last van returning, the numbers change twice, a guest's allergy appears a week before, the venue moves the access time, and the hired glassware must be collected on Monday. The office has to answer, at any moment:\n\n- Which events are on this week and next, with how many covers each?\n- Which clients have not sent final numbers or the dietary list?\n- Which quotes have we sent this month, and what is still open?\n- Which office clients order every week, and which have gone quiet?\n- Who at [corporate client] books the board lunches, and who pays the invoices?\n- Why did we lose the last five wedding quotes?\n\nA spreadsheet answers one of these at a time. A CRM built around deals, companies and tasks answers all of them from the same records, and links each booking to the chat or call it came from."
+    },
+    {
+      "h2": "How should events and office catering be set up?",
+      "md": "Events and contract catering sell and run differently, so give each its own **deal type** under **CRM → Settings → Deal types**. A deal type sets the fields a deal of that kind asks for and, through its **Revenue class**, how it counts in reports.\n\n| Deal type | Its own fields | Stages on CRM → Deals |\n|---|---|---|\n| Event | Event date, Guest count, Service style (dropdown: Buffet, Sharing, Plated, Canapés, Drop-off), Venue, Kitchen on site (dropdown: Yes, No, Unknown) | Enquiry → Quote sent → Tasting → Provisionally booked → Deposit paid → Confirmed → Delivered |\n| Office catering | Start date, Days per week, Usual covers, Sites | Enquiry → Trial lunch → Proposal sent → Signed → Live |\n\nTick **Show on card** for Event date and Guest count, so the deals board reads like a production calendar.\n\nPut corporate clients under **CRM → Companies**, with every person who books under it as a contact: the PA who orders the board lunch, the office manager who runs the weekly sandwiches, the finance contact. When a new booker writes from the same company, the history is already there.\n\nUnder **CRM → Settings → Lead sources**, list where bookings start: Website chat, Phone, Venue recommendation, Wedding fair, Repeat client. The source picker is offered whenever a deal is created or edited, and the dashboard's **New deals by source** shows which channel is worth the stand at next year's fair."
+    },
+    {
+      "h2": "Which tasks keep an event on time?",
+      "md": "Create **task types** under **CRM → Settings → Task types**, each with the fields one of them asks for:\n\n- *Production sheet*: fields Covers, Menu version. Due three days before the event, when the kitchen orders stock.\n- *Dietary and allergen list*: fields Number of special meals, List received (Yes or no). Due when your terms say final details are due.\n- *Staff rota*: fields Chefs, Servers, Call time. Due a week before.\n- *Delivery run*: fields Vehicle, Leave kitchen at, Hot items, Cold items. Due on the event day.\n- *Equipment collection*: fields Hire company, Items. Due the working day after.\n\nThe delivery run is where food safety and the CRM meet. GOV.UK's food hygiene guidance for businesses says hot food must be kept at or above 63°C if you are not serving it straight away; it can be kept below 63°C for up to 2 hours, and after that it must be cooled as quickly as possible to 8°C or below, or thrown away (Food hygiene for businesses: cooking, read 10 December 2026). Check the rules where you trade. Writing \"leave kitchen at\" and the hot items on the task lets the head chef check the run against the serving time before the van goes.\n\nTasks with a deadline sync both ways with Google Calendar, so chefs see the week's production sheets beside their own diary, and **CRM → Tasks** shows them as a board."
+    },
+    {
+      "h2": "Which lost and won reasons tell you something?",
+      "md": "Under **CRM → Settings → Lost reasons** (offered when a deal is closed as lost, in the order you set):\n\n- Over budget per head\n- Date already booked\n- Too few guests for our minimum\n- Venue has an exclusive caterer\n- Chose the venue's in-house catering\n- No reply after the quote\n- Event cancelled\n\n\"Venue has an exclusive caterer\" deserves its own line: if it climbs, it is worth getting on the approved-supplier lists of the venues you lose to. Under **Won reasons**: Menu, Price, Tasting, Recommended by venue, Repeat client. After a season, **Why deals were lost** on the CRM dashboard shows which line to work on."
+    },
+    {
+      "h2": "Where do bookings come in from?",
+      "md": "Enquiries arrive from three directions, and all of them can land as contacts and deals:\n\n- **Website chat**: the [catering website chatbot](/industries/catering/website-chatbot/) collects event_type, event_date, guest_count, venue, service_style and dietary_needs as session variables. With lead collection on, the contact is found by email, then phone, or created, the values are written on it and the chat is linked. Under **CRM → Settings → Custom fields**, **Sync assistant variables** turns them into contact fields.\n- **Phone**: calls the team takes can be summarised on the caller's contact with the **Call summary on the contact** workflow template.\n- **Email**: a Google or IMAP/SMTP mailbox in the shared **Inbox**, where the team answers and assigns enquiries.\n\nBefore the season, use **CRM → Duplicates**: the same office manager often exists three times, once from each channel."
+    },
+    {
+      "h2": "Which workflows should run on catering deals?",
+      "md": "**1. Deal won, adapted.** **Workflows → Templates → Deal won → Use this template**. When a deal is marked won it sends the deal to your billing system, makes three tasks for the owner (tomorrow, in 3 days, in 14 days), tags the company \"Customer\" and emails the contact a welcome. For a caterer, rename the tasks *Send menu confirmation and dietary form*, *Book chefs and servers* and *Confirm hire equipment*, and rewrite the email in your voice. If you invoice the deposit from **CRM → Invoices**, remove the billing step.\n\n**2. A lost-quote follow-up, built by hand.** In **Workflows → Yours → New workflow**: **On a record changing** (Which record: A deal; Which field: status; Only when it becomes: LOST) → **Create task** *Ask why, and offer another date* (Due: in 2 days; **Link to deal**) → **Add or remove tags** (On: The contact; Add tags: \"Lost quote\"). A client who lost the date for a summer party is often free for the Christmas lunch.\n\n**3. Follow up a new contact.** The ready template **Follow up a new contact** opens a follow-up task due tomorrow for each new contact with a phone number. Turn it on so no phone enquiry waits until someone remembers it.\n\nRun each from **Tests** on a real deal first; a test writes nothing.\n\n**Office contracts.** Under **CRM → Invoices → Billing plans**, a **New billing plan** makes the invoice on schedule, every week on the day you choose or every month, so the weekly sandwich contract is invoiced without anyone remembering."
+    },
+    {
+      "h2": "How should pre-event briefing calls be scored?",
+      "md": "A few days before a big event, the coordinator calls the client's on-the-day contact (the venue manager, the office manager, the wedding planner) to agree access, timings and set-up. Most event-day problems trace back to that call. Score it in **Voice QA → Departments → (Events) → Scoring → Rules**, Weighted, with a category \"Pre-event briefing\" (\"What it covers\": \"A coordinator calls the client or venue before an event to agree access, timings, set-up and final details\"), scored **Only on calls it applies to**, with the rules in the table on this page set to **Outgoing**. Add call data such as access_time (Text) and kitchen_available (Yes or no): each value shows on the call, and workflows can act on it."
+    },
+    {
+      "h2": "Which numbers should the owner watch?",
+      "md": "On the **CRM Dashboard**:\n\n- **Won revenue** and **Weighted forecast**: booked and likely income for the coming months.\n- **Open pipeline**: quotes still out.\n- **Win rate**: separately for events and office catering, using deal types.\n- **Avg. days to win**: weddings take months; office lunches should close in days.\n- **New deals by source**: chat, phone, venue recommendations, fairs.\n- **Why deals were lost** and **Deals needing attention**.\n\nIn **Voice QA → Reports**, the pre-event briefing category's weakest rule shows what coordinators forget most often."
+    },
+    {
+      "h2": "What does a week in the catering office look like? An example",
+      "md": "An illustration, not data from a real caterer. A caterer doing 6 to 10 events a week plus 14 office clients:\n\n- **Monday 8:30**: the head chef opens **CRM → Tasks** filtered to *Production sheet*: four events this weekend, 420 covers. One shows \"Menu version 2\" after a late change.\n- **Monday 10:00**: two *Dietary and allergen list* tasks are overdue. The coordinator calls both clients; one adds a coeliac guest.\n- **Tuesday**: a corporate client's new PA asks for a board lunch on Friday. She is added as a contact under the existing company, and the deal sits next to 18 previous orders.\n- **Wednesday**: a wedding quote is closed as lost with \"Venue has an exclusive caterer\"; the lost-quote workflow makes a task to call the couple, and the owner adds that venue to her list.\n- **Thursday**: the briefing call with a venue scores 71; it failed \"Confirms parking and loading\". The coordinator calls back to ask about the loading bay.\n- **Monday after**: *Equipment collection* tasks for the weekend's hire are due; the weekly billing plans have issued 14 office invoices."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for pre-event briefing calls with the client or venue (scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms access time",
+        "Coordinator agrees when the team can arrive and who will let them in",
+        "15"
+      ],
+      [
+        "Confirms parking and loading",
+        "Coordinator asks where vans can park and unload, and any distance to carry",
+        "10"
+      ],
+      [
+        "Checks kitchen and power",
+        "Coordinator confirms what kitchen, power and water the venue offers",
+        "15"
+      ],
+      [
+        "Agrees service timings",
+        "Coordinator agrees the times for each course or service and who gives the signal",
+        "15"
+      ],
+      [
+        "Reads back final numbers and special meals",
+        "Coordinator repeats the guest count and each special meal or allergy, and the client confirms",
+        "25"
+      ],
+      [
+        "Names the on-the-day contact",
+        "Coordinator gets a name and mobile number for the person on site",
+        "10"
+      ],
+      [
+        "Agrees clear-down and collection",
+        "Coordinator agrees when the team leaves and when hired equipment is collected",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can events and weekly office lunches live in one CRM?",
+      "a": "Yes. Make them separate deal types under CRM → Settings → Deal types, each with its own fields, and give each its own stages on the deals board."
+    },
+    {
+      "q": "Can the CRM invoice our weekly office clients automatically?",
+      "a": "Under CRM → Invoices → Billing plans, a billing plan makes the invoice on schedule, for example every week on Monday or every month."
+    },
+    {
+      "q": "How do we see every booking from one corporate client?",
+      "a": "Add the client under Companies and each booker as a contact under it. The company record shows its contacts and their deals."
+    },
+    {
+      "q": "Will the kitchen see the week's events in their calendar?",
+      "a": "Tasks with a deadline sync both ways with Google Calendar, so production sheets and delivery runs show beside each person's own appointments."
+    },
+    {
+      "q": "Do website enquiries become deals?",
+      "a": "The chatbot saves each lead as a contact with the event details. A workflow can then create the deal, or the coordinator creates it from the contact."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/catering/website-chatbot/",
+    "/templates/call-script/catering-event-confirmation/",
+    "/industries/event-venues/crm/",
+    "/blog/crm-invoicing-recurring-invoices/",
+    "/blog/what-is-an-ai-crm/",
+    "/best/ai-crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/food-hygiene-businesses/cooking",
+      "title": "Food hygiene for businesses: Cooking food safely - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-tasks-board.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm-settings.json nav.dealTypes, dealTypes.kindLabel (Revenue class: how it counts in reports), typeFields.*, fieldForm.showOnCard, fieldForm needsChoice (dropdown): deal types and task types with own fields, Show on card",
+    "FE locales/en/crm.json nav.*: Dashboard, Contacts, Companies, Duplicates, Tasks, Deals, Invoices, Reports, Settings; deals board with your stages",
+    "FE locales/en/crm-settings.json leadSources.*, lostReasons.*, wonReasons.*: offered in the picker in the order set",
+    "FEAT/CLIN: two-way Google Calendar sync of tasks with a deadline",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found by email then phone or created, values written, conversation linked; FE crm-settings.json customFields.sync.*: Sync assistant variables",
+    "API apps/backoffice-api/src/modules/workflow/templates/call-summary-on-contact.template.ts",
+    "FE locales/en/inbox.json; BRIEF 0: Google and IMAP/SMTP mailboxes in the shared Inbox",
+    "API apps/backoffice-api/src/modules/workflow/templates/deal-won.template.ts: billing step, three tasks (tomorrow, 3 days, 14 days), tag company Customer, welcome email; triggerConfig entity lead field status becomes WON",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.* (Which record A deal, Which field, Only when it becomes), createTask.* (Due, Link to deal), addTags.* (On: The contact, Add tags); FE crm.json labels.dealStatus.lost",
+    "API apps/backoffice-api/src/modules/workflow/templates/new-contact-follow-up.template.ts: follow-up task due tomorrow for each new contact with a phone number, ready to turn on",
+    "FE locales/en/crm-invoices.json list.tabs.plans, plan.newTitle, schedule.weekly/onDay: Billing plans, New billing plan, every week on a weekday or every month",
+    "FE locales/en/voiceqa-departments.json category.*, callData.*: What it covers, Only on calls it applies to, call data shows on the call and workflows can act on it",
+    "screen crm-dashboard.png: Won revenue, Open pipeline, Weighted forecast, Win rate, Avg. days to win, New deals by source, Why deals were lost, Deals needing attention",
+    "API templates stickyNotes: Tests run without writing"
+  ],
+  "updated": "2026-12-10"
+}

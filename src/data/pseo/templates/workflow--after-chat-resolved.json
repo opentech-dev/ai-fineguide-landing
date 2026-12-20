@@ -1,0 +1,115 @@
+{
+  "set": "templates",
+  "slug": "workflow/after-chat-resolved",
+  "lang": "en",
+  "title": "After a Chat Is Resolved: Follow-Up Workflow Template",
+  "description": "A FineGuide workflow that sorts each resolved chat: complaints get a tag and a same-day task, open questions get a 9:00 follow-up email.",
+  "h1": "After a chat is resolved: the chat follow-up workflow template",
+  "target_phrase": "chat follow-up workflow template",
+  "answer": "After a chat is resolved is a FineGuide workflow template that reads every finished chat and sorts it into Answered, Needs follow-up or Complaint. A complaint tags the contact \"Complaint\" and creates a task due the same day with the transcript. A chat that left something open waits until 9:00 the next morning and, if still resolved, emails the visitor to ask whether they got what they needed.",
+  "takeaways": [
+    "Starts on \"On chat resolved\", once per chat even if it is reopened and resolved again.",
+    "One Classify step with four paths; Answered and Other do nothing on purpose.",
+    "Complaints are tagged on the contact and handed to a person the same day, with the full transcript.",
+    "The follow-up email waits for 9:00 on the workflow's time zone and is skipped if the chat was reopened."
+  ],
+  "sections": [
+    {
+      "h2": "What does the template look like on the canvas?",
+      "md": "It is the template shown in the screenshot of the builder: the trigger at the top, the Classify step fanning out into four lanes, and notes beside the steps you should change. The outline gives every label and text.\n\n```text\nAfter a chat is resolved                           Workflows → Templates\nNeeds: Workflows\n\nWHEN  On chat resolved   (somebody marks a conversation done)\n      Which assistant: any\n      Once per chat, however often it is reopened and resolved again\n\n1. Classify  \"How did the chat end?\"\n     Categories: Answered · Needs follow-up · Complaint\n     Anything else it should know:\n       \"Answered means the visitor got what they came for. Needs follow-up\n        means something was promised or left open. Complaint means the\n        visitor was unhappy with the product, the service or the chat itself.\"\n   ├─ Answered → nothing\n   ├─ Needs follow-up\n   │    Wait  \"Until the next 9:00\"     Until a time of day: 09:00\n   │    If / else  \"Still resolved, and we have their email?\"\n   │      Rules: conversation status is Resolved AND contact email is not empty\n   │      ├─ Yes, ask them\n   │      │    Send email  \"Ask whether their question was answered\"\n   │      │      Which:   Write a new email\n   │      │      To:      {{contact.email}}\n   │      │      Subject: Did we answer your question?\n   │      │      What it says:\n   │      │        Hi {{contact.firstName ?? there}}, you chatted with us\n   │      │        recently. Did you get what you needed? Just reply to this\n   │      │        email if not, and a person will pick it up.\n   │      └─ No → nothing\n   ├─ Complaint\n   │    Add or remove tags  \"Tag the contact\"    On: contact   Add tags: Complaint\n   │    Create task  \"Look into it today\"\n   │      Task:  Complaint from {{contact.name ?? a website visitor}}\n   │      Notes: From a chat with {{conversation.assistant.name}}.\n   │             {{conversation.transcript}}\n   │      Or a person from the run: the account owner\n   │      Due:   today\n   └─ Other → nothing\n\nNotes on the canvas (\"Before you turn it on\")\n  • The task goes to the account owner. Change it to your support lead.\n  • The follow-up waits until the next 9:00 in this workflow's time zone\n    (About, Settings).\n  • Read the follow-up email text and make it yours.\n```"
+    },
+    {
+      "h2": "How does the AI decide how a chat ended?",
+      "md": "The **Classify** step reads the chat's conversation, which is what it reads by default on a chat run, and picks one of three categories using the three definitions in its instructions. Those sentences matter more than the category names. \"Something was promised or left open\" catches the chats where an agent said *I will check with the warehouse* or the visitor said *I will think about it*. \"Unhappy with the product, the service or the chat itself\" catches a customer who was polite but disappointed, not only an angry one.\n\nThe fourth lane, **Other**, exists on every Classify step for the rare answer that fits none of the categories. Here it has no steps. So does **Answered**: a chat that went well needs nothing more, and sending those visitors an email would only add noise."
+    },
+    {
+      "h2": "What happens to a complaint?",
+      "md": "Two steps, straight away.\n\n1. **Add or remove tags**, \"Tag the contact\", adds the tag *Complaint* to the contact the chat is filed under. Anyone opening that contact later, or filtering the contact list by tag, sees the history at a glance.\n2. **Create task**, \"Look into it today\", opens *Complaint from [name]* with the assistant's name and the full transcript in the notes, due the same day.\n\nThe task goes to the account owner until you change it. In a shop that is often the owner anyway; in a larger team, pick the customer service lead under Assign to, or a person from the run such as the contact's owner."
+    },
+    {
+      "h2": "Why does the follow-up wait until 9:00?",
+      "md": "A chat resolved at 18:40 that ended with *let me check and come back to you* deserves a follow-up, but an email minutes later reads like a bot. So the **Wait** step is set to **Until a time of day**, 09:00. It pauses the run until the next time the workflow's clock shows nine: the same morning for a chat resolved before nine, otherwise the next day. The clock is the workflow's own time zone, set under Settings in the builder's More menu.\n\nWhen the wait ends, the chat is read again. The **If / else** then asks two things: is the conversation still resolved, and does the contact have an email address? If the visitor came back overnight and the chat was reopened, a person is already on it, and no email goes out. If nobody knows the visitor's address, nothing is sent rather than a step failing.\n\nThe email itself invites a reply. Because it goes through the Inbox, the visitor's answer arrives there, on a thread your team can pick up."
+    },
+    {
+      "h2": "An example: an outdoor gear shop",
+      "md": "As an illustration, think of an online shop selling tents, boots and climbing gear, with an assistant on the website and two people answering handed-over chats in Messages.\n\nOn a Thursday evening three chats are resolved. In the first, a buyer asks which sleeping bag suits minus five degrees and gets a clear answer: Answered, nothing happens. In the second, a customer asks whether a sold-out jacket will return in her size; the agent promises to check with the supplier. That chat is classed Needs follow-up, and at 9:00 on Friday she gets *Did we answer your question?* She replies that she is still waiting, and her answer lands in the Inbox on that email's thread. In the third, a customer complains that boots arrived with a broken lace hook. The contact is tagged Complaint and the customer service lead has a task due that day with the whole conversation."
+    },
+    {
+      "h2": "How do you adapt it to your business?",
+      "md": "- **A hotel.** Guests chat about late check-out, parking or a noisy room. Change the complaint task to the duty manager and set the follow-up wait to 10:00, after breakfast. Rewrite the email so it sounds like reception: *Hi [name], we hope your stay is going well. Did we sort out what you asked about?*\n- **A software company's support chat.** Add a fourth category, *Bug report*, with the instruction \"Bug report means the visitor describes something in the product not working as it should\". Under its lane, put a Create task on the engineering board with the transcript in the notes.\n- **A driving school.** Learners ask about lesson packages and test dates. A chat about a test date that ended with *we will check the instructor's calendar* is a follow-up; change the wait to two hours instead of the next morning, because learners book quickly.\n\nUse **Which assistant** on the trigger if you run several assistants and only one of them handles customers after a sale."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Use the template",
+      "text": "In Workflows → Templates press Use this template on \"After a chat is resolved\". The canvas opens with the Classify step and its four lanes.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Set the complaint owner",
+      "text": "Open \"Look into it today\" and pick your support lead under Assign to instead of the account owner."
+    },
+    {
+      "name": "Check the time zone and email",
+      "text": "Open Settings in the More menu to set the workflow's time zone. Then rewrite the subject and text in \"Ask whether their question was answered\"."
+    },
+    {
+      "name": "Test on resolved chats",
+      "text": "Open Tests and pick a resolved chat. A test does not wait for the morning; it shows the category chosen and what each step would do, and writes nothing."
+    },
+    {
+      "name": "Publish and turn it on",
+      "text": "Press Publish and set the status to Active."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a manager hear about complaints straight away?",
+      "a": "Yes. Add a Notify step after \"Look into it today\", choose the manager under Tell, and set Links to the task, so pressing the notification opens it. They get it in the app and by email unless they turned workflow emails off."
+    },
+    {
+      "q": "Will a chat resolved twice send two emails?",
+      "a": "No. The trigger starts once per chat, however often it is reopened and resolved again, so somebody tidying their queue does not set the follow-up off twice."
+    },
+    {
+      "q": "Can I change the categories?",
+      "a": "Yes. Rename them, add more, and edit the instruction sentences under Anything else it should know. Each category is its own lane, so add steps under a new one."
+    },
+    {
+      "q": "Can the follow-up go by WhatsApp instead of email?",
+      "a": "For chats that came from WhatsApp, add a Send WhatsApp template step in the follow-up lane, with an approved template, From your connected number and To the contact's phone."
+    },
+    {
+      "q": "Where do I see which chats were complaints?",
+      "a": "Filter contacts by the Complaint tag, open the tasks the workflow made, or open the workflow's Runs to see the category for each chat."
+    }
+  ],
+  "related": [
+    "/messages/",
+    "/website-ai-chatbot/",
+    "/help-desk/",
+    "/blog/human-handoff-ai-to-live-agent/",
+    "/templates/workflow/quote-request-from-chat/",
+    "/templates/workflow/support-request-task/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflow-builder-canvas.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/templates/after-chat-resolved.template.ts (origin/main, v5): name, description, sticky notes, trigger ASSISTANT_SESSION_ENDED, requiresModules workflows, classify categories and instructions, wait at 09:00, condition status RESOLVED + contact email, send_email new subject/text, add_tags Complaint on contact, create_task title/notes/owner/due today, Other lane",
+    "FE locales/en/workflows-elements.json triggers.sessionEnded.*: On chat resolved, somebody marks a conversation done; shared.assistantFilter Which assistant",
+    "FE locales/en/workflows-help.json manual.triggers.assistantSessionEnded.watch: once per chat, however often reopened and resolved again",
+    "FE locales/en/workflows-elements.json wait.mode.at Until a time of day, wait.time.help: today when still ahead, else tomorrow; FE workflows-help.json manual.steps.wait.watch: records read afresh after a wait, a test run never waits",
+    "FE locales/en/workflows-help.json sections.ai.body.reads: a chat's conversation; manual.steps.classify.watch: Other path",
+    "FE locales/en/workflows-elements.json notify.* (Tell, Links to a task, in-app and email); addTags.* (Add or remove tags, On), sendWhatsapp.* (Send WhatsApp template: From, Template, To)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/send-email.handler.ts: sent through the inbox, filed on a thread a person can read",
+    "Screen media/screens/workflow-builder-canvas.png shows this template on the canvas (marketing kit media/screens/README.md)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json templates.intro, templates.card.use / turnOn / turnOnHint: Use this template makes a draft that is off until turned on; Turn it on for ready templates",
+    "FE locales/en/workflows-help.json sections.templates.body.list: draft is the only copy, notes on the canvas say what to change, account owner stands in where a person is needed, templates listed only where the product exists",
+    "FE locales/en/workflows-builder-tools.json status.*: Draft / Active / Paused; more.settings: Settings (Description, Time zone, Steps per run)",
+    "FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.header.publish, builder.header.saveEnable",
+    "FE locales/en/workflows-tests.json editor.run.button Run test, editor.values.change Change values, editor.save.saveTest; FE locales/en/workflows-help.json sections.testing.*: a test writes nothing"
+  ],
+  "updated": "2026-12-10"
+}

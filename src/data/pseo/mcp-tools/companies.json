@@ -1,0 +1,91 @@
+{
+ "set": "mcp-tools",
+ "slug": "companies",
+ "lang": "en",
+ "category": "CRM",
+ "title": "Companies MCP tools: accounts in Fineguide CRM from AI apps",
+ "description": "The 8 MCP actions for Fineguide CRM companies: search by name or tax id, read a company with its contacts and timeline, create, update, trash and restore.",
+ "h1": "Companies (accounts) in Fineguide, from your AI app",
+ "target_phrase": "crm companies mcp tools",
+ "answer": "Eight actions cover companies, the accounts your contacts work for. An AI app can list and search them, find one by id, part of its name or exact tax id, read a company with its contacts and its timeline, create one as a legal entity or a person trading alone, change its details and billing address, and move it to the trash or back.",
+ "takeaways": [
+  "Half of the company actions only read: list, find, get and timeline.",
+  "crm_find_company matches an exact tax id, which is how an app avoids adding a company you already have under a slightly different name.",
+  "A company's own email address files mail sent from it under the company.",
+  "The billing address set on a company is what invoices billed to it print."
+ ],
+ "examples": [
+  {
+   "ask": "Do we already have Nordwind Logistics in the CRM?",
+   "does": "The app calls crm_find_company with part of the name and answers with the match, its tax id and how many contacts it has, or says there is none."
+  },
+  {
+   "ask": "Create the company Baltic Freight SRL, tax id 40512288, billing at office@balticfreight.eu",
+   "does": "crm_create_company makes it as a LEGAL company with that tax id and its own email address; the app can then link contacts to it from the contacts actions."
+  },
+  {
+   "ask": "Who do we know at Nordwind?",
+   "does": "crm_get_company returns the company with its contacts, and the app lists their names and roles."
+  },
+  {
+   "ask": "Change Nordwind's billing address to Hafenstrasse 12, 20457 Hamburg, Germany",
+   "does": "crm_update_company sets the billing address lines and the country, which the next invoice billed to Nordwind prints."
+  },
+  {
+   "ask": "Show what happened on the Baltic Freight account this quarter",
+   "does": "crm_get_company_timeline returns the record's history newest first, and the app keeps the entries from this quarter."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "What a company record holds",
+   "md": "A company in Fineguide is an account: the business (or the self-employed person) you sell to, buy from or support. It has a name, a type, its own email address, a tax identifier, a Markdown description, notes, your custom fields, tags, and the contacts, deals and invoices attached to it.\n\nThe type matters more than it looks. `LEGAL` is an ordinary company; `INDIVIDUAL` is a person trading on their own, such as a freelancer or a sole trader. Reports and invoices treat both as a client, but keeping the difference lets a sales team filter one from the other.\n\nThe company's own address (office@, billing@) is not a person's address. Mail sent from it is filed under the company rather than under one contact, which keeps shared inboxes like accounts departments in one place."
+  },
+  {
+   "h2": "Finding the right company",
+   "md": "There are two ways in. `crm_list_companies` is the broad search: words matched in the name or the tax id, a name fragment in any case, tags, and sorting by name, tax id, type, created or updated date, or the number of contacts. It pages up to 100 at a time and shows how many contacts each company has, which helps an app pick the real account among near-identical names.\n\n`crm_find_company` is the narrow lookup. It takes one of an id, part of a name, or an exact tax id, and answers one company. Asking by tax id is the dependable way to check whether a company already exists before creating it, because names drift (\"Nordwind\", \"Nordwind GmbH\", \"NordWind Logistics\") while a tax id does not."
+  },
+  {
+   "h2": "Reading a company in full",
+   "md": "`crm_get_company` returns the company's details together with its contacts, so \"who do we know there\" is one call. `crm_get_company_timeline` returns what happened on the record, newest first: edits, comments, deals, tasks. An assistant can use the two together to brief you before a call: who the people are, what was last discussed, which deal is open.\n\nFor the deals themselves, the app filters the deals list by the company's id, and for open invoices it filters invoices the same way. Companies are the hub that ties those together."
+  },
+  {
+   "h2": "Changing and removing companies",
+   "md": "`crm_create_company` needs only a name; everything else is optional. `crm_update_company` changes only what it is sent. It is also where the billing address lives: up to six lines and a country, printed on every invoice billed to the company from then on. Clearing it is done by sending it empty.\n\n`crm_delete_company` moves the company to the trash rather than erasing it, and `crm_restore_company` brings it back. When two company records turn out to be the same business, merging them belongs to the duplicates actions, which move the second company's contacts, deals and details onto the first."
+  },
+  {
+   "h2": "A worked example: from a business card to a full account",
+   "md": "Say you met the logistics manager of Baltic Freight at a trade fair and want the account set up before Monday. Typed into Claude, \"set up Baltic Freight SRL from this card\" becomes a short run of calls. First `crm_find_company` with the tax id from the card, to be sure the company is new. Then `crm_create_company` with the name, type LEGAL, the tax id and office@ address. Then, from the contacts group, `crm_create_contact` for the manager and `crm_link_contact_company` with the role \"Logistics manager\", which also makes Baltic Freight her primary company. Finally a comment on the contact records where you met. Five calls, each one a change you can see in the CRM right away, and each one done as you, with your own permissions."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI look a company up by its VAT or tax number?",
+   "a": "Yes. crm_find_company matches an exact tax id, and crm_list_companies finds tax ids among its search words too."
+  },
+  {
+   "q": "Does deleting a company delete its contacts?",
+   "a": "Deleting moves the company to the trash, and crm_restore_company brings it back. Its contacts stay contacts."
+  },
+  {
+   "q": "How do I link a person to a company?",
+   "a": "That is a contact action: crm_link_contact_company links a contact to a company, and the first company a contact gets becomes their primary one."
+  },
+  {
+   "q": "Where does an invoice get the client's address?",
+   "a": "From the company's billing address, set with crm_update_company. A company with no billing address prints none."
+  }
+ ],
+ "related": [
+  "/mcp/tools/contacts/",
+  "/mcp/tools/deals/",
+  "/mcp/tools/invoices/",
+  "/mcp/tools/duplicates/",
+  "/crm/",
+  "/integrations/claude/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_list_companies, crm_find_company, crm_get_company, crm_get_company_timeline, crm_create_company, crm_update_company, crm_delete_company, crm_restore_company"
+ ],
+ "updated": "2026-12-10"
+}

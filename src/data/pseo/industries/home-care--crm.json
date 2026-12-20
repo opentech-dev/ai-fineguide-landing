@@ -1,0 +1,156 @@
+{
+  "set": "industries",
+  "slug": "home-care/crm",
+  "title": "CRM for Home Care Agencies: Enquiry to First Visit",
+  "description": "A CRM set up for home care: care packages from enquiry to first visit, referrers as companies, funding fields, review tasks and first-week welfare calls.",
+  "h1": "CRM for home care agencies",
+  "target_phrase": "crm for home care agencies",
+  "answer": "A CRM for a home care agency follows each care package from the first enquiry to the first visit and beyond: who needs care, who is arranging it, who referred them, how it is funded and when reviews are due. In FineGuide that means a deals board with care stages, deal types per kind of package, referrers as companies, review task types and workflows that book welfare calls.",
+  "takeaways": [
+    "Each care package is a deal that moves from Enquiry to Care started; the client and the family contact are both linked to it.",
+    "Hospitals, social work teams and GP surgeries are companies, so you can see which referrers send packages you can staff.",
+    "Deal types ask for the details each package needs: funding route, hours a week, live-in or visiting.",
+    "Lost reasons such as No carers in the area show where recruitment, not sales, is the problem.",
+    "A workflow on Care started books the first-week welfare call and the first review."
+  ],
+  "sections": [
+    {
+      "h2": "What does a home care office need to keep track of?",
+      "md": "Spreadsheets break in home care because one package involves several people and several dates. The questions a registered manager asks on Monday morning:\n\n- \"How many enquiries came in last week, and how many have an assessment booked?\"\n- \"Which packages are waiting for a carer to be matched before they can start?\"\n- \"Did the ward at [hospital] send us anything new, and did we say yes?\"\n- \"Whose six-week review is due, and has the care plan been reviewed since Mr [name] came out of hospital?\"\n- \"Who is the main family contact for Mrs [name], and does her son also want updates?\"\n- \"Why did we lose the four enquiries from [town] last month?\"\n- \"Which packages are council-funded, and which families pay us directly?\"\n- \"Has anybody called the new client's daughter since the first visit?\"\n\nIn FineGuide, contacts, companies, deals and tasks each keep a timeline with files, comments with @mentions and the linked chats and calls. The client, the relative who rang, the social worker and the care package sit on records that point at each other."
+    },
+    {
+      "h2": "How should the deals board, deal types and reasons be set up?",
+      "md": "**One pipeline for care packages.** In **CRM → Deals**, create stages that match how care really starts:\n\nEnquiry → Assessment booked → Assessed → Care plan agreed → Carer matched → Care started\n\nSet Enquiry as the **Default stage for new deals**. \"Carer matched\" is a stage of its own because many packages stall there while recruitment catches up, and you want to see that column fill.\n\n**Deal types with their own fields.** In **CRM → Settings → Deal types**, add:\n\n- *Visiting care*: hours a week, visits a day, the area or round, funding route\n- *Live-in care*: start date, carer bedroom confirmed, rota of carers\n- *Respite*: from and to dates, reason (family holiday, carer break)\n- *Hospital discharge*: discharge date, ward, discharge contact, equipment needed\n\nEach type's fields are asked for only on deals of that type.\n\n**Lost reasons** (in **Lost reasons**): No carers in the area, Could not start by the date needed, Needs nursing care we do not provide, Chose another agency, Family decided to care themselves, Moved to residential care, Funding not approved. **Lead sources**: Hospital discharge team, Social worker, GP surgery, Website chat, Phone line, Existing client's family, Search.\n\n**Task types.** Under **Task types**: Assessment visit, First-week welfare call, Care plan review, Reassessment after hospital stay. Tasks with a deadline can sync both ways with Google Calendar, so assessment visits appear in the coordinator's calendar."
+    },
+    {
+      "h2": "How does funding change what the CRM should hold?",
+      "md": "Funding decides who you talk to and what paperwork follows, so make it a field on every Visiting care deal (One of a list: Paying privately, Council-funded, Insurance, Health service funded, Not yet known).\n\nIn England, the NHS homecare page says that someone who wants the council to help with homecare should start by asking for a care needs assessment, which helps the council decide whether they are eligible; if they are, the council arranges the homecare (NHS, read 10 December 2026). A council-funded package therefore often arrives from a social work team, which you record as a company. In the United States, Medicare's page on home health services says it does not pay for custodial or personal care when that is the only care needed, nor for 24-hour-a-day care at home (Medicare.gov, read 10 December 2026), so a family asking only for help with washing, dressing and meals is usually a paying-privately or insurance deal. Your coordinators confirm each case; the CRM keeps the answer where everyone can see it."
+    },
+    {
+      "h2": "Which details should arrive from the website and phone assistant?",
+      "md": "On the assistant that answers your website chat and phone line, add **Session Variables**: `person_needing_care` (Text), `relationship` (One of a list: Self, Son or daughter, Spouse or partner, Other relative, Professional), `care_needed` (Several from a list: Personal care, Meals, Medication prompts, Companionship, Night care, Live-in), `area` (Text) and `start_by` (Text). Then press **Sync assistant variables** in **CRM → Settings → Custom fields**: each becomes a contact field, and you can tick **Show on card**.\n\nWhen the assistant collects a lead, the contact is found by email, then by phone, or created; the collected values are written on it; the conversation is linked; and a follow-up task due in 24 hours is made when the conversation showed interest. The coordinator who opens it already knows that the caller is a daughter, that her father needs personal care and meals in [area], and that he leaves hospital on Friday."
+    },
+    {
+      "h2": "Which workflows should run on care packages?",
+      "md": "**Care started → first-week call and first review.** In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A deal; Which field: stage; Only when it becomes: left empty)\n- → **If / else**: Deal › Stage › Name is Care started (any other move of the package ends the run here)\n- → yes: **Create task** \"First-week welfare call\" (Type of task: First-week welfare call; Due: in 7 days; Assign to: the care coordinator; Link to deal)\n- → **Create task** \"Six-week care plan review\" (Type of task: Care plan review; Due: in 6 weeks; Link to deal)\n- → **Add a comment** on the deal: \"Care started. Welfare call and review booked.\"\n\n**Carer matched is stuck.** Start from **Workflows → Templates → Stale deals, weekday mornings → Use this template**. It finds open deals that have sat in their stage for more than 7 days with no open task, makes a follow-up task for each owner due tomorrow and tells the manager how many. For care, change 7 days to 3: a family waiting for a carer cannot wait a week.\n\n**Every new contact gets a call.** **Follow up a new contact** (Workflows → Templates → Turn it on) opens a task due tomorrow for each new contact with a phone number. Test each workflow from **Tests** first; nothing is written by a test."
+    },
+    {
+      "h2": "How should first-week welfare calls be scored?",
+      "md": "The first week decides whether a package lasts. A coordinator rings the client or the family to ask how the visits are going, and that call is easy to rush. If coordinators' phones record into Voice QA, score these calls in **Voice QA → Departments → (Care office) → Scoring → Rules** with **Weighted Scoring**: a category \"First-week welfare calls\", rule type **Outgoing**, scored **Only on calls it applies to**, with the rules in the table below.\n\nAdd an **Outcome** \"Care plan confirmed\" (Yes or No) with reasons such as Visit times need changing, Client unhappy with a carer, Needs more hours, Could not reach. A workflow on **On call evaluated** can create a Care plan review task when the reason is Needs more hours. Each contact's calls show their Voice QA score on the CRM record."
+    },
+    {
+      "h2": "Which numbers should a registered manager watch?",
+      "md": "On the **CRM Dashboard**:\n\n- **Win rate**: enquiries that reached Care started.\n- **Avg. days to win**: enquiry to first visit. Hospital discharge deals should be the fastest.\n- **New deals by source**: which hospitals, social work teams and channels send packages.\n- **Why deals were lost**: if No carers in the area leads, the answer is a recruitment drive in that area.\n- **Open pipeline** and **Deals needing attention**: packages stuck at Carer matched first.\n- **Won revenue**: if you put the weekly value of a package on the deal, the value of care started this month.\n\nIn **CRM → Tasks**, filter by First-week welfare call and Care plan review to see what is due this week."
+    },
+    {
+      "h2": "What does a month of care packages look like? An example",
+      "md": "An illustration for an agency with two coordinators and a registered manager, not measured data:\n\n- **Week 1**: 26 enquiries: 11 from the phone line, 7 from the website chat, 5 from the hospital discharge team, 3 from social workers. 15 reach Assessment booked; the assessment visits sit in the coordinators' Google Calendars.\n- **Week 2**: 9 packages reach Carer matched. Four of them, all in one rural area, stay there; the stale-deals workflow flags them on day 3.\n- **Week 3**: two of the four are lost with the reason No carers in the area. The manager opens a recruitment campaign for that area.\n- **Week 4**: 8 packages reach Care started. Each gets a First-week welfare call and a Care plan review task. Voice QA scores the welfare calls; one reveals that the client wants an earlier morning visit, and the coordinator moves it that afternoon.\n- **Month end**: Why deals were lost shows 5 lost to capacity and 2 to families who chose residential care."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for first-week welfare calls after care starts (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Asks the client's own view",
+        "Speaks to the client where possible, not only the family, and asks how the visits feel to them",
+        "20"
+      ],
+      [
+        "Checks each visit happens as planned",
+        "Asks whether carers arrive on time, stay the agreed length and do the tasks in the care plan",
+        "20"
+      ],
+      [
+        "Asks about the carers by name",
+        "Asks how they get on with each regular carer",
+        "15"
+      ],
+      [
+        "Checks for anything new",
+        "Asks about falls, changes in health, appetite or mood since care started, and passes them to the right person",
+        "20"
+      ],
+      [
+        "Agrees any change with a date",
+        "Confirms changes to times, tasks or carers and when they take effect",
+        "15"
+      ],
+      [
+        "Confirms the next contact",
+        "Says when the care plan review is and how to reach the office",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the client and the daughter who arranges care both be on one package?",
+      "a": "Yes. Each is a contact, both are linked to the deal, and the timeline shows calls and chats with either of them."
+    },
+    {
+      "q": "Does the CRM replace our rostering system?",
+      "a": "It holds the journey from enquiry to care started and the relationship after it. Rotas stay in your rostering system; if that system has an API, a workflow's HTTP request step or n8n can pass a new package to it when the deal reaches Care started."
+    },
+    {
+      "q": "Can we see which hospitals and social work teams refer to us?",
+      "a": "Add each one as a company and pick the matching lead source on the deal. New deals by source on the CRM Dashboard then shows who sends packages and how many start."
+    },
+    {
+      "q": "How do six-week reviews and reassessments get scheduled?",
+      "a": "The Care started workflow creates a Care plan review task due in six weeks, and you can add a Reassessment after hospital stay task type for clients coming home again."
+    },
+    {
+      "q": "Can we record why a family chose another agency?",
+      "a": "Yes. Close the deal as lost and pick Chose another agency, or any reason you add under Lost reasons; Why deals were lost on the Dashboard counts them."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/home-care/ai-receptionist/",
+    "/industries/home-care/call-scoring/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/templates/workflow/new-contact-follow-up/",
+    "/templates/assistant-starter/home-care-agency/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/best/ai-crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.nhs.uk/social-care-and-support/care-services-equipment-and-care-homes/homecare/",
+      "title": "Homecare - NHS",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.medicare.gov/coverage/home-health-services",
+      "title": "Home health services coverage - Medicare.gov",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm.json nav.*: Dashboard, Contacts, Companies, Tasks, Deals; FEAT: timelines, files, linked chats and calls, comments with @mentions",
+    "FE locales/en/crm-pipelines.json / crm-deals.json: deals board with your stages, Default stage for new deals (as used in wave-1 non-profits/crm)",
+    "FE locales/en/crm-settings.json nav.*: Deal types (fields asked only on deals of that type: customFields.dealTypeBadge), Task types, Lost reasons, Lead sources, Custom fields, Sync assistant variables (customFields.sync.*)",
+    "FEAT; CLIN: two-way Google Calendar sync of tasks with a deadline",
+    "FE locales/en/agents-variables.json: Session Variables types Text, One of a list, Several from a list; filled once a conversation ends",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found by email then phone or created, values written, conversation linked, follow-up task due in 24 hours when interest shown",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.* (Which record, Which field, Only when it becomes left empty), condition.* (If / else on Deal › Stage › Name), createTask.* (Type of task, Due, Assign to, Link to deal), addComment.*, http.*",
+    "API modules/workflow/templates/stale-deals-weekday-mornings.template.ts: 9:00 weekdays, more than 7 days in stage, no open task, task due tomorrow, tell manager",
+    "API modules/workflow/templates/new-contact-follow-up.template.ts: contact created with a phone number -> task due tomorrow (ready to turn on)",
+    "API templates stickyNotes: Tests write nothing",
+    "FE locales/en/voiceqa-departments.json: Weighted Scoring, Only on calls it applies to, Outcome Yes or No with reasons; triggers.callEvaluated; FEAT contact calls show Voice QA score",
+    "screen crm-dashboard.png: Won revenue, Open pipeline, Win rate, Avg. days to win, New deals by source, Why deals were lost, Deals needing attention",
+    "BRIEF 4.4: n8n managed or your own",
+    "Stage checked by name (Care started): a stage move is announced with the stage's stored id (API apps/backoffice-api/src/modules/crm/events/record-changed.ts:36-71) and Only when it becomes compares that stored value (API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:701-722), so the box is left empty and the first step is If / else Deal › Stage › Name is <stage>: API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:680-702 (the run's deal as the CRM holds it now), :135-145 (named records: id and name); API prisma/schema.prisma Deal @wf expose Stage; FE locales/en/workflows-elements.json condition.* (If / else)"
+  ],
+  "updated": "2026-12-10",
+  "lang": "en"
+}

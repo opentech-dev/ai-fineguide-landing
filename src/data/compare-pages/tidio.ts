@@ -1,6 +1,7 @@
-// Facts checked on 2026-11-25 on the vendors' own pages. (No imports; plain data matching compare.ts / types.ts shapes.)
+// Facts checked on 2026-12-17 on the vendors' own pages (first read 2026-11-25). (No imports; plain data matching compare.ts / types.ts shapes.)
 //
-// Every Tidio fact below was read on 2026-11-25 on tidio.com or help.tidio.com and is linked in `sources`.
+// Every Tidio fact below was read again on 2026-12-17 on tidio.com or help.tidio.com and is linked in `sources`; nothing
+// had changed since 2026-11-25.
 // Capabilities only: no prices, plans' prices, trials, free plans, discounts or billing terms. Plan NAMES appear
 // only to say where a feature sits, as in src/data/compare.ts.
 // Fineguide refs ('fg:…') use the ids already in FINEGUIDE_SOURCES (src/data/compare.ts).
@@ -17,11 +18,11 @@ export const competitors = [
     id: 'tidio',
     name: 'Tidio',
     url: 'https://www.tidio.com/',
-    checked: '2026-11-25',
+    checked: '2026-12-17',
     facts: {
       ai: {
         en: 'Lyro AI agent for chat and email from Starter. It answers from your support content, hands off to your team by your rules, and runs Smart Actions (order updates, lead qualification, ticket routing, now with MCP). Lyro analytics from Growth; Lyro Connect, which adds Lyro to Zendesk, Intercom, Salesforce and 20+ other platforms, on Plus and Premium.',
-        ro: 'Agentul AI Lyro, pentru chat și email, de la Starter. Răspunde din conținutul tău de suport, predă conversația echipei după regulile tale și rulează Smart Actions (stadiul comenzilor, calificarea lead-urilor, direcționarea tichetelor, acum și cu MCP). Analitica Lyro de la Growth; Lyro Connect, care aduce Lyro în Zendesk, Intercom, Salesforce și peste 20 de alte platforme, pe Plus și Premium.',
+        ro: 'Agentul AI Lyro, pentru chat și email, de la Starter. Răspunde din conținutul dumneavoastră de suport, predă conversația echipei după regulile dvs. și rulează Smart Actions (stadiul comenzilor, calificarea lead-urilor, direcționarea tichetelor, acum și cu MCP). Analitica Lyro de la Growth; Lyro Connect, care aduce Lyro în Zendesk, Intercom, Salesforce și peste 20 de alte platforme, pe Plus și Premium.',
         ru: 'ИИ-агент Lyro для чата и почты — начиная со Starter. Отвечает по вашим материалам поддержки, передаёт диалог команде по вашим правилам и выполняет Smart Actions (статусы заказов, квалификация лидов, маршрутизация тикетов, теперь и с MCP). Аналитика Lyro — с Growth; Lyro Connect, который встраивает Lyro в Zendesk, Intercom, Salesforce и ещё 20+ платформ, — на Plus и Premium.',
         src: ['plans', 'lyro'],
       },
@@ -89,25 +90,14 @@ export const copy = {
     shortAnswer:
       'Tidio is a polished live chat and help desk built for online stores: Lyro answers in 51 languages on chat, email, WhatsApp, Instagram and Messenger, Flows automate the website, and Tidio connects to Shopify, WordPress, Wix and 120+ other tools. Fineguide is an AI-first platform where AI assistants, a sales CRM, a team inbox with your own email, AI phone calls over your own phone system and Voice QA call scoring share one customer record. Choose Tidio for an e-commerce storefront; choose Fineguide when chats, calls and the sales pipeline belong together.',
     tableHeading: 'Tidio (with Lyro) vs Fineguide at a glance',
-    competitorStronger: {
-      heading: 'Where Tidio is stronger',
-      items: [
-        { text: 'Built for online stores. Lyro answers from your store data, recommends products and recovers carts, and Flows come with 40+ e-commerce templates for cart nudges and exit-intent messages.', refs: ['tidio:home'] },
-        { text: 'Integrations. Tidio lists 120+ integrations, among them Shopify, WooCommerce, WordPress, Wix, Klaviyo, Mailchimp, HubSpot, Zoho CRM and Pipedrive, plus an OpenAPI and hundreds of apps through Zapier.', refs: ['tidio:home', 'tidio:features'] },
-        { text: 'Lyro inside another help desk. Lyro Connect adds Lyro to Zendesk, Intercom, Salesforce and 20+ other platforms without a migration, on Plus and Premium.', refs: ['tidio:lyro'] },
-        { text: 'Lyro in 51 languages, on chat, email, WhatsApp, Instagram and Messenger, with Smart Actions for order updates, lead qualification and ticket routing, now with MCP.', refs: ['tidio:lyro-languages', 'tidio:plans', 'tidio:features', 'tidio:lyro'] },
-        { text: 'Apps on every device: browser, macOS, Windows, iOS and Android.', refs: ['tidio:features'] },
-        { text: 'A panel in six languages (English, German, Spanish, French, Italian and Portuguese), and data stored on servers in the EEA.', refs: ['tidio:languages', 'tidio:privacy'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
         { text: 'AI on live phone calls. Fineguide assistants answer inbound calls and make outbound ones over your own phone system (SIP), in 14 languages, and run outbound call campaigns (outreach, survey, promotion). Tidio’s Voice add-on brings phone calls into the Tidio inbox in the US, Canada, Australia and the UK, and its plans and add-ons pages do not list Lyro on calls.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'tidio:addons'] },
         { text: 'Every recorded phone call scored. Voice QA transcribes each call and scores it against each department’s own rules and weights, with quotes and a suggestion for every rule, agent scorecards and reports in 30 languages. Recordings arrive from a connected phone system, the Fineguide recording app for Android, an upload or the API.', refs: ['fg:fg-voice-qa', 'fg:fg-llms'] },
         { text: 'A sales CRM on the same record. Contacts, companies, deals on a board or a table (value, probability, expected close date), tasks with two-way Google Calendar sync, and sales reports with a weighted forecast and win rate. On paid plans, assistants write the fields you define, such as intent or budget, into CRM leads.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
-        { text: 'More channels for the same assistant. Besides the website widget, WhatsApp, Instagram and Messenger, Fineguide assistants answer on Telegram (a bot or a Telegram user account), Slack and Discord, inside JivoChat, and inside amoCRM and Kommo. Tidio’s inbox lists live chat, email, Instagram, Messenger and WhatsApp.', refs: ['fg:fg-assistants', 'fg:fg-llms', 'tidio:features'] },
-        { text: 'Email from your own mailboxes, with AI that waits. Your own mailboxes and domains connect over IMAP and SMTP; AI on email is off by default for each mailbox, waits before sending so a colleague can take over, and stops after a set number of AI replies in one thread.', refs: ['fg:fg-messages', 'fg:fg-llms'] },
+        { text: 'More channels for the same assistant. Besides the website widget, WhatsApp, Instagram and Messenger, Fineguide assistants answer on Telegram (a bot or a Telegram user account) and Slack, inside JivoChat, and inside amoCRM and Kommo. Tidio’s inbox lists live chat, email, Instagram, Messenger and WhatsApp.', refs: ['fg:fg-assistants', 'fg:fg-llms', 'tidio:features'] },
+        { text: 'Email from your own mailboxes in the same inbox. Your own mailboxes and domains connect over IMAP and SMTP, and workflows can classify, summarise or route each incoming email with AI before a colleague replies.', refs: ['fg:fg-messages', 'fg:fg-llms'] },
         'A knowledge base per customer. Through the REST API, each of your own users gets a learning context under the id you already use for them; one assistant then answers each user only from their own content plus your shared answers.',
       ],
     },
@@ -118,8 +108,7 @@ export const copy = {
         items: [
           'you run an online store on Shopify, WooCommerce, WordPress or Wix and want product recommendations and cart recovery in the chat;',
           'you rely on many ready-made integrations or on Zapier;',
-          'you want to add an AI agent to the Zendesk, Intercom or Salesforce help desk you already use;',
-          'your team wants mobile and desktop apps, or a panel in German, Spanish, French, Italian or Portuguese.',
+          'you want to add an AI agent to the Zendesk, Intercom or Salesforce help desk you already use.',
         ],
       },
       fineguide: {
@@ -128,7 +117,7 @@ export const copy = {
           'your customers call you as well as write, and you want AI on the phone too;',
           'you run a call center and want every recorded call scored;',
           'you sell through a pipeline and want chats, email and calls on the same customer record;',
-          'your customers use Telegram, Slack, Discord or JivoChat, or your team works in amoCRM or Kommo.',
+          'your customers use Telegram, Slack or JivoChat, or your team works in amoCRM or Kommo.',
         ],
       },
     },
@@ -182,71 +171,59 @@ export const copy = {
     h1: 'Fineguide vs Tidio:',
     h1Accent: 'de la chatul de pe site la apeluri AI',
     shortAnswer:
-      'Tidio este un chat live și help desk bine finisat, construit pentru magazinele online: Lyro răspunde în 51 de limbi pe chat, email, WhatsApp, Instagram și Messenger, Flows automatizează site-ul, iar Tidio se conectează la Shopify, WordPress, Wix și peste 120 de alte unelte. Fineguide este o platformă construită pe AI, în care asistenții AI, un CRM de vânzări, un inbox de echipă cu emailul tău, apelurile AI prin propria centrală și evaluarea apelurilor cu Voice QA folosesc aceeași fișă de client. Alege Tidio pentru un magazin online; alege Fineguide când chaturile, apelurile și pâlnia de vânzări trebuie să stea împreună.',
+      'Tidio este un chat live și help desk bine finisat, construit pentru magazinele online: Lyro răspunde în 51 de limbi pe chat, email, WhatsApp, Instagram și Messenger, Flows automatizează site-ul, iar Tidio se conectează la Shopify, WordPress, Wix și peste 120 de alte unelte. Fineguide este o platformă construită pe AI, în care asistenții AI, un CRM de vânzări, un inbox de echipă cu emailul dvs., apelurile AI prin propria centrală și evaluarea apelurilor cu Voice QA folosesc aceeași fișă de client. Alegeți Tidio pentru un magazin online; alegeți Fineguide când chaturile, apelurile și pâlnia de vânzări trebuie să stea împreună.',
     tableHeading: 'Tidio (cu Lyro) și Fineguide, rând cu rând',
-    competitorStronger: {
-      heading: 'Unde Tidio este mai puternic',
-      items: [
-        { text: 'Construit pentru magazine online. Lyro răspunde din datele magazinului, recomandă produse și recuperează coșurile abandonate, iar Flows vin cu peste 40 de șabloane pentru e-commerce, pentru coșuri abandonate și mesaje la ieșirea de pe pagină.', refs: ['tidio:home'] },
-        { text: 'Integrări. Tidio listează peste 120 de integrări, printre ele Shopify, WooCommerce, WordPress, Wix, Klaviyo, Mailchimp, HubSpot, Zoho CRM și Pipedrive, plus un OpenAPI și sute de aplicații prin Zapier.', refs: ['tidio:home', 'tidio:features'] },
-        { text: 'Lyro în alt help desk. Lyro Connect aduce Lyro în Zendesk, Intercom, Salesforce și peste 20 de alte platforme, fără migrare, pe Plus și Premium.', refs: ['tidio:lyro'] },
-        { text: 'Lyro în 51 de limbi, pe chat, email, WhatsApp, Instagram și Messenger, cu Smart Actions pentru stadiul comenzilor, calificarea lead-urilor și direcționarea tichetelor, acum și cu MCP.', refs: ['tidio:lyro-languages', 'tidio:plans', 'tidio:features', 'tidio:lyro'] },
-        { text: 'Aplicații pentru orice dispozitiv: browser, macOS, Windows, iOS și Android.', refs: ['tidio:features'] },
-        { text: 'Un panou în șase limbi (engleză, germană, spaniolă, franceză, italiană și portugheză) și date stocate pe servere din SEE.', refs: ['tidio:languages', 'tidio:privacy'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
-        { text: 'AI pe apeluri telefonice în direct. Asistenții Fineguide răspund la apelurile primite și sună ei înșiși prin propria ta centrală (SIP), în 14 limbi, și derulează campanii de apeluri (prospectare, sondaj, promoție). Add-on-ul Voice de la Tidio aduce apelurile în inboxul Tidio în SUA, Canada, Australia și Marea Britanie, iar paginile despre planuri și add-on-uri nu menționează Lyro la apeluri.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'tidio:addons'] },
+        { text: 'AI pe apeluri telefonice în direct. Asistenții Fineguide răspund la apelurile primite și sună ei înșiși prin propria dvs. centrală (SIP), în 14 limbi, și derulează campanii de apeluri (prospectare, sondaj, promoție). Add-on-ul Voice de la Tidio aduce apelurile în inboxul Tidio în SUA, Canada, Australia și Marea Britanie, iar paginile despre planuri și add-on-uri nu menționează Lyro la apeluri.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'tidio:addons'] },
         { text: 'Fiecare apel înregistrat, evaluat. Voice QA transcrie fiecare apel și îl notează după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă, fișe de scor pe operator și rapoarte în 30 de limbi. Înregistrările vin de la o centrală conectată, din aplicația Fineguide pentru Android, prin încărcare sau prin API.', refs: ['fg:fg-voice-qa', 'fg:fg-llms'] },
-        { text: 'Un CRM de vânzări pe aceeași fișă. Contacte, companii, oportunități pe tablă sau în tabel (valoare, probabilitate, data estimată de închidere), sarcini sincronizate în ambele sensuri cu Google Calendar și rapoarte de vânzări cu prognoză ponderată și rată de câștig. Pe planurile plătite, asistenții scriu în lead-urile din CRM câmpurile alese de tine, de exemplu intenția sau bugetul.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
-        { text: 'Mai multe canale pentru același asistent. Pe lângă widgetul de pe site, WhatsApp, Instagram și Messenger, asistenții Fineguide răspund pe Telegram (bot sau cont de utilizator Telegram), Slack și Discord, în JivoChat și direct în amoCRM și Kommo. Inboxul Tidio listează chat live, email, Instagram, Messenger și WhatsApp.', refs: ['fg:fg-assistants', 'fg:fg-llms', 'tidio:features'] },
-        { text: 'Email din propriile căsuțe, cu un AI care așteaptă. Căsuțele și domeniile tale se conectează prin IMAP și SMTP; AI-ul pe email este oprit implicit pentru fiecare căsuță, așteaptă înainte să trimită, ca un coleg să poată prelua, și se oprește după un număr stabilit de răspunsuri AI într-un fir.', refs: ['fg:fg-messages', 'fg:fg-llms'] },
-        'O bază de cunoștințe pentru fiecare client. Prin REST API, fiecare utilizator al tău primește un context de învățare sub id-ul pe care îl folosești deja pentru el; un singur asistent îi răspunde apoi fiecăruia doar din conținutul lui și din răspunsurile comune.',
+        { text: 'Un CRM de vânzări pe aceeași fișă. Contacte, companii, oportunități pe tablă sau în tabel (valoare, probabilitate, data estimată de închidere), sarcini sincronizate în ambele sensuri cu Google Calendar și rapoarte de vânzări cu prognoză ponderată și rată de câștig. Pe planurile plătite, asistenții scriu în lead-urile din CRM câmpurile alese de dumneavoastră, de exemplu intenția sau bugetul.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
+        { text: 'Mai multe canale pentru același asistent. Pe lângă widgetul de pe site, WhatsApp, Instagram și Messenger, asistenții Fineguide răspund pe Telegram (bot sau cont de utilizator Telegram) și Slack, în JivoChat și direct în amoCRM și Kommo. Inboxul Tidio listează chat live, email, Instagram, Messenger și WhatsApp.', refs: ['fg:fg-assistants', 'fg:fg-llms', 'tidio:features'] },
+        { text: 'Email din propriile căsuțe, în același inbox. Căsuțele și domeniile dumneavoastră se conectează prin IMAP și SMTP, iar workflow-urile pot clasifica, rezuma sau direcționa cu AI fiecare email primit înainte să răspundă un coleg.', refs: ['fg:fg-messages', 'fg:fg-llms'] },
+        'O bază de cunoștințe pentru fiecare client. Prin REST API, fiecare utilizator al dumneavoastră primește un context de învățare sub id-ul pe care îl folosiți deja pentru el; un singur asistent îi răspunde apoi fiecăruia doar din conținutul lui și din răspunsurile comune.',
       ],
     },
     choose: {
-      heading: 'Pe cine alegi',
+      heading: 'Pe care să-l alegeți?',
       competitor: {
-        label: 'Alege Tidio dacă…',
+        label: 'Alegeți Tidio dacă…',
         items: [
-          'ai un magazin online pe Shopify, WooCommerce, WordPress sau Wix și vrei recomandări de produse și recuperarea coșurilor direct în chat;',
-          'te bazezi pe multe integrări gata făcute sau pe Zapier;',
-          'vrei să adaugi un agent AI în help desk-ul Zendesk, Intercom sau Salesforce pe care îl folosești deja;',
-          'echipa vrea aplicații pentru mobil și desktop sau un panou în germană, spaniolă, franceză, italiană ori portugheză.',
+          'aveți un magazin online pe Shopify, WooCommerce, WordPress sau Wix și doriți recomandări de produse și recuperarea coșurilor direct în chat;',
+          'vă bazați pe multe integrări gata făcute sau pe Zapier;',
+          'doriți să adăugați un agent AI în help desk-ul Zendesk, Intercom sau Salesforce pe care îl folosiți deja.',
         ],
       },
       fineguide: {
-        label: 'Alege Fineguide dacă…',
+        label: 'Alegeți Fineguide dacă…',
         items: [
-          'clienții te și sună, nu doar îți scriu, și vrei AI și la telefon;',
-          'ai un call center și vrei ca fiecare apel înregistrat să fie evaluat;',
-          'vinzi printr-o pâlnie de vânzări și vrei chaturile, emailul și apelurile pe aceeași fișă de client;',
-          'clienții folosesc Telegram, Slack, Discord sau JivoChat ori echipa lucrează în amoCRM sau Kommo.',
+          'clienții vă și sună, nu doar vă scriu, și doriți AI și la telefon;',
+          'aveți un call center și doriți ca fiecare apel înregistrat să fie evaluat;',
+          'vindeți printr-o pâlnie de vânzări și doriți chaturile, emailul și apelurile pe aceeași fișă de client;',
+          'clienții folosesc Telegram, Slack sau JivoChat ori echipa lucrează în amoCRM sau Kommo.',
         ],
       },
     },
     switching: {
-      heading: 'Cum treci de la Tidio',
+      heading: 'Cum treceți de la Tidio',
       intro: 'Contactele vin într-un fișier tabelar, iar canalele se reconectează pe rând, așa că Tidio și Fineguide pot merge în paralel până când echipa e pregătită.',
       steps: [
-        { title: 'Începe cu planul Free', body: 'Creează un cont Fineguide (fără card), dă-i unui asistent site-ul, întrebările frecvente și documentele tale și testează-l în widgetul de chat.' },
-        { title: 'Exportă din Tidio', body: { text: 'În Contacts, selectează contactele, alege coloanele cu Customize și apasă Export; Tidio generează un fișier CSV cu contactele și proprietățile lor.', refs: ['tidio:export'] } },
-        { title: 'Importă în Fineguide', body: { text: 'Importă fișierul (CSV, TSV, XLS sau XLSX), potrivește coloanele cu câmpurile personalizate și verifică duplicatele: fiecare unire o confirmă un om.', refs: ['fg:fg-llms'] } },
-        { title: 'Conectează canalele și emailul', body: { text: 'Adaugă-ți căsuțele de email prin IMAP și SMTP, apoi WhatsApp, Telegram, Instagram sau Messenger, și distribuie conversațiile cu reguli și departamente.', refs: ['fg:fg-messages'] } },
-        { title: 'Refă Flows', body: { text: 'Recreează pașii din Flows și Smart Actions ca acțiuni ale asistentului dintr-o comandă cURL, ca workflow-uri n8n sau ca workflow-uri Fineguide pe planurile plătite.', refs: ['fg:fg-llms'] } },
+        { title: 'Începeți cu planul Free', body: 'Creați un cont Fineguide (fără card), dați-i unui asistent site-ul, întrebările frecvente și documentele dumneavoastră și testați-l în widgetul de chat.' },
+        { title: 'Exportați din Tidio', body: { text: 'În Contacts, selectați contactele, alegeți coloanele cu Customize și apăsați Export; Tidio generează un fișier CSV cu contactele și proprietățile lor.', refs: ['tidio:export'] } },
+        { title: 'Importați în Fineguide', body: { text: 'Importați fișierul (CSV, TSV, XLS sau XLSX), potriviți coloanele cu câmpurile personalizate și verificați duplicatele: fiecare unire o confirmă un om.', refs: ['fg:fg-llms'] } },
+        { title: 'Conectați canalele și emailul', body: { text: 'Adăugați-vă căsuțele de email prin IMAP și SMTP, apoi WhatsApp, Telegram, Instagram sau Messenger, și distribuiți conversațiile cu reguli și departamente.', refs: ['fg:fg-messages'] } },
+        { title: 'Refaceți Flows', body: { text: 'Recreați pașii din Flows și Smart Actions ca acțiuni ale asistentului dintr-o comandă cURL, ca workflow-uri n8n sau ca workflow-uri Fineguide pe planurile plătite.', refs: ['fg:fg-llms'] } },
       ],
     },
     faq: [
       {
         q: 'Care este o alternativă la Tidio pentru o firmă care primește și apeluri?',
-        a: 'Fineguide este una: asistenții AI răspund în chatul de pe site, pe WhatsApp, Instagram, Messenger și Telegram, dar și la apeluri în direct prin propria ta centrală, iar fiecare apel înregistrat este evaluat în Voice QA. Pentru un magazin care are nevoie doar de chat pe site cu recomandări de produse, Tidio rămâne o alegere bună.',
+        a: 'Fineguide este una: asistenții AI răspund în chatul de pe site, pe WhatsApp, Instagram, Messenger și Telegram, dar și la apeluri în direct prin propria dvs. centrală, iar fiecare apel înregistrat este evaluat în Voice QA. Pentru un magazin care are nevoie doar de chat pe site cu recomandări de produse, Tidio rămâne o alegere bună.',
         refs: ['fg:fg-voice-ai', 'fg:fg-voice-qa', 'tidio:home'],
       },
       {
         q: 'Poate Lyro de la Tidio să răspundă la telefon?',
-        a: 'Paginile Tidio pun apelurile în add-on-ul Voice, care aduce apelurile în inboxul Tidio în SUA, Canada, Australia și Marea Britanie; ele nu menționează Lyro la apeluri. Asistenții Fineguide răspund și sună în direct prin propria ta centrală (SIP), în 14 limbi, inclusiv româna.',
+        a: 'Paginile Tidio pun apelurile în add-on-ul Voice, care aduce apelurile în inboxul Tidio în SUA, Canada, Australia și Marea Britanie; ele nu menționează Lyro la apeluri. Asistenții Fineguide răspund și sună în direct prin propria dvs. centrală (SIP), în 14 limbi, inclusiv româna.',
         refs: ['tidio:plans', 'tidio:addons', 'fg:fg-voice-ai'],
       },
       {
@@ -256,13 +233,13 @@ export const copy = {
       },
       {
         q: 'Pot trece de la Tidio la Fineguide fără să pierd contactele?',
-        a: 'Da. Exportă contactele din Tidio într-un fișier CSV, apoi importă-l în CRM-ul Fineguide, care citește CSV, TSV, XLS și XLSX și cere confirmarea unui om pentru fiecare unire de duplicate.',
+        a: 'Da. Exportați contactele din Tidio într-un fișier CSV, apoi importați-l în CRM-ul Fineguide, care citește CSV, TSV, XLS și XLSX și cere confirmarea unui om pentru fiecare unire de duplicate.',
         refs: ['tidio:export', 'fg:fg-llms'],
       },
     ],
     closing: {
-      heading: 'Vezi Fineguide pe conversațiile tale',
-      body: 'Începe cu planul Free, fără card, sau programează o prezentare de 30 de minute pe operațiunile tale.',
+      heading: 'Vedeți Fineguide pe conversațiile dumneavoastră',
+      body: 'Începeți cu planul Free, fără card, sau programați o prezentare de 30 de minute pe operațiunile dumneavoastră.',
     },
     extraLinks: [
       { href: '/ro/voice-ai/', label: 'Telefonia AI pe propria centrală' },
@@ -279,25 +256,14 @@ export const copy = {
     shortAnswer:
       'Tidio — аккуратный онлайн-чат и хелпдеск для интернет-магазинов: Lyro отвечает на 51 языке в чате, почте, WhatsApp, Instagram и Messenger, Flows автоматизируют сайт, а сам Tidio подключается к Shopify, WordPress, Wix и ещё 120+ сервисам. Fineguide — платформа, изначально построенная на ИИ: ИИ-ассистенты, CRM для продаж, общий inbox с вашей почтой, ИИ-звонки через вашу телефонию и оценка звонков в Voice QA работают с одной карточкой клиента. Выбирайте Tidio для интернет-магазина; выбирайте Fineguide, когда чаты, звонки и воронка продаж должны быть вместе.',
     tableHeading: 'Tidio (с Lyro) и Fineguide: сравнение по пунктам',
-    competitorStronger: {
-      heading: 'В чём сильнее Tidio',
-      items: [
-        { text: 'Создан для интернет-магазинов. Lyro отвечает по данным магазина, рекомендует товары и возвращает брошенные корзины, а для Flows есть 40+ шаблонов для e-commerce: напоминания о корзине и сообщения при уходе со страницы.', refs: ['tidio:home'] },
-        { text: 'Интеграции. Tidio указывает 120+ интеграций, среди них Shopify, WooCommerce, WordPress, Wix, Klaviyo, Mailchimp, HubSpot, Zoho CRM и Pipedrive, а также OpenAPI и сотни приложений через Zapier.', refs: ['tidio:home', 'tidio:features'] },
-        { text: 'Lyro внутри другого хелпдеска. Lyro Connect встраивает Lyro в Zendesk, Intercom, Salesforce и ещё 20+ платформ без миграции — на Plus и Premium.', refs: ['tidio:lyro'] },
-        { text: 'Lyro на 51 языке — в чате, почте, WhatsApp, Instagram и Messenger, со Smart Actions для статусов заказов, квалификации лидов и маршрутизации тикетов, теперь и с MCP.', refs: ['tidio:lyro-languages', 'tidio:plans', 'tidio:features', 'tidio:lyro'] },
-        { text: 'Приложения для всех устройств: браузер, macOS, Windows, iOS и Android.', refs: ['tidio:features'] },
-        { text: 'Панель на шести языках (английский, немецкий, испанский, французский, итальянский и португальский) и хранение данных на серверах в ЕЭЗ.', refs: ['tidio:languages', 'tidio:privacy'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'В чём сильнее Fineguide',
       items: [
         { text: 'ИИ на живых звонках. Ассистенты Fineguide принимают входящие и совершают исходящие звонки через вашу телефонию (SIP) на 14 языках и ведут кампании обзвона (привлечение, опрос, промо). Дополнение Voice от Tidio приводит звонки в inbox Tidio в США, Канаде, Австралии и Великобритании, а на страницах тарифов и дополнений Lyro на звонках не указан.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'tidio:addons'] },
         { text: 'Оценка каждого записанного звонка. Voice QA расшифровывает каждый звонок и оценивает его по правилам и весам конкретного отдела, с цитатами и рекомендацией по каждому правилу, карточками сотрудников и отчётами на 30 языках. Записи приходят из подключённой телефонии, из приложения Fineguide для записи звонков на Android, загрузкой или через API.', refs: ['fg:fg-voice-qa', 'fg:fg-llms'] },
         { text: 'CRM для продаж в той же карточке. Контакты, компании, сделки на доске или в таблице (сумма, вероятность, ожидаемая дата закрытия), задачи с двусторонней синхронизацией с Google Calendar и отчёты по продажам с взвешенным прогнозом и конверсией в выигрыш. На платных тарифах ассистенты записывают в лиды CRM нужные вам поля, например намерение или бюджет.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
-        { text: 'Больше каналов для одного ассистента. Кроме виджета на сайте, WhatsApp, Instagram и Messenger, ассистенты Fineguide отвечают в Telegram (бот или пользовательский аккаунт Telegram), Slack и Discord, внутри JivoChat, а также внутри amoCRM и Kommo. В inbox Tidio указаны онлайн-чат, почта, Instagram, Messenger и WhatsApp.', refs: ['fg:fg-assistants', 'fg:fg-llms', 'tidio:features'] },
-        { text: 'Почта из ваших собственных ящиков и ИИ, который не спешит. Ваши ящики и домены подключаются по IMAP и SMTP; ИИ на почте по умолчанию выключен для каждого ящика, ждёт перед отправкой, чтобы коллега мог перехватить ответ, и останавливается после заданного числа ИИ-ответов в одной переписке.', refs: ['fg:fg-messages', 'fg:fg-llms'] },
+        { text: 'Больше каналов для одного ассистента. Кроме виджета на сайте, WhatsApp, Instagram и Messenger, ассистенты Fineguide отвечают в Telegram (бот или пользовательский аккаунт Telegram) и Slack, внутри JivoChat, а также внутри amoCRM и Kommo. В inbox Tidio указаны онлайн-чат, почта, Instagram, Messenger и WhatsApp.', refs: ['fg:fg-assistants', 'fg:fg-llms', 'tidio:features'] },
+        { text: 'Почта из ваших собственных ящиков в том же inbox. Ваши ящики и домены подключаются по IMAP и SMTP, а сценарии могут с помощью ИИ классифицировать, кратко пересказать или направить каждое входящее письмо до ответа коллеги.', refs: ['fg:fg-messages', 'fg:fg-llms'] },
         'База знаний для каждого клиента. Через REST API каждый ваш пользователь получает свой контекст обучения под тем id, который вы уже для него используете; один ассистент отвечает каждому только по его материалам и вашим общим ответам.',
       ],
     },
@@ -308,8 +274,7 @@ export const copy = {
         items: [
           'у вас интернет-магазин на Shopify, WooCommerce, WordPress или Wix и нужны рекомендации товаров и возврат брошенных корзин прямо в чате;',
           'вы опираетесь на множество готовых интеграций или на Zapier;',
-          'вы хотите добавить ИИ-агента в уже используемый хелпдеск Zendesk, Intercom или Salesforce;',
-          'команде нужны мобильные и десктопные приложения или панель на немецком, испанском, французском, итальянском или португальском.',
+          'вы хотите добавить ИИ-агента в уже используемый хелпдеск Zendesk, Intercom или Salesforce.',
         ],
       },
       fineguide: {
@@ -318,7 +283,7 @@ export const copy = {
           'клиенты не только пишут, но и звонят, и вам нужен ИИ и на телефоне;',
           'у вас колл-центр и нужна оценка каждого записанного звонка;',
           'вы продаёте через воронку и хотите видеть чаты, почту и звонки в одной карточке клиента;',
-          'клиенты пишут в Telegram, Slack, Discord или JivoChat, или команда работает в amoCRM или Kommo.',
+          'клиенты пишут в Telegram, Slack или JivoChat, или команда работает в amoCRM или Kommo.',
         ],
       },
     },

@@ -1,0 +1,38 @@
+---
+/**
+ * A real screenshot of the product in a frame. With `crop`, a part of it is shown zoomed (the home page's rule,
+ * src/components/HomePage.astro): the image is widened past its frame and moved so the part sits at the top left.
+ */
+import type { Shot } from '../../data/home';
+
+interface Props {
+  shot: Shot;
+  eager?: boolean;
+  /** on a dark band the frame is a faint light ring rather than a border */
+  dark?: boolean;
+  sizes?: string;
+}
+const { shot, eager = false, dark = false, sizes = '(min-width: 1024px) 50vw, 100vw' } = Astro.props as Props;
+const crop = shot.crop;
+const style = crop ? `width:${100 / crop.w}%;max-width:none;transform:translate(-${crop.x * 100}%,-${crop.y * 100}%)` : undefined;
+---
+
+<div
+  class:list={[
+    'relative overflow-hidden rounded-xl bg-white',
+    dark ? 'ring-1 ring-white/10' : 'border border-[var(--color-border)] shadow-[0_30px_80px_-30px_rgba(48,34,111,0.35)]',
+    crop && 'aspect-[16/10]',
+  ]}
+>
+  <img
+    src={`${shot.src}-1600.webp`}
+    srcset={`${shot.src}-800.webp 800w, ${shot.src}-1600.webp 1600w`}
+    sizes={crop ? '100vw' : sizes}
+    width={shot.width}
+    height={shot.height}
+    alt={shot.alt}
+    loading={eager ? 'eager' : 'lazy'}
+    style={style}
+    class:list={['block h-auto w-full', crop && 'absolute left-0 top-0 origin-top-left']}
+  />
+</div>

@@ -1,0 +1,155 @@
+{
+  "set": "industries",
+  "slug": "florists/whatsapp-assistant",
+  "lang": "en",
+  "title": "WhatsApp Assistant for Florists: Orders, Delivery, Cards",
+  "description": "A WhatsApp assistant for florists: same-day cut-offs, delivery areas, order details and card messages collected, order status checked, peak days covered.",
+  "h1": "WhatsApp assistant for florists",
+  "target_phrase": "whatsapp assistant for florists",
+  "answer": "A WhatsApp assistant for a florist answers the messages that pile up on the shop phone: can you deliver today, what is the cut-off, do you deliver to this street, what does a bouquet cost, what is in season. It collects the recipient, address, date, budget and card message, checks an order's status in your shop system, and hands complaints, funeral flowers and wedding enquiries to the florist.",
+  "takeaways": [
+    "Same-day cut-offs, delivery areas and prices are answered in seconds, on the number customers already use.",
+    "Order details and the card message are collected in one conversation, ready for the florist.",
+    "\"Where is my order?\" is answered from your shop system through an assistant action.",
+    "Funeral tributes, weddings and complaints go to a person with a clear handover message."
+  ],
+  "sections": [
+    {
+      "h2": "What do customers send a florist on WhatsApp?",
+      "md": "Flower orders are urgent, emotional and often last-minute. Customers message from work, from abroad and late at night, and most messages arrive in the same few weeks of the year:\n\n- \"Can you deliver to [street] today? It's my mum's birthday.\"\n- \"What time do I need to order by for same-day delivery?\"\n- \"Do you deliver to [town] or only in the city?\"\n- \"What can I get for around [amount]?\"\n- \"Do you have peonies at the moment?\"\n- \"Can I write a message on the card? Can it be anonymous?\"\n- \"I'm ordering from Canada for my grandmother. Can I pay online?\"\n- \"Was my order delivered? She hasn't said anything.\"\n- \"The roses arrived with brown petals.\"\n- \"I need a wreath for a funeral at [church] on Thursday at 11.\"\n- \"Do you do wedding flowers? We're getting married next August.\"\n- \"Can I set up flowers every Monday for our reception desk?\"\n\nOn the morning before Mother's Day or Valentine's Day, a small shop gets more messages than it can read while it is building bouquets. Most of them have a written answer; the rest need the florist."
+    },
+    {
+      "h2": "How do you connect the shop's WhatsApp number?",
+      "md": "In **Assistants → (your assistant) → Advanced → Connect Apps**, open the **WhatsApp** card. On a **WhatsApp Business app** number, the assistant answers while **the app keeps working on your phone**, so the florist at the bench still sees every chat and can reply from the shop phone.\n\nShare your **chats from the last six months** and your **contacts** when connecting: regular customers, corporate accounts and last year's Valentine's buyers are in from the first day. The card shows the number's **Status from Meta**, including whether your shop name is approved as the display name, the quality rating, and how many customers a day you can start a conversation with, which matters when you send messages first."
+    },
+    {
+      "h2": "How does the assistant take an order request?",
+      "md": "It collects every detail the florist needs, so nobody has to ask twice. Under **Session Variables**, add:\n\n| Variable | Type | What to look for |\n|---|---|---|\n| occasion | One of a list | Birthday, Anniversary, Sympathy, New baby, Thank you, Get well, Romance, Other |\n| delivery_date | Text | The date, and \"today\" or \"tomorrow\" as written |\n| delivery_area | Text | The street, postcode or town of the recipient |\n| budget | Text | Any amount or range the customer gives |\n| card_message | Text | The words for the card, exactly as written, and whether it is signed |\n| order_reference | Text | An order number, when the customer asks about an order |\n\nThey are filled once a conversation ends, and workflows act on them. In **Custom instructions** on **Assistant Persona**: \"Read the card message back word for word before the chat ends. Never promise a delivery time. Say the shop confirms the order and the delivery window.\"\n\n**Order status.** If your shop or e-commerce system has an API, add an assistant action under **Actions** (From a cURL command, Connect n8n, or New action) that looks up an order by its number or phone. Its **When to use it** line: \"Checks an order's status and delivery when a customer asks where their flowers are.\" The assistant then answers \"Delivered at 11:40, signed for by the reception\" instead of \"someone will check\"."
+    },
+    {
+      "h2": "Can customers cancel a flower order?",
+      "md": "Your own policy decides, and the assistant should say it plainly. In the UK, regulation 28 of the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013 lists contracts that the cancellation part of the Regulations does not apply to, including goods that are liable to deteriorate or expire rapidly and goods made to the consumer's specifications or clearly personalised (legislation.gov.uk, read 10 December 2026). Rules differ by country; check yours, and write your policy so a customer knows where they stand before they order.\n\nLoad it as an exact answer under **Learning Context → Questions and answers**: \"You can change or cancel an order free of charge until [14:00] the day before delivery. After that the flowers have been prepared for you, so we can't refund the order, but we can change the delivery address or card message until the driver leaves.\" A request to cancel within that window is a handover reason, so a person confirms it."
+    },
+    {
+      "h2": "Which messages go to the florist?",
+      "md": "Under **Human Handoff**, turn on **Hand chats to your team** and paste **Your own reasons**:\n\n> Hand over when the customer reports a problem with flowers that were delivered, wants to cancel or change an order, orders a funeral tribute or sympathy flowers for a service in the next three days, asks about wedding or event flowers, asks for a regular corporate arrangement, or is upset.\n\nUnder **Message when handing over to a person**, write what the customer receives on WhatsApp, once: \"Thank you. I've passed this to our florist, who replies here, usually within [30 minutes] during shop hours. If it's about a delivery today, please keep your phone near you.\" The chat waits in **Messages → Conversations**, where the florist replies from a laptop or tablet, and the answer arrives in the same WhatsApp thread.\n\n**Closed hours.** On **Features → Chat hours**, choose **Only during set hours** and write the **Message outside working hours**, sent on WhatsApp once each time you are closed: \"We're closed now. Our same-day cut-off is [13:00]; orders sent tonight are read from [8:00]. I can still help with prices and delivery areas.\""
+    },
+    {
+      "h2": "Which questions and answers should a florist load?",
+      "md": "Add these under **Learning Context → Questions and answers**, replacing the [brackets]. Upload your price list and delivery map under **Documents**, and add your website under **Websites** for the current range.\n\n1. **Q:** What's the cut-off for same-day delivery? **A:** Order by [13:00] Monday to Friday and [11:00] on Saturday. [No same-day delivery on Sundays.]\n2. **Q:** Where do you deliver? **A:** [Within [10] km of the shop free above [amount]; [town list] for a charge of [amount].] Send me the postcode and I'll check.\n3. **Q:** Can I choose a delivery time? **A:** We deliver in [morning (9–13) or afternoon (13–18)] windows. Exact times can't be promised.\n4. **Q:** What if nobody is home? **A:** [The driver leaves the flowers with a neighbour or in a safe place you name, or brings them back and calls you.]\n5. **Q:** Can the card be anonymous? **A:** Yes. Tell me the message and we'll leave off your name.\n6. **Q:** Do you have [flower] now? **A:** [Our flowers change weekly. This week: [list].] The florist can suggest the closest match.\n7. **Q:** Do you deliver on Mother's Day itself? **A:** [Yes, but order by [date] to be sure of a slot. Peak-day deliveries run [8:00 to 20:00].]\n8. **Q:** How do I keep the flowers fresh? **A:** Cut [2] cm off the stems at an angle, use clean water and the flower food in the bag, change the water every [2] days, and keep them away from fruit and radiators.\n\nPersona text and a fuller answer set are in the [florist assistant starter](/templates/assistant-starter/florist/)."
+    },
+    {
+      "h2": "Which workflow tells customers their flowers are on the way?",
+      "md": "A short message when the van leaves saves a dozen \"has it gone out yet?\" chats. Build it in **Workflows → Yours → New workflow**:\n\n- **On a post to this workflow**: your shop or delivery system posts to the workflow's own address when an order is loaded. Under **What the post carries**, name the fields: customer_phone (Text, Required), customer_name (Text), delivery_window (Text).\n- → **Send WhatsApp template**: **From** the assistant with WhatsApp connected; **Template** your approved \"out_for_delivery\" message (\"Hi [name], your flowers are on their way and should arrive [window]. Reply here if anything changes.\"); **To** the customer_phone from the post, with its country code.\n\nA post missing a required field is refused with the reason, so your shop system knows to fix it. Open **Tests** and run it once with a sample post: a test sends nothing. Keep the template short, and watch the quality rating on the WhatsApp card after the first peak day."
+    },
+    {
+      "h2": "How are calls about wedding and event flowers scored?",
+      "md": "Wedding and event enquiries that start on WhatsApp move to a phone or video consultation. Those calls are where a florist wins a booking worth fifty bouquets. Score them in **Voice QA → Departments → (Events) → Scoring → Rules**, Weighted, with the rules in the table in a category \"Event flower consultation\", **Only on calls it applies to**. Add an **Outcome** \"Quote requested\" (Yes or No), with reasons such as \"Over budget\", \"Date taken\", \"Using the venue's florist\", \"Still deciding\", and **Call data** \"Event date\" (Text) and \"Number of tables\" (Number)."
+    },
+    {
+      "h2": "Which numbers show WhatsApp is working for the shop?",
+      "md": "- **Conversations per day** on the assistant's **Analytics** page, and how they spike before each peak day.\n- **Intents**: delivery area, cut-off, prices, order status. A high share of order-status questions means the out-for-delivery message is worth turning on.\n- **Handed-over chats** in **Messages → Conversations**, and how long they waited on peak mornings.\n- **Quality rating** and the daily limit on the WhatsApp card.\n- **Quote requested** rate for event consultations in **Voice QA → Reports**."
+    },
+    {
+      "h2": "What does the day before Mother's Day look like? An example",
+      "md": "An illustration, not a real shop's data. A florist with two designers and one van:\n\n- **7:00 to 9:00**: 46 messages arrive. The assistant answers delivery areas and the Sunday cut-off, and collects 19 order requests with the address, budget and card message read back to the customer.\n- **9:30**: the designers work through the order requests from **Messages**, confirming each one and sending the payment link.\n- **11:10**: a customer writes that yesterday's roses have drooped. The chat is handed over at once; the owner replies within ten minutes and offers a replacement.\n- **13:05**: after the cut-off, the assistant tells late customers about the first Monday slots.\n- **14:00 to 18:00**: the out-for-delivery workflow sends 38 messages as the van loads. \"Where are my flowers?\" chats drop to three, all answered by the order-status action."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for event flower consultations (scored only on calls they apply to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Starts from the WhatsApp details",
+        "Florist mentions the date, venue or colours the customer already sent",
+        "10"
+      ],
+      [
+        "Asks about the event",
+        "Florist asks about the venue, the number of tables, the style and colours",
+        "20"
+      ],
+      [
+        "Covers every item",
+        "Florist goes through bouquets, buttonholes, ceremony and table flowers",
+        "20"
+      ],
+      [
+        "Talks about seasonal flowers",
+        "Florist explains which flowers are in season on the date and suggests alternatives",
+        "15"
+      ],
+      [
+        "Explains price and deposit",
+        "Florist explains how the quote is built and the deposit that secures the date",
+        "20"
+      ],
+      [
+        "Agrees the next step",
+        "Florist says when the quote and mood board will arrive",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the assistant take payment on WhatsApp?",
+      "a": "It collects the order details and your team confirms the order and sends your own payment link. If your shop system has an API, an assistant action can also check orders in the chat."
+    },
+    {
+      "q": "Will it promise a delivery time?",
+      "a": "No. Your instructions tell it to give the delivery windows you offer and to say the shop confirms the order."
+    },
+    {
+      "q": "Can it handle the Valentine's Day rush?",
+      "a": "It answers every message as it arrives, and hands over only the ones that need a florist, so your team works from a short list in Messages."
+    },
+    {
+      "q": "Can customers abroad order flowers for someone here?",
+      "a": "Yes. The assistant replies in the language the customer writes in and collects the recipient's address and the card message."
+    },
+    {
+      "q": "Can we message customers first, for example when flowers go out?",
+      "a": "Yes, with a WhatsApp template Meta has approved, sent by the Send WhatsApp template step in a workflow."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/blog/whatsapp-business-app-coexistence-ai/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/industries/florists/ai-receptionist/",
+    "/templates/assistant-starter/florist/",
+    "/industries/ecommerce/whatsapp-assistant/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2013/3134/regulation/28",
+      "title": "The Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013, regulation 28 - legislation.gov.uk",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-connect-apps.png",
+    "media/screens/assistant-actions.png",
+    "media/screens/workflow-builder-canvas.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp, whatsapp.sync.* (chats from last six months, contacts), whatsapp.chips.* (Name approved, quality, customers a day)",
+    "FE modules/agents/apps/types.ts: Advanced → Connect Apps WhatsApp",
+    "FE locales/en/agents-variables.json: One of a list, Text; filled once a conversation ends; workflows act on them",
+    "FE locales/en/agents.json persona.* Custom instructions",
+    "FE modules/agents/actions/ActionsPage.tsx: From a cURL command, Connect n8n, New action; BRIEF 0: actions confirmed for chat channels",
+    "FE locales/en/agents-context.json: Questions and answers, Documents, Websites",
+    "FE locales/en/agents.json handoff.* (Your own reasons, Message when handing over to a person sent once on WhatsApp, waits in Messages)",
+    "FE locales/en/agents-features.json hours.* Only during set hours, Message outside working hours sent on WhatsApp once each time you are closed",
+    "FE locales/en/workflows-elements.json triggers.webhook.* (On a post to this workflow, What the post carries, Required field refused with the reason); sendWhatsapp.* (From, Template, To with country code)",
+    "API modules/workflow/engine/context.ts:719 a test run lists what it would write and sends nothing",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*, callData.*",
+    "FEAT: replies in the visitor's language; Analytics intents; Messages → Conversations reply goes to the original channel"
+  ],
+  "updated": "2026-12-10"
+}

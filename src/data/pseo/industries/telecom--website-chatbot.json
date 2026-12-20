@@ -1,0 +1,160 @@
+{
+  "set": "industries",
+  "slug": "telecom/website-chatbot",
+  "lang": "en",
+  "title": "Telecom Website Chatbot: Outages, Porting, Bills, Roaming",
+  "description": "A website chatbot for mobile and broadband operators: outage checks, porting, roaming and bill questions answered, SIM and fraud cases handed to a person.",
+  "h1": "Website chatbot for telecom operators",
+  "target_phrase": "telecom website chatbot",
+  "answer": "A telecom website chatbot answers the questions that flood an operator site: is there an outage, how do I move my number, what does roaming cost, why is my bill higher. FineGuide's assistant answers from your pages and documents, checks outage or order status in your systems through an action when they have an API, collects sales leads, and hands SIM swaps, fraud and complaints to your team in Messages.",
+  "takeaways": [
+    "Load coverage, roaming, porting and billing pages so the chat answers from your own terms.",
+    "An assistant action can check an outage or order status in your system during the chat.",
+    "SIM swaps, fraud reports and disputes go to a person through Human Handoff's Your own reasons.",
+    "New-line and broadband enquiries become CRM leads with the address and current provider attached.",
+    "Your sales team's callbacks on chat leads are scored in Voice QA with their own rules."
+  ],
+  "sections": [
+    {
+      "h2": "What do customers type into a telecom operator's web chat?",
+      "md": "Web chat on an operator's site is busiest when something is wrong, and second busiest when a contract is about to end. The messages are short and impatient:\n\n- \"no internet since 7am, postcode [area], is it you or me?\"\n- \"How do I get my number moved over from my old network?\"\n- \"Do I pay extra to use my data in Turkey?\"\n- \"My bill went up this month and I didn't change anything.\"\n- \"When does my contract end? I want to upgrade.\"\n- \"Is fibre available at my address yet?\"\n- \"What do the flashing orange lights on the router mean?\" (often with a photo)\n- \"Can I get an eSIM for my new phone?\"\n- \"I lost my phone, block my SIM please.\"\n- \"There's a phone order on my account I didn't make.\"\n- \"Do you do business plans with 15 lines?\"\n- \"How do I set a spending cap for my son's phone?\"\n\nMost of these are answerable from information you already publish: coverage, tariffs, roaming zones, porting steps, router guides. A handful are about access to the account itself, and those belong to a person who can verify who is writing."
+    },
+    {
+      "h2": "What should the chatbot answer, and what goes to a person?",
+      "md": "**It answers** from your website and documents, loaded under **Learning Context**: tariffs and bundles, roaming zones and add-ons, porting steps, router and settings guides, eSIM steps, payment dates, spending caps, how to read a bill. Under **Features → What it answers**, choose **Only what it has learned** and write a **Reply to other questions**, such as \"I can help with our plans, coverage, roaming and your bill. For anything else, ask for a colleague.\" That keeps it from guessing about tariffs you do not offer.\n\n**It checks status in your systems** when they have an API. Add an assistant action under **Actions** (from a cURL command, through n8n, or as a new action) that takes a postcode and returns known outages, or takes an order number and returns the installation date. During the chat, the assistant calls it and answers with the real status. Keep API keys as `{{secrets.name}}` and press **Test** before saving.\n\n**It hands over** anything that touches account access or money in dispute. On **Human Handoff**, turn on **Hand chats to your team**; **The visitor asks for a person** is always on. Under **Your own reasons**, write something like:\n\n> Hand over when the visitor asks for a new SIM or eSIM on an existing number, wants to move their number to another device or network and needs it done now, reports a lost or stolen phone, mentions an order, line or charge they did not make, disputes a charge or fee, wants to cancel, or mentions a bereavement.\n\nThe visitor sees \"Connecting you to an operator…\", the assistant stops replying, and the chat waits for your team in **Messages → Conversations**, where an agent verifies the customer and takes it from there. In the United States, the FCC adopted rules in November 2023 that require wireless providers to authenticate a customer before moving their number to a new device or provider, and to notify customers immediately of SIM change and port-out requests (FCC, read 10 December 2026). Whatever your country requires, the chat is not where those checks happen."
+    },
+    {
+      "h2": "Which Features settings fit an operator's website?",
+      "md": "On **Assistants → (your assistant) → Features**:\n\n- **Suggested questions**: \"Is there an outage near me?\", \"How do I keep my number?\", \"What does roaming cost?\", \"Why is my bill higher?\". Visitors tap instead of typing.\n- **Lead collection**: turn on **Collect leads**, set **When it asks** to **When the visitor shows interest**, and require name and phone under **Fields a lead needs**. Someone asking about fibre at their address is a sales lead; someone reporting no signal is not, and is not asked for details first.\n- **Visitors can send**: tick **Images**, so customers can send a photo of router lights or an error screen.\n- **Support requests**: the **Support request button** lets a customer leave details and describe a fault; it opens in your Inbox and makes a task on your default board. **Calls and contact requests** lets visitors ask for a call; each request opens in your Inbox and is emailed to the team.\n- **Chat hours**: most operators leave the chat on **Always**, because faults happen at night.\n- **Calls from your chat**, on the **Voice** page: **Show the Call button in the chat** lets a visitor talk to the assistant by voice, useful for someone typing on a phone with no broadband.\n\nPublish it under **Publish** → **On your website**. **A link** works as a QR code, which some operators print in the router box or in shop windows."
+    },
+    {
+      "h2": "Which questions and answers should an operator load?",
+      "md": "Your pages cover most questions. Add exact answers under **Learning Context → Questions and answers** (Add a question → Question, Answer) where the wording must not vary. Replace everything in [brackets].\n\n1. **Q:** How long does it take to move my number to you? **A:** Order your new SIM and give us your [porting code / account details]. Most moves complete within [one working day] of the date you choose. Keep your old service active until then.\n2. **Q:** Is roaming included in my plan? **A:** On [plan names], you can use your allowance in [zone list] at no extra cost. Elsewhere, add the [roaming add-on] in the app before you travel.\n3. **Q:** Why is my first bill higher? **A:** Your first bill includes a part-month from your start date to [bill date] plus your first full month in advance.\n4. **Q:** What happens when my contract ends? **A:** You can stay month to month at [price note], upgrade, or leave. We send a reminder [X] days before the end date.\n5. **Q:** How do I set a spending cap? **A:** In the [app name] app, go to [path]. A cap stops out-of-bundle charges above the amount you choose.\n6. **Q:** My phone was lost or stolen. What do I do? **A:** Ask for a colleague in this chat or call [number] now so we can block the SIM. We will check it is you before ordering a replacement.\n7. **Q:** Do you have plans for businesses? **A:** Yes, from [X] lines. Leave your name and number and our business team will call you.\n8. **Q:** What do the router lights mean? **A:** Green means connected. Flashing orange means [meaning]; restart the router and wait [X] minutes. Red means [meaning].\n\nIn the United States, FCC rules require simple wireline-to-wireline and simple intermodal port requests to be completed within one business day (FCC 09-41, read 10 December 2026). Answer 1 should match the rules and your own process in your country."
+    },
+    {
+      "h2": "How do you score the sales team's callbacks on chat leads?",
+      "md": "A chat lead for fibre or a business plan ends with a phone call from your sales team. Those calls decide whether the chat was worth anything, so score them in Voice QA. Create a department for sales callbacks under **Voice QA → Departments → Add Department** with **Weighted Scoring**, and put the rules in the table below in **Scoring → Rules**. Rules about the business quote apply only to business leads, so put them in a category set to **Only on calls it applies to**.\n\nAdd an outcome \"Order placed\" (Yes or No) with reasons such as \"No coverage at address\", \"Price\", \"Still in contract elsewhere\" and \"Wants to think\". **Reports → Why calls were not Order placed** then shows whether you are losing on coverage or on the offer. For the operator's own service calls, see [telecom call scoring](/industries/telecom/call-scoring/)."
+    },
+    {
+      "h2": "Which workflow follows up a chat lead?",
+      "md": "Collect the details with **Session Variables**: intent (One of a list: New line, Broadband, Business plan, Upgrade, Fault, Billing), postcode (Text), current_provider (Text), contract_end_month (Text) and lines_needed (Number). Variables are filled once a conversation ends, and workflows can act on them.\n\nFor business enquiries, start from **Workflows → Templates → Quote request from a chat**. It runs **On collected info updated** (once per conversation), checks whether the collected intent asks for a quote, creates a task due in 2 hours, notifies whoever prepares quotes, and emails the visitor that the quote is on its way when they left an email. Before turning it on, change the condition to intent \"Business plan\" and assign the task to your business sales lead instead of the account owner.\n\nFor faults reported through the support button, the ready-to-use template **A task for each support request** opens a task of your Ticket type on your default board, titled after the customer; change the board to the one your support team watches and press **Turn it on**."
+    },
+    {
+      "h2": "Which numbers show the chat is doing its job?",
+      "md": "- **What people ask**: the intents on the assistant's **Analytics** page. A morning where outage intents spike is an incident, not a chat problem.\n- **Chats handed to a person**, and how long they waited: **Messages → Conversations**.\n- **Answers that need improving**: the needs-improvement list on **Analytics**; fix them by adding a question and answer.\n- **Satisfaction and sentiment**: **Analytics**, and the **NPS Survey** at the end of a chat if you turn it on.\n- **Leads from chat and their value**: **CRM → Dashboard**, New deals by source and Won revenue.\n- **Order placed rate on callbacks**: **Voice QA → Reports → Progress**, How calls ended."
+    },
+    {
+      "h2": "What does a day of web chats look like for an operator?",
+      "md": "An illustration, not data from a real operator. A broadband and mobile provider on a weekday:\n\n- **07:30–09:00**: 120 chats about no internet in one district. The outage action returns a known fault with a fix time; the assistant gives it and the customers leave. 6 ask for a person and wait in Messages.\n- **10:00**: a customer writes that a phone was ordered on their account. Your own reasons hands the chat over at once; an agent verifies the customer by phone and blocks the order.\n- **12:00–14:00**: lunchtime browsing. 40 chats about fibre at an address; 18 become leads with postcode and current provider. 3 business enquiries trigger the quote workflow.\n- **Afternoon**: roaming questions from people travelling at the weekend, answered from the loaded roaming page.\n- **Next morning**: the sales team's callbacks are scored; one call promised a price that does not exist, and the coaching note reaches that agent under **My calls**."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for sales callbacks on chat leads (Weighted, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Calls back the lead the same day",
+        "Agent refers to the chat and the request from today or the day before",
+        "10"
+      ],
+      [
+        "Confirms coverage or availability at the address",
+        "Agent checks the address before quoting a speed or a plan",
+        "20"
+      ],
+      [
+        "Asks about the current contract",
+        "Agent asks when the current contract ends and about any exit fee",
+        "15"
+      ],
+      [
+        "States the full cost clearly",
+        "Agent says the monthly price, any setup fee, the contract length and the price after any discount ends",
+        "25"
+      ],
+      [
+        "Explains how switching works",
+        "Agent says what the customer does about the old provider and the number",
+        "10"
+      ],
+      [
+        "Gets a clear yes or next step",
+        "Order placed, or a dated follow-up agreed",
+        "10"
+      ],
+      [
+        "Business leads: confirms number of lines and users",
+        "On business leads only, agent confirms lines, users and sites before quoting",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot tell a customer whether there is an outage at their address?",
+      "a": "Yes, when your network status system has an API. Add it as an assistant action that takes the postcode, and the assistant calls it during the chat and answers with the status it gets back."
+    },
+    {
+      "q": "Will the chatbot swap a SIM or move a number?",
+      "a": "Those requests go to a person. List them under Human Handoff's Your own reasons and the chat is passed to your team in Messages, where an agent checks who they are talking to."
+    },
+    {
+      "q": "Can customers send a photo of the router?",
+      "a": "Yes. Tick Images under Features → Visitors can send, and photos and screenshots can be added to a message."
+    },
+    {
+      "q": "Does it work for customers who speak other languages?",
+      "a": "Yes. The chat interface comes in 24 languages and the assistant replies in the visitor's language."
+    },
+    {
+      "q": "Can a customer talk instead of typing?",
+      "a": "Yes. Turn on Show the Call button in the chat on the Voice page, and visitors can speak to the assistant by voice from the chat window."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/telecom/call-scoring/",
+    "/industries/telecom/ai-receptionist/",
+    "/blog/ai-customer-service-for-telecom-operators/",
+    "/templates/workflow/quote-request-from-chat/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/templates/call-script/customer-satisfaction-survey/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/DOC-398483A1.txt",
+      "title": "FCC Adopts Rules to Protect Consumers' Cell Phone Accounts (news release, 15 November 2023)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-09-41A1.txt",
+      "title": "FCC 09-41, Local Number Portability Porting Interval and Validation Requirements, Report and Order (13 May 2009)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/assistant-actions.png",
+    "media/screens/messages-handover-website.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Learning Context Documents, Websites, Questions and answers (Add a question -> Question, Answer)",
+    "FE locales/en/agents-features.json scope.*: What it answers, Only what it has learned, Reply to other questions",
+    "FE modules/agents/actions/ActionsPage.tsx; screens assistant-actions.png, assistant-action-edit.png: From a cURL command, Connect n8n, New action, {{secrets.name}}, Test; BRIEF 0: actions confirmed for chat channels",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team; The visitor asks for a person (Always); Your own reasons; Connecting you to an operator…; chat waits in Messages",
+    "FE locales/en/agents-features.json questions.*, leads.* (Collect leads, When the visitor shows interest, Fields a lead needs), attachments.* (Images), requests.* (Support request button, Inbox, task on default board; Calls and contact requests emailed to the team), hours.* (Always), nps.*",
+    "FE locales/en/agents-voice.json chatCall.*: Show the Call button in the chat, visitors talk to the assistant by voice",
+    "FE locales/en/agents.json publish.*: On your website, A link (QR code)",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; Text, Number, One of a list; workflows act on them",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: On collected info updated, intent contains quote, task due in 2 hours, Notify, Send email if email collected; task to account owner",
+    "API modules/workflow/templates/support-request-task.template.ts: ready to turn on, Ticket-type task on default board titled after the person",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*: Weighted, Only on calls it applies to, outcome Yes or No with reasons; voiceqa-reports.json missed.*",
+    "FEAT: Analytics intents, satisfaction, sentiment, needs-improvement; chat widget in 24 languages, replies in visitor's language",
+    "FE screen crm-dashboard.png: New deals by source, Won revenue; voiceqa.json nav.myCalls"
+  ],
+  "updated": "2026-12-10"
+}

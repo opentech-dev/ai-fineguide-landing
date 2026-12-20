@@ -14,8 +14,10 @@ import websiteChatbots from './ai-chatbots-for-websites';
 import callCenter from './call-center-software';
 import respondIoAlternatives from './respond-io-alternatives';
 import kommoAlternatives from './kommo-amocrm-alternatives';
+import zendeskAlternatives from './zendesk-alternatives';
+import saasSupportAgents from './ai-customer-support-agents-for-saas';
 
-export const BEST_GUIDES: BestGuide[] = [automation, omnichannel, customerService, websiteChatbots, voiceAgents, callCenter, callQa, aiCrm, kommoAlternatives, respondIoAlternatives];
+export const BEST_GUIDES: BestGuide[] = [automation, omnichannel, customerService, websiteChatbots, voiceAgents, callCenter, callQa, aiCrm, kommoAlternatives, respondIoAlternatives, zendeskAlternatives, saasSupportAgents];
 
 export function guide(slug: string): BestGuide {
   const g = BEST_GUIDES.find((x) => x.slug === slug);
@@ -51,7 +53,7 @@ export const BEST_LABELS: Record<
     crumb: 'Software guides',
     updated: 'Updated',
     disclosure: (oldest, updated) =>
-      `Fineguide publishes this guide and is one of the tools in it, so it is listed under its own letter like every other tool, not first. Every fact about another product comes from that vendor’s own pages, read between ${oldest} and ${updated} and linked in the sources at the bottom. Prices are left out on purpose: they change often, so check each vendor’s pricing page.`,
+      `Fineguide publishes this guide and is one of the tools in it, so it is listed under its own letter like every other tool, not first. Every fact about another product comes from that vendor’s own pages, read ${oldest === updated ? `on ${updated}` : `between ${oldest} and ${updated}`} and linked in the sources at the bottom. Prices are left out on purpose: they change often, so check each vendor’s pricing page.`,
     alphabetical: 'In alphabetical order, not ranked. Each tool shows who it suits and what its own pages say it does.',
     tool: 'Tool',
     bestFor: 'Best for',
@@ -67,7 +69,7 @@ export const BEST_LABELS: Record<
     crumb: 'Ghiduri de software',
     updated: 'Actualizat',
     disclosure: (oldest, updated) =>
-      `Fineguide publică acest ghid și este unul dintre instrumentele din el, așa că apare la litera lui, ca oricare altul, nu primul. Fiecare informație despre alt produs vine de pe paginile oficiale ale furnizorului, citite între ${oldest} și ${updated}, cu link în sursele de la final. Prețurile lipsesc intenționat: se schimbă des, așa că verifică pagina de prețuri a fiecărui furnizor.`,
+      `Fineguide publică acest ghid și este unul dintre instrumentele din el, așa că apare la litera lui, ca oricare altul, nu primul. Fiecare informație despre alt produs vine de pe paginile oficiale ale furnizorului, citite ${oldest === updated ? `la ${updated}` : `între ${oldest} și ${updated}`}, cu link în sursele de la final. Prețurile lipsesc intenționat: se schimbă des, așa că verificați pagina de prețuri a fiecărui furnizor.`,
     alphabetical: 'În ordine alfabetică, fără clasament. La fiecare instrument: cui i se potrivește și ce spun paginile lui oficiale că face.',
     tool: 'Instrument',
     bestFor: 'Potrivit pentru',
@@ -83,7 +85,7 @@ export const BEST_LABELS: Record<
     crumb: 'Обзоры программ',
     updated: 'Обновлено',
     disclosure: (oldest, updated) =>
-      `Этот обзор публикует Fineguide, и Fineguide — один из инструментов в нём, поэтому он стоит на своей букве, как все остальные, а не первым. Каждый факт о другом продукте взят с официальных страниц производителя, прочитанных с ${oldest} по ${updated}, ссылки — в источниках внизу. Цен здесь нет намеренно: они часто меняются, смотрите страницу цен каждого производителя.`,
+      `Этот обзор публикует Fineguide, и Fineguide — один из инструментов в нём, поэтому он стоит на своей букве, как все остальные, а не первым. Каждый факт о другом продукте взят с официальных страниц производителя, прочитанных ${oldest === updated ? updated : `с ${oldest} по ${updated}`}, ссылки — в источниках внизу. Цен здесь нет намеренно: они часто меняются, смотрите страницу цен каждого производителя.`,
     alphabetical: 'По алфавиту, без рейтинга. У каждого инструмента — кому он подходит и что о нём говорят его собственные страницы.',
     tool: 'Инструмент',
     bestFor: 'Лучше всего для',

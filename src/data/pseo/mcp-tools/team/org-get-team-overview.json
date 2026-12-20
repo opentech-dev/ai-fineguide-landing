@@ -1,0 +1,84 @@
+{
+ "set": "mcp-tools",
+ "slug": "team/org-get-team-overview",
+ "action": "org_get_team_overview",
+ "lang": "en",
+ "category": "Team, account and phone",
+ "title": "org_get_team_overview: who is online and how busy via MCP",
+ "description": "org_get_team_overview tells an AI app who on the Fineguide team is online now, how many conversations each handles, and who is within working hours.",
+ "h1": "org_get_team_overview: the team's live status in one read",
+ "target_phrase": "team availability api",
+ "answer": "org_get_team_overview returns who in the organization is online now, how many conversations each person is handling, and whether each is within their working hours. It takes no inputs. It only reads and needs read permission in the CRM module, and it is what an AI app reads to give work to someone who can take it now.",
+ "takeaways": [
+  "No inputs: it answers for the connection's organization.",
+  "Online status, current load and working hours per person.",
+  "The basis for \"give it to whoever is free\".",
+  "Read-only."
+ ],
+ "examples": [
+  {
+   "ask": "Who in support can take a chat right now?",
+   "does": "The app reads the overview, keeps the people online and within hours, and names the one with the fewest conversations."
+  },
+  {
+   "ask": "Is anyone on outside their hours?",
+   "does": "It lists the people online but outside their working hours."
+  },
+  {
+   "ask": "Who is overloaded today?",
+   "does": "It ranks people by the conversations they are handling now."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "The live view of a support team",
+   "md": "Most team information is static: who is in which department, who may do what. This action is the live part: who is online at this moment, how many conversations each person is handling, and whether they are within their working hours. A support lead keeps an eye on exactly this through the day; through an AI app it becomes a question."
+  },
+  {
+   "h2": "No inputs",
+   "md": "The action answers for the connection's organization as a whole. To narrow to a department, the app reads the departments with org_list_departments and keeps their people."
+  },
+  {
+   "h2": "Giving work to someone who can take it",
+   "md": "Requests like \"give this to whoever is free\" need three facts: who could take it (the assignable people), who is online and within hours, and who has the least on their plate. This action supplies the last two. An app combines them, proposes a person, and assigns the task, thread or deal with the matching action once you agree. If nobody fits, it says so instead of picking someone offline."
+  },
+  {
+   "h2": "Keeping workload fair",
+   "md": "Read over a day, the overview shows uneven load: one person with many conversations while others have few. That is a prompt to look at routing rules or departments. An app can read the overview a few times and report the pattern; changing routing stays with a person in the app."
+  },
+  {
+   "h2": "Working hours",
+   "md": "Being online outside working hours is worth noticing, both for wellbeing and because customers may expect answers that will not come at night. The overview flags who is outside their hours; what to do about it is a team decision."
+  },
+  {
+   "h2": "A worked example",
+   "md": "At 16:45 a VIP customer emails with an urgent problem, and the support lead types: \"Who can take the Nordwind email right now?\" The app reads the overview: three people online, one outside working hours, the other two handling four and nine conversations. It proposes the person with four, who is in the support department, and after a yes assigns the thread to them. If both had been busy, it would have said so and suggested the lead take it, rather than pick someone who has left for the day."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI see who is online?",
+   "a": "Yes: the overview shows who is online now and how many conversations each handles."
+  },
+  {
+   "q": "Can it assign work automatically?",
+   "a": "It can propose a person and assign through the task, inbox or deal actions once you agree."
+  },
+  {
+   "q": "Does it need any input?",
+   "a": "No. It answers for the whole organization."
+  }
+ ],
+ "related": [
+  "/mcp/tools/team/",
+  "/mcp/tools/email-inbox/",
+  "/mcp/tools/tasks/crm-create-task/",
+  "/mcp/tools/conversations/",
+  "/messages/",
+  "/workspace/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts org_get_team_overview, org_list_assignable_people, org_list_departments"
+ ],
+ "updated": "2026-12-10"
+}

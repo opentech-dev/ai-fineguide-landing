@@ -1,0 +1,158 @@
+{
+  "set": "industries",
+  "slug": "car-dealerships/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Car Dealerships: Stock and Test Drives",
+  "description": "A website chatbot for car dealerships that answers stock, test-drive and trade-in questions at any hour and passes ready buyers to sales.",
+  "h1": "Website chatbot for car dealerships",
+  "target_phrase": "website chatbot for car dealerships",
+  "answer": "A website chatbot for a car dealership answers shoppers on your vehicle pages at any hour: whether a car is still in stock, its spec and history, test-drive times, what to bring, how trade-ins and published finance offers work. It asks interested shoppers for a name and phone number, saves them as a lead with the vehicle they asked about, and hands price talks and valuations to a salesperson.",
+  "takeaways": [
+    "Train it on your stock pages, offer sheets and dealership policies; it keeps the stock pages in sync.",
+    "Lead collection saves name, phone and the car of interest as a CRM contact with a follow-up task.",
+    "Price negotiation, trade-in figures and finance applications go to a person through Human Handoff.",
+    "A QR code from Publish on each windscreen lets forecourt browsers chat about that car after hours.",
+    "A workflow turns a chat about a test drive into a task for the sales desk, due within the hour."
+  ],
+  "sections": [
+    {
+      "h2": "What do car shoppers ask a dealership's web chat?",
+      "md": "Most dealership web chats start on a vehicle detail page, late in the evening, from someone comparing three cars on three sites. The questions are short and specific:\n\n- \"Is the grey 2021 Tucson with 28,000 miles still available?\"\n- \"Is this one at your main site or at the other branch?\"\n- \"Can I book a test drive for Saturday at 10?\"\n- \"What would you give me for my 2016 Golf, 90k miles, two owners?\"\n- \"Can I part-exchange a car that still has finance on it?\"\n- \"The offer page says 0% over 36 months. Does that apply to this model?\"\n- \"Has it had any accident damage? Do you have the history report?\"\n- \"How many keys does it come with, and is the cambelt done?\"\n- \"Can you hold it for me until I can get there on Monday?\"\n- \"Do you deliver to my home, and how far?\"\n- \"Is the price on the website the cash price or the finance price?\"\n\nNobody is on the sales desk at 22:30 to answer them. The assistant answers the factual part at once and gets the shopper's details for the part that needs a person."
+    },
+    {
+      "h2": "How does the chatbot know which cars you have?",
+      "md": "In **Learning Context**, the **Websites** tab crawls your used and new stock pages with their sub-pages and keeps them in sync, so a car that sells drops out of the answers after the next sync. The **Documents** tab takes your offer sheet, price list or prep checklist as PDF, Word, Excel or CSV. A daily stock export in CSV works well for dealerships whose website lags behind the yard.\n\nFor live stock status, build an **Action**: the assistant calls your stock or dealer management system's API during the chat with the stock number or registration and reads back the status. Build it \"From a cURL command\" your system's documentation gives, keep the API key under secrets as `{{secrets.dms_key}}`, and press **Test** before you switch it on. If your system has no API, a workflow in n8n can do the same lookup.\n\nOn the **Features** page, three **Suggested questions** get shoppers going: \"Book a test drive\", \"Value my car\", \"This month's offers\". Under **What it answers**, choose **Only what it has learned**, so the assistant never guesses at a spec or a price, and write the fixed reply for anything else: \"Let me get a member of the sales team to confirm that for you.\""
+    },
+    {
+      "h2": "Which chats should go to a salesperson?",
+      "md": "The assistant handles the factual layer: availability from your stock pages, spec, mileage, number of owners, opening hours, how a test drive works, what to bring, delivery areas, and the terms of offers exactly as published. Everything that commits the dealership goes to a person.\n\nOn the **Human Handoff** page, keep **The visitor asks for a person** on and write **Your own reasons** in plain words:\n\n> Hand over when the shopper asks for a lower price or a deal, wants a trade-in figure for their own car, asks whether they would be approved for finance or what rate they personally would get, wants to pay a deposit or reserve a car now, reports a problem with a car they bought from us, or asks about a car's accident history that is not on its page.\n\nThe shopper sees \"Connecting you to an operator…\", the assistant stops replying and the chat waits in **Messages**, where the sales desk picks it up with the whole conversation above it. If nobody joins, the assistant takes over again by default after 20 minutes in which nobody writes, so a shopper browsing at midnight is never left with silence.\n\nFinance answers deserve care. In the US, Regulation Z says that an advertisement stating a down payment, the number of payments or repayment period, a payment amount or a finance charge must also state the down payment, the terms of repayment and the annual percentage rate (12 CFR 1026.24, read 10 December 2026). Load each published offer with its full wording, and add a custom instruction such as \"Quote finance offers only as written in the offer sheet, with every term in it; never work out a monthly payment.\" Check the equivalent rules in your own country."
+    },
+    {
+      "h2": "How does a chat become a sales lead?",
+      "md": "On the **Features** page, turn on **Collect leads** and set **When it asks** to **When the visitor shows interest**: the assistant asks for contact details once a shopper wants a test drive, a valuation or a callback, not on their first question about mileage. Tick the **Fields a lead needs**, usually name and phone, which come from **Session Variables**.\n\nThe contact is found or created by email, then by phone, the collected values are written onto it, and the conversation is linked. When the chat showed interest, a follow-up task due in 24 hours is created as well. Useful session variables for a dealership:\n\n- `vehicle_of_interest` (Text): make, model and stock number if given\n- `trade_in` (Yes or no) and `trade_in_details` (Text): year, model, mileage\n- `purchase_timeline` (One of a list): This week, This month, Just looking\n- `intent` (One of a list): Test drive, Valuation, Finance question, Availability, Other\n\nAllow **Images** under \"Visitors can send\", so shoppers can add photos of their trade-in to the chat; the appraiser sees them before the car arrives."
+    },
+    {
+      "h2": "Where should the chat live on a dealership website?",
+      "md": "Under **Publish**, a dealership uses all three forms:\n\n1. **On your website**: a chat button on every page, including each vehicle detail page.\n2. **A link**, printed as a QR code on the windscreen card of each car on the forecourt. Someone walking the lot on a Sunday scans it and asks about that car while you are closed.\n3. **Inside a page**: embedded in your \"Value my car\" or \"Book a test drive\" page.\n\nUnder **Chat hours**, keep **Always**: evenings and weekends are when people browse cars. For shoppers who would rather talk, **Calls and contact requests** lets them ask for a call; the request opens in the Inbox and is emailed to the team. With \"Show the Call button in the chat\" on the **Voice** page, they can also speak to the assistant from the chat window."
+    },
+    {
+      "h2": "Which questions and answers should a dealership load first?",
+      "md": "Add these under **Learning Context → Questions and answers**. They are written for the web chat; the full set of everyday dealership answers is in the [car dealership assistant starter](/templates/assistant-starter/car-dealership/).\n\n1. **Q:** Can you send me more photos of this car? **A:** Every car on our site has [number] photos. For close-ups of something specific, leave your number and a salesperson will send them on [WhatsApp or email] the same day.\n2. **Q:** Is the price on the website the cash price? **A:** The advertised price is [the cash price / the price with our finance offer]. [Fees such as preparation or documentation are listed on each car's page.]\n3. **Q:** Do you price match other dealers? **A:** A salesperson can look at a comparable car you have found. Share the link here and I'll pass it on.\n4. **Q:** Can I see the car on a video call? **A:** Yes, we do video walkarounds [on weekdays, 9:00 to 17:00]. Tell me a time that suits you.\n5. **Q:** What does \"reserved\" mean on a listing? **A:** Another customer has placed a holding deposit. If the sale does not go ahead, the car comes back on sale, and we can tell you when.\n6. **Q:** Can I test drive in the evening or from my home? **A:** [Evening test drives run until 19:00 on Thursdays. / We bring cars to your home within [15 miles].]\n7. **Q:** Do the offers on the offers page apply to used cars? **A:** Each offer lists the models it covers. [Used car offers are on the used offers page.]\n8. **Q:** Which branch is this car at? **A:** The location is on each car's page. We can move it to [other branch] for a viewing, usually within [2 days]."
+    },
+    {
+      "h2": "Which Voice QA rules fit the callback to a chat lead?",
+      "md": "The chat collects the lead; the call that follows decides whether the shopper comes in. If your business development centre (BDC) or sales desk phones chat leads back, score those calls in **Voice QA → Departments → the department → Scoring → Rules**, with **Weighted Scoring** so the rules that move a shopper to the showroom carry the most points. Put these rules in a category scored **Only on calls it applies to**, with \"What it covers\" set to outgoing calls that follow up a website chat. The table below is a starting point; the full sales-call scorecard is in the [dealership sales call template](/templates/voice-qa-scorecard/car-dealership-sales-calls/)."
+    },
+    {
+      "h2": "Which workflow turns a test-drive chat into an appointment?",
+      "md": "Start from **Workflows → Templates → Quote request from a chat** and press **Use this template**. It already runs **On collected info updated** and reads the `intent` value. Change it to:\n\n**On collected info updated** → **If / else** (collected intent contains \"Test drive\") → **Create task** \"Call to confirm the test drive\" (Due in 1 hour, Assign to: the BDC lead, Type of task: Call, Link to contact) → **Notify** the sales desk → **If / else** (email collected) → **Send email** \"Thanks, a member of our sales team will call you to confirm your test drive.\"\n\nOpen **Tests**, pick last night's chat about a test drive and check the task text before you turn it on. A second copy of the same template with \"Valuation\" as the intent sends trade-in chats to the used car buyer instead."
+    },
+    {
+      "h2": "Which numbers show whether the chat sells cars?",
+      "md": "- **Chats and intents**: the assistant's **Analytics** page shows sessions analysed, satisfaction, sentiment and the intents shoppers came with. A rising share of \"Finance question\" intents is a sign your offers page needs work.\n- **Leads from chat**: **CRM → Dashboard → New deals by source**, with \"Website chat\" set up as a lead source.\n- **Win rate and days to win** for chat leads against phone and walk-in leads, on the same dashboard.\n- **Callback quality**: the average Voice QA score of the follow-up calls, and the weakest rule in **Reports → Rules**.\n- **Unanswered handovers**: chats waiting in **Messages → Conversations** after opening time."
+    },
+    {
+      "h2": "What does a Saturday look like with the chatbot on?",
+      "md": "An illustration for a mid-size used car dealership, not data from a real one.\n\n- **Friday 21:00 to Saturday 08:30**: 46 chats. 31 are availability, spec and opening-hours questions answered in full. 9 shoppers ask for a test drive and leave a phone number; 4 send trade-in photos; 2 ask for a better price and are handed over.\n- **08:30**: the sales desk opens 9 tasks \"Call to confirm the test drive\", each with the car, the stock number and the time the shopper suggested.\n- **09:15**: two handed-over price chats are answered from **Messages**; one shopper books a visit.\n- **Monday**: the manager checks **New deals by source** and sees how many of Saturday's test drives began in a chat."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for follow-up calls on website chat leads (weighted)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the chat",
+        "Names the car and the question the shopper asked in the chat",
+        "15"
+      ],
+      [
+        "Confirms the car is available",
+        "Checks and says the car is still for sale before inviting the shopper in",
+        "15"
+      ],
+      [
+        "Sets a dated appointment",
+        "Agrees a day and time for a test drive or viewing, not \"pop in any time\"",
+        "25"
+      ],
+      [
+        "Captures the trade-in",
+        "Asks whether there is a car to part-exchange and notes year, model and mileage",
+        "15"
+      ],
+      [
+        "Quotes finance only as published",
+        "Any finance figure matches a published offer, with its terms; no personal rate promised",
+        "20"
+      ],
+      [
+        "Confirms how to reach the shopper",
+        "Repeats the number or email and when the confirmation will arrive",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will the chatbot tell people a car is available when it has already sold?",
+      "a": "It answers from the stock pages it has learned, which it keeps in sync, so sold cars drop out after the next sync. For live status, connect your stock system through an Action and the assistant checks the stock number during the chat."
+    },
+    {
+      "q": "Can it value a trade-in?",
+      "a": "It collects what an appraiser needs: year, model, mileage, owners, and photos the shopper sends in the chat. The figure itself comes from your used car buyer, who gets the chat with everything attached."
+    },
+    {
+      "q": "What happens when a shopper wants to haggle?",
+      "a": "Add price negotiation to Your own reasons on the Human Handoff page. The chat goes to the sales desk in Messages, and the shopper sees that a person is joining."
+    },
+    {
+      "q": "Can shoppers chat in other languages?",
+      "a": "Yes. The chat interface comes in 24 languages and the assistant replies in the language the shopper writes in, so it can serve the community around your dealership as well."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/templates/assistant-starter/car-dealership/",
+    "/templates/voice-qa-scorecard/car-dealership-sales-calls/",
+    "/industries/car-dealerships/crm/",
+    "/templates/workflow/quote-request-from-chat/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/blog/add-ai-chatbot-to-your-website/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/24/",
+      "title": "§ 1026.24 Advertising (Regulation Z) - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-websites.png",
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json tabs.*, faq.*: Learning Context tabs Documents, Websites, Questions and answers; FEAT 'Knowledge': websites crawled with sub-pages and kept in sync; document types PDF, Word, Excel, CSV",
+    "FE modules/agents/actions/ActionsPage.tsx: Actions call your systems during a chat; From a cURL command, Connect n8n, New action; {{secrets.name}}; Test button",
+    "FE locales/en/agents-features.json questions.*, scope.*: Suggested questions; What it answers: Only what it has learned + fixed reply",
+    "FE locales/en/agents.json handoff.*: The visitor asks for a person; Your own reasons; Connecting you to an operator…; waits in Messages; assistant answers again after 20 minutes in which nobody writes",
+    "FE locales/en/agents-features.json leads.*: Collect leads; When it asks: When the visitor shows interest; Fields a lead needs come from Session Variables",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked, follow-up task due in 24 hours when interest",
+    "FE locales/en/agents-variables.json: Session Variables types Text, Yes or no, One of a list; lowercase_with_underscores",
+    "FE locales/en/agents-features.json attachments.*: visitors can send Images, Files",
+    "FE locales/en/agents.json publish.*: On your website, A link (QR code), Inside a page",
+    "FE locales/en/agents-features.json hours.*: Chat hours Always / Only during set hours; requests.contactLabel Calls and contact requests (Inbox + email to team)",
+    "FE locales/en/agents-voice.json chatCall.*: Show the Call button in the chat",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: On collected info updated, intent contains, Create task, Notify, Send email if email collected; Tests",
+    "FE locales/en/workflows-elements.json: Create task (Due, Assign to, Type of task, Link to contact), Notify, If / else, Send email",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*: Weighted scoring, category Only on calls it applies to, What it covers",
+    "FEAT 'Team, handoff, analytics'; screen assistant-analytics.png: Analytics sessions analysed, satisfaction, sentiment, intents",
+    "screen crm-dashboard.png: New deals by source, Win rate, Avg. days to win; FE crm-settings.json leadSources.*",
+    "FEAT: chat interface in 24 languages, replies in the visitor's language"
+  ],
+  "updated": "2026-12-10"
+}

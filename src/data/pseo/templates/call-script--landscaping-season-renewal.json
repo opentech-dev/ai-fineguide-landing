@@ -1,0 +1,115 @@
+{
+  "set": "templates",
+  "slug": "call-script/landscaping-season-renewal",
+  "lang": "en",
+  "title": "Landscaping Season Renewal Call Script (AI Campaign)",
+  "description": "A promotion call script to renew lawn and garden maintenance plans before spring: offer, pitch, change questions, retries and consent rules to check.",
+  "h1": "Landscaping season renewal call script",
+  "target_phrase": "landscaping renewal call script",
+  "answer": "This call script renews last season's lawn and garden maintenance customers before spring with an AI promotion campaign. The Offer is next season's plan at a stated price; the Pitch script asks what should change, routes unhappy customers to the owner, and ends the call at once for anyone who asks not to be called. Each call lands as accepted, declined or callback in the conversion report.",
+  "takeaways": [
+    "Run it after the billing plans end and before routes for the new season are drawn up.",
+    "Call only customers who signed an agreement to automated calls; an existing customer relationship alone is not enough in the US.",
+    "The script asks about changes to visits and add-on services, so renewals arrive with next season's details.",
+    "Unhappy customers become callbacks for the owner, never a discount offered by the assistant."
+  ],
+  "sections": [
+    {
+      "h2": "The renewal script",
+      "md": "Copy each block into the campaign wizard (**Telephony → Call Campaigns → New campaign**) as the steps below show. Replace everything in [brackets]. `{{plan_name}}` and `{{route_day}}` are contact custom fields; `{{firstName}}` comes from the contact itself.\n\n```text\nCAMPAIGN DETAILS\nName:           Maintenance renewals – [season year]\nCampaign type:  Promotion (each call ends as accepted / declined / callback,\n                shown in a conversion report)\nDescription:    Last season's maintenance customers who signed our automated-call\n                agreement. No open complaints. Billing plan ended in [month].\n\nAI AGENT\nAssistant:      [your voice-enabled assistant]\nFirst message:  Hi {{firstName}}, this is an automated assistant calling from\n                [Company name] about renewing your lawn and garden care for\n                [season year]. Do you have a minute?\n\nOffer:\nRenew the {{plan_name}} for [season year] at [price per month], same route day,\nwith the spring clean-up included when renewed before [date]. Accepting means\nthe customer says yes to renewing; the office confirms the start date.\n\nPitch script:\nYou are calling for [Company name], a landscaping and lawn care company, on an\nautomated line. The customer had the {{plan_name}} with us last season, with\nvisits on {{route_day}}.\n1. If they agreed to talk, thank them for last season in one sentence.\n2. Offer: the same plan for [season year] at [price per month], visits from\n   [first month] to [last month], and the spring clean-up included if they\n   renew before [date].\n3. Ask whether anything should change: visit frequency, extra services\n   ([aeration, irrigation start-up and shut-down, leaf clear-up, hedge\n   trimming]), or gate and access details.\n4. If they say yes, repeat the plan, the price and any added services, and\n   say the office will confirm the start date by [email / message] within\n   [two] working days. That is an accepted call.\n5. If they were unhappy last season, say you are sorry to hear it, ask what\n   went wrong in their own words, and offer a call from [owner's name]. Do not\n   argue or offer a discount. That is a callback.\n6. If they are moving or no longer need the service, thank them and end.\n7. If they have a question you cannot answer from these facts, say a person\n   will call them back. That is a callback.\n8. If they ask not to be called again, confirm it and end the call at once.\nFacts you may use: [what the plan includes], [payment terms], [what happens\non rain days], [how to skip a visit]. Never invent prices or dates.\n\nSEGMENTS\nTelephony → Segments → \"Renewals [year]\", built from a tag filter:\ninclude contacts tagged \"Renewal call [year]\" (put it only on last season's\nmaintenance customers who signed the automated-call agreement); exclude\ncontacts tagged \"Open complaint\" or \"Do not call\".\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            no answer, retry after 240 min; busy, retry after 30 min\nDo not retry on:     person declined the call; conversation finished;\n                     person asked not to be contacted again\n\nOUTBOUND CHANNEL\nChannel:                 [your Twilio or SIP channel]\nMaximum parallel calls:  [3]\n\nSCHEDULE (campaign page)\nStart [date], last day [date]; Mon–Fri 10:00–12:00 and 16:30–19:30,\nSat 10:00–13:00; one time zone: [your local zone]. Place test calls first.\n```"
+    },
+    {
+      "h2": "When is a renewal campaign worth running?",
+      "md": "Maintenance work is won or lost in late winter. A customer who has not heard from you by the time the grass starts growing books whoever knocks first, and every renewal you confirm early is a route stop you can plan around. The campaign suits firms with a few dozen to a few hundred maintenance customers whose plans end in autumn and restart in spring.\n\nIt works best as the second touch, not the first. Send the new season's prices by email or post first, then let the assistant call the customers who have not answered. Leave out anyone with an open complaint or an unpaid invoice: those conversations need a person. The question in step 3 earns its place: customers who add aeration or an irrigation start-up on the renewal call give you next season's task list in February instead of in a rush in April.\n\nThe promotion type fits because a renewal is a yes-or-no decision on a stated offer. The **Offer** field tells the post-call analysis what accepting means, so the report counts renewals rather than pleasant conversations."
+    },
+    {
+      "h2": "Which calling rules apply to last year's customers?",
+      "md": "Check the rules for your own country before you launch; this is not legal advice. Two US points matter for a renewal list:\n\n- **An existing relationship is not consent to automated calls.** The FTC's guide to the Telemarketing Sales Rule says an established business relationship, which lasts 18 months from the customer's last payment, transaction or shipment, is an exception to the National Do Not Call Registry. The same guide says the relationship does not permit prerecorded message calls: those may be placed only to people who have given the seller a signed, written agreement to receive them. It also bars calls to a person's home outside 8 a.m. to 9 p.m. local time without prior consent (FTC, read 10 December 2026).\n- **An AI voice counts as an artificial voice.** The FCC's February 2024 declaratory ruling says the TCPA's restrictions on artificial or prerecorded voice encompass current AI technologies that generate human voices, which require the prior express consent of the called party absent an emergency purpose or exemption (FCC, read 10 December 2026).\n\nThat is why the segment's tag goes only on customers who signed the automated-call agreement, the first message says it is an automated assistant and why it is calling, the schedule stays inside daytime hours, and step 8 ends the call the moment someone asks not to be called again. Retry logic never redials anyone who declined or asked to stop."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Commercial grounds contracts**: change the Offer to the contract for the coming year and step 4's confirmation to \"we'll send the contract for signature\". Property managers often want the renewal in writing; treat their \"send it over\" as a callback.\n- **Snow clearing**: run a second campaign in early autumn with the winter contract as the Offer and the first snowfall plan as the facts.\n- **Price rise**: state the new price in the Offer and the reason in one short fact (fuel, labour). The assistant gives the price and the reason, never a lower one.\n- **Missing fields**: when a contact has no `plan_name` or `route_day`, the call still goes out; the placeholder is left blank and the assistant is told it does not have that detail. Fill the fields before launch so every customer hears their own plan.\n- **Several languages**: set **Call languages** on the AI agent step for this campaign only; the assistant's own languages stay as they are.\n- **Calling hours**: set the hours and the time zone on the campaign page. Every contact is called on that one clock, so split a list that spans time zones into two campaigns."
+    },
+    {
+      "h2": "What happens after each call?",
+      "md": "The campaign report shows the **Outcome breakdown** (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) and, for a promotion, how many answered calls were accepted, declined or a callback. Export it each evening while the campaign runs.\n\n- **Accepted**: in the CRM, move the customer's *Season renewals* deal to *Renewed*, create the new billing plan from the start month to the end month, and re-apply the route tag. Confirm the start date within the time the script promised.\n- **Callback**: the owner or office calls; unhappy customers first. Note what went wrong last season on the contact so the crew lead sees it.\n- **Declined**: mark the deal lost with the reason the customer gave (moving, doing it themselves, price, another company).\n\nCompare the accepted count with the billing plans actually created a week later. A gap means confirmations are too slow, not that the script is weak."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Build the segment",
+      "text": "Tag last season's maintenance customers who signed the automated-call agreement with Renewal call [year]. In Telephony → Segments, build a tag-filter segment that includes that tag and excludes Open complaint and Do not call, and fill each contact's plan_name and route_day fields."
+    },
+    {
+      "name": "Create the promotion campaign",
+      "text": "Telephony → Call Campaigns → New campaign. Enter the name and description and choose the promotion type."
+    },
+    {
+      "name": "Set up the AI agent step",
+      "text": "Pick the voice-enabled assistant, paste the First message, the Offer and the Pitch script, and set Call languages if this campaign calls in another language."
+    },
+    {
+      "name": "Add contacts, retries and channel",
+      "text": "Add the Renewals segment, set Max retry attempts to 2 with the retry delays and the three Do not retry on reasons, then choose your Twilio or SIP channel and Maximum parallel calls.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "On the campaign page set the start, last day, calling hours per weekday and time zone, place test calls to your own phone, then launch and read the report each evening.",
+      "screen": "media/screens/campaign-outcome-chart.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the assistant take a renewal with changes, such as adding aeration?",
+      "a": "Yes. Step 3 asks about changes and step 4 repeats them back. The call counts as accepted, and the office confirms the start date and adds the services to the new plan."
+    },
+    {
+      "q": "Can it offer a discount to keep a customer?",
+      "a": "No. It only states the Offer you wrote. A customer who pushes back on price or was unhappy becomes a callback for a person."
+    },
+    {
+      "q": "Our customers have paid us for years. Do we still need their agreement to automated calls?",
+      "a": "In the US, the FTC's guide says an established business relationship does not allow prerecorded message calls; a signed, written agreement is needed. Check the rules in your own country before calling."
+    },
+    {
+      "q": "What if a customer asks to never be called again?",
+      "a": "The script tells the assistant to confirm and end the call. Asked not to be contacted again is one of the Do not retry on reasons, so that number is not redialled in this campaign."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/industries/landscaping/crm/",
+    "/industries/landscaping/whatsapp-assistant/",
+    "/templates/call-script/seasonal-offer-promotion/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/voice-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule",
+      "title": "Complying with the Telemarketing Sales Rule - Federal Trade Commission",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.txt",
+      "title": "FCC 24-17 Declaratory Ruling: AI-generated voices under the TCPA",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-outcome-chart.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.promotion: each call's outcome accepted / declined / callback becomes a conversion report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.firstMessage.*, step2.offer.* (Offer used to classify accepted / declined / callback), step2.script.label Pitch script, step2.languages.* Call languages override",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS firstName etc.; custom-field codes; unknownFieldsNote (c23ff988b): contact missing a field is still called, placeholder blank, assistant told",
+    "FE locales/en/telephony-campaigns-wizard.json step3.* segments; step5.*: Max retry attempts, Retry on no answer / busy with delay in minutes, Do not retry on declined / completed / asked not to be contacted again; step6.*: Channel, Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json checklist.*: start, last day, calling hours per weekday, one time zone, test calls, Launch; report outcome breakdown, Export",
+    "FE locales/en/telephony-segments.json: Telephony -> Segments",
+    "FE apps/ai-workspace/src/locales/en/crm-invoices.json: New billing plan, Starts on, Ends On a date",
+    "BRIEF 0: Twilio or your own SIP trunk"
+  ],
+  "updated": "2026-12-10"
+}

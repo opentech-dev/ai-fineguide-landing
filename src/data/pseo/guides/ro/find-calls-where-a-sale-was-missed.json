@@ -1,0 +1,123 @@
+{
+  "set": "guides",
+  "slug": "find-calls-where-a-sale-was-missed",
+  "lang": "ro",
+  "title": "Analiza apelurilor de vânzări pierdute | Fineguide",
+  "description": "Găsiți apelurile în care s-a pierdut o vânzare: un Rezultat în Voice QA, motivele refuzului și lista apelurilor cu scorul cel mai mic.",
+  "h1": "Apelurile în care s-a pierdut o vânzare: cum le găsiți și le recuperați cu Voice QA",
+  "target_phrase": "analiza apelurilor de vânzări",
+  "answer": "În Voice QA deschideți departamentul, apoi Evaluare → Rezultat și activați „Înregistrați un rezultat pentru fiecare apel”. Dați-i un nume („Programat”), completați „Ce să se întrebe despre fiecare apel”, alegeți Da sau nu, bifați Da la „Contează ca succes” și, la „Când nu este un succes”, adăugați motive precum Prețul sau Încă se gândește. Rapoartele arată apoi motivele și apelurile ratate, cu scorul cel mai mic primele.",
+  "takeaways": [
+    "Rezultatul este ce citește AI-ul din fiecare apel: programare făcută, comandă plasată, avans achitat, problemă rezolvată.",
+    "Rata rezultatului se calculează doar din apelurile în care s-a găsit un răspuns; apelurile neclare nu intră nici la succes, nici la eșec.",
+    "Motivele transformă un simplu „nu a cumpărat” într-o sarcină concretă: prețul, data, încă se gândește, compară cu alții.",
+    "Fiecare apel ratat arată scorul, rezumatul AI, motivul și cele trei reguli la care a stat cel mai slab."
+  ],
+  "sections": [
+    {
+      "h2": "De ce nu ajunge să știți doar rata de conversie?",
+      "md": "Rata de conversie vă spune câte apeluri s-au încheiat cu o vânzare. Nu vă spune de ce celelalte nu s-au încheiat așa. Răspunsul stă în conversații: clientul care a întrebat de sâmbătă și căruia nimeni nu i-a propus duminica, cel care a auzit prețul înainte să afle ce include, cel care a spus „mă mai gândesc” și pe care nu l-a întrebat nimeni când poate fi sunat din nou.\n\nO parte din aceste apeluri puteau fi câștigate. Singurul mod de a le găsi este să știți, pentru fiecare apel, dacă s-a încheiat cu o vânzare și, dacă nu, de ce. Voice QA din Fineguide citește exact acest lucru din fiecare apel: dumneavoastră definiți rezultatul o singură dată pentru departament, iar AI-ul îl stabilește la fiecare apel și alege un motiv atunci când răspunsul este „nu”."
+    },
+    {
+      "h2": "Cum configurați rezultatul în departament?",
+      "md": "Deschideți **Voice QA → Departamente → [departamentul dumneavoastră] → Evaluare → Rezultat**. Setarea este opțională: „Fără un rezultat configurat, apelurile sunt în continuare evaluate, iar rezultatul nu apare pe niciun ecran.”\n\n1. Activați **„Înregistrați un rezultat pentru fiecare apel”**.\n2. La **Nume** scrieți ceva scurt (aplicația explică: „Scurt: un antet de coloană și un filtru”), de exemplu **Programat** sau **Vândut**.\n3. La **„Ce să se întrebe despre fiecare apel”** formulați întrebarea la care răspunde AI-ul din ce s-a spus în conversație, de exemplu: „Clientul s-a programat sau a lăsat un avans în acest apel?”\n4. Alegeți forma răspunsului: **Da sau nu**, ori **Una dintre câteva opțiuni** (de exemplu programat / provizoriu / neprogramat).\n5. La **„Contează ca succes”** bifați răspunsurile care înseamnă o vânzare. Rata rezultatului se calculează din apelurile în care s-a găsit un răspuns; un apel în care AI-ul nu a putut stabili nimic nu se numără nicăieri.\n6. La **„Când nu este un succes”** activați **„Întrebați de ce”** și adăugați motivele. AI-ul alege unul dintre ele din ce s-a spus sau niciunul, dacă apelul nu arată motivul.\n\nPăstrați motivele puține și clar diferite: Prețul, Data sau disponibilitatea, Încă se gândește, Compară cu alte oferte, Nu i se potrivește."
+    },
+    {
+      "h2": "Unde vedeți apelurile pierdute?",
+      "md": "În **Rapoarte**, rezultatul apare în **Prezentare generală** (câte succese „din N apeluri cu rezultat identificat”) și primește o pagină proprie, **„Nu [rezultat]”**, de exemplu „Nu Programat”:\n\n- **„De ce apelurile nu au avut rezultatul”**: câte o bară pentru fiecare motiv, cu numărul de apeluri. Apăsați pe un motiv pentru a-i vedea apelurile. Apelurile fără motiv clar apar ca **„Niciun motiv identificat”**.\n- **„Apeluri fără rezultatul”**: toate apelurile pe care AI-ul le-a citit ca eșec, cele cu scorul cel mai mic primele. Fiecare rând arată clientul, scorul, rezumatul AI, motivul și **„Regulile cu cele mai slabe rezultate în acest apel”**, adică cele trei reguli la care apelul a stat cel mai prost.\n\nRaportul **Evoluție** pune motivele „înainte” și „acum” unul lângă altul, așa că vedeți dacă un motiv crește sau scade după o schimbare. Iar în **Evaluarea apelului** rezultatul apare direct, de exemplu „Programat: Nu (motiv: Prețul)”."
+    },
+    {
+      "h2": "Ce faceți concret cu lista de apeluri ratate?",
+      "md": "Trei pași, în această ordine:\n\n1. **Sunați înapoi clienții care încă pot fi câștigați.** Sortați după motiv: „Încă se gândește” și „Data” se recuperează des în câteva zile, cu un apel scurt și o variantă nouă.\n2. **Reparați tiparul din spatele celui mai mare motiv.** Dacă domină „Prețul”, ascultați cinci dintre aceste apeluri. Se spune prețul prea devreme, fără să se explice ce primește clientul? Asta devine o regulă nouă și o temă de îndrumare pentru echipă.\n3. **Scrieți ce trebuie făcut pentru fiecare motiv.** În **Necesită atenție**, fiecare motiv poate avea un rând **„Ce trebuie făcut”**, afișat pe fiecare apel cu acel motiv. Exemplul din aplicație: „reveniți cu un apel și propuneți cea mai apropiată dată mai ieftină”. Managerul vede acțiunea chiar lângă apel și nu mai trebuie să o inventeze de fiecare dată."
+    },
+    {
+      "h2": "Exemplu: o agenție de turism din Chișinău",
+      "md": "*Un exemplu ilustrativ, nu un client real.* O agenție de turism din Chișinău are șase consultanți care primesc la telefon cereri pentru vacanțe în Turcia, Egipt și Bulgaria. Clienții sună și în română, și în rusă. Departamentul „Vânzări tururi” are rezultatul „Rezervat”, cu Da sau nu, și motivele Prețul, Încă se gândește, Datele, Compară cu alte agenții și Nu sunt locuri.\n\nDupă prima lună, barele din „De ce apelurile nu au avut rezultatul «Rezervat»” arată că Prețul explică aproape jumătate din apelurile pierdute. Șefa de vânzări, Natalia, apasă pe acest motiv și ascultă cele cinci apeluri cu scorul cel mai mic. În patru dintre ele, consultantul a spus prețul total în primul minut, înainte să afle cine călătorește, cu copii sau fără, și ce contează pentru familie: plaja, hotelul sau zborul direct.\n\nNatalia adaugă o regulă cu punctaj mai mare, „Întreabă despre călători și prioritățile lor înainte de a spune prețul”, și un rând „Ce trebuie făcut” pentru Prețul: „reveniți cu o altă dată sau cu altă variantă de masă”. Consultanții sună înapoi în aceeași săptămână clienții marcați „Încă se gândește”. Peste două luni, raportul Evoluție arată că motivul Prețul scade, iar rata rezervărilor crește."
+    },
+    {
+      "h2": "Ce greșeli să evitați?",
+      "md": "- **O întrebare vagă.** „A fost un apel reușit?” înseamnă lucruri diferite pentru oameni diferiți. Numiți faptul concret: s-a programat, a plătit avansul, a semnat.\n- **Prea multe motive.** Zece motive împrăștie numerele și nu se mai vede niciun tipar. Cinci motive clare spun mai mult.\n- **Apelurile neclare trecute la pierderi.** Fineguide le ține intenționat în afara ratei. Nu le adăugați înapoi într-un tabel Excel.\n- **Doar rata, fără motive.** Banii sunt în motive și în regulile slabe ale fiecărui apel pierdut, nu în procentul general.\n- **Lista citită, dar nimeni nu sună înapoi.** Raportul este, în primul rând, o listă de apeluri de făcut."
+    },
+    {
+      "h2": "Funcționează și pentru apeluri în rusă sau pentru alte tipuri de rezultat?",
+      "md": "Da. Regulile și rezultatul se aplică pe ce s-a spus în conversație, așa că o echipă din Bălți sau Comrat care vorbește cu clienții în rusă își vede apelurile evaluate la fel ca una care vorbește în română. Iar rezultatul nu trebuie să fie neapărat o vânzare: un service auto din Cahul poate număra „Programat la diagnoză”, un call-center de suport poate număra „Rezolvat din primul apel”, cu **Una dintre câteva opțiuni** precum rezolvat / transferat / nerezolvat. Ideea rămâne aceeași: un rezultat clar, câteva motive și o listă de apeluri pe care cineva le ia la mână în fiecare săptămână."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Deschideți Rezultatul departamentului",
+      "text": "În Voice QA → Departamente → departamentul dumneavoastră → Evaluare → Rezultat activați „Înregistrați un rezultat pentru fiecare apel”."
+    },
+    {
+      "name": "Dați un nume și scrieți întrebarea",
+      "text": "Completați un Nume scurt („Programat”) și „Ce să se întrebe despre fiecare apel”."
+    },
+    {
+      "name": "Alegeți răspunsul și ce înseamnă succes",
+      "text": "Alegeți Da sau nu ori Una dintre câteva opțiuni și bifați ce „Contează ca succes”."
+    },
+    {
+      "name": "Adăugați motivele pentru apelurile pierdute",
+      "text": "La „Când nu este un succes” activați „Întrebați de ce” și adăugați patru sau cinci motive."
+    },
+    {
+      "name": "Citiți de ce nu s-a vândut",
+      "text": "În Rapoarte deschideți pagina „Nu [rezultat]”: barele cu motive și apelurile cu scorul cel mai mic primele.",
+      "screen": "media/screens/voiceqa-not-booked.png"
+    },
+    {
+      "name": "Ascultați apelurile pierdute",
+      "text": "Deschideți un apel pentru a-l asculta și a vedea rezultatul, motivul, regulile și rezumatul în Evaluarea apelului.",
+      "screen": "media/screens/voiceqa-deep-dive.png"
+    },
+    {
+      "name": "Urmăriți motivele în timp",
+      "text": "În Rapoarte → Evoluție comparați motivele înainte și după o schimbare.",
+      "screen": "media/screens/voiceqa-progress.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Cum văd ce apeluri de vânzări nu s-au încheiat cu o comandă?",
+      "a": "Adăugați un Rezultat în departamentul din Voice QA. Rapoartele vor lista toate apelurile pe care AI-ul le-a citit ca eșec, cu scorul cel mai mic primele."
+    },
+    {
+      "q": "Pot afla de ce a refuzat fiecare client?",
+      "a": "Da. Adăugați motive la „Când nu este un succes”. AI-ul alege unul pentru fiecare apel pierdut sau niciunul, dacă din conversație nu reiese de ce."
+    },
+    {
+      "q": "Apelurile în care AI-ul nu își dă seama sunt trecute ca pierdute?",
+      "a": "Nu. Rata se calculează din apelurile în care s-a găsit un răspuns; cele neclare nu intră nici la succes, nici la eșec."
+    },
+    {
+      "q": "Pot vedea dacă un motiv scade după ce am schimbat scriptul?",
+      "a": "Da. Raportul Evoluție arată motivele înainte și acum, unul lângă altul."
+    },
+    {
+      "q": "Rezultatul poate avea mai mult decât da sau nu?",
+      "a": "Da. Alegeți „Una dintre câteva opțiuni”, de exemplu rezolvat, transferat sau nerezolvat, și bifați care dintre ele contează ca succes."
+    }
+  ],
+  "related": [
+    "/ro/guides/score-call-recordings-you-already-have/",
+    "/ro/guides/track-why-deals-are-lost/",
+    "/ro/guides/transfer-ai-calls-to-a-person/",
+    "/ro/call-scoring/",
+    "/ro/call-center/",
+    "/ro/guides/score-every-sales-call/",
+    "/ro/best/call-center-qa-software/",
+    "/ro/industries/call-centers/call-scoring/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/voiceqa-not-booked.png",
+    "media/screens/voiceqa-deep-dive.png",
+    "media/screens/voiceqa-progress.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/voiceqa-departments.json outcome.* (description, switch.description \"With none, calls are still scored…\", switch.label/hint, what.name.hint, what.question.hint/placeholder, answer.yesNo/oneOf, success.description, reasons.* \"Ask why\", hint), attention.actions.* (\"What to do\", placeholder \"call back with the nearest cheaper date\")",
+    "FE locales/en/voiceqa-reports.json overview.tiles.outcomeFound, missed.* (Why calls were not…, click a reason, No reason found, Calls not…, lowest score first, Why:, Weakest rules on this call), progress.reasons.*",
+    "screens voiceqa-not-booked.png, voiceqa-deep-dive.png (Booked: No, Why: Price), voiceqa-progress.png"
+  ],
+  "updated": "2026-12-14"
+}

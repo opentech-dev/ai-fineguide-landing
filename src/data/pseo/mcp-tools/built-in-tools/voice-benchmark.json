@@ -1,0 +1,86 @@
+{
+ "set": "mcp-tools",
+ "slug": "built-in-tools/voice-benchmark",
+ "action": "voice_benchmark",
+ "lang": "en",
+ "category": "The server's own tools",
+ "title": "voice_benchmark: speech-to-text and TTS results via MCP",
+ "description": "voice_benchmark gives any connected AI app the Voice AI index's daily speech-to-text and text-to-speech results for a language, with 30-day trends.",
+ "h1": "voice_benchmark: measured voice AI results, asked for in a chat",
+ "target_phrase": "speech to text benchmark api",
+ "answer": "voice_benchmark reads Fineguide's Voice AI index, which measures speech-to-text and text-to-speech providers every day on the same open test set. For one language, it answers the newest day's numbers by model (error rate, time to the first result and to the whole answer, failures and timeouts) and each model's last 30 days. It is public data, the same for every connection.",
+ "takeaways": [
+  "kind is stt (speech-to-text, the default) or tts (text-to-speech).",
+  "The language is given by name or code: Romanian, ro, ja.",
+  "Measured daily on the same open test set (Google FLEURS).",
+  "No workspace data: no permission needed beyond being connected."
+ ],
+ "examples": [
+  {
+   "ask": "Which speech-to-text model is most accurate in Romanian?",
+   "does": "The app calls voice_benchmark with language Romanian and kind stt and ranks the models by error rate on the newest day."
+  },
+  {
+   "ask": "Which text-to-speech answers fastest in Japanese?",
+   "does": "It calls voice_benchmark with ja and tts and compares the time to the first result."
+  },
+  {
+   "ask": "Has the error rate in Spanish changed this month?",
+   "does": "It reads each model's last 30 days for Spanish and describes the trend."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Public measurements in your AI app",
+   "md": "Choosing a speech recognition or voice provider usually means trusting vendors' own claims. Fineguide's Voice AI index measures them instead, every day, on the same open test set, and publishes the results. voice_benchmark brings those results into any AI app connected to Fineguide's MCP server, so \"which speech-to-text is best in Polish?\" gets an answer with today's numbers."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`language` is required, by name or ISO code: \"Romanian\", \"ro\", \"ja\". `kind` is stt for speech-to-text, the default, or tts for text-to-speech."
+  },
+  {
+   "h2": "What comes back",
+   "md": "The newest measured day's numbers for the language, by model: the error rate (words, or characters for languages such as Japanese and Chinese), the time to the first result and to the whole answer, and the failures and timeouts. Then each model's last 30 days, which shows whether a result is typical or a one-day blip. The method is public on the index's method page, and the full data set is on the index itself."
+  },
+  {
+   "h2": "No workspace data",
+   "md": "Unlike every other action on these pages, this tool reads nothing of your organization. The data is public and identical for every connection, so it needs no module permission, works on a read-only connection, and only counts against the connection's limit of 120 calls a minute."
+  },
+  {
+   "h2": "Reading the numbers well",
+   "md": "Error rate and speed pull in different directions: the most accurate model is not always the fastest to start answering, which matters for live phone calls. A good answer from an AI app names both, says which day the numbers are from, and points to the 30-day trend before recommending anything."
+  },
+  {
+   "h2": "A worked example",
+   "md": "A team planning AI phone calls in Polish asks Claude: \"Which speech recognition should we use for Polish calls?\" The app calls voice_benchmark for Polish, speech-to-text. It reports the models ranked by error rate on the newest day, notes which ones start returning text fastest (what a live call needs), and checks each model's last 30 days so a single good day does not decide. It links the method page so the team can see how the test set was built, and adds that the numbers are measured, not taken from any vendor."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is the voice benchmark data about my organization?",
+   "a": "No. It is the public Voice AI index, the same for everyone."
+  },
+  {
+   "q": "Which languages are covered?",
+   "a": "The languages the index measures; its method page lists them."
+  },
+  {
+   "q": "How often is it updated?",
+   "a": "The index measures every day."
+  }
+ ],
+ "related": [
+  "/mcp/tools/built-in-tools/",
+  "/voice-ai-index/",
+  "/voice-ai/",
+  "/mcp/tools/built-in-tools/fineguide-search-actions/",
+  "/mcp/",
+  "/integrations/claude/"
+ ],
+ "facts_from_code": [
+  "mcp-voice-index-tool.ts VOICE_INDEX_TOOLS",
+  "mcp-server.service.ts (voice index handler, rate limit)",
+  "ai-fineguide-project docs/VOICE-AI-INDEX.md"
+ ],
+ "updated": "2026-12-10"
+}

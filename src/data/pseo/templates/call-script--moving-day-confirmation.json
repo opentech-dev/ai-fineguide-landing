@@ -1,0 +1,116 @@
+{
+  "set": "templates",
+  "slug": "call-script/moving-day-confirmation",
+  "lang": "en",
+  "title": "Moving Day Confirmation Call Script (AI Survey Campaign)",
+  "description": "An AI call script for the day before a move: confirms the date and arrival window, truck parking, stairs and lifts, extra items, packing and key times.",
+  "h1": "Moving day confirmation call script",
+  "target_phrase": "moving day confirmation call script",
+  "answer": "This script lets an AI voice assistant call every customer the day before their move. It names the company and its number first, reads back the date, arrival window and both addresses, then asks about truck parking, stairs and lifts at the new home, items added since the survey, packing progress and key times. As a survey campaign, every answer lands in one report for the dispatcher.",
+  "takeaways": [
+    "Seven questions after consent: date and window, parking, access at the new home, extra items, packing, keys, opt-out.",
+    "Booking details come from contact fields: move date, arrival window, both addresses and crew leader.",
+    "Date changes and cancellations are never agreed by the assistant; the office calls back.",
+    "No prices, offers or card details on the call, so it stays a reminder about the customer's own booking."
+  ],
+  "sections": [
+    {
+      "h2": "The day-before script",
+      "md": "Copy each block into the campaign wizard as the steps show, and replace the [brackets].\n\n```text\nCAMPAIGN DETAILS\nName:           Moves on [date] - day-before check\nCampaign type:  Survey (answers extracted per call into a report)\nDescription:    Customers moving the day after this campaign runs. Check the\n                date and window, parking, access, extra items and who will be home.\n\nAI AGENT\nAssistant:      [your moving assistant, voice calls on]\nFirst message:  Hello, this is the automated assistant from [Company name] Removals,\n                phone [office number], calling about your move on {{move_date}}.\n                Is this {{firstName}}?\nPrompt:\n  You call customers of [Company name] the day before their move.\n  The booking: move on {{move_date}}, crew arriving {{arrival_window}},\n  from {{from_address}} to {{to_address}}, crew leader {{crew_leader}}.\n  - Read the booking back in one sentence before the first question.\n  - Do not quote or change prices. If they ask about the bill, say the office\n    will call them today, and that payment at delivery is [the payment forms\n    in your estimate].\n  - If they want to change the date or cancel, do not agree anything: say the\n    office will call them back within [two] hours.\n  - If the person is not {{firstName}}, ask them to have {{firstName}} call\n    [office number] and give no booking details.\n  - Never ask for card details or passwords.\n  - End by repeating the office number.\n\nSURVEY QUESTIONS\nConsent question (required first; a refusal ends the call):\n  \"I'd like to check a few details for tomorrow so the crew arrives ready.\n   It takes about two minutes. Is now a good time?\"\n\nQ1  Is the move still going ahead tomorrow, with the crew arriving {{arrival_window}}?\n    Answer type: One of the options you write\n    Options:     Yes, as booked / Yes, but the crew should arrive later /\n                 We need to change the date / We need to cancel\n    Follow-up on \"Yes, but the crew should arrive later\":\n                 \"What is the earliest time that works, and why?\"\n    Required:    on\nQ2  Where can the truck park at {{from_address}}?\n    Answer type: One of the options you write\n    Options:     Right outside / Within 20 metres / Further away /\n                 Needs a permit or a reserved space / Not sure\n    Follow-up on \"Needs a permit or a reserved space\":\n                 \"Has the permit or space been arranged, and for what times?\"\n    Required:    on\nQ3  And at {{to_address}}, is there anything the crew should know about\n    parking, stairs or a lift?\n    Answer type: Whatever they say\n    Required:    on\nQ4  Since the survey, have you added anything to move, like furniture\n    from a garage or loft, or anything very heavy?\n    Answer type: They say yes or no\n    Follow-up on Yes:  \"What are the extra items, roughly?\"\n    Required:    on\nQ5  How far along is the packing?\n    Answer type: One of the options you write\n    Options:     All packed / Mostly packed / Not started /\n                 Our team is packing for you\n    Required:    on\nQ6  What time do you get the keys at the new address, and who will be\n    there to let the crew in?\n    Answer type: Whatever they say\n    Required:    on\nQ7  Would you like us to stop automated calls like this one in future?\n    Answer type: They say yes or no\n    Required:    on\n\nContact-field placeholders: {{firstName}} (built in), {{move_date}},\n{{arrival_window}}, {{from_address}}, {{to_address}}, {{crew_leader}}\n(contact custom fields, filled from tomorrow's job list)\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer  - after 120 min\n                     Busy       - after 20 min\n                     Failed     - after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nSCHEDULE\nCalling hours:  the day before each move, 10:00-13:00 and 15:00-19:00,\n                in the company's time zone\nMaximum parallel calls: [3]\n```"
+    },
+    {
+      "h2": "Why call every customer the day before?",
+      "md": "Because most moving-day problems are known to the customer a day early and unknown to the crew. A completion that slipped to the afternoon. A street with no room for a 7.5-tonne truck. A wardrobe from the loft that was not on the survey. A lift booked at the new building only from 13:00. Each of these costs an hour or more on the day, and an hour of a four-person crew and a truck is the margin on a small move.\n\nThe call is a **Survey** campaign because the answers are worth counting and reading together. After the morning's calls, the dispatcher sees in one report how many moves are confirmed, which need a later start, where a permit is still missing, and which customers added items. Q4 is the question that pays for the campaign: extra volume found the day before can still get a bigger truck or another crew member; found on the doorstep, it becomes an argument about the estimate.\n\nQ6 matters for long and same-day moves alike. A crew that arrives at the new address at 12:00 while the keys are released at 15:00 waits, paid, outside a locked door."
+    },
+    {
+      "h2": "Which rules apply to automated reminder calls?",
+      "md": "In the United States, the FCC's Declaratory Ruling of February 2024 (FCC 24-17) confirms that the Telephone Consumer Protection Act's restrictions on \"artificial or prerecorded voice\" cover current AI technologies that generate human voices, so callers need the prior express consent of the called party before making such calls, absent an emergency purpose or an exemption. The ruling also notes that if these calls introduce an advertisement or contain telemarketing, the FCC's rules require prior express written consent (FCC, read 10 December 2026).\n\nThat is why this script:\n\n- names the company and its office number in the first message and repeats the number at the end;\n- is called only to customers who booked a move and agreed to be contacted about it;\n- leaves out prices, storage offers and packing upsells, so the call stays about the customer's own booking;\n- asks in Q7 whether the customer wants these calls to stop.\n\nOther countries have their own rules on automated calls; check yours before the first campaign."
+    },
+    {
+      "h2": "How do you adapt it to your company?",
+      "md": "- **Contact fields.** firstName is built in; move_date, arrival_window, from_address, to_address and crew_leader are contact custom fields. Import them with each day's job list as a CSV or XLSX in **Segments**. A contact missing a field is still called: the placeholder is left blank and the assistant is told it does not have that detail, and a first message that uses the missing field is replaced by the assistant's own opening. Fill every field all the same, because the read-back is half the value of the call.\n- **Packing service customers.** If your team packs, delete Q5 or change it to \"Is there anything our packers should not pack?\".\n- **Long-distance moves.** Run the campaign two days ahead for moves with an early start or a long drive, and add a question about the delivery address contact if the customer travels separately.\n- **Office moves.** Replace Q5 and Q6 with questions about IT disconnection, the building's loading bay booking and a named contact on site.\n- **Languages.** Override **Call languages** in the AI agent step for customers who speak another language; the assistant answers in the language the caller speaks.\n- **Opt-outs.** After each run, mark every customer who said yes to Q7 so they leave future lists."
+    },
+    {
+      "h2": "How do you use the report before the trucks are loaded?",
+      "md": "The campaign report shows the outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) and the answers to each survey question, with follow-up answers beside them. Read it in this order:\n\n1. **Q1, \"We need to change the date\" or \"We need to cancel\"**: the office calls these customers first; any changed pickup or delivery date is agreed and confirmed by a person.\n2. **Q1, \"later\"** and **Q6, key times**: adjust the crew's start and send the new time to the crew leader.\n3. **Q4, yes**: read what was added; decide on a bigger truck, an extra mover or a revised estimate before tomorrow.\n4. **Q2, permit not arranged**: phone the customer about parking today.\n5. **No answer after both retries**: the office calls them in person before 18:00.\n\n**Export** the report and attach it to each move's job sheet, or add the answers as a comment on the deal so the whole team sees them."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start a survey campaign",
+      "text": "Telephony → Call Campaigns → New campaign. In Campaign details, name it after the move date and choose the survey campaign type."
+    },
+    {
+      "name": "Choose the assistant and paste the opening",
+      "text": "In AI agent, pick your moving assistant with voice calls on. Paste the First message and the Prompt, using Insert a contact field for each placeholder."
+    },
+    {
+      "name": "Write the consent and seven questions",
+      "text": "In Survey questions, add the consent question first, then Q1, Q2 and Q5 as One of the options you write, Q4 and Q7 as They say yes or no, and Q3 and Q6 as Whatever they say. Add the follow-ups on Q1, Q2 and Q4."
+    },
+    {
+      "name": "Load tomorrow's moves",
+      "text": "In Segments, import a CSV or XLSX of tomorrow's jobs with phone, first name and the five booking columns.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the outbound line",
+      "text": "In Retry logic, set Max retry attempts to 2, retry on no answer, busy and failed with the delays shown, and tick all three Do not retry on reasons. In Outbound channel, choose your Twilio or SIP line and the Maximum parallel calls."
+    },
+    {
+      "name": "Schedule, test, launch",
+      "text": "Set the calling hours and your time zone, place a test call to your own phone with a sample job to hear the addresses read out, then Launch.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the assistant move the date if the customer asks?",
+      "a": "No. The prompt tells it to say the office will call back within two hours, and the report lists every customer who asked, so a person agrees and confirms any change."
+    },
+    {
+      "q": "What if a customer asks about the final bill?",
+      "a": "The assistant does not quote or change prices. It says the office will call today and states the payment forms you accept at delivery."
+    },
+    {
+      "q": "Why not offer storage or packing on this call?",
+      "a": "Adding an offer turns a reminder about the customer's own booking into a sales call, which in many countries needs a different kind of consent. Keep offers for a separate promotion campaign."
+    },
+    {
+      "q": "Who reads the answers?",
+      "a": "The dispatcher reads the report in the afternoon and passes changes to crew leaders. Exported answers can go on each job sheet or as a comment on the deal."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/moving-companies/crm/",
+    "/industries/moving-companies/call-scoring/",
+    "/templates/voice-qa-scorecard/moving-estimate-calls/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "title": "Implications of Artificial Intelligence Technologies on Protecting Consumers from Unwanted Robocalls and Robotexts, Declaratory Ruling FCC 24-17 - Federal Communications Commission",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-survey-answers.png",
+    "media/screens/campaign-report.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json steps.*: Campaign details, AI agent, Survey questions, Segments, Retry logic, Outbound channel, Review; step1.type.survey: answers extracted per call into a report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message, Call languages override, Prompt, Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts: {{token}} syntax; built-in firstName; other tokens from contact custom fields",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-dispatcher.service.ts dialOne (commit c23ff988b): a missing merge field no longer skips the contact; token blanked, model told what it lacks; a first message using a missing field is dropped",
+    "FE locales/en/telephony-campaigns-wizard.json editor.consent.* (consent required first, a refusal ends the call), editor.types.* (One of the options you write / They say yes or no / Whatever they say), follow-ups, Required",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: segments, CSV/XLSX import",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed with Retry after (min), Do not retry on declined / finished / asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Outbound channel, Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json; BRIEF 4.7: schedule calling hours and one time zone, test calls before Launch, outcome breakdown, survey answers per question, Export",
+    "FE locales/en/agents-voice.json sound.languagesHint: It answers in the language the caller speaks"
+  ],
+  "updated": "2026-12-10"
+}

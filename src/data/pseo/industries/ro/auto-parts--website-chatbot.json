@@ -1,0 +1,132 @@
+{
+  "set": "industries",
+  "slug": "auto-parts/website-chatbot",
+  "lang": "ro",
+  "title": "Chatbot pentru magazin de piese auto: potrivire după VIN",
+  "description": "Chatbot pentru site-ul unui magazin de piese auto: potrivire după VIN și cod, stoc pe filiale, returnări și apeluri de revenire pentru tejghea.",
+  "h1": "Chatbot pentru site-ul unui magazin de piese auto",
+  "target_phrase": "chatbot pentru magazin de piese auto",
+  "answer": "Un chatbot pentru un magazin de piese auto potrivește piesa cu mașina clientului după VIN, catalogul dumneavoastră și stocul citit în timp real, explică returnările, garanția pentru piesa veche și orele de ridicare, iar cazurile nesigure, reclamațiile și prețurile pentru service-uri le trimite la tejghea. În Fineguide asistentul învață paginile de catalog și tabelele de echivalențe, interoghează sistemul dumneavoastră în timpul chatului și transformă chaturile neclarificate în sarcini de revenire.",
+  "takeaways": [
+    "Asistentul cere VIN-ul complet, de 17 caractere, și îl repetă clientului: un singur caracter greșit înseamnă altă mașină.",
+    "Paginile de catalog, fișierele de echivalențe și o Acțiune care citește stocul îi dau datele de potrivire.",
+    "Potrivirile nesigure, reclamațiile, garanțiile pentru piesa veche și condițiile pentru service-uri ajung la un om în Mesaje.",
+    "Variabila fitment_settled transformă chaturile încheiate fără piesă în sarcini de revenire cu termen de o oră.",
+    "Returnările trec prin butonul pentru solicitări de asistență și o sarcină pe panoul echipei de returnări."
+  ],
+  "sections": [
+    {
+      "h2": "Ce scriu cumpărătorii de piese în chatul de pe site?",
+      "md": "Omul care deschide chatul unui magazin de piese are de obicei treaba pe jumătate făcută: mașina e pe elevator în garaj, piesa veche e pe masă și vrea înlocuitorul corect până se închide magazinul. Întrebările sunt întâi despre potrivire, abia apoi despre preț:\n\n- „Discurile de frână [cod] merg pe un Dacia Logan 1.5 dCi din 2014 sau doar pe benzină?”\n- „Vă dau VIN-ul. Ce plăcuțe de frână față îmi trebuie la Passat?”\n- „E discul de 280 sau de 300 de milimetri? Din poze nu-mi dau seama.”\n- „Pompa de apă vine cu garnitură sau o comand separat?”\n- „Pot ridica alternatorul din filiala de la Bălți într-o oră?”\n- „Livrați în Comrat sau în Edineț? Cât durează până în raion?”\n- „Ce înseamnă garanția pentru piesa veche la demaror și cum îmi recuperez suma?”\n- „Etrierul vechi e ruginit. Îl mai primiți înapoi?”\n- „Am comandat termostatul greșit. Pot să-l returnez nedesfăcut?”\n- „Aveți condiții speciale pentru service-uri auto?”\n\nMulți clienți scriu azi în română și mâine în rusă, uneori amestecat. Asistentul răspunde în limba ultimului mesaj, iar interfața chatului este disponibilă în 24 de limbi. Primele cinci întrebări decid dacă omul cumpără de la dumneavoastră sau din următoarea filă a browserului. Un răspuns dat într-un minut, duminică la ora 21:00, câștigă vânzarea; un „sunați-ne mâine” o trimite pe o platformă de anunțuri."
+    },
+    {
+      "h2": "Cum află chatbotul care piesă se potrivește?",
+      "md": "Potrivirea vine din date, niciodată din ghicit. Dați asistentului trei surse și instrucțiunea să le folosească în ordine.\n\n1. **Numărul de identificare al vehiculului (VIN).** VIN-ul are 17 caractere, iar o literă sau o cifră greșită indică altă mașină. În **Personalitatea asistentului → Instrucțiuni personalizate** scrieți ca asistentul să ceară toate cele 17 caractere și să le citească înapoi clientului înainte să numească o piesă.\n2. **Catalogul dumneavoastră.** În **Context de învățare → Site-uri** adăugați paginile de catalog; sunt citite împreună cu subpaginile și ținute la zi. La **Documente** încărcați, ca Excel sau CSV, tabelele de echivalențe (cod original → codul dumneavoastră), notele de montaj și lista pieselor cu garanție pentru piesa veche.\n3. **Verificarea în timp real.** Pentru stocul din fiecare filială și potrivirea după VIN creați o **Acțiune** în **Acțiuni**: în timpul chatului asistentul trimite VIN-ul sau codul piesei către catalogul sau programul magazinului și citește răspunsul. Porniți **Dintr-o comandă cURL** luată din documentația programului, sau **Conectați n8n** dacă verificarea rulează acolo. Cheia o păstrați ca `{{secrets.catalogue_key}}`, iar înainte de lansare apăsați **Test** cu un VIN cunoscut.\n\nPe pagina **Funcționalități**, la **Ce pot trimite vizitatorii**, bifați **Imagini**. Un client care fotografiază eticheta piesei vechi îi dă tejghelei codul pe care nu-l putea citi. Asistentul folosește poza ca să pună următoarea întrebare potrivită; dacă datele tot nu lămuresc potrivirea, chatul merge la un om."
+    },
+    {
+      "h2": "Ce conversații trebuie să ajungă la tejghea?",
+      "md": "Asistentul se ocupă de tot ce e scris undeva: potrivirea din catalog, stocul pe filiale, programul, timpul de pregătire pentru ridicare, zonele de livrare, garanția pentru piesa veche și politica de returnare. Un om preia tot ce cere judecată sau privește bani deja plătiți.\n\nPe pagina **Transfer către un operator** lăsați activă opțiunea **Vizitatorul solicită un operator** și completați **Motive proprii**:\n\n> Transferați conversația când catalogul dă două piese posibile și clientul nu știe pe care o are, când o piesă a fost montată și nu funcționează, când cineva vrea să facă o reclamație în garanție, când suma pentru piesa veche a fost refuzată sau întârzie, când un service auto cere condiții speciale sau o ofertă pentru mai multe lucrări, ori când o comandă s-a pierdut sau a sosit deteriorată.\n\nClientul vede mesajul de conectare la un operator, asistentul se oprește, iar chatul așteaptă în **Mesaje**. Colegul de la tejghea răspunde având deja în conversație mașina, VIN-ul și fotografia. Pentru returnări activați **Buton pentru solicitări de asistență** pe pagina **Funcționalități**: solicitarea se deschide în **Mesaje primite**, iar șablonul de flux de lucru **A task for each support request** pune o sarcină de tip Ticket pe panoul pe care îl urmărește echipa de returnări."
+    },
+    {
+      "h2": "Ce întrebări și răspunsuri încărcați în asistent?",
+      "md": "Le adăugați în **Context de învățare → Întrebări și răspunsuri** și înlocuiți tot ce e între [paranteze]. Sunt gândite pentru chatul de pe site.\n\n1. **Î:** De ce aveți nevoie de VIN? **R:** Două mașini de același model și an pot avea piese diferite. VIN-ul de 17 caractere arată motorul, cutia de viteze și versiunea exactă, așa că alegem piesa potrivită pentru mașina dumneavoastră.\n2. **Î:** Unde găsesc VIN-ul? **R:** [În certificatul de înmatriculare, în colțul de jos al parbrizului, pe partea șoferului, sau pe stâlpul ușii.]\n3. **Î:** Ce este garanția pentru piesa veche? **R:** O sumă adăugată la [demaroare, alternatoare, etriere și alte piese recondiționabile], pe care o primiți înapoi când aduceți piesa veche în [30 de zile], cu bonul.\n4. **Î:** Primiți o piesă veche ruginită sau blocată? **R:** [Da, dacă este completă, fără fisuri sau bucăți lipsă.] O verificăm la tejghea când o aduceți.\n5. **Î:** În cât timp pot ridica o comandă? **R:** Piesele aflate în stoc în filiala aleasă sunt gata în [30 de minute]. Vă anunțăm când puteți veni.\n6. **Î:** Pot returna o piesă de care nu am avut nevoie? **R:** Da, în [30 de zile], nefolosită și în ambalajul original. [Piesele electrice se primesc înapoi doar nedesfăcute.]\n7. **Î:** Livrați la service-uri? **R:** Service-urile cu cont au [două livrări pe zi] în [zona]. Scrieți aici și un coleg de la vânzările pentru service-uri vă contactează.\n8. **Î:** Îmi spuneți cuplul de strângere? **R:** Vă trimitem instrucțiunile de montaj ale producătorului, dacă le avem. Pentru valorile exacte urmați manualul de service al mașinii."
+    },
+    {
+      "h2": "Cum devin service-urile auto clienți potențiali în CRM?",
+      "md": "Majoritatea chaturilor cu persoane fizice se termină cu un coș sau o ridicare. Cele care merită timpul unui vânzător vin de la service-uri și flote. Pe pagina **Funcționalități** activați **Colectați clienți potențiali**, alegeți momentul **Când vizitatorul manifestă interes** și bifați numele, telefonul și e-mailul la **Câmpuri necesare unui client potențial**. Contactul este găsit sau creat după e-mail, apoi după telefon, valorile colectate se scriu pe el, iar conversația se leagă de fișă.\n\nÎn **Variabile de sesiune** creați câmpurile completate la sfârșitul chatului:\n\n- `vehicle_vin` (Text): VIN-ul, dacă clientul l-a dat;\n- `part_asked` (Text): denumirea piesei și orice cod menționat;\n- `buyer_type` (O valoare dintr-o listă): Persoană fizică, Service auto, Flotă, Nespecificat;\n- `fitment_settled` (Da sau nu): dacă chatul s-a încheiat cu o singură piesă potrivită mașinii;\n- `pickup_branch` (O valoare dintr-o listă): filialele dumneavoastră, de exemplu Chișinău, Bălți, Cahul.\n\nLa **Publicați** puneți chatul **Pe site-ul dvs.** pe toate paginile și **Într-o pagină** pe căutătorul de piese, unde încep cele mai multe întrebări de potrivire. La **Întrebări sugerate** oferiți „Caută piesa după VIN”, „Verifică stocul în filiala mea” și „Cum funcționează returul piesei vechi?”."
+    },
+    {
+      "h2": "Ce flux de lucru trimite o potrivire neclarificată la tejghea?",
+      "md": "Îl construiți în **Fluxuri de lucru → Flux de lucru nou**:\n\n- declanșatorul **La actualizarea informațiilor colectate** (o dată pe conversație), filtrat cu **Care asistent** la asistentul de pe site;\n- → **Dacă / altfel**: valoarea colectată `fitment_settled` este nu;\n- → da: **Creați o sarcină** „Confirmă potrivirea: {{conversation.collected.part_asked}}” (în note VIN-ul și filiala; **Atribuiți lui**: responsabilul tejghelei; **Scadență**: peste o oră; **Tipul sarcinii**: Apel; **Prioritate**: Ridicată; **Asociați cu un contact**);\n- → **Notificați** tejgheaua: „Un client așteaptă confirmarea unei piese”;\n- → nu: nimic, coșul sau ridicarea merg mai departe.\n\nÎn **Teste** alegeți un chat recent încheiat fără piesă și verificați titlul sarcinii înainte să porniți fluxul. Un al doilea flux, separat, pornit din șablonul **A task for each support request**, se ocupă de returnări: îi schimbați panoul în cel al returnărilor și persoana responsabilă în colegul care verifică piesele vechi."
+    },
+    {
+      "h2": "Cum evaluați în Voice QA apelurile de revenire?",
+      "md": "Când `fitment_settled` vine „nu”, cineva de la tejghea sună clientul. Apelul acela fie salvează vânzarea, fie o pierde în favoarea unei piese luate la noroc. Dacă apelurile se înregistrează, le evaluați în **Voice QA → Departamente → departamentul → Evaluare → Reguli**, într-o categorie evaluată **Doar la apelurile cărora li se aplică**, cu textul la **Ce acoperă**: „un apel de ieșire către un client al cărui chat de pe site s-a încheiat fără o piesă confirmată”. Alegeți **Evaluare ponderată**, ca regulile care previn o piesă greșită să aibă cele mai multe puncte.\n\nLa **Datele apelului** adăugați „Piesă confirmată” (Da sau nu) și „De ce nu s-a confirmat” (O valoare dintr-o listă: E nevoie de piesa veche, VIN-ul lipsește, Nu e în catalog, Clientul nu știe varianta)."
+    },
+    {
+      "h2": "Ce cifre arată că chatul vinde piese?",
+      "md": "- **Ce caută clienții**: intențiile și satisfacția pe pagina **Analize** a asistentului. Multe întrebări de potrivire pe o singură gamă de modele indică un gol în catalog.\n- **Potriviri lămurite în chat**: ponderea conversațiilor cu `fitment_settled` da, citită din valorile colectate sau numărând sarcinile „Confirmă potrivirea” din **CRM → Sarcini**.\n- **Viteza de revenire**: cât stau deschise acele sarcini; scadența de o oră scoate în evidență întârzierile.\n- **Clienți potențiali de la service-uri**: **CRM → Tablou de bord → Oportunități noi pe surse**, cu „Chat pe site” ca sursă.\n- **Presiunea returnărilor**: solicitările din **Mesaje primite**, etichetate după motiv (piesă greșită, deteriorată, piesă veche).\n- **Calitatea revenirilor**: cea mai slab îndeplinită regulă din **Voice QA → Rapoarte**."
+    },
+    {
+      "h2": "Cum arată o sâmbătă într-un magazin cu trei filiale?",
+      "md": "Un exemplu ilustrativ pentru un comerciant cu filiale la Chișinău, Bălți și Cahul, nu date reale.\n\n- **07:30–09:00**: 38 de chaturi, jumătate în română, jumătate în rusă. 24 se încheie cu o piesă potrivită după VIN și pusă în coș. 6 sunt întrebări despre returnări și piese vechi, cu răspuns din perechile de mai sus. 5 service-uri întreabă de cont și sunt salvate drept clienți potențiali.\n- **09:05**: trei chaturi s-au încheiat cu `fitment_settled` nu. Pe panoul tejghelei așteaptă trei sarcini, fiecare cu VIN-ul și piesa, iar una are și poza etrierului vechi. Responsabilul îi sună pe toți trei până la 10:00; doi comandă pentru ridicare la Bălți.\n- **11:40**: Andrei scrie că plăcuțele montate scârțâie și cere banii înapoi. Asistentul transferă conversația, managerul de tură răspunde în **Mesaje** și îl programează pentru o verificare în filială.\n- **Luni**: proprietarul deschide **Analize**, vede multe întrebări despre un singur model de microbuz și cere echipei de catalog să adauge echivalențele lipsă."
+    }
+  ],
+  "table": {
+    "caption": "Exemplu de reguli Voice QA pentru apelurile de revenire după chaturi încheiate fără piesă confirmată (ponderat)",
+    "columns": ["Regulă", "Ce înseamnă trecut", "Pondere"],
+    "rows": [
+      ["Pornește de la chat", "Numește mașina și piesa despre care a întrebat clientul în chat", "10"],
+      ["Confirmă mașina după VIN sau număr", "Citește înapoi identificatorul sau îl cere, dacă în chat nu a fost dat, înainte de a numi o piesă", "25"],
+      ["Pune întrebarea decisivă", "Întreabă detaliul care separă variantele: diametrul discului, codul motorului, tracțiunea sau data fabricației", "20"],
+      ["Dă un singur cod de piesă", "Încheie cu un singur cod sau spune clar ce trebuie verificat pe piesa veche", "20"],
+      ["Spune stocul și ora de ridicare", "Spune în ce filială e piesa și când poate fi ridicată sau livrată", "15"],
+      ["Explică returul și piesa veche", "La piesele recondiționabile sau electrice spune condițiile de returnare exact cum sunt scrise", "10"]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Chatbotul poate căuta piesa după VIN?",
+      "a": "Da, dacă catalogul sau programul magazinului are un API: creați o Acțiune care trimite VIN-ul în timpul chatului și citește piesele potrivite. Fără API, asistentul răspunde din paginile de catalog și fișierele de echivalențe pe care le-a învățat, iar cazurile neclare le trimite la tejghea."
+    },
+    {
+      "q": "Clienții pot trimite o poză cu piesa veche?",
+      "a": "Da. Activați Imagini la Ce pot trimite vizitatorii, pe pagina Funcționalități. Poza rămâne în conversație, deci o vede și colegul care preia chatul."
+    },
+    {
+      "q": "Nu va spune că o piesă se potrivește când nu e sigur?",
+      "a": "Scrieți regula în Instrucțiuni personalizate: numește o piesă doar când VIN-ul sau catalogul o confirmă. Adăugați cazul nesigur la Motive proprii, pe pagina Transfer către un operator, ca chatul să ajungă la un om."
+    },
+    {
+      "q": "Clienții noștri scriu când în română, când în rusă. E o problemă?",
+      "a": "Nu. Asistentul răspunde în limba ultimului mesaj al clientului, iar interfața chatului există în 24 de limbi."
+    },
+    {
+      "q": "Service-urile își pot vedea condițiile speciale în chat?",
+      "a": "Condițiile pentru service-uri rămân la colegii care lucrează cu ele: un service care întreabă devine client potențial în CRM, iar motivele de transfer trimit discuția despre preț unui om care răspunde în Mesaje."
+    }
+  ],
+  "related": [
+    "/ro/website-ai-chatbot/",
+    "/ro/industries/ecommerce/website-chatbot/",
+    "/ro/industries/ecommerce/",
+    "/ro/industries/auto-parts/whatsapp-assistant/",
+    "/ro/industries/car-dealerships/website-chatbot/",
+    "/ro/industries/furniture-stores/website-chatbot/",
+    "/ro/best/ai-chatbots-for-websites/",
+    "/ro/call-scoring/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title49-vol6/xml/CFR-2024-title49-vol6-sec565-15.xml",
+      "title": "49 CFR 565.15 Content requirements (Vehicle Identification Number) - govinfo",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-actions.png",
+    "media/screens/learning-context-websites.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Custom instructions",
+    "FE locales/en/agents-context.json tabs.*: Websites (crawled with sub-pages, kept in sync), Documents (Excel, CSV), Questions and answers; FEAT 'Knowledge'",
+    "FE modules/agents/actions/ActionsPage.tsx: Actions call your systems during a chat; From a cURL command, Connect n8n, New action; {{secrets.name}}; Test (BRIEF 0: chat channels)",
+    "FE locales/en/agents-features.json attachments.*: Visitors can send Images (photos and screenshots) / Files",
+    "FE locales/en/agents.json handoff.*: The visitor asks for a person (Always), Your own reasons, 'Connecting you to an operator…', assistant stops, chat waits in Messages",
+    "FE locales/en/agents-features.json requests.*: Support request button, requests open in the Inbox, task on the default board",
+    "API apps/backoffice-api/src/modules/workflow/templates/support-request-task.template.ts: On support request -> Create task of the Ticket type on the default board; change board, priority, assignee",
+    "FE locales/en/agents-features.json leads.*: Collect leads, When it asks: When the visitor shows interest, Fields a lead needs",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; types Text, Yes or no, One of a list; lowercase_with_underscores",
+    "FE locales/en/agents.json publish.*: On your website, Inside a page; agents-features.json questions.*: Suggested questions",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*: Weighted Scoring, Only on calls it applies to, What it covers; Call data Yes or no / One of a list",
+    "FE locales/en/workflows-elements.json triggers.infoCollected.label On collected info updated; filters Which assistant; If / else; createTask.* (Task, Notes, Assign to, Due, Type of task, Priority, Link to contact); Notify; Tests",
+    "FE locales/en/workflows-widgets.json relativeDate.*: Due In… N days/weeks/months from now, or minutes/hours before or after",
+    "FEAT; screen assistant-analytics.png: Analytics intents, satisfaction",
+    "screen crm-dashboard.png: New deals by source; FE crm-settings.json leadSources.*",
+    "FE locales/en/voiceqa-reports.json: Reports -> Rules (weakest rules)",
+    "FEAT: chat interface in 24 languages, replies in the visitor's language"
+  ],
+  "updated": "2026-12-14"
+}

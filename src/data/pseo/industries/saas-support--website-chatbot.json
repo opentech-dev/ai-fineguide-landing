@@ -1,0 +1,160 @@
+{
+  "set": "industries",
+  "slug": "saas-support/website-chatbot",
+  "lang": "en",
+  "title": "SaaS Support Chatbot Trained on Your Docs",
+  "description": "A SaaS support chatbot: answers from your docs and changelog, support requests to your Inbox, Zendesk or Help Scout, and trial leads to sales.",
+  "h1": "Website support chatbot for SaaS companies",
+  "target_phrase": "saas support chatbot",
+  "answer": "A SaaS support chatbot answers how-to questions from your own documentation, help centre and changelog, which it crawls and keeps in sync. When a user needs a person, the support request button opens a request in your Inbox and on your task board, and can also create a Zendesk ticket or a Help Scout conversation. Billing disputes, cancellations, data requests and outages go to your team.",
+  "takeaways": [
+    "Docs, help centre and changelog are learned from your own site and kept in sync.",
+    "Only what it has learned keeps answers inside your documentation.",
+    "Support requests open in the Inbox, as a task, and optionally in Zendesk or Help Scout.",
+    "Cancellations, billing disputes and personal-data requests are handed to a person.",
+    "Trial and pricing-page visitors become leads for sales."
+  ],
+  "sections": [
+    {
+      "h2": "What do users ask a SaaS company's support chat?",
+      "md": "Support chat for a software product carries two streams: existing users stuck on a task, and prospects deciding whether to buy. A week of transcripts from a typical B2B SaaS shows the same questions:\n\n- \"How do I reset two-factor authentication for a user who lost their phone?\"\n- \"Where do I find my API key, and what are the rate limits?\"\n- \"Does the integration with [tool] sync both ways?\"\n- \"How do I add a teammate without giving them admin rights?\"\n- \"Can I export all our data as CSV?\"\n- \"Is there an outage? The dashboard won't load.\"\n- \"How do I set up SSO with our identity provider?\"\n- \"Why was I charged twice this month?\"\n- \"Can I add our VAT number to past invoices?\"\n- \"How do I cancel or downgrade?\"\n- \"Is feature X on the roadmap?\"\n- \"Where is our data hosted? Our security team has a questionnaire.\"\n\nThe first seven are answered in your docs, often in an article nobody can find. The last five involve money, contracts or commitments and belong with a person. A support chatbot should answer the first group in seconds, with a link to the article, and route the second group with the account and the question already captured."
+    },
+    {
+      "h2": "How do you train the chatbot on your documentation?",
+      "md": "Under **Assistants → (your assistant) → Learning Context**:\n\n- **Websites**: add your docs site, help centre and changelog. They are crawled with their sub-pages and kept in sync, so when you publish a new article or release note, the assistant learns it without a re-upload.\n- **Documents**: upload what is not public, such as an internal troubleshooting guide, a PDF onboarding pack, Markdown files from your docs repository, or a JSON export of your API reference. PDF, Word, Excel, CSV, TXT, HTML, Markdown and JSON are accepted.\n- **Questions and answers**: exact answers for questions where wording matters, such as refunds, data retention or the support hours of each plan tier.\n- **Web search**: used only when nothing it has learned answers. Limit it to **only these sites**, for example your community forum and status page, or turn it off.\n\nThen, on **Features**, set **What it answers** to **Only what it has learned** and write a **Reply to other questions**, for example: \"I can't find that in our docs. Use the support request button and an engineer will look at it.\" This keeps the chatbot from inventing a setting your product does not have, which in software support is worse than no answer."
+    },
+    {
+      "h2": "What happens when a user needs a person?",
+      "md": "There are two paths, and SaaS teams usually use both.\n\n**Support requests** are for problems that need investigation. On **Features → Support requests**, turn on the **Support request button**. A request opens in the shared **Inbox**, where your team answers it with departments, assignment, internal notes and Snooze, and a task is created on your default board. If your team works in another help desk, turn on **Send to Zendesk** (each request also becomes a Zendesk ticket) or **Send to Help Scout** (each request also becomes a Help Scout conversation). Under **Features**, allow visitors to send **Images** and **Files**, so a screenshot of the error arrives with the request.\n\n**Human Handoff** is for conversations that need a person now. In **Your own reasons**, write:\n\n> Hand over when the user wants to cancel, downgrade or get a refund; disputes a charge; reports that the product is down or data is missing; asks about a security incident or sends a security questionnaire; asks for a copy or deletion of their personal data; or is an existing customer who is clearly frustrated after two answers.\n\nThe visitor sees \"Connecting you to an operator…\", the assistant stops replying, and the chat waits in **Messages**. Personal-data requests deserve this care because the clock starts when the request arrives. In the UK, GOV.UK says an organisation must provide a person's data as soon as possible and within 1 month at most, and can take a further 2 months only for complex or multiple requests, telling the person within the first month (read 10 December 2026). A handoff on the first message gives your team the whole period."
+    },
+    {
+      "h2": "Which questions and answers should a SaaS team load?",
+      "md": "Your docs cover the product. These exact answers cover the policies around it. Add them under **Learning Context → Questions and answers** with your details in [brackets].\n\n1. **Q:** What are your support hours? **A:** Chat and email support are staffed [Monday to Friday, 08:00–18:00 CET]. Customers on [tier] have [24/7 support for outages].\n2. **Q:** How do I report a bug? **A:** Use the support request button and include the steps, what you expected, and a screenshot. We reply within [one working day].\n3. **Q:** Is there an outage? **A:** Live status is on [status page link]. If it shows everything working and you still have a problem, open a support request.\n4. **Q:** Can I export my data? **A:** Admins can export [projects, contacts and reports] as CSV from [Settings → Export]. A full account export is available on request.\n5. **Q:** How do I add a user? **A:** Admins invite users from [Settings → Team]. Each invited user counts as one seat from the day they accept.\n6. **Q:** Where is our data hosted? **A:** [In the EU, in [region] data centres.] For security documentation, ask for our security pack and our team will send it.\n7. **Q:** Do you have a public API? **A:** Yes. The reference is at [docs link]. Rate limits are [100 requests a minute for each key].\n8. **Q:** How do I request a feature? **A:** Post it in [feedback board link] or tell us here; we read every request and update the board when its status changes.\n\nThe [SaaS company assistant starter](/templates/assistant-starter/saas-company/) has the persona, 20 pairs for onboarding and account questions, and the variables to collect."
+    },
+    {
+      "h2": "How do pricing-page visitors become leads?",
+      "md": "On **Features → Lead collection**, turn on **Collect leads** and set **When it asks** to **When the visitor shows interest**: someone asking about SSO on the pricing page is asked for a work email, someone asking how to reset a password is not. Tick the **Fields a lead needs**, for example name, work email, company and team size, which are **Session Variables** you create first. Each lead is saved in the CRM: the contact is found by email, then phone, or created, the collected values are written on it, the conversation is linked, and a follow-up task due in 24 hours is created when the chat showed interest.\n\nOn **Publish**, choose **On your website** to put the chat button on your marketing site, help centre and the pages of your web app where users get stuck, or **Inside a page** to embed it in your docs. **Suggested questions** such as \"How do I connect [integration]?\" and \"What's included in each plan?\" help visitors start. At the end of a chat, the **NPS Survey** asks how likely the visitor is to recommend you."
+    },
+    {
+      "h2": "How should the team's demo follow-up calls be scored?",
+      "md": "Trial sign-ups who chatted on the pricing page usually get a call from sales. Score those calls in **Voice QA**: add a department \"Trial follow-up\" under **Voice QA → Departments → Add Department**, choose **Weighted Scoring**, and add the rules in the table under **Scoring → Rules** with type **Outgoing**. Under **Scoring → Outcome**, ask \"Was a demo or a paid plan agreed?\" with **One of a few choices**, mark the agreed choices as success, and list reasons such as Not the decision maker, Missing feature, Timing and Chose another tool.\n\nAdd call data \"Use case\" (Text) and \"Seats discussed\" (Number). The [B2B inbound sales scorecard](/templates/voice-qa-scorecard/b2b-inbound-sales/) covers prospects who call you instead."
+    },
+    {
+      "h2": "Which workflow handles support requests?",
+      "md": "Open **Workflows → Templates** and find **A task for each support request**. It is ready to use: choose **Turn it on**. It runs **On support request**: when someone presses the support button in your assistant's chat, it opens a task of your Ticket type on your default board, titled \"Support request from\" and the person's name, holding what they wrote. It replaces the automatic task the assistant makes, so you get one task, not two, and you decide where it lands.\n\nMake it yours: put the task on the board your support team watches, set a priority, or assign it. You can add steps before it, for example **Classify** the request into Bug, How-to, Billing and Account, then **Update the thread** to file billing requests under a Billing department in the Inbox. Run it from **Tests** on a recent conversation first; nothing is written by a test."
+    },
+    {
+      "h2": "Which numbers tell you the support chat is working?",
+      "md": "- **Questions answered from docs**: sessions analysed on the assistant's **Analytics** page, compared with support requests created.\n- **Documentation gaps**: conversations Analytics marks as needing improvement; each points to an article to write or fix.\n- **Top intents**: the intents chart, which shows whether how-to, billing or bug questions dominate after a release.\n- **Satisfaction**: the satisfaction and sentiment figures on Analytics, plus the end-of-chat NPS Survey.\n- **Support request volume and age**: open Ticket tasks in **CRM → Tasks**, or in Zendesk or Help Scout when you forward there.\n- **Trial leads**: \"New deals by source\" on the **CRM Dashboard** when chat leads become deals."
+    },
+    {
+      "h2": "What does release day look like with a docs-trained chatbot?",
+      "md": "An illustration, not data from a real company. A project-management SaaS ships a new permissions model on Tuesday:\n\n- **09:00**: the release note and three updated help articles go live. The assistant's website sources are kept in sync, so it learns the new articles from the docs site.\n- **10:00–13:00**: 84 chats, 52 about the new roles. Most are answered with a link to the right article.\n- **11:20**: a user's admin role disappeared after the update. The assistant cannot fix that and offers the support request button; the request opens in the Inbox, becomes a task, and is copied to Zendesk with the user's screenshot.\n- **14:00**: an account owner asks to cancel because a workflow broke. The handoff reason fires, and the customer success lead joins the chat in Messages.\n- **Next day**: Analytics marks 9 chats as needing improvement. All asked how guest users are affected, which the docs did not cover; the team writes the missing article."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for sales follow-up calls with trial sign-ups (type Outgoing)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the trial activity",
+        "Agent mentions what the user did or asked in the trial or the chat",
+        "15"
+      ],
+      [
+        "Asks about the use case",
+        "Agent asks which problem the team wants to solve and how they do it today",
+        "20"
+      ],
+      [
+        "Identifies the decision maker",
+        "Agent asks who else decides and how purchases are approved",
+        "15"
+      ],
+      [
+        "Shows the relevant feature",
+        "Agent explains or offers to demo the feature tied to the stated use case",
+        "15"
+      ],
+      [
+        "Handles the main objection",
+        "Agent addresses the concern raised with facts, not pressure",
+        "15"
+      ],
+      [
+        "Agrees a dated next step",
+        "Agent books a demo, a check-in or a trial extension with a date",
+        "15"
+      ],
+      [
+        "No unapproved promises",
+        "Agent does not promise roadmap dates or discounts outside the price list",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will the chatbot invent features we don't have?",
+      "a": "Set What it answers to Only what it has learned and write a reply for other questions. The assistant then answers from your docs and pages and offers a support request for anything else."
+    },
+    {
+      "q": "We already use Zendesk. Do we have to switch?",
+      "a": "No. Turn on Send to Zendesk under Support requests and each request also becomes a Zendesk ticket. Help Scout works the same way, with each request becoming a Help Scout conversation."
+    },
+    {
+      "q": "How does it keep up with new releases?",
+      "a": "Websites you add in Learning Context are crawled with their sub-pages and kept in sync, so updated docs and release notes are learned without a manual upload."
+    },
+    {
+      "q": "Can it work inside our app as well as on the marketing site?",
+      "a": "Yes. The chat button from Publish can be placed on any web page, and Inside a page embeds the chat at a size you choose, for example in a help panel."
+    },
+    {
+      "q": "Can users send screenshots?",
+      "a": "Yes. On Features, allow visitors to send images and files, so screenshots and log files arrive with the request."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/help-desk/",
+    "/industries/saas-support/crm/",
+    "/templates/assistant-starter/saas-company/",
+    "/templates/workflow/support-request-task/",
+    "/blog/train-a-chatbot-on-your-documents/",
+    "/blog/chatbot-analytics-metrics/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/data-protection/find-out-what-data-an-organisation-has-about-you",
+      "title": "Data protection: Find out what data an organisation has about you - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-websites.png",
+    "media/screens/learning-context-web-search.png",
+    "media/screens/shared-inbox.png",
+    "media/screens/assistant-analytics.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Websites crawled with sub-pages and kept in sync; Documents PDF, Word, Excel, CSV, TXT, HTML, Markdown, JSON; Questions and answers; Web search used only when nothing it has learned answers, only these / never these sites",
+    "FE locales/en/agents-features.json scope.*: What it answers Only what it has learned, Reply to other questions",
+    "FE locales/en/agents-features.json requests.*: Support request button, Send to Zendesk (each request also becomes a Zendesk ticket), Send to Help Scout (each request also becomes a Help Scout conversation); opens in the Inbox, task on default board",
+    "FE locales/en/agents-features.json: Visitors can send Images / Files; NPS Survey at the end of a chat; Suggested questions",
+    "FE locales/en/inbox.json sidebar.*: Inbox departments, assignment, internal notes, Snooze, Resolve",
+    "FE locales/en/agents.json handoff.*: Your own reasons, Connecting you to an operator, waits in Messages",
+    "FE locales/en/agents-features.json leads.*; CLIN lead.service.ts createInternal: lead capture, follow-up task in 24 hours",
+    "FE locales/en/agents.json publish.*: On your website, Inside a page",
+    "FE locales/en/voiceqa-departments.json rules.*, outcome.*, callData.*",
+    "API modules/workflow/templates/support-request-task.template.ts: On support request (TICKET_CREATED), readyToRun, task of Ticket type on default board titled 'Support request from', replaces automatic task",
+    "FE locales/en/workflows-elements.json: Classify, Update the thread (Department); Tests write nothing",
+    "FEAT; screen assistant-analytics.png: sessions analysed, satisfaction, sentiment, intents, needs-improvement",
+    "screen crm-dashboard.png: New deals by source"
+  ],
+  "updated": "2026-12-10"
+}

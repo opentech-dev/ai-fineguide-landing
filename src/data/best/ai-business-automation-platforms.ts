@@ -45,9 +45,9 @@ const guide: BestGuide = {
       id: 'zapier',
       compare: 'zapier-make',
       bestFor: {
-        en: 'Teams whose work spans many apps and who want AI agents and automations that connect 9,000+ of them, beside the CRM and chat tools they already use.',
-        ro: 'Echipele care lucrează în multe aplicații și vor agenți AI și automatizări care leagă peste 9.000 de aplicații, alături de CRM-ul și chatul pe care le folosesc deja.',
-        ru: 'Командам, чья работа идёт во множестве приложений: ИИ-агенты и автоматизации, которые связывают 9000+ сервисов, рядом с уже используемыми CRM и чатом.',
+        en: 'Teams whose work spans many apps and who want AI agents and automations that connect 10,000+ of them, beside the CRM and chat tools they already use.',
+        ro: 'Echipele care lucrează în multe aplicații și vor agenți AI și automatizări care leagă peste 10.000 de aplicații, alături de CRM-ul și chatul pe care le folosesc deja.',
+        ru: 'Командам, чья работа идёт во множестве приложений: ИИ-агенты и автоматизации, которые связывают 10 000+ сервисов, рядом с уже используемыми CRM и чатом.',
       },
     },
     {
@@ -60,10 +60,12 @@ const guide: BestGuide = {
       },
     },
   ],
+  fineguidePage: '/automations',
   related: [
     { path: '/business-automation', label: { en: 'AI business automation platform: what Fineguide automates', ro: 'Platformă de automatizare a afacerii cu AI: ce automatizează Fineguide', ru: 'Платформа автоматизации бизнеса с ИИ: что автоматизирует Fineguide' } },
     { path: '/automations', label: { en: 'Automations: the workflow builder and n8n', ro: 'Automatizări: constructorul de fluxuri și n8n', ru: 'Автоматизации: конструктор сценариев и n8n' } },
     { path: '/crm', label: { en: 'CRM with AI', ro: 'CRM cu AI', ru: 'CRM с ИИ' } },
+    { path: '/crm-for-sales-reps', label: { en: 'CRM for sales reps', ro: 'CRM pentru agenți de vânzări', ru: 'CRM для менеджеров по продажам' } },
     { path: '/ai-assistants', label: { en: 'AI Assistants', ro: 'Asistenți AI', ru: 'ИИ-ассистенты' } },
     { path: '/voice-ai', label: { en: 'AI Telephony on your own phone system', ro: 'Telefonie AI pe propria centrală', ru: 'ИИ-телефония на вашей АТС' } },
   ],
@@ -118,7 +120,7 @@ const guide: BestGuide = {
       h1: 'Cele mai bune platforme de automatizare a afacerii cu AI',
       h1Accent: ' în 2026',
       shortAnswer:
-        'Platformele de automatizare a afacerii cu AI pe care le compară cel mai des firmele mici și mijlocii sunt Fineguide, HubSpot, Make, Salesforce, Zapier și Zoho CRM. Zapier și Make conectează mii de aplicații; HubSpot, Salesforce și Zoho sunt suite CRM cu agenți AI. Fineguide pune asistenți AI pe chat, email și telefon, un CRM și un constructor de fluxuri pe aceeași fișă de client, fără să mai legi un chatbot, un CRM și un instrument de integrare.',
+        'Platformele de automatizare a afacerii cu AI pe care le compară cel mai des firmele mici și mijlocii sunt Fineguide, HubSpot, Make, Salesforce, Zapier și Zoho CRM. Zapier și Make conectează mii de aplicații; HubSpot, Salesforce și Zoho sunt suite CRM cu agenți AI. Fineguide pune asistenți AI pe chat, email și telefon, un CRM și un constructor de fluxuri pe aceeași fișă de client, fără să mai legați un chatbot, un CRM și un instrument de integrare.',
       definition: {
         heading: 'Ce este o platformă de automatizare a afacerii cu AI?',
         body:
@@ -130,20 +132,20 @@ const guide: BestGuide = {
           { term: 'Cine este inclus', desc: 'Instrumentele pe care le cântăresc cumpărătorii când vor să automatizeze conversațiile cu clienții, urmărirea vânzărilor și suportul: platforme de integrare cu agenți AI și suite CRM cu AI integrat.' },
           { term: 'Ce am comparat', desc: 'Trei lucruri, de pe paginile oficiale ale fiecărui furnizor: ce fac agenții lui AI, ce canale de clienți ating și dacă apelurile telefonice fac parte din ele. Nimic de pe site-uri de recenzii, forumuri sau comunicate de presă.' },
           { term: 'Ce am lăsat deoparte', desc: 'Prețurile, prețurile planurilor și perioadele de probă, care se schimbă des. Numele planurilor apar doar acolo unde furnizorul leagă o funcție de un plan.' },
-          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor își schimbă produsul, scrie la contact@fineguide.ai și corectăm pagina.' },
+          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor își schimbă produsul, scrieți-ne la contact@fineguide.ai și corectăm pagina.' },
         ],
       },
       listHeading: 'Platformele, pe rând',
       glanceHeading: 'Cui i se potrivește fiecare platformă',
       faq: [
-        { q: 'Care este cea mai bună platformă de automatizare cu AI pentru o firmă mică?', a: 'Depinde unde se face munca. Dacă e împărțită între multe aplicații, Zapier sau Make le conectează; dacă lucrezi deja într-o suită CRM, HubSpot, Salesforce sau Zoho îi adaugă agenți AI. Dacă vrei AI pe chat, email și telefon, CRM-ul și fluxurile în același loc, Fineguide a fost construit pentru asta.' },
-        { q: 'Există o singură platformă în locul lui Zapier, al unui chatbot separat și al unui CRM?', a: 'Da. În Fineguide asistenții AI, CRM-ul și fluxurile folosesc aceeași fișă de client: pe planurile plătite un asistent scrie câmpurile alese de tine într-un lead din CRM, iar un flux poate porni de la un chat, un email, un apel sau o schimbare în CRM.' },
-        { q: 'Ce platforme de automatizare includ și apeluri telefonice?', a: 'Fineguide pune asistenți AI pe apeluri în direct, primite și efectuate, prin propria ta centrală. HubSpot listează apeluri și un Customer Agent care lucrează și pe apeluri; Salesforce are Agentforce Voice; Zoho CRM are apeluri integrate de la Standard. Paginile Zapier și Make pe care le-am verificat nu listează apeluri proprii.' },
+        { q: 'Care este cea mai bună platformă de automatizare cu AI pentru o firmă mică?', a: 'Depinde unde se face munca. Dacă e împărțită între multe aplicații, Zapier sau Make le conectează; dacă lucrați deja într-o suită CRM, HubSpot, Salesforce sau Zoho îi adaugă agenți AI. Dacă vreți AI pe chat, email și telefon, CRM-ul și fluxurile în același loc, Fineguide a fost construit pentru asta.' },
+        { q: 'Există o singură platformă în locul lui Zapier, al unui chatbot separat și al unui CRM?', a: 'Da. În Fineguide asistenții AI, CRM-ul și fluxurile folosesc aceeași fișă de client: pe planurile plătite un asistent scrie câmpurile alese de dumneavoastră într-un lead din CRM, iar un flux poate porni de la un chat, un email, un apel sau o schimbare în CRM.' },
+        { q: 'Ce platforme de automatizare includ și apeluri telefonice?', a: 'Fineguide pune asistenți AI pe apeluri în direct, primite și efectuate, prin propria dumneavoastră centrală. HubSpot listează apeluri și un Customer Agent care lucrează și pe apeluri; Salesforce are Agentforce Voice; Zoho CRM are apeluri integrate de la Standard. Paginile Zapier și Make pe care le-am verificat nu listează apeluri proprii.' },
         { q: 'Poate o automatizare să pornească de la un mesaj în chat sau de la un apel?', a: 'În Fineguide, da: declanșatorii fluxurilor includ chaturi, email, apeluri, scoruri Voice QA, schimbări în CRM, programări și webhook-uri primite. Scenariile cu agenți din Make pot porni de la mesaje Slack sau Telegram, email, formulare și webhook-uri.' },
-        { q: 'Funcționează Fineguide cu n8n?', a: 'Da. Fineguide îți găzduiește o instanță n8n sau o conectează pe a ta, iar un flux n8n care pornește cu un webhook poate fi importat ca acțiune a asistentului.' },
+        { q: 'Funcționează Fineguide cu n8n?', a: 'Da. Fineguide vă găzduiește o instanță n8n sau o conectează pe a dumneavoastră, iar un flux n8n care pornește cu un webhook poate fi importat ca acțiune a asistentului.' },
         { q: 'Costă automatizările în plus în Fineguide?', a: 'Constructorul vizual de fluxuri este pe planurile plătite, iar fiecare pas executat consumă credite. CRM-ul, Mesajele, citirea și trimiterea emailurilor nu consumă credite.' },
       ],
-      closing: { heading: 'Automatizează munca din jurul clienților, într-un singur loc', body: 'Începe cu Fineguide pe planul Free, fără card, sau programează o prezentare de 30 de minute pe procesul tău.' },
+      closing: { heading: 'Automatizați munca din jurul clienților, într-un singur loc', body: 'Începeți cu Fineguide pe planul Free, fără card, sau programați o prezentare de 30 de minute pe procesul dumneavoastră.' },
     },
     ru: {
       meta: {

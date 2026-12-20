@@ -87,24 +87,14 @@ export const copy = {
     h1: 'Fineguide vs Five9:',
     h1Accent: 'an AI call center without the enterprise build',
     shortAnswer:
-      'Five9 is an enterprise cloud contact center: AI agents and virtual agents on voice and digital channels, its own voice network in 140+ countries, predictive and power dialers, workforce management and quality management that scores every interaction. Fineguide is a smaller AI-first platform for teams that want AI voice agents on their own phone system (SIP), outbound call campaigns, chat channels, a CRM and Voice QA call scoring on one customer record, set up without a project. Choose Five9 for a large regulated contact center; choose Fineguide for a small or mid-size team that wants AI on calls and chats together.',
+      'Five9 is an enterprise cloud contact center: AI agents and virtual agents on voice and digital channels, its own voice network in 140+ countries, predictive and power dialers, workforce management and quality management that scores every interaction. Fineguide is an AI-first platform for teams that want AI voice agents on their own phone system (SIP), outbound call campaigns, chat channels, a CRM and Voice QA call scoring on one customer record, set up without a project. Choose Five9 for a large regulated contact center; choose Fineguide for a small or mid-size team that wants AI on calls and chats together.',
     tableHeading: 'Five9 vs Fineguide at a glance',
-    competitorStronger: {
-      heading: 'Where Five9 is stronger',
-      items: [
-        { text: 'Contact-center scale and reach. Five9 runs its own voice infrastructure in 140+ countries on a network of 40+ carrier partners, and states a 99.999% uptime SLA on its VCC platform.', refs: ['five9:engage', 'five9:platform', 'five9:trust'] },
-        { text: 'Dialers for large outbound teams: predictive, progressive and power dialing in Campaign Manager, with TCPA, FDCPA and GDPR controls built into the workflow.', refs: ['five9:engage'] },
-        { text: 'Workforce and quality management: forecasting and scheduling, Agentic Quality Management that scores 100% of interactions, and interaction and speech analytics.', refs: ['five9:insights', 'five9:home'] },
-        { text: 'More channels and languages for the virtual agent: voice, chat, SMS, email, WhatsApp, video and social, with co-browse and screen share; the IVA understands 130+ languages.', refs: ['five9:engage'] },
-        { text: 'Enterprise compliance and integrations: SOC 2 Type II, HIPAA, PCI-DSS, ISO 27001, C5, DORA and GDPR with EU data residency; certified integrations with Salesforce, ServiceNow, Microsoft Dynamics and Epic.', refs: ['five9:home', 'five9:platform'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
         { text: 'AI voice agents on the phone system you already have. Fineguide’s assistants answer and place live calls over your own SIP account or trunk in 14 languages, greet known callers by first name from the CRM, transfer to your team on request and save callback requests as CRM tasks. Your numbers and carrier minutes stay with your carrier.', refs: ['fg:fg-voice-ai', 'fg:fg-call-center'] },
         { text: 'A CRM built in, not integrated. Contacts, companies, deals on a board or a table, tasks and sales reports sit on the same record as every call transcript, chat and email.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
-        { text: 'The same assistant on chat. It answers in the website widget, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord and JivoChat, and inside amoCRM and Kommo, with a team inbox for chat and your own email.', refs: ['fg:fg-assistants', 'fg:fg-messages'] },
+        { text: 'The same assistant on chat. It answers in the website widget, WhatsApp, Telegram, Instagram, Messenger, Slack and JivoChat, and inside amoCRM and Kommo, with a team inbox for chat and your own email.', refs: ['fg:fg-assistants', 'fg:fg-messages'] },
         { text: 'Call scoring per department. Voice QA scores recorded calls, uploaded, posted through the API or delivered from a connected phone system or the Fineguide recording app for Android, against each department’s own rules and weights, with quotes, a suggestion for every rule and reports in 30 languages.', refs: ['fg:fg-voice-qa'] },
         { text: 'Self-serve start. A Free plan without a card; assistants, numbers, campaigns and scoring rules are set up in the workspace without an implementation project.', refs: ['fg:fg-pricing'] },
       ],
@@ -115,8 +105,7 @@ export const copy = {
         label: 'Choose Five9 if…',
         items: [
           'you run a large contact center that needs predictive dialing, workforce management and 100% quality scoring at scale;',
-          'you need numbers and voice coverage in many countries from one provider;',
-          'you work under HIPAA, PCI-DSS or DORA, or need EU data residency and enterprise CRM integrations such as ServiceNow or Epic.',
+          'you need numbers and voice coverage in many countries from one provider.',
         ],
       },
       fineguide: {
@@ -150,7 +139,7 @@ export const copy = {
     extraLinks: [
       { href: '/call-center/', label: 'Call center software' },
       { href: '/voice-ai/', label: 'AI Telephony on your own phone system' },
-      { href: '/voice-qa/', label: 'Voice QA call scoring' },
+      { href: '/call-scoring/', label: 'Voice QA call scoring' },
     ],
   },
 
@@ -161,44 +150,33 @@ export const copy = {
     h1: 'Fineguide vs Five9:',
     h1Accent: 'un call center cu AI, fără un proiect enterprise',
     shortAnswer:
-      'Five9 este un contact center enterprise în cloud: agenți AI și agenți virtuali pe voce și canale digitale, rețea vocală proprie în peste 140 de țări, apelare predictivă și power dialing, managementul personalului și un management al calității care evaluează fiecare interacțiune. Fineguide este o platformă mai mică, construită pe AI, pentru echipele care vor agenți vocali AI pe propria centrală (SIP), campanii de apeluri, canale de chat, un CRM și evaluarea apelurilor cu Voice QA pe aceeași fișă de client, configurate fără un proiect. Alege Five9 pentru un contact center mare și reglementat; alege Fineguide pentru o echipă mică sau medie care vrea AI pe apeluri și chat împreună.',
+      'Five9 este un contact center enterprise în cloud: agenți AI și agenți virtuali pe voce și canale digitale, rețea vocală proprie în peste 140 de țări, apelare predictivă și power dialing, managementul personalului și un management al calității care evaluează fiecare interacțiune. Fineguide este o platformă construită pe AI pentru echipele care vor agenți vocali AI pe propria centrală (SIP), campanii de apeluri, canale de chat, un CRM și evaluarea apelurilor cu Voice QA pe aceeași fișă de client, configurate fără un proiect. Alegeți Five9 pentru un contact center mare și reglementat; alegeți Fineguide pentru o echipă mică sau medie care vrea AI pe apeluri și chat împreună.',
     tableHeading: 'Five9 și Fineguide, rând cu rând',
-    competitorStronger: {
-      heading: 'Unde Five9 este mai puternic',
-      items: [
-        { text: 'Scara și acoperirea unui contact center. Five9 are infrastructură vocală proprie în peste 140 de țări, pe o rețea de peste 40 de operatori parteneri, și declară un SLA de disponibilitate de 99,999% pe platforma VCC.', refs: ['five9:engage', 'five9:platform', 'five9:trust'] },
-        { text: 'Apelare pentru echipe mari: predictivă, progresivă și power dialing în Campaign Manager, cu controale TCPA, FDCPA și GDPR în fluxul de lucru.', refs: ['five9:engage'] },
-        { text: 'Managementul personalului și al calității: prognoză și planificare, Agentic Quality Management care evaluează 100% din interacțiuni și analiza vocală și a interacțiunilor.', refs: ['five9:insights', 'five9:home'] },
-        { text: 'Mai multe canale și limbi pentru agentul virtual: voce, chat, SMS, email, WhatsApp, video și rețele sociale, cu co-browsing și partajare de ecran; IVA înțelege peste 130 de limbi.', refs: ['five9:engage'] },
-        { text: 'Conformitate și integrări enterprise: SOC 2 Type II, HIPAA, PCI-DSS, ISO 27001, C5, DORA și GDPR cu rezidența datelor în UE; integrări certificate cu Salesforce, ServiceNow, Microsoft Dynamics și Epic.', refs: ['five9:home', 'five9:platform'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
-        { text: 'Agenți vocali AI pe centrala pe care o ai deja. Asistenții Fineguide răspund și sună în direct prin contul sau trunchiul tău SIP, în 14 limbi, salută pe nume apelanții cunoscuți din CRM, transferă la echipă la cerere și salvează cererile de revenire ca sarcini în CRM. Numerele și minutele rămân la operatorul tău.', refs: ['fg:fg-voice-ai', 'fg:fg-call-center'] },
+        { text: 'Agenți vocali AI pe centrala pe care o aveți deja. Asistenții Fineguide răspund și sună în direct prin contul sau trunchiul dvs. SIP, în 14 limbi, salută pe nume apelanții cunoscuți din CRM, transferă la echipă la cerere și salvează cererile de revenire ca sarcini în CRM. Numerele și minutele rămân la operatorul dumneavoastră.', refs: ['fg:fg-voice-ai', 'fg:fg-call-center'] },
         { text: 'Un CRM inclus, nu integrat. Contactele, companiile, ofertele pe tablă sau în tabel, sarcinile și rapoartele de vânzări stau pe aceeași fișă cu fiecare transcriere de apel, chat și email.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
-        { text: 'Același asistent pe chat. Răspunde în widgetul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord și JivoChat, plus direct în amoCRM și Kommo, cu un inbox de echipă pentru chat și emailul tău.', refs: ['fg:fg-assistants', 'fg:fg-messages'] },
+        { text: 'Același asistent pe chat. Răspunde în widgetul de pe site, WhatsApp, Telegram, Instagram, Messenger, Slack și JivoChat, plus direct în amoCRM și Kommo, cu un inbox de echipă pentru chat și emailul dvs.', refs: ['fg:fg-assistants', 'fg:fg-messages'] },
         { text: 'Evaluarea apelurilor pe departamente. Voice QA evaluează apelurile înregistrate, încărcate, trimise prin API ori venite de la o centrală conectată sau din aplicația Fineguide de înregistrare pentru Android, după regulile și ponderile fiecărui departament, cu citate, o sugestie pentru fiecare regulă și rapoarte în 30 de limbi.', refs: ['fg:fg-voice-qa'] },
-        { text: 'Pornești singur. Un plan Free fără card; asistenții, numerele, campaniile și regulile de evaluare se configurează în workspace, fără un proiect de implementare.', refs: ['fg:fg-pricing'] },
+        { text: 'Porniți singuri. Un plan Free fără card; asistenții, numerele, campaniile și regulile de evaluare se configurează în workspace, fără un proiect de implementare.', refs: ['fg:fg-pricing'] },
       ],
     },
     choose: {
       heading: 'Cine ce ar trebui să aleagă',
       competitor: {
-        label: 'Alege Five9 dacă…',
+        label: 'Alegeți Five9 dacă…',
         items: [
-          'ai un contact center mare care are nevoie de apelare predictivă, managementul personalului și evaluarea 100% a calității la scară;',
-          'ai nevoie de numere și acoperire vocală în multe țări de la un singur furnizor;',
-          'lucrezi sub HIPAA, PCI-DSS sau DORA ori ai nevoie de rezidența datelor în UE și integrări enterprise ca ServiceNow sau Epic.',
+          'aveți un contact center mare care are nevoie de apelare predictivă, managementul personalului și evaluarea 100% a calității la scară;',
+          'aveți nevoie de numere și acoperire vocală în multe țări de la un singur furnizor.',
         ],
       },
       fineguide: {
-        label: 'Alege Fineguide dacă…',
+        label: 'Alegeți Fineguide dacă…',
         items: [
-          'ești o echipă mică sau medie și vrei agenți vocali AI pe liniile pe care le ai deja;',
-          'vrei CRM-ul, canalele de chat și campaniile de apeluri în același loc cu apelurile;',
-          'vrei fiecare apel înregistrat evaluat după lista fiecărui departament, fără un proiect lung.',
+          'sunteți o echipă mică sau medie și doriți agenți vocali AI pe liniile pe care le aveți deja;',
+          'doriți CRM-ul, canalele de chat și campaniile de apeluri în același loc cu apelurile;',
+          'doriți ca fiecare apel înregistrat să fie evaluat după lista fiecărui departament, fără un proiect lung.',
         ],
       },
     },
@@ -206,25 +184,25 @@ export const copy = {
       heading: 'Mutarea apelurilor de la Five9 la Fineguide',
       intro: 'Fineguide răspunde prin SIP, așa că mutarea poate începe cu o linie sau o coadă, iar restul rămâne unde este.',
       steps: [
-        { title: 'Începe cu planul Free', body: 'Creează un cont Fineguide (fără card) și dă unui asistent site-ul, documentele și întrebările frecvente.' },
-        { title: 'Conectează o linie', body: { text: 'Conectează operatorul sau centrala cu un cont ori trunchi SIP standard și adaugă linia ca un canal; dă numărul asistentului și setează limbile, orele și numărul de transfer.', refs: ['fg:fg-voice-ai', 'fg:fg-call-center'] } },
-        { title: 'Adu contactele', body: { text: 'Exportă contactele din CRM și importă-le în Fineguide (CSV, TSV, XLS sau XLSX); un om confirmă fiecare unire de duplicate.', refs: ['fg:fg-llms'] } },
-        { title: 'Pornește o primă campanie', body: { text: 'Construiește o campanie din CSV, contacte sau etichete, setează reîncercările și orele de apel și fă un apel de test spre propriul număr.', refs: ['fg:fg-campaigns'] } },
-        { title: 'Evaluează apelurile', body: { text: 'Scrie regulile fiecărui departament în Voice QA și trimite înregistrările prin încărcare, API sau o centrală conectată.', refs: ['fg:fg-voice-qa'] } },
+        { title: 'Începeți cu planul Free', body: 'Creați un cont Fineguide (fără card) și dați unui asistent site-ul, documentele și întrebările frecvente.' },
+        { title: 'Conectați o linie', body: { text: 'Conectați operatorul sau centrala cu un cont ori trunchi SIP standard și adăugați linia ca un canal; dați numărul asistentului și setați limbile, orele și numărul de transfer.', refs: ['fg:fg-voice-ai', 'fg:fg-call-center'] } },
+        { title: 'Aduceți contactele', body: { text: 'Exportați contactele din CRM și importați-le în Fineguide (CSV, TSV, XLS sau XLSX); un om confirmă fiecare unire de duplicate.', refs: ['fg:fg-llms'] } },
+        { title: 'Porniți o primă campanie', body: { text: 'Construiți o campanie din CSV, contacte sau etichete, setați reîncercările și orele de apel și faceți un apel de test spre propriul număr.', refs: ['fg:fg-campaigns'] } },
+        { title: 'Evaluați apelurile', body: { text: 'Scrieți regulile fiecărui departament în Voice QA și trimiteți înregistrările prin încărcare, API sau o centrală conectată.', refs: ['fg:fg-voice-qa'] } },
       ],
     },
     faq: [
       { q: 'Care este o alternativă bună la Five9 pentru o echipă mai mică?', a: 'Fineguide se potrivește echipelor mici și medii care vor agenți vocali AI pe propriile linii, campanii de apeluri, canale de chat, un CRM și evaluarea apelurilor pe o singură platformă, pornind de la un plan Free. Five9 se potrivește contact centerelor mari care au nevoie de apelarea, managementul personalului și rețeaua vocală globală.', refs: ['fg:fg-call-center', 'five9:engage'] },
       { q: 'Are Five9 agenți AI?', a: 'Da. Five9 listează agenți AI agentici și agenți virtuali inteligenți fără cod pe voce, chat, SMS și rețele sociale, care aduc un operator uman cu context, plus Agent Assist pentru operatori.', refs: ['five9:engage'] },
-      { q: 'Poate Fineguide să lucreze cu centrala mea actuală?', a: 'Da. Fineguide se conectează la operator sau la centrală prin SIP (UDP, TCP sau TLS); mai multe linii pot folosi aceeași centrală, iar fiecare număr sună la asistentul căruia i-l dai.', refs: ['fg:fg-call-center'] },
-      { q: 'Evaluează Fineguide 100% din apeluri?', a: 'Voice QA evaluează fiecare apel înregistrat pe care i-l trimiți, prin încărcare, API sau o centrală conectată, după regulile fiecărui departament. Agentic Quality Management de la Five9 evaluează 100% din interacțiunile din platforma lui.', refs: ['fg:fg-voice-qa', 'five9:insights'] },
+      { q: 'Poate Fineguide să lucreze cu centrala mea actuală?', a: 'Da. Fineguide se conectează la operator sau la centrală prin SIP (UDP, TCP sau TLS); mai multe linii pot folosi aceeași centrală, iar fiecare număr sună la asistentul căruia i-l dați.', refs: ['fg:fg-call-center'] },
+      { q: 'Evaluează Fineguide 100% din apeluri?', a: 'Voice QA evaluează fiecare apel înregistrat pe care i-l trimiteți, prin încărcare, API sau o centrală conectată, după regulile fiecărui departament. Agentic Quality Management de la Five9 evaluează 100% din interacțiunile din platforma lui.', refs: ['fg:fg-voice-qa', 'five9:insights'] },
       { q: 'Are Fineguide apelare predictivă?', a: 'Fineguide rulează campanii de apeluri lucrate de asistenți AI, cu un număr ales de apeluri simultane, reîncercări și ore de apel. Five9 oferă apelare predictivă, progresivă și power dialing pentru operatori umani.', refs: ['fg:fg-campaigns', 'five9:engage'] },
     ],
-    closing: { heading: 'Pune un agent AI pe una dintre liniile tale', body: 'Începe cu planul Free, fără card, sau programează o prezentare de 30 de minute cu propria centrală.' },
+    closing: { heading: 'Puneți un agent AI pe una dintre liniile dumneavoastră', body: 'Începeți cu planul Free, fără card, sau programați o prezentare de 30 de minute cu propria centrală.' },
     extraLinks: [
       { href: '/ro/call-center/', label: 'Soft pentru call center' },
       { href: '/ro/voice-ai/', label: 'Telefonie AI pe propria centrală' },
-      { href: '/ro/voice-qa/', label: 'Evaluarea apelurilor cu Voice QA' },
+      { href: '/ro/call-scoring/', label: 'Evaluarea apelurilor cu Voice QA' },
     ],
   },
 
@@ -235,24 +213,14 @@ export const copy = {
     h1: 'Fineguide и Five9:',
     h1Accent: 'колл-центр с ИИ без корпоративного внедрения',
     shortAnswer:
-      'Five9 — корпоративный облачный контакт-центр: ИИ-агенты и виртуальные агенты в голосе и цифровых каналах, собственная голосовая сеть в 140+ странах, предиктивный и power-обзвон, планирование смен и контроль качества, который оценивает каждое взаимодействие. Fineguide — платформа поменьше, построенная вокруг ИИ, для команд, которым нужны голосовые ИИ-агенты на своей телефонии (SIP), обзвоны, чаты, CRM и оценка звонков Voice QA в одной карточке клиента, без проекта внедрения. Выбирайте Five9 для большого регулируемого контакт-центра; Fineguide — для небольшой или средней команды, которой нужен ИИ на звонках и в чатах вместе.',
+      'Five9 — корпоративный облачный контакт-центр: ИИ-агенты и виртуальные агенты в голосе и цифровых каналах, собственная голосовая сеть в 140+ странах, предиктивный и power-обзвон, планирование смен и контроль качества, который оценивает каждое взаимодействие. Fineguide — платформа, построенная вокруг ИИ, для команд, которым нужны голосовые ИИ-агенты на своей телефонии (SIP), обзвоны, чаты, CRM и оценка звонков Voice QA в одной карточке клиента, без проекта внедрения. Выбирайте Five9 для большого регулируемого контакт-центра; Fineguide — для небольшой или средней команды, которой нужен ИИ на звонках и в чатах вместе.',
     tableHeading: 'Five9 и Fineguide: коротко',
-    competitorStronger: {
-      heading: 'Где сильнее Five9',
-      items: [
-        { text: 'Масштаб и охват контакт-центра. У Five9 собственная голосовая инфраструктура в 140+ странах на сети из 40+ операторов-партнёров и заявленный SLA доступности 99,999% для платформы VCC.', refs: ['five9:engage', 'five9:platform', 'five9:trust'] },
-        { text: 'Обзвон для больших команд: предиктивный, прогрессивный и power-режим в Campaign Manager с контролями TCPA, FDCPA и GDPR в процессе.', refs: ['five9:engage'] },
-        { text: 'Планирование смен и контроль качества: прогнозирование и расписания, Agentic Quality Management с оценкой 100% взаимодействий, речевая аналитика и аналитика взаимодействий.', refs: ['five9:insights', 'five9:home'] },
-        { text: 'Больше каналов и языков у виртуального агента: голос, чат, SMS, почта, WhatsApp, видео и соцсети, совместный просмотр и демонстрация экрана; IVA понимает 130+ языков.', refs: ['five9:engage'] },
-        { text: 'Корпоративное соответствие и интеграции: SOC 2 Type II, HIPAA, PCI-DSS, ISO 27001, C5, DORA и GDPR с хранением данных в ЕС; сертифицированные интеграции с Salesforce, ServiceNow, Microsoft Dynamics и Epic.', refs: ['five9:home', 'five9:platform'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Где сильнее Fineguide',
       items: [
         { text: 'Голосовые ИИ-агенты на вашей нынешней телефонии. Ассистенты Fineguide принимают и совершают живые звонки через ваш SIP-аккаунт или транк на 14 языках, приветствуют знакомых абонентов по имени из CRM, переводят на команду по просьбе и сохраняют заявки на перезвон как задачи в CRM. Номера и минуты остаются у вашего оператора.', refs: ['fg:fg-voice-ai', 'fg:fg-call-center'] },
         { text: 'CRM встроена, а не подключена. Контакты, компании, сделки на доске или в таблице, задачи и отчёты по продажам — в той же карточке, что и расшифровка каждого звонка, чат и письмо.', refs: ['fg:fg-crm', 'fg:fg-llms'] },
-        { text: 'Тот же ассистент в чатах. Он отвечает в виджете на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack, Discord и JivoChat, а также внутри amoCRM и Kommo, с общим inbox для чатов и вашей почты.', refs: ['fg:fg-assistants', 'fg:fg-messages'] },
+        { text: 'Тот же ассистент в чатах. Он отвечает в виджете на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack и JivoChat, а также внутри amoCRM и Kommo, с общим inbox для чатов и вашей почты.', refs: ['fg:fg-assistants', 'fg:fg-messages'] },
         { text: 'Оценка звонков по отделам. Voice QA оценивает записанные звонки — загруженные, отправленные через API, пришедшие из подключённой АТС или из приложения записи Fineguide для Android — по правилам и весам каждого отдела, с цитатами, рекомендацией по каждому правилу и отчётами на 30 языках.', refs: ['fg:fg-voice-qa'] },
         { text: 'Старт без внедрения. Бесплатный тариф без карты; ассистенты, номера, кампании и правила оценки настраиваются в рабочем пространстве без проекта внедрения.', refs: ['fg:fg-pricing'] },
       ],
@@ -263,8 +231,7 @@ export const copy = {
         label: 'Выбирайте Five9, если…',
         items: [
           'у вас большой контакт-центр, которому нужны предиктивный обзвон, планирование смен и оценка 100% качества в масштабе;',
-          'нужны номера и голосовое покрытие во многих странах от одного поставщика;',
-          'вы работаете по HIPAA, PCI-DSS или DORA, нужны хранение данных в ЕС и корпоративные интеграции вроде ServiceNow или Epic.',
+          'нужны номера и голосовое покрытие во многих странах от одного поставщика.',
         ],
       },
       fineguide: {
@@ -298,7 +265,7 @@ export const copy = {
     extraLinks: [
       { href: '/ru/call-center/', label: 'Программа для колл-центра' },
       { href: '/ru/voice-ai/', label: 'ИИ-телефония на вашей АТС' },
-      { href: '/ru/voice-qa/', label: 'Оценка звонков Voice QA' },
+      { href: '/ru/call-scoring/', label: 'Оценка звонков Voice QA' },
     ],
   },
 };

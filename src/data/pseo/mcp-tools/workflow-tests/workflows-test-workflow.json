@@ -1,0 +1,80 @@
+{
+ "set": "mcp-tools",
+ "slug": "workflow-tests/workflows-test-workflow",
+ "action": "workflows_test_workflow",
+ "lang": "en",
+ "category": "Workflows",
+ "title": "workflows_test_workflow: dry-run an automation on real data",
+ "description": "workflows_test_workflow runs a Fineguide workflow on a real chat, call, thread or record without acting on anything, and shows what each step would do.",
+ "h1": "workflows_test_workflow: trying an automation without consequences",
+ "target_phrase": "test workflow dry run api",
+ "answer": "workflows_test_workflow runs a workflow on a real chat, call, email thread or record without acting on it: nothing is changed or sent, and each step lists what it would have done. AI steps do ask the AI and use credits as a real run would. It tries the unpublished changes when there are some, and answers a run id to read with workflows_get_run.",
+ "takeaways": [
+  "Real input, no real effects: each step reports what it would have done.",
+  "Classify, summarise and extract steps run for real and use credits.",
+  "The test is kept in the run history, marked as a test.",
+  "It counts as a reading action, so it is offered on a read-only connection."
+ ],
+ "examples": [
+  {
+   "ask": "Test the complaint workflow on yesterday's chat from Maria",
+   "does": "The app finds the chat among the test subjects, runs the test, reads the run, and tells you step by step what would have happened."
+  },
+  {
+   "ask": "What would the new-deal workflow do if the deal value changed from 5,000 to 20,000?",
+   "does": "It tests the record-changed workflow on that deal with the change given as before and after values."
+  },
+  {
+   "ask": "Try the webhook workflow with an order of 3 items",
+   "does": "It runs the test with the webhook's fields filled as you describe."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Real input, no side effects",
+   "md": "The trouble with testing automations is that a real run does real things: emails go out, records change, other systems get called. Fineguide's test runs the workflow on a real piece of your data but holds back every effect. Each step reports what it would have done: the task it would have created, the tag it would have added, the email it would have sent. Nothing is written, sent or called.\n\nThe exception is the AI. Steps that ask the AI to classify, summarise or extract do ask it, because their answer decides what the later steps do; they use credits as in a real run. The server tells the app to mention this before testing a workflow that has such a step."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`id` is the workflow. `about` names what the test runs on, as the test-subjects action lists it: a call, a chat, an email thread or a record (with its kind). Workflows started by a schedule, a webhook or by hand need no subject. `change` is for record-changed workflows: the field with its before and after values, or a creation. `post` is for webhook workflows: the fields of the incoming post. `sample` lays values over what the run reads from the real record, such as a collected email, to try a case the real data does not have."
+  },
+  {
+   "h2": "Reading the result",
+   "md": "The action answers with the run's id. workflows_get_run reads it, waiting up to 25 seconds if it is still going, and shows each step with what it was given, what it did and what it would have written. The server asks the app to tell you, step by step, what the test did or would have done, before saying anything else, and to report it again in the same reply before proposing to turn the workflow on."
+  },
+  {
+   "h2": "Why it counts as reading",
+   "md": "Although the call is a POST, the catalog classes the test as a reading action, because it changes nothing in the workspace. It is therefore offered even on a connection with Allow changes switched off, which suits a reviewer who checks automations without being able to change them. The test still runs under the person's permissions in the Workflows module."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Does a test send emails or create tasks?",
+   "a": "No. Each step reports what it would have done; nothing is written or sent."
+  },
+  {
+   "q": "Does a test cost anything?",
+   "a": "AI steps (classify, summarise, extract) ask the AI and use credits as in a real run."
+  },
+  {
+   "q": "Does it test my latest edits?",
+   "a": "Yes: it tries the unpublished changes when there are some."
+  },
+  {
+   "q": "Is the test saved anywhere?",
+   "a": "It is kept in the workflow's run history, marked as a test."
+  }
+ ],
+ "related": [
+  "/mcp/tools/workflow-tests/",
+  "/mcp/tools/workflows/",
+  "/mcp/tools/workflows/workflows-publish-changes/",
+  "/mcp/tools/workflows/workflows-create-workflow/",
+  "/automations/",
+  "/integrations/n8n/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts workflows_test_workflow (kind read, POST), workflows_get_run, workflows_list_test_subjects, workflows_preview_test"
+ ],
+ "updated": "2026-12-10"
+}

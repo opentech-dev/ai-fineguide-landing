@@ -1,0 +1,85 @@
+{
+ "set": "mcp-tools",
+ "slug": "conversations/agents-get-analytics-overview",
+ "action": "agents_get_analytics_overview",
+ "lang": "en",
+ "category": "AI assistants",
+ "title": "agents_get_analytics_overview: chatbot results for a period",
+ "description": "agents_get_analytics_overview tells an AI app how Fineguide assistant conversations went over a period: volume, resolution, satisfaction and sentiment.",
+ "h1": "agents_get_analytics_overview: how the assistants did, in one call",
+ "target_phrase": "chatbot analytics api",
+ "answer": "agents_get_analytics_overview sums up how an assistant's conversations went over a period: how many there were, how they were resolved, satisfaction and sentiment. It covers one assistant or all, between two dates or times. It only reads, is listed on every connection, and needs read permission in the Assistants module.",
+ "takeaways": [
+  "One call: volume, resolution, satisfaction, sentiment.",
+  "One assistant or all of them.",
+  "Any period, given in ISO 8601.",
+  "agents_get_analytics gives the same day by day."
+ ],
+ "examples": [
+  {
+   "ask": "How did the website assistant do last month?",
+   "does": "The app reads the overview for last month and that assistant and reports volume, resolution, satisfaction and sentiment."
+  },
+  {
+   "ask": "Compare this week with last week",
+   "does": "It reads the overview for both weeks and sets the figures side by side."
+  },
+  {
+   "ask": "Which of our assistants has the most unhappy visitors?",
+   "does": "It reads the overview for each assistant over the same period and ranks them by satisfaction."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "The health check for an assistant",
+   "md": "An assistant answers visitors around the clock, and nobody reads every chat. This action is the summary that tells you whether it is doing well: how many conversations it had, how they were resolved, how satisfied visitors were and the sentiment of the conversations. Because every connection lists it, asking ChatGPT or Claude \"how did our chatbot do last week?\" works from the first message."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`from` and `to` set the period, as days or times in ISO 8601. `botId` keeps it to one assistant; leaving it out covers all of them. An app should turn \"last week\" into exact dates and say which it used."
+  },
+  {
+   "h2": "Reading the figures",
+   "md": "Volume says how much the assistant is used, and a sudden rise often follows a campaign or a website change. Resolution says how conversations ended. Satisfaction reflects how visitors felt about them, and sentiment the tone of the conversations themselves. A drop in satisfaction with steady volume usually means answers got worse, perhaps after content changed; a rise in volume with steady satisfaction means the assistant is coping with more."
+  },
+  {
+   "h2": "Going deeper",
+   "md": "The overview is the headline. agents_get_analytics gives the same analysis day by day, which shows when a change happened. agents_list_analysed_conversations lists the scored conversations behind the figures, with a flag on those that need improving, which is where to read next. And the search action finds what visitors asked in them."
+  },
+  {
+   "h2": "A weekly routine",
+   "md": "Ask for last week's overview every Monday, compare it with the week before, and read the conversations flagged as needing improvement. If the same question keeps coming up, teach the answer with the knowledge actions. A month of that routine usually shows in the satisfaction figure."
+  },
+  {
+   "h2": "A worked example",
+   "md": "A support lead asks: \"How did our three assistants do in November compared with October?\" The app reads the overview six times (each assistant, each month), lays out volume, resolution, satisfaction and sentiment in a small table, and points out that the Spanish assistant's satisfaction fell while its volume rose. It then lists that assistant's conversations flagged as needing improvement in November and searches them for the most common topic, which turns a vague worry into a specific question the team can fix."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can it show analytics for all assistants together?",
+   "a": "Yes: leave out botId."
+  },
+  {
+   "q": "Can it show the trend day by day?",
+   "a": "agents_get_analytics returns the same analysis per day."
+  },
+  {
+   "q": "Does it change anything?",
+   "a": "No. It only reads."
+  }
+ ],
+ "related": [
+  "/mcp/tools/conversations/",
+  "/mcp/tools/conversations/agents-search-conversations/",
+  "/mcp/tools/assistants/",
+  "/mcp/tools/assistant-knowledge/",
+  "/ai-assistants/",
+  "/integrations/chatgpt/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts agents_get_analytics_overview, agents_get_analytics, agents_list_analysed_conversations",
+  "mcp-core-tools.ts (core)"
+ ],
+ "updated": "2026-12-10"
+}

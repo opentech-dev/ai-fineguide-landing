@@ -1,0 +1,120 @@
+{
+  "set": "templates",
+  "slug": "call-script/post-installation-survey",
+  "lang": "en",
+  "title": "Post-Installation Survey Call Script (AI Survey Campaign)",
+  "description": "An AI survey call script for customers a few weeks after a solar, heat pump, boiler or AC install: consent first, five questions, follow-ups and retries.",
+  "h1": "Post-installation survey call script",
+  "target_phrase": "post installation survey call script",
+  "answer": "This call script lets an AI voice assistant phone customers three to six weeks after an installation and ask five questions: is it working, how was the crew, was the site left tidy, were the controls explained, anything else. It runs as a Survey campaign: consent first, answers extracted into a report per question, faults routed to your service team, and nothing sold on the call.",
+  "takeaways": [
+    "Survey campaign: a required consent question, then five questions with yes or no, scale, choice and open answers.",
+    "Follow-ups ask what went wrong only when the answer calls for it.",
+    "The prompt forbids selling on the call, which keeps it a feedback call.",
+    "Faults and safety reports get the service number and a same-day call."
+  ],
+  "sections": [
+    {
+      "h2": "The post-installation survey script",
+      "md": "Copy each block into the campaign wizard as shown in the steps. Replace [brackets] with your details.\n\n```text\nCAMPAIGN DETAILS\nName:           Post-installation survey – [month]\nCampaign type:  Survey (answers extracted per call into a report)\nDescription:    Customers whose [solar system / heat pump / boiler / AC] was installed 3–6 weeks\n                ago. Goal: check the install, the crew and the handover; find problems early.\n\nAI AGENT\nAssistant:      [your voice-enabled assistant]\nFirst message:  Hi {{firstName}}, this is Alex, the automated assistant from [Company name].\n                We installed your {{system}} on {{install_date}}, and I'm calling to ask how\n                it's going.\n\nPrompt (spoken before the questions):\nYou are calling {{firstName}} {{lastName}} for [Company name], who installed their {{system}}\non {{install_date}}. The crew lead was {{crew_lead}}.\n- Say in the first sentence that you are the company's automated assistant.\n- This is a feedback call only. Do not offer, mention or sell any product, service plan,\n  upgrade or discount, even if asked; say the office will call about it.\n- If they report something not working, a leak, a burning smell, a tripping breaker or an\n  error code, thank them, say the service team will call today, and give [number].\n  If they mention a gas smell, tell them to call [gas emergency number] now.\n- If they ask not to be called again, confirm it and end the call politely.\n\nCONSENT QUESTION (required first; a refusal ends the call)\n\"I have five short questions about your installation. It takes about two minutes.\n Is now a good time?\"\n\nSURVEY QUESTIONS\nQ1  Is everything working as you expected since the installation?\n    Answer type: They say yes or no            Required: on\n    Follow-up when they say no:\n      \"What isn't working as expected?\"\nQ2  How would you rate the installation crew, from 1 to 10?\n    Answer type: A number on a scale (1 to 10)  Required: on\n    Follow-up when the score is 1 to 6:\n      \"What should the crew have done differently?\"\nQ3  Did the crew leave the site clean and tidy?\n    Answer type: They say yes or no            Required: off\nQ4  Did someone show you how to use the controls [and the monitoring app]?\n    Answer type: One of the options you write\n    Options: Yes, clearly / Yes, but I'm still unsure / No\n    Follow-up when they pick \"Yes, but I'm still unsure\" or \"No\":\n      \"Would you like someone to call and go through it with you?\"\nQ5  Is there anything else you'd like us to know?\n    Answer type: Whatever they say             Required: off\n\nLast, the assistant thanks them and ends the call.\n\nContact-field placeholders: {{firstName}}, {{lastName}} (built in);\n{{system}}, {{install_date}}, {{crew_lead}} (contact custom fields; when one is empty the\ncall still goes out and the assistant works without it)\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer – after 1440 min (next day)\n                     Busy      – after 60 min\n                     Failed    – after 120 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nMaximum parallel calls: 3\n\nSCHEDULE (campaign page)\nCalling hours: Mon–Fri 10:00–12:30 and 17:00–19:30, Sat 10:00–13:00 (your time zone)\n```"
+    },
+    {
+      "h2": "When should an installer run it?",
+      "md": "Run it three to six weeks after the install, once the customer has lived with the system but before small problems become complaints or reviews. It suits any business that fits something in a home and leaves: solar installers, heat pump and boiler installers, air conditioning contractors, electricians fitting EV chargers or new consumer units, and bathroom and kitchen fitters with a few question changes.\n\nThree jobs it does that a feedback email does not:\n\n- **It reaches people who never answer emails.** A phone call with a clear first sentence gets answers from customers who ignore surveys.\n- **It finds faults early.** A heat pump that has been noisy for a fortnight, or a solar app that never connected, is a cheap fix in week four and an angry review in month six. Question 1 and its follow-up surface these, and the prompt sends them to the service team the same day.\n- **It scores crews fairly.** Question 2 gives each crew lead a score from 1 to 10 across all their installs, which is easier to act on than one loud review."
+    },
+    {
+      "h2": "Why does the script forbid selling?",
+      "md": "A feedback call and a sales call follow different rules in many countries, and mixing them changes which rules apply. Two official US examples show why:\n\n- The FTC's guide to the Telemarketing Sales Rule says a seller may call customers to ask whether they are satisfied with goods or services they recently bought, and if no sale is planned on these calls, the four oral sales disclosures are not required. It also says that if the seller plans to sell in at least some of these calls, the disclosures must be made promptly, and that a non-sales call followed by an upsell can still be covered (FTC, read 10 December 2026).\n- The FCC recognises that calls using voices produced by AI are \"artificial\" under the Telephone Consumer Protection Act, and that the TCPA requires telemarketers to obtain prior express written consent before robocalling consumers (FCC, February 2024 press release, read 10 December 2026).\n\nSo the prompt keeps the call to feedback, and a customer who asks about a service plan is told the office will call. If you want to offer something, run a separate **Promotion** campaign to customers who agreed to it; the [seasonal offer promotion script](/templates/call-script/seasonal-offer-promotion/) is built for that. Check the rules for automated calls in your own country, and what your installation contract says about contacting customers, before launching. This is not legal advice."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Solar**: change Q4 to \"Is the monitoring app showing your system's generation?\" with the options Yes / It shows nothing / I haven't set it up, and add a follow-up offering a call from the support team.\n- **Heat pumps**: add \"Is the house as warm as you expected?\" (They say yes or no) and \"Is the outdoor unit quieter or louder than you expected?\" (One of the options you write: Quieter / About right / Louder).\n- **Several crews**: keep {{crew_lead}} in the prompt so the assistant can say whose crew it was, and so the report can be read crew by crew after export.\n- **Language**: use **Call languages** on the AI agent step to override the assistant's languages for this campaign only.\n- **Shorter call**: set Q3 and Q5 to not required. Required questions are asked again before the assistant moves on; optional ones are skipped if the customer will not answer.\n- **Placeholders**: {{firstName}}, {{lastName}}, {{name}}, {{email}} and {{phone}} come from the contact. {{system}}, {{install_date}} and {{crew_lead}} must exist as contact custom fields; import them with the segment, or remove them from the script."
+    },
+    {
+      "h2": "How do you read the results?",
+      "md": "The campaign report shows the **Outcome breakdown** (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) and the answers per question: the share of yes for Q1 and Q3, the scores given for Q2, the split of options for Q4, and every open answer for Q5. A high Skipped count usually means a custom field such as install_date is empty for many contacts.\n\nExport the report and work through it the same week: every \"No\" on Q1 gets a service task, every crew score under 7 gets a conversation with the crew lead, and every \"No\" on Q4 gets a short call to walk through the controls. Customers who gave 9 or 10 are the ones to ask, by a person and in a separate conversation, for a review."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create a survey campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. Enter the name and description and choose Campaign type: Survey."
+    },
+    {
+      "name": "Set up the AI agent",
+      "text": "Pick your voice-enabled assistant, paste the First message and the Prompt, and insert {{system}}, {{install_date}} and {{crew_lead}} with the Insert a contact field buttons so they are recognised."
+    },
+    {
+      "name": "Write the consent and the five questions",
+      "text": "In Survey questions, write the consent question first (required, a refusal ends the call), then add Q1 to Q5 with their answer types, Required switches and follow-ups.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    },
+    {
+      "name": "Add the installed customers",
+      "text": "In Segments, import a CSV or XLSX of customers installed three to six weeks ago, with system, install_date and crew_lead columns, or pick a segment built in Telephony → Segments.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the channel",
+      "text": "In Retry logic, set Max retry attempts to 2, the three Retry on delays, and tick all three Do not retry on reasons. In Outbound channel, choose your channel and Maximum parallel calls 3, then save on Review."
+    },
+    {
+      "name": "Schedule, test, launch",
+      "text": "On the campaign page, set the start, last day, calling hours per weekday and the time zone. Place a test call to your own phone with a sample contact, then Launch.",
+      "screen": "media/screens/campaign-report.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What happens if the customer reports a fault during the survey?",
+      "a": "The prompt tells the assistant to thank them, say the service team will call today and give the service number. The answer to Q1 and its follow-up show the fault in the report."
+    },
+    {
+      "q": "Can the assistant offer a service plan to happy customers?",
+      "a": "This script does not, on purpose: it keeps the call a feedback call. Offer plans in a separate promotion campaign to customers who agreed to hear about them."
+    },
+    {
+      "q": "What if the customer says it's not a good time?",
+      "a": "The consent question comes first and a refusal ends the call. Declined calls are not retried when Person declined the call is ticked under Do not retry on."
+    },
+    {
+      "q": "Can I hear the call before customers do?",
+      "a": "Yes. A test call rings your own phone with the campaign's exact assistant, prompt, first message and survey questions, filled with a sample contact."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/solar-installers/crm/",
+    "/industries/home-services/crm/",
+    "/templates/call-script/open-quote-follow-up/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule",
+      "title": "Complying with the Telemarketing Sales Rule - FTC",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.fcc.gov/public/attachments/DOC-400393A1.txt",
+      "title": "FCC press release on AI voices in robocalls under the TCPA (February 2024)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-survey-answers.png",
+    "media/screens/campaign-report.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.survey: answers extracted per call into a report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.firstMessage.*, step2.intro.*: First message, Prompt spoken before the questions",
+    "FE locales/en/telephony-campaigns-wizard.json editor.consent.*: consent required first, a refusal ends the call; editor.types.*: A number on a scale / They say yes or no / One of the options you write / Whatever they say; editor.question.requiredTitle; editor.followUp.*; editor.end",
+    "FE locales/en/telephony-campaigns-wizard.json step2.languages.*: Call languages override for this campaign only",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; custom-field codes",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: segments, CSV/XLSX import; step5.*: Max retry attempts, Retry on with delay, Do not retry on; step6.*: Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json checklist.*: schedule, calling hours, time zone, test calls before Launch; testCallForm.intro",
+    "FE locales/en/telephony-campaigns.json outcomeChart.*; BRIEF 4.7: Outcome breakdown, survey answers per question, Export",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail"
+  ],
+  "updated": "2026-12-10"
+}

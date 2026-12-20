@@ -68,6 +68,10 @@ function localize(href, prefix, pages) {
  */
 export function prepareTree(html, pagePath) {
   const tree = /** @type {Node} */ (parsePage(html));
+  // A block marked data-english-only (links to the English-only pages: src/pseo/config.mjs) is not on the made copies.
+  each(tree, (n) => {
+    if (n.children?.length) n.children = n.children.filter((c) => c.type !== 'element' || c.properties?.dataEnglishOnly === undefined);
+  });
   const main = find(tree, 'main');
   const h1 = main && find(main, 'h1');
   if (LEGAL_PAGES.has(pagePath) && h1) {

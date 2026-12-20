@@ -1,0 +1,160 @@
+{
+  "set": "industries",
+  "slug": "campsites/website-chatbot",
+  "title": "Website Chatbot for Campsites: Pitches, Hook-Ups and Dogs",
+  "description": "A website chatbot for campsites: answers pitch, hook-up, awning, dog and arrival questions from your site rules and checks free pitches in the chat.",
+  "h1": "Website chatbot for campsites and touring parks",
+  "target_phrase": "website chatbot for campsites",
+  "answer": "A campsite's website chatbot answers campers from your own site rules: which pitch fits their tent, caravan or motorhome, hook-up amps, awnings, dogs, fires and BBQs, quiet hours and late arrival. It collects unit type, length and dates, checks free pitches in your booking system through an assistant action, and passes groups, refunds, mobility needs and emergencies to the office.",
+  "takeaways": [
+    "Site rules, the pitch guide and the facilities list become the chat's answers, kept in sync with your website.",
+    "Session variables record unit type, length, hook-up and dogs, so the office sees the pitch need on the contact.",
+    "Free pitches are checked in your booking system through an assistant action during the chat.",
+    "Club rallies start from the Quote request from a chat template; large units get a scored pitch-fit callback.",
+    "A QR code on the noticeboard brings campers already on site into the same chat."
+  ],
+  "sections": [
+    {
+      "h2": "What do campers ask a campsite's web chat before they book?",
+      "md": "Campers plan around their kit. A family with a six-berth tent, a couple towing a caravan and a driver with an eight-metre motorhome want different pitches, and they ask before they pay a deposit. A campsite's web chat sees questions like these, mostly in the evenings from January to June:\n\n- \"Our motorhome is 8.2 m. Will it fit on a standard hardstanding, and can we get to it without a tight turn?\"\n- \"Is electric included, and is it 10 amp or 16 amp? Our cable is 25 m.\"\n- \"Can we put a porch awning up on a grass pitch, or only full awnings on hardstanding?\"\n- \"We have two dogs, one is a Staffie. Are they both allowed?\"\n- \"Are campfires allowed on the pitch, or only BBQs off the ground?\"\n- \"What time is the barrier closed? Our ferry docks at 22:30.\"\n- \"Is there a motorhome service point for grey water and the cassette toilet?\"\n- \"Can my son pitch a small tent next to our caravan on the same pitch?\"\n- \"Are there quiet hours? We're coming with a baby.\"\n- \"Is the toilet block heated in October?\"\n- \"Which pitches are flat enough for a trailer tent?\"\n- \"Do you take groups? Twelve caravans from our club in September.\"\n\nMost of these have one right answer that already sits in the site rules, the pitch map or the price list. The chat gives that answer at 21:30, when the warden is doing the evening round and the office phone is on the answerphone."
+    },
+    {
+      "h2": "Which answers come from the chat, and which go to the warden or the office?",
+      "md": "**The chat answers from your own site rules.** Upload the site rules, the pitch guide and the facilities list under **Learning Context → Documents** (PDF, Word or Excel), and add the website under **Websites**, which is crawled with its sub-pages and kept in sync, so a change to this year's opening dates reaches the chat without anyone retyping it. On the **Features** page, set **What it answers** to **Only what it has learned** and write a **Reply to other questions**: \"I can help with pitches, facilities, dogs, arrival times and bookings at [site name]. For anything else, leave your email and the office will reply.\"\n\n**People handle what needs judgement.** In **Human Handoff**, turn on **Hand chats to your team**. A camper who asks for a person is always handed over. Under **Your own reasons**, write your site's cases:\n\n> Hand over when the camper asks to book for more than [4] units together, needs a pitch close to the toilet block for a mobility reason, asks whether medical equipment can run on the hook-up, asks for a refund or disputes a charge, reports lost property, complains about another camper or about a pitch, or describes an emergency on site.\n\nThe camper sees \"Connecting you to an operator…\", the assistant stops, and the chat waits in **Messages** for the office. Write an emergency line into the persona's **Custom instructions** too: \"If someone describes a fire, an injury or a person in danger on the site, tell them to call [emergency number] now, then give the warden's mobile, [number].\"\n\nThe line between the two is simple: anything printed in your rules is the chat's job; anything that depends on one camper's needs, money or safety is a person's job."
+    },
+    {
+      "h2": "How does the chat match a camper to the right pitch?",
+      "md": "Pitch type is the question behind most campsite enquiries, so make the chat collect the facts that decide it. On the **Session Variables** page, add these; they are filled once a conversation ends and can be written onto the contact:\n\n| Name | Type | What to look for |\n|---|---|---|\n| unit_type | One of a list | Tent, Trailer tent, Caravan, Motorhome, Campervan, Glamping |\n| unit_length_m | Number | The length of the caravan or motorhome in metres, with the A-frame or towbar if they give it |\n| needs_hook_up | Yes or no | The camper wants electric on the pitch |\n| dogs | Number | How many dogs come with the party |\n| arrival_date | Text | The first night they want, as they write it |\n| nights | Number | How many nights they ask for |\n\nAdd the presets **Name**, **Email** and **Summary**. In **CRM → Settings → Custom fields**, sync them into contact fields, so the office sees \"Motorhome, 8.2 m, hook-up, 2 dogs\" on the contact without reading the chat.\n\nTo answer \"have you got a hardstanding with electric for the 14th?\", connect your booking system as an assistant action under **Actions** (**From a cURL command**, **Connect n8n** or **New action**), with arrival date, nights, unit type and length as its inputs. Keep the API key as `{{secrets.booking_key}}` and press **Test** before you rely on it. In the chat, the assistant then answers from what the booking system returns and gives the booking link it sends back."
+    },
+    {
+      "h2": "Which Features settings suit a campsite website?",
+      "md": "- **Suggested questions**: three or four taps under the welcome message, such as \"Which pitch fits my motorhome?\", \"Dogs on site\", \"Arriving late\", \"Electric hook-up\".\n- **Lead collection**: turn on **Collect leads** with **When it asks** set to **When the visitor shows interest**, and tick name and email under **Fields a lead needs**. A camper comparing three sites leaves if asked for a phone number first. When a lead is saved, the contact is found or created by email, then phone, the collected values are written on it and the chat is linked; a chat that showed interest also gets a follow-up task due in 24 hours.\n- **Visitors can send**: turn on **Images**, so a camper can send a photo of an awning or a large unit when they are unsure it fits.\n- **Calls and contact requests**: a camper can ask for a call; the request opens in the **Inbox** and is emailed to the office.\n- **Chat hours**: leave it on **Always**. Trips are planned after work.\n- **Show the Call button in the chat** (on the **Voice** page): campers who would rather talk than type can speak to the assistant from the chat.\n\nUnder **Publish**, add the chat **On your website** for every page, put it **Inside a page** on the pitch guide, and print **A link** as a QR code on the welcome leaflet and the noticeboard by reception, so campers already on site can ask \"when does the shop open?\" from their pitch."
+    },
+    {
+      "h2": "Which questions and answers should a campsite load for the web chat?",
+      "md": "Add these under **Learning Context → Questions and answers**; the assistant gives these exact answers when a camper asks in their own words. Replace the [brackets]. The persona, 20 more pairs and handoff text for every channel are in the [campsite assistant starter](/templates/assistant-starter/campsite/).\n\n1. **Q:** What amp is the electric hook-up? **A:** Every electric pitch has a [16-amp] supply. You need a [25 m] orange hook-up cable with a blue plug; we can lend one if you forget yours.\n2. **Q:** How long can my motorhome be? **A:** Standard hardstandings take units up to [7.5 m]. Our [large hardstandings] take up to [9 m]. Tell me your length and I'll check which you need.\n3. **Q:** Can I put up a full awning? **A:** Yes, on [all hardstandings and grass pitches]. Porch awnings fit every pitch. Please keep [3 m] between your unit and the next one.\n4. **Q:** Where do I empty my cassette toilet? **A:** At the chemical disposal point next to [the main toilet block]. Grey water goes in the drain at the motorhome service point by [the entrance].\n5. **Q:** Can we have a second tent on our pitch? **A:** One small extra tent for [children of the same party] is fine on [grass pitches] if it fits inside the pitch markers.\n6. **Q:** We arrive after the barrier closes. What do we do? **A:** The barrier closes at [22:00]. Tell us your arrival time when you book and we'll send late-arrival instructions; you park in the late-arrival bay and pitch in the morning.\n7. **Q:** Can we have a campfire? **A:** [Campfires are only allowed in the fire pits we hire out.] BBQs must be raised off the grass. When a fire ban is in force, the noticeboard and this chat say so.\n8. **Q:** When are quiet hours? **A:** From [22:30] to [7:30]. No music, generators or car doors slamming during those hours, please.\n\nKeep each answer short: campers read them on a phone in a car park."
+    },
+    {
+      "h2": "How should calls to large-unit campers be scored?",
+      "md": "Some chats end with \"I'll ring to check my motorhome fits\". When the office calls back a camper with a large caravan or motorhome, the call decides whether they book or go elsewhere, and a wrong promise means a unit that cannot reach its pitch. If those calls are recorded, score them in **Voice QA → Departments → the department → Scoring → Rules**: create a category \"Pitch-fit callbacks\" with \"What it covers\": \"an outgoing call to a camper with a caravan or motorhome who asked in the chat whether it fits\", scored **Only on calls it applies to**, rule type **Outgoing**, with **Weighted Scoring** so the rules in the table add up to 100.\n\nSet an **Outcome** \"Pitch booked\" (Yes or No) with reasons under **When it is not a success**: Unit too long, No hook-up pitch free, Dates full, Dog rules, Price. **Reports** then shows \"Why calls were not Pitch booked\" as counts, which tells you whether to add more large pitches or change the dog rule."
+    },
+    {
+      "h2": "Which workflow handles club and rally bookings from the chat?",
+      "md": "Club rallies and group bookings are quotes, not instant bookings. Start from the ready template **Quote request from a chat** (**Workflows → Templates → Use this template**). When a chat visitor asks for a quote, it makes a task to prepare it, due in 2 hours, tells the person who has it, and emails the visitor that the quote is on its way when they left an email. Before you turn it on:\n\n- It reads the value your assistant collects under \"intent\". Add a session variable named intent (One of a list: Pitch booking, Group or rally quote, Glamping, Other) or change the name the template reads.\n- Change the task owner from the account owner to the person who handles groups.\n- Add a step after the task: **Add or remove tags** with \"Rally enquiry\", so these contacts are easy to find next season.\n\nRun it from **Tests** on a real chat first: a test runs the steps without writing anything."
+    },
+    {
+      "h2": "Which numbers show the chat is filling pitches?",
+      "md": "- **What campers ask about**: intents on the assistant's **Analytics** page. If \"late arrival\" climbs in May, add the late-arrival steps to the booking confirmation.\n- **Answer quality**: average score, satisfaction and the needs-improvement list on **Analytics**; read the chats it flags and add a missing pair under Questions and answers.\n- **Leads from the chat**: new contacts with the synced unit_type field in **CRM → Contacts**, and follow-up tasks in **CRM → Tasks**.\n- **Group quotes**: the template's **Runs** tab and contacts tagged \"Rally enquiry\".\n- **Pitch-fit callbacks that book**: the \"Pitch booked\" outcome in **Voice QA → Reports → Progress**."
+    },
+    {
+      "h2": "What does a spring evening of chats look like? An example",
+      "md": "An illustration for a 90-pitch touring park in April, not measured data:\n\n- **19:00-22:00**: 31 chats. Eighteen are about hook-up amps, awnings, dogs and the barrier time, answered from the site rules. Six campers ask about availability; the booking action finds free pitches for four of them and sends the booking link.\n- **20:40**: a camper with a 9.1 m motorhome asks whether it fits. The chat collects unit_type Motorhome and unit_length_m 9.1 and offers a call; the request opens in the Inbox.\n- **21:15**: a caravan club secretary asks for a quote for 12 units in September. The Quote request from a chat workflow creates a task for the groups manager, due in 2 hours, and they pick it up at 8:00.\n- **21:50**: a camper asks whether their CPAP machine will run on the hook-up. That matches a handoff reason, so the chat waits in Messages for the office, who reply in the morning.\n- **Next day, 10:00**: the office calls the motorhome owner, confirms the large hardstanding and the access route, and books three nights."
+    },
+    {
+      "h2": "Do campers need the countryside rules as well as the site rules?",
+      "md": "Many campers walk straight off the site onto footpaths, so the questions \"can we take the dog up the hill?\" and \"can we light a stove on the beach?\" come to the chat too. Load the relevant official guidance for your country alongside your site rules.\n\nIn England and Wales, the Countryside Code tells visitors not to light fires and to only have BBQs where signs say they can, to always put a BBQ out and make sure the ashes are cold, and to call 999 if they see an unattended fire. It also says that between 1 March and 31 July dogs must be on a lead on Open Access land, even if there is no livestock on the land (GOV.UK, The Countryside Code: advice for countryside visitors, read 10 December 2026).\n\nAdd a pair such as \"Can we walk the dog on [the fell/the headland]?\" whose answer quotes your local access rules, and keep the site's own fire and dog rules separate, so campers know which rule belongs to whom. Outside England and Wales, check the rules that apply where your site is."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for pitch-fit callbacks to campers with large units (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the chat",
+        "Says which unit and dates the camper asked about in the chat",
+        "10"
+      ],
+      [
+        "Confirms the full length",
+        "Asks for the unit length including the A-frame, towbar or bike rack",
+        "20"
+      ],
+      [
+        "Checks hook-up and awning",
+        "Asks whether they need electric and what awning they bring, and names the pitch that takes both",
+        "20"
+      ],
+      [
+        "Describes the access route",
+        "Explains the route to the pitch for a large unit, any tight turns or slopes, and where to wait on arrival",
+        "20"
+      ],
+      [
+        "States the site rules that matter",
+        "Mentions dog, fire and quiet-hour rules that affect this party",
+        "15"
+      ],
+      [
+        "Agrees a clear next step",
+        "Books the pitch or says when the booking link or a reply will arrive",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chat tell a camper which pitch type to book?",
+      "a": "Yes, from your pitch guide. It asks for the unit type, length and whether they need electric, and answers from what you loaded. When your booking system is connected as an assistant action, it also checks which of those pitches are free on their dates."
+    },
+    {
+      "q": "Will it give out the barrier code?",
+      "a": "Only if you load it, and most sites should not. Put the late-arrival steps in the answers instead and send the code from the office to the booked camper."
+    },
+    {
+      "q": "Does the chat work for campers already on site?",
+      "a": "Yes. Print the chat's link as a QR code on the welcome leaflet and noticeboard; campers then ask about the shop, the showers or the bin store from their pitch."
+    },
+    {
+      "q": "Can it answer campers from abroad?",
+      "a": "The chat interface is in 24 languages and the assistant replies in the language the camper writes in, so a Dutch or German family gets the site rules in their own language."
+    },
+    {
+      "q": "What if a camper types that there is a fire or an injury on site?",
+      "a": "Your Custom instructions tell it to give the emergency number and the warden's mobile at once, and the matching handoff reason passes the chat to your team in Messages."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/hotels-travel/",
+    "/templates/assistant-starter/campsite/",
+    "/industries/campsites/whatsapp-assistant/",
+    "/templates/workflow/quote-request-from-chat/",
+    "/blog/add-ai-chatbot-to-your-website/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/the-countryside-code/the-countryside-code-advice-for-countryside-visitors",
+      "title": "The Countryside Code: advice for countryside visitors - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-documents.png",
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Documents (PDF, Word, Excel, CSV...), Websites (crawled with sub-pages, kept in sync), Questions and answers (exact answers in their own words; Add a question), Web search",
+    "FE locales/en/agents-features.json: Suggested questions; What it answers (Anything / Only what it has learned, Reply to other questions); Lead collection (Collect leads, When it asks, Fields a lead needs); Images / Files; Calls and contact requests (Inbox + email, Also send to); Chat hours (Always / Only during set hours, Message outside working hours on WhatsApp, Messenger, Instagram, Telegram); NPS Survey",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked, follow-up task due in 24 hours when interest shown",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, The visitor asks for a person (Always), Your own reasons (checked against each message), Message when handing over to a person (sent once on WhatsApp, Messenger, Instagram, Telegram), Connecting you to an operator, waits in Messages, back after 20 minutes by default, Answer outside business hours",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; types Text, Number, Yes or no, One of a list, Several from a list; presets Name, Phone, Email, Summary; lowercase_with_underscores",
+    "FE locales/en/crm-settings.json customFields.sync.*: contact custom fields from what assistants collect (Sync assistant variables)",
+    "FE modules/agents/actions/ActionsPage.tsx: From a cURL command / Connect n8n / New action; secrets {{secrets.name}}; Test (chat channels only, BRIEF section 0)",
+    "FE locales/en/agents-voice.json chatCall.*: Show the Call button in the chat; visitors talk to the assistant by voice",
+    "FE locales/en/agents.json publish.*: On your website, A link (works as a QR code), Inside a page (width/height)",
+    "FE locales/en/agents-features.json requests.contactHint: Calls and contact requests open in the Inbox and are emailed to the team",
+    "API apps/backoffice-api/src/modules/workflow/templates/quote-request-from-chat.template.ts: ASSISTANT_INFO_COLLECTED, intent contains \"quote\", task due in 2 hours to account owner, notify, email visitor if email collected",
+    "FE locales/en/workflows-elements.json + FE modules/workflows/elements/defs/triggers.ts: triggers On collected info updated, On a schedule, On chat resolved, On contact created from chat; steps If / else, For each, Wait, Find records, Create task (Task, Notes, Assign to, Due, Type of task, Link to contact), Add or remove tags, Notify, Update the thread, Send WhatsApp template, Send email; Tests run without writing; Runs tab",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*: General on every call; custom category Only on calls it applies to (What it covers); Weighted Scoring; outcome.* Yes or No / One of a few choices, Counts as a success, When it is not a success; voiceqa-reports.json Why calls were not <outcome>",
+    "FEAT: assistant Analytics sessions analysed, average score, satisfaction, sentiment, intents, needs-improvement; screen assistant-analytics.png",
+    "FEAT: chat widget interface in 24 languages; replies in the visitor's language"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

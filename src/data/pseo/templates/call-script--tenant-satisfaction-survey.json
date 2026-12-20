@@ -1,0 +1,119 @@
+{
+  "set": "templates",
+  "slug": "call-script/tenant-satisfaction-survey",
+  "lang": "en",
+  "title": "Tenant Satisfaction Survey Call Script (AI Survey)",
+  "description": "A tenant satisfaction survey call script for AI phone surveys, shaped by the English tenant survey rules: options read in full, purpose first, no leading.",
+  "h1": "Tenant satisfaction survey call script",
+  "target_phrase": "tenant satisfaction survey call script",
+  "answer": "This script runs a tenant satisfaction survey by AI phone call. The consent question states the survey's purpose, Q1 uses the overall satisfaction wording from the Regulator of Social Housing's tenant survey requirements, and every question's five answers are read in full. The assistant never leads, stops the survey for dangerous repairs, and gives the right numbers. Results come per question in the survey report.",
+  "takeaways": [
+    "Q1 uses the regulator's overall satisfaction question and its five answers.",
+    "Every option is read in full and repeated in full when a tenant asks.",
+    "The purpose of the survey is stated before consent, as the requirements expect.",
+    "Dangerous repairs stop the survey and get the emergency numbers.",
+    "An estate field splits the export without ever being read out."
+  ],
+  "sections": [
+    {
+      "h2": "The tenant satisfaction survey call script",
+      "md": "Enter these blocks in the campaign wizard in order. Square brackets mark the wording you copy from the regulator's document or write for your own organisation.\n\n```text\nCAMPAIGN DETAILS\nName:           Tenant survey - [quarter, year]\nCampaign type:  Survey (answers are extracted per call into a report)\nDescription:    A sample of tenants across all estates and tenure types. Overall\n                satisfaction, repairs, home condition and safety, being listened to.\n\nAI AGENT\nAssistant:      [your voice assistant]\nFirst message:  Hello {{firstName}}, this is the automated survey assistant calling for\n                [Landlord name], your landlord, from [number]. I'm calling about our\n                tenant survey.\nPrompt:\n  You run a short tenant survey for [Landlord name]. Speak slowly and clearly.\n  - Read every question and all of its answer options in full, exactly as written.\n    If the tenant asks to hear the options again, repeat them all.\n  - Never suggest an answer, comment on an answer, or explain the landlord's side.\n  - If the tenant reports something dangerous now (a gas smell, no heating or hot\n    water, a serious leak, electrics sparking), stop the survey and tell them to call\n    [emergency repairs number]; for a gas smell, [gas emergency number] first.\n  - If they want to report a repair or complaint, say the survey cannot log it and\n    give [repairs or complaints number and hours]. Then ask if they want to continue.\n  - A carer, relative or interpreter may answer on the tenant's behalf if the tenant\n    asks them to.\n  - If they ask not to be called again, confirm and end the call.\n\nSURVEY QUESTIONS\nConsent (read exactly; required; a refusal ends the call):\n  \"This survey helps [Landlord name] understand how tenants feel about its services,\n   and the results are used to calculate and publish its tenant satisfaction measures.\n   It takes about four minutes. Are you happy to take part?\"\n\nQ1  Taking everything into account, how satisfied or dissatisfied are you with the\n    service provided by [Landlord name]?\n    Answer type: One of the options you write\n    Options:     Very satisfied / Fairly satisfied / Neither satisfied nor\n                 dissatisfied / Fairly dissatisfied / Very dissatisfied\n    Required:    on\nQ2  [Repairs: copy the regulator's wording, or your own for a pulse survey]\n    Answer type: One of the options you write (same five options)\n    Required:    on\nQ3  [Home well maintained: wording as above]\n    Answer type: One of the options you write (same five options)\n    Required:    on\nQ4  [Home is safe: wording as above]\n    Answer type: One of the options you write (same five options)\n    Follow-up on Fairly dissatisfied / Very dissatisfied:\n                 \"Is there anything about your home's safety you'd like us to know?\"\n    Required:    on\nQ5  [Landlord listens to tenant views and acts on them: wording as above]\n    Answer type: One of the options you write (same five options)\n    Required:    on\nQ6  Is there anything else you want [Landlord name] to know?\n    Answer type: Whatever they say\n    Required:    off\n\nPlaceholders: {{firstName}} (built in); {{estate}} (contact custom field, used only\nto filter the report, never read out)\n\nRETRY LOGIC\nMax retry attempts:  3\nRetry on:            No answer - after 1440 min\n                     Busy      - after 30 min\n                     Failed    - after 120 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nChannel:                [line showing your main housing number]\nMaximum parallel calls: 6\n\nSCHEDULE\nCalling hours:  Mon-Fri 10:00-13:00 and 16:00-19:30, Sat 10:00-13:00\nTime zone:      Europe/London\n```"
+    },
+    {
+      "h2": "How does this script follow the tenant survey requirements in England?",
+      "md": "Registered providers of social housing in England collect tenant satisfaction measures, and the Regulator of Social Housing's **Tenant survey requirements** (GOV.UK, published March 2023, updated April 2024, read 10 December 2026) set out how. Several points shape this script:\n\n- **Telephone is allowed.** The requirements say providers can use any standard collection method, including telephone, and may combine methods.\n- **Read in full.** In telephone or face-to-face surveys, the question must be read followed by its response options in full, and repeated in full if a tenant asks for a reminder. The prompt's first rule does exactly this.\n- **Purpose first.** The purpose of the survey must be communicated at the start, including that it will be used to calculate the tenant satisfaction measures the landlord publishes. The consent question carries that sentence.\n- **No leading.** Providers must make sure participants are not led toward a particular point of view, including in introductory wording. Follow-ups come after the measured answer and are neutral.\n\nQ1 uses the overall satisfaction wording and the five answers from the requirements (TP01). The other measures, TP02 to TP12, cover repairs, home maintenance and safety, being listened to, being kept informed, fair treatment, complaints, communal areas, neighbourhoods and anti-social behaviour; copy their exact wording from the document. Providers with 1,000 or more homes survey at least once a year. Whether an automated phone survey meets every part of the requirements for your official return, including sampling, is for you to check against the full document; this page is not regulatory advice."
+    },
+    {
+      "h2": "Who else can use it?",
+      "md": "The questions work for any landlord that wants to hear from tenants on a regular cycle: housing associations between official survey rounds, councils, build-to-rent operators, student accommodation, and property managers working for individual owners. Outside the official measures, you are free to shorten the survey to three questions and run it each quarter on a fresh sample, which gives a trend line instead of one number a year."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Shorter pulse**: keep Q1, Q2 and Q6 for a two-minute call between full surveys.\n- **Other measures**: add questions for complaints handling or communal areas, using the same five options so the report compares like with like.\n- **Accessibility**: tenants who prefer another language can be surveyed in a separate campaign with **Call languages** overridden on the AI agent step; offer post or online for tenants who cannot use the phone.\n- **Estates**: {{estate}} is not read out. It exists so the export can be split by estate. Tenants without it are still called.\n- **Stopping mid-way**: if a tenant asks to be called back later, the survey can be rescheduled at their request (up to 24 hours ahead, twice at most), and the callback resumes at the next unanswered question without asking consent again."
+    },
+    {
+      "h2": "How do you read the results?",
+      "md": "The survey report shows each question with the split across the five answers and the comments from follow-ups and Q6, which you can filter by question and answer in **Comments**. Read the Q4 follow-ups daily while the survey runs: a tenant who says their home is unsafe should get a call from the repairs or safety team, not wait for the quarterly report. **Export** the survey report and join it to your tenancy data by estate and tenure. The **Outcome breakdown** (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) helps you see which groups the phone reaches less often, so you can top up with other methods."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the survey",
+      "text": "In Telephony → Call Campaigns → New campaign, name the survey round and choose Survey."
+    },
+    {
+      "name": "Write the agent prompt",
+      "text": "Choose the assistant, paste the first message and the prompt, and fill in your emergency repairs, gas emergency and complaints numbers."
+    },
+    {
+      "name": "Enter the consent and questions",
+      "text": "Paste the consent wording with the purpose sentence. Add Q1 to Q5 as One of the options you write with the five answers each, Q4's follow-up on the two dissatisfied answers, and Q6 as Whatever they say.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    },
+    {
+      "name": "Choose the sample",
+      "text": "In Segments, pick a segment of tenants across estates and tenure types, or import a CSV or XLSX with an estate column.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Retries and calling line",
+      "text": "Allow 3 retries spread across days, tick the three Do not retry on reasons, and choose a line that shows your main housing number with 6 parallel calls."
+    },
+    {
+      "name": "Test, then launch",
+      "text": "Set calling hours in Europe/London, make test calls with a colleague acting as a tenant who reports a gas smell, and launch when the survey stops as it should.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can tenants report repairs during the survey?",
+      "a": "The survey does not log repairs. The assistant gives the repairs number and hours and, for anything dangerous, stops the survey and gives the emergency numbers."
+    },
+    {
+      "q": "Why read out all five answer options every time?",
+      "a": "The regulator's requirements ask for questions and options to be read in full on the phone, and it also keeps answers comparable between tenants and rounds."
+    },
+    {
+      "q": "Can a relative answer for an elderly tenant?",
+      "a": "Yes, if the tenant asks them to. The prompt allows a carer, relative or interpreter to answer on the tenant's behalf."
+    },
+    {
+      "q": "How do we compare estates?",
+      "a": "Add an estate custom field to each contact before import. It is never read out, but the exported report can be split by it."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/industries/property-management/ai-receptionist/",
+    "/templates/assistant-starter/property-management/",
+    "/templates/call-script/customer-satisfaction-survey/",
+    "/blog/ai-outbound-call-campaigns/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/tenant-satisfaction-measures-tenant-survey-requirements",
+      "title": "Tenant Satisfaction Measures - Tenant survey requirements - Regulator of Social Housing, GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-survey-answers.png",
+    "media/screens/campaign-contacts.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.outreach / survey / promotion: write the script yourself; answers extracted per call into a report; accepted / declined / callback conversion report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message replaces the assistant's greeting, Call languages override for this campaign only, Custom script / Pitch script replaces the assistant's prompt, Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; other tokens are contact custom-field codes",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (commit c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail",
+    "FE locales/en/telephony-campaigns-wizard.json editor.*, questions.*: consent Required first, read out exactly as written, a refusal ends the call; A number on a scale / They say yes or no / One of the options you write (options as words) / Whatever they say; Required; follow-up question asked on chosen answers",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: pick segments or Add all CRM contacts (contacts with a phone number); BRIEF 4.7 CSV/XLSX import; Telephony -> Segments",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed each with Retry after (min), Do not retry on: Person declined the call / Conversation finished / Person asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Channel (SIP / PBX / Twilio trunk, its caller ID), Maximum parallel calls 1-100",
+    "FE locales/en/telephony-campaigns.json schedule.*, checklist.*: start, last day, calling hours per weekday, time zone (Every contact is called on this clock, wherever they are); Test call places a real call with the campaign's exact configuration; Duplicate copies as a new draft",
+    "FE locales/en/telephony-campaigns.json outcomeChart.labels.*: Outcome breakdown Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped; contacts.columns.*: Status, Retries, Last call, Duration, Recording, Result; contacts.row.playRecording, openVoiceQa",
+    "FE locales/en/telephony-campaigns.json surveyReport.*, comments.*: per-question answers, Average for scales, Yes share, comments filtered by question and answer with Respondent column; report.exportLabel survey report export",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-survey-realtime.service.ts reschedule(): respondent asks to be called back in N minutes (up to 24 hours, at most 2 times); campaign-dispatcher.service.ts callbackSurveyScript: the callback carries on from the first unanswered question without asking consent again"
+  ],
+  "updated": "2026-12-10"
+}

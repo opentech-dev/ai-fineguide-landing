@@ -1,0 +1,117 @@
+{
+  "set": "templates",
+  "slug": "workflow/lost-deal-win-back",
+  "lang": "en",
+  "title": "Lost Deal Win-Back Automation: Workflow Recipe",
+  "description": "A FineGuide workflow recipe: when a deal is marked lost, tag it Win-back, note it on the deal, and book a call task for its owner three months later.",
+  "h1": "Win back lost deals with a call booked three months out",
+  "target_phrase": "lost deal win-back automation",
+  "answer": "Build it in Workflows → New workflow. When a deal's status becomes LOST, the recipe tags the deal Win-back, writes a comment saying when and by whom it was lost, and creates a Call task for the deal's owner due three months from that day. The owner rings back when budgets and contracts have moved on, with the deal and its lost reason one click away.",
+  "takeaways": [
+    "A recipe you build yourself from New workflow; it is not on the Templates tab.",
+    "Starts only on a change to LOST, the same way the Deal won template watches for WON.",
+    "The due date is set straight on the task with In… 3 months from now, so the run finishes the same day.",
+    "Everything hangs off the lost deal, so its history, lost reason and the new task sit together."
+  ],
+  "sections": [
+    {
+      "h2": "Why come back to a lost deal at all?",
+      "md": "Many deals are lost for reasons that expire: the budget was spent this quarter, the customer just signed a one-year contract elsewhere, the decision-maker left, the timing was wrong. The customer is often as interested in three months as they were before, and nobody remembers to ask. A CRM full of lost deals is a list of people who already know you.\n\nThis recipe makes the follow-up automatic. It suits B2B services, software sold on annual plans, installers whose customers postponed a project, event venues and training companies, any business where *not now* is a common answer."
+    },
+    {
+      "h2": "The recipe",
+      "md": "Every label is the builder's; the tag name and the three-month gap are choices you can change.\n\n```text\nRecipe: book a win-back call three months after a deal is lost\nBuild it from: Workflows → New workflow   (your own recipe; Templates does not list it)\n\nWHEN  On a record changing\n      Which record: A deal\n      Which field: status\n      Only when it becomes: LOST\n\n1. Add or remove tags  \"Mark for win-back\"\n     Add tags: Win-back        On: The deal\n\n2. Add a comment  \"Note the plan on the deal\"\n     On: The deal\n     Comment: Lost on {{change.changedAt}} by {{change.changedBy.name ?? a workflow}}.\n              A win-back call is booked for three months from today.\n\n3. Create task  \"Check back in three months\"\n     Task:   Win-back: call {{lead.contact.name ?? the customer}} about {{lead.name}}\n     Notes:  Lost on {{change.changedAt}}, worth {{lead.value}}.\n             Read the lost reason on the deal before calling: has the\n             budget, timing or supplier situation changed?\n     Or a person from the run: Deal › Owner\n     Assign to: your sales lead   (when the deal has no owner)\n     Due:    In… 3 months from now\n     Type of task: Call\n     Link to deal: the deal the run is about\n```"
+    },
+    {
+      "h2": "How does the trigger know a deal was lost?",
+      "md": "**On a record changing**, set to *A deal*, field *status*, *Only when it becomes LOST*, starts once each time a deal's status changes to Lost. That happens when a salesperson marks it lost on the deal page or drags it into the pipeline's lost column; both go through the same status change, which asks for a lost reason. The run starts with the deal as the CRM holds it now, its contact, and the change itself: **{{change.changedAt}}** is when it was lost and **{{change.changedBy.name}}** who marked it.\n\nThe lost reason is chosen from your list in CRM → Settings → Lost reasons and stays on the deal. The task notes point the owner to it, since *chose a competitor* and *no budget this year* call for different openings."
+    },
+    {
+      "h2": "Why a due date three months out instead of a Wait?",
+      "md": "A **Wait** step can pause a run, and anything up to about a month is what it is for. For a quarter, the clean way is to create the task today with a due date in the future. **Due** on Create task has an *In…* tab that counts *days*, *weeks* or *months from now* on the workflow's calendar, so *3 months* from 9 December is 9 March. The run is complete the moment the deal is lost, nothing waits in the background, and the task is visible on the board from day one for anyone planning ahead.\n\nThe task goes to the deal's owner, read from the run, and to your sales lead when the deal has none. Tasks with a deadline are among those your team can sync with Google Calendar, so the call can appear in the owner's calendar on the day."
+    },
+    {
+      "h2": "Testing it on a deal that is still open",
+      "md": "In **Tests**, pick any deal and fill in what changed: field *status*, new value *LOST*. **Run test** lists the tag it would add, the comment text and the task with its due date three months ahead, and changes nothing on the deal. Try the case with a deal that has no owner to see the fallback assignee. Then press **Publish** and set the status to **Active**."
+    },
+    {
+      "h2": "Variations",
+      "md": "- **Shorter gaps for bigger deals.** Put a **Split path** first: deals whose **Value is at least 50000** get a task due in 6 weeks, the rest in 3 months.\n- **Tag the person as well.** Add an **If / else** on *Deal › Contact › Contact ID is not empty* and, under Yes, **Add or remove tags** *Win-back* on the contact, so a marketing list by tag can include them.\n- **Clean up on a win.** In your deal-won workflow, add *Remove tags: Win-back* on the deal for the ones that came back."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the workflow",
+      "text": "Press New workflow in Workflows and choose On a record changing. Set Which record to A deal, Which field to status and Only when it becomes to LOST.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Tag and comment",
+      "text": "Add Add or remove tags with Win-back on The deal, then Add a comment on The deal with the date and who marked it lost.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Book the call",
+      "text": "Add Create task, use Deal › Owner as the person from the run with a fallback teammate, open the In… tab under Due and choose 3 months from now, and set the type to Call.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Test with a pretend loss",
+      "text": "In Tests pick a deal, enter status and LOST as the change, and run it. Nothing is written."
+    },
+    {
+      "name": "Publish and activate",
+      "text": "Press Publish and set the status to Active. The next deal marked lost gets its win-back task.",
+      "screen": "media/screens/crm-tasks-board.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does dragging a deal into the Lost column start it?",
+      "a": "Yes. Moving a card into the pipeline's lost stage closes the deal as lost, with the reason asked for, and that status change is what the trigger watches."
+    },
+    {
+      "q": "Where can I see every deal waiting for a win-back call?",
+      "a": "Filter the deals by the Win-back tag, or open CRM → Tasks and look at the Call tasks due in the coming weeks. Each task links back to its deal."
+    },
+    {
+      "q": "What if the deal is reopened before the three months are up?",
+      "a": "The task stays on the board, linked to the deal, and the owner can close or delete it. A reopened deal shows its open tasks on the deal page, so it is easy to spot."
+    },
+    {
+      "q": "Could the follow-up be an email instead of a call?",
+      "a": "Yes. Set Type of task to Email and write the angle in the notes, for example a new offer or what has changed in your product since they last looked."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/blog/what-is-an-ai-crm/",
+    "/best/ai-crm/",
+    "/templates/workflow/deal-won/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/templates/workflow/deal-stage-alert/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/workflow-step-settings.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:701-722 (Which field + Only when it becomes, compared with the new value); API apps/backoffice-api/src/modules/workflow/templates/deal-won.template.ts triggerConfig { entity lead, field status, becomes WON }",
+    "API apps/backoffice-api/src/modules/crm/lead/lead.service.ts:1179-1239 (afterStatusChanged announces status before/after for WON and LOST), :1240-1290 (changeStatus moves the card to the won or lost stage), :1120-1140 (LOST requires a lost reason); record-changed.ts:90-131 (leadId, contactId, changedById)",
+    "API prisma/schema.prisma DealStatus OPEN / WON / LOST; API apps/backoffice-api/src/modules/workflow/schema/entity-schema.registry.ts:120-125 (status labels Open, Won, Lost)",
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:353-366 (Change: changedAt, changedBy), :680-702",
+    "API apps/backoffice-api/src/modules/workflow/schema/relative-date.ts:64-76 (In… N months from now on the workflow calendar); FE apps/ai-workspace/src/modules/workflows/elements/widgets/advanced.tsx:233-287 + FE locales/en/workflows-widgets.json relativeDate.tabs.in, in.units.months, in.fromNow",
+    "FE locales/en/workflows-elements.json wait.until.help (longer than 30 days stops the run for review)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/add-tags.handler.ts (On: The deal), add-comment.handler.ts:49-55 (On: The deal = the run's deal), create-task.handler.ts:101-136",
+    "API apps/backoffice-api/src/modules/workflow/workflow-crm.service.ts:1102-1104 + FE workflows-help.json manual.steps.movePipeline.watch (the lost stage needs a reason a workflow cannot give)",
+    "BRIEF 4.7 / FEAT: two-way Google Calendar sync of tasks with a deadline; CRM → Settings → Lost reasons",
+    "Recipe built by hand from Workflows → New workflow; not one of the 12 templates in API apps/backoffice-api/src/modules/workflow/templates/index.ts (origin/main efc8eee2f)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json list.header.newWorkflow (New workflow), list.tabs (Yours / Templates); FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.palette.title (Add a step), canvas.insert.add, builder.publish.*; FE locales/en/workflows-builder-tools.json status.* (Draft / Active / Paused), more.settings (Description, time zone, steps per run)",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs on a real record, writes nothing, Change values, Save test, nothing sent or notified); API apps/backoffice-api/src/modules/workflow/engine/context.ts:266 (a test run does not wait), :718 (a test run lists an HTTP request and sends nothing)",
+    "FE locales/en/workflows-help.json sections.values.body.* (values inserted as {{ref}}, fallback {{ref ?? text}}, records followed three deep); API apps/backoffice-api/src/modules/workflow/engine/template.ts:5 ({{ref ?? fallback}})"
+  ],
+  "updated": "2026-12-10"
+}

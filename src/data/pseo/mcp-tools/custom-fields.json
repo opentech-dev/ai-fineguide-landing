@@ -1,0 +1,95 @@
+{
+ "set": "mcp-tools",
+ "slug": "custom-fields",
+ "lang": "en",
+ "category": "CRM",
+ "title": "Custom fields MCP tools: your own CRM fields from AI apps",
+ "description": "The 6 MCP actions for Fineguide custom fields on contacts, deals, companies and tasks: list, add, rename, reorder, hide, delete, sync with assistants.",
+ "h1": "Your own CRM fields, added and kept in order by an AI app",
+ "target_phrase": "crm custom fields mcp",
+ "answer": "Six actions manage custom fields, the fields your organization adds to contacts, deals, companies and tasks. An AI app can list them with their codes, types and choices; add a field to every record of a kind or to one deal type or task type; rename it, change its choices, position or visibility; reorder fields; delete one; and bring deal fields in line with what your assistants collect.",
+ "takeaways": [
+  "Eight field types: text, long text, number, date, link, checkbox, single choice and multiple choice.",
+  "A field's code is what every other action's customFields input is keyed by.",
+  "A field records hold values in is only deleted with force, and the values stay hidden in the records.",
+  "Fields an assistant fills cannot be deleted, only hidden."
+ ],
+ "examples": [
+  {
+   "ask": "Add a Contract end date field to companies",
+   "does": "crm_create_custom_field adds a DATE field to COMPANY records; it appears on every company and can be filled through crm_update_company by its code."
+  },
+  {
+   "ask": "Give deals a Tier field with Gold, Silver and Bronze",
+   "does": "It creates a SINGLE_SELECT field on LEAD (deals) with those three choices."
+  },
+  {
+   "ask": "Which custom fields do our tasks have?",
+   "does": "crm_list_custom_fields with entityType TASK returns each field's code, name, type and choices."
+  },
+  {
+   "ask": "Only show the Site address field on Site visit tasks",
+   "does": "crm_update_custom_field moves the field to that task type, so other tasks no longer show it; values already written stay."
+  },
+  {
+   "ask": "Our assistant collects budget now; add it to deals",
+   "does": "crm_sync_assistant_fields brings the deal fields in line with the values the assistants collect, adding the missing ones."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "What custom fields are for",
+   "md": "Every business tracks something the standard CRM form does not have: a contract end date, a customer tier, a plot number, a fleet size. Custom fields are how Fineguide holds those, on contacts, deals (called LEAD in the field settings), companies and tasks. A field has a name people see, a code the system uses, a type, a position in the form, and for choice fields, its options.\n\nThe code is the piece an AI app cares about most. Every create and update action across the CRM takes a `customFields` input keyed by field code, such as budget: 50000. So the usual flow is: list the fields to learn their codes, then write values through the contact, deal, company or task actions."
+  },
+  {
+   "h2": "Reading the fields",
+   "md": "`crm_list_custom_fields` returns the organization's fields with their code, name, type and choices. It narrows to one kind of record, and to the fields of one deal type or task type. The scope input chooses between only that type's own fields and those plus the fields every record of the kind has. That distinction matters because a field can belong to all deals or only to one deal type, such as a Renewal date that only renewal deals carry."
+  },
+  {
+   "h2": "Adding and changing fields",
+   "md": "`crm_create_custom_field` adds a field to every record of a kind, or to one deal type or task type only. The name runs from 1 to 80 characters. The types are text, long text, number, date, URL, checkbox, single choice and multiple choice; choice fields take their options as labels.\n\n`crm_update_custom_field` renames a field, changes its choices or position, hides it, or moves it to one type (or back to all). It does not rewrite values already written: renaming Tier to Customer tier keeps every record's Gold and Silver as they were. `crm_reorder_custom_fields` puts the fields in a new order from the full list of ids."
+  },
+  {
+   "h2": "Deleting safely",
+   "md": "`crm_delete_custom_field` deletes a field of the organization's own. When records hold values for it, the call is refused unless `force` is set; with force, the field goes and the values stay in the records with nothing showing them. Fields that an assistant fills cannot be deleted at all; hiding them with the update action is the way to take them out of sight.\n\nThat two-step design suits an AI app well. A request like \"delete the old Fax field\" reaches the refusal first, the app tells you how many records still hold a value, and only an explicit second \"yes, delete it anyway\" sends force."
+  },
+  {
+   "h2": "Fields that assistants fill",
+   "md": "Fineguide's chat assistants can collect values from visitors (an email, a budget, what they need), and some of those land on deals as fields. `crm_sync_assistant_fields` brings the deal fields those assistants fill in line with what they collect: it adds the fields that are missing and relinks the ones that were renamed. Run it after changing what an assistant collects, so new leads arrive with the new values already in their deal's fields."
+  },
+  {
+   "h2": "Filtering by your own fields",
+   "md": "Custom fields are not only for storing. The contact search takes conditions on them, such as tier equals Gold, budget at least 10,000, or a field that is set or empty, so an AI app can answer \"which Gold customers have no renewal date yet?\" in one call once it knows the field codes. Keeping fields typed (a number for amounts, a date for dates, a choice for tiers) is what makes those comparisons work; a text field holding \"10k\" cannot be compared with 10,000."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI add a dropdown field?",
+   "a": "Yes: a SINGLE_SELECT field (one choice) or MULTI_SELECT (several), with its options as labels."
+  },
+  {
+   "q": "Will renaming a field lose its data?",
+   "a": "No. Values already written are not rewritten when a field is renamed, moved or given new choices."
+  },
+  {
+   "q": "Why was deleting a field refused?",
+   "a": "Records still hold values for it. Delete with force to remove the field anyway (the values stay, unshown), or hide it instead. Fields an assistant fills can only be hidden."
+  },
+  {
+   "q": "How does the AI write a value into a custom field?",
+   "a": "Through the record's own create or update action, with customFields keyed by the field's code."
+  }
+ ],
+ "related": [
+  "/mcp/tools/contacts/",
+  "/mcp/tools/deals/",
+  "/mcp/tools/collected-values/",
+  "/mcp/tools/task-boards/",
+  "/mcp/tools/custom-fields/crm-create-custom-field/",
+  "/crm/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_list_custom_fields, crm_create_custom_field, crm_update_custom_field, crm_reorder_custom_fields, crm_delete_custom_field, crm_sync_assistant_fields"
+ ],
+ "updated": "2026-12-10"
+}

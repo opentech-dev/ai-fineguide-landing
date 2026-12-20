@@ -6,7 +6,7 @@
 /** Observe.AI's data row, also its dataLocation. */
 const observeData = {
   en: 'Data stored in your region: the US, Canada, the EU or Australia, in isolated storage for each tenant. PII, PCI and PHI are redacted from audio and transcripts before data reaches the model.',
-  ro: 'Datele sunt stocate în regiunea ta: SUA, Canada, UE sau Australia, în spațiu de stocare izolat pentru fiecare client. Datele PII, PCI și PHI sunt eliminate din audio și transcrieri înainte să ajungă la model.',
+  ro: 'Datele sunt stocate în regiunea dumneavoastră: SUA, Canada, UE sau Australia, în spațiu de stocare izolat pentru fiecare client. Datele PII, PCI și PHI sunt eliminate din audio și transcrieri înainte să ajungă la model.',
   ru: 'Данные хранятся в вашем регионе: США, Канада, ЕС или Австралия, в изолированном хранилище для каждого клиента. Данные PII, PCI и PHI удаляются из аудио и расшифровок до того, как попадают в модель.',
   src: ['trust'],
 };
@@ -92,13 +92,13 @@ export const competitors = [
       },
       phone: {
         en: 'Connects to your telephony and CCaaS through the Integration Fabric: 250+ integrations, with Amazon Connect and Avaya among the CCaaS platforms listed.',
-        ro: 'Se conectează la telefonia și platforma ta CCaaS prin Integration Fabric: peste 250 de integrări, printre platformele CCaaS listate fiind Amazon Connect și Avaya.',
+        ro: 'Se conectează la telefonia și platforma dumneavoastră CCaaS prin Integration Fabric: peste 250 de integrări, printre platformele CCaaS listate fiind Amazon Connect și Avaya.',
         ru: 'Подключается к вашей телефонии и CCaaS через Integration Fabric: 250+ интеграций, среди CCaaS-платформ указаны Amazon Connect и Avaya.',
         src: ['voice-ai', 'integrations'],
       },
       callScoring: {
         en: 'Auto QA scores 100% of calls and chats against your rubric and existing scorecards, each line citing the moment it happened; signals include intent, sentiment, entities and outcomes. Conversations handled by AI and by people are both evaluated, and the results feed coaching.',
-        ro: 'Auto QA notează 100% din apeluri și chaturi după grila și fișele de scor pe care le ai, fiecare rând indicând momentul din conversație; semnalele includ intenția, sentimentul, entitățile și rezultatele. Sunt evaluate și conversațiile purtate de AI, și cele purtate de oameni, iar rezultatele alimentează coachingul.',
+        ro: 'Auto QA notează 100% din apeluri și chaturi după grila și fișele de scor pe care le aveți, fiecare rând indicând momentul din conversație; semnalele includ intenția, sentimentul, entitățile și rezultatele. Sunt evaluate și conversațiile purtate de AI, și cele purtate de oameni, iar rezultatele alimentează coachingul.',
         ru: 'Auto QA оценивает 100% звонков и чатов по вашей рубрике и существующим скоркартам, каждая строка ссылается на момент разговора; среди сигналов — намерение, тональность, сущности и результат. Оцениваются и разговоры ИИ, и разговоры людей, а результаты идут в коучинг.',
         src: ['ii', 'home'],
       },
@@ -143,31 +143,6 @@ export const copy = {
     shortAnswer:
       'CallMiner and Observe.AI are conversation-intelligence platforms for large contact centers: they analyse calls, chats and other interactions, guide agents in real time and run AI agents of their own. Fineguide’s Voice QA scores every recorded call against each department’s own rules, with quotes from the call and a suggestion for every rule, and writes reports in 30 languages; a CRM, a team inbox and AI agents for chat and phone sit on the same platform. Choose CallMiner or Observe.AI for omnichannel analytics at enterprise scale; choose Fineguide to start scoring calls yourself, next to the rest of your customer work.',
     tableHeading: 'CallMiner vs Observe.AI vs Fineguide at a glance',
-    competitorStronger: {
-      heading: 'Where CallMiner and Observe.AI are stronger',
-      items: [
-        {
-          text: 'Every channel, not only calls. CallMiner analyses calls, emails, texts, surveys and screen recordings; Observe.AI scores calls and chats and keeps voice, chat and email under one case. Fineguide’s Voice QA scores phone calls.',
-          refs: ['callminer:home', 'callminer:eureka', 'observe-ai:ii', 'fg:fg-voice-qa'],
-        },
-        {
-          text: 'Guidance on live calls. CallMiner RealTime sends desktop alerts and live AI summaries to agents and supervisors and supports more than 100,000 simultaneous interactions; Observe.AI’s Companion agent recommends the next best action and checks compliance as the conversation unfolds.',
-          refs: ['callminer:realtime', 'observe-ai:companion'],
-        },
-        {
-          text: 'Compliance tooling. CallMiner Redact removes PCI, PII and PHI data from audio, transcripts and text channels, and its security page lists SOC 2 Type II, HITRUST, ISO 27001 and PCI DSS audits; Observe.AI redacts PII, PCI and PHI before data reaches the model.',
-          refs: ['callminer:redact', 'callminer:security', 'observe-ai:trust'],
-        },
-        {
-          text: 'Range of languages, deployments and integrations. CallMiner transcribes in hundreds of languages, can use your own transcription engine and records in cloud, on-premise or hybrid set-ups; Observe.AI keeps data in the US, Canada, the EU or Australia and lists more than 250 integrations.',
-          refs: ['callminer:analyze', 'callminer:record', 'observe-ai:trust', 'observe-ai:integrations'],
-        },
-        {
-          text: 'Analyst recognition. CallMiner was named a Leader in The Forrester Wave for Conversation Intelligence for Contact Centers (Q2 2025).',
-          refs: ['callminer:home'],
-        },
-      ],
-    },
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
@@ -199,9 +174,7 @@ export const copy = {
         label: 'Choose CallMiner or Observe.AI if…',
         items: [
           'you run a large contact center and want calls, chats, email and surveys analysed in one place;',
-          'your agents need live guidance and compliance alerts during calls;',
-          'you need card and health data redacted, with audited compliance controls;',
-          'you want data kept in a chosen region (Observe.AI) or a hybrid or on-premise recorder (CallMiner).',
+          'your agents need live guidance and compliance alerts during calls.',
         ],
       },
       fineguide: {
@@ -252,7 +225,7 @@ export const copy = {
     faq: [
       {
         q: 'What is a CallMiner alternative for smaller teams?',
-        a: 'A call-scoring tool you can set up yourself. Fineguide’s Voice QA starts on the Free plan: write each department’s rules, send recordings, and every call is scored with quotes and a suggestion for each rule. CallMiner and Observe.AI cover more channels and add real-time guidance for large contact centers.',
+        a: 'A call-scoring tool you can set up yourself. Fineguide’s Voice QA starts on the Free plan: write each department’s rules, send recordings, and every call is scored with quotes and a suggestion for each rule.',
         refs: ['fg:fg-voice-qa', 'fg:fg-pricing', 'callminer:home', 'observe-ai:home'],
       },
       {
@@ -262,7 +235,7 @@ export const copy = {
       },
       {
         q: 'In which languages are the call QA reports?',
-        a: 'Fineguide writes Voice QA reports in 30 languages, from Arabic and Bengali to Urdu and Vietnamese. CallMiner says it transcribes in hundreds of languages; we found no language list on the Observe.AI pages we checked.',
+        a: 'Fineguide writes Voice QA reports in 30 languages, from Arabic and Bengali to Urdu and Vietnamese.',
         refs: ['fg:fg-llms', 'callminer:analyze'],
       },
       {
@@ -292,35 +265,10 @@ export const copy = {
       'Alternativă la CallMiner și Observe.AI, comparată punct cu punct: evaluarea automată a apelurilor, agenți AI, limbi și date, verificate pe site-urile lor.',
     crumb: 'CallMiner și Observe.AI',
     h1: 'Fineguide vs CallMiner și Observe.AI:',
-    h1Accent: 'fiecare apel evaluat după regulile tale',
+    h1Accent: 'fiecare apel evaluat după regulile dumneavoastră',
     shortAnswer:
-      'CallMiner și Observe.AI sunt platforme de conversation intelligence pentru call centere mari: analizează apeluri, chaturi și alte interacțiuni, ghidează agenții în timp real și au agenți AI proprii. Voice QA de la Fineguide notează fiecare apel înregistrat după regulile fiecărui departament, cu citate din apel și o sugestie pentru fiecare regulă, și scrie rapoarte în 30 de limbi; pe aceeași platformă sunt CRM-ul, inboxul echipei și agenții AI pentru chat și telefon. Alege CallMiner sau Observe.AI pentru analiză omnicanal la scară de enterprise; alege Fineguide ca să începi singur evaluarea apelurilor, lângă restul muncii cu clienții.',
+      'CallMiner și Observe.AI sunt platforme de conversation intelligence pentru call centere mari: analizează apeluri, chaturi și alte interacțiuni, ghidează agenții în timp real și au agenți AI proprii. Voice QA de la Fineguide notează fiecare apel înregistrat după regulile fiecărui departament, cu citate din apel și o sugestie pentru fiecare regulă, și scrie rapoarte în 30 de limbi; pe aceeași platformă sunt CRM-ul, inboxul echipei și agenții AI pentru chat și telefon. Alegeți CallMiner sau Observe.AI pentru analiză omnicanal la scară de enterprise; alegeți Fineguide ca să începeți singuri evaluarea apelurilor, lângă restul muncii cu clienții.',
     tableHeading: 'CallMiner, Observe.AI și Fineguide, rând cu rând',
-    competitorStronger: {
-      heading: 'Unde CallMiner și Observe.AI sunt mai puternice',
-      items: [
-        {
-          text: 'Toate canalele, nu doar apelurile. CallMiner analizează apeluri, emailuri, mesaje text, sondaje și înregistrări ale ecranului; Observe.AI notează apeluri și chaturi și ține vocea, chatul și emailul în același caz. Voice QA de la Fineguide evaluează apelurile telefonice.',
-          refs: ['callminer:home', 'callminer:eureka', 'observe-ai:ii', 'fg:fg-voice-qa'],
-        },
-        {
-          text: 'Ghidare în timpul apelului. CallMiner RealTime trimite alerte pe desktop și rezumate AI în direct agenților și supervizorilor și suportă peste 100.000 de interacțiuni simultane; agentul Companion de la Observe.AI recomandă următorul pas și verifică respectarea regulilor pe parcursul conversației.',
-          refs: ['callminer:realtime', 'observe-ai:companion'],
-        },
-        {
-          text: 'Unelte de conformitate. CallMiner Redact elimină datele PCI, PII și PHI din audio, transcrieri și canalele text, iar pagina de securitate listează audituri SOC 2 Type II, HITRUST, ISO 27001 și PCI DSS; Observe.AI elimină datele PII, PCI și PHI înainte să ajungă la model.',
-          refs: ['callminer:redact', 'callminer:security', 'observe-ai:trust'],
-        },
-        {
-          text: 'Gamă largă de limbi, instalări și integrări. CallMiner transcrie în sute de limbi, poate folosi propriul tău motor de transcriere și înregistrează în cloud, on-premise sau hibrid; Observe.AI păstrează datele în SUA, Canada, UE sau Australia și listează peste 250 de integrări.',
-          refs: ['callminer:analyze', 'callminer:record', 'observe-ai:trust', 'observe-ai:integrations'],
-        },
-        {
-          text: 'Recunoaștere din partea analiștilor. CallMiner a fost numit Leader în The Forrester Wave pentru Conversation Intelligence for Contact Centers (T2 2025).',
-          refs: ['callminer:home'],
-        },
-      ],
-    },
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
@@ -333,70 +281,68 @@ export const copy = {
           refs: ['fg:fg-llms'],
         },
         {
-          text: 'Înregistrările vin așa cum le ai deja. Le încarci, le trimiți prin API sau vin singure de la o centrală telefonică conectată ori din aplicația Fineguide de înregistrare a apelurilor pentru Android; rezultatele pot merge mai departe într-un webhook, în amoCRM sau în Kommo.',
+          text: 'Înregistrările vin așa cum le aveți deja. Le încărcați, le trimiteți prin API sau vin singure de la o centrală telefonică conectată ori din aplicația Fineguide de înregistrare a apelurilor pentru Android; rezultatele pot merge mai departe într-un webhook, în amoCRM sau în Kommo.',
           refs: ['fg:fg-voice-qa', 'fg:fg-llms'],
         },
         {
-          text: 'Mai mult decât analiză. Pe aceeași platformă ai CRM, un inbox de echipă pentru chat și email, asistenți AI care răspund pe chat și la apeluri în direct prin SIP-ul tău și campanii de apeluri, așa că un scor slab poate fi urmărit direct pe fișa clientului.',
+          text: 'Mai mult decât analiză. Pe aceeași platformă aveți CRM, un inbox de echipă pentru chat și email, asistenți AI care răspund pe chat și la apeluri în direct prin SIP-ul dumneavoastră și campanii de apeluri, așa că un scor slab poate fi urmărit direct pe fișa clientului.',
           refs: ['fg:fg-crm', 'fg:fg-messages', 'fg:fg-voice-ai', 'fg:fg-campaigns'],
         },
         {
-          text: 'Începi singur. Fineguide pornește cu planul Free, fără card, iar evaluarea apelurilor folosește aceleași credite ca răspunsurile pe chat și apelurile AI.',
+          text: 'Începeți singuri. Fineguide pornește cu planul Free, fără card, iar evaluarea apelurilor folosește aceleași credite ca răspunsurile pe chat și apelurile AI.',
           refs: ['fg:fg-pricing'],
         },
       ],
     },
     choose: {
-      heading: 'Pe cine alegi',
+      heading: 'Pe care să-l alegeți?',
       competitor: {
-        label: 'Alege CallMiner sau Observe.AI dacă…',
+        label: 'Alegeți CallMiner sau Observe.AI dacă…',
         items: [
-          'ai un call center mare și vrei apelurile, chaturile, emailurile și sondajele analizate într-un singur loc;',
-          'agenții au nevoie de ghidare și alerte de conformitate în timpul apelurilor;',
-          'trebuie să elimini datele de card și de sănătate, cu controale de conformitate auditate;',
-          'vrei datele într-o regiune aleasă (Observe.AI) sau un înregistrator hibrid ori on-premise (CallMiner).',
+          'aveți un call center mare și doriți apelurile, chaturile, emailurile și sondajele analizate într-un singur loc;',
+          'agenții au nevoie de ghidare și alerte de conformitate în timpul apelurilor.',
         ],
       },
       fineguide: {
-        label: 'Alege Fineguide dacă…',
+        label: 'Alegeți Fineguide dacă…',
         items: [
-          'vrei ca fiecare apel înregistrat să fie notat după listele de verificare scrise de managerii tăi, departament cu departament;',
+          'doriți ca fiecare apel înregistrat să fie notat după listele de verificare scrise de managerii dumneavoastră, departament cu departament;',
           'managerii vor rapoarte în limba lor, din 30 de limbi;',
-          'vrei și CRM, inbox de echipă și agenți AI pentru chat și telefon pe aceeași platformă.',
+          'doriți și CRM, inbox de echipă și agenți AI pentru chat și telefon pe aceeași platformă.',
         ],
       },
     },
     switching: {
-      heading: 'Cum treci de la CallMiner sau Observe.AI',
+      heading: 'Cum treceți de la CallMiner sau Observe.AI',
       intro:
-        'Începe cu un singur departament. Scrie-i regulile, trimite-i înregistrările dintr-o săptămână și compară scorurile cu evaluarea actuală înainte să muți restul.',
+        'Începeți cu un singur departament. Scrieți-i regulile, trimiteți-i înregistrările dintr-o săptămână și comparați scorurile cu evaluarea actuală înainte să mutați restul.',
       steps: [
         {
-          title: 'Începe cu planul Free',
-          body: { text: 'Creează un cont Fineguide (fără card); evaluarea apelurilor folosește creditele planului.', refs: ['fg:fg-pricing'] },
+          title: 'Începeți cu planul Free',
+          body: { text: 'Creați un cont Fineguide (fără card); evaluarea apelurilor folosește creditele planului.', refs: ['fg:fg-pricing'] },
         },
         {
-          title: 'Creează departamentele și regulile',
+          title: 'Creați departamentele și regulile',
           body: {
-            text: 'Creează un departament pentru fiecare echipă, scrie-i regulile, dă fiecărei reguli o pondere și alege limba rapoartelor.',
+            text: 'Creați un departament pentru fiecare echipă, scrieți-i regulile, dați fiecărei reguli o pondere și alegeți limba rapoartelor.',
             refs: ['fg:fg-voice-qa'],
           },
         },
         {
-          title: 'Trimite înregistrările',
+          title: 'Trimiteți înregistrările',
           body: {
-            text: 'Încarcă înregistrările, trimite-le prin API, conectează centrala telefonică sau instalează aplicația Fineguide de înregistrare a apelurilor pentru Android pe telefoanele operatorilor.',
+            text: 'Încărcați înregistrările, trimiteți-le prin API, conectați centrala telefonică sau instalați aplicația Fineguide de înregistrare a apelurilor pentru Android pe telefoanele operatorilor.',
             refs: ['fg:fg-llms'],
           },
         },
         {
-          title: 'Trimite rezultatele unde lucrezi',
-          body: { text: 'Trimite scorurile într-un webhook, în amoCRM sau în Kommo, ori urmărește-le în CRM-ul Fineguide.', refs: ['fg:fg-llms'] },
+          title: 'Trimiteți rezultatele unde lucrați',
+          body: { text: 'Trimiteți scorurile într-un webhook, în amoCRM sau în Kommo, ori urmăriți-le în CRM-ul Fineguide.', refs: ['fg:fg-llms'] },
         },
         {
-          title: 'Adaugă AI la telefon și pe chat',
+          title: 'Adăugați AI la telefon și pe chat',
           body: {
-            text: 'Conectează operatorul sau centrala prin SIP, ca agenții vocali AI să răspundă și să sune, și pune aceiași asistenți pe chatul de pe site și pe aplicațiile de mesagerie.',
+            text: 'Conectați operatorul sau centrala prin SIP, ca agenții vocali AI să răspundă și să sune, și puneți aceiași asistenți pe chatul de pe site și pe aplicațiile de mesagerie.',
             refs: ['fg:fg-voice-ai', 'fg:fg-assistants'],
           },
         },
@@ -405,33 +351,33 @@ export const copy = {
     faq: [
       {
         q: 'Care este o alternativă la CallMiner pentru echipe mai mici?',
-        a: 'O unealtă de evaluare a apelurilor pe care o configurezi singur. Voice QA de la Fineguide pornește cu planul Free: scrii regulile fiecărui departament, trimiți înregistrările, iar fiecare apel este notat cu citate și o sugestie pentru fiecare regulă. CallMiner și Observe.AI acoperă mai multe canale și adaugă ghidare în timp real pentru call centere mari.',
+        a: 'O unealtă de evaluare a apelurilor pe care o configurați singuri. Voice QA de la Fineguide pornește cu planul Free: scrieți regulile fiecărui departament, trimiteți înregistrările, iar fiecare apel este notat cu citate și o sugestie pentru fiecare regulă.',
         refs: ['fg:fg-voice-qa', 'fg:fg-pricing', 'callminer:home', 'observe-ai:home'],
       },
       {
         q: 'Poate AI-ul să evalueze fiecare apel după lista mea de verificare?',
-        a: 'Da. În Fineguide fiecare departament își scrie regulile și ponderile, iar Voice QA notează fiecare apel înregistrat după ele, cu argumentarea, citate din apel și o sugestie pentru fiecare regulă. Și Auto QA de la Observe.AI notează după grila și fișele tale de scor, iar CallMiner oferă formulare de calitate complet automate sau hibride.',
+        a: 'Da. În Fineguide fiecare departament își scrie regulile și ponderile, iar Voice QA notează fiecare apel înregistrat după ele, cu argumentarea, citate din apel și o sugestie pentru fiecare regulă. Și Auto QA de la Observe.AI notează după grila și fișele dumneavoastră de scor, iar CallMiner oferă formulare de calitate complet automate sau hibride.',
         refs: ['fg:fg-voice-qa', 'observe-ai:ii', 'callminer:qm'],
       },
       {
         q: 'În ce limbi sunt rapoartele de evaluare a apelurilor?',
-        a: 'Fineguide scrie rapoartele Voice QA în 30 de limbi, de la arabă și bengali la urdu și vietnameză, inclusiv română și rusă. CallMiner spune că transcrie în sute de limbi; pe paginile Observe.AI pe care le-am verificat nu am găsit o listă de limbi.',
+        a: 'Fineguide scrie rapoartele Voice QA în 30 de limbi, de la arabă și bengali la urdu și vietnameză, inclusiv română și rusă.',
         refs: ['fg:fg-llms', 'callminer:analyze'],
       },
       {
         q: 'Observe.AI are agenți vocali AI?',
-        a: 'Da. Voice AI de la Observe.AI lucrează pe apeluri primite și efectuate, cu peste 12 tipuri de acțiuni și transfer în direct către un om, iar CallMiner OmniAgent derulează fluxuri de apeluri primite și efectuate. Agenții vocali AI Fineguide răspund și sună prin SIP-ul tău, în 14 limbi, și derulează campanii de apeluri.',
+        a: 'Da. Voice AI de la Observe.AI lucrează pe apeluri primite și efectuate, cu peste 12 tipuri de acțiuni și transfer în direct către un om, iar CallMiner OmniAgent derulează fluxuri de apeluri primite și efectuate. Agenții vocali AI Fineguide răspund și sună prin SIP-ul dumneavoastră, în 14 limbi, și derulează campanii de apeluri.',
         refs: ['observe-ai:voice-ai', 'callminer:omniagent', 'fg:fg-voice-ai', 'fg:fg-campaigns'],
       },
       {
         q: 'Cum trimit înregistrările apelurilor în Fineguide?',
-        a: 'Le încarci, le trimiți prin API sau vin singure de la o centrală telefonică conectată ori din aplicația Fineguide de înregistrare a apelurilor pentru Android.',
+        a: 'Le încărcați, le trimiteți prin API sau vin singure de la o centrală telefonică conectată ori din aplicația Fineguide de înregistrare a apelurilor pentru Android.',
         refs: ['fg:fg-llms'],
       },
     ],
     closing: {
-      heading: 'Evaluează o săptămână din apelurile tale',
-      body: 'Începe cu planul Free, fără card, sau programează o prezentare de 30 de minute pe înregistrările tale.',
+      heading: 'Evaluați o săptămână din apelurile dumneavoastră',
+      body: 'Începeți cu planul Free, fără card, sau programați o prezentare de 30 de minute pe înregistrările dumneavoastră.',
     },
     extraLinks: [
       { href: '/ro/call-center/', label: 'Software de call center cu agenți vocali AI' },
@@ -449,31 +395,6 @@ export const copy = {
     shortAnswer:
       'CallMiner и Observe.AI — платформы речевой аналитики и conversation intelligence для крупных колл-центров: они анализируют звонки, чаты и другие обращения, подсказывают операторам в реальном времени и имеют собственных ИИ-агентов. Voice QA в Fineguide оценивает каждый записанный звонок по правилам конкретного отдела, с цитатами из разговора и рекомендацией по каждому правилу, и выдаёт отчёты на 30 языках; на той же платформе есть CRM, общий inbox команды и ИИ-агенты для чатов и звонков. Выбирайте CallMiner или Observe.AI ради омниканальной аналитики корпоративного масштаба; выбирайте Fineguide, чтобы самостоятельно начать оценку звонков рядом со всей остальной работой с клиентами.',
     tableHeading: 'CallMiner, Observe.AI и Fineguide: сравнение по пунктам',
-    competitorStronger: {
-      heading: 'В чём сильнее CallMiner и Observe.AI',
-      items: [
-        {
-          text: 'Все каналы, а не только звонки. CallMiner анализирует звонки, письма, текстовые сообщения, опросы и записи экрана; Observe.AI оценивает звонки и чаты и объединяет голос, чат и почту в одном обращении. Voice QA в Fineguide оценивает телефонные звонки.',
-          refs: ['callminer:home', 'callminer:eureka', 'observe-ai:ii', 'fg:fg-voice-qa'],
-        },
-        {
-          text: 'Подсказки во время звонка. CallMiner RealTime присылает операторам и супервайзерам оповещения на рабочий стол и живые ИИ-саммари и выдерживает более 100 000 одновременных обращений; агент Companion от Observe.AI подсказывает следующий шаг и следит за соблюдением правил по ходу разговора.',
-          refs: ['callminer:realtime', 'observe-ai:companion'],
-        },
-        {
-          text: 'Инструменты комплаенса. CallMiner Redact удаляет данные PCI, PII и PHI из аудио, расшифровок и текстовых каналов, а на странице безопасности перечислены аудиты SOC 2 Type II, HITRUST, ISO 27001 и PCI DSS; Observe.AI удаляет PII, PCI и PHI до того, как данные попадают в модель.',
-          refs: ['callminer:redact', 'callminer:security', 'observe-ai:trust'],
-        },
-        {
-          text: 'Шире выбор языков, развёртывания и интеграций. CallMiner распознаёт речь на сотнях языков, может работать на вашем движке распознавания и записывает звонки в облаке, on-premise или гибридно; Observe.AI хранит данные в США, Канаде, ЕС или Австралии и указывает более 250 интеграций.',
-          refs: ['callminer:analyze', 'callminer:record', 'observe-ai:trust', 'observe-ai:integrations'],
-        },
-        {
-          text: 'Признание аналитиков. CallMiner назван лидером в The Forrester Wave: Conversation Intelligence for Contact Centers (II квартал 2025).',
-          refs: ['callminer:home'],
-        },
-      ],
-    },
     fineguideStronger: {
       heading: 'В чём сильнее Fineguide',
       items: [
@@ -505,9 +426,7 @@ export const copy = {
         label: 'Выбирайте CallMiner или Observe.AI, если…',
         items: [
           'у вас крупный колл-центр и нужно анализировать звонки, чаты, почту и опросы в одном месте;',
-          'операторам нужны подсказки и предупреждения о нарушениях прямо во время звонка;',
-          'нужно скрывать данные карт и медицинские данные, с проверенными аудитом мерами комплаенса;',
-          'данные должны храниться в выбранном регионе (Observe.AI) или нужен гибридный или on-premise рекордер (CallMiner).',
+          'операторам нужны подсказки и предупреждения о нарушениях прямо во время звонка.',
         ],
       },
       fineguide: {
@@ -558,7 +477,7 @@ export const copy = {
     faq: [
       {
         q: 'Какая есть альтернатива CallMiner для небольших команд?',
-        a: 'Сервис оценки звонков, который можно настроить самому. Voice QA в Fineguide начинается с тарифа Free: пропишите правила каждого отдела, отправьте записи — и каждый звонок получит оценку с цитатами и рекомендацией по каждому правилу. CallMiner и Observe.AI охватывают больше каналов и добавляют подсказки в реальном времени для крупных колл-центров.',
+        a: 'Сервис оценки звонков, который можно настроить самому. Voice QA в Fineguide начинается с тарифа Free: пропишите правила каждого отдела, отправьте записи — и каждый звонок получит оценку с цитатами и рекомендацией по каждому правилу.',
         refs: ['fg:fg-voice-qa', 'fg:fg-pricing', 'callminer:home', 'observe-ai:home'],
       },
       {
@@ -568,7 +487,7 @@ export const copy = {
       },
       {
         q: 'На каких языках отчёты по оценке звонков?',
-        a: 'Fineguide выдаёт отчёты Voice QA на 30 языках, от арабского и бенгальского до урду и вьетнамского, включая русский. CallMiner пишет, что распознаёт речь на сотнях языков; на проверенных нами страницах Observe.AI списка языков нет.',
+        a: 'Fineguide выдаёт отчёты Voice QA на 30 языках, от арабского и бенгальского до урду и вьетнамского, включая русский.',
         refs: ['fg:fg-llms', 'callminer:analyze'],
       },
       {

@@ -1,0 +1,95 @@
+{
+ "set": "mcp-tools",
+ "slug": "deal-types-and-reasons",
+ "lang": "en",
+ "category": "CRM",
+ "title": "Deal types, won/lost reasons and lead sources via MCP",
+ "description": "The 17 MCP actions for the lists that describe deals in Fineguide: deal types with revenue classes, lost and won reasons, and lead sources.",
+ "h1": "Deal types, won and lost reasons and lead sources, kept tidy by an AI app",
+ "target_phrase": "crm lost reasons deal types",
+ "answer": "Seventeen actions manage the lists that classify deals. Deal types say what kind of sale a deal is and which revenue class reports group it under; lost and won reasons say why a deal closed; lead sources say where it came from. An AI app can read each list, add entries, rename and reorder them, and archive or delete the ones you no longer use.",
+ "takeaways": [
+  "Four of the actions read the lists; the rest change them.",
+  "Four system deal types always come first; their revenue class cannot be changed and they cannot be archived.",
+  "Archived reasons and sources cannot be picked for new deals but stay on the deals that already have them.",
+  "A deal type in use cannot be deleted: archive it instead."
+ ],
+ "examples": [
+  {
+   "ask": "What reasons do we have for lost deals?",
+   "does": "crm_list_deal_lost_reasons returns the list in its order, archived ones left out unless you ask for them."
+  },
+  {
+   "ask": "Add Budget frozen as a lost reason",
+   "does": "crm_create_deal_lost_reason adds it at the end of the list, or at the position you name."
+  },
+  {
+   "ask": "We stopped exhibiting at trade fairs, retire that lead source",
+   "does": "crm_archive_lead_source archives it: nobody can pick it for new deals, and past deals keep it, so the history stays honest."
+  },
+  {
+   "ask": "Create a deal type Upsell for extra seats, classed as upsell revenue",
+   "does": "crm_create_deal_type makes the type with kind UPSELL; its key comes from the name and never changes."
+  },
+  {
+   "ask": "Put Price first in the lost reasons",
+   "does": "crm_update_deal_lost_reason moves the reason to position 0."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Why these lists matter",
+   "md": "Answers about your sales are only as good as the labels on the deals behind them. \"Why do we lose?\" needs a lost reason on every lost deal; \"which channel brings revenue?\" needs a source on every deal; \"how much is new business versus renewals?\" needs a type. Fineguide keeps each as a short list the organization owns, and the server lets an AI app read and maintain all four.\n\nThe lists are also what the deal actions check against. Marking a deal lost requires a lost reason from this list; setting a deal's source by id requires the source to exist. An app that reads the lists first gets those calls right the first time."
+  },
+  {
+   "h2": "Deal types and revenue classes",
+   "md": "`crm_list_deal_types` returns the four system types first, then the organization's own, each with its key and revenue class. The revenue classes are new business, existing business, renewal and upsell, which is how reports split revenue whatever each type is called.\n\n`crm_create_deal_type` adds a type with a name, optional class, icon and colour. Its key is made from the name and never changes, so renaming later with `crm_update_deal_type` does not break anything that refers to the key. The update action also hides a type from pickers (the deals that have it keep it), archives a custom type, or moves it in the list; `crm_reorder_deal_types` sets the whole order at once. A system type keeps its class and cannot be archived.\n\n`crm_delete_deal_type` removes a type of your own that no deal has. One in use is refused, and the server says to archive it instead, which keeps old deals labelled correctly."
+  },
+  {
+   "h2": "Won reasons, lost reasons and sources",
+   "md": "The three other lists work the same way. Each has a list action (`crm_list_deal_lost_reasons`, `crm_list_deal_won_reasons`, `crm_list_lead_sources`) that can include archived entries, a create action that adds a label at the end or at a position, an update action that renames, moves, archives or restores, and an archive action.\n\nArchiving is the only way to retire an entry, and that is intentional. A reason or source that is archived cannot be picked any more, but every deal that already has it keeps it, so last year's report still reads the same. Restoring is done through the update action."
+  },
+  {
+   "h2": "A tidy-up session, as an AI app runs it",
+   "md": "Ask \"clean up our lost reasons: merge Too expensive and Price into Price, and drop Other\" and a careful app reads the list, tells you what it will change, renames one entry, archives the duplicate and the vague one, and reorders what is left. Nothing about past deals is rewritten; only what can be picked from now on changes."
+  },
+  {
+   "h2": "How AI apps use these lists in other requests",
+   "md": "Most of the time these actions are not the point of a request but a step in it. \"Mark the Acme deal lost, they chose a cheaper vendor\" needs a lost reason id, so the app reads the lost reasons and picks Price. \"Log this new deal, it came from the webinar\" needs a source id, so it reads the lead sources and picks Webinar, or writes the source in words when the organization keeps no list. \"Is this a renewal?\" maps to a deal type whose revenue class is renewal.\n\nWhen the right entry does not exist, a good app asks before adding one, because a list that grows a new entry for every deal stops being useful for reports. The create actions are there for the deliberate additions: a new channel, a new product line, a reason that keeps coming up in the notes."
+  },
+  {
+   "h2": "Keeping custom fields and lists apart",
+   "md": "Some teams track the same idea twice, once as a list here and once as a custom field. The lists on this page are the ones every deal picks from, and deal types carry the revenue class reports group by, so source, type and reasons belong here. Details that only your team uses, like a contract length or a region code, belong in custom fields, which have their own actions."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI delete a lost reason?",
+   "a": "Lost and won reasons and lead sources are archived rather than deleted, so deals that already have them keep them. Only deal types of your own, unused, can be deleted."
+  },
+  {
+   "q": "What are the four system deal types?",
+   "a": "They come first in crm_list_deal_types with their keys and revenue classes, and keep their class whatever they are called."
+  },
+  {
+   "q": "Does renaming a deal type change old deals?",
+   "a": "The type keeps its key, and deals keep pointing at it, so they show the new name."
+  },
+  {
+   "q": "Is a won reason required?",
+   "a": "No. A lost deal needs a lost reason; a won deal may have a won reason."
+  }
+ ],
+ "related": [
+  "/mcp/tools/deals/",
+  "/mcp/tools/pipelines/",
+  "/mcp/tools/crm-overview/",
+  "/mcp/tools/custom-fields/",
+  "/crm/",
+  "/integrations/claude/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_*deal_type*, crm_*lost_reason*, crm_*won_reason*, crm_*lead_source* entries"
+ ],
+ "updated": "2026-12-10"
+}

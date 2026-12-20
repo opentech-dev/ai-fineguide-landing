@@ -1,0 +1,12 @@
+---
+// One /alternatives/<slug>/ page per record in src/data/pseo/alternatives/ that passes the quality gate (src/pseo/gate.mjs).
+import PseoPage from '../../../components/pseo/PseoPage.astro';
+import { pseoRecords, parts, type PseoRecord } from '../../../pseo/site';
+
+export async function getStaticPaths() {
+  return (await pseoRecords('alternatives')).map((record) => ({ params: { slug: parts(record)[0] }, props: { record } }));
+}
+const { record } = Astro.props as { record: PseoRecord };
+---
+
+<PseoPage record={record} />

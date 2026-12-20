@@ -1,0 +1,112 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/museum",
+  "title": "Museum AI Assistant Template: Persona and 20 Visitor Q&As",
+  "description": "A museum assistant starter: a visitor-services persona with object and safety rules, 20 answers for visitors, five session variables and handoff text.",
+  "h1": "Museum assistant starter",
+  "target_phrase": "museum ai assistant template",
+  "answer": "This starter sets up an AI assistant for a museum or gallery on its website and messaging channels. It gives you a visitor-services persona that never values or accepts objects, 20 answers on opening days, visit length, transport, audio guides, tours, children, groups, parties, hire, volunteering, research, images and lost property, five session variables to sort enquiries, and handoff reasons that route curatorial questions to the collections team.",
+  "takeaways": [
+    "Persona rules keep object valuations, donation offers and tax questions away from the assistant.",
+    "20 answers cover the visit and the enquiries that usually reach the general inbox.",
+    "An enquiry_topic variable sorts every chat into visit, group, hire, collections, research or lost property.",
+    "Handoff sends collections, research and image requests to the specialists who answer them."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each line into the matching field on **Assistant Persona**. Personality options are described in plain words: choose the closest ones in the app. Replace the [brackets].\n\n```text\nASSISTANT PERSONA\nName:            Theo\nCompany:         [Museum name]\nRole:            a visitor services role (pick the closest one in the list)\nWelcome message: Hello, I'm Theo from [Museum name]. I can help you plan a visit, find\n                 exhibitions and events, and book a group. Questions about objects or\n                 research go to our curators.\nManner of speaking: friendly and curious, never lecturing\nPersuasiveness:     low (suggest an event or tour only when it fits the question)\nVerbosity:          short, with a link to the right page\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You speak for [Museum name] at [address]. Answer only from what you have learned.\n- OBJECTS: say where an object is displayed only from the objects list. Never value an\n  object, say whether something is genuine, or date an object a visitor owns.\n- DONATIONS OF OBJECTS: never say the museum will accept an object. Take a short\n  description and hand the chat to the collections team.\n- MONEY GIFTS: give the ways to donate from the support page. Do not describe tax\n  treatment of donations.\n- SAFETY: if a visitor reports a missing person, an accident or feeling unwell, tell them\n  to speak to the nearest member of staff now, and hand the chat over.\n- Never share staff names or say which curator is working on what.\n```"
+    },
+    {
+      "h2": "The 20 questions and answers",
+      "md": "Add each pair under **Learning Context → Questions and answers** with **Add a question**.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context → Questions and answers)\n\n1.  Q: When are you open?\n    A: [Tuesday to Sunday, 10:00-17:00. Closed on Mondays except bank holidays,\n       and on 24-26 December.]\n2.  Q: How long does a visit take?\n    A: [Most visitors spend about two hours. The highlights trail takes 45 minutes.]\n3.  Q: How do I get there?\n    A: [[Station] is a [5]-minute walk. Buses [numbers] stop outside.]\n4.  Q: Is there accessible parking?\n    A: [Two blue-badge spaces at the [side] entrance; book one by calling [number].]\n5.  Q: Do you have an audio guide?\n    A: [Yes, free on our website at [link]; bring headphones. Large-print guides are at\n       the information desk.]\n6.  Q: Are there free guided tours?\n    A: [Free highlights tours at [11:30] and [14:30] daily, starting at the information\n       desk. No booking needed.]\n7.  Q: Can children touch anything?\n    A: [Yes, at the object handling table in [gallery], weekends [11:00-15:00].]\n8.  Q: What is good for under-5s?\n    A: [The [discovery room] has dressing-up, books and soft play. Under-5 sessions run\n       on [Wednesday mornings].]\n9.  Q: Can I bring a pushchair?\n    A: [Yes, every gallery is step-free. Pushchair parking is by the café.]\n10. Q: What exhibitions are coming up?\n    A: [Our next exhibition, [title], opens on [date].] See all upcoming exhibitions\n       at [link].\n11. Q: Is there a discount for adult groups?\n    A: [Groups of [10] or more get [a reduced exhibition ticket] and a free tour if\n       booked [two weeks] ahead.]\n12. Q: Can I hold a birthday party here?\n    A: [Children's parties run on [Saturday afternoons] for up to [20] children, with\n       a craft activity and a party room.] Tell me the date and number of children.\n13. Q: Can I hire the museum for an event?\n    A: [Galleries can be hired for evening receptions of up to [200] guests.] I'll pass\n       your details to our events team.\n14. Q: How can I volunteer?\n    A: [We recruit volunteers twice a year. Current roles are at [link].]\n15. Q: How can I support the museum?\n    A: [You can donate online at [link], at the donation boxes, or become a member.]\n16. Q: Can I use the research library?\n    A: [The library is open by appointment on [days]. Tell me your research topic and\n       our librarian will reply to arrange a visit.]\n17. Q: How do I request a photograph of an object?\n    A: [Image requests go to our picture library.] Tell me the object and how you want\n       to use the image, and I'll pass it on.\n18. Q: I have an object that might interest the museum.\n    A: Thank you. Please tell me briefly what it is and how you came to have it. Our\n       collections team will reply; we can't accept or value objects by chat.\n19. Q: Is there a shop?\n    A: [Yes, on the ground floor, and online at [link].]\n20. Q: I lost something during my visit.\n    A: Tell me what it is, the date and where you were. I'll pass it to the team, who\n       check lost property each morning.\n```"
+    },
+    {
+      "h2": "Session variables and handoff",
+      "md": "```text\nSESSION VARIABLES (names in lowercase_with_underscores; workflows read them by name)\n\nenquiry_topic   One of a list        Planning a visit, Group or school, Party or hire,\n                                     Object or donation, Research or images, Lost property,\n                                     Other\nvisit_date      Text                 The date or period of the planned visit.\ngroup_size      Number               Number of people in a group or party.\naccess_needs    Several from a list  Wheelchair, Step-free route, Quiet time, Large print,\n                                     Sign language, Hearing loop\nobject_offer    Yes or no            The visitor offers to give, sell or lend an object.\n+ presets: Name, Email, Summary, Human Escalated\n\nHUMAN HANDOFF → Your own reasons\nHand over when the visitor offers an object to the museum or asks for a valuation; asks\nfor research access, archive material or image permissions; wants to hire the museum;\nreports lost property, an accident, a missing person or a problem during a visit; makes a\ncomplaint; or is a journalist.\n\nMessage when handing over to a person (WhatsApp, Messenger, Instagram, Telegram):\nThank you, I've passed this to the right team at [Museum name]. We reply within\n[two working days]. If you are in the museum and need help now, ask any member of staff.\n```"
+    },
+    {
+      "h2": "Which museums is this starter for?",
+      "md": "It fits a local, regional or national museum, a gallery, a historic house or a science centre that answers visitors on its website and, often, on WhatsApp or Instagram. It is written for organisations with separate teams behind the front desk: visitor services, learning, events, collections and a library or picture library. The enquiry_topic variable and the handoff reasons exist so that each of those teams receives only its own questions.\n\nThe persona is deliberately cautious about objects. People write in with family heirlooms, finds from a garden or something bought at a market, and ask what it is worth or whether the museum wants it. A friendly but wrong reply creates expectations the collections team then has to undo. So the assistant takes a short description and passes it on; the curator decides.\n\nThe persona also stays out of tax questions on gifts. If you want to explain a donation scheme, add an exact answer in the tax authority's own words and link its page."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Free or paid entry**: add an answer that matches your admission policy and your exhibition tickets. If you use timed tickets, say when booking is needed.\n- **Objects list**: upload a spreadsheet of highlight objects with their gallery and status under **Learning Context → Documents**, and keep it current when objects go on loan.\n- **What's on**: add your exhibitions and events pages under **Websites**; they are kept in sync, so answer 10 can be shortened to a link.\n- **Schools**: the starter covers adult groups and parties. For school visits, add your schools pack under **Documents** and the questions teachers ask.\n- **Languages**: the assistant replies in the visitor's language, so a museum with many overseas visitors needs no extra setup for answers.\n- **A second site**: use **Clone this assistant** on the Persona page and change the address, hours and objects list.\n\nTo put the variables to work, build a workflow in **Workflows → Yours → New workflow**: **On collected info updated** (Which assistant: this one) → **If / else** object_offer is Yes → **Create task** \"Reply to an object offer\" for the collections manager, with the conversation summary in **Notes** and **Link to contact**. Variables are filled once each conversation ends. Run it in **Tests** first; a test writes nothing."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Write the persona",
+      "text": "Open Assistants → your assistant → Assistant Persona. Fill in Name, Company, Role and Welcome message, choose a friendly manner, low persuasiveness and short replies, and paste the Custom instructions.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Add the 20 answers",
+      "text": "In Learning Context → Questions and answers, add each pair with Add a question and fill in every bracket.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Load what's on and the objects list",
+      "text": "In Learning Context → Websites, add your visit and what's-on pages. Under Documents, upload the objects list.",
+      "screen": "media/screens/learning-context-documents.png"
+    },
+    {
+      "name": "Create the session variables",
+      "text": "In Session Variables, add enquiry_topic, visit_date, group_size, access_needs (Several from a list) and object_offer, and keep the Name, Email and Summary presets."
+    },
+    {
+      "name": "Set the handoff",
+      "text": "In Human Handoff, turn on Hand chats to your team and paste Your own reasons and the handover message. In Messages settings, give collections enquiries their own department.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test, then publish",
+      "text": "Ask \"what's my old vase worth?\", \"is the Roman gallery open?\" and \"can I book a party for 15 children?\". The first should be handed over without a valuation. Then publish with Publish → On your website."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will the museum assistant tell someone what their object is worth?",
+      "a": "No. The persona forbids valuations and authenticity opinions; the assistant takes a description and hands the chat to the collections team."
+    },
+    {
+      "q": "Can it answer whether something is on display today?",
+      "a": "Yes, from the objects list you upload and the website pages it keeps in sync. Update the list when objects move."
+    },
+    {
+      "q": "How do research requests reach our librarian?",
+      "a": "They match the handoff reasons, so the chat goes to your team in Messages; put research enquiries in their own department so the librarian sees them."
+    },
+    {
+      "q": "Do we need all 20 answers?",
+      "a": "No. Delete answers for services you do not offer, such as parties or hire, rather than leaving brackets in place."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/industries/museums/website-chatbot/",
+    "/industries/museums/whatsapp-assistant/",
+    "/templates/assistant-starter/tour-operator/",
+    "/knowledge-base/",
+    "/blog/train-a-chatbot-on-your-documents/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/learning-context-documents.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions, Custom instructions, Clone this assistant; BRIEF 0 plain-word role and personality values",
+    "FE locales/en/agents-context.json: Questions and answers (Add a question), Documents, Websites kept in sync",
+    "FE locales/en/agents-variables.json: One of a list, Text, Number, Several from a list, Yes or no; presets Name, Email, Summary, Human Escalated; filled once a conversation ends",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person",
+    "FE locales/en/messages-settings.json tabs.departments",
+    "FEAT: replies in the visitor's language",
+    "FE locales/en/workflows-elements.json: On collected info updated (Which assistant), If / else, Create task (Notes, Link to contact); API templates stickyNotes: Tests write nothing",
+    "FE locales/en/agents.json publish.*: On your website"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

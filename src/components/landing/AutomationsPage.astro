@@ -1,0 +1,96 @@
+---
+// The automations' landing page, on the shared module structure (src/data/landing/types.ts). Copy in
+// src/data/landing/automations.ts; the detail bands below the steps keep the page's checked claims (src/i18n/*.ts,
+// automationsPage, and src/data/page-extras.ts 'automations', which only English has).
+//
+// The steps are a numbered band without pictures: the only real workflow screen is the template gallery (in the
+// hero), and the builder canvas, the Tests view and run history have no screenshot yet. Nothing is drawn to look like
+// them; when they are captured the steps move to HowItWorks.
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import PageHero from '../PageHero.astro';
+import Band from '../Band.astro';
+import EditorialRows from '../EditorialRows.astro';
+import RuleList from '../RuleList.astro';
+import ClosingCta from '../ClosingCta.astro';
+import ProductAnswers from '../ProductAnswers.astro';
+import PageExtras from '../PageExtras.astro';
+import Screen from './Screen.astro';
+import JobPrice from './JobPrice.astro';
+import PersonalAgentBand from './PersonalAgentBand.astro';
+import Proof from './Proof.astro';
+import FitsPlatform from './FitsPlatform.astro';
+import { automationsLanding } from '../../data/landing/automations';
+import { useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/utils';
+import { pageDates, pageUrl, productLd, webPageLd } from '../../lib/structured-data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props as Props;
+const t = useTranslations(lang);
+const p = t.automationsPage;
+const l = automationsLanding(lang);
+
+const url = pageUrl(Astro.url.pathname);
+const jsonLd = [
+  productLd({ name: 'Fineguide Automations', url, id: `${url}#service`, description: l.meta.description }),
+  webPageLd({
+    url,
+    name: l.meta.title,
+    description: l.meta.description,
+    lang,
+    about: { '@id': `${url}#service` },
+    dates: pageDates(Astro.url.pathname, [`src/i18n/${lang}.ts#automationsPage`, 'src/data/landing/automations.ts']),
+  }),
+];
+---
+
+<Layout title={l.meta.title} description={l.meta.description} lang={lang} jsonLd={jsonLd}>
+  <Navbar t={t} lang={lang} />
+
+  <main id="main-content">
+    <PageHero lang={lang} {...l.hero}>
+      <Screen shot={l.hero.shot} eager sizes="(min-width: 1024px) 58vw, 100vw" />
+    </PageHero>
+
+    <ProductAnswers page="automations" lang={lang} part="definition" />
+
+    <Band eyebrow={l.how.eyebrow} heading={l.how.heading} body={l.how.body}>
+      <ol class="mt-12 border-b border-[var(--color-border)]">
+        {
+          l.how.steps.map((s, i) => (
+            <li class="grid md:grid-cols-[4rem_minmax(0,18rem)_1fr] gap-x-8 gap-y-2 border-t border-[var(--color-border)] py-8">
+              <span class="font-[var(--font-display)] text-2xl md:text-3xl font-semibold tabular-nums text-[var(--color-primary)]">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="text-xl md:text-2xl font-semibold tracking-tight text-[var(--color-foreground)]">{s.title}</h3>
+              <p class="text-base md:text-lg leading-relaxed text-[var(--color-muted)]">{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </Band>
+
+    <Proof proof={l.proof} />
+
+    <PageExtras page="automations" lang={lang} />
+
+    <Band tone="dark" eyebrow={p.n8n.eyebrow} heading={p.n8n.heading} body={p.n8n.body}>
+      <EditorialRows variant="dark" items={p.n8n.items.map((i) => ({ term: i.name, desc: i.desc }))} />
+    </Band>
+
+    <Band tone="tint" eyebrow={p.webhooks.eyebrow} heading={p.webhooks.heading} body={p.webhooks.body}>
+      <RuleList items={p.webhooks.bullets} />
+    </Band>
+
+    <PersonalAgentBand page="automations" lang={lang} />
+    <JobPrice price={l.price} lang={lang} />
+
+    <FitsPlatform fits={l.fits} lang={lang} />
+
+    <ProductAnswers page="automations" lang={lang} part="faq" />
+
+    <ClosingCta lang={lang} rule {...l.closing} />
+  </main>
+
+  <Footer t={t} lang={lang} />
+</Layout>

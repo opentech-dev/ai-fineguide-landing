@@ -3,7 +3,7 @@ import type { BestGuide } from './types';
 // Facts per tool come from src/data/compare.ts (vendor pages, dated per tool). This file only says who each tool suits.
 const guide: BestGuide = {
   slug: 'omnichannel-chatbot-platforms',
-  updated: '2026-11-27',
+  updated: '2026-12-17',
   rows: ['ai', 'channels', 'phone'],
   picks: [
     {
@@ -87,6 +87,7 @@ const guide: BestGuide = {
       },
     },
   ],
+  fineguidePage: '/messages',
   related: [
     { path: '/omnichannel-chatbot', label: { en: 'Omnichannel AI chatbot: how Fineguide works on every channel', ro: 'Chatbot AI omnicanal: cum funcționează Fineguide pe fiecare canal', ru: 'Омниканальный ИИ-чат-бот: как Fineguide работает во всех каналах' } },
     { path: '/messages', label: { en: 'Messages & Inbox: one team inbox for chat and email', ro: 'Mesaje și Inbox: un singur inbox de echipă pentru chat și email', ru: 'Сообщения и Inbox: общий inbox команды для чатов и почты' } },
@@ -105,15 +106,29 @@ const guide: BestGuide = {
         description: 'Omnichannel chatbot platforms compared for 2026: Fineguide, Freshdesk, Intercom, JivoChat, Kommo, respond.io, Tidio, Trengo and Zendesk, with sources.',
       },
       crumb: 'Best omnichannel chatbot platforms',
-      h1: 'The best omnichannel chatbot platforms',
-      h1Accent: ' in 2026',
+      h1: 'Omnichannel chatbot platforms compared:',
+      h1Accent: ' nine AI chat tools for 2026',
       shortAnswer:
-        'The omnichannel chatbot platforms businesses compare most are Fineguide, Freshdesk, Intercom, JivoChat, Kommo, respond.io, Tidio, Trengo and Zendesk. Intercom and Zendesk suit large support teams; respond.io and Trengo suit messaging-heavy teams; Tidio and JivoChat suit small live-chat teams; Kommo suits selling in messengers. In Fineguide one AI assistant answers on website chat, messaging apps, email and live phone calls, with a CRM on the same record.',
+        'A chatbot platform is omnichannel when one AI assistant answers on your website chat, messaging apps and email from one customer record. The omnichannel chatbot platforms businesses compare most are Fineguide, Freshdesk, Intercom, JivoChat, Kommo, respond.io, Tidio, Trengo and Zendesk. Intercom and Zendesk suit large support teams; respond.io and Trengo suit messaging-heavy teams; Tidio and JivoChat suit small live-chat teams; Kommo suits selling in messengers. In Fineguide one AI assistant answers on website chat, messaging apps and live phone calls, with a CRM on the same record.',
       definition: {
-        heading: 'What is an omnichannel chatbot?',
+        heading: 'What is an omnichannel chatbot platform?',
         body:
-          'An omnichannel chatbot is one AI assistant that answers customers on every channel a business uses (website chat, WhatsApp, Instagram, Messenger, Telegram, email and often phone calls) and keeps one conversation history per customer, so a person who takes over sees everything said before. The difference from a multichannel bot is that one record and one set of rules sit behind all the channels.',
+          'An omnichannel chatbot platform is software that runs one AI assistant to answer customers on every channel a business uses (website chat, WhatsApp, Instagram, Messenger, Telegram, email and often phone calls) and keeps one conversation history per customer, so a person who takes over sees everything said before. The difference from a multichannel bot is that one record and one set of rules sit behind all the channels.',
       },
+      more: [
+        {
+          heading: 'What is omnichannel chat?',
+          body:
+            'Omnichannel chat means customers can write to a business on whichever channel they like (the chat on its website, WhatsApp, Instagram, Messenger, Telegram or email) and the team answers all of it from one place, with one conversation history per customer. When a customer moves from the website to WhatsApp, the AI assistant and the person who takes over still see everything said before, instead of starting again.',
+          link: { path: '/messages', label: 'How one team inbox holds every chat and email' },
+        },
+        {
+          heading: 'What is omnichannel conversational AI?',
+          body:
+            'Omnichannel conversational AI is an AI that holds real conversations, not button menus, on every channel at once: it understands questions in the customer’s own words, answers from the business’s knowledge, asks for missing details and hands over to a person when needed. Some platforms also put it on phone calls, so the same assistant answers in chat and by voice.',
+          link: { path: '/omnichannel-chatbot', label: 'See how Fineguide’s omnichannel chatbot works' },
+        },
+      ],
       method: {
         heading: 'How we chose and compared',
         items: [
@@ -141,35 +156,49 @@ const guide: BestGuide = {
         description: 'Platforme de chatbot omnicanal în 2026: Fineguide, Freshdesk, Intercom, JivoChat, Kommo, respond.io, Tidio, Trengo și Zendesk, cu surse.',
       },
       crumb: 'Cele mai bune platforme de chatbot omnicanal',
-      h1: 'Cele mai bune platforme de chatbot omnicanal',
-      h1Accent: ' în 2026',
+      h1: 'Platforme de chatbot omnicanal comparate:',
+      h1Accent: ' nouă instrumente de chat AI pentru 2026',
       shortAnswer:
-        'Platformele de chatbot omnicanal pe care le compară cel mai des firmele sunt Fineguide, Freshdesk, Intercom, JivoChat, Kommo, respond.io, Tidio, Trengo și Zendesk. Intercom și Zendesk se potrivesc echipelor mari de suport; respond.io și Trengo, echipelor care lucrează mult prin mesagerie; Tidio și JivoChat, echipelor mici de chat live; Kommo, vânzărilor prin mesagerie. În Fineguide un singur asistent AI răspunde pe chatul de pe site, în mesagerie, pe email și la telefon, cu un CRM pe aceeași fișă.',
+        'O platformă de chatbot este omnicanală când un singur asistent AI răspunde pe chatul de pe site, în aplicațiile de mesagerie și pe email, de pe o singură fișă de client. Platformele de chatbot omnicanal pe care le compară cel mai des firmele sunt Fineguide, Freshdesk, Intercom, JivoChat, Kommo, respond.io, Tidio, Trengo și Zendesk. Intercom și Zendesk se potrivesc echipelor mari de suport; respond.io și Trengo, echipelor care lucrează mult prin mesagerie; Tidio și JivoChat, echipelor mici de chat live; Kommo, vânzărilor prin mesagerie. În Fineguide un singur asistent AI răspunde pe chatul de pe site, în mesagerie și la telefon, cu un CRM pe aceeași fișă.',
       definition: {
-        heading: 'Ce este un chatbot omnicanal?',
+        heading: 'Ce este o platformă de chatbot omnicanal?',
         body:
-          'Un chatbot omnicanal este un singur asistent AI care răspunde clienților pe fiecare canal folosit de firmă (chat pe site, WhatsApp, Instagram, Messenger, Telegram, email și adesea telefon) și păstrează un singur istoric de conversație pentru fiecare client, astfel încât omul care preia vede tot ce s-a spus înainte. Diferența față de un bot multicanal: în spatele tuturor canalelor stau aceeași fișă și aceleași reguli.',
+          'O platformă de chatbot omnicanal este un software care rulează un singur asistent AI care răspunde clienților pe fiecare canal folosit de firmă (chat pe site, WhatsApp, Instagram, Messenger, Telegram, email și adesea telefon) și păstrează un singur istoric de conversație pentru fiecare client, astfel încât omul care preia vede tot ce s-a spus înainte. Diferența față de un bot multicanal: în spatele tuturor canalelor stau aceeași fișă și aceleași reguli.',
       },
+      more: [
+        {
+          heading: 'Ce este chatul omnicanal?',
+          body:
+            'Chatul omnicanal înseamnă că clienții pot scrie unei firme pe canalul pe care îl preferă (chatul de pe site, WhatsApp, Instagram, Messenger, Telegram sau email), iar echipa răspunde la toate dintr-un singur loc, cu un singur istoric de conversație pentru fiecare client. Când un client trece de pe site pe WhatsApp, asistentul AI și omul care preia conversația văd în continuare tot ce s-a spus, fără să o ia de la capăt.',
+          link: { path: '/messages', label: 'Cum ține un singur inbox de echipă toate chaturile și emailurile' },
+        },
+        {
+          heading: 'Ce este AI-ul conversațional omnicanal?',
+          body:
+            'AI-ul conversațional omnicanal este un AI care poartă conversații reale, nu meniuri cu butoane, pe toate canalele deodată: înțelege întrebările spuse cu vorbele clientului, răspunde din cunoștințele firmei, cere detaliile care lipsesc și predă conversația unui om când e nevoie. Unele platforme îl pun și pe apelurile telefonice, astfel încât același asistent răspunde în chat și prin voce.',
+          link: { path: '/omnichannel-chatbot', label: 'Vedeți cum funcționează chatbotul omnicanal Fineguide' },
+        },
+      ],
       method: {
         heading: 'Cum am ales și comparat',
         items: [
           { term: 'Cine este inclus', desc: 'Platformele pe care cumpărătorii le pun alături când caută un singur asistent AI pe chat, mesagerie și email: suite de suport, instrumente de chat live și CRM-uri construite în jurul mesageriei.' },
           { term: 'Ce am comparat', desc: 'Trei lucruri, de pe paginile oficiale ale fiecărui furnizor: ce face agentul AI, ce canale de mesagerie acoperă și dacă preia apeluri telefonice. Nimic de pe site-uri de recenzii, forumuri sau comunicate de presă.' },
           { term: 'Ce am lăsat deoparte', desc: 'Prețurile, prețurile planurilor și perioadele de probă, care se schimbă des. Numele planurilor apar doar acolo unde furnizorul leagă o funcție de un plan.' },
-          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor își schimbă produsul, scrie la contact@fineguide.ai și corectăm pagina.' },
+          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor își schimbă produsul, scrieți-ne la contact@fineguide.ai și corectăm pagina.' },
         ],
       },
       listHeading: 'Platformele, pe rând',
       glanceHeading: 'Cui i se potrivește fiecare platformă',
       faq: [
         { q: 'Care este cea mai bună platformă de chatbot omnicanal?', a: 'Depinde de echipă. Pentru o operațiune mare de suport, Intercom sau Zendesk; pentru o echipă care lucrează mult prin mesagerie, respond.io sau Trengo; pentru o firmă mică axată pe chatul de pe site, Tidio sau JivoChat; pentru vânzări prin mesagerie, Kommo; pentru un singur asistent AI pe chat, mesagerie, email și telefon, cu un CRM pe aceeași fișă, Fineguide.' },
-        { q: 'Ce chatbot omnicanal răspunde și la telefon?', a: 'Asistenții Fineguide răspund și sună în direct prin propria ta centrală telefonică (SIP), în 14 limbi. Intercom (Fin Voice) și Zendesk (agenți AI cu Zendesk voice) pun și ei AI pe apeluri; Voice AI Agent de la respond.io răspunde la apelurile primite pe WhatsApp, Messenger și VoIP, iar AI Voice Agent de la Trengo răspunde la apelurile primite. Freshdesk are boți vocali în produsul separat Freshcaller.' },
+        { q: 'Ce chatbot omnicanal răspunde și la telefon?', a: 'Asistenții Fineguide răspund și sună în direct prin propria dumneavoastră centrală telefonică (SIP), în 14 limbi. Intercom (Fin Voice) și Zendesk (agenți AI cu Zendesk voice) pun și ei AI pe apeluri; Voice AI Agent de la respond.io răspunde la apelurile primite pe WhatsApp, Messenger și VoIP, iar AI Voice Agent de la Trengo răspunde la apelurile primite. Freshdesk are boți vocali în produsul separat Freshcaller.' },
         { q: 'Care este diferența dintre chat omnicanal și multicanal?', a: 'Un instrument multicanal conectează mai multe canale. Unul omnicanal păstrează în plus o singură fișă de client și un singur istoric pe toate, așa că AI-ul și omul care preia văd ce s-a spus pe fiecare canal.' },
         { q: 'Ce platforme pun WhatsApp, Instagram, Messenger și Telegram într-un singur inbox?', a: 'Fineguide, Kommo, JivoChat, respond.io și Trengo le listează pe toate patru; Intercom listează Telegram pe pagina canalelor, lângă WhatsApp, Instagram și Messenger. Tidio, Freshdesk și Zendesk listează WhatsApp, Instagram și Messenger.' },
-        { q: 'Poate un chatbot omnicanal să predea conversația unui om?', a: 'Da. Intercom, Zendesk, Freshdesk, Tidio, JivoChat, respond.io și Trengo spun pe paginile lor că agenții AI predau conversația echipei. În Fineguide predarea urmează regulile tale sau cererea clientului, iar omul vede tot istoricul pe fișa clientului.' },
-        { q: 'Există un chatbot omnicanal gratuit?', a: 'Mai multe platforme au planuri gratuite sau perioade de probă; verifică pagina de prețuri a fiecărui furnizor, pentru că condițiile se schimbă des. Fineguide are un plan Free cu 200 de credite, fără card.' },
+        { q: 'Poate un chatbot omnicanal să predea conversația unui om?', a: 'Da. Intercom, Zendesk, Freshdesk, Tidio, JivoChat, respond.io și Trengo spun pe paginile lor că agenții AI predau conversația echipei. În Fineguide predarea urmează regulile dumneavoastră sau cererea clientului, iar omul vede tot istoricul pe fișa clientului.' },
+        { q: 'Există un chatbot omnicanal gratuit?', a: 'Mai multe platforme au planuri gratuite sau perioade de probă; verificați pagina de prețuri a fiecărui furnizor, pentru că condițiile se schimbă des. Fineguide are un plan Free cu 200 de credite, fără card.' },
       ],
-      closing: { heading: 'Un asistent, toate canalele, o singură fișă', body: 'Începe cu Fineguide pe planul Free, fără card, sau programează o prezentare de 30 de minute pe canalele tale.' },
+      closing: { heading: 'Un asistent, toate canalele, o singură fișă', body: 'Începeți cu Fineguide pe planul Free, fără card, sau programați o prezentare de 30 de minute pe canalele dumneavoastră.' },
     },
     ru: {
       meta: {
@@ -177,15 +206,29 @@ const guide: BestGuide = {
         description: 'Омниканальные платформы чат-ботов 2026: Fineguide, Freshdesk, Intercom, JivoChat, Kommo, respond.io, Tidio, Trengo и Zendesk — с источниками.',
       },
       crumb: 'Лучшие омниканальные платформы чат-ботов',
-      h1: 'Лучшие омниканальные платформы чат-ботов',
-      h1Accent: ' в 2026 году',
+      h1: 'Омниканальные платформы чат-ботов в сравнении:',
+      h1Accent: ' девять ИИ-инструментов для чата в 2026 году',
       shortAnswer:
-        'Чаще всего сравнивают такие омниканальные платформы чат-ботов: Fineguide, Freshdesk, Intercom, JivoChat, Kommo, respond.io, Tidio, Trengo и Zendesk. Intercom и Zendesk подходят крупным службам поддержки; respond.io и Trengo — командам, которые много работают в мессенджерах; Tidio и JivoChat — небольшим командам онлайн-чата; Kommo — продажам в мессенджерах. В Fineguide один ИИ-ассистент отвечает в чате на сайте, мессенджерах, почте и на живых звонках, а CRM работает с той же карточкой.',
+        'Платформа чат-ботов омниканальна, когда один ИИ-ассистент отвечает в чате на сайте, мессенджерах и почте из одной карточки клиента. Чаще всего сравнивают такие омниканальные платформы чат-ботов: Fineguide, Freshdesk, Intercom, JivoChat, Kommo, respond.io, Tidio, Trengo и Zendesk. Intercom и Zendesk подходят крупным службам поддержки; respond.io и Trengo — командам, которые много работают в мессенджерах; Tidio и JivoChat — небольшим командам онлайн-чата; Kommo — продажам в мессенджерах. В Fineguide один ИИ-ассистент отвечает в чате на сайте, мессенджерах и на живых звонках, а CRM работает с той же карточкой.',
       definition: {
-        heading: 'Что такое омниканальный чат-бот?',
+        heading: 'Что такое омниканальная платформа чат-ботов?',
         body:
-          'Омниканальный чат-бот — это один ИИ-ассистент, который отвечает клиентам во всех каналах компании (чат на сайте, WhatsApp, Instagram, Messenger, Telegram, почта, часто и телефон) и ведёт одну историю диалога на клиента, так что сотрудник, который подключается, видит всё сказанное раньше. Отличие от мультиканального бота: за всеми каналами стоят одна карточка и одни правила.',
+          'Омниканальная платформа чат-ботов — это программа, в которой один ИИ-ассистент отвечает клиентам во всех каналах компании (чат на сайте, WhatsApp, Instagram, Messenger, Telegram, почта, часто и телефон) и ведёт одну историю диалога на клиента, так что сотрудник, который подключается, видит всё сказанное раньше. Отличие от мультиканального бота: за всеми каналами стоят одна карточка и одни правила.',
       },
+      more: [
+        {
+          heading: 'Что такое омниканальный чат?',
+          body:
+            'Омниканальный чат — это когда клиент пишет компании в любом удобном канале (чат на сайте, WhatsApp, Instagram, Messenger, Telegram или почта), а команда отвечает на всё из одного места, с одной историей диалога на клиента. Если клиент перешёл с сайта в WhatsApp, ИИ-ассистент и сотрудник, который подключился, по-прежнему видят всё сказанное раньше и не начинают заново.',
+          link: { path: '/messages', label: 'Как один inbox команды собирает все чаты и письма' },
+        },
+        {
+          heading: 'Что такое омниканальный разговорный ИИ?',
+          body:
+            'Омниканальный разговорный ИИ — это ИИ, который ведёт настоящий разговор, а не меню из кнопок, сразу во всех каналах: понимает вопросы, заданные своими словами, отвечает по знаниям компании, уточняет недостающее и передаёт разговор человеку, когда нужно. Некоторые платформы ставят его и на телефонные звонки, и тогда один и тот же ассистент отвечает и в чате, и голосом.',
+          link: { path: '/omnichannel-chatbot', label: 'Как работает омниканальный чат-бот Fineguide' },
+        },
+      ],
       method: {
         heading: 'Как мы выбирали и сравнивали',
         items: [

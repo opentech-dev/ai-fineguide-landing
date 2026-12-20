@@ -1,0 +1,114 @@
+{
+  "set": "guides",
+  "slug": "send-new-leads-to-your-own-system",
+  "lang": "en",
+  "title": "How to send chatbot leads to your own system",
+  "description": "Send each lead your FineGuide assistant collects to your own CRM, ERP or spreadsheet service: a workflow with an HTTP request, or assistant webhooks.",
+  "h1": "How to send new chatbot leads to your own system with FineGuide",
+  "target_phrase": "send chatbot leads to webhook",
+  "answer": "Build a workflow on \"On contact created from chat\" (or \"On collected info updated\") and add an \"HTTP request\" step that POSTs the contact's name, email, phone and the collected values to your system, with your API key as a saved secret. For raw events, the assistant's Webhooks page can POST \"Variable Update\", \"Session Closed\" and other events to your https address with a security header.",
+  "takeaways": [
+    "A workflow on \"On contact created from chat\" runs once for every new contact a conversation creates.",
+    "The HTTP request step sends JSON to any address; secrets in headers never appear in the run history.",
+    "Assistant webhooks POST chat events to your https address and add a header you can verify.",
+    "Test with the Tests tab first, then check the Runs tab for each send's status code."
+  ],
+  "sections": [
+    {
+      "h2": "Why send leads to another system?",
+      "md": "FineGuide has its own CRM, and many businesses run their sales there. Others already live in a different system: an ERP that issues quotes, a booking platform, an industry CRM, a spreadsheet service the team shares. For them, a lead collected by the AI assistant is only useful once it reaches that system, quickly and in the right shape.\n\nFineGuide can push each lead out the moment it is created. You choose the trigger, the fields and the address; the assistant keeps doing the collecting."
+    },
+    {
+      "h2": "Option 1: a workflow on new contacts",
+      "md": "When the assistant's collected values include an email or a phone, FineGuide finds or creates the contact and fires **\"On contact created from chat\"**: \"A new contact is created from the info a customer shares in a conversation with one of your assistants\". The run carries the **conversation** and the **contact**.\n\nIn **Workflows → New workflow**:\n\n1. Trigger **\"On contact created from chat\"**; narrow it with \"Which assistant\" or \"On these channels\" if needed.\n2. Optional **If / else**, e.g. only leads whose `intent` session variable is \"buy\".\n3. **\"HTTP request\"** (\"Call another system, with your own secrets\"): **Method** POST, **Address** your endpoint, **Headers** with your key (\"Refer to a saved secret by name. Its value is put in as the request leaves, and never appears in the run history\"), and a **Body** \"Sent as JSON. Build it as a tree, or switch to Text and type it yourself\", with values from the run: contact name, email, phone, the assistant, the channel, the collected values.\n4. Optional **Notify** if the step's **Succeeded** output is false, so someone knows a lead did not arrive.\n\nSave your key first under **Workflows → Secrets**. If you want every conversation that collected something, not only new contacts, use **\"On collected info updated\"** instead: it \"Starts once per conversation, on the first update\"."
+    },
+    {
+      "h2": "Option 2: assistant webhooks",
+      "md": "Each assistant has a **Webhooks** page: \"Get a POST request on your own server when something happens in this assistant's chats.\" **New Webhook** asks for an **Endpoint URL** (\"We'll send a POST request to this https address when the selected events occur\"; plain http is refused) and the **Events**:\n\n- **Message**: a new message is sent or received;\n- **Session Open** / **Session Closed**: a chat starts or ends;\n- **Ticket**: a support ticket is created;\n- **Rate Message**: a user rates a bot response;\n- **Variable Update**: a session variable changes;\n- **Message Delivery**: a team member's reply was refused by a channel, or got through when sent again.\n\nAn optional **Security Header** is added to every request, with a value FineGuide generates: \"Verify it on your server to confirm the request came from FineGuide.\"\n\nWebhooks suit developers who want raw events and will assemble the lead themselves (for example from Variable Update events). Most teams find the workflow simpler, because it sends one clean record per lead."
+    },
+    {
+      "h2": "A worked example: leads into a builder's quoting system",
+      "md": "*An illustration, not a customer.* A home-extension builder quotes in its own estimating software, which has an API for new enquiries. Its website assistant collects name, phone, email, `project_type` and `postcode`.\n\nThe office manager saves the estimating API key as the secret `estimator_key`, then builds a workflow: **\"On contact created from chat\"** → **If / else** (the `postcode` value contains the builder's area prefix) → **HTTP request** POST to the estimator's enquiry endpoint with the name, phone, email, project type and postcode in the body, and `Authorization` from the secret → **Notify** the office manager when the request did not succeed. Out-of-area leads go down the No path to an **Add or remove tags** step (`out-of-area`).\n\nShe runs it on the **Tests** tab against a real conversation, sees the request and the estimator's answer without anything being written, then turns it on. The next morning, three enquiries from overnight chats are waiting in the estimator."
+    },
+    {
+      "h2": "Mistakes to avoid when sending leads out",
+      "md": "- **Keys typed into the body or address.** Use saved secrets in headers.\n- **No failure path.** A lead that silently fails to arrive is a lost lead. Notify on failure.\n- **Sending every chat.** Filter on the collected values; your system wants leads, not \"what are your hours?\".\n- **Field names that drift.** Your endpoint expects fixed names; keep session variable names stable (they cannot be renamed once created).\n- **Untested http addresses.** Webhook addresses must be https."
+    },
+    {
+      "h2": "How do you check it works?",
+      "md": "Run the workflow in **Tests** on a real conversation; then have a colleague chat with the assistant as a customer. In **Runs** you see every run and each step's result, including the HTTP status code and your system's response. Check the lead in your system, then compare a week's count with the new contacts in **CRM → Contacts**."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Save your system's key as a secret",
+      "text": "In Workflows → Secrets save the API key your endpoint needs."
+    },
+    {
+      "name": "Start a workflow on new chat contacts",
+      "text": "In Workflows → New workflow choose \"On contact created from chat\" (or \"On collected info updated\").",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Filter the leads you want",
+      "text": "Add If / else on collected values such as intent or postcode.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Add the HTTP request",
+      "text": "Set Method POST, Address, Headers with the secret, and a JSON Body with the contact and collected values.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Handle failures",
+      "text": "Add Notify on the path where the request did not succeed."
+    },
+    {
+      "name": "Test, turn on, watch Runs",
+      "text": "Run it on the Tests tab, turn it on, and check each run's status code in Runs."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can FineGuide send chatbot leads to another CRM?",
+      "a": "Yes. A workflow on \"On contact created from chat\" with an HTTP request step posts each new lead to your system's address."
+    },
+    {
+      "q": "Where do I put my system's API key?",
+      "a": "In Workflows → Secrets; refer to it in the HTTP request headers. Its value never appears in the run history."
+    },
+    {
+      "q": "What events can assistant webhooks send?",
+      "a": "Message, Session Open, Session Closed, Ticket, Rate Message, Variable Update and Message Delivery, to an https address with an optional security header."
+    },
+    {
+      "q": "Can I send only qualified leads?",
+      "a": "Yes. Put an If / else step before the HTTP request and test the collected values."
+    },
+    {
+      "q": "How do I know a lead arrived?",
+      "a": "Each run in the Runs tab shows the HTTP status code and response; add Notify for failures."
+    }
+  ],
+  "related": [
+    "/integrations/n8n/",
+    "/integrations/rest-api/",
+    "/docs/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/automations/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/workflow-step-settings.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/workflows-elements.json triggers.contactCreated.*, triggers.infoCollected.* (once per conversation, first update), http.* (description, headers help: secrets never in run history, body JSON, outputs Succeeded / Status code / Response), condition.*, notify.*, addTags.*",
+    "API apps/backoffice-api/src/modules/workflow/TYPE-SPEC.md:485 (On contact created from chat: conversation + contact); bot-session-variables.service.ts:265-275 (contact from collected values fires the trigger)",
+    "FE locales/en/agents-webhooks.json page.description, form.url.* (https only), form.header.* (security header generated), card.security.body, events.* (Message, Session Open, Session Closed, Ticket, Rate Message, Variable Update, Message Delivery); Create Lead \"Not sent at the moment\" and Lead Form deliberately not mentioned",
+    "FE locales/en/agents-variables.json form.fixedName (name and type cannot change)",
+    "BRIEF 4.4 Tests tab, Runs, Secrets"
+  ],
+  "updated": "2026-12-10"
+}

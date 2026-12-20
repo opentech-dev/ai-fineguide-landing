@@ -1,0 +1,159 @@
+{
+  "set": "industries",
+  "slug": "mental-health-practices/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Mental Health Practices: Admin Only",
+  "description": "A web chat for therapy practices that handles booking, fees policy and forms, and gives the crisis line and hands over at once on crisis words.",
+  "h1": "Website chatbot for mental health practices",
+  "target_phrase": "website chatbot for mental health practices",
+  "answer": "A website chatbot for a mental health practice answers admin questions only: availability, which clinician works with what, session lengths, the fees and cancellation policy, receipts and intake forms. It is never therapy or counselling. The crisis line is in its welcome message, and any message about self-harm, suicide or danger gets the crisis line at once and goes to a person on the team.",
+  "takeaways": [
+    "Admin only: availability, clinician fit, fees policy, cancellations, forms and directions.",
+    "The crisis line sits in the welcome message, and crisis words hand the chat to the team.",
+    "Only what it has learned keeps the assistant from offering coping advice.",
+    "New-client enquiries become intake tasks; a crisis mention becomes a Critical task for the clinical lead.",
+    "Intake coordinators' callbacks are scored with their own rules in Voice QA."
+  ],
+  "sections": [
+    {
+      "h2": "What do people type into a therapy practice's web chat?",
+      "md": "Most messages to a counselling or psychology practice are about logistics. People rarely want to explain their history to a chat window; they want to know whether it is worth booking. Typical messages, many sent late in the evening:\n\n- \"Are you taking new clients at the moment, or is there a waiting list?\"\n- \"Do any of your therapists work with couples?\"\n- \"Is there someone who sees teenagers, and does a parent have to come to the first session?\"\n- \"Can the first appointment be online? I'd rather not come in yet.\"\n- \"How much is a session if I pay myself, and do you have reduced fees?\"\n- \"Do you take [insurer], or can you give me a receipt I can claim with?\"\n- \"What happens if I need to cancel the day before?\"\n- \"Where do I fill in the forms before the first session?\"\n- \"Which entrance do I use, and is there parking nearby?\"\n- \"Can I change to a different clinician without starting again?\"\n- \"Who does ADHD assessments, and do I need a referral?\"\n- \"I don't think I can keep going.\"\n\nEleven of these are admin. One is not, and the chat must recognise it immediately and stop being a booking tool."
+    },
+    {
+      "h2": "What does the chatbot handle, and what is never its job?",
+      "md": "**It handles admin only.** Availability and the waiting list, which clinician offers what (couples work, adolescents, assessments, the languages each one speaks), session lengths, online versus in-person sessions, the fees policy, receipts for insurers, the cancellation window, where the intake forms are, the address and the quiet entrance. Load your clinician profiles and fee schedule under **Learning Context → Documents** and your website under **Websites**.\n\n**It is never therapy, support or counselling.** Say so in the welcome message and keep the assistant to what you loaded: on the **Features** page, set **What it answers** to **Only what it has learned** and write the **Reply to other questions**, for example: \"I can help with booking, fees, forms and finding the right clinician. I can't talk through how you are feeling. If you are in crisis, call or text [crisis line] now.\" That stops the assistant from offering coping tips or opinions out of what the model knows.\n\n**Anything personal goes to a person.** Under **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**: a current client asking about their own care, a question about medication, a complaint about a clinician, a request for letters or reports, and any message about self-harm, suicide, abuse or danger. The visitor sees \"Connecting you to an operator…\", the assistant stops replying, and the chat waits in **Messages** for your intake coordinator or clinical lead."
+    },
+    {
+      "h2": "How should the chat respond to crisis words?",
+      "md": "Put the crisis line where it is visible before anyone types. A welcome message such as: \"Hi, I'm the [Practice name] booking assistant. I can help with appointments, fees and forms. I'm not a counsellor. If you are in crisis or thinking about harming yourself, call or text [crisis line] now, or call [emergency number] if you are in danger.\" In **Assistant Persona → Custom instructions**, tell the assistant that when a message mentions suicide, self-harm, wanting to die or being unsafe, it gives the crisis line and the emergency number first, in two short sentences, and asks nothing else.\n\nUse the official numbers for your country. In the US, the CDC describes the 988 Suicide and Crisis Lifeline as a 24-hour, toll-free suicide prevention hotline for anyone in suicidal crisis or emotional distress, reached by calling or texting 988 or by chat at 988lifeline.org (CDC, read 10 December 2026). In England, the NHS says to call 999 or go to A&E if someone's life is at risk, to call 111 and select the mental health option for urgent help, and lists Samaritans on 116 123 (NHS, read 10 December 2026).\n\nTwo settings matter after the handover. Under **When the assistant answers again**, a practice can choose **Never**, so a chat your team took over is not handed back to the assistant after 20 quiet minutes. If the practice also answers on WhatsApp, the **Message when handing over to a person** can repeat the crisis line there."
+    },
+    {
+      "h2": "Which Features settings suit a practice website?",
+      "md": "On **Assistants → (your assistant) → Features**:\n\n- **Suggested questions**: \"Are you taking new clients?\", \"How much is a session?\", \"Can I start online?\". They signal what the chat is for.\n- **Lead collection**: **Collect leads** on, **When it asks** set to **When the visitor shows interest**, and only name and email under **Fields a lead needs**. Someone asking about a first appointment is asked how to reach them; someone checking parking is not.\n- **Visitors can send**: leave **Files** and **Images** off. Referral letters and reports belong in your client portal, not in a chat.\n- **Calls and contact requests** on, so a visitor can ask the intake coordinator to phone them; each request opens in the **Inbox** and is emailed to the team.\n- **Chat hours**: **Always** suits most practices, since many first enquiries come at night.\n\nThen use **Publish**: **On your website** for a chat button on every page, or **Inside a page** to embed the chat on your \"New clients\" page only."
+    },
+    {
+      "h2": "Which questions and answers should a practice load?",
+      "md": "Add these under **Learning Context → Questions and answers** and fill in the [brackets]. They are admin answers; none describes treatment.\n\n1. **Q:** Are you taking new clients? **A:** [Yes, with a first appointment usually within [2] weeks / We have a waiting list of about [6] weeks.] Leave your name and email and our intake coordinator will contact you.\n2. **Q:** How long is a session? **A:** [50] minutes. Assessments are longer: [2 to 3] hours over [one or two] visits.\n3. **Q:** What does a session cost? **A:** [Amount] for individual sessions, [amount] for couples. [We keep a number of reduced-fee places; ask the intake coordinator.]\n4. **Q:** What is your cancellation policy? **A:** Please give [48] hours' notice. Later cancellations are charged at [the full / half the] session fee, except in [circumstances listed in our policy].\n5. **Q:** Can sessions be online? **A:** [Yes, by video, for most clinicians.] The intake coordinator confirms which format suits the clinician you are matched with.\n6. **Q:** Do you see young people? **A:** [Dr [name] and [name] see young people aged [12–17].] A parent or guardian [joins the first appointment / signs the consent form].\n7. **Q:** Can you give me a receipt for my insurer? **A:** Yes. Receipts [are emailed after each paid session / can be requested from [email]].\n8. **Q:** Where are the intake forms? **A:** You receive a link to [client portal] after booking. Please complete them [24] hours before your first session.\n\nA practice that wants the same set on the phone line adapts the wording on the [AI receptionist page for mental health practices](/industries/mental-health-practices/ai-receptionist/)."
+    },
+    {
+      "h2": "How do you score the intake coordinator's calls back to chat enquiries?",
+      "md": "A web enquiry usually ends with a short call from the intake coordinator to match the person with a clinician. If those calls are recorded, score them. In **Voice QA → Departments**, open the intake department, then **Scoring → Rules**, and add a category \"Intake callbacks\" scored **Only on calls it applies to**, with rule type **Outgoing** and **Weighted Scoring**. The example rules in the table total 100. Add an **Outcome** \"First appointment booked\" (Yes or No) with reasons when not: Fees, Waiting time, No clinician for this need, Wants to think, Referred elsewhere."
+    },
+    {
+      "h2": "Which workflow follows up a new-client enquiry?",
+      "md": "Create two session variables on the assistant: `enquiry_type` (One of a list: New client, Current client admin, Fees or receipts, Other) and `crisis_mentioned` (Yes or no). Then build in **Workflows → Yours → New workflow**:\n\n- Trigger: **On collected info updated** (Which assistant: the practice assistant)\n- → **If / else**: `crisis_mentioned` is yes → **Create task** \"Clinical lead review of website chat\", **Priority** Critical, **Due** today, **Assign to** the clinical lead, **Link to contact** → **Notify** the clinical lead\n- → else **If / else**: `enquiry_type` is New client → **Create task** \"Intake call\", **Board** Intake, **Due** in 1 day, **Link to contact** → **Notify** the intake coordinator\n\nSession variables are filled once a conversation ends, so this is follow-up, not an emergency response: the crisis line was already on screen. Open **Tests** before turning it on; a test runs the steps on a real record without writing anything."
+    },
+    {
+      "h2": "Which numbers show the chat is doing its job?",
+      "md": "- **Enquiries and intents** on the assistant's **Analytics** page: how many chats were about availability, fees or forms.\n- **New-client leads** in **CRM → Contacts**, and how many reached \"First appointment booked\" in **Voice QA → Reports → Progress**.\n- **Time to the intake call**: open \"Intake call\" tasks and their due dates in **CRM → Tasks**.\n- **Handovers** waiting in **Messages**, and how long they wait for a reply.\n- **Why calls were not \"First appointment booked\"**: a rising \"Waiting time\" is a capacity signal, not a chat problem."
+    },
+    {
+      "h2": "What does a day of web chats look like? An example",
+      "md": "An illustration for a group practice with eight clinicians, not measured data:\n\n- **07:00–09:00**: 6 chats, mostly session lengths and online options, answered from the loaded documents.\n- **09:00–18:00**: 15 chats. 7 new-client enquiries leave a name and email; 3 current clients asking about their own appointments are handed to the team in **Messages**.\n- **18:00–00:00**: 19 chats, the busiest stretch. 9 more new-client enquiries, several asking for couples work. One message says the writer cannot keep going: the assistant gives the crisis line and the emergency number, and the chat goes to the team.\n- **Next morning**: the clinical lead has a Critical task for that chat; the intake coordinator has 16 \"Intake call\" tasks."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for intake calls back to website enquiries (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Checks it is a good moment",
+        "Gives own name and the practice name, then asks whether the person can talk privately now",
+        "15"
+      ],
+      [
+        "Refers to the web enquiry",
+        "Mentions what the person asked about in the chat, so they do not repeat themselves",
+        "10"
+      ],
+      [
+        "Asks only matching questions",
+        "Asks about format, availability, fees and the kind of help wanted, without asking for clinical history",
+        "20"
+      ],
+      [
+        "Explains fees and cancellation",
+        "States the session fee, any reduced-fee option and the cancellation window once, plainly",
+        "15"
+      ],
+      [
+        "Offers a named clinician and a time",
+        "Proposes a specific clinician and at least one concrete first-appointment time",
+        "20"
+      ],
+      [
+        "Gives the crisis line when risk comes up",
+        "If the person mentions risk, gives the crisis line and passes the call to the clinical lead as the practice's protocol says",
+        "15"
+      ],
+      [
+        "Confirms what happens next",
+        "Says when the forms link arrives and how the appointment is confirmed",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will the chatbot talk to people about how they feel?",
+      "a": "No. It answers admin questions from what you loaded, and the Reply to other questions tells people it cannot talk through how they are feeling and gives the crisis line."
+    },
+    {
+      "q": "What happens if someone writes that they want to end their life?",
+      "a": "The custom instructions make the assistant give the crisis line and the emergency number first, and the handoff reasons pass the chat to your team in Messages. The crisis line is also in the welcome message from the start."
+    },
+    {
+      "q": "Can current clients use it to move an appointment?",
+      "a": "They can ask, and the chat is handed to the team, who handle it from Messages. In a chat, the assistant can also check a slot in your booking system through an assistant action when that system has an API."
+    },
+    {
+      "q": "Do people have to give their name before chatting?",
+      "a": "Not with the settings on this page. Contact details are asked for only when someone shows interest in a first appointment, and only name and email."
+    },
+    {
+      "q": "Can it answer in Spanish for our bilingual clinicians?",
+      "a": "Yes. The assistant replies in the visitor's language, and the chat interface is available in 24 languages."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/clinics/",
+    "/industries/medical-clinics/website-chatbot/",
+    "/blog/human-handoff-ai-to-live-agent/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/industries/mental-health-practices/ai-receptionist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.cdc.gov/suicide/resources/index.html",
+      "title": "Suicide Prevention Resources - CDC",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.nhs.uk/nhs-services/mental-health-services/where-to-get-urgent-help-for-mental-health/",
+      "title": "Where to get urgent help for mental health - NHS",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/messages-handover-website.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-features.json questions.*, scope.* (Anything / Only what it has learned, Reply to other questions), leads.* (Collect leads, When the visitor shows interest, Fields a lead needs), attachments.* (Images, Files), requests.contactLabel (Calls and contact requests: Inbox + emailed), hours.* (Always)",
+    "FE locales/en/agents.json handoff.* : Hand chats to your team, Your own reasons checked against each message, Message when handing over to a person (WhatsApp, Messenger, Instagram, Telegram), Connecting you to an operator…, waits in Messages, resume after 20 minutes, When the assistant answers again: Never",
+    "FE locales/en/agents.json persona.role.welcome.*, persona custom instructions",
+    "FE locales/en/agents-context.json tabs.*: Documents, Websites, Questions and answers",
+    "FE locales/en/agents.json publish.*: On your website, Inside a page",
+    "FE locales/en/agents-variables.json: One of a list, Yes or no; filled once a conversation ends; lowercase_with_underscores",
+    "FE locales/en/workflows-elements.json triggers.infoCollected.*, condition.* (If / else), createTask.* (Board, Due, Priority Critical, Assign to, Link to contact), notify.*; API templates stickyNotes: tests write nothing",
+    "FE locales/en/voiceqa-departments.json category.*, outcome.*: Only on calls it applies to, Outgoing, Weighted, Outcome Yes or No with reasons; voiceqa-reports.json Progress",
+    "FE modules/agents/actions/ActionsPage.tsx: actions check a slot during a chat",
+    "FEAT: Analytics intents; chat interface in 24 languages, replies in the visitor's language"
+  ],
+  "updated": "2026-12-10"
+}

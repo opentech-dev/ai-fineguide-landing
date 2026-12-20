@@ -1,0 +1,152 @@
+{
+  "set": "industries",
+  "slug": "agricultural-suppliers/crm",
+  "lang": "en",
+  "title": "CRM for Agricultural Suppliers: Growers, Bookings, Visits",
+  "description": "A CRM for farm input suppliers: farms as accounts, pre-season seed and crop programmes on a deals board, field visits as tasks, applicator details.",
+  "h1": "CRM for agricultural suppliers and farm input dealers",
+  "target_phrase": "crm for agricultural suppliers",
+  "answer": "A CRM for an agricultural supplier keeps each farm as an account with its hectares, crops, livestock and buyers; tracks pre-season seed, fertiliser and crop protection programmes as deals from planning meeting to delivered; schedules agronomist field visits as tasks; and records why a grower bought elsewhere. Applicator certificate details sit on the contact, so the counter knows who may buy a restricted product.",
+  "takeaways": [
+    "Farms are companies; owners, managers, agronomists and buyers at the farm are contacts.",
+    "A Pre-season programme pipeline follows the booking cycle from planning meeting to delivered.",
+    "A Field visit task type records field, crop, growth stage and what was recommended.",
+    "Lost reasons such as Went to the co-op or Bought direct show where the programme leaked.",
+    "A contact field for the applicator certificate number and expiry supports restricted-product sales."
+  ],
+  "sections": [
+    {
+      "h2": "What does a farm supply business need to know about each grower?",
+      "md": "Selling inputs to farms is seasonal and relationship-heavy. A rep plans next season's programme with a grower in winter, the farm takes delivery in spring, pays at or after harvest, and the cycle repeats. The CRM has to answer, for any farm, without a phone call to the rep:\n\n- How many hectares of each crop are planned this year, and what did they grow last year?\n- Which seed varieties and treatments did we book for them, and has the booking been delivered?\n- When did an agronomist last walk their fields, and what was recommended?\n- Who holds the applicator certificate on that farm, and when does it expire?\n- Who decides on the programme: the owner, a farm manager, or an independent agronomist?\n- Which growers have not booked yet for next season, although they did last year?\n- Why did we lose the Smith farm's fertiliser this year?\n- Which livestock farms buy feed from us but take minerals elsewhere?\n\nYour accounting or store system knows invoices and stock. The CRM holds the people, the plans, the visits and the reasons, with the WhatsApp chats and calls attached to each farm."
+    },
+    {
+      "h2": "How should farms, people and land be set up?",
+      "md": "**Companies** are farms and farming businesses, including contractors who buy on behalf of several farms. Under **CRM → Settings → Custom fields**, add the company fields your reps need on every visit: total hectares, main crops (a dropdown of your crops), livestock type and head count, soil type, account number in your store system, and territory. A custom field is asked for on every company, so pick the ones everybody will fill.\n\n**Contacts** are the farm owner, the farm manager, the person who orders, the person who sprays and any independent agronomist who advises the farm. Link each to the farm, so a message from the farm manager shows on the farm's timeline beside the owner's calls.\n\nAdd two contact fields for whoever applies restricted products: applicator certificate number (Text) and certificate expiry (a date). In the US, the EPA says restricted use pesticides are not available for purchase or use by the general public; certified applicators may use them, as may people working under a certified applicator's direct supervision (EPA, read 10 December 2026). Rules differ by state and country, so check what your counter must verify. With the certificate on the contact, the person taking the order sees it on the record.\n\n**Tags** cover what cuts across farms: \"Organic\", \"Contract grower\", \"Irrigated\", \"Dairy\", \"Pays at harvest\". Use **Duplicates** after importing last season's customer list, where the same farm often appears under the owner's name and the business name."
+    },
+    {
+      "h2": "How do pre-season bookings move on the deals board?",
+      "md": "In **CRM → Deals**, create a pipeline \"Pre-season programme\" with the stages of your booking cycle:\n\n| Stage | What it means |\n|---|---|\n| Planning meeting | Rep meets the grower about next season's cropping |\n| Programme proposed | Seed, fertiliser and crop protection plan sent |\n| Booked | Grower confirmed quantities and products |\n| Delivered | Inputs delivered to the farm or collected |\n| Settled | Paid, or terms agreed for after harvest |\n\nCreate your own deal types under **CRM → Settings → Deal types**, each with its own fields: \"Seed booking\" (crop, variety, hectares, seed treatment, delivery month), \"Crop protection programme\" (crop, hectares, products, restricted products included: yes or no) and \"Fertiliser contract\" (product, tonnes, spreading needed). The built-in **Renewal** type fits a grower who rebooks last year's programme.\n\nUnder **Lost reasons**, list what really loses a programme: Went to the co-op, Bought direct from manufacturer, Price per hectare, Changed crop rotation, Weather delayed planting, Product not available, Farm sold or rented out. Add **Won reasons** (Agronomy advice, Delivery reliability, Price, Account terms) and **Lead sources** (Rep visit, Farm show, Grower meeting, WhatsApp, Referral from neighbour)."
+    },
+    {
+      "h2": "How do field visits become part of the record?",
+      "md": "Under **CRM → Settings → Task types**, create \"Field visit\" with fields of its own: field name, crop, growth stage, what was found and what was recommended. Set its defaults: assigned to the agronomist for the territory, due in 7 days, duration 60 minutes. Each visit is then a task linked to the farm's contact and, when it belongs to a programme, to the deal.\n\nTasks with a deadline sync both ways with Google Calendar, so an agronomist planning a week of visits sees them beside their other appointments. Comments with @mentions let the agronomist tell the rep \"they want to try the new variety on 20 hectares\" on the record itself, not in a text message that disappears."
+    },
+    {
+      "h2": "Which workflows run the season?",
+      "md": "In **Workflows → Yours → New workflow**:\n\n- **When a programme is booked**: **On a record changing** (Which record: deal; Which field: stage; Only when it becomes: left empty) → **If / else** Deal › Stage › Name is Booked → yes: **Create task** \"Confirm delivery month and access\", Type of task: Delivery (a task type you add), Link to deal → **If / else** on the deal's field \"restricted products included\" → yes: **Create task** \"Check applicator certificate before release\" for the counter → **Notify** the store manager. Every stage move starts the run, and the first check keeps only bookings.\n- **When it is delivered**: the same trigger, its box again empty, with **If / else** Deal › Stage › Name is Delivered → yes: **Wait** 21 days → **Create task** \"Field visit after emergence\", Type of task: Field visit.\n- **Programme won**: the template **Deal won** (Workflows → Templates → Use this template) sends the deal to your billing system with an **HTTP request**, creates follow-up tasks and tags the farm \"Customer\". Rename its tasks for farm supply, for example \"Set up account terms\" and \"Check the first delivery\".\n\nFor growers who have not booked by your cut-off, **Stale deals, weekday mornings** finds open deals sitting in a stage for more than 7 days with no open task and gives the rep a task for each. Try every workflow from **Tests** first; a test writes nothing."
+    },
+    {
+      "h2": "How should pre-season planning calls be scored?",
+      "md": "Many programmes are agreed over the phone in January. Record those calls (field reps can use the **Android recorder** app) and score them in **Voice QA → Departments → Add Department** \"Grower sales\" with **Weighted Scoring**, using the rules in the table, in a category whose What it covers is \"a call with a grower about next season's cropping and inputs\", **Only on calls it applies to**. Add an **Outcome** \"Programme agreed\" (Yes or No) with reasons such as Waiting for crop prices, Comparing with co-op, Wants a field visit first. Each contact's calls then show their Voice QA score on the farm's record."
+    },
+    {
+      "h2": "Which numbers should a farm supply sales manager watch?",
+      "md": "- **Booked versus last season**: open and won Renewal deals in the Pre-season programme pipeline on the **CRM → Dashboard**, with **Won revenue** and **Open pipeline**.\n- **Win rate** and **Avg. days to win** by rep: a long time in Programme proposed often means the price per hectare needs a conversation.\n- **Why deals were lost**: the share lost to the co-op or to direct buying.\n- **New deals by source**: whether farm shows, grower meetings or WhatsApp bring new farms.\n- **Visits per territory**: completed Field visit tasks per agronomist in **CRM → Tasks**.\n- **Certificates expiring**: filter contacts by the certificate expiry field before the season.\n- **Planning call quality**: Grower sales department scores in **Voice QA → Reports**."
+    },
+    {
+      "h2": "What does January look like in the CRM? An example",
+      "md": "An illustration, not data from a real business. A dealer with 6 reps and 2 agronomists serving 300 farms:\n\n- **Week 1**: reps load the planning meetings as deals; 180 farms move to Planning meeting, 140 of them as Renewal.\n- **Week 2**: 60 programmes proposed. The rep for the east territory adds a comment with @mention: a grower wants a visit before committing to a new barley variety.\n- **Week 3**: 45 programmes booked. Nine include restricted products; the workflow creates certificate checks, and two farms turn out to have certificates expiring before spraying starts.\n- **Week 4**: the stale-deals workflow lists 22 farms stuck at Programme proposed. Calls follow; three are lost to the co-op on price per hectare, which the dashboard shows as the leading lost reason."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for pre-season planning calls with growers (category scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Reviews last season",
+        "Rep asks how last season's crops and products performed on the farm",
+        "15"
+      ],
+      [
+        "Confirms the cropping plan",
+        "Rep confirms crops and hectares for next season, field by field where it matters",
+        "20"
+      ],
+      [
+        "Bases product suggestions on the plan",
+        "Rep links each product or variety to a crop, field or problem the grower named",
+        "20"
+      ],
+      [
+        "States price and terms clearly",
+        "Rep gives the price basis and the payment terms that apply to the programme",
+        "15"
+      ],
+      [
+        "Checks who applies restricted products",
+        "When restricted products are in the plan, rep asks who will apply them and whether their certificate is current",
+        "10"
+      ],
+      [
+        "Agrees delivery timing",
+        "Rep agrees the delivery month and where inputs are stored",
+        "10"
+      ],
+      [
+        "Agrees the next step",
+        "Rep agrees a booking date, a field visit or a follow-up call",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can a contractor who buys for several farms be one account?",
+      "a": "Yes. Make the contractor a company and link the farms they buy for, either as separate companies tagged with the contractor's name or in a custom field, so deals show who ordered and for which farm."
+    },
+    {
+      "q": "Can agronomists record a visit from the field?",
+      "a": "They add a Field visit task with its fields filled in, and comments with @mentions to tell the rep what was recommended. Tasks with a deadline also appear in their Google Calendar."
+    },
+    {
+      "q": "How do we see which growers have not rebooked?",
+      "a": "Filter the Pre-season programme pipeline for Renewal deals still at Planning meeting or Programme proposed, and let the Stale deals template give reps a task for each one that has sat too long."
+    },
+    {
+      "q": "Where do WhatsApp orders show up?",
+      "a": "On the farm contact's timeline as linked conversations. A workflow can turn each delivery request into a task, and the assistant's session variables can become contact fields."
+    },
+    {
+      "q": "Can we import last year's customer list from a spreadsheet?",
+      "a": "Yes. Contacts and companies can be imported and exported, and Duplicates shows likely duplicates so you keep one record per farm and per person."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/agricultural-suppliers/whatsapp-assistant/",
+    "/templates/assistant-starter/agricultural-supplier/",
+    "/templates/workflow/deal-won/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/blog/what-is-an-ai-crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.epa.gov/pesticide-worker-safety/restricted-use-products-rup-report",
+      "title": "Restricted Use Products (RUP) Report - US EPA",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-companies-list.png",
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm.json nav.*: Companies, Contacts, Duplicates, Tasks, Deals, Dashboard, Settings",
+    "FE locales/en/crm-settings.json customFields.empty.description: asked for on every company; nav: Custom fields, Task types, Deal types, Won reasons, Lost reasons, Lead sources",
+    "FE locales/en/crm-settings.json dealTypes.hint, typeFields.description; typePage.defaults.*: Assign to, Due in (days), Duration (min)",
+    "FE locales/en/crm-deals.json rail.details.dealTypes.renewal",
+    "FEAT; CLIN: tags, comments with @mentions, import/export, two-way Google Calendar sync of tasks with a deadline, contact's calls show Voice QA score",
+    "FE locales/en/workflows-elements.json: On a record changing (Which record, Which field, Only when it becomes left empty), Create task (Type of task, Link to deal), If / else, Notify, Wait",
+    "API modules/workflow/templates/deal-won.template.ts: HTTP request to billing, follow-up tasks, tag company Customer",
+    "API modules/workflow/templates/stale-deals-weekday-mornings.template.ts: open deals over 7 days in stage with no open task, task for owner",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*; voiceqa.json Add Department, Weighted Scoring; BRIEF section 0 Android recorder",
+    "screen crm-dashboard.png: Won revenue, Open pipeline, Win rate, Avg. days to win, New deals by source, Why deals were lost",
+    "Stage checked by name (Booked, Delivered): a stage move is announced with the stage's stored id (API apps/backoffice-api/src/modules/crm/events/record-changed.ts:36-71) and Only when it becomes compares that stored value (API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:701-722), so the box is left empty and the first step is If / else Deal › Stage › Name is <stage>: API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:680-702 (the run's deal as the CRM holds it now), :135-145 (named records: id and name); API prisma/schema.prisma Deal @wf expose Stage; FE locales/en/workflows-elements.json condition.* (If / else)"
+  ],
+  "updated": "2026-12-10"
+}

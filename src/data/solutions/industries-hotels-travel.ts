@@ -9,7 +9,7 @@ const solution: Solution = {
     ru: 'Рука держит смартфон с открытой лентой Instagram над деревянным столом с кружкой у окна',
   },
   appName: 'Fineguide for hotels and travel',
-  checked: '2026-11-25',
+  checked: '2026-12-17',
   reading: [
     '/blog/ai-customer-service-for-hotels-and-travel/',
     '/blog/ai-assistant-actions-call-your-systems/',
@@ -45,7 +45,7 @@ const solution: Solution = {
         title: 'Guests write at 2 a.m.',
         titleAccent: ' Your assistant answers.',
         subtitle:
-          'An AI concierge answers guests and travellers on your website, WhatsApp, Instagram and the phone in their own language, checks availability in your booking system, and saves group and event requests in your CRM for your team.',
+          'Fineguide is an AI agent for hotel guest communication: it answers guests and travellers on your website, WhatsApp, Instagram and the phone in their own language, checks availability in your booking system, and saves group and event requests in your CRM for your team.',
       },
       definition: {
         heading: 'What is an AI chatbot for hotels?',
@@ -79,7 +79,7 @@ const solution: Solution = {
           },
           {
             term: 'The reservations mailbox',
-            desc: 'Connect reservations@ and info@ to the shared Inbox. For each mailbox the AI stays off, writes drafts a person approves, or answers on its own after a 2-minute hold, up to 3 replies in one thread.',
+            desc: 'Connect reservations@ and info@ to the shared Inbox. Rules route each new email to the right desk, and a workflow can summarise a booking request with AI and create a task for the person who answers it.',
           },
           {
             term: 'Answers from your own material',
@@ -121,7 +121,7 @@ const solution: Solution = {
           },
           {
             term: 'Email',
-            desc: 'Each mailbox starts with the AI off. Choose drafts a person approves, or replies after a 2-minute hold, up to 3 per thread.',
+            desc: 'Your own mailboxes in the shared Inbox, with routing rules, tags and workflows that start when an email arrives.',
           },
           {
             term: 'Credits',
@@ -140,7 +140,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'AI Assistants',
-            desc: 'Assistants that answer on your website, WhatsApp, Telegram, Instagram, Messenger, Slack and Discord.',
+            desc: 'Assistants that answer on your website, WhatsApp, Telegram, Instagram, Messenger and Slack.',
           },
           {
             path: '/voice-ai',
@@ -195,6 +195,10 @@ const solution: Solution = {
             q: 'Do we need to change our booking software or phone system?',
             a: 'No. The assistant works with your booking system through an action and with your existing number over SIP.',
           },
+          {
+            q: 'What is the best AI agent for hotel guest communication?',
+            a: 'One that answers guests on the channels they already use, in their language, from your own room pages and policies, and passes changes and complaints to staff. Fineguide does this on chat, WhatsApp, Instagram, Messenger and your phone number, and keeps every guest request on a CRM contact.',
+          },
         ],
       },
       closing: {
@@ -212,14 +216,14 @@ const solution: Solution = {
       hero: {
         eyebrow: 'Pentru hoteluri și turism',
         title: 'Oaspeții scriu la 2 noaptea.',
-        titleAccent: ' Asistentul tău răspunde.',
+        titleAccent: ' Asistentul dumneavoastră răspunde.',
         subtitle:
-          'Un concierge AI răspunde oaspeților și turiștilor pe site, pe WhatsApp, pe Instagram și la telefon, în limba lor, verifică disponibilitatea în sistemul tău de rezervări și salvează cererile de grup și de evenimente în CRM, pentru echipă.',
+          'Un concierge AI răspunde oaspeților și turiștilor pe site, pe WhatsApp, pe Instagram și la telefon, în limba lor, verifică disponibilitatea în sistemul dumneavoastră de rezervări și salvează cererile de grup și de evenimente în CRM, pentru echipă.',
       },
       definition: {
         heading: 'Ce este un chatbot pentru hotel?',
         body:
-          'Un chatbot pentru hotel este un asistent care răspunde la orice oră la întrebările oaspeților despre camere, prețuri, transferuri și reguli și predă personalului cererile care au nevoie de un om. Concierge-ul AI Fineguide răspunde oaspeților hotelurilor, turoperatorilor și agențiilor de turism în chatul de pe site, pe WhatsApp, Telegram, Instagram și Messenger, și la numărul tău de telefon prin SIP, în 14 limbi, din paginile camerelor, listele de prețuri și programele circuitelor. Printr-o acțiune verifică disponibilitatea în sistemul tău de rezervări, iar cererile cu date și mărimea grupului se salvează pe contacte în CRM, pentru echipa de vânzări.',
+          'Un chatbot pentru hotel este un asistent care răspunde la orice oră la întrebările oaspeților despre camere, prețuri, transferuri și reguli și predă personalului cererile care au nevoie de un om. Concierge-ul AI Fineguide răspunde oaspeților hotelurilor, turoperatorilor și agențiilor de turism în chatul de pe site, pe WhatsApp, Telegram, Instagram și Messenger, și la numărul dumneavoastră de telefon prin SIP, în 14 limbi, din paginile camerelor, listele de prețuri și programele circuitelor. Printr-o acțiune verifică disponibilitatea în sistemul dvs. de rezervări, iar cererile cu date și mărimea grupului se salvează pe contacte în CRM, pentru echipa de vânzări.',
       },
       capabilities: {
         eyebrow: 'Cum îl folosesc hotelurile și agențiile',
@@ -236,11 +240,11 @@ const solution: Solution = {
           },
           {
             term: 'Telefonul de noapte',
-            desc: 'Asistentul răspunde la numărul tău prin SIP și îi salută pe prenume pe oaspeții care revin. În orele recepției transferă apelul la recepție; în afara lor preia o cerere de revenire ca sarcină în CRM sau redirecționează apelul către numărul managerului de serviciu.',
+            desc: 'Asistentul răspunde la numărul dumneavoastră prin SIP și îi salută pe prenume pe oaspeții care revin. În orele recepției transferă apelul la recepție; în afara lor preia o cerere de revenire ca sarcină în CRM sau redirecționează apelul către numărul managerului de serviciu.',
           },
           {
             term: 'Modificări și reclamații, la un om',
-            desc: 'Un zbor anulat, o reclamație despre cameră sau o modificare a unei rezervări: le descrii cu vorbele tale, iar conversația ajunge la echipă în Mesaje, cu un rezumat și faptele principale, în timp ce asistentul nu mai răspunde.',
+            desc: 'Un zbor anulat, o reclamație despre cameră sau o modificare a unei rezervări: le descrieți cu propriile cuvinte, iar conversația ajunge la echipă în Mesaje, cu un rezumat și faptele principale, în timp ce asistentul nu mai răspunde.',
           },
           {
             term: 'În limba oaspetelui',
@@ -248,28 +252,28 @@ const solution: Solution = {
           },
           {
             term: 'Căsuța de rezervări',
-            desc: 'Conectezi reservations@ și info@ la Inbox-ul comun. Pentru fiecare căsuță, AI-ul rămâne oprit, scrie ciorne pe care le aprobă un om sau răspunde singur după o pauză de 2 minute, cel mult 3 răspunsuri într-un fir.',
+            desc: 'Conectați reservations@ și info@ la Inbox-ul comun. Regulile trimit fiecare email nou la biroul potrivit, iar un workflow poate rezuma cu AI cererea de rezervare și poate crea o sarcină pentru cine îi răspunde.',
           },
           {
-            term: 'Răspunsuri din materialele tale',
+            term: 'Răspunsuri din materialele dumneavoastră',
             desc: 'Paginile camerelor și ale circuitelor, listele de prețuri de sezon, programele și regulile casei ca documente, plus răspunsuri exacte despre anulare, avans și check-in. Pe planurile plătite, site-ul se citește din nou în fundal, așa că noul sezon ajunge singur la asistent.',
           },
           {
             term: 'Instagram și Messenger',
-            desc: 'Fotografiile și ofertele aduc oameni pe Instagram și pe pagina de Facebook. Asistentul răspunde la mesajele lor directe și în Messenger și, dacă activezi opțiunea, la comentariile de sub postări.',
+            desc: 'Fotografiile și ofertele aduc oameni pe Instagram și pe pagina de Facebook. Asistentul răspunde la mesajele lor directe și în Messenger și, dacă activați opțiunea, la comentariile de sub postări.',
           },
         ],
       },
       steps: {
-        eyebrow: 'Cum începi',
+        eyebrow: 'Cum începeți',
         heading: 'De la paginile camerelor la un concierge care nu doarme.',
         body: 'Mai întâi întrebările frecvente, apoi disponibilitatea.',
         items: [
-          'Îi dai asistentului paginile camerelor sau ale circuitelor, listele de prețuri, programele și regulile, cu răspunsuri exacte despre anulare și avans.',
-          'Conectezi canalele pe care le folosesc oaspeții: chatul de pe site, WhatsApp, Instagram, Messenger și căsuța de rezervări.',
-          'Adaugi o acțiune care verifică disponibilitatea în sistemul de rezervări și o încerci în panoul de test.',
-          'Adaugi câmpurile unei cereri de grup, cum ar fi datele și numărul de persoane, și activezi colectarea de lead-uri.',
-          'Conectezi numărul prin SIP și setezi orele recepției, transferul și cererile de revenire în afara programului.',
+          'Îi dați asistentului paginile camerelor sau ale circuitelor, listele de prețuri, programele și regulile, cu răspunsuri exacte despre anulare și avans.',
+          'Conectați canalele pe care le folosesc oaspeții: chatul de pe site, WhatsApp, Instagram, Messenger și căsuța de rezervări.',
+          'Adăugați o acțiune care verifică disponibilitatea în sistemul de rezervări și o încercați în panoul de test.',
+          'Adăugați câmpurile unei cereri de grup, cum ar fi datele și numărul de persoane, și activați colectarea de lead-uri.',
+          'Conectați numărul prin SIP și setați orele recepției, transferul și cererile de revenire în afara programului.',
         ],
       },
       facts: {
@@ -278,7 +282,7 @@ const solution: Solution = {
         items: [
           {
             term: 'Canale',
-            desc: 'Chatul de pe site, WhatsApp, Telegram, Instagram (mesaje și comentarii), Facebook Messenger, emailul în Inbox-ul comun și numărul tău de telefon prin SIP.',
+            desc: 'Chatul de pe site, WhatsApp, Telegram, Instagram (mesaje și comentarii), Facebook Messenger, emailul în Inbox-ul comun și numărul dumneavoastră de telefon prin SIP.',
           },
           {
             term: 'Limbi',
@@ -290,7 +294,7 @@ const solution: Solution = {
           },
           {
             term: 'Email',
-            desc: 'Fiecare căsuță pornește cu AI-ul oprit. Alegi ciorne aprobate de un om sau răspunsuri după o pauză de 2 minute, cel mult 3 într-un fir.',
+            desc: 'Propriile dumneavoastră căsuțe în Inbox-ul comun, cu reguli de direcționare, etichete și workflow-uri care pornesc când sosește un email.',
           },
           {
             term: 'Credite',
@@ -298,23 +302,23 @@ const solution: Solution = {
           },
           {
             term: 'Planuri',
-            desc: 'Începi pe planul gratuit, cu 200 de credite și fără card. Colectarea de lead-uri și fluxurile vin cu planurile plătite, de la planul Starter.',
+            desc: 'Începeți pe planul gratuit, cu 200 de credite și fără card. Colectarea de lead-uri și fluxurile vin cu planurile plătite, de la planul Starter.',
           },
         ],
       },
       related: {
-        eyebrow: 'Vezi și',
+        eyebrow: 'Vedeți și',
         heading: 'Modulele din spatele concierge-ului',
         links: [
           {
             path: '/ai-assistants',
             label: 'Asistenți AI',
-            desc: 'Asistenți care răspund pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack și Discord.',
+            desc: 'Asistenți care răspund pe site, pe WhatsApp, Telegram, Instagram, Messenger și Slack.',
           },
           {
             path: '/voice-ai',
             label: 'Telefonie AI',
-            desc: 'Același asistent în apeluri live, pe numărul tău de telefon.',
+            desc: 'Același asistent în apeluri live, pe numărul dumneavoastră de telefon.',
           },
           {
             path: '/messages',
@@ -324,7 +328,7 @@ const solution: Solution = {
           {
             path: '/crm',
             label: 'CRM',
-            desc: 'Contacte, oportunități pe etapele tale și sarcini în spatele fiecărei cereri de rezervare.',
+            desc: 'Contacte, oportunități pe etapele dumneavoastră și sarcini în spatele fiecărei cereri de rezervare.',
           },
           {
             path: '/knowledge-base',
@@ -338,7 +342,7 @@ const solution: Solution = {
         items: [
           {
             q: 'Ce este un concierge AI pentru hotel?',
-            a: 'Un concierge AI este un asistent care răspunde la orice oră la întrebările oaspeților despre camere, servicii și împrejurimi și predă unui om cererile care au nevoie de personal. Concierge-ul Fineguide face asta în chatul de pe site, în aplicațiile de mesagerie, pe email și la numărul tău de telefon.',
+            a: 'Un concierge AI este un asistent care răspunde la orice oră la întrebările oaspeților despre camere, servicii și împrejurimi și predă unui om cererile care au nevoie de personal. Concierge-ul Fineguide face asta în chatul de pe site, în aplicațiile de mesagerie, pe email și la numărul dumneavoastră de telefon.',
           },
           {
             q: 'Poate un chatbot pentru hotel să verifice camerele libere?',
@@ -346,29 +350,29 @@ const solution: Solution = {
           },
           {
             q: 'Poate chatbotul să facă rezervări?',
-            a: 'Da, dacă sistemul tău de rezervări permite rezervări prin API: același tip de acțiune poate crea una. Altfel, asistentul salvează cererea cu datele și numărul de oaspeți pe un contact din CRM, iar echipa o confirmă.',
+            a: 'Da, dacă sistemul dumneavoastră de rezervări permite rezervări prin API: același tip de acțiune poate crea una. Altfel, asistentul salvează cererea cu datele și numărul de oaspeți pe un contact din CRM, iar echipa o confirmă.',
           },
           {
             q: 'Poate un asistent AI să răspundă noaptea la telefonul hotelului?',
-            a: 'Da. Conectezi numărul prin SIP, iar asistentul răspunde în până la 14 limbi. În afara orelor recepției preia o cerere de revenire ca sarcină în CRM sau redirecționează apelul către managerul de serviciu.',
+            a: 'Da. Conectați numărul prin SIP, iar asistentul răspunde în până la 14 limbi. În afara orelor recepției preia o cerere de revenire ca sarcină în CRM sau redirecționează apelul către managerul de serviciu.',
           },
           {
             q: 'Există un CRM pentru agenții de turism?',
-            a: 'Da. Fineguide include CRM-ul: contacte cu ce i-au spus turiștii asistentului, oportunități pe table cu etapele tale și sarcini sincronizate în ambele sensuri cu Google Calendar.',
+            a: 'Da. Fineguide include CRM-ul: contacte cu ce i-au spus turiștii asistentului, oportunități pe table cu etapele dumneavoastră și sarcini sincronizate în ambele sensuri cu Google Calendar.',
           },
           {
             q: 'Vorbește chatbotul limbile oaspeților mei?',
-            a: 'Răspunde în limba în care scrie oaspetele, din materialele pe care i le-ai dat. Butoanele și textele ferestrei de chat pot fi afișate în 24 de limbi, iar apelurile merg în 14.',
+            a: 'Răspunde în limba în care scrie oaspetele, din materialele pe care i le-ați dat. Butoanele și textele ferestrei de chat pot fi afișate în 24 de limbi, iar apelurile merg în 14.',
           },
           {
             q: 'Trebuie să schimbăm sistemul de rezervări sau telefonia?',
-            a: 'Nu. Asistentul lucrează cu sistemul tău de rezervări printr-o acțiune și cu numărul tău actual prin SIP.',
+            a: 'Nu. Asistentul lucrează cu sistemul dumneavoastră de rezervări printr-o acțiune și cu numărul actual prin SIP.',
           },
         ],
       },
       closing: {
-        heading: 'Răspunde următorului oaspete care scrie noaptea.',
-        body: 'Dă-i unui asistent paginile camerelor și regulile, conectează WhatsApp și întreabă-l ce întreabă oaspeții. Sau programează un demo de 30 de minute și vezi chatul, telefonul și disponibilitatea pe hotelul tău.',
+        heading: 'Răspundeți următorului oaspete care scrie noaptea.',
+        body: 'Dați-i unui asistent paginile camerelor și regulile, conectați WhatsApp și întrebați-l ce întreabă oaspeții. Sau programați un demo de 30 de minute și vedeți chatul, telefonul și disponibilitatea pe hotelul dumneavoastră.',
       },
     },
 
@@ -417,7 +421,7 @@ const solution: Solution = {
           },
           {
             term: 'Почта бронирования',
-            desc: 'Подключите reservations@ и info@ к общему ящику входящих. Для каждого ящика ИИ выключен, пишет черновики, которые утверждает сотрудник, или отвечает сам после 2-минутной паузы, не больше 3 ответов в одной переписке.',
+            desc: 'Подключите reservations@ и info@ к общему ящику входящих. Правила направляют каждое новое письмо в нужный отдел, а сценарий может кратко пересказать запрос на бронирование с помощью ИИ и создать задачу для того, кто на него ответит.',
           },
           {
             term: 'Ответы по вашим материалам',
@@ -459,7 +463,7 @@ const solution: Solution = {
           },
           {
             term: 'Почта',
-            desc: 'Каждый ящик начинает работу с выключенным ИИ. Выберите черновики, которые утверждает сотрудник, или ответы после 2-минутной паузы, не больше 3 на переписку.',
+            desc: 'Ваши ящики в общем ящике входящих: правила маршрутизации, метки и сценарии, которые запускаются при получении письма.',
           },
           {
             term: 'Кредиты',
@@ -478,7 +482,7 @@ const solution: Solution = {
           {
             path: '/ai-assistants',
             label: 'ИИ-ассистенты',
-            desc: 'Ассистенты, которые отвечают на сайте, в WhatsApp, Telegram, Instagram, Messenger, Slack и Discord.',
+            desc: 'Ассистенты, которые отвечают на сайте, в WhatsApp, Telegram, Instagram, Messenger и Slack.',
           },
           {
             path: '/voice-ai',

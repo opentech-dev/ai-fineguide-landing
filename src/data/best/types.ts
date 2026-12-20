@@ -28,6 +28,9 @@ export interface BestCopy {
   shortAnswer: string;
   /** "What is X?" — 2–3 sentences, the category defined in plain words. */
   definition: { heading: string; body: string };
+  /** Further short answers under the definition ("What is omnichannel chat?"), each a heading and 2–4 sentences, and
+   *  optionally a link to the site page that owns the topic (English path without a language prefix). */
+  more?: { heading: string; body: string; link?: { path: string; label: string } }[];
   /** How the tools were chosen and compared. */
   method: { heading: string; items: { term: string; desc: string }[] };
   listHeading: string;
@@ -48,6 +51,9 @@ export interface BestGuide {
   picks: BestPick[];
   /** Fineguide pages to read next (English paths without a language prefix, e.g. '/omnichannel-chatbot'). */
   related: { path: string; label: Text }[];
+  /** The Fineguide page the guide's Fineguide entry links to (English path, e.g. '/voice-ai'); the home page when unset.
+   *  The module's own landing page answers a reader who came to compare tools of this kind. */
+  fineguidePage?: string;
   /** One line for the /best/ hub and llms.txt. */
   summary: Text;
   copy: Record<CompareLang, BestCopy>;

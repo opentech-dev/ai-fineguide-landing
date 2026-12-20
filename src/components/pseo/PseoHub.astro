@@ -1,0 +1,188 @@
+---
+/**
+ * A set's hub (/integrations/, /alternatives/, /vs/, /templates/, /industries/, /guides/, and /templates/<kind>/): the pages of
+ * the set that passed the gate, grouped (by category, industry or kind) with a jump to each group and a filter box,
+ * each linked by its own name and summary. CollectionPage + ItemList for search engines. In English, and in Romanian
+ * and Russian for the sets that have native pages there (/ro/<set>/, /ru/<set>/; src/pseo/lang.mjs), the hubs naming
+ * each other in hreflang. A hub with no published page yet stays out of the index.
+ */
+import '../../styles/pseo.css';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import ClosingCta from '../ClosingCta.astro';
+import { useTranslations } from '../../i18n/utils';
+import { LABELS as CL } from '../compare/labels';
+import { SETS, SITE, groupOf, hubLangs, listName, longDate as longDateEn, parts, pseoRecords, setCopy, ui, type PseoLang, type SetId } from '../../pseo/site';
+import { humanize } from '../../pseo/config.mjs';
+import { HAS_CHANGES } from '../../changes/data';
+import { fineguideRef } from '../../lib/structured-data';
+
+interface Props {
+  set: SetId;
+  /** Only this kind (/templates/<kind>/). */
+  kind?: string;
+  /** Pages of the site listed first, in a group of their own (the industry overviews on /industries/). */
+  extra?: { heading: string; items: Array<{ href: string; name: string; summary: string }> };
+  /** The hub's language (English unless given). */
+  lang?: PseoLang;
+}
+const { set: setId, kind, extra, lang = 'en' } = Astro.props as Props;
+const en = lang === 'en';
+const U = en ? null : ui(lang);
+const t = useTranslations(lang);
+const longDate = (iso: string) => longDateEn(iso, lang);
+const set = { ...SETS[setId], ...setCopy(setId, lang), hub: { ...SETS[setId].hub, ...(en ? {} : setCopy(setId, lang)) } };
+const all = await pseoRecords(setId, lang);
+const records = kind ? all.filter((r) => parts(r)[0] === kind) : all;
+const path = kind ? `${set.base}${kind}/` : set.base;
+// The hub in the other languages it exists in (a template kind's hub is English only).
+const hubCopies: Array<[string, string]> = kind ? [['en', path]] : (await hubLangs(setId)).map((l) => [l, l === 'en' ? SETS[setId].base : `/${l}${SETS[setId].base}`]);
+
+const groups = new Map<string, typeof records>();
+for (const r of records) {
+  const g = groupOf(r);
+  groups.set(g, [...(groups.get(g) ?? []), r]);
+}
+// A set that names its groups' order (the guides' areas) lists them that way; the others alphabetically, "More" last.
+const rank = (g: string) => (g === 'More' ? 1e9 : (set.hub.groups?.indexOf(g) ?? -1) >= 0 ? set.hub.groups!.indexOf(g) : 1e6);
+const grouped = [...groups.entries()].sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b));
+const anchor = (g: string) => `g-${g.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+const industryOverview = (rs: typeof records) => (setId === 'industries' ? extra?.items.find((i) => i.href === `${en ? '' : `/${lang}`}/industries/${parts(rs[0])[0]}/`)?.href : undefined);
+
+const kindLabel = kind ? humanize(kind) : '';
+const title = kind ? `${kindLabel} templates | Fineguide` : set.hub.title;
+const description = kind
+  ? `${kindLabel} templates you can copy and adapt: ${records.length} ready-made ${records.length === 1 ? 'template' : 'templates'}, each with how to use it, in Fineguide or anywhere else.`
+  : set.hub.description;
+const updated = records.map((r) => r.updated).sort().pop();
+const listed = [...(extra?.items ?? []).map((i) => ({ name: i.name, url: `${SITE}${i.href}` })), ...records.map((r) => ({ name: listName(r), url: `${SITE}${r.path}` }))];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: title.replace(/ \| Fineguide$/, ''),
+  url: `${SITE}${path}`,
+  inLanguage: lang,
+  description,
+  ...(updated ? { dateModified: updated } : {}),
+  publisher: { '@id': `${SITE}/#org` },
+  about: fineguideRef,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: listed.length,
+    itemListElement: listed.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: x.url })),
+  },
+};
+// The other hubs in this language, the comparisons and the software guides (Romanian and Russian hubs).
+const localHubs: Array<[string, string]> = en
+  ? []
+  : [
+      ...(await Promise.all((['integrations', 'industries', 'alternatives', 'vs', 'guides'] as SetId[]).map(async (s) => ((await hubLangs(s)).includes(lang) && s !== setId ? [[`/${lang}${SETS[s].base}`, setCopy(s, lang).label]] : []) as Array<[string, string]>))).flat(),
+      [`/${lang}/compare/`, { ro: 'Comparații Fineguide', ru: 'Сравнения Fineguide' }[lang as 'ro' | 'ru']],
+      [`/${lang}/best/`, { ro: 'Ghiduri de software', ru: 'Обзоры программ' }[lang as 'ro' | 'ru']],
+    ];
+const crumbs: Array<[string, string]> = kind ? [[set.base, set.label], [path, kindLabel]] : [[path, set.label]];
+---
+
+<Layout title={title} description={description} lang={lang} ogImage={set.og} jsonLd={jsonLd} hreflang={hubCopies} breadcrumb={crumbs} noindex={listed.length === 0}>
+  <Navbar t={t} lang={lang} langPaths={Object.fromEntries(hubCopies)} />
+  <main id="main-content">
+    <section class="pt-36 pb-14 md:pt-44 md:pb-16 px-6">
+      <div class="max-w-7xl mx-auto">
+        <p class="eyebrow mb-5">{kind ? <a href={set.base} class="hover:underline">{set.label}</a> : set.label}{updated && <><span aria-hidden="true"> · </span>{en ? 'Updated' : U!.updated} <time datetime={updated}>{longDate(updated)}</time></>}</p>
+        <h1 class="font-[var(--font-display)] text-[clamp(2.25rem,8vw,3rem)] sm:text-5xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.04] text-[var(--color-foreground)] text-balance">
+          {kind ? `${kindLabel} templates` : set.hub.h1}{!kind && <span class="text-[var(--color-primary)]">{set.hub.h1Accent}</span>}
+        </h1>
+        <p class="mt-8 max-w-4xl text-lg md:text-xl text-[var(--color-muted)] leading-relaxed">{kind ? description : set.hub.intro}</p>
+      </div>
+    </section>
+
+    <section class="py-14 md:py-16 px-6 border-t border-[var(--color-border)]/60">
+      <div class="max-w-7xl mx-auto">
+        {(grouped.length > 1 || extra) && (
+          <nav aria-label={set.hub.groupBy} class="flex flex-wrap gap-2">
+            {extra && <a href="#g-overviews" class="pseo-chip rounded-full border border-[var(--color-border)] px-4 py-2 text-sm text-[var(--color-foreground)] hover:border-[var(--color-accent-soft)]">{extra.heading}</a>}
+            {grouped.map(([g, rs]) => (
+              <a href={`#${anchor(g)}`} class="pseo-chip rounded-full border border-[var(--color-border)] px-4 py-2 text-sm text-[var(--color-foreground)] hover:border-[var(--color-accent-soft)]">{g} <span class="text-[var(--color-muted)] tabular-nums">{rs.length}</span></a>
+            ))}
+          </nav>
+        )}
+        {listed.length > 6 && (
+          <div class="mt-6 max-w-md">
+            <label for="pseo-filter" class="sr-only">{en ? 'Filter the list' : U!.filter}</label>
+            <input id="pseo-filter" type="search" placeholder={en ? 'Filter by name…' : U!.filterPlaceholder} autocomplete="off" class="w-full rounded-lg border border-[var(--color-border)] bg-white px-4 py-2.5 text-base text-[var(--color-foreground)] placeholder:text-[var(--color-muted)]" />
+          </div>
+        )}
+
+        {extra && (
+          <div id="g-overviews" class="pseo-group scroll-mt-24 mt-12">
+            <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{extra.heading}</h2>
+            <ul class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-x-12">
+              {extra.items.map((i) => (
+                <li class="pseo-item border-t border-[var(--color-border)] py-5" data-name={i.name.toLowerCase()}>
+                  <a href={i.href} class="text-lg md:text-xl font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{i.name}</a>
+                  <p class="mt-2 text-base text-[var(--color-muted)] leading-relaxed">{i.summary}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {grouped.map(([g, rs]) => (
+          <div id={anchor(g)} class="pseo-group scroll-mt-24 mt-12">
+            <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">
+              {industryOverview(rs) ? <a href={industryOverview(rs)} class="hover:text-[var(--color-primary)]">{g}</a> : g}
+            </h2>
+            <ul class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-x-12">
+              {rs.map((r) => (
+                <li class="pseo-item border-t border-[var(--color-border)] py-5" data-name={`${listName(r)} ${r.target_phrase}`.toLowerCase()}>
+                  <a href={r.path} class="text-lg md:text-xl font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{listName(r)}</a>
+                  <p class="mt-2 text-base text-[var(--color-muted)] leading-relaxed">{r.description}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        {listed.length === 0 && <p class="mt-4 text-lg text-[var(--color-muted)]">The first pages of this kind are being checked and will be listed here.</p>}
+
+        {!en && (
+          <p class="mt-14 text-base text-[var(--color-muted)]">
+            {U!.more}: {localHubs.map(([href, label], i) => <>{i > 0 && ' · '}<a href={href} class="font-semibold text-[var(--color-primary)] hover:underline">{label}</a></>)}
+          </p>
+        )}
+        {en && <p class="mt-14 text-base text-[var(--color-muted)]">
+          More: <a href="/integrations/" class="font-semibold text-[var(--color-primary)] hover:underline">Integrations</a> ·
+          <a href="/alternatives/" class="font-semibold text-[var(--color-primary)] hover:underline">Alternatives</a> ·
+          <a href="/vs/" class="font-semibold text-[var(--color-primary)] hover:underline">X vs Y</a> ·
+          <a href="/industries/" class="font-semibold text-[var(--color-primary)] hover:underline">Industries</a> ·
+          <a href="/templates/" class="font-semibold text-[var(--color-primary)] hover:underline">Templates</a> ·
+          <a href="/guides/" class="font-semibold text-[var(--color-primary)] hover:underline">How-to guides</a> ·
+          <a href="/compare/" class="font-semibold text-[var(--color-primary)] hover:underline">Fineguide comparisons</a> ·
+          <a href="/best/" class="font-semibold text-[var(--color-primary)] hover:underline">Software guides</a> ·
+          <a href="/changelog/" class="font-semibold text-[var(--color-primary)] hover:underline">What’s new</a>{HAS_CHANGES && <> ·
+          <a href="/changes/" class="font-semibold text-[var(--color-primary)] hover:underline">What changed</a></>}
+        </p>}
+      </div>
+    </section>
+    {en ? (
+      <ClosingCta lang="en" rule heading="Try Fineguide on your own customers" body="Start on the Free plan with 200 credits, no card needed, or book a 30-minute walkthrough." ctaPrimary={CL.en.ctaPrimary} ctaSecondary={CL.en.ctaSecondary} />
+    ) : (
+      <ClosingCta lang={lang} rule heading={U!.hubCta} body={U!.ctaBody} ctaPrimary={U!.ctaPrimary} ctaSecondary={U!.ctaSecondary} />
+    )}
+  </main>
+  <Footer t={t} lang={lang} />
+</Layout>
+
+<script>
+  const input = document.getElementById('pseo-filter') as HTMLInputElement | null;
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    document.querySelectorAll<HTMLElement>('.pseo-item').forEach((li) => {
+      li.hidden = !!q && !(li.dataset.name ?? '').includes(q);
+    });
+    document.querySelectorAll<HTMLElement>('.pseo-group').forEach((g) => {
+      g.hidden = !!q && !g.querySelector('.pseo-item:not([hidden])');
+    });
+  });
+</script>

@@ -1,0 +1,93 @@
+{
+ "set": "mcp-tools",
+ "slug": "deals",
+ "lang": "en",
+ "category": "CRM",
+ "title": "Deals MCP tools: pipeline deals from ChatGPT and Claude",
+ "description": "The 17 MCP actions for Fineguide deals: list with stages and values, create, move between stages, mark won or lost, archive, trash and restore.",
+ "h1": "Deals in Fineguide, worked from an AI app",
+ "target_phrase": "crm deals mcp server",
+ "answer": "Seventeen actions cover deals. An AI app can list deals with their stage, value, owner and tasks, read one deal with the chat it came from, create a deal in a pipeline, change its details, move it between stages, mark it won, lost or open again, link its contact, archive it, move it to the trash and restore it, and read its timeline and support requests.",
+ "takeaways": [
+  "Six of the deal actions are listed as tools of their own on every connection, so an app can use them without searching first.",
+  "Stage and status are separate actions: crm_move_deal_stage moves a card; crm_set_deal_status closes it as won or lost, and lost needs a reason.",
+  "Archiving keeps a deal in every report; the trash takes it out of lists and reports until restored.",
+  "A deal's value is stored with its currency, and the organization's own currency is used when none is given."
+ ],
+ "examples": [
+  {
+   "ask": "Create a deal Acme website redesign, worth 9,000 in euros, with Daniel Kim, closing end of November",
+   "does": "crm_create_deal makes an open deal in the default pipeline's first stage, with the value, currency, contact id from crm_list_contacts and the expected close date."
+  },
+  {
+   "ask": "Move the Acme deal to Proposal sent",
+   "does": "The app reads the pipeline's stages with crm_get_pipeline, finds the stage's id, and calls crm_move_deal_stage."
+  },
+  {
+   "ask": "We lost Acme, they went with a cheaper offer",
+   "does": "It lists the lost reasons with crm_list_deal_lost_reasons, picks the matching one, and calls crm_set_deal_status with LOST and that reason."
+  },
+  {
+   "ask": "Which of my open deals have no task planned?",
+   "does": "crm_list_deals filtered by your user id returns each deal with its tasks and their status, and the app lists the deals without an open task."
+  },
+  {
+   "ask": "Archive every deal we won last year",
+   "does": "After listing them and showing you the list, crm_archive_deals archives them in one call; they leave the board and stay in the reports."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "What an AI app can do with deals",
+   "md": "A deal is a sale in progress: a name, a value with its currency, the pipeline and stage it sits in, an owner, the contact and company it is with, a probability, an expected close date, a type and a source, and its status (open, won or lost). Fineguide also remembers the chat a deal came from when an assistant captured it.\n\nReading starts with `crm_list_deals`, which returns deals newest first, each with its stage and when it entered it, value, status, owner, contact, company, tags and its tasks with their status. Filters narrow by pipeline, stage, owner, contact, company or words in the name, the contact's email or phone, and tags; `archived=true` shows the archive instead. It pages with a cursor, up to 100 deals per page. `crm_get_deal` reads one deal whole, custom fields included, and `crm_count_deals` answers how many there are.\n\n`crm_get_deal_timeline` tells the deal's story: stage moves, changes, comments and tasks, newest first. `crm_list_deal_tickets` shows support requests raised from a chat for the deal's contact, an older kind of record that the inbox now holds as conversations."
+  },
+  {
+   "h2": "Creating deals the way the pipeline expects",
+   "md": "`crm_create_deal` needs only a name. Without a pipeline it uses the default one; without a stage, that pipeline's first stage. It never creates a deal straight into a won or lost stage, so every deal starts open. The amount is a plain number such as 9000; the currency is an ISO code like EUR, and the organization's own currency applies when none is given. Probability defaults to the stage's.\n\nThe rest is optional and mirrors the deal form: owner by user id, company, deal type, a source from your list (or in words when you keep no list), a qualification status (new, working, qualified, unqualified), what the client wants in a few words, contact details, location, a Markdown description and custom fields by their code.\n\n`crm_update_deal` changes those details and only those it is sent. It deliberately does not move stages or close deals: those are their own actions, so an app cannot close a deal by accident while fixing a typo in its name."
+  },
+  {
+   "h2": "Stages, status and the lost reason",
+   "md": "`crm_move_deal_stage` moves a deal to another stage of its own pipeline. Moving it to the won stage marks it won, and moving a closed deal back to an ordinary stage reopens it. It will not move a deal to the lost stage, because losing a deal needs a reason.\n\nThat is what `crm_set_deal_status` is for. It marks a deal won, lost or open again and moves the card to the matching stage. Lost requires a reason from your list of lost reasons; won may take a won reason. Those lists are what make \"why do we lose deals?\" answerable later, which is why the server insists on them."
+  },
+  {
+   "h2": "Archive, trash and contacts",
+   "md": "Archiving and the trash look alike but do different jobs. `crm_archive_deal` (or `crm_archive_deals` for several) takes a deal off the board and the lists while keeping it on its contact and in every report; an open deal that is archived still counts in the pipeline until it is closed. `crm_unarchive_deal` puts it back on the board.\n\n`crm_delete_deal` moves a deal to the trash: out of every list and report until `crm_restore_deal` brings it back. The trash has its own list, `crm_list_deleted_deals`. For finished deals, archive; for deals created by mistake, delete.\n\nA deal has one contact. `crm_link_deal_contact` sets it, replacing the previous one, and `crm_unlink_deal_contact` takes the contact off the deal while the contact itself stays."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI mark a deal as lost?",
+   "a": "Yes, with crm_set_deal_status and a lost reason from your organization's list. Moving a deal to the lost stage directly is refused, because the reason is required."
+  },
+  {
+   "q": "What is the difference between archiving and deleting a deal?",
+   "a": "Archived deals leave the board but stay in reports and on their contact. Deleted deals go to the trash and leave lists and reports until restored."
+  },
+  {
+   "q": "Which currency is a deal in?",
+   "a": "The one it was created with. Leave it out and the organization's own currency is used. The deal list carries each deal's currency."
+  },
+  {
+   "q": "Can it assign a deal to a colleague?",
+   "a": "Yes, by setting the owner's user id with crm_update_deal, if your role may change deals. The team actions list who can be given records."
+  },
+  {
+   "q": "Does it see deals in every pipeline?",
+   "a": "It sees what your role may see, in every pipeline of the organization, and can narrow to one pipeline or stage."
+  }
+ ],
+ "related": [
+  "/mcp/tools/pipelines/",
+  "/mcp/tools/deal-types-and-reasons/",
+  "/mcp/tools/crm-overview/",
+  "/mcp/tools/contacts/",
+  "/mcp/tools/tasks/",
+  "/crm/",
+  "/integrations/chatgpt/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_*deal* entries",
+  "mcp-core-tools.ts MCP_CORE_ACTIONS"
+ ],
+ "updated": "2026-12-10"
+}

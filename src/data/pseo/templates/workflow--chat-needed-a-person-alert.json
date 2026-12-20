@@ -1,0 +1,116 @@
+{
+  "set": "templates",
+  "slug": "workflow/chat-needed-a-person-alert",
+  "lang": "en",
+  "title": "Chatbot Human Escalation Alert: Workflow Recipe",
+  "description": "A FineGuide workflow recipe: when the assistant notes that a chat needed a person, your support lead gets a high-priority review task and a notification.",
+  "h1": "Get alerted when a chat needed a person",
+  "target_phrase": "chatbot human escalation alert",
+  "answer": "This recipe, built from Workflows → New workflow, starts On collected info updated and checks the Human Escalated value your assistant fills in. When it is yes, your support lead gets a high-priority Follow-up task with the chat summary and full transcript, due in two hours, and a notification that opens it. Every conversation where a visitor wanted a refund, a return or a human is reviewed by somebody.",
+  "takeaways": [
+    "You assemble it in New workflow; it is not offered on the Templates tab.",
+    "Reads the Human Escalated preset, which the assistant sets for requests for a human, returns, refunds and problems it cannot solve.",
+    "The task carries the summary and the transcript, so the reviewer never has to search for the chat.",
+    "Starts once per conversation, so a long chat does not produce a pile of alerts."
+  ],
+  "sections": [
+    {
+      "h2": "What does this add to Human Handoff?",
+      "md": "Human Handoff is the live part: a visitor asks for a person, the assistant stops, the chat waits in Messages and your team joins. That works while people are at their desks. What it cannot show a manager the next morning is the list of conversations that needed a person at all: the refund request at 23:10, the visitor who wrote *let me talk to someone* and closed the tab before anyone joined, the chat where a return was promised.\n\nThis recipe makes that list. Each such conversation becomes one task on the board, with everything needed to judge it. It suits shops with return and refund questions, clinics and salons where a visitor asks to speak to staff, and software companies whose assistant meets problems it cannot solve."
+    },
+    {
+      "h2": "The recipe on the canvas",
+      "md": "The Session Variable names are the presets' own; the rest are the builder's labels.\n\n```text\nRecipe: a review task whenever a chat needed a person\nBuild it from: Workflows → New workflow   (built by you; the Templates tab has no such card)\n\nNeeds on the assistant (Session Variables): the presets Human Escalated,\nSummary, Name and Email.\n\nWHEN  On collected info updated\n      Which assistant: any\n      On these channels: none picked = every channel\n      Starts once per conversation, on its first update\n\n1. If / else  \"Did the visitor need a person?\"\n     If these rules are met\n       Conversation › Collected values › human_escalated   is yes\n   ├─ Yes\n   │    Create task  \"Check the chat was handled\"\n   │      Task:   Check the {{conversation.channel}} chat with\n   │              {{conversation.collected.name ?? a visitor}}\n   │      Notes:  {{conversation.collected.summary ?? No summary collected.}}\n   │              {{conversation.transcript}}\n   │      Assign to: your support lead\n   │      Due:    Before or after…  2 hours after now\n   │      Type of task: Follow-up       Priority: High\n   │\n   │    Notify  \"Tell the support lead\"\n   │      Tell:          your support lead\n   │      Subject:       A chat needed a person ({{conversation.assistant.name}})\n   │      What it says:  {{conversation.collected.summary ?? Open the task for the chat.}}\n   │                     Email: {{conversation.collected.email ?? not given}}\n   │      Links to:      A task    That record's id: Check the chat was handled › Task\n   └─ No → nothing\n```"
+    },
+    {
+      "h2": "Where does \"needed a person\" come from?",
+      "md": "Under **Assistants → your assistant → Session Variables**, the arrow beside New variable adds ready-made variables. **Human Escalated** is one of them: a *Yes or no* value whose instruction tells the model to say yes when the visitor asked to speak with a human, wants to return an item or get a refund, or has a problem that needs a person. **Summary** writes two short sentences on what the visitor wants. The assistant fills these in for the conversation, and that is the moment **On collected info updated** starts the run, with the values it just collected under **Collected values**.\n\nThe trigger starts once per conversation, on its first update. A long chat that is updated again later does not start a second run, which keeps the board free of duplicates. A yes-or-no value offers only *is yes* and *is no* in a rule, so the If / else here has a single rule."
+    },
+    {
+      "h2": "What lands on the support lead's desk?",
+      "md": "The task title names the channel and the visitor, for example *Check the whatsapp chat with Ana Ruiz*. Its notes start with the summary and continue with the transcript, each line marked with who said it, so the reviewer reads the whole conversation inside the task. It is a **Follow-up** with **High** priority, due two hours after the chat, so it sorts above routine work on the board.\n\nThe **Notify** step tells the same person in the app and by email, with a subject that names the assistant, which matters when one team looks after several. Pressing the notification opens the task. Nothing in the visitor's chat changes: the alert is for your team only."
+    },
+    {
+      "h2": "Testing on chats you already have",
+      "md": "In **Tests**, pick a recent chat. Press **Change values**, set *human_escalated* to yes and give *summary* a line such as *Wants to return a lamp bought last week*, then press **Run test**. The result lists the task with its title, notes and due time, and the notification text, and creates neither. Set the value to no and run again to see the empty lane. **Publish**, then set the status to **Active**."
+    },
+    {
+      "h2": "Making it fit your team",
+      "md": "- **Different owners per channel.** Duplicate the recipe and set **On these channels**: WhatsApp and Instagram chats to your social media team, website chats to support.\n- **Refunds go to accounts.** Add a Session Variable *topic* (One of a list: Refund, Return, Other) and a Split path after the If / else, so refund chats are assigned to whoever handles payments.\n- **A board of their own.** Pick a board such as *Escalations* under **Board** in Create task, so these reviews sit in their own columns instead of among sales follow-ups."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Add the presets",
+      "text": "In Assistants → your assistant → Session Variables, use the arrow beside New variable to add Human Escalated, Summary, Name and Email."
+    },
+    {
+      "name": "Create the workflow",
+      "text": "In Workflows press New workflow and choose On collected info updated as the trigger. Narrow it with Which assistant or On these channels if you need to.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Add the check",
+      "text": "Add If / else with the rule Conversation › Collected values › human_escalated is yes.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Create the review task",
+      "text": "Under Yes add Create task with the title, notes, assignee, two-hour due time, Follow-up type and High priority from the recipe.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Notify and go live",
+      "text": "Add Notify linked to the task, run a test with changed values, then Publish and set the status to Active.",
+      "screen": "media/screens/crm-tasks-board.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does this replace the handover notifications in Messages?",
+      "a": "No. Messages still alerts your team while the visitor is waiting. This recipe adds a task afterwards, so every conversation that needed a person is reviewed, including those outside working hours."
+    },
+    {
+      "q": "Can I edit what counts as needing a person?",
+      "a": "Yes. The Human Escalated preset comes with its instruction written, and you edit it like any other variable, for example adding \"asks about a warranty claim\"."
+    },
+    {
+      "q": "Does it cover WhatsApp and Instagram chats as well as the website?",
+      "a": "Yes. It runs for every channel your assistant answers unless you pick some under On these channels, and the task title says which channel the chat came from."
+    },
+    {
+      "q": "Can two people be alerted, say a lead and a deputy?",
+      "a": "Yes. Add a second Notify step under the first with the deputy under Tell. Each person gets the same text and the same link to the task."
+    }
+  ],
+  "related": [
+    "/blog/human-handoff-ai-to-live-agent/",
+    "/messages/",
+    "/help-desk/",
+    "/templates/workflow/after-chat-resolved/",
+    "/templates/workflow/chat-summary-on-contact/",
+    "/website-ai-chatbot/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/workflow-step-settings.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:703-706 (ASSISTANT_INFO_COLLECTED: this update, the conversation with collected values, the contact); :367-399 (Conversation: assistant, channel, collected, transcript)",
+    "API apps/backoffice-api/src/modules/bot/session-variables/bot-session-variables.service.ts:245-255 (info_collected published with the variables and channel); API apps/backoffice-api/src/modules/workflow/workflow-run-data.service.ts:434, :667-670 (collected values from the event)",
+    "FE modules/workflows/elements/defs/triggers.ts:248-275 + FE locales/en/workflows-elements.json triggers.infoCollected.description (starts once per conversation, on the first update); API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:365-381 (once per chat)",
+    "FE apps/ai-workspace/src/modules/agents/variables/predefinedVariables.ts:77-105 (Human Escalated BOOLEAN: asked for a human, return, refund, technical issues; Summary two sentences); FE locales/en/agents-variables.json guide.common.body (arrow beside New variable adds presets, editable)",
+    "API apps/backoffice-api/src/modules/workflow/schema/operators.ts:91, :116-119 (yes/no offers is yes / is no only)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/create-task.handler.ts:67-159 (Assign to, due, type, priority P1 = High); FE locales/en/workflows-elements.json createTask.priority.* ; record-type-keys.ts:32-39 (Follow-up); createTask.board.* (Board picker)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/notify.handler.ts (Tell, subject, links to the task); FE locales/en/workflows-elements.json notify.person.help (in-app and email unless turned off)",
+    "BRIEF 4.2: Human Handoff (chat waits in Messages); FE locales/en/agents.json handoff.*",
+    "Recipe built by hand from Workflows → New workflow; not one of the 12 templates in API apps/backoffice-api/src/modules/workflow/templates/index.ts (origin/main efc8eee2f)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json list.header.newWorkflow (New workflow), list.tabs (Yours / Templates); FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.palette.title (Add a step), canvas.insert.add, builder.publish.*; FE locales/en/workflows-builder-tools.json status.* (Draft / Active / Paused), more.settings (Description, time zone, steps per run)",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs on a real record, writes nothing, Change values, Save test, nothing sent or notified); API apps/backoffice-api/src/modules/workflow/engine/context.ts:266 (a test run does not wait), :718 (a test run lists an HTTP request and sends nothing)",
+    "FE locales/en/workflows-help.json sections.values.body.* (values inserted as {{ref}}, fallback {{ref ?? text}}, records followed three deep); API apps/backoffice-api/src/modules/workflow/engine/template.ts:5 ({{ref ?? fallback}})"
+  ],
+  "updated": "2026-12-10"
+}

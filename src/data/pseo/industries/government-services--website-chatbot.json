@@ -1,0 +1,150 @@
+{
+  "set": "industries",
+  "slug": "government-services/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Government Services: Residents' FAQ",
+  "description": "A website chatbot for city and public offices: hours, required documents, appointments, status from your own system, requests routed to departments.",
+  "h1": "Website chatbot for government services",
+  "target_phrase": "website chatbot for government services",
+  "answer": "A website chatbot for a public office answers residents in their own language, day and night: opening hours, which documents to bring, how to book an appointment, what a service costs as published. It checks an application's status through your own case system when that system has an API, turns reports and requests into Inbox items for the right department, and points anyone describing an emergency to the emergency number.",
+  "takeaways": [
+    "Hours, document lists, fees as published and booking steps are answered from your own pages and forms.",
+    "Status questions are answered from your case or permit system through an assistant action.",
+    "Reports such as a broken streetlight become support requests that land with the right department.",
+    "Emergencies get the emergency number at once; eligibility decisions stay with staff."
+  ],
+  "sections": [
+    {
+      "h2": "What do residents ask a public office's web chat?",
+      "md": "Residents open the chat on a city, county or agency website because the answer they need is somewhere in a long page or a PDF they cannot find. The questions repeat every week:\n\n- \"What time does the permit counter open on Fridays?\"\n- \"What do I need to bring to register my baby's birth?\"\n- \"Can I renew my parking permit online, or do I have to come in?\"\n- \"I applied for a building permit three weeks ago. Where is it?\"\n- \"How do I book an appointment for a marriage licence?\"\n- \"Is rubbish collection moved because of the holiday?\"\n- \"How do I pay a parking ticket, and what if I want to contest it?\"\n- \"There's a streetlight out on [street] for a week.\"\n- \"Do you have the form in Spanish / Vietnamese / Arabic?\"\n- \"Is the service centre wheelchair accessible, and is there a hearing loop?\"\n- \"Can my son come with me to translate?\"\n- \"There's smoke coming out of the building next door.\"\n\nMost are about hours, documents, steps and where to go. Some are status questions that only your own system can answer. Some are reports that a department must act on. One is an emergency, and the chat must say so in its first line."
+    },
+    {
+      "h2": "What does the chatbot answer, and what goes to staff?",
+      "md": "**It answers from your official content.** Add your website under **Learning Context → Websites**; it is crawled with its sub-pages and kept in sync, so a changed opening time or fee page is picked up. Upload service guides, document checklists and forms under **Documents** (PDF, Word, Excel, HTML and others). On **Features**, set **What it answers** to **Only what it has learned**, so residents get the office's own wording and nothing else, and write the **Reply to other questions**: \"I can help with [City] services, opening hours, documents and appointments. For anything else, call [main number] or use [contact page].\"\n\n**It checks status through your own system.** In **Actions**, connect your permit, licensing or case system: **From a cURL command**, **Connect n8n**, or **New action**, with keys stored as `{{secrets.name}}` and inputs such as the application number. During a chat, the assistant asks for the reference and reports the status your system returns. Anything it cannot find goes to a person.\n\n**It does not decide eligibility.** Put it in **Assistant Persona → Custom instructions**: never say whether a resident qualifies for a benefit, an exemption or a permit; never ask for social security or national ID numbers in the chat; give the published criteria and the way to apply.\n\n**Emergencies first.** The same instructions say: if a message describes a fire, a crime in progress, a medical emergency or a gas smell, reply first with \"Call [911 / 112 / 999] now\" and nothing else.\n\n**People take over when needed.** In **Human Handoff**, turn on **Hand chats to your team** and list **Your own reasons**: a complaint about staff, a resident in distress, a question about a fine or decision under appeal, or a status the assistant could not find. The chat waits in **Messages** for the duty officer; if nobody joins within 20 minutes of silence it returns to the assistant by default."
+    },
+    {
+      "h2": "Which settings fit a public-sector website?",
+      "md": "On **Assistants → (your assistant) → Features**:\n\n- **Suggested questions**: the four most searched topics on your site, for example \"Opening hours\", \"Book an appointment\", \"Pay a fine\", \"Report a problem\".\n- **Support requests**: turn on the **Support request button**. A resident reporting a pothole or a missed collection leaves their details and describes the problem; each request opens in your **Inbox**, and a task is made on the default board. Offices that already use Zendesk or Help Scout can tick **Send to Zendesk** or **Send to Help Scout** as well.\n- **Visitors can send**: **Images** on, so a resident can attach a photo of the broken streetlight or the flooded underpass.\n- **Lead collection**: off. Residents are not leads; contact details come through the support request form.\n- **Chat hours**: **Always**. Most residents read about services in the evening.\n- **NPS Survey**: on, with a feedback prompt such as \"What could we explain better?\"\n\n**Languages.** The chat interface comes in 24 languages and the assistant replies in the resident's language, while your learning context can stay in the office's main language. Say in the welcome message that people can write in any language.\n\n**Publish.** **On your website** puts the chat button on every page; **Inside a page** places a chat for one service, such as the permit desk, on that service's page; **A link** works as a QR code on letters, bills and posters in the waiting area.\n\n**Accessibility.** In the United States, the Department of Justice rule on web content and mobile apps of state and local governments sets WCAG 2.1 Level AA as the technical standard, also covers services contractors provide on a government's behalf, and, after an interim final rule of April 20, 2026, gives compliance dates of April 26, 2027 for governments serving 50,000 or more people and April 26, 2028 for smaller ones and special district governments (ADA.gov, read 10 December 2026). Test the chat with your accessibility lead together with the rest of the site, and check the rules for your own country."
+    },
+    {
+      "h2": "Which questions and answers should an office load?",
+      "md": "Under **Learning Context → Questions and answers**, add exact answers for the questions residents ask most, filling the [brackets] with your office's facts:\n\n1. **Q:** Do I need an appointment? **A:** [Appointments are required for [services]; for [other services] you can walk in [Monday to Friday, 8:30 to 12:00].]\n2. **Q:** What documents do I need to register a birth? **A:** [List from your registry office's guide.] Both parents should attend if [condition].\n3. **Q:** How do I pay a parking ticket? **A:** Online at [link] with the ticket number, by phone at [number], or in person at [office]. To contest it, use [form] within [period].\n4. **Q:** Is collection delayed this week? **A:** [On public holiday weeks, collection moves one day later.] The current calendar is at [link].\n5. **Q:** Can I get a form in another language? **A:** [Forms are available in [languages] at [link].] Staff can arrange an interpreter at your appointment; tell us when you book.\n6. **Q:** Is the service centre accessible? **A:** [Step-free entrance on [street], lift, accessible toilets, a hearing loop at counters 1 to 3.] Ask staff for anything else you need.\n7. **Q:** Can someone else collect my document for me? **A:** [Yes, with a signed authorisation form and their own photo ID.]\n8. **Q:** How long does a building permit take? **A:** [Our published target is [X] working days for [type] after a complete application.] You can check yours here with your application number."
+    },
+    {
+      "h2": "How should staff call-backs on chat requests be scored?",
+      "md": "Some chat requests end with a staff member phoning the resident: a report that needs details, a status the system could not show, a complaint. Score those calls in **Voice QA → Departments → (Resident services) → Scoring → Rules** with **Weighted Scoring**. Put the rules in the table below in a category \"Call-backs on web requests\", rule type **Outgoing**, scored **Only on calls it applies to**.\n\nUnder **Outcome**, ask \"Was the resident's request resolved or given a date?\" (Yes or No) with reasons Passed to another agency, Waiting for inspection, Needs a visit in person, Resident unreachable. Add **Call data** \"Department\" (One of a list) and \"Language used\" (Text). Recordings come from the Android recorder app, from your phone system through a Custom integration, or from uploaded files."
+    },
+    {
+      "h2": "Which workflow routes a resident's report to the right department?",
+      "md": "Start from **Workflows → Templates → A task for each support request**. It opens a Ticket-type task for each request, titled after the person and holding what they wrote, and replaces the built-in task. Before turning it on, add a sorting step at the top:\n\n- **On support request** (Which assistant: the website assistant)\n- → **Classify** the request into Roads and lighting, Waste, Water, Parks, Permits (anything else takes the Other lane)\n- → each lane: **Update the thread** (Department: the matching department, Add tags: the topic) → **Create task** on that department's board, Type of task: Ticket, Due in 3 days\n- → Other: **Notify** the resident services lead\n\nRun it from **Tests** on a real request first; nothing is written by a test."
+    },
+    {
+      "h2": "Which numbers show the chat helps residents?",
+      "md": "- **Top intents** on the assistant's **Analytics** page: the services residents ask about most, month by month. A sudden rise in one topic often means a letter went out with unclear wording.\n- **Unanswered questions**: the needs-improvement list in Analytics, each one a gap in your pages to fix.\n- **Satisfaction and NPS**: from the end-of-chat survey and Analytics sentiment.\n- **Requests per department and time to close**: support requests in the **Inbox** and their tasks in **CRM → Tasks**.\n- **Handed-over chats** waiting in **Messages**, and how long before a person joins."
+    },
+    {
+      "h2": "What does a day look like for a city services chat? An example",
+      "md": "An illustration for a town of about 80,000 people, not measured data. The Monday after property tax bills went out, 210 chats:\n\n- **07:00–09:00**: 40 chats, a third of them about how to pay the bill and when it is due, answered from the tax office's page. Six residents write in Spanish and two in Vietnamese; the assistant answers in their language.\n- **09:00–13:00**: 95 chats. 18 permit status questions answered through the permit system action; 3 references are not found and are handed to the permit desk in **Messages**. 12 streetlight and pothole reports arrive with photos and are routed by the workflow to Roads and lighting.\n- **13:00–20:00**: 75 chats, mostly hours and appointment questions. One resident describes a gas smell in the street; the first reply is the emergency number.\n- **Next morning**: Analytics shows \"tax bill instalments\" as the top intent; the communications team adds a clearer paragraph to the payment page, and the crawl picks it up."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for staff call-backs on web requests (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Identifies the office and the request",
+        "Names the department and the request the resident made online",
+        "10"
+      ],
+      [
+        "Checks identity proportionately",
+        "Confirms name and reference before discussing a case, without asking for full ID numbers",
+        "15"
+      ],
+      [
+        "Gives a clear status or next step",
+        "States what happens next and by when",
+        "25"
+      ],
+      [
+        "Uses plain language",
+        "Avoids internal codes and explains any term the resident does not know",
+        "15"
+      ],
+      [
+        "Offers language or access support",
+        "Offers an interpreter or another format when the resident needs it",
+        "15"
+      ],
+      [
+        "States how to appeal or complain",
+        "Explains the route when the answer is a refusal or a delay",
+        "10"
+      ],
+      [
+        "Confirms in writing",
+        "Says what the resident will receive and where",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot tell residents the status of their application?",
+      "a": "Yes, when your case or permit system has an API. Connect it as an assistant action; the assistant asks for the reference number and reports the status the system returns."
+    },
+    {
+      "q": "Will it answer in residents' languages?",
+      "a": "Yes. The assistant replies in the visitor's language and the chat interface is available in 24 languages, while your content can stay in one language."
+    },
+    {
+      "q": "What happens if someone reports an emergency in the chat?",
+      "a": "Your custom instructions make the first reply the emergency number. The chat is not a dispatch channel and says so."
+    },
+    {
+      "q": "Can residents send a photo of a problem?",
+      "a": "Turn on Images under Visitors can send. The photo travels with the support request into the Inbox."
+    },
+    {
+      "q": "Can each department have its own chat?",
+      "a": "Yes. Publish Inside a page on each department's page, or clone the assistant and give each copy its own learning context."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/government-services/ai-receptionist/",
+    "/templates/workflow/support-request-task/",
+    "/help-desk/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/blog/add-ai-chatbot-to-your-website/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ada.gov/resources/2024-03-08-web-rule/",
+      "title": "Fact Sheet: New Rule on the Accessibility of Web Content and Mobile Apps Provided by State and Local Governments - ADA.gov",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-websites.png",
+    "media/screens/assistant-actions.png",
+    "media/screens/shared-inbox.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json tabs.*: Websites crawled with sub-pages and kept in sync; Documents PDF, Word, Excel, CSV, TXT, HTML, Markdown, JSON; Questions and answers",
+    "FE locales/en/agents-features.json scope.*, questions.*, requests.* (Support request button, Inbox, task on default board, Send to Zendesk, Send to Help Scout), attachments.imagesLabel, leads.*, hours.*, nps.*",
+    "FE modules/agents/actions/ActionsPage.tsx: From a cURL command, Connect n8n, New action; secrets {{secrets.name}}; inputs; chat channels (BRIEF section 0)",
+    "FE locales/en/agents.json persona.instructions.*, handoff.* (Your own reasons, chat waits in Messages, back to assistant after 20 minutes)",
+    "FEAT: chat interface in 24 languages, replies in the visitor's language",
+    "FE locales/en/agents.json publish.*: On your website, Inside a page, A link (QR code)",
+    "API modules/workflow/templates/support-request-task.template.ts: Ticket-type task titled after the person, replaces built-in task; request opens an Inbox thread",
+    "FE locales/en/workflows-elements.json: On support request, Classify (Other lane), Update the thread (Department, Add tags), Create task (Board, Type of task, Due), Notify; Tests",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*, callData.*; FEAT call sources",
+    "FEAT Analytics: intents, needs-improvement, satisfaction, sentiment"
+  ],
+  "updated": "2026-12-10"
+}

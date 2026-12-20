@@ -10,10 +10,12 @@ import Navbar from '../Navbar.astro';
 import Footer from '../Footer.astro';
 import ClosingCta from '../ClosingCta.astro';
 import Refs from '../compare/Refs.astro';
+import PageExtras from '../PageExtras.astro';
 import { useTranslations, getLocalizedPath, type Lang } from '../../i18n/utils';
 import { COMPETITORS, FINEGUIDE_FACTS, FINEGUIDE_SOURCES, comparePath, pick, sitePath, type CompareLang, type Fact } from '../../data/compare';
 import { LABELS as CL } from '../compare/labels';
 import { guide, bestPath, BEST_LABELS } from '../../data/best';
+import { pageDates, routeFile } from '../../lib/structured-data';
 
 interface Props {
   lang: CompareLang;
@@ -35,7 +37,7 @@ type Tool = { id: string; name: string; url: string; checked: string; facts: Rec
 const tools: Tool[] = g.picks
   .map((p): Tool => {
     if (p.id === 'fineguide') {
-      return { id: 'fg', name: 'Fineguide', url: `${SITE}${getLocalizedPath('/', lang as Lang)}`, checked: g.updated, facts: FINEGUIDE_FACTS, bestFor: pick(p.bestFor, lang), sources: FINEGUIDE_SOURCES, fg: true };
+      return { id: 'fg', name: 'Fineguide', url: `${SITE}${getLocalizedPath(g.fineguidePage ?? '/', lang as Lang)}`, checked: g.updated, facts: FINEGUIDE_FACTS, bestFor: pick(p.bestFor, lang), sources: FINEGUIDE_SOURCES, fg: true };
     }
     const r = COMPETITORS[p.id];
     if (!r) throw new Error(`Best guide "${slug}" names "${p.id}", which is not in COMPETITORS (src/data/compare.ts)`);
@@ -67,8 +69,8 @@ const jsonLd = [
     description: c.meta.description,
     url,
     inLanguage: lang,
-    datePublished: g.updated,
-    dateModified: g.updated,
+    // Published when the route file landed; modified at the newest of this language's copy and the guide's own date.
+    ...pageDates(path, [`src/data/best/${slug}.ts#${lang}`, routeFile(path) ?? ''], [g.updated]),
     author: { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Fineguide.AI', url: `${SITE}/` },
     publisher: { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Fineguide.AI', logo: { '@type': 'ImageObject', url: `${SITE}/images/fineguide-mark-512.png` } },
     image: `${SITE}/images/og-default.png`,
@@ -125,12 +127,27 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
       </div>
     </section>
 
+    <!-- Extra answers for this guide's searches (src/data/page-extras.ts): a summary table under the short answer,
+         a section after the definition, another before the method -->
+    <PageExtras page={`best/${slug}`} lang={lang as Lang} position="top" />
+
     <section id="what-is" class="scroll-mt-24 py-16 md:py-20 px-6 border-t border-[var(--color-border)]/60">
       <div class="max-w-7xl mx-auto">
         <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{c.definition.heading}</h2>
         <p class="mt-5 max-w-4xl text-lg md:text-xl leading-relaxed text-[var(--color-foreground)] text-pretty">{c.definition.body}</p>
+        {(c.more ?? []).map((m) => (
+          <>
+            <h2 class="mt-14 text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{m.heading}</h2>
+            <p class="mt-5 max-w-4xl text-lg md:text-xl leading-relaxed text-[var(--color-foreground)] text-pretty">{m.body}</p>
+            {m.link && (
+              <a href={getLocalizedPath(m.link.path, lang as Lang)} class="inline-block mt-4 text-base font-semibold text-[var(--color-primary)] hover:underline">{m.link.label}</a>
+            )}
+          </>
+        ))}
       </div>
     </section>
+
+    <PageExtras page={`best/${slug}`} lang={lang as Lang} position="middle" />
 
     <!-- Who each tool suits, at a glance -->
     <section id="at-a-glance" class="scroll-mt-24 py-20 md:py-24 px-6 band-tint">
@@ -171,7 +188,7 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
               <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2">
                 <span class="font-[var(--font-display)] text-2xl font-semibold text-[var(--color-primary)] tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                 <h3 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{tool.name}</h3>
-                <a href={tool.url} rel={tool.fg ? undefined : 'nofollow noopener'} class="text-sm text-[var(--color-muted)] underline decoration-[var(--color-border)] underline-offset-4 hover:text-[var(--color-primary)]">{tool.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>
+                <a href={tool.url} rel={tool.fg ? undefined : 'noopener'} class="text-sm text-[var(--color-muted)] underline decoration-[var(--color-border)] underline-offset-4 hover:text-[var(--color-primary)]">{tool.url.replace(/^https?:\/\//, '').replace(/\/$/, '')}</a>
               </div>
               <p class="mt-4 max-w-4xl text-lg text-[var(--color-foreground)] leading-relaxed"><strong>{L.bestFor}:</strong> {tool.bestFor}</p>
               <dl class="mt-6 max-w-5xl">
@@ -208,6 +225,8 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
         </ol>
       </div>
     </section>
+
+    <PageExtras page={`best/${slug}`} lang={lang as Lang} position="bottom" />
 
     <!-- How the tools were chosen -->
     <section id="method" class="scroll-mt-24 py-20 md:py-24 px-6 band-tint">
@@ -265,7 +284,7 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
             <li id={`source-${f.n}`} class="scroll-mt-24 flex gap-3">
               <span class="tabular-nums shrink-0 w-9">[{f.n}]</span>
               <span class="min-w-0">
-                <a href={f.url} rel={f.external ? 'nofollow noopener' : undefined} class="text-[var(--color-foreground)] underline decoration-[var(--color-border)] underline-offset-4 hover:text-[var(--color-primary)]">{f.title}</a>
+                <a href={f.url} rel={f.external ? 'noopener' : undefined} class="text-[var(--color-foreground)] underline decoration-[var(--color-border)] underline-offset-4 hover:text-[var(--color-primary)]">{f.title}</a>
                 <span class="block text-xs break-all">{f.url.replace(/^https?:\/\//, '')}</span>
               </span>
             </li>

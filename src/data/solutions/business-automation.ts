@@ -10,7 +10,7 @@ const solution: Solution = {
   },
   appName: 'Fineguide AI Business Automation Platform',
   checked: '2026-11-27',
-  reading: ['/blog/zapier-make-n8n-alternative-ai-workflows/', '/blog/workflow-automation-templates-sales-support/', '/blog/what-is-an-ai-crm/', '/blog/ai-assistant-actions-call-your-systems/', '/blog/facebook-lead-ads-to-crm/', '/blog/call-center-automation-with-ai/'],
+  reading: ['/blog/zapier-make-n8n-alternative-ai-workflows/', '/blog/workflow-automation-templates-sales-support/', '/blog/what-is-an-ai-crm/', '/blog/ai-assistant-actions-call-your-systems/', '/blog/call-center-automation-with-ai/'],
   sources: [
     'ai-fineguide-landing public/llms.txt (platform modules: AI Assistants channels, CRM, Messages & Inbox, AI Telephony 14 languages, Campaigns, Voice QA 30 report languages, Workspace, Automations: visual workflow builder on paid plans with triggers from chats, email, calls, Voice QA scores, CRM changes, schedules and incoming webhooks, steps for conditions, CRM records, email, notifications, AI classify/summarize/extract and HTTP requests, 12 templates, tests that write nothing, every run kept, each step uses credits; n8n hosted or your own; assistant actions from a cURL command; assistant webhooks on message, session opened/closed, ticket, rating, collected-information update and Facebook Lead Ads)',
     'ai-fineguide-landing public/llms.txt "What makes Fineguide different" (one customer record across website, messaging apps, email and phone calls; same assistants on chat and on live calls) and Pricing (Free 200 credits once, no card; 1 credit per standard AI reply; AI calls 10 credits per answered minute; call scoring 12 credits per minute; CRM, Messages, reports, integrations and email use no credits)',
@@ -45,7 +45,7 @@ const solution: Solution = {
         items: [
           {
             term: 'AI assistants on every channel',
-            desc: 'One assistant answers on your website chat, WhatsApp, Telegram, Instagram, Messenger, Slack and Discord, inside amoCRM, Kommo and JivoChat, on your email and on live phone calls, from the knowledge you give it.',
+            desc: 'One assistant answers on your website chat, WhatsApp, Telegram, Instagram, Messenger and Slack, inside amoCRM, Kommo and JivoChat, on your email and on live phone calls, from the knowledge you give it.',
           },
           {
             term: 'Leads written into the CRM',
@@ -61,7 +61,7 @@ const solution: Solution = {
           },
           {
             term: 'A team inbox with handover',
-            desc: 'Nine chat channels and your own email land in one team inbox with routing, departments and saved replies. When a customer asks for a person, or a rule says so, the assistant stops and your team answers from the same conversation.',
+            desc: 'Eight chat channels and your own email land in one team inbox with routing, departments and saved replies. When a customer asks for a person, or a rule says so, the assistant stops and your team answers from the same conversation.',
           },
           {
             term: 'Your own systems, called from the chat',
@@ -103,10 +103,10 @@ const solution: Solution = {
         eyebrow: 'Facts',
         heading: 'In numbers and names.',
         items: [
-          { term: 'Channels', desc: 'Website chat, WhatsApp, Telegram (a bot or a user account), Instagram, Messenger, Slack, Discord, JivoChat, amoCRM and Kommo, your own email over IMAP and SMTP, and phone calls over SIP.' },
+          { term: 'Channels', desc: 'Website chat, WhatsApp, Telegram (a bot or a user account), Instagram, Messenger, Slack, JivoChat, amoCRM and Kommo, your own email over IMAP and SMTP, and phone calls over SIP.' },
           { term: 'Languages', desc: 'AI phone calls in 14 languages; the chat widget’s interface in 24; Voice QA reports in 30. Assistants answer in the language the customer writes in.' },
           { term: 'Workflows', desc: '12 templates; triggers from chats, email, calls, Voice QA scores, CRM changes, schedules and webhooks; every run kept. On paid plans, from Starter; each step that runs uses credits.' },
-          { term: 'Integrations', desc: 'n8n (hosted or your own), Zendesk, Help Scout, Google Calendar (two-way task sync), Facebook Lead Ads, a REST API and an MCP server for ChatGPT, Claude and other AI tools.' },
+          { term: 'Integrations', desc: 'n8n (hosted or your own), Zendesk, Help Scout, Google Calendar (two-way task sync), a REST API and an MCP server for ChatGPT, Claude and other AI tools.' },
           { term: 'Credits', desc: 'A standard AI reply is 1 credit, an AI phone call 10 credits per answered minute and call scoring 12 credits per minute. The CRM, the inbox, reports and email use none.' },
           { term: 'Plans', desc: 'Start on the free plan with 200 credits and no card; paid plans add monthly credits, seats and knowledge base space.' },
         ],
@@ -125,7 +125,7 @@ const solution: Solution = {
           },
           {
             term: 'CRM suites such as HubSpot and Salesforce',
-            desc: 'Large suites with AI agents and deep sales and marketing tools. Fineguide is a smaller AI-first platform where the same assistants answer on messaging apps and on live calls over your own phone system, and every recorded call can be scored.',
+            desc: 'Large suites with AI agents and deep sales and marketing tools. Fineguide is an AI-first platform where the same assistants answer on messaging apps and on live calls over your own phone system, and every recorded call can be scored.',
             path: '/compare/hubspot',
             label: 'Fineguide vs HubSpot',
           },
@@ -148,7 +148,7 @@ const solution: Solution = {
         heading: 'The modules behind the automation',
         links: [
           { path: '/automations', label: 'Automations', desc: 'The visual workflow builder, n8n, assistant actions and webhooks.' },
-          { path: '/ai-assistants', label: 'AI Assistants', desc: 'Assistants that answer on your website, messaging apps and email.' },
+          { path: '/ai-assistants', label: 'AI Assistants', desc: 'Assistants that answer on your website, in messaging apps and on the phone.' },
           { path: '/crm', label: 'CRM', desc: 'Contacts, companies, deals, tasks and sales reports on one record.' },
           { path: '/voice-ai', label: 'AI Telephony', desc: 'AI on inbound and outbound calls over your own phone system.' },
           { path: '/omnichannel-chatbot', label: 'Omnichannel AI chatbot', desc: 'One assistant on every channel, with one conversation history per customer.' },
@@ -201,7 +201,7 @@ const solution: Solution = {
       },
       hero: {
         eyebrow: 'Platformă de automatizare a afacerii',
-        title: 'Automatizează munca',
+        title: 'Automatizați munca',
         titleAccent: ' din jurul fiecărui client.',
         subtitle:
           'Asistenții AI răspund și califică clienții pe fiecare canal, fluxurile de lucru duc fișa mai departe, iar echipa intervine doar acolo unde e nevoie de un om, totul pe o singură platformă.',
@@ -209,7 +209,7 @@ const solution: Solution = {
       definition: {
         heading: 'Ce este o platformă AI de automatizare a afacerii?',
         body:
-          'O platformă AI de automatizare a afacerii este un software care lasă AI-ul să preia munca repetitivă cu clienții, cum ar fi răspunsurile, calificarea, revenirile și completarea fișelor, și leagă acești pași fără copiere manuală. Fineguide este o platformă de automatizare construită pe AI: asistenți AI pe chatul de pe site, aplicații de mesagerie, email și apeluri telefonice, un CRM, fluxuri de lucru automate și evaluarea apelurilor folosesc aceeași fișă de client. Un lead care scrie pe WhatsApp, sună și apoi trimite un email este un singur contact cu un singur istoric, iar fluxurile pe care le construiești rulează pe aceeași fișă.',
+          'O platformă AI de automatizare a afacerii este un software care lasă AI-ul să preia munca repetitivă cu clienții, cum ar fi răspunsurile, calificarea, revenirile și completarea fișelor, și leagă acești pași fără copiere manuală. Fineguide este o platformă de automatizare construită pe AI: asistenți AI pe chatul de pe site, aplicații de mesagerie, email și apeluri telefonice, un CRM, fluxuri de lucru automate și evaluarea apelurilor folosesc aceeași fișă de client. Un lead care scrie pe WhatsApp, sună și apoi trimite un email este un singur contact cu un singur istoric, iar fluxurile pe care le construiți rulează pe aceeași fișă.',
       },
       capabilities: {
         eyebrow: 'Ce face',
@@ -217,48 +217,48 @@ const solution: Solution = {
         body:
           'Ce cumpără de obicei separat o firmă în creștere (un chatbot, un CRM, o soluție de telefonie, un inbox comun, un instrument de automatizare) sunt aici module ale aceleiași platforme, așa că nimic nu se copiază dintr-o unealtă în alta.',
         items: [
-          { term: 'Asistenți AI pe fiecare canal', desc: 'Un singur asistent răspunde în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger, Slack și Discord, în amoCRM, Kommo și JivoChat, pe email și la apeluri telefonice în direct, din cunoștințele pe care i le dai.' },
-          { term: 'Lead-uri scrise în CRM', desc: 'Pe planurile plătite, asistentul cere datele pe care le alegi, cum ar fi numele, emailul, bugetul sau serviciul dorit, și salvează un lead în CRM. Contactele, companiile, dealurile pe tablă sau în tabel, sarcinile și rapoartele de vânzări sunt pe aceeași fișă.' },
+          { term: 'Asistenți AI pe fiecare canal', desc: 'Un singur asistent răspunde în chatul de pe site, pe WhatsApp, Telegram, Instagram, Messenger și Slack, în amoCRM, Kommo și JivoChat, pe email și la apeluri telefonice în direct, din cunoștințele pe care i le dați.' },
+          { term: 'Lead-uri scrise în CRM', desc: 'Pe planurile plătite, asistentul cere datele pe care le alegeți, cum ar fi numele, emailul, bugetul sau serviciul dorit, și salvează un lead în CRM. Contactele, companiile, dealurile pe tablă sau în tabel, sarcinile și rapoartele de vânzări sunt pe aceeași fișă.' },
           { term: 'Constructor vizual de fluxuri', desc: 'Fluxurile pornesc din chaturi, email, apeluri, scoruri Voice QA, modificări în CRM, un program sau un webhook primit și rulează pași pentru condiții, înregistrări CRM, email, notificări, clasificare, rezumare și extragere cu AI, și cereri HTTP. 12 șabloane de pornire; un test nu scrie nimic.' },
-          { term: 'AI pe apeluri telefonice', desc: 'Aceiași asistenți răspund la apeluri și sună prin propria ta centrală telefonică (SIP), în 14 limbi. Cererile de revenire ajung ca sarcini în CRM, iar campaniile de apeluri fac apeluri de prospectare, sondaj și promoție.' },
-          { term: 'Inbox de echipă cu preluare', desc: 'Nouă canale de chat și emailul tău ajung într-un singur inbox de echipă, cu rutare, departamente și răspunsuri salvate. Când clientul cere un om sau o regulă o spune, asistentul se oprește și echipa răspunde din aceeași conversație.' },
-          { term: 'Sistemele tale, apelate din chat', desc: 'Acțiunile asistentului sunt apeluri HTTP construite dintr-o comandă cURL lipită, cu secrete stocate și un panou de test, așa că asistentul poate verifica o comandă sau rezerva un interval în sistemul tău. Webhook-urile trimit mesaje, tichete, evaluări și câmpuri colectate către uneltele tale.' },
-          { term: 'n8n, găzduit sau al tău', desc: 'Rulează fluxuri n8n pe o instanță găzduită de Fineguide sau conectează propriul n8n. Un flux care începe cu un webhook poate fi importat ca acțiune a asistentului.' },
-          { term: 'Fiecare apel evaluat', desc: 'Voice QA transcrie apelurile înregistrate și evaluează fiecare apel după regulile departamentului tău, cu citate din apel, așa că și controlul calității este automatizat.' },
+          { term: 'AI pe apeluri telefonice', desc: 'Aceiași asistenți răspund la apeluri și sună prin propria dumneavoastră centrală telefonică (SIP), în 14 limbi. Cererile de revenire ajung ca sarcini în CRM, iar campaniile de apeluri fac apeluri de prospectare, sondaj și promoție.' },
+          { term: 'Inbox de echipă cu preluare', desc: 'Opt canale de chat și emailul dumneavoastră ajung într-un singur inbox de echipă, cu rutare, departamente și răspunsuri salvate. Când clientul cere un om sau o regulă o spune, asistentul se oprește și echipa răspunde din aceeași conversație.' },
+          { term: 'Sistemele dumneavoastră, apelate din chat', desc: 'Acțiunile asistentului sunt apeluri HTTP construite dintr-o comandă cURL lipită, cu secrete stocate și un panou de test, așa că asistentul poate verifica o comandă sau rezerva un interval în sistemul dumneavoastră. Webhook-urile trimit mesaje, tichete, evaluări și câmpuri colectate către uneltele dumneavoastră.' },
+          { term: 'n8n, găzduit sau al dumneavoastră', desc: 'Rulați fluxuri n8n pe o instanță găzduită de Fineguide sau conectați propriul n8n. Un flux care începe cu un webhook poate fi importat ca acțiune a asistentului.' },
+          { term: 'Fiecare apel evaluat', desc: 'Voice QA transcrie apelurile înregistrate și evaluează fiecare apel după regulile departamentului dumneavoastră, cu citate din apel, așa că și controlul calității este automatizat.' },
         ],
       },
       audience: {
         eyebrow: 'Pentru cine este',
         heading: 'Echipele care vorbesc zilnic cu clienții.',
         items: [
-          { term: 'Firme mici și mijlocii', desc: 'Fiecare solicitare primește răspuns pe fiecare canal, inclusiv în afara programului, fără să angajezi pentru fiecare canal nou.' },
+          { term: 'Firme mici și mijlocii', desc: 'Fiecare solicitare primește răspuns pe fiecare canal, inclusiv în afara programului, fără să angajați pentru fiecare canal nou.' },
           { term: 'Echipe de vânzări', desc: 'Lead-uri calificate în chat sau la telefon și scrise în CRM, cu sarcini de revenire și dealuri create de fluxuri.' },
-          { term: 'Echipe de suport', desc: 'AI-ul răspunde primul din baza ta de cunoștințe; oamenii preiau conversațiile care au nevoie de ei, cu tot istoricul pe ecran.' },
-          { term: 'Call centere și firme de servicii', desc: 'AI pe apelurile primite și efectuate, campanii, reveniri ca sarcini și fiecare apel înregistrat evaluat după regulile tale.' },
+          { term: 'Echipe de suport', desc: 'AI-ul răspunde primul din baza dumneavoastră de cunoștințe; oamenii preiau conversațiile care au nevoie de ei, cu tot istoricul pe ecran.' },
+          { term: 'Call centere și firme de servicii', desc: 'AI pe apelurile primite și efectuate, campanii, reveniri ca sarcini și fiecare apel înregistrat evaluat după regulile dumneavoastră.' },
         ],
       },
       steps: {
-        eyebrow: 'Cum începi',
+        eyebrow: 'Cum începeți',
         heading: 'De la un asistent la o activitate automatizată.',
-        body: 'Începe cu canalul pe care clienții îl folosesc cel mai des și adaugă restul când ești pregătit.',
+        body: 'Începeți cu canalul pe care clienții îl folosesc cel mai des și adăugați restul când sunteți pregătit.',
         items: [
-          'Creează un asistent și dă-i site-ul, documentele și întrebările pe care clienții le pun cel mai des.',
-          'Conectează primele canale: chatul de pe site, WhatsApp, Instagram, Telegram sau căsuța de suport.',
-          'Alege datele pe care asistentul le colectează ca lead și când predă conversația echipei.',
-          'Alege un șablon de flux, de exemplu o sarcină pentru fiecare lead nou, testează-l și pornește-l.',
-          'Adaugă liniile telefonice prin SIP, campaniile de apeluri și Voice QA când apelurile fac parte din muncă.',
+          'Creați un asistent și dați-i site-ul, documentele și întrebările pe care clienții le pun cel mai des.',
+          'Conectați primele canale: chatul de pe site, WhatsApp, Instagram, Telegram sau căsuța de suport.',
+          'Alegeți datele pe care asistentul le colectează ca lead și când predă conversația echipei.',
+          'Alegeți un șablon de flux, de exemplu o sarcină pentru fiecare lead nou, testați-l și porniți-l.',
+          'Adăugați liniile telefonice prin SIP, campaniile de apeluri și Voice QA când apelurile fac parte din muncă.',
         ],
       },
       facts: {
         eyebrow: 'Date',
         heading: 'În cifre și nume.',
         items: [
-          { term: 'Canale', desc: 'Chat pe site, WhatsApp, Telegram (bot sau cont de utilizator), Instagram, Messenger, Slack, Discord, JivoChat, amoCRM și Kommo, emailul tău prin IMAP și SMTP și apeluri telefonice prin SIP.' },
+          { term: 'Canale', desc: 'Chat pe site, WhatsApp, Telegram (bot sau cont de utilizator), Instagram, Messenger, Slack, JivoChat, amoCRM și Kommo, emailul dumneavoastră prin IMAP și SMTP și apeluri telefonice prin SIP.' },
           { term: 'Limbi', desc: 'Apeluri AI în 14 limbi; interfața widgetului de chat în 24; rapoarte Voice QA în 30. Asistenții răspund în limba în care scrie clientul.' },
           { term: 'Fluxuri de lucru', desc: '12 șabloane; declanșatori din chaturi, email, apeluri, scoruri Voice QA, modificări în CRM, programe și webhook-uri; fiecare rulare păstrată. Pe planurile plătite, de la Starter; fiecare pas rulat consumă credite.' },
-          { term: 'Integrări', desc: 'n8n (găzduit sau al tău), Zendesk, Help Scout, Google Calendar (sincronizare în ambele sensuri a sarcinilor), Facebook Lead Ads, un API REST și un server MCP pentru ChatGPT, Claude și alte unelte AI.' },
+          { term: 'Integrări', desc: 'n8n (găzduit sau al dumneavoastră), Zendesk, Help Scout, Google Calendar (sincronizare în ambele sensuri a sarcinilor), un API REST și un server MCP pentru ChatGPT, Claude și alte unelte AI.' },
           { term: 'Credite', desc: 'Un răspuns AI standard costă 1 credit, un apel AI 10 credite pe minut cu răspuns, iar evaluarea apelurilor 12 credite pe minut. CRM-ul, inboxul, rapoartele și emailul nu consumă credite.' },
-          { term: 'Planuri', desc: 'Începi pe planul gratuit cu 200 de credite, fără card; planurile plătite adaugă credite lunare, locuri în echipă și spațiu pentru baza de cunoștințe.' },
+          { term: 'Planuri', desc: 'Începeți pe planul gratuit cu 200 de credite, fără card; planurile plătite adaugă credite lunare, locuri în echipă și spațiu pentru baza de cunoștințe.' },
         ],
       },
       alternatives: {
@@ -267,8 +267,8 @@ const solution: Solution = {
         body:
           'Cele mai multe firme automatizează munca cu clienții legând mai multe unelte. Acestea sunt alegerile obișnuite, descrise după ce fac, cu comparațiile complete, cu surse, la un clic distanță.',
         items: [
-          { term: 'Unelte de automatizare ca Zapier și Make', desc: 'Leagă mii de aplicații și construiesc acum agenți AI, dar chatbotul, CRM-ul și telefonia rămân produse separate pe care le conectezi singur. Fineguide ține asistenții, CRM-ul, apelurile și fluxurile pe aceeași fișă și rulează n8n pentru aplicațiile pe care nu le acoperă.', path: '/compare/zapier-make', label: 'Fineguide vs Zapier și Make' },
-          { term: 'Suite CRM ca HubSpot și Salesforce', desc: 'Suite mari, cu agenți AI și unelte ample de vânzări și marketing. Fineguide este o platformă mai mică, construită pe AI, în care aceiași asistenți răspund în aplicațiile de mesagerie și la apeluri în direct prin propria ta centrală, iar fiecare apel înregistrat poate fi evaluat.', path: '/compare/hubspot', label: 'Fineguide vs HubSpot' },
+          { term: 'Unelte de automatizare ca Zapier și Make', desc: 'Leagă mii de aplicații și construiesc acum agenți AI, dar chatbotul, CRM-ul și telefonia rămân produse separate pe care le conectați singuri. Fineguide ține asistenții, CRM-ul, apelurile și fluxurile pe aceeași fișă și rulează n8n pentru aplicațiile pe care nu le acoperă.', path: '/compare/zapier-make', label: 'Fineguide vs Zapier și Make' },
+          { term: 'Suite CRM ca HubSpot și Salesforce', desc: 'Suite mari, cu agenți AI și unelte ample de vânzări și marketing. Fineguide este o platformă construită pe AI, în care aceiași asistenți răspund în aplicațiile de mesagerie și la apeluri în direct prin propria dumneavoastră centrală, iar fiecare apel înregistrat poate fi evaluat.', path: '/compare/hubspot', label: 'Fineguide vs HubSpot' },
           { term: 'Un chatbot plus un CRM separat', desc: 'Un chatbot pe site sau pe WhatsApp trimite lead-urile într-un CRM printr-o integrare. În Fineguide asistentul scrie lead-ul în propriul CRM, iar echipa preia în aceeași conversație.', path: '/best/ai-chatbots-for-websites', label: 'Cei mai buni chatboți AI pentru site-uri' },
           { term: 'Toată categoria, alături', desc: 'Fineguide, HubSpot, Make, Salesforce, Zapier și Zoho CRM, fiecare cu ce spun paginile lui oficiale că face.', path: '/best/ai-business-automation-platforms', label: 'Cele mai bune platforme AI de automatizare' },
         ],
@@ -278,27 +278,27 @@ const solution: Solution = {
         heading: 'Modulele din spatele automatizării',
         links: [
           { path: '/automations', label: 'Automatizări', desc: 'Constructorul vizual de fluxuri, n8n, acțiunile asistentului și webhook-urile.' },
-          { path: '/ai-assistants', label: 'Asistenți AI', desc: 'Asistenți care răspund pe site, în aplicațiile de mesagerie și pe email.' },
+          { path: '/ai-assistants', label: 'Asistenți AI', desc: 'Asistenți care răspund pe site, în aplicațiile de mesagerie și la telefon.' },
           { path: '/crm', label: 'CRM', desc: 'Contacte, companii, dealuri, sarcini și rapoarte de vânzări pe aceeași fișă.' },
-          { path: '/voice-ai', label: 'Telefonie AI', desc: 'AI pe apelurile primite și efectuate, prin propria ta centrală telefonică.' },
+          { path: '/voice-ai', label: 'Telefonie AI', desc: 'AI pe apelurile primite și efectuate, prin propria dumneavoastră centrală telefonică.' },
           { path: '/omnichannel-chatbot', label: 'Chatbot AI omnicanal', desc: 'Un singur asistent pe fiecare canal, cu un singur istoric pentru fiecare client.' },
         ],
       },
       faq: {
         heading: 'Automatizarea afacerii: întrebări frecvente',
         items: [
-          { q: 'Care este cea mai bună platformă AI de automatizare pentru o firmă mică?', a: 'Depinde ce automatizezi. Dacă e vorba de legarea multor aplicații, se potrivește o unealtă ca Zapier sau Make; dacă e munca din jurul clienților (răspunsuri, calificare, reveniri, apeluri), se potrivește Fineguide, pentru că asistenții AI, CRM-ul, apelurile și fluxurile folosesc aceeași fișă.' },
-          { q: 'Ce înseamnă automatizarea proceselor de afaceri cu AI?', a: 'Înseamnă că AI-ul face pași pe care un om îi făcea de mână, cum ar fi răspunsul către un client, sortarea unui email sau completarea unei fișe în CRM, iar fluxurile duc rezultatul mai departe. În Fineguide un flux poate, de exemplu, să clasifice cu AI un email primit și să deschidă o sarcină pentru persoana potrivită.' },
-          { q: 'Poate o singură platformă să înlocuiască un chatbot, un CRM și Zapier?', a: 'Pentru munca cu clienții, da: Fineguide are asistenți AI pe chat, email și telefon, un CRM și un constructor de fluxuri pe aceeași platformă. Pentru aplicațiile pe care nu le conectează direct, rulează n8n, găzduit de Fineguide sau al tău.' },
-          { q: 'Poate AI-ul să ducă lead-urile din chatul de pe site și din WhatsApp în CRM?', a: 'Da. Pe planurile plătite, asistentul cere datele pe care le alegi în timp ce răspunde și salvează un lead în CRM-ul Fineguide când câmpurile obligatorii sunt completate; apoi un flux poate crea un deal, atribui un responsabil sau adăuga o sarcină.' },
-          { q: 'Trebuie să știu să programez?', a: 'Nu. Asistenții se configurează din formulare, iar fluxurile se construiesc din șabloane într-un constructor vizual. Codul e necesar doar dacă vrei să apelezi propriile sisteme, și chiar atunci o acțiune a asistentului se poate face dintr-o comandă cURL lipită.' },
-          { q: 'Automatizarea funcționează și la telefon?', a: 'Da. Aceiași asistenți răspund și sună prin propria ta centrală telefonică în 14 limbi, salvează cererile de revenire ca sarcini în CRM, iar apelurile pot porni fluxuri. Voice QA evaluează apelurile înregistrate după regulile tale.' },
+          { q: 'Care este cea mai bună platformă AI de automatizare pentru o firmă mică?', a: 'Depinde ce automatizați. Dacă e vorba de legarea multor aplicații, se potrivește o unealtă ca Zapier sau Make; dacă e munca din jurul clienților (răspunsuri, calificare, reveniri, apeluri), se potrivește Fineguide, pentru că asistenții AI, CRM-ul, apelurile și fluxurile folosesc aceeași fișă.' },
+          { q: 'Ce înseamnă automatizarea proceselor de afaceri cu AI?', a: 'Înseamnă că AI-ul face pași pe care un om îi făcea de mână, cum ar fi răspunsul către un client, sortarea unui email sau completarea unei fișe în CRM, iar fluxurile duc rezultatul mai departe. În Fineguide un flux poate, de exemplu, să clasifice cu AI emailul primit și să deschidă o sarcină pentru persoana potrivită.' },
+          { q: 'Poate o singură platformă să înlocuiască un chatbot, un CRM și Zapier?', a: 'Pentru munca cu clienții, da: Fineguide are asistenți AI pe chat, email și telefon, un CRM și un constructor de fluxuri pe aceeași platformă. Pentru aplicațiile pe care nu le conectează direct, rulează n8n, găzduit de Fineguide sau al dumneavoastră.' },
+          { q: 'Poate AI-ul să ducă lead-urile din chatul de pe site și din WhatsApp în CRM?', a: 'Da. Pe planurile plătite, asistentul cere datele pe care le alegeți în timp ce răspunde și salvează un lead în CRM-ul Fineguide când câmpurile obligatorii sunt completate; apoi un flux poate crea un deal, atribui un responsabil sau adăuga o sarcină.' },
+          { q: 'Trebuie să știu să programez?', a: 'Nu. Asistenții se configurează din formulare, iar fluxurile se construiesc din șabloane într-un constructor vizual. Codul e necesar doar dacă doriți să apelați propriile sisteme, și chiar atunci o acțiune a asistentului se poate face dintr-o comandă cURL lipită.' },
+          { q: 'Automatizarea funcționează și la telefon?', a: 'Da. Aceiași asistenți răspund și sună prin propria dumneavoastră centrală telefonică în 14 limbi, salvează cererile de revenire ca sarcini în CRM, iar apelurile pot porni fluxuri. Voice QA evaluează apelurile înregistrate după regulile dumneavoastră.' },
           { q: 'Există un plan gratuit?', a: 'Da: planul gratuit are 200 de credite, fără card, cu asistenți AI, CRM și inboxul de echipă. Constructorul de fluxuri și colectarea lead-urilor vin cu planurile plătite, de la Starter.' },
         ],
       },
       closing: {
-        heading: 'Automatizează prima conversație azi.',
-        body: 'Creează un asistent pe planul gratuit, conectează un canal și vezi cum ajunge un lead în CRM. Sau programează o demonstrație de 30 de minute pe procesele tale.',
+        heading: 'Automatizați prima conversație azi.',
+        body: 'Creați un asistent pe planul gratuit, conectați un canal și vedeți cum ajunge un lead în CRM. Sau programați o demonstrație de 30 de minute pe procesele dumneavoastră.',
       },
     },
 
@@ -326,11 +326,11 @@ const solution: Solution = {
         body:
           'То, что растущая компания обычно покупает по отдельности — чат-бот, CRM, телефонию, общий inbox, сервис автоматизации, — здесь модули одной платформы, и ничего не нужно переносить из сервиса в сервис.',
         items: [
-          { term: 'ИИ-ассистенты во всех каналах', desc: 'Один ассистент отвечает в чате на сайте, WhatsApp, Telegram, Instagram, Messenger, Slack и Discord, внутри amoCRM, Kommo и JivoChat, в почте и на живых звонках — по материалам, которые вы ему дали.' },
+          { term: 'ИИ-ассистенты во всех каналах', desc: 'Один ассистент отвечает в чате на сайте, WhatsApp, Telegram, Instagram, Messenger и Slack, внутри amoCRM, Kommo и JivoChat, в почте и на живых звонках — по материалам, которые вы ему дали.' },
           { term: 'Лиды сразу в CRM', desc: 'На платных тарифах ассистент спрашивает нужные вам данные — имя, почту, бюджет, интересующую услугу — и сохраняет лид в CRM. Контакты, компании, сделки на доске или в таблице, задачи и отчёты по продажам — в той же карточке.' },
           { term: 'Визуальный конструктор сценариев', desc: 'Сценарии запускаются из чатов, почты, звонков, оценок Voice QA, изменений в CRM, по расписанию или входящему вебхуку и выполняют шаги: условия, записи CRM, письма, уведомления, классификацию, резюме и извлечение данных с ИИ, HTTP-запросы. 12 готовых шаблонов; тестовый запуск ничего не записывает.' },
           { term: 'ИИ на телефонных звонках', desc: 'Те же ассистенты принимают и совершают звонки через вашу телефонию (SIP) на 14 языках. Просьбы перезвонить становятся задачами в CRM, а исходящие кампании проводят обзвоны: привлечение, опросы, промо.' },
-          { term: 'Общий inbox с передачей человеку', desc: 'Девять чат-каналов и ваша почта приходят в один inbox команды с маршрутизацией, отделами и шаблонами ответов. Когда клиент просит человека или срабатывает правило, ассистент замолкает, и команда отвечает в том же диалоге.' },
+          { term: 'Общий inbox с передачей человеку', desc: 'Восемь чат-каналов и ваша почта приходят в один inbox команды с маршрутизацией, отделами и шаблонами ответов. Когда клиент просит человека или срабатывает правило, ассистент замолкает, и команда отвечает в том же диалоге.' },
           { term: 'Ваши системы прямо из чата', desc: 'Действия ассистента — это HTTP-запросы, собранные из вставленной команды cURL, с хранимыми секретами и панелью проверки: ассистент может проверить заказ или записать клиента в вашей системе. Вебхуки отправляют сообщения, тикеты, оценки и собранные поля в ваши сервисы.' },
           { term: 'n8n — наш или ваш', desc: 'Запускайте сценарии n8n на экземпляре, который размещает Fineguide, или подключите свой n8n. Сценарий, начинающийся с вебхука, можно импортировать как действие ассистента.' },
           { term: 'Оценка каждого звонка', desc: 'Voice QA расшифровывает записанные звонки и оценивает каждый по правилам вашего отдела, с цитатами из разговора, — контроль качества тоже автоматизирован.' },
@@ -362,10 +362,10 @@ const solution: Solution = {
         eyebrow: 'Факты',
         heading: 'В цифрах и названиях.',
         items: [
-          { term: 'Каналы', desc: 'Чат на сайте, WhatsApp, Telegram (бот или пользовательский аккаунт), Instagram, Messenger, Slack, Discord, JivoChat, amoCRM и Kommo, ваша почта по IMAP и SMTP и звонки по SIP.' },
+          { term: 'Каналы', desc: 'Чат на сайте, WhatsApp, Telegram (бот или пользовательский аккаунт), Instagram, Messenger, Slack, JivoChat, amoCRM и Kommo, ваша почта по IMAP и SMTP и звонки по SIP.' },
           { term: 'Языки', desc: 'ИИ-звонки на 14 языках; интерфейс чат-виджета на 24; отчёты Voice QA на 30. Ассистенты отвечают на языке клиента.' },
           { term: 'Сценарии', desc: '12 шаблонов; запуск из чатов, почты, звонков, оценок Voice QA, изменений в CRM, по расписанию и вебхукам; каждый запуск сохраняется. На платных тарифах, начиная со Starter; каждый выполненный шаг расходует кредиты.' },
-          { term: 'Интеграции', desc: 'n8n (наш или ваш), Zendesk, Help Scout, Google Календарь (двусторонняя синхронизация задач), Facebook Lead Ads, REST API и MCP-сервер для ChatGPT, Claude и других ИИ-инструментов.' },
+          { term: 'Интеграции', desc: 'n8n (наш или ваш), Zendesk, Help Scout, Google Календарь (двусторонняя синхронизация задач), REST API и MCP-сервер для ChatGPT, Claude и других ИИ-инструментов.' },
           { term: 'Кредиты', desc: 'Стандартный ответ ИИ — 1 кредит, ИИ-звонок — 10 кредитов за минуту разговора, оценка звонков — 12 кредитов за минуту. CRM, inbox, отчёты и почта кредиты не расходуют.' },
           { term: 'Тарифы', desc: 'Начните с бесплатного тарифа: 200 кредитов, без карты; платные тарифы добавляют ежемесячные кредиты, места в команде и объём базы знаний.' },
         ],
@@ -377,7 +377,7 @@ const solution: Solution = {
           'Чаще всего работу с клиентами автоматизируют, связывая несколько сервисов. Вот привычные варианты — по тому, что они делают, — а полные сравнения с источниками в одном клике.',
         items: [
           { term: 'Сервисы автоматизации: Zapier и Make', desc: 'Связывают тысячи приложений и теперь строят ИИ-агентов, но чат-бот, CRM и телефония остаются отдельными продуктами, которые вы связываете сами. В Fineguide ассистенты, CRM, звонки и сценарии работают с одной карточкой, а для остальных приложений есть n8n.', path: '/compare/zapier-make', label: 'Fineguide и Zapier с Make' },
-          { term: 'CRM-пакеты: HubSpot и Salesforce', desc: 'Большие пакеты с ИИ-агентами и широкими инструментами продаж и маркетинга. Fineguide — платформа поменьше, построенная вокруг ИИ: одни и те же ассистенты отвечают в мессенджерах и на живых звонках через вашу телефонию, и каждый записанный звонок можно оценить.', path: '/compare/hubspot', label: 'Fineguide и HubSpot' },
+          { term: 'CRM-пакеты: HubSpot и Salesforce', desc: 'Большие пакеты с ИИ-агентами и широкими инструментами продаж и маркетинга. Fineguide — платформа, построенная вокруг ИИ: одни и те же ассистенты отвечают в мессенджерах и на живых звонках через вашу телефонию, и каждый записанный звонок можно оценить.', path: '/compare/hubspot', label: 'Fineguide и HubSpot' },
           { term: 'Чат-бот плюс отдельная CRM', desc: 'Чат-бот на сайте или в WhatsApp передаёт лиды в CRM через интеграцию. В Fineguide ассистент записывает лид в собственную CRM, а команда подключается в том же диалоге.', path: '/best/ai-chatbots-for-websites', label: 'Лучшие ИИ-чат-боты для сайта' },
           { term: 'Вся категория рядом', desc: 'Fineguide, HubSpot, Make, Salesforce, Zapier и Zoho CRM — у каждого то, что о нём говорят его собственные страницы.', path: '/best/ai-business-automation-platforms', label: 'Лучшие ИИ-платформы автоматизации бизнеса' },
         ],
@@ -387,7 +387,7 @@ const solution: Solution = {
         heading: 'Модули, на которых держится автоматизация',
         links: [
           { path: '/automations', label: 'Автоматизация', desc: 'Визуальный конструктор сценариев, n8n, действия ассистента и вебхуки.' },
-          { path: '/ai-assistants', label: 'ИИ-ассистенты', desc: 'Ассистенты, которые отвечают на сайте, в мессенджерах и в почте.' },
+          { path: '/ai-assistants', label: 'ИИ-ассистенты', desc: 'Ассистенты, которые отвечают на сайте, в мессенджерах и по телефону.' },
           { path: '/crm', label: 'CRM', desc: 'Контакты, компании, сделки, задачи и отчёты по продажам в одной карточке.' },
           { path: '/voice-ai', label: 'ИИ-телефония', desc: 'ИИ на входящих и исходящих звонках через вашу телефонию.' },
           { path: '/omnichannel-chatbot', label: 'Омниканальный ИИ-чат-бот', desc: 'Один ассистент во всех каналах и одна история на клиента.' },

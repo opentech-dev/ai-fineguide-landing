@@ -9,9 +9,9 @@ const guide: BestGuide = {
     {
       id: 'fineguide',
       bestFor: {
-        en: 'Small and mid-size teams that want AI answering on chat, messaging apps, email and live phone calls, with hand-over to a person, a CRM and call scoring on one customer record.',
-        ro: 'Echipele mici și mijlocii care vor AI care răspunde pe chat, în aplicațiile de mesagerie, pe email și la apeluri în direct, cu predare către un om, un CRM și evaluarea apelurilor pe aceeași fișă de client.',
-        ru: 'Малым и средним командам, которым нужен ИИ в чатах, мессенджерах, почте и на живых звонках, с передачей человеку, CRM и оценкой звонков в одной карточке клиента.',
+        en: 'Small and mid-size teams that want AI answering on chat, messaging apps and live phone calls, with a shared email inbox, hand-over to a person, a CRM and call scoring on one customer record.',
+        ro: 'Echipele mici și mijlocii care vor AI care răspunde pe chat, în aplicațiile de mesagerie și la apeluri în direct, cu un inbox comun pentru email, predare către un om, un CRM și evaluarea apelurilor pe aceeași fișă de client.',
+        ru: 'Малым и средним командам, которым нужен ИИ в чатах, мессенджерах и на живых звонках, с общим ящиком для почты, передачей человеку, CRM и оценкой звонков в одной карточке клиента.',
       },
     },
     {
@@ -60,12 +60,15 @@ const guide: BestGuide = {
       },
     },
   ],
+  fineguidePage: '/ai-assistants',
   related: [
-    { path: '/ai-customer-service', label: { en: 'AI customer service: how Fineguide answers your customers', ro: 'Customer service cu AI: cum răspunde Fineguide clienților tăi', ru: 'ИИ для обслуживания клиентов: как Fineguide отвечает вашим клиентам' } },
+    { path: '/ai-customer-service', label: { en: 'AI customer service: how Fineguide answers your customers', ro: 'Customer service cu AI: cum răspunde Fineguide clienților dumneavoastră', ru: 'ИИ для обслуживания клиентов: как Fineguide отвечает вашим клиентам' } },
     { path: '/help-desk', label: { en: 'AI help desk and ticketing', ro: 'Helpdesk cu AI și tichete', ru: 'Хелпдеск с ИИ и тикетами' } },
+    { path: '/best/zendesk-alternatives', label: { en: 'The best Zendesk alternatives and competitors', ro: 'Cele mai bune alternative la Zendesk', ru: 'Лучшие альтернативы Zendesk' } },
     { path: '/ai-assistants', label: { en: 'AI Assistants', ro: 'Asistenți AI', ru: 'ИИ-ассистенты' } },
     { path: '/knowledge-base', label: { en: 'AI knowledge base', ro: 'Bază de cunoștințe AI', ru: 'База знаний с ИИ' } },
     { path: '/voice-ai', label: { en: 'AI Telephony on your own phone system', ro: 'Telefonie AI pe propria centrală', ru: 'ИИ-телефония на вашей АТС' } },
+    { path: '/best/ai-customer-support-agents-for-saas', label: { en: 'Best AI customer support agents for SaaS', ro: 'Cei mai buni agenți AI de suport pentru SaaS', ru: 'Лучшие ИИ-агенты поддержки для SaaS' } },
   ],
   summary: {
     en: 'Fineguide, Freshdesk, Intercom, Salesforce, Tidio and Zendesk: what each AI agent does, on which channels, whether it answers calls and in how many languages.',
@@ -101,7 +104,7 @@ const guide: BestGuide = {
       glanceHeading: 'Which software suits whom',
       faq: [
         { q: 'What is the best AI customer service software in 2026?', a: 'It depends on the team. For large support operations, Intercom, Zendesk or Salesforce; for a ticket-centred help desk, Freshdesk; for a small online store, Tidio; for one AI assistant on chat, messaging apps, email and phone calls with a CRM on the same record, Fineguide.' },
-        { q: 'Which AI customer service tools work on chat, email and phone?', a: 'Fineguide’s assistants answer chat, messaging apps and email and take live calls over your own phone system (SIP). Intercom’s Fin covers chat, email and phone through Fin Voice; Zendesk’s AI agents cover messaging, email and voice (voice needs Zendesk voice); Salesforce’s Agentforce works on the web, the phone and in apps.' },
+        { q: 'Which AI customer service tools work on chat, email and phone?', a: 'Fineguide’s assistants answer chat and messaging apps and take live calls over your own phone system (SIP), with email in the same shared inbox. Intercom’s Fin covers chat, email and phone through Fin Voice; Zendesk’s AI agents cover messaging, email and voice (voice needs Zendesk voice); Salesforce’s Agentforce works on the web, the phone and in apps.' },
         { q: 'Which tools resolve questions automatically and escalate the rest to people?', a: 'All six in this guide hand conversations to people. In Fineguide the assistant hands over when the customer asks or one of your rules says so, and the person sees the whole history on the customer’s record.' },
         { q: 'Can the AI answer from my own documentation?', a: 'Yes. Fineguide’s assistants answer from the URLs, documents and PDFs you give them and can be limited to only what they have learned. Intercom’s Fin answers from help articles, documents and connected sources; Tidio’s Lyro from your support content.' },
         { q: 'What is the best AI customer support agent for a small business?', a: 'Small teams usually want something they can set up themselves and grow into. Tidio suits small online stores centred on live chat; Fineguide suits small teams that also take phone calls or sell, and it has a Free plan with 200 credits and no card needed.' },
@@ -130,20 +133,20 @@ const guide: BestGuide = {
           { term: 'Cine este inclus', desc: 'Platformele pe care cumpărătorii le pun alături când caută un agent AI care rezolvă întrebările și trimite restul la oameni: suite de suport, o platformă construită în jurul CRM-ului și instrumente de chat live cu AI.' },
           { term: 'Ce am comparat', desc: 'Patru lucruri, de pe paginile oficiale ale fiecărui furnizor: ce face agentul AI, ce canale acoperă, dacă preia apeluri telefonice și ce limbi declară. Nimic de pe site-uri de recenzii, forumuri sau comunicate de presă.' },
           { term: 'Ce am lăsat deoparte', desc: 'Prețurile, prețurile planurilor și perioadele de probă, care se schimbă des. Numele planurilor apar doar acolo unde furnizorul leagă o funcție de un plan.' },
-          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor își schimbă produsul, scrie la contact@fineguide.ai și corectăm pagina.' },
+          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor își schimbă produsul, scrieți-ne la contact@fineguide.ai și corectăm pagina.' },
         ],
       },
       listHeading: 'Soluțiile, pe rând',
       glanceHeading: 'Cui i se potrivește fiecare soluție',
       faq: [
         { q: 'Care este cel mai bun software de customer service cu AI în 2026?', a: 'Depinde de echipă. Pentru operațiuni mari de suport, Intercom, Zendesk sau Salesforce; pentru un helpdesk axat pe tichete, Freshdesk; pentru un magazin online mic, Tidio; pentru un singur asistent AI pe chat, mesagerie, email și telefon, cu un CRM pe aceeași fișă, Fineguide.' },
-        { q: 'Ce soluții de customer service cu AI lucrează pe chat, email și telefon?', a: 'Asistenții Fineguide răspund pe chat, în aplicațiile de mesagerie și pe email și preiau apeluri în direct prin propria ta centrală (SIP). Fin de la Intercom acoperă chatul, emailul și telefonul prin Fin Voice; agenții AI Zendesk acoperă mesageria, emailul și vocea (vocea cere Zendesk voice); Agentforce de la Salesforce lucrează pe web, la telefon și în aplicații.' },
-        { q: 'Ce soluții rezolvă singure întrebările și trimit restul la oameni?', a: 'Toate cele șase din acest ghid predau conversațiile unor oameni. În Fineguide asistentul predă când clientul cere sau când o regulă de-a ta o spune, iar omul vede tot istoricul pe fișa clientului.' },
-        { q: 'Poate AI-ul să răspundă din documentația mea?', a: 'Da. Asistenții Fineguide răspund din URL-urile, documentele și PDF-urile pe care le dai și pot fi limitați doar la ce au învățat. Fin de la Intercom răspunde din articolele de ajutor, documente și surse conectate; Lyro de la Tidio, din conținutul tău de suport.' },
+        { q: 'Ce soluții de customer service cu AI lucrează pe chat, email și telefon?', a: 'Asistenții Fineguide răspund pe chat și în aplicațiile de mesagerie și preiau apeluri în direct prin propria dumneavoastră centrală (SIP), cu emailul în același inbox comun. Fin de la Intercom acoperă chatul, emailul și telefonul prin Fin Voice; agenții AI Zendesk acoperă mesageria, emailul și vocea (vocea cere Zendesk voice); Agentforce de la Salesforce lucrează pe web, la telefon și în aplicații.' },
+        { q: 'Ce soluții rezolvă singure întrebările și trimit restul la oameni?', a: 'Toate cele șase din acest ghid predau conversațiile unor oameni. În Fineguide asistentul predă când clientul cere sau când o spune una dintre regulile dumneavoastră, iar omul vede tot istoricul pe fișa clientului.' },
+        { q: 'Poate AI-ul să răspundă din documentația mea?', a: 'Da. Asistenții Fineguide răspund din URL-urile, documentele și PDF-urile pe care le dați și pot fi limitați doar la ce au învățat. Fin de la Intercom răspunde din articolele de ajutor, documente și surse conectate; Lyro de la Tidio, din conținutul dumneavoastră de suport.' },
         { q: 'Care este cel mai bun agent AI de suport pentru o firmă mică?', a: 'Echipele mici vor de obicei ceva ce pot configura singure și care crește odată cu ele. Tidio se potrivește magazinelor online mici axate pe chat live; Fineguide, echipelor mici care preiau și apeluri sau vând, și are un plan Free cu 200 de credite, fără card.' },
         { q: 'Funcționează Fineguide cu Zendesk sau Help Scout?', a: 'Da. Zendesk și Help Scout sunt printre integrările Fineguide, așa că o echipă își poate păstra helpdesk-ul și îi lasă pe asistenții Fineguide să răspundă primii.' },
       ],
-      closing: { heading: 'AI care răspunde primul, oameni care preiau', body: 'Începe cu Fineguide pe planul Free, fără card, sau programează o prezentare de 30 de minute pe conversațiile tale de suport.' },
+      closing: { heading: 'AI care răspunde primul, oameni care preiau', body: 'Începeți cu Fineguide pe planul Free, fără card, sau programați o prezentare de 30 de minute pe conversațiile dumneavoastră de suport.' },
     },
     ru: {
       meta: {
@@ -173,7 +176,7 @@ const guide: BestGuide = {
       glanceHeading: 'Кому подходит каждая программа',
       faq: [
         { q: 'Какая программа поддержки клиентов с ИИ лучше в 2026 году?', a: 'Зависит от команды. Для крупной поддержки — Intercom, Zendesk или Salesforce; для хелпдеска вокруг тикетов — Freshdesk; для небольшого интернет-магазина — Tidio; для одного ИИ-ассистента в чатах, мессенджерах, почте и звонках с CRM в той же карточке — Fineguide.' },
-        { q: 'Какие ИИ-сервисы поддержки работают в чате, почте и по телефону?', a: 'Ассистенты Fineguide отвечают в чатах, мессенджерах и почте и принимают живые звонки через вашу телефонию (SIP). Fin от Intercom работает в чате, почте и по телефону через Fin Voice; ИИ-агенты Zendesk — в мессенджерах, почте и голосе (для голоса нужен Zendesk voice); Agentforce от Salesforce — на сайте, по телефону и в приложениях.' },
+        { q: 'Какие ИИ-сервисы поддержки работают в чате, почте и по телефону?', a: 'Ассистенты Fineguide отвечают в чатах и мессенджерах и принимают живые звонки через вашу телефонию (SIP), а почта собирается в том же общем ящике. Fin от Intercom работает в чате, почте и по телефону через Fin Voice; ИИ-агенты Zendesk — в мессенджерах, почте и голосе (для голоса нужен Zendesk voice); Agentforce от Salesforce — на сайте, по телефону и в приложениях.' },
         { q: 'Какие сервисы сами решают вопросы, а остальные передают людям?', a: 'Все шесть из обзора передают диалоги людям. В Fineguide ассистент передаёт разговор, когда клиент просит или срабатывает ваше правило, и сотрудник видит всю историю в карточке клиента.' },
         { q: 'Может ли ИИ отвечать по моей документации?', a: 'Да. Ассистенты Fineguide отвечают по ссылкам, документам и PDF, которые вы им даёте, и их можно ограничить только изученным. Fin от Intercom отвечает по статьям справки, документам и подключённым источникам; Lyro от Tidio — по вашим материалам поддержки.' },
         { q: 'Какой ИИ-агент поддержки лучше для малого бизнеса?', a: 'Небольшим командам обычно нужно то, что можно настроить самим и на чём можно расти. Tidio подходит небольшим интернет-магазинам вокруг онлайн-чата; Fineguide — небольшим командам, которые ещё принимают звонки или продают; у него есть бесплатный тариф: 200 кредитов, без карты.' },

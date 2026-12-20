@@ -1,0 +1,153 @@
+{
+  "set": "industries",
+  "slug": "agricultural-suppliers/whatsapp-assistant",
+  "lang": "en",
+  "title": "WhatsApp Assistant for Agricultural Suppliers: Seed, Feed",
+  "description": "A WhatsApp assistant for farm supply stores: stock and yard hours in season, bulk delivery requests, label-only crop protection answers, agronomy to staff.",
+  "h1": "WhatsApp assistant for agricultural suppliers",
+  "target_phrase": "whatsapp assistant for agricultural suppliers",
+  "answer": "A WhatsApp assistant for a farm supply business answers growers and livestock farmers on the number they already message: stock of seed, feed, fertiliser and parts, yard hours in planting season and bulk delivery requests. Crop protection rate questions are answered only from the product label you load; a sick crop or animal, a tank mix or a restricted product goes to an agronomist or the counter.",
+  "takeaways": [
+    "Load product labels and safety data sheets as Documents and tell the assistant to answer use questions from the label only.",
+    "Bulk fertiliser and feed deliveries arrive as structured requests: product, tonnes, farm, field access, date.",
+    "Crop problems, tank mixes and restricted-use products hand over to a person with the facts written down.",
+    "Your WhatsApp Business app keeps working, so reps still answer from the yard or the field.",
+    "In peak season, an outside-hours message tells farmers when the yard opens and that orders are still taken."
+  ],
+  "sections": [
+    {
+      "h2": "What do farmers send a farm supply store on WhatsApp?",
+      "md": "A grower in the middle of planting does not phone and wait on hold; they send a message from the tractor cab. The questions an agricultural supplier sees on WhatsApp in a season look like this:\n\n- \"Have you got 40 units of [hybrid] seed corn, and can I pick up at 6 tomorrow?\"\n- \"Can you spread 12 tonnes of [fertiliser] on the north field Thursday?\"\n- \"What's the rate for [herbicide] on spring barley?\"\n- \"Can I mix [fungicide] with [insecticide] in one pass?\"\n- \"My wheat has yellow patches. What is it?\" (often with a photo)\n- \"Is the yard open Saturday during drilling?\"\n- \"Do you have a fuel filter for a [tractor model]?\"\n- \"Is calf milk replacer back in stock?\"\n- \"How many days before harvest can I spray [product]?\"\n- \"Can I put the seed on my account and pay after harvest?\"\n- \"I need [restricted product]. Can I order it here?\"\n- \"The twine you sent is the wrong length for my baler.\"\n\nRoughly half are stock, delivery and opening-hours questions an assistant answers well. The rest touch crops, animals, chemistry and account terms, where the right reply comes from an agronomist, the store manager or the label itself."
+    },
+    {
+      "h2": "How should the assistant handle crop protection questions?",
+      "md": "Pesticide questions carry the most risk on the whole channel. In the US, the EPA's introduction to pesticide labels says that it is a violation of federal law to use a product in a manner inconsistent with its labeling: \"the label is the law\". Labels set out who may use a product and where, how, how much and how often it may be applied (EPA, read 10 December 2026). Other countries have their own rules on product authorisations and labels, so check the rules where you sell.\n\nThat gives the assistant a clear boundary. Under **Learning Context → Documents**, upload the current label and safety data sheet for every crop protection and fertiliser product you stock, as PDF. On **Assistant Persona → Custom instructions**, write: \"Answer questions about application rates, crops, intervals before harvest and protective equipment only by quoting the product label in your documents, and name the label. If the label does not answer it, or the question is about mixing products, a crop or animal problem, or a use not on the label, hand the chat to an agronomist.\" On **Features**, set **What it answers** to **Only what it has learned**, so the assistant never fills a gap from general knowledge.\n\nWhen a label changes, replace the PDF. The assistant answers from what is loaded, so an old label in Documents is the one thing to avoid."
+    },
+    {
+      "h2": "Which chats go to an agronomist or the counter?",
+      "md": "Turn on **Human Handoff → Hand chats to your team** and write **Your own reasons** in plain words:\n\n> Hand over when the farmer describes a sick crop, pests, weeds they cannot name or a sick animal; asks about mixing two or more products; asks about a crop or use that is not on the label; asks to buy a restricted-use product; asks for extended payment terms or a price for more than [10] tonnes; reports a wrong or damaged delivery; or is upset.\n\nSet the **Message when handing over to a person**, sent on WhatsApp: \"I've passed this to [an agronomist / the store], who will reply here. If you can, send the field name and crop stage.\" In **Messages**, use **Departments** and **Routing** so agronomy chats reach the agronomists and delivery problems reach the yard. A chat waits in **Messages → Conversations** until someone joins, and goes back to the assistant after 20 minutes of silence by default.\n\nConnect the number under **Advanced → Connect Apps → WhatsApp**. On a WhatsApp Business **app** number the app keeps working on your phone, and when you connect, chats from the last six months and your contacts can be brought in, so last season's conversations with regular customers come with them."
+    },
+    {
+      "h2": "Which questions and answers should you load first?",
+      "md": "Add these under **Learning Context → Questions and answers** (Add a question → Question, Answer). Replace each [bracket]. The [agricultural supplier assistant starter](/templates/assistant-starter/agricultural-supplier/) has a fuller set for the website and phone.\n\n1. **Q:** When is the yard open during planting? **A:** From [date] to [date] we open [06:00 to 20:00, Monday to Saturday]. Orders sent here after hours are picked first thing.\n2. **Q:** How much notice do you need for bulk fertiliser delivery? **A:** [48 hours] for spreading, [24 hours] for bulk bags. Send product, tonnes, farm and field, and the dates that work.\n3. **Q:** Do you spread as well as deliver? **A:** [Yes, with our own spreaders. Tell us the field and the rate on your nutrient plan.]\n4. **Q:** Can you deliver feed to the farm? **A:** [Bulk feed in loads of [x] tonnes on [days]. Bagged feed comes with your next delivery or from the counter.]\n5. **Q:** Can I return unopened seed? **A:** [Unopened, undamaged seed bought this season can be returned by [date] with the receipt.]\n6. **Q:** How do I open an account? **A:** Ask here and we'll send the form. The store manager approves accounts and terms.\n7. **Q:** Do you have parts for [brand] machinery? **A:** We stock filters, belts, tines and blades for [brands]. Send the model and part number and I'll check.\n8. **Q:** Where do I find the safety data sheet? **A:** Tell me the product and I'll send its safety data sheet from our documents.\n9. **Q:** Can I collect a product today if I order now? **A:** Products in stock can be collected [two hours] after you order here during opening hours."
+    },
+    {
+      "h2": "How do stock checks and delivery requests work?",
+      "md": "**Stock**: if your store system has an API, add an assistant action under **Actions**, for example `check_stock` with a product name or code (Text) and quantity (Number), added **From a cURL command** your developer provides or through **Connect n8n**. Keys stay as secrets (`{{secrets.name}}`), and **Test** runs a real request before the assistant may use it.\n\n**Delivery requests**: add **Session Variables** filled when the chat ends: `request_type` (One of a list: Bulk delivery, Collection, Parts, Account, Agronomy, Other), `product` (Text), `quantity_tonnes` (Number), `farm_and_field` (Text) and `delivery_window` (Text). Then in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: your farm assistant; On these channels: WhatsApp)\n- → **If / else**: request_type is Bulk delivery\n- → yes: **Create task** \"Bulk delivery request\" on your Deliveries board, Due tomorrow, with product, tonnes, field and window in the notes, Link to contact\n- → **Notify** the yard manager\n- → **Send WhatsApp template**: your approved \"request received\" template To the farmer's number\n\nIn planting and harvest weeks, set **Features → Chat hours** to your yard hours with **Only during set hours**, and write a **Message outside working hours**, sent once on WhatsApp to anyone who writes while you are closed: \"The yard is closed until 06:00. Leave your order here and we'll confirm when we open.\""
+    },
+    {
+      "h2": "How should delivery scheduling calls be scored?",
+      "md": "Most bulk requests still end with a phone call from the yard to agree the day, the access and the load. Score those calls in **Voice QA**: create a department \"Yard and deliveries\" with **Weighted Scoring**, and put the rules in the table under **Scoring → Rules** in a category with What it covers \"a call to agree a bulk delivery or spreading job\", type **Outgoing**, **Only on calls it applies to**. Add **Call data** `access_issue` (Yes or no) and `product_changed` (Yes or no), so a workflow can tell the driver before loading."
+    },
+    {
+      "h2": "Which numbers show the assistant is working in season?",
+      "md": "- **Chats answered without a person**: WhatsApp conversations that never reached anyone in **Messages → Conversations**.\n- **What farmers ask**: intents on the assistant's **Analytics** page; a jump in agronomy intents after rain is normal.\n- **Delivery requests taken**: tasks on the Deliveries board in **CRM → Tasks**, and how many were done within the farmer's window.\n- **Handover waiting time**: how long agronomy chats wait in Messages before someone joins.\n- **Delivery call quality**: the Yard and deliveries department's average score in **Voice QA → Reports**.\n- **Number health**: the quality rating and daily limit on the WhatsApp card, before you send delivery confirmations at volume."
+    },
+    {
+      "h2": "What does a spring morning look like? An example",
+      "md": "An illustration, not data from a real business. A supplier serving 400 arable and mixed farms, a Tuesday in April:\n\n- **05:00–07:00**: 36 messages. Fourteen are bulk fertiliser and seed requests; the workflow puts each on the Deliveries board. Nine ask about yard hours and collections.\n- **07:20**: a grower asks the interval before harvest for a fungicide on wheat. The assistant quotes the line from the loaded label and names the label.\n- **07:45**: another asks whether two products can go in one tank. The handoff reason sends it to the agronomist, who replies at 08:30 after checking both labels.\n- **09:00**: the yard calls six farms to agree spreading days; Voice QA flags one call where a gate code was not asked for.\n- **11:00**: a farmer asks to buy a restricted-use insecticide; the chat goes to the counter, who checks his applicator certificate before taking the order."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for bulk delivery and spreading calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms product and quantity",
+        "Agent repeats the product, the grade and the tonnes or bags requested",
+        "20"
+      ],
+      [
+        "Agrees the day and time window",
+        "Agent offers a day and a time window and the farmer confirms one",
+        "20"
+      ],
+      [
+        "Asks about access",
+        "Agent asks about gates, codes, weight limits, soft ground or where to tip",
+        "20"
+      ],
+      [
+        "Confirms the field or store",
+        "Agent confirms the field name, the store or the bin the load goes to",
+        "15"
+      ],
+      [
+        "Mentions weather or ground conditions",
+        "Agent agrees what happens if rain or wet ground stops the delivery",
+        "10"
+      ],
+      [
+        "Gives a contact for the day",
+        "Agent gives the driver's or yard's number for the delivery day",
+        "10"
+      ],
+      [
+        "Closes with a recap",
+        "Agent repeats day, product and access before ending",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the assistant tell a farmer how much product to apply?",
+      "a": "Only by quoting the label you have loaded as a document, and naming it. Questions the label does not answer, tank mixes and uses not on the label go to an agronomist through the handoff reasons."
+    },
+    {
+      "q": "Our counter staff already answer WhatsApp on the store phone. Does that stop?",
+      "a": "No. On a WhatsApp Business app number the app keeps working on the phone, so staff can still reply, and handed-over chats also wait in Messages for the team."
+    },
+    {
+      "q": "Can it handle orders in another language?",
+      "a": "Yes. The assistant replies in the language the farmer writes in, so seasonal workers or farmers who prefer another language get answers in theirs."
+    },
+    {
+      "q": "Can we message farmers first when a product is back in stock?",
+      "a": "Yes, with an approved WhatsApp template sent by the Send WhatsApp template step in a workflow, for example when a stock-back task is closed."
+    },
+    {
+      "q": "What happens to a photo of a damaged crop?",
+      "a": "Write crop problems into the handoff reasons, so the chat goes to an agronomist who sees the whole conversation in Messages and replies on WhatsApp."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/industries/agricultural-suppliers/crm/",
+    "/templates/assistant-starter/agricultural-supplier/",
+    "/industries/b2b-distributors/whatsapp-assistant/",
+    "/blog/whatsapp-business-app-coexistence-ai/",
+    "/blog/train-a-chatbot-on-your-documents/",
+    "/blog/human-handoff-ai-to-live-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.epa.gov/pesticide-labels/introduction-pesticide-labels",
+      "title": "Introduction to Pesticide Labels - US EPA",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-connect-apps.png",
+    "media/screens/learning-context-documents.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp (app keeps working on your phone), whatsapp.sync.* (chats from the last six months, contacts), whatsapp.chips.* (quality, daily limit)",
+    "FE locales/en/agents-context.json: Documents (PDF), Questions and answers, Add a question",
+    "FE locales/en/agents.json persona.*: Custom instructions; agents-features.json scope: What it answers, Only what it has learned",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person (WhatsApp), chat waits in Messages, back to assistant after 20 minutes",
+    "FE locales/en/messages-settings.json tabs.*: Departments, Routing",
+    "FE modules/agents/actions/ActionsPage.tsx: From a cURL command, Connect n8n, secrets {{secrets.name}}, Test (Actions confirmed for chat channels)",
+    "FE locales/en/agents-variables.json: Text, Number, One of a list; filled once a conversation ends",
+    "FE locales/en/workflows-elements.json: On collected info updated (Which assistant, On these channels), If / else, Create task, Notify, Send WhatsApp template (From, Template, To)",
+    "FE locales/en/agents-features.json hours.*: Only during set hours, Message outside working hours (WhatsApp, Messenger, Instagram, Telegram)",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*",
+    "FEAT; screen assistant-analytics.png: intents; replies in the visitor's language"
+  ],
+  "updated": "2026-12-10"
+}

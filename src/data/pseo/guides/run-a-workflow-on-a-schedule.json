@@ -1,0 +1,112 @@
+{
+  "set": "guides",
+  "slug": "run-a-workflow-on-a-schedule",
+  "lang": "en",
+  "title": "How to run an automation on a schedule",
+  "description": "Run a FineGuide workflow at set times: every weekday at 8:00 find the records that need action, loop over them, create tasks and tell someone how many.",
+  "h1": "How to run a workflow on a schedule in FineGuide",
+  "target_phrase": "scheduled workflow automation",
+  "answer": "Create a workflow with the trigger \"On a schedule\" and set its Times and Days (the clock is the workflow's own, set in its settings). Add \"Find records\" with the filter that defines the work, loop with \"For each\" to create a task per record, and after the loop Notify someone how many were found.",
+  "takeaways": [
+    "\"On a schedule\" runs at the times and on the days you choose, on the workflow's own clock.",
+    "\"Find records\" picks contacts, deals, companies or tasks by rules and tags; dates can be compared with relative windows.",
+    "\"For each\" repeats steps per record, with a limit that stops the run if the list is unexpectedly long.",
+    "The lane after the loop runs even when nothing was found: the place to report the count."
+  ],
+  "sections": [
+    {
+      "h2": "Why run automations on a schedule?",
+      "md": "Most automations react to something happening: a chat ends, a call is scored, a deal is won. But some work is about things that have not happened: contracts coming up for renewal, quotes nobody answered, tasks that are overdue, customers who have not ordered in a while. Nobody notices those until it is too late, because there is no event to react to.\n\nA scheduled workflow looks for them. At a set time it finds the records that match your rules and acts on each one: a task for the owner, a tag, a message, a note. The renewal you would have noticed a week late is on someone's list a month early."
+    },
+    {
+      "h2": "How do you set up the schedule?",
+      "md": "In **Workflows → New workflow**, pick the trigger **\"On a schedule\"**: \"At the times you choose, on the days you choose.\"\n\n- **Times**: one or more times of day. The help says they run \"On the workflow's own clock, which you set in its settings\", so check the time zone there.\n- **Days**: Monday to Sunday; \"Leave empty for every day.\"\n\nPick times when someone will act on the result. A task created at 7:50 on a weekday is seen at 8:00; one created at 23:00 on Saturday waits."
+    },
+    {
+      "h2": "How do you find the records and act on each?",
+      "md": "**Find records**: \"Find every record matching a filter, then loop over them\". Choose what to **Find**: **Contacts**, **Deals**, **Companies** or **Tasks**. Under **Where**, add rules: \"keep only the records where every rule holds\", on the fields that kind of record has \"and what it can be filtered on beyond them, such as whether it has an open task\". Use **\"With any of these tags\"** to narrow by tags.\n\nThe comparison depends on the field's type: \"contains for text, at least for a number, before for a date, is one of for a choice\". \"A date can be compared with a day you type, a date the run reads, or a relative window: in the last 7 days.\" That makes rules like \"renewal date before *in 30 days*\" possible.\n\n**For each**: \"Repeat the steps inside once for every item in a list\". Inside the loop, each record is \"the current item\". Set **\"Take at most this many records\"**: \"A list longer than this stops the run before the loop starts, so a search that matches far more than expected acts on none of them.\" This guard protects you from a filter mistake creating 3,000 tasks.\n\nInside the loop add the action: **Create task** (with **Link to deal** and the deal's owner as assignee via \"Or a person from the run\"), **Add a comment**, **Add or remove tags**, **Send email**, **Send WhatsApp template**, **HTTP request**.\n\n**After the loop**: the help notes that a For each \"has a lane for what happens once the list is finished, which runs even when the list was empty. That is where 'tell somebody how many' belongs.\" Add **Notify** there with the count."
+    },
+    {
+      "h2": "A worked example: monthly check-ins with key accounts",
+      "md": "*An illustration, not a customer.* A packaging supplier wants every key account to hear from its account manager at least once a month, not only when there is a problem. Key accounts are companies tagged `key-account`.\n\nThe workflow runs **\"On a schedule\"** at 8:00 on Mondays. **Find records**: Companies \"With any of these tags\" `key-account`, and the rule that they have no open task (one of the things Find records can filter on beyond fields), so accounts already being worked are skipped. **For each** company (at most 80): **Create task** \"Monthly check-in call with [company]\" assigned to the company's owner via \"Or a person from the run\", due Friday; then **Add a comment** on the company: \"Check-in task created [date]\". **After the loop**, **Notify** the sales director: \"[count] check-ins planned this week\".\n\nBecause the first Monday would create a task for every key account at once, the owner first runs it in **Tests**: the run lists the companies and the tasks it would have created, and nothing is written. Satisfied with 34, she publishes and turns it on."
+    },
+    {
+      "h2": "Mistakes to avoid with scheduled workflows",
+      "md": "- **No \"already done\" marker.** Without a tag or a field change, tomorrow's run acts on the same records again.\n- **No limit on the loop.** Set \"Take at most this many records\" to a sane number.\n- **The wrong clock.** Check the workflow's time zone before trusting 8:00.\n- **Reporting inside the loop.** One notification per record floods people; report the count after the loop.\n- **Duplicating a template.** For idle deals, the ready template \"Stale deals, weekday mornings\" already does the job."
+    },
+    {
+      "h2": "How do you know it runs as planned?",
+      "md": "Each scheduled run appears in **Runs** with every step's result. For the first week, read them every morning: did the count match what you expected, did each task land with the right person? Then check weekly. In the Workflows list, the workflow's status shows **Active**; if you need to stop it for a holiday, pause it rather than deleting it."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create a workflow with \"On a schedule\"",
+      "text": "In Workflows → New workflow choose \"On a schedule\", add Times and Days, and check the workflow's clock in its settings.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Find the records that need action",
+      "text": "Add Find records: choose Deals (or Contacts, Companies, Tasks), add Where rules and tags."
+    },
+    {
+      "name": "Loop over them with a limit",
+      "text": "Add For each and set \"Take at most this many records\".",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Act on each record",
+      "text": "Inside the loop add Create task, Add a comment, Add or remove tags or another action; mark handled records so the next run skips them.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Report after the loop",
+      "text": "In the lane after the loop add Notify with the count."
+    },
+    {
+      "name": "Test, publish and turn on",
+      "text": "Run it in Tests (nothing written), publish, turn it on, and read Runs each morning for the first week."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can a FineGuide workflow run every morning?",
+      "a": "Yes. Use the trigger \"On a schedule\" with the times and days you choose, on the workflow's own clock."
+    },
+    {
+      "q": "Can a scheduled workflow find records by date?",
+      "a": "Yes. Rules in Find records compare a date with a day you type, a date the run reads, or a relative window such as in the last 7 days."
+    },
+    {
+      "q": "How do I stop it acting on the same record twice?",
+      "a": "Mark each handled record, for example with a tag, and exclude that tag in Find records."
+    },
+    {
+      "q": "What if the filter matches far too many records?",
+      "a": "Set \"Take at most this many records\" on For each; a longer list stops the run before the loop starts."
+    },
+    {
+      "q": "Is there a ready-made scheduled workflow?",
+      "a": "Yes. \"Stale deals, weekday mornings\" in Workflows → Templates handles idle deals."
+    }
+  ],
+  "related": [
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/automations/",
+    "/blog/workflow-automation-templates-sales-support/",
+    "/crm/",
+    "/business-automation/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/workflow-step-settings.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/workflows-elements.json triggers.schedule.* (description, Times, help: workflow's own clock in its settings, Days, leave empty for every day), findMany.* (entities, Where rules help incl. open task, With any of these tags), forEach.* (description, current item, Take at most this many records + help), createTask.* (Link to deal, Or a person from the run), addComment.*, addTags.*, notify.*, sendWhatsapp, http",
+    "FE locales/en/workflows-help.json sections.lanes.body.comparison (contains / at least / before / is one of), sections.lanes.body.dates (relative window), sections.values.body.dates (in 3 days), sections.building.body.afterLoop (lane after the loop runs even when empty; tell somebody how many)",
+    "BRIEF 4.5 template 9 \"Stale deals, weekday mornings\"; BRIEF 4.4 Tests, Runs; FE workflows-list.json status Active / Paused"
+  ],
+  "updated": "2026-12-10"
+}

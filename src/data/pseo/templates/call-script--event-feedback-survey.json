@@ -1,0 +1,121 @@
+{
+  "set": "templates",
+  "slug": "call-script/event-feedback-survey",
+  "title": "Event Feedback Survey Call Script for Concerts and Festivals",
+  "description": "An AI call script for post-event feedback: consent, a 1-10 rating, entry and queues, information before the day, best part, return intention, one change.",
+  "h1": "Event feedback survey call script",
+  "target_phrase": "event feedback survey call script",
+  "answer": "This script runs a six-question AI phone survey two to five days after a concert, festival, show or conference. The assistant names the organiser and event, says nothing is sold, asks consent, then asks for a 1 to 10 rating, how easy entry was, whether pre-event information was enough, the best part, whether they would come again and one change. Answers land per question in the campaign report.",
+  "takeaways": [
+    "A Survey campaign with consent first and six questions with fixed answer types.",
+    "Low ratings, slow entry and missing information each trigger a follow-up in the attendee's words.",
+    "The prompt keeps the call free of ticket offers so feedback stays feedback.",
+    "One retry only: attendees are called once more at most, never after a refusal.",
+    "The event name comes from a contact field, so one script serves every event in a season."
+  ],
+  "sections": [
+    {
+      "h2": "The event feedback survey script",
+      "md": "Copy each block into the matching step of the campaign wizard in **Telephony → Call Campaigns → New campaign**. Replace the [brackets].\n\n```text\nCAMPAIGN DETAILS\nName:           Feedback - [event name] - [date]\nCampaign type:  Survey (answers are extracted per call into a report)\nDescription:    Ticket holders who attended [event name]. Called 2-5 days after the\n                event. Overall rating, arrival and entry, information before the day,\n                best part, return intention, one change.\n\nAI AGENT\nAssistant:      [an assistant with voice calls on, named for your venue or festival]\nFirst message:  Hi {{firstName}}, this is the automated assistant from [Organiser],\n                calling about {{event_name}}. We're asking people who came how it went.\n                It takes about two minutes, and this call is not selling anything.\nPrompt:\n  You collect feedback for [Organiser] about {{event_name}}. Be relaxed and quick.\n  - Never offer tickets, discounts, merchandise or the next event, even if asked.\n    If they ask about future events, say they are announced at [website] and continue.\n  - If they describe an injury, a safety problem, a theft or lost property, say a\n    colleague will contact them about it, then ask whether they want to continue.\n  - Accept every answer as given. Do not explain, apologise at length or defend.\n  - If they did not attend, thank them and end the call.\n  - If they ask to stop or not to be called again, thank them and end the call.\n\nSURVEY QUESTIONS\nConsent (required first; a refusal ends the call):\n  \"Before I start: do you have two minutes to tell us how {{event_name}} went for you?\"\n\nQ1  Overall, how would you rate the event, from 1, very poor, to 10, excellent?\n    They answer with: A number on a scale (1 to 10)\n    Follow-up when they answer 1 to 6:\n                 \"What was the main thing that let it down?\"\n    Required:    on\nQ2  How easy was it to get in, from the queue to your seat or the main area,\n    from 1, very hard, to 5, very easy?\n    They answer with: A number on a scale (1 to 5)\n    Follow-up when they answer 1 to 2:\n                 \"What held you up?\"\n    Required:    on\nQ3  Before the day, did you get all the information you needed, such as times,\n    travel and what you could bring?\n    They answer with: They say yes or no\n    Follow-up when they answer No:\n                 \"What were you missing?\"\n    Required:    on\nQ4  Which part did you enjoy most?\n    They answer with: One of the options you write\n    Options:     The performers or speakers / The venue / Food and drink /\n                 The atmosphere / Meeting people / Something else\n    Required:    off\nQ5  Would you come to a [similar event / next year's event]?\n    They answer with: They say yes or no\n    Follow-up when they answer No:\n                 \"What would make you come back?\"\n    Required:    off\nQ6  If you could change one thing for next time, what would it be?\n    They answer with: Whatever they say\n    Required:    off\n\nContact-field placeholders: {{firstName}}, {{event_name}} (a contact custom field)\n\nRETRY LOGIC\nMax retry attempts:  1\nRetry on:            No answer  - after 240 min\n                     Busy       - after 30 min\n                     Failed     - after 120 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nChannel:                 [your Twilio or SIP channel]\nMaximum parallel calls:  [5]\n\nSCHEDULE\nStart:          [2 days after the event]\nLast day:       [5 days after the event]\nCalling hours:  Mon-Fri 11:00-13:00 and 17:30-20:00, Sat 11:00-14:00\nTime zone:      [the event's time zone; every contact is called on this clock]\n```"
+    },
+    {
+      "h2": "When is a phone call better than a post-event email?",
+      "md": "Emailed feedback forms after an event usually reach the inbox the morning after, compete with the photos and ticket receipts, and are answered by the people who loved it or hated it. A two-minute call reaches people who would never click, and spoken answers about the queue or the sound are more specific than a star rating.\n\nUse it when the answers will change something you control:\n\n- **A new venue or a new layout**: entry points, bar positions, seating, a second stage.\n- **The first edition of a festival or conference**, before you sign contracts for the second.\n- **After a change of supplier**: security, ticketing, catering, sound.\n- **A season of shows**, calling a small sample after each one so trends are comparable.\n\nCall people who bought tickets in their own name and attended. Leave out complimentary guests, staff, artists and anyone with an open complaint or refund, who should hear from a person. Build the list under **Telephony → Segments**, or import the ticket buyer export as a CSV or XLSX file in the **Segments** step, with an event_name column mapped to a contact custom field."
+    },
+    {
+      "h2": "What does each question tell you?",
+      "md": "- **Q1, the 1 to 10 rating**, is the headline the report averages. The follow-up on 1 to 6 means every disappointed attendee leaves a reason, and those reasons cluster fast: sound, crowding, toilets, a late start.\n- **Q2, ease of entry**, measures the first 30 minutes of the event, when most complaints begin. A 2 here with a 9 overall means the show saved the night despite the doors.\n- **Q3, information before the day**, finds gaps in your pre-event email and website: bag rules, last trains, start times. Every No comes with what was missing.\n- **Q4, the best part**, is a choice question so it can be counted across events. If \"The atmosphere\" beats \"The performers\", your marketing is selling the wrong thing.\n- **Q5, coming again**, is a yes or no, never an offer. It gives an intention figure without turning the call into a sale.\n- **Q6, one change**, is open and optional. People who have stayed this long usually have one specific idea."
+    },
+    {
+      "h2": "Which calling rules should you check first?",
+      "md": "Automated calls are regulated differently in every country, and a feedback call that drifts into selling can fall under stricter marketing rules. One example from an official source: in the United States, the FCC announced on 8 February 2024 that calls using voices created by artificial intelligence count as \"artificial\" under the Telephone Consumer Protection Act, holding them to the same standards as other robocalls, and its release notes that telemarketers must obtain prior express written consent from consumers before robocalling them (FCC news release, read 10 December 2026).\n\nThat is why this script names the organiser and the event in the first sentence, says the call sells nothing, asks consent before any question, and forbids ticket offers in the prompt. Check the rules where your attendees live, check what your ticket terms say about being contacted after the event, and call only numbers you are allowed to call."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Conference instead of a concert**: change Q4's options to Keynotes, Workshops, Networking, The venue, Food, Something else, and Q2 to registration and badge collection.\n- **Theatre or a show run**: replace Q2 with \"How was your seat for seeing and hearing the stage, from 1 to 5?\"\n- **Several events at once**: one campaign per event keeps the reports apart; duplicate the campaign with **Duplicate** on the campaign page and change the segment.\n- **Missing event names**: a contact without an event_name value is still called; the placeholder is left blank and the assistant is told it does not have that detail. Fill the column for every row of the import so the first message sounds right.\n- **Language**: in the **AI agent** step, **Call languages** can be overridden for this campaign only, for an international festival audience.\n- **Short version**: keep the consent, Q1, Q2 and Q6 for a one-minute call."
+    },
+    {
+      "h2": "How do you read the results?",
+      "md": "Open the campaign's survey report after the last calling day. It shows the **Average** for Q1 and Q2, the share of Yes for Q3 and Q5, the split of options for Q4, and the follow-ups and Q6 answers under **Comments**. Read the Q1 and Q2 follow-ups first: they are a ranked list of what to fix before the next event. The outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) shows whether your calling hours reached people; festival audiences answer more in the early evening than at lunchtime. **Export** the report for the debrief with your production team and suppliers."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create a survey campaign",
+      "text": "In Telephony → Call Campaigns → New campaign, give it a name with the event and date, choose the Survey campaign type and add the description."
+    },
+    {
+      "name": "Set up the AI agent",
+      "text": "Pick an assistant with voice calls on, paste the First message and the Prompt, and insert {{firstName}} and {{event_name}} with the contact field buttons."
+    },
+    {
+      "name": "Write the consent and six questions",
+      "text": "In Survey questions, write the consent question first. Add Q1 as A number on a scale from 1 to 10 with a follow-up on 1 to 6, Q2 from 1 to 5 with a follow-up on 1 to 2, Q3 and Q5 as They say yes or no with a follow-up on No, Q4 as One of the options you write, and Q6 as Whatever they say.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    },
+    {
+      "name": "Add the attendees",
+      "text": "In Segments, pick a segment or import the ticket buyer list as CSV or XLSX with the event_name column filled.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the channel",
+      "text": "In Retry logic, set Max retry attempts to 1 with the three delays and tick all three Do not retry on reasons. In Outbound channel, choose the channel and Maximum parallel calls, then save on Review."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "On the campaign page, set the start two days after the event, the last day, the calling hours and the time zone. Place a test call to your own phone, listen to the whole survey, then Launch.",
+      "screen": "media/screens/campaign-report.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "How soon after an event should we call attendees?",
+      "a": "Two to five days later works for most events: the night is still fresh, and people have had time to get home and recover. The script's schedule starts on day two and ends on day five."
+    },
+    {
+      "q": "Can the feedback call mention our next event?",
+      "a": "Not in this script. The prompt forbids offers so the call stays a survey; the assistant only says where future events are announced if someone asks."
+    },
+    {
+      "q": "What if an attendee reports an injury or a theft?",
+      "a": "The prompt tells the assistant to say a colleague will contact them. Read the comments every day during the campaign and pass those reports to your operations team."
+    },
+    {
+      "q": "Can one script cover every show in our season?",
+      "a": "Yes. The event name comes from a contact field, so duplicate the campaign for each show and change only the segment and the dates."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/templates/call-script/customer-satisfaction-survey/",
+    "/industries/event-venues/crm/",
+    "/industries/cinemas-theatres/ai-receptionist/",
+    "/voice-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/DOC-400393A1.txt",
+      "title": "FCC news release on AI voices in robocalls under the TCPA (8 February 2024)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-survey-answers.png",
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-report.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.survey: Ask a set of questions; answers are extracted per call into a report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message, Call languages override for this campaign only, Prompt replaces the assistant's own prompt, insert contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName; custom-field codes",
+    "BRIEF-W2 A: API commit c23ff988b, telephony unknownFieldsNote: a contact missing a field is still called, placeholder left blank, assistant told it does not have that detail",
+    "FE locales/en/telephony-campaigns-wizard.json editor.*: consent required first, a refusal ends the call; A number on a scale / They say yes or no / One of the options you write / Whatever they say; Required; follow-up question (Ask it when they answer / pick)",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: segments; BRIEF 4.7 CSV/XLSX import; Telephony -> Segments",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*, step6.*: Max retry attempts, Retry on with delays, Do not retry on (declined, conversation finished, asked not to be contacted again); Channel, Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json: schedule, calling hours, one time zone, test calls, Launch, Duplicate; surveyReport.*: Average, Yes share, Comments, export; BRIEF 4.7 outcome breakdown"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

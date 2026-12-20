@@ -1,0 +1,85 @@
+{
+ "set": "mcp-tools",
+ "slug": "tasks/crm-create-task",
+ "action": "crm_create_task",
+ "lang": "en",
+ "category": "CRM",
+ "title": "crm_create_task: create CRM tasks from ChatGPT or Claude",
+ "description": "crm_create_task lets an AI app create a Fineguide task with a due time, priority, assignee, contact and deal, on the default task board.",
+ "h1": "crm_create_task: turning \"remind me to...\" into a task",
+ "target_phrase": "create crm task from chatgpt",
+ "answer": "crm_create_task creates a task on the default task board with a title and, optionally, details, a due date and time in the person's local time, a priority from P0 to P3, an assignee, and the contact and deal it is about. It is listed on every connection, needs write permission in the CRM module, and turns a follow-up you mention into work on a board.",
+ "takeaways": [
+  "Only the title is required.",
+  "Due times are local, written like 2026-10-27T14:15.",
+  "Leaving out the assignee leaves the task unassigned.",
+  "Type, board, company and custom fields are set afterwards with crm_update_task."
+ ],
+ "examples": [
+  {
+   "ask": "Remind me to send Nordwind the contract on Thursday at 9",
+   "does": "The app creates \"Send Nordwind the contract\" due Thursday 09:00, assigned to you, linked to Nordwind's contact or deal."
+  },
+  {
+   "ask": "Ana should call Baltic Freight tomorrow, high priority",
+   "does": "It finds Ana's user id and the contact, and creates a P1 task for tomorrow assigned to her."
+  },
+  {
+   "ask": "Make tasks for each step of the onboarding checklist I pasted",
+   "does": "It creates one task per step, with the due dates you gave, then offers to move them to the onboarding board."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "From a sentence to a task",
+   "md": "Follow-ups are easy to promise and easy to forget. crm_create_task lets an AI app catch them where they are said: in a chat with ChatGPT after a call, in Claude while reading an email, in Cursor while working on a customer's integration. The task lands on the default board, where the team already looks."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`title` is what the task is, in a few words. `description` holds details when the person gave any. `deadline` is the due date and time in the person's local time, such as 2026-10-27T14:15, which spares the app converting time zones. `priority` is P0 critical, P1 high, P2 medium or P3 low. `assignedUserId` is who does it; leaving it out leaves the task unassigned rather than assigning it to the wrong person. `contactId` and `leadId` link the task to the contact and the deal it is about."
+  },
+  {
+   "h2": "What a careful app does around it",
+   "md": "It turns relative dates (\"Thursday\", \"tomorrow morning\") into exact local times and says which it used. It looks up ids instead of guessing: the person's own id from the profile action for \"remind me\", a colleague's from the list of assignable people, the contact and deal from their lists or the record search. And it answers with the task's number, so you can refer to it later."
+  },
+  {
+   "h2": "After creating",
+   "md": "The new task sits on the default board in its starting status. To put it on another board, give it a type with its defaults, attach it to a company or department, or fill custom fields, the app follows up with crm_update_task. The update action changes only what it is sent, so these follow-ups never undo what was set at creation."
+  },
+  {
+   "h2": "Several tasks at once",
+   "md": "The action creates one task per call. For a checklist, the app creates each task in turn and then, if they belong on another board, moves them together with crm_move_tasks."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can ChatGPT add tasks to my CRM?",
+   "a": "Yes, with Allow changes on and write permission in the CRM module. crm_create_task is listed as a tool on every connection."
+  },
+  {
+   "q": "Which board does the task go on?",
+   "a": "The default task board; crm_update_task or crm_move_tasks moves it."
+  },
+  {
+   "q": "What time zone is the due date in?",
+   "a": "The person's local time."
+  },
+  {
+   "q": "Can it assign the task to someone else?",
+   "a": "Yes, by their user id, from the list of people a record can be given to."
+  }
+ ],
+ "related": [
+  "/mcp/tools/tasks/",
+  "/mcp/tools/task-boards/",
+  "/mcp/tools/team/",
+  "/mcp/tools/comments/",
+  "/crm/",
+  "/integrations/chatgpt/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_create_task, crm_update_task",
+  "mcp-core-tools.ts"
+ ],
+ "updated": "2026-12-10"
+}

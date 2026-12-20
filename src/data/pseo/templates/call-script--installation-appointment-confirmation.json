@@ -1,0 +1,113 @@
+{
+  "set": "templates",
+  "slug": "call-script/installation-appointment-confirmation",
+  "lang": "en",
+  "title": "Installation Appointment Confirmation Call Script (AI)",
+  "description": "An AI survey call script for broadband installs: confirms someone is home, landlord permission, access, a socket and the switch, with retries and schedule.",
+  "h1": "Installation appointment confirmation call script",
+  "target_phrase": "installation appointment confirmation call script",
+  "answer": "This script lets an AI voice assistant phone each customer the day before a broadband installation. It names the provider and its number, reads back the date, window and address, and asks six questions: someone 18 or over at home, landlord permission, access notes, a power socket, the switch from the old provider, and whether to stop these calls. As a survey campaign, every answer lands in a report.",
+  "takeaways": [
+    "Survey campaign: consent first, six questions, about two minutes.",
+    "Catches the reasons installs fail: nobody home, no landlord permission, no access.",
+    "No selling and no payment questions; the provider and number are named first.",
+    "Retry logic, calling hours and one time zone ready to enter.",
+    "The report tells dispatch which installs to rebook each afternoon."
+  ],
+  "sections": [
+    {
+      "h2": "The installation confirmation call script",
+      "md": "Copy each block into the campaign wizard as the steps show. Replace the [brackets].\n\n```text\nCAMPAIGN DETAILS  (Telephony -> Call Campaigns -> New campaign)\nName:           Install confirmations - [date]\nCampaign type:  Survey (answers extracted per call into a report)\nDescription:    Customers with a broadband installation tomorrow. Confirm someone is home,\n                access and permission for the cable, and whether they are switching.\n\nAI AGENT\nAssistant:      [your provider assistant, voice calls on]\nFirst message:  Hello, this is the automated booking assistant from [Provider name],\n                calling from [provider phone number]. Am I speaking with {{firstName}}?\nPrompt:\n  You call customers of [Provider name] the day before their broadband installation:\n  {{install_date}}, between {{install_window}}, at {{install_address_short}}.\n  - Read the date, window and address in one sentence before the first question.\n  - Do not sell, upgrade or mention any other product on this call.\n  - Never ask for payment or bank details.\n  - If the person is not {{firstName}}, ask them to have {{firstName}} call\n    [provider phone number] and give no details of the booking.\n  - If they say an alarm or medical device depends on their current connection,\n    say the team will call them before the switch and note it.\n  - If they want to cancel the order, say the team will call them today.\n  - Finish by repeating [provider phone number] and that the engineer will show\n    an ID card.\n\nSURVEY QUESTIONS\nConsent question (required first; a refusal ends the call):\n  \"I'm calling to confirm tomorrow's installation. It takes about two minutes.\n   Is now a good time?\"\n\nQ1  Will someone aged 18 or over be at home for the whole window?\n    Answer type: One of the options you write\n    Options:     Yes / No, we need another day / Yes, but a different window\n    Follow-up on \"No, we need another day\":\n                 \"Which days next week would suit you? The team will call to rebook.\"\n    Required:    on\n\nQ2  Do you own the home, or rent it?\n    Answer type: One of the options you write\n    Options:     Own it / Rent, and the landlord has agreed /\n                 Rent, still waiting for the landlord / Not sure\n    Follow-up on \"Rent, still waiting for the landlord\":\n                 \"The engineer may need to drill an outside wall. Would you like us\n                  to move the date while you ask?\"\n    Required:    on\n\nQ3  Is there anything the engineer should know to reach the house: parking, a gate\n    code, a dog, a building manager to call?\n    Answer type: Whatever they say\n    Required:    off\n\nQ4  Is there a power socket near where you'd like the router?\n    Answer type: They say yes or no\n    Required:    on\n\nQ5  Are you moving your service over from another provider on the same day?\n    Answer type: They say yes or no\n    Follow-up on yes: \"Please keep your old service running until ours is working.\n                       [We arrange the switch with your old provider for you.]\"\n    Required:    on\n\nQ6  Would you like to stop receiving these automated booking calls?\n    Answer type: They say yes or no\n    Required:    on\n\nContact-field placeholders: {{firstName}}, {{install_date}}, {{install_window}},\n{{install_address_short}}\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer - after 120 min\n                     Busy      - after 30 min\n                     Failed    - after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished - no need to redial\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nMaximum parallel calls: [5]\n\nSCHEDULE\nStart: the day before the installs, [10:00]. Last day: the same day.\nCalling hours: [10:00-19:00]; weekends [11:00-17:00].\nTime zone: [your time zone] (every contact is called on this clock)\n```"
+    },
+    {
+      "h2": "Why confirm installations by phone the day before?",
+      "md": "A broadband installation fails for reasons the customer could have told you the day before: nobody is home, the landlord has not agreed to a hole in the wall, the van cannot park, or the customer cancelled their old service early and is now offline. Each failed visit costs an engineer's slot and pushes the customer's connection back by days or weeks.\n\nA confirmation call catches those problems while the slot can still be given to someone else. As a survey campaign, every answer is extracted into a report per question, so the dispatch team sees by mid-afternoon which installs are safe, which need a new date, and which need a note for the engineer. Six questions keep the call to about two minutes. The questions are the ones that decide whether a fibre installation can go ahead: an adult at home, permission to drill, access, a socket for the router and the switch from the old provider."
+    },
+    {
+      "h2": "Which calling rules shape this script?",
+      "md": "In the US, the FCC ruled in February 2024 that the Telephone Consumer Protection Act's restrictions on \"artificial or prerecorded voice\" cover current AI technologies that generate human voices, so such calls need the called party's prior express consent unless an emergency purpose or exemption applies, and every such message must identify the entity responsible for the call (FCC 24-17, read 10 December 2026). That is why the first message names the provider and its number, why the script sells nothing, and why Q6 offers to stop the calls. Customers usually give their number for installation updates when they order; record that consent in your order terms and keep it.\n\nOther countries have their own rules for automated calls; check them before you launch. The consent question at the start is required by the wizard itself: a refusal ends the call and nothing is recorded."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Flats and apartment blocks**: replace Q2 with \"Do we need to arrange access with a building manager or concierge?\" (One of the options you write: No / Yes, I'll arrange it / Yes, please contact them) and ask for the contact in a follow-up.\n- **Wireless broadband**: add \"Can the engineer reach the roof or an outside wall for the receiver?\" (They say yes or no).\n- **Business installations**: change the prompt to ask for the site contact and the comms room location, and set calling hours to business hours only.\n- **Languages**: if your customers speak several languages, set **Call languages** in the AI agent step to those languages.\n- **Fields**: keep {{install_date}}, {{install_window}} and {{install_address_short}} filled on every contact. A contact missing a field is still called; the placeholder is left blank and the assistant is told it does not have that detail, so it asks rather than guesses.\n- **Contacts**: import tomorrow's installs each morning as a CSV or XLSX file into a segment under **Telephony → Segments**, with the three fields as columns."
+    },
+    {
+      "h2": "How do you read the results each afternoon?",
+      "md": "Open the campaign report. The **Outcome breakdown** shows Completed, No answer, Busy, Rejected, Not interested, Failed and Skipped; the answers per question show how many said Yes to Q1 and how many renters are still waiting for a landlord. **Export** the report and work through it before the dispatch team plans the next morning:\n\n- Every \"No, we need another day\" on Q1: rebook, and offer the slot to a customer waiting for one.\n- Every \"Rent, still waiting for the landlord\": a call from the team today.\n- Every answer to Q3: copy into the engineer's job notes.\n- Every \"No\" on Q4: tell the engineer to bring an extension lead.\n- Every \"Yes\" on Q6: remove the contact from future confirmation segments.\n\nCalls that ended No answer after both retries are the installs most likely to fail; a person should try them once before 17:00. More on the CRM side of installs: [CRM for internet providers](/industries/internet-providers/crm/)."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. Choose Survey, enter the name and description."
+    },
+    {
+      "name": "Set up the AI agent",
+      "text": "Pick your voice-enabled assistant, paste the First message and the Prompt, and insert the contact-field placeholders from the list."
+    },
+    {
+      "name": "Write the survey questions",
+      "text": "Write the consent question first, then add Q1 to Q6 with their answer types, options, follow-ups and Required settings."
+    },
+    {
+      "name": "Add tomorrow's installs",
+      "text": "In Segments, add the segment you imported from your scheduling system as a CSV or XLSX file.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries, channel and schedule",
+      "text": "Enter the Retry logic and the Do not retry on choices, set Maximum parallel calls, then the start, calling hours and time zone."
+    },
+    {
+      "name": "Test, launch and read the report",
+      "text": "Place a test call to your own phone, launch, and export the report each afternoon for the dispatch team.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the assistant move the installation to another day on the call?",
+      "a": "It records the request and the days that suit the customer in the survey answers. Your dispatch team rebooks from the exported report the same afternoon."
+    },
+    {
+      "q": "What if a flatmate or a child answers?",
+      "a": "The prompt tells the assistant to ask for the named customer to call back and to give no booking details to anyone else."
+    },
+    {
+      "q": "Why ask about the old provider?",
+      "a": "Customers who cancel their old service before the install are left offline if anything slips. The follow-up reminds them to keep it running until the new one works."
+    },
+    {
+      "q": "How do we try the call on ourselves first?",
+      "a": "Place a test call to your own phone from the campaign before you launch it; it uses the campaign's exact setup and a sample contact."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/industries/internet-providers/crm/",
+    "/industries/internet-providers/whatsapp-assistant/",
+    "/templates/call-script/post-installation-survey/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/voice-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "title": "FCC 24-17, Declaratory Ruling on AI-generated voices under the TCPA (8 February 2024)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-report.png",
+    "media/screens/campaign-survey-answers.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json: steps Campaign details, AI agent, Survey questions, Segments, Retry logic, Outbound channel, Review; Campaign type; First message (replaces the assistant's greeting); Call languages; Prompt; contact-field placeholders",
+    "FE locales/en/telephony-campaigns-wizard.json editor.consent.* (required first, a refusal ends the call, nothing recorded until they agree); editor.types (A number on a scale, They say yes or no, One of the options you write, Whatever they say); follow-up questions; Required",
+    "FE locales/en/telephony-campaigns-wizard.json step5.* (Max retry attempts, Retry on no answer / busy / failed with Retry after minutes, Do not retry on: Person declined the call, Conversation finished - no need to redial, Person asked not to be contacted again); step6 Maximum parallel calls",
+    "BRIEF-W2 A: contacts missing a field are still called; placeholder left blank and the assistant told it does not have that detail [API commit c23ff988b]",
+    "BRIEF 4.7: schedule start, last day, calling hours per weekday, one time zone (Every contact is called on this clock); test calls before Launch; Segments with CSV/XLSX import",
+    "FE locales/en/telephony-campaigns.json: Test call tab (exact configuration, sample contact); report Outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped), survey answers per question, Export"
+  ],
+  "updated": "2026-12-10"
+}

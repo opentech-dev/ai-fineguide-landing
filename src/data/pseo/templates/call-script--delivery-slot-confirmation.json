@@ -1,0 +1,122 @@
+{
+  "set": "templates",
+  "slug": "call-script/delivery-slot-confirmation",
+  "lang": "en",
+  "title": "Delivery Slot Confirmation Call Script for Retailers",
+  "description": "An AI survey call script that confirms large-item deliveries two days ahead: someone home, stairs and doors, van parking, crew notes and an opt-out.",
+  "h1": "Delivery slot confirmation call script",
+  "target_phrase": "delivery slot confirmation call script",
+  "answer": "This script lets an AI voice assistant call each customer two days before a two-person delivery of furniture or appliances. It names the store and its number first, states the order and window, and asks five questions: whether an adult will be home for the whole window, stairs or narrow doors on the way in, where the van can stop, notes for the crew, and whether to stop future calls.",
+  "takeaways": [
+    "Five questions after consent: attendance, access, parking, crew notes, opt-out.",
+    "The order, items, date and window come from contact fields in the route export.",
+    "The address is never read out, and no offer or price is mentioned.",
+    "Two retries the same day; none after a refusal or an opt-out."
+  ],
+  "sections": [
+    {
+      "h2": "The delivery slot confirmation script",
+      "md": "Copy each block into the call campaign wizard as the steps show, and replace the [brackets].\n\n```text\nCAMPAIGN DETAILS\nName:           Two-person deliveries - confirm for [date]\nCampaign type:  Survey (answers extracted per call into a report)\nDescription:    Customers with a large-item delivery booked in two days.\n                Confirm someone is home, access to the room, parking and\n                anything the crew should know.\n\nAI AGENT\nAssistant:      [your store assistant, voice calls on]\nFirst message:  Hello, this is the automated delivery assistant from\n                [Store name], phone [store phone number]. Am I speaking\n                with {{firstName}}?\nPrompt:\n  You call customers of [Store name] two days before a large-item delivery.\n  The delivery: order {{order_number}}, {{delivery_items}}, on\n  {{delivery_date}} between {{delivery_window}}.\n  - Say the delivery in one sentence before the first question. Do not read\n    out the address; refer to it as \"your address on the order\".\n  - If the person is not {{firstName}}, ask them to have {{firstName}} call\n    [store phone number], and give no order details.\n  - Do not offer, mention or price any other product or service.\n  - If they want to cancel the order, change the items, or ask about a\n    refund, say the delivery team will call them back today. Do not agree\n    to anything.\n  - If they describe a narrow door, a spiral staircase or no lift above the\n    [3rd] floor, thank them and say the team will check before the day.\n  - Finish by repeating [store phone number] and the delivery window.\n\nSURVEY QUESTIONS\nConsent question (required first; a refusal ends the call):\n  \"I'm calling to check your delivery from [Store name] goes smoothly. It\n   takes about two minutes. Is now a good time?\"\n\nQ1  Will someone aged 18 or over be at home on {{delivery_date}} between\n    {{delivery_window}}?\n    Answer type: One of the options you write\n    Options:     Yes, the whole window / Only part of the window /\n                 No, I need another day\n    Follow-up on \"Only part of the window\":  \"Which part of the window\n                                              suits you?\"\n    Follow-up on \"No, I need another day\":   \"Which days next week would\n                                              work for you?\"\n    Required:    on\nQ2  On the way to the room, are there stairs without a lift, a narrow\n    door or a tight turn?\n    Answer type: They say yes or no\n    Follow-up on Yes:  \"Can you describe it, and which floor is the room on?\"\n    Required:    on\nQ3  Can a van stop within about [30] metres of your front door?\n    Answer type: They say yes or no\n    Follow-up on No:   \"Where is the nearest place a van can stop?\"\n    Required:    on\nQ4  Is there anything else the crew should know, such as a gate code,\n    a parking permit or a pet at home?\n    Answer type: Whatever they say\n    Required:    off\nQ5  Would you like us to stop these automated delivery calls in future?\n    Answer type: They say yes or no\n    Required:    on\n\nContact-field placeholders: {{firstName}} (built in), {{order_number}},\n{{delivery_items}}, {{delivery_date}}, {{delivery_window}}\n(contact custom fields, filled from the route export)\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer  - after 120 min\n                     Busy       - after 20 min\n                     Failed     - after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nSCHEDULE\nCalling hours:  Mon-Sat 10:00-13:00 and 15:00-19:00, the store's time zone\nMaximum parallel calls: [3]\n```"
+    },
+    {
+      "h2": "Why confirm large-item deliveries two days ahead?",
+      "md": "A two-person delivery of a sofa, a wardrobe or a fridge-freezer is expensive to repeat. When the crew arrives to a locked door, a staircase the sofa cannot turn, or a street where the van cannot stop, the cost is a second van run and a customer who now waits another week. Most of those failures are knowable in advance; nobody asked.\n\nTwo days ahead is the useful moment. A customer who cannot be in can still be moved without leaving a gap in the route, a staircase described on the call can be checked by the planner against the packed sizes, and a permit or gate code can be put on the driver's sheet. The script asks exactly those things and nothing else, which keeps the call to about two minutes.\n\nIt runs as a **Survey** rather than an outreach call because every answer is worth counting. After the day's calls the report shows how many customers confirmed the whole window, how many need another day, how many described a difficult access and how many have a van-parking problem, before the route is printed."
+    },
+    {
+      "h2": "Which rules shape an automated delivery call?",
+      "md": "In the United States, the FCC's Declaratory Ruling FCC 24-17, adopted 2 February 2024, confirms that the Telephone Consumer Protection Act's restrictions on the use of \"artificial or prerecorded voice\" encompass current AI technologies that generate human voices, so such calls require the prior express consent of the called party absent an emergency purpose or exemption; where these calls introduce an advertisement or contain telemarketing, the rules require prior express **written** consent (FCC, read 10 December 2026). The FCC's rule at 47 CFR 64.1200(b) also says that an artificial or prerecorded voice message must, at the beginning, state clearly the identity of the business responsible for the call, and, during or after the message, state clearly its telephone number (govinfo, read 10 December 2026).\n\nSo this script:\n\n- names the store and its phone number in the first message, and repeats the number at the end;\n- is placed only to customers who gave their number with the order and agreed to be contacted about the delivery;\n- carries no offer, upgrade or price, so it stays a call about the customer's own order;\n- asks in Q5 whether the customer wants these calls to stop.\n\nOther countries have their own rules on automated calls. Check yours before you launch."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Contact fields**: firstName is built in; order_number, delivery_items, delivery_date and delivery_window are contact custom fields, imported with each route as a CSV or XLSX. Write delivery_items the way a person would say them (\"a three-seater sofa and a footstool\"), not as product codes. A contact missing a field is still called: the placeholder is left blank and the assistant is told it does not have that detail.\n- **Appliances**: add a yes-or-no question, \"Is the old [appliance] disconnected and empty, ready for us to take away?\", if your order includes removal, and \"Are the water and power points within [1 metre] of where it goes?\" for installations.\n- **Day before instead of two days**: move the campaign and set the no-answer retry to 60 minutes, since there is less time to reach people.\n- **Languages**: override **Call languages** in the AI agent step for customers who speak another language; the assistant answers in the language the caller speaks.\n- **Opt-outs**: after each run, mark the customers who answered yes to Q5 so they leave future route lists."
+    },
+    {
+      "h2": "How does the planner use the report?",
+      "md": "The campaign report shows the outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) and the answers to each survey question, with the share of yes for the yes-or-no questions. Read it in route order:\n\n1. **Q1, \"No, I need another day\"**: move those deliveries and offer the slots to customers waiting for a date.\n2. **Q1, \"Only part of the window\"**: re-sequence the route around the times given in the follow-up answers.\n3. **Q2, yes**: open those calls, compare the description with the packed sizes, and call the customer if a hoist or dismantling is needed.\n4. **Q3, no** and **Q4**: copy the parking spots, permits and gate codes onto the driver's sheet.\n5. **No answer after both retries**: the delivery office phones these customers in person.\n\n**Export** the report and keep it with the route."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start a survey campaign",
+      "text": "Telephony → Call Campaigns → New campaign. In Campaign details, name it after the delivery date and choose the survey campaign type."
+    },
+    {
+      "name": "Pick the assistant and paste the opening",
+      "text": "In AI agent, choose your store assistant with voice calls on, paste the First message and the Prompt, and use Insert a contact field for each placeholder."
+    },
+    {
+      "name": "Write the consent and five questions",
+      "text": "In Survey questions, write the consent question first, then Q1 as One of the options you write with two follow-ups, Q2, Q3 and Q5 as They say yes or no, and Q4 as Whatever they say with Required off."
+    },
+    {
+      "name": "Load the route",
+      "text": "In Segments, import the route export as a CSV or XLSX with phone, first name and the four delivery columns.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the line",
+      "text": "In Retry logic, set Max retry attempts to 2 with the delays shown and tick all three Do not retry on reasons. In Outbound channel, choose your Twilio or SIP line and the Maximum parallel calls."
+    },
+    {
+      "name": "Schedule, test, launch",
+      "text": "Set the calling hours and the store's time zone, place a test call to your own phone with a sample delivery to hear how the items and window are read, then Launch.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the assistant move a delivery to another day during the call?",
+      "a": "It records the days that suit the customer in the follow-up answer, which shows in the report. Your delivery planner moves the booking and confirms it."
+    },
+    {
+      "q": "Why doesn't the call read out the delivery address?",
+      "a": "Reading an address aloud to whoever answers gives it away before the person is confirmed. The prompt refers to the address on the order and gives no details if someone else answers."
+    },
+    {
+      "q": "What happens when a customer wants to cancel on the call?",
+      "a": "The prompt tells the assistant not to agree to anything and to say the delivery team will call back the same day; the answer is in the call's transcript for the team."
+    },
+    {
+      "q": "Does this script suit appliance deliveries too?",
+      "a": "Yes. Add the yes-or-no questions about the old appliance and the water and power points, and keep the rest as written."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/furniture-stores/whatsapp-assistant/",
+    "/industries/furniture-stores/website-chatbot/",
+    "/templates/call-script/service-appointment-confirmation/",
+    "/templates/assistant-starter/furniture-store/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "title": "Implications of Artificial Intelligence Technologies on Protecting Consumers from Unwanted Robocalls and Robotexts, Declaratory Ruling FCC 24-17 - Federal Communications Commission",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title47-vol3/xml/CFR-2024-title47-vol3-sec64-1200.xml",
+      "title": "47 CFR 64.1200 Delivery restrictions (2024 edition) - govinfo",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-survey-answers.png",
+    "media/screens/campaign-report.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.survey: Ask a set of questions; answers are extracted per call into a report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message, Call languages override, Prompt, Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts: {{token}} syntax; built-in firstName; other tokens from contact custom fields",
+    "BRIEF-W2 A / API commit c23ff988b telephony unknownFieldsNote: a contact missing a field is still called; placeholder left blank and the assistant told it lacks that detail",
+    "FE locales/en/telephony-campaigns-wizard.json editor.consent.* (required first, a refusal ends the call), editor.types.* (They say yes or no, One of the options you write, Whatever they say), editor.followUp.*, Required",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: Segments, CSV/XLSX import",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed with Retry after (min), Do not retry on declined / finished / asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Outbound channel (Twilio or SIP), Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json; BRIEF 4.7: schedule with calling hours and one time zone, test calls before Launch, outcome breakdown, survey answers per question, Export",
+    "FE locales/en/agents-voice.json sound.languagesHint: It answers in the language the caller speaks"
+  ],
+  "updated": "2026-12-10"
+}

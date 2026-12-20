@@ -1,0 +1,129 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/optical-store",
+  "lang": "en",
+  "title": "Optical Store Assistant Starter: Persona and 21 Q&As",
+  "description": "Ready text for an optician's AI assistant: persona with eye-symptom limits, 21 customer Q&As on tests, frames, lenses and orders, variables and handoff.",
+  "h1": "Optical store assistant starter",
+  "target_phrase": "optical store ai assistant template",
+  "answer": "This starter sets up an optical store's AI assistant in one sitting: a persona that never explains prescriptions or comments on eye symptoms, 21 customer questions and answers on eye tests, frames, lenses, lab times, repairs and contact lenses, five session variables that sort each chat, and handoff reasons that pass prescription questions, symptoms and complaints to the optometrist team.",
+  "takeaways": [
+    "A persona with firm limits: no prescription explanations, no symptom advice.",
+    "21 Q&A pairs on tests, frames, lenses, orders, repairs and contact lenses.",
+    "Five session variables, including the request type and any eye symptom mentioned.",
+    "Handoff reasons and a handover message that repeat the urgent eye-care wording.",
+    "Works on the web chat, WhatsApp and the phone line."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each line into the matching field on **Assistant Persona** and replace every [bracket].\n\n```text\nASSISTANT PERSONA\nName:            Lena\nCompany:         [Store name]\nRole:            choose a customer-service role from the list\n                 (not General, so the personality settings below apply)\nWelcome message: Hi, I'm Lena from [Store name]. I can help with eye tests, frames,\n                 lenses, orders and repairs. For a painful eye or a sudden change in\n                 your sight, please call [urgent eye service] now.\nManner of speaking:  friendly and plain, no optical jargon\nPersuasiveness:      low (suggest options, never push an upgrade)\nVerbosity:           short answers, details on request\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You answer for [Store name], an optician in [town]. Use only what you have learned.\n- Never explain what prescription numbers mean, never say whether someone's eyesight\n  has changed, never comment on an eye symptom, never suggest eye drops.\n- Flashes, new floaters, a shadow or curtain in the vision, sudden blur, a painful or\n  red eye, or an eye injury: tell the person to contact [urgent eye service] or call\n  [emergency number] now, then hand the chat to the team.\n- Prices: give the price list as written. Plans: say which plans the store accepts and\n  for what; never say what a person's own plan will pay.\n- Ask only for name, phone or email, and date of birth when finding an order.\n```"
+    },
+    {
+      "h2": "The 21 questions and answers",
+      "md": "Add each pair under **Learning Context → Questions and answers**. The assistant gives these answers when a customer asks in their own words, on the web chat, WhatsApp or the phone.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context -> Questions and answers)\n\n1.  Q: How do I book an eye test?\n    A: [Online at [link], by phone on [number], or tell me the days that suit you and\n       the team will confirm a time.]\n2.  Q: How long does the test take?\n    A: About [25] minutes. Allow [45] if you also want a contact lens check.\n3.  Q: What should I bring?\n    A: Your current glasses, your contact lens boxes or details, any plan card and a\n       list of medicines you take.\n4.  Q: From what age can children be tested?\n    A: From [3]. Children don't need to read letters; the optometrist uses pictures.\n5.  Q: Is my eye test free or covered?\n    A: [It is free for [groups in your country] and covered by [plans].] Everyone else\n       pays [price], payable on the day.\n6.  Q: How much are frames?\n    A: From [price] for our own range to [price] for designer frames. Single-vision\n       lenses are included with frames from [range].\n7.  Q: What are varifocals?\n    A: One lens for distance, middle and close-up vision, with no visible line. The\n       optometrist tells you whether they suit you.\n8.  Q: Can I have thinner lenses?\n    A: Yes, [1.6 and 1.67 index lenses from [price]]. Ask the dispensing optician which\n       thickness suits the frame you choose.\n9.  Q: Which coatings do you offer?\n    A: [Anti-reflection, scratch-resistant, blue-light filtering and photochromic\n       lenses that darken outdoors], priced on our lens list.\n10. Q: How long until my glasses are ready?\n    A: Single vision about [5] working days, varifocals [7-10]. We tell you as soon as\n       they arrive.\n11. Q: Can someone else collect my glasses?\n    A: Yes, with your name and date of birth or the order number. We fit them on the\n       wearer if they come later.\n12. Q: Do you adjust glasses for free?\n    A: Yes, any time, [including frames bought elsewhere]. Just drop in.\n13. Q: My frame is broken. Can you fix it?\n    A: Screws and nose pads while you wait. Hinges and soldering are quoted first and\n       take about [a week].\n14. Q: Can I try contact lenses?\n    A: Yes, after an eye test and a fitting of about [40] minutes. Trial lenses are\n       [included in the fitting fee].\n15. Q: How do I reorder my contact lenses?\n    A: Tell us the brand and how many boxes. While your contact lens prescription is in\n       date, we order them for collection or delivery.\n16. Q: Can I have a copy of my prescription?\n    A: Yes. [We give it to you at the end of your test] and can send another copy to\n       the email we hold.\n17. Q: Can I buy frames with a prescription from elsewhere?\n    A: Yes, if it is [under two years old]. Bring it in or send it to [email].\n18. Q: Do you make prescription sunglasses or sports glasses?\n    A: Yes, [in most of our frames, and wraparound sports frames from [brands]].\n19. Q: What if I can't get used to my new glasses?\n    A: Come back within [8] weeks. We check the fit and the lenses, and [remake them\n       once at no cost if the optometrist agrees a change is needed].\n20. Q: Do you do home visits?\n    A: [Yes, for people who can't leave home unaccompanied, on [days].] Leave the\n       details and the team will call.\n21. Q: When are you open, and where can I park?\n    A: [Mon-Sat 9:00-17:30.] [Parking at [car park], two minutes away; step-free\n       entrance on [street].]\n```"
+    },
+    {
+      "h2": "Session variables and handoff reasons",
+      "md": "```text\nSESSION VARIABLES (lowercase_with_underscores; workflows read them by name)\n\nrequest_type        One of a list     Eye test, Order or collection, Contact lenses,\n                                      Repair or adjustment, Frames and lenses, Other\n                    What to look for: the main thing the person wants from the store.\nwears               Several from a list   Glasses, Contact lenses, Neither\nfor_child           Yes or no         The person is asking for a child.\nplan_name           Text              The vision plan or scheme named. Empty when none.\neye_symptom         Yes or no         The person mentioned pain, redness, flashes,\n                                      floaters, a shadow or a sudden change in vision.\n+ presets: Name, Phone, Email, Summary, Human Escalated\n\nHUMAN HANDOFF -> Your own reasons\nHand the chat to the team when the person asks what their prescription means or whether\ntheir eyes have changed; mentions any eye symptom or injury; has discomfort with contact\nlenses; is unhappy with new glasses; wants a refund; or needs a repair the team must see.\n\nMessage when handing over to a person:\nThanks, I've passed this to the [Store name] team, who will reply here [within the hour\nwhile we're open]. For a painful eye or a sudden change in your sight, call\n[urgent eye service] now.\n```"
+    },
+    {
+      "h2": "Which stores is this starter for?",
+      "md": "An independent optician, a small chain or an optical department in a larger shop: anywhere that sells eye tests, frames, lenses and contact lenses and answers customers by chat. It assumes an optometrist tests eyes and a dispensing optician handles frames and lenses, and it keeps the assistant on the shop side of that line.\n\nThe answers cover what the counter explains every day: tests and who pays, children, what to bring, frames and lens choices, lab times, collection, adjustments, repairs, contact lens trials and reorders, prescription copies, outside prescriptions, sunglasses, adaptation and home visits."
+    },
+    {
+      "h2": "Why does the assistant never explain a prescription?",
+      "md": "\"What does -2.25 mean? Is my sight worse?\" looks like a simple question, but the honest answer depends on the test, the person's history and what the optometrist saw. A wrong reassurance or a needless worry both cost the store trust. So the custom instructions forbid it, and the handoff reasons send it to the team.\n\nGiving a copy of the prescription is different, and in the US it is a rule. The FTC's Eyeglass Rule guidance says prescribers must give patients a copy of the prescription immediately after a refractive exam, whether or not the patient asks, and may not charge an extra fee or require a purchase in exchange for it (FTC, read 10 December 2026). Answer 16 is written so the assistant explains how the store provides copies. Check the rule in your country and adjust it."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Load your own material first**: the price list, lens list and plans sheet under **Learning Context → Documents**, and your website under **Websites**.\n- **Order status**: connect your practice or order system as an assistant action, so the assistant answers \"are my glasses ready?\" in the chat. Without one, the question goes to the team.\n- **Stay within the facts**: on **Features**, set **What it answers** to **Only what it has learned** and write the **Reply to other questions**: \"I can help with tests, frames, lenses and orders. For questions about your eyes, our optometrist will help.\"\n- **On the phone**: copy the symptom lines into **Voice → Instructions for calls** and shorten answers 6, 8 and 9 for speech.\n- **Chains**: clone the assistant for each branch (Clone this assistant) and change hours, parking and home-visit days.\n- **Languages**: the assistant replies in the customer's language, so one set of pairs is enough."
+    },
+    {
+      "h2": "Which workflow uses the request_type variable?",
+      "md": "Build it in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: the store assistant)\n- → **Split path**: path \"Lenses\" when request_type is Contact lenses → **Create task** \"Check lens prescription date and reorder\", Board: Contact lenses, Due in 1 day, Link to contact; path \"Repairs\" when request_type is Repair or adjustment → **Notify** the workshop lead; path \"Symptom\" when eye_symptom is yes → **Create task** \"Optometrist to review chat\", Priority: High, Due today\n\nThe urgent wording was already given in the chat; the task makes sure the optometrist sees it the same day. Run it from **Tests** on a real conversation first."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Write the persona",
+      "text": "Open Assistants → your assistant → Assistant Persona. Fill in Name, Company, Role and Welcome message with your urgent eye service, set the personality, and paste the Custom instructions.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Load price lists and the website",
+      "text": "In Learning Context, upload the frame, lens and plans sheets under Documents and add the store website under Websites.",
+      "screen": "media/screens/learning-context-documents.png"
+    },
+    {
+      "name": "Add the 21 pairs",
+      "text": "In Learning Context → Questions and answers, use Add a question for each pair and replace the brackets with the store's prices, times and policies.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Create the five variables",
+      "text": "Under Session Variables, add request_type, wears, for_child, plan_name and eye_symptom with the types listed, keeping the presets."
+    },
+    {
+      "name": "Turn on the handoff",
+      "text": "On Human Handoff, switch on Hand chats to your team, paste Your own reasons and the Message when handing over to a person.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test, then publish",
+      "text": "Ask twenty real counter questions, including a prescription question and a red-eye message. Then Publish on the website or connect WhatsApp under Advanced → Connect Apps."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the assistant tell customers what lenses they need?",
+      "a": "It describes the lens options and prices you load in plain words. Which lenses suit a person is for the optometrist and dispensing optician."
+    },
+    {
+      "q": "Will it pass on a customer's red, painful eye?",
+      "a": "The custom instructions make it give your urgent eye-care wording first, and the handoff reasons send the chat to your team. The eye_symptom variable also lets a workflow create a same-day task."
+    },
+    {
+      "q": "Can it take contact lens reorders?",
+      "a": "It takes the brand and quantity and, with the workflow on this page, makes a task to check the prescription date and order. In chats, an assistant action can place the order in your own system when it has an API."
+    },
+    {
+      "q": "Does it need all 21 pairs?",
+      "a": "No. Delete what your store doesn't offer. The assistant also learns from the documents and website you load."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/industries/optical-stores/whatsapp-assistant/",
+    "/industries/optical-stores/ai-receptionist/",
+    "/industries/clinics/",
+    "/blog/train-a-chatbot-on-your-documents/",
+    "/templates/assistant-starter/medical-clinic/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/complying-eyeglass-rule",
+      "title": "Complying with the Eyeglass Rule - FTC",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-documents.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions (General role ignores these), Custom instructions, Clone this assistant",
+    "FE locales/en/agents-context.json tabs.*, faq.*: Documents, Websites, Questions and answers, Add a question",
+    "FE locales/en/agents-variables.json: One of a list, Several from a list, Yes or no, Text; presets Name, Phone, Email, Summary, Human Escalated; lowercase_with_underscores",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person",
+    "FE locales/en/agents-features.json scope.*: Only what it has learned, Reply to other questions",
+    "FE locales/en/agents-voice.json callSettings.instructionsHint: Instructions for calls",
+    "FE modules/agents/actions/ActionsPage.tsx: assistant actions call your systems during a chat",
+    "FE locales/en/agents.json publish.*; FE modules/agents/apps/types.ts: Publish, Connect Apps (WhatsApp)",
+    "FE locales/en/workflows-elements.json triggers.infoCollected.*, split.*, createTask.* (Board, Due, Priority High, Link to contact), notify.*",
+    "FEAT: replies in the visitor's language"
+  ],
+  "updated": "2026-12-10"
+}

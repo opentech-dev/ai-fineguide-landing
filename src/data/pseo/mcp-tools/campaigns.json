@@ -1,0 +1,99 @@
+{
+ "set": "mcp-tools",
+ "slug": "campaigns",
+ "lang": "en",
+ "category": "Call campaigns",
+ "title": "Call campaigns MCP tools: AI outbound calling data",
+ "description": "The 10 read-only MCP actions for Fineguide AI call campaigns: list them, read one with its script, who it calls and how each call went.",
+ "h1": "AI call campaigns and who they call, read by an AI app",
+ "target_phrase": "ai outbound call campaign mcp",
+ "answer": "Ten read-only actions open Fineguide's AI call campaigns to an AI app. It can list campaigns with their kind, status, schedule and progress; read one whole with its script, voice and audience; list who it calls and how each call went; see which contacts, segments and tags could still be added; follow imports; list test calls; and read the values a script can use.",
+ "takeaways": [
+  "All ten actions only read; campaigns are created and launched in the app.",
+  "Each campaign contact carries a call status: pending, calling, completed, no answer, busy, rejected, failed, skipped or not interested.",
+  "Before adding people in the app, the app can see how many contacts each segment or tag would add.",
+  "Script values such as the contact's first name are listed as they are written into a script."
+ ],
+ "examples": [
+  {
+   "ask": "Which campaigns are running now?",
+   "does": "campaigns_list_campaigns with status RUNNING returns them with their kind, schedule and how many they have called."
+  },
+  {
+   "ask": "How is the winback campaign going?",
+   "does": "campaigns_get_campaign returns its script, schedule, voice, audience and progress, and campaigns_list_campaign_contacts the call result per contact."
+  },
+  {
+   "ask": "Who did not answer yesterday?",
+   "does": "campaigns_list_campaign_contacts filtered by NO_ANSWER lists those contacts with their numbers."
+  },
+  {
+   "ask": "How many contacts would the VIP tag add to this campaign?",
+   "does": "campaigns_list_addable_tags returns each tag with how many contacts it would add."
+  },
+  {
+   "ask": "Did the CSV import into the survey campaign work?",
+   "does": "campaigns_list_imports and campaigns_get_import show how many rows were added, skipped or refused, and why."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "AI call campaigns, briefly",
+   "md": "A Fineguide call campaign has an AI voice call a list of contacts for one purpose: a survey, a promotion or outreach. Each campaign has a script or a set of questions, a schedule and calling rules, a voice, and its contacts, who come from segments, tags, the CRM or a CSV import. As it runs, each contact's call gets a result, and the campaign's reports collect what people said.\n\nThrough the MCP server, campaigns are read-only. Creating, starting, pausing or stopping a campaign is done in the app, where a person sees the audience and the schedule before anyone is called. What an AI app can do is read everything about a campaign, which is most of what people want day to day: progress, results, who to call back."
+  },
+  {
+   "h2": "Listing and reading campaigns",
+   "md": "`campaigns_list_campaigns` lists the organization's call campaigns: name, kind, status (draft, pending, running, paused, stopped, completed, failed), when it runs and how many it has called. It searches by name and filters by status. `campaigns_get_campaign` returns one campaign whole: its script or questions, schedule, voice, who it calls and how far it got."
+  },
+  {
+   "h2": "Who is called, and how it went",
+   "md": "`campaigns_list_campaign_contacts` lists a campaign's contacts with how each call went: pending, calling, completed, no answer, busy, rejected, failed, skipped or not interested. It searches by name or number and filters by that call status. This is the list behind \"who should a person call back\" (completed calls where the contact asked for it, or the no-answers after the last attempt).\n\n`campaigns_list_test_calls` lists the test calls made for a campaign and how each went, which is how a team checks a script before launch."
+  },
+  {
+   "h2": "Growing a campaign's audience",
+   "md": "Three actions show who could still be added, without adding anyone: `campaigns_list_addable_contacts` lists contacts with a phone number that the campaign does not call yet; `campaigns_list_addable_segments` and `campaigns_list_addable_tags` list segments and tags with how many contacts each would add. The adding itself happens in the app.\n\nImports into a campaign have their own pair: `campaigns_list_imports` lists the contact imports into a campaign, newest first, with how each went, and `campaigns_get_import` shows one import's added, skipped and refused rows and why. Contacts missing a field are still called, so an import's refusals are about rows that could not be used at all, and the import says why for each."
+  },
+  {
+   "h2": "Script values",
+   "md": "`campaigns_list_script_values` lists the values a campaign's script can name, such as the contact's first name, written exactly as they go into a script. An AI app helping you draft a script uses this list so the personalisation fields it writes are ones the campaign can fill."
+  },
+  {
+   "h2": "A morning check on a running campaign",
+   "md": "\"How did yesterday's calls go on the winback campaign?\" is three reads. The campaign itself for its progress and schedule; its contacts filtered by each call status to count completed, no-answer, busy and not-interested calls; and, for a promotion, its report for who was interested. The app answers with the counts and the short list of people worth a personal call today. If the numbers look off (many failed calls, say), it can read the test calls and the import results to see whether the problem started before launch."
+  },
+  {
+   "h2": "Writing a better script with the app's help",
+   "md": "Scripts are edited in the app, but drafting them is a good job for an AI app. It reads the script values a campaign can fill, reads the current script with the campaign, and proposes a version that uses the contact's first name where it reads naturally and keeps the questions short enough for a phone call. You paste the version you like into the campaign and place a test call before launching."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can ChatGPT start a call campaign?",
+   "a": "No. Through MCP, campaigns are read-only; creating and starting one is done in the app."
+  },
+  {
+   "q": "Can it tell me who did not answer?",
+   "a": "Yes: campaigns_list_campaign_contacts filtered by NO_ANSWER."
+  },
+  {
+   "q": "Can it add contacts to a campaign?",
+   "a": "It can show which contacts, segments or tags could be added and how many each would add; adding is done in the app."
+  },
+  {
+   "q": "What kinds of campaign are there?",
+   "a": "Outreach, survey and promotion campaigns; surveys and promotions have their own reports."
+  }
+ ],
+ "related": [
+  "/mcp/tools/campaign-results/",
+  "/mcp/tools/segments/",
+  "/mcp/tools/contacts/",
+  "/mcp/tools/tags/",
+  "/campaigns/",
+  "/voice-ai/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts campaigns_list_campaigns, campaigns_get_campaign, campaigns_list_campaign_contacts, campaigns_list_addable_contacts, campaigns_list_addable_segments, campaigns_list_addable_tags, campaigns_list_imports, campaigns_get_import, campaigns_list_test_calls, campaigns_list_script_values"
+ ],
+ "updated": "2026-12-10"
+}

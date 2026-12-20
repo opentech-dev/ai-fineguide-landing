@@ -1,0 +1,99 @@
+{
+ "set": "mcp-tools",
+ "slug": "campaign-results",
+ "lang": "en",
+ "category": "Call campaigns",
+ "title": "Survey and promotion call results over MCP | Fineguide",
+ "description": "The 3 read-only MCP actions for Fineguide call campaign results: a survey's answers per question, its open comments, and a promotion's reach and interest.",
+ "h1": "Survey answers and promotion results from AI calls, read by an AI app",
+ "target_phrase": "phone survey results mcp",
+ "answer": "Three read-only actions return what Fineguide's AI call campaigns heard. A survey campaign's report gives each question with how people answered; its open answers can be read for one question or one rating, searched by words; a promotion campaign's report gives who was reached, who was interested and what they said. An AI app can turn these into a summary, a list of follow-ups or a chart-ready table.",
+ "takeaways": [
+  "All three actions only read.",
+  "Survey comments filter by question, rating and words, and page with a cursor.",
+  "A promotion report lists who was reached, who was interested and what they said.",
+  "The reports belong to a campaign; the campaign actions find its id."
+ ],
+ "examples": [
+  {
+   "ask": "What did customers rate us in the November survey?",
+   "does": "campaigns_get_survey_report returns each question with how people answered, and the app writes the averages and the spread."
+  },
+  {
+   "ask": "What did the people who gave us 1 or 2 say?",
+   "does": "campaigns_list_survey_comments for the rating question and those ratings returns their open answers."
+  },
+  {
+   "ask": "Did anyone mention delivery in the survey comments?",
+   "does": "campaigns_list_survey_comments with the search word delivery returns the matching answers."
+  },
+  {
+   "ask": "Who was interested in the spring offer?",
+   "does": "campaigns_get_promotion_report returns who was reached and who was interested, with what they said, and the app lists the interested contacts."
+  },
+  {
+   "ask": "Turn the survey into three findings for the team meeting",
+   "does": "The app reads the report and the comments and writes three findings, each with the numbers and a quote behind it."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "What the reports hold",
+   "md": "Survey and promotion campaigns are AI phone calls with a purpose, and their value is in what the calls heard. Fineguide collects that into reports per campaign. These three actions read them, which is where an AI app is most helpful: reading hundreds of answers and saying what they add up to."
+  },
+  {
+   "h2": "Survey reports",
+   "md": "`campaigns_get_survey_report` returns a survey campaign's results: each question with how people answered. For a rating question that is the distribution of ratings; for a choice question, how many picked each option. `campaigns_list_survey_comments` reads what people said in the survey's open answers, for one question or one rating when given, searchable by words in the answer, a page at a time with a cursor.\n\nThe combination answers the question numbers alone cannot: not only how many people rated delivery 2 out of 5, but what those people said about it. Asking for the comments behind the lowest ratings is usually the fastest route to something a team can fix."
+  },
+  {
+   "h2": "Promotion reports",
+   "md": "`campaigns_get_promotion_report` returns a promotion campaign's results: who was reached, who was interested, and what they said. Interested contacts are the warm list a salesperson should call next; what they said tells the salesperson what to open with."
+  },
+  {
+   "h2": "From results to action",
+   "md": "With the CRM actions, an app can take the interested contacts from a promotion report and create a follow-up task for each, or tag them so they can be found later; with the comments actions it can note on a contact what they said. For surveys, the low ratings and their comments can become tasks for whoever owns the customer. Each of those steps is a change, so it needs Allow changes and the CRM permissions; reading the reports does not."
+  },
+  {
+   "h2": "Reading results honestly",
+   "md": "Survey answers come from the people who picked up and agreed to answer, so they describe that group. A good summary says how many answered, quotes real comments rather than paraphrasing them into something stronger, and separates what most people said from what a few said loudly. An AI app reading the report and the comments together has everything it needs to do that."
+  },
+  {
+   "h2": "A worked example: from survey to follow-ups",
+   "md": "After a customer satisfaction survey by phone, a manager asks: \"Summarise the November survey and give me the customers to call personally.\" The app reads the survey report for the distribution of answers per question, then the comments behind the two lowest ratings, grouped by what they mention. It answers with three findings (each with a count and a real quote), and a list of the customers who rated lowest. On a further \"yes, create the tasks\", it creates a callback task for each of those customers' owners with the CRM task actions, quoting what the customer said, so the person calling knows the issue before dialling."
+  },
+  {
+   "h2": "Comparing campaigns",
+   "md": "Because every survey report has the same shape, two surveys of the same questions can be compared: this quarter against last, one region's customers against another's. An app reads both reports and lines the questions up. Promotion reports compare the same way on reach and interest, which shows whether a new script or a different calling time moved the result."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI read the open answers from a phone survey?",
+   "a": "Yes: campaigns_list_survey_comments returns them, filtered by question, rating or words."
+  },
+  {
+   "q": "Does a promotion report say who was interested?",
+   "a": "Yes: who was reached, who was interested and what they said."
+  },
+  {
+   "q": "Can it turn interested contacts into tasks?",
+   "a": "Yes, with the CRM task actions and Allow changes on; the report itself only reads."
+  },
+  {
+   "q": "Where do I find a campaign's id?",
+   "a": "campaigns_list_campaigns lists campaigns with their ids."
+  }
+ ],
+ "related": [
+  "/mcp/tools/campaigns/",
+  "/mcp/tools/segments/",
+  "/mcp/tools/campaign-results/campaigns-get-survey-report/",
+  "/mcp/tools/campaign-results/campaigns-get-promotion-report/",
+  "/campaigns/",
+  "/voice-ai/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts campaigns_get_survey_report, campaigns_list_survey_comments, campaigns_get_promotion_report"
+ ],
+ "updated": "2026-12-10"
+}

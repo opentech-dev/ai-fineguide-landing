@@ -1,0 +1,15 @@
+---
+// /ro/industries/<industry>/<solution>/ and /ru/…: the Romanian and Russian records of src/data/pseo/industries/ that
+// pass the quality gate. The one-level overviews (/ro/industries/clinics/ …) are pages of their own.
+import PseoPage from '../../../../../components/pseo/PseoPage.astro';
+import { pseoRecords, parts, type PseoRecord } from '../../../../../pseo/site';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const lang of ['ro', 'ru'] as const) for (const record of await pseoRecords('industries', lang)) out.push({ params: { lang, industry: parts(record)[0], solution: parts(record)[1] }, props: { record } });
+  return out;
+}
+const { record } = Astro.props as { record: PseoRecord };
+---
+
+<PseoPage record={record} />

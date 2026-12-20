@@ -1,0 +1,123 @@
+{
+  "set": "templates",
+  "slug": "call-script/patient-satisfaction-survey",
+  "lang": "en",
+  "title": "Patient Satisfaction Survey Call Script (AI Calls)",
+  "description": "An AI phone survey for clinic patients: consent, the overall experience question on a six-point scale, two open questions, ease of booking, retries.",
+  "h1": "Patient satisfaction survey call script",
+  "target_phrase": "patient satisfaction survey call script",
+  "answer": "An AI voice assistant calls patients a few days after a visit, names the clinic and its number, asks permission, then asks five questions: overall experience on a six-point scale, why they gave that answer, what could have been better, how easy booking was, and whether they knew the next step. Unhappy patients are offered a call from the practice manager. Answers are counted per question in the campaign report.",
+  "takeaways": [
+    "Survey campaign: consent first, then five questions with fixed answer types.",
+    "The overall-experience question follows the NHS Friends and Family Test wording and scale.",
+    "Two open questions capture the reasons, which are usually the most useful part.",
+    "Poor or Very poor answers trigger an offer of a call from the practice manager.",
+    "Two retries, never after a refusal or a request not to be called again."
+  ],
+  "sections": [
+    {
+      "h2": "The patient survey call script",
+      "md": "Copy the blocks into the campaign wizard as described in the steps. Replace the [brackets].\n\n```text\nCAMPAIGN DETAILS\nName:           Patient experience survey - [month]\nCampaign type:  Survey (answers extracted per call into a report)\nDescription:    Patients seen 2-5 days ago. Overall experience, reasons, ease of booking.\n\nAI AGENT\nAssistant:      [your clinic assistant with voice calls on]\nFirst message:  Hello, this is the automated assistant calling from [Clinic name],\n                phone [clinic number]. I'm calling {{firstName}} about a recent visit.\nPrompt:\n  You run a short patient experience survey for [Clinic name]. Be warm and brief.\n  - Never ask about or discuss the reason for the visit, a diagnosis, treatment or results.\n  - If the patient raises a health concern, say the clinic team will call them back and\n    move on. If they describe an emergency, tell them to call [emergency number] now.\n  - Accept any answer without arguing or explaining. Thank them after each answer.\n  - If they want to complain, say the practice manager will call them, and continue only\n    if they want to.\n  - End by thanking them and repeating the clinic number [clinic number].\n\nSURVEY QUESTIONS\nConsent question (required first; a refusal ends the call):\n  \"You visited us on {{visit_date}}. Could I ask you five quick questions about it?\n   It takes about two minutes, and you can stop at any time.\"\n\nQ1  Thinking about your visit to [Clinic name], overall, how was your experience of our\n    service?\n    Answer type: One of the options you write\n    Options:     Very good / Good / Neither good nor poor / Poor / Very poor / Don't know\n    Follow-up on \"Poor\" and \"Very poor\":\n                 \"I'm sorry to hear that. Would you like the practice manager to call you\n                  about it?\"\n    Required:    on\nQ2  Please can you tell us why you gave your answer?\n    Answer type: Whatever they say\n    Required:    on\nQ3  Please tell us about anything that we could have done better.\n    Answer type: Whatever they say\n    Required:    off\nQ4  How easy was it to get an appointment, from 1, very hard, to 5, very easy?\n    Answer type: A number on a scale (1 to 5)\n    Required:    off\nQ5  Did you leave the visit knowing what happens next?\n    Answer type: They say yes or no\n    Required:    off\n\nContact-field placeholders: {{firstName}}, {{visit_date}} (contact custom field;\nwhen it is empty the assistant asks\nabout the visit without the date)\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer  - after 240 min\n                     Busy       - after 30 min\n                     Failed     - after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nSCHEDULE\nCalling hours:  Mon-Fri 10:00-12:30 and 17:00-19:00, Sat 10:00-12:00 (clinic time zone)\nMaximum parallel calls: [2]\n```"
+    },
+    {
+      "h2": "Why use the Friends and Family Test wording?",
+      "md": "Because it is tested and comparable. NHS England's guidance on the Friends and Family Test (FFT) sets one standard question for all settings, \"Overall, how was your experience of our service?\", with a fixed scale: Very good, Good, Neither good nor poor, Poor, Very poor, Don't know. It asks providers to put framing words such as \"Thinking about your GP practice…\" in front, and to include at least one free-text question; where providers have no local preference, it recommends the pair \"Please can you tell us why you gave your answer?\" and \"Please tell us about anything that we could have done better\" (NHS England FFT guidance, read 10 December 2026).\n\nQ1 to Q3 follow that structure. Q4 and Q5 are local additions; the guidance allows the standard question to sit inside a larger local survey. In England, the FFT must be offered by GP practices, dental practices with NHS patients and other NHS-contracted providers, and the guidance lists telephone surveys among collection methods. It also says providers must give people the chance to give anonymous, quick feedback when they want to, so keep your anonymous route (card, kiosk or online form) running beside a named phone survey. Clinics outside England can use the same wording simply because it works: six clear choices, then the patient's own words."
+    },
+    {
+      "h2": "When should a clinic run this survey?",
+      "md": "- **Continuously, in small batches**: a weekly segment of patients seen two to five days earlier gives a steady trend without calling anyone twice.\n- **After a change**: a new booking system, new opening hours, a move to a new building, a new clinician.\n- **For a service line**: only physiotherapy patients, only first visits, only video consultations.\n\nLeave out patients whose visit should not prompt a call: bereavement, safeguarding cases, and any group your clinicians flag. Build the segment from your practice system, not from the whole contact list."
+    },
+    {
+      "h2": "Which calling rules should you check?",
+      "md": "Automated survey calls are covered by telephone rules in most countries. One US example: under 47 CFR 64.1200(b), every artificial or prerecorded voice telephone message must state clearly, at the beginning, the identity of the business responsible for the call, and state its telephone number during or after the message (eCFR, read 10 December 2026). The first message here names the clinic and its number before anything else, and the close repeats the number. Whether you also need prior consent to call depends on the country, on whether the number is a mobile, and on what the patient agreed when registering. Check with your adviser, and use only numbers your records allow you to call."
+    },
+    {
+      "h2": "How do you adapt the survey?",
+      "md": "- **Framing**: change \"your visit to [Clinic name]\" to the service, such as \"your physiotherapy sessions\" or \"your video appointment\".\n- **Fewer questions**: for older patients, drop Q4 and Q5. A two-minute call becomes one.\n- **Follow-up on unhappy answers**: the follow-up on Poor and Very poor offers a call. Patients who say yes appear in the export; give that list to the practice manager every morning.\n- **Languages**: set **Call languages** in the AI agent step for patients who prefer another language; the questions are asked in it and the answers still land in the same report.\n- **Field names**: {{visit_date}} must exist as a contact custom field. When it is empty, the assistant is told it does not have the date and asks about the recent visit without it."
+    },
+    {
+      "h2": "How do you read the report?",
+      "md": "The survey report shows each question with its answers. For Q1, the share of each of the six choices; for Q4, the average of the scale; for Q5, the share of yes. Free-text answers to Q2 and Q3 are listed in **Comments**, where reading twenty at once shows the themes faster than any chart: car park, waiting time, a receptionist by name. The outcome breakdown above it (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) tells you whether the calling hours suit your patients. **Export** the report for the practice meeting."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create a survey campaign",
+      "text": "In Telephony → Call Campaigns → New campaign, enter the name and description and choose Campaign type: Survey."
+    },
+    {
+      "name": "Add the first message and prompt",
+      "text": "In AI agent, pick the clinic assistant that answers voice calls, paste the First message with the clinic name and number, and paste the Prompt. Insert {{firstName}} and {{visit_date}} with the contact field buttons."
+    },
+    {
+      "name": "Enter the consent question and five questions",
+      "text": "In Survey questions, paste the consent question first. Add Q1 as One of the options you write with the six choices and the follow-up on Poor and Very poor; Q2 and Q3 as Whatever they say; Q4 as A number on a scale from 1 to 5; Q5 as They say yes or no.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    },
+    {
+      "name": "Choose who is called",
+      "text": "In Segments, import a CSV or XLSX of patients seen two to five days ago with a visit_date column, or pick a segment built in Telephony → Segments."
+    },
+    {
+      "name": "Set retries and the channel",
+      "text": "In Retry logic, set Max retry attempts to 2 with the three delays and all three Do not retry on reasons. Choose the SIP, PBX or Twilio channel and the Maximum parallel calls, then save on Review."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "Set the start date, last day, calling hours for each weekday and the clinic's time zone. Make one test call to your own phone, listen to the whole survey, then Launch.",
+      "screen": "media/screens/campaign-report.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will patients talk honestly to an automated caller?",
+      "a": "Many find it easier than telling a receptionist face to face. The open questions record their own words, and anyone unhappy is offered a call from a person."
+    },
+    {
+      "q": "What if a patient starts describing symptoms?",
+      "a": "The prompt tells the assistant not to discuss health, to say the clinic team will call back, and to give the emergency number for anything that sounds like an emergency."
+    },
+    {
+      "q": "Can we compare months?",
+      "a": "Run one campaign per month with the same questions and export each report. Q1's six choices and Q4's average line up month by month."
+    },
+    {
+      "q": "Why do some patients show as Skipped?",
+      "a": "Their contact has no visit_date. Fill the field in the import, or remove the placeholder from the consent question."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/medical-clinics/website-chatbot/",
+    "/templates/call-script/clinic-appointment-confirmation/",
+    "/industries/clinics/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.england.nhs.uk/wp-content/uploads/2019/09/using-the-fft-to-improve-patient-experience-guidance-v2.pdf",
+      "title": "Using the Friends and Family Test to improve patient experience (guidance) - NHS England",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200",
+      "title": "47 CFR 64.1200 Delivery restrictions - eCFR",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-survey-answers.png",
+    "media/screens/campaign-report.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.*: Survey campaign, answers extracted per call into a report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: First message, Call languages override, Prompt (replaces the assistant's prompt; questions asked in order after it), insert contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName ...; custom-field codes from contact custom fields",
+    "FE locales/en/telephony-campaigns-wizard.json questions.*, editor.*: consent question required first, refusal ends the call; A number on a scale / They say yes or no / One of the options you write / Whatever they say; Required; follow-up on chosen options",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*, step5.*, step6.*: segments + CSV/XLSX; Max retry attempts, Retry on with delays, Do not retry on three reasons; SIP / PBX / Twilio, Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json surveyReport.*: per question answers, scale Average, yes %, comments (\"Read all responses in Comments\"); report Export; outcome breakdown",
+    "FE locales/en/telephony-campaigns.json testCallForm.intro: test call with the campaign's exact configuration; BRIEF 3.7 Schedule calling hours per weekday, one time zone",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail"
+  ],
+  "updated": "2026-12-10"
+}

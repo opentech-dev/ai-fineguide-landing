@@ -1,0 +1,155 @@
+{
+  "set": "industries",
+  "slug": "self-storage/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Self Storage: Unit Sizes and Move-Ins",
+  "description": "A self storage website chatbot: helps visitors pick a size, checks availability in your system, answers access and insurance rules, saves move-in leads",
+  "h1": "Website chatbot for self storage facilities",
+  "target_phrase": "website chatbot for self storage",
+  "answer": "A website chatbot for a self storage facility helps visitors choose a unit size, answers access hours, insurance and what-can't-be-stored questions from your rules, and checks which units are free through an action that calls your storage software. It collects the size, move-in date and contents as a lead in your CRM. Overdue balances, lien questions and break-in reports go straight to the store manager.",
+  "takeaways": [
+    "The chat turns 'how big a unit do I need?' into a size, a move-in date and a lead.",
+    "An assistant action can read live unit availability and rates from your storage software during the chat.",
+    "Prohibited items, insurance and access rules are answered word for word from your rental terms.",
+    "Balances, lien notices, damage and military tenants' questions are handoff reasons, never chat answers.",
+    "The Quote request from a chat template becomes a 'hold a unit' task for the store team."
+  ],
+  "sections": [
+    {
+      "h2": "What do people ask a self storage website?",
+      "md": "Storage is usually bought in a hurry: a house sale completing early, a renovation starting on Monday, a student leaving halls. Visitors land on the website at night and want the answer before they ring anyone:\n\n- \"What size unit fits the contents of a two-bedroom flat?\"\n- \"How much is a 50 square foot unit per month, and is there a move-in offer?\"\n- \"Do you have climate-controlled units for furniture and paperwork?\"\n- \"Can I get in at 6 in the morning before work?\"\n- \"Does my home insurance cover my things, or do I need yours?\"\n- \"Can I store a car, a boat or a caravan?\"\n- \"Is it all right to store paint, a lawnmower with petrol in it, or food?\"\n- \"Can I move in today?\"\n- \"Is there a minimum rental period, and how much notice do I give?\"\n- \"Do you sell boxes and padlocks, and lend trolleys?\"\n- \"Can my business keep stock here and have couriers deliver to the unit?\"\n- \"Do I need to bring ID?\"\n\nAlmost all of these are answered by your size guide, your price list and your rental terms. The chat's job is to give that answer at once and then ask the two questions that turn a browser into a booking: which size, and from when."
+    },
+    {
+      "h2": "What should the chat answer, and what goes to the store manager?",
+      "md": "**The chat answers** from your own material: the unit size guide, features of each building (drive-up, climate control, lifts, loading bays), access hours and how the gate code works, the list of items that may not be stored, whether contents cover is required and what your own cover includes, ID needed at move-in, payment methods and notice periods. Upload the rental agreement and site rules under **Learning Context → Documents** and add the size guide and location pages under **Websites**, which stay in sync.\n\n**A person handles** anything about one customer's account: overdue balances, late fees, a notice of lien sale, a unit that has been overlocked, damage or a break-in, and disputes over charges. Put those into **Human Handoff → Your own reasons**. The visitor sees \"Connecting you to an operator…\" and the chat waits for the manager in **Messages**.\n\nMilitary tenants belong on that list. The US Department of Justice's guide to the Servicemembers Civil Relief Act says a lien cannot be enforced on a servicemember's property during or within 90 days after military service unless there is a valid court order (justice.gov, read 10 December 2026). Some states also ask the question up front: Florida's self-storage law requires a rental agreement or application to contain a provision disclosing whether the applicant is a member of the uniformed services (Florida Statutes 83.808, read 10 December 2026). The chat can explain why your rental form asks; anything about a servicemember's overdue unit goes to the manager. Check the rules of each state or country where you operate."
+    },
+    {
+      "h2": "How does the chat help someone pick a size and reserve it?",
+      "md": "**Sizes first.** Load your size guide as **Questions and answers** with room-by-room examples (\"a one-bedroom flat without appliances fits in [50] sq ft\"), so the assistant gives the same advice the counter staff give. On **Features**, turn on **Visitors can send** Images: a visitor can attach a photo of the pile in the garage, which the manager sees if the chat is handed over.\n\n**Live availability.** Self storage prices and free units change daily. If your storage management software has an API, create an **assistant action** under **Actions** (**From a cURL command** or **New action**), store the API key as `{{secrets.name}}`, and write **When to use it**: \"Checks free units and current monthly rates at a location when the visitor asks for a size or a price.\" Use **Test** before turning it on. The assistant then answers \"a 10x10 at [Riverside] is free from Friday\" instead of \"please call us\".\n\n**Collecting the lead.** Under **Features → Lead collection**, turn on **Collect leads**, set **When it asks** to **When the visitor shows interest**, and require these **Session Variables** under **Fields a lead needs**:\n\n- `unit_size` (One of a list: your sizes, plus Not sure)\n- `move_in_date` (Text)\n- `storage_contents` (One of a list: Household, Business stock, Documents, Vehicle, Student belongings)\n- `climate_control` (Yes or no)\n- `location` (One of a list: your sites)\n- plus Name, Phone and Email\n\nEach saved lead finds or creates the contact by email, then phone, writes those values on it, links the chat, and adds a follow-up task due in 24 hours when the chat showed interest."
+    },
+    {
+      "h2": "Which questions and answers should a storage chat load?",
+      "md": "Add these under **Learning Context → Questions and answers**, with your own rules in the [brackets]:\n\n1. **Q:** Can I visit my unit on a Sunday? **A:** Yes. The gate opens [6:00 to 22:00, every day] with your personal code. The office is open [Monday to Saturday].\n2. **Q:** Can someone else get into my unit? **A:** Only people you add to your account as authorised users. They need their own gate code and ID.\n3. **Q:** Can I swap to a bigger unit later? **A:** Yes, if one is free. We move your agreement to the new size from the day you switch.\n4. **Q:** Why does the rental form ask whether I'm in the military? **A:** [Our rental application asks this as the law in our state requires.] It does not change your price or your rental.\n5. **Q:** Can I run a business from my unit? **A:** You can store stock and equipment. [Working in the unit, or using it as a mailing address, is not allowed.]\n6. **Q:** What lock should I use? **A:** A [disc lock]. You keep the only key. We sell them at the office.\n7. **Q:** Is there power in the units? **A:** [No, except in our business units at [site].]\n8. **Q:** How do I give notice? **A:** Tell us [7 days] before your move-out date, empty the unit, sweep it and remove your lock.\n\nThe persona, 20 starter answers and variables for chat and phone are in the [self storage assistant starter](/templates/assistant-starter/self-storage/)."
+    },
+    {
+      "h2": "Where should the chat sit on a storage site?",
+      "md": "Use **Publish**:\n\n- **On your website**, with **Suggested questions** such as \"Which size do I need?\", \"Prices at [site]\" and \"What can't I store?\".\n- **Inside a page** on the size guide, embedded at a set width and height, so the visitor asks while looking at the pictures.\n- **A link**, printed as a QR code on the gate keypad sign and the office door. A tenant who arrives after the office closes can ask how the trolleys work or what to do if the code fails, from the car park.\n\nSet **Chat hours** to **Always**; most storage enquiries arrive outside office hours. With **Show the Call button in the chat** on the **Voice** page, a visitor can talk to the assistant instead of typing."
+    },
+    {
+      "h2": "Which workflow holds a unit for a chat lead?",
+      "md": "Start from **Quote request from a chat** in **Workflows → Templates** with **Use this template**. As shipped, it runs **On collected info updated**, checks whether the collected `intent` says the visitor asked for a quote, creates a task due in 2 hours with the chat transcript in the notes, notifies whoever prepares quotes, and, if an email was left, sends \"Your quote is on its way\".\n\nFor storage, change it like this before turning it on:\n\n- Rename the task \"Hold a [unit_size] at [location] for [Name]\" and put `move_in_date`, `storage_contents` and `climate_control` in the notes.\n- Assign it to the store manager of that site instead of the account owner.\n- Rewrite the email as a confirmation that the request was received and that the store will call to confirm the unit and the move-in time.\n\nRun it in **Tests** on a recent chat; a test writes nothing."
+    },
+    {
+      "h2": "How should reservation follow-up calls be scored?",
+      "md": "Many online reservations never move in. The call the store makes the day after a chat reservation decides most of them. Score those calls in **Voice QA → Departments → Add Department** (\"Store follow-ups\", **Weighted Scoring**), with the rules in the table under **Scoring → Rules**, type **Outgoing**. Set the **Outcome** to \"Move-in booked\" (**One of a few choices**: Move-in booked, Will call back, Chose another facility, No longer needs storage), and list reasons such as Price, Unit size not free, Location, Access hours. **Reports → Progress** shows why reservations did not turn into move-ins."
+    },
+    {
+      "h2": "Which numbers show the chat is renting units?",
+      "md": "- **New deals by source** on the **CRM Dashboard**, if each reservation becomes a deal: chat against phone and walk-in.\n- **Win rate** and **Why deals were lost**: \"Unit size not free\" week after week is a sign to re-plan the unit mix.\n- **Overdue \"Hold a unit\" tasks** in **CRM → Tasks**.\n- **Intents** on the assistant's **Analytics** page: how often people ask about sizes, prices, vehicles or prohibited items.\n- **Conversations marked as needing improvement** on **Analytics**: missing answers to add.\n- **Move-in outcome** for the Store follow-ups department in **Voice QA → Reports**."
+    },
+    {
+      "h2": "What does one day of chats look like? An example",
+      "md": "An illustration for an operator with two sites, not measured data:\n\n- **06:20**: a tenant at the gate asks why their code is refused. The assistant explains the gate rules and, since it concerns their account, hands over; the manager sees it in **Messages** at 8:00 and finds a lapsed payment card.\n- **11:05**: a visitor asks what fits a three-bedroom house. The assistant suggests two sizes from the guide, checks availability through the action, and collects a 10x15 lead for Saturday.\n- **14:40**: a florist asks whether stock can be delivered to a unit. The assistant answers from the business storage rules and collects a lead.\n- **22:30**: a student asks about storing a moped. The assistant explains the vehicle rules for the site with outdoor parking and collects the lead.\n- **Next morning**: three \"Hold a unit\" tasks wait for the managers; their follow-up calls are scored that evening."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for follow-up calls on chat reservations (type Outgoing)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the reservation",
+        "Names the size, site and date from the chat without asking again",
+        "15"
+      ],
+      [
+        "Checks the size fits",
+        "Asks what will be stored and confirms or changes the recommended size",
+        "20"
+      ],
+      [
+        "Confirms the move-in slot",
+        "Agrees a day and time and checks access hours suit the customer",
+        "20"
+      ],
+      [
+        "Explains what to bring",
+        "Tells the customer which ID, payment card and lock to bring",
+        "15"
+      ],
+      [
+        "States the rules that matter",
+        "Mentions items that cannot be stored and the contents cover requirement",
+        "15"
+      ],
+      [
+        "Recaps",
+        "Repeats the unit, the date and the total due at move-in",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot show real unit availability?",
+      "a": "Yes, through an assistant action that calls your storage software's API during the chat, so the answer reflects the units free at that moment."
+    },
+    {
+      "q": "Will it discuss a customer's overdue balance?",
+      "a": "Set it up not to. Balances, late fees, lien notices and overlocked units are handoff reasons, so the store manager answers them."
+    },
+    {
+      "q": "Can people book a move-in through the chat?",
+      "a": "The chat collects the size, site and move-in date as a lead, and the workflow gives the store a task to hold the unit and confirm. If your software's API takes reservations, an assistant action can do that step too."
+    },
+    {
+      "q": "Does the chat work for tenants after hours?",
+      "a": "Yes. Print the chat link as a QR code at the gate and the office door, and set chat hours to Always."
+    },
+    {
+      "q": "Where do the reservations end up?",
+      "a": "In your CRM as contacts with the size, site, date and contents they gave, a linked chat and a follow-up task."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/self-storage/ai-receptionist/",
+    "/templates/assistant-starter/self-storage/",
+    "/templates/workflow/quote-request-from-chat/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/blog/train-a-chatbot-on-your-documents/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.justice.gov/servicemembers/know-your-rights-guide-servicemembers-civil-relief-act",
+      "title": "Know Your Rights: A Guide to the Servicemembers Civil Relief Act - U.S. Department of Justice",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.flsenate.gov/Laws/Statutes/2024/83.808",
+      "title": "Florida Statutes 2024, section 83.808 Contracts (Self-storage Facility Act) - The Florida Senate",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-action-edit.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Documents, Websites kept in sync, Questions and answers",
+    "FE locales/en/agents.json handoff.*: Your own reasons; Connecting you to an operator; waits in Messages",
+    "FE locales/en/agents-features.json attachments.* Visitors can send Images; leads.* Collect leads, When it asks, Fields a lead needs; questions.title Suggested questions; hours.* Chat hours Always",
+    "FE modules/agents/actions/ActionsPage.tsx; FE locales/en/agents-actions.json form.what.whenToUse: From a cURL command, New action, {{secrets.name}}, When to use it, Test (chat channels)",
+    "FE locales/en/agents-variables.json: One of a list, Text, Yes or no; presets Name, Phone, Email",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked, follow-up task due in 24 hours when interest shown",
+    "FE locales/en/agents.json publish.*: On your website, Inside a page (width/height), A link (QR code); FE locales/en/agents-voice.json chatCall.*: Show the Call button in the chat",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: On collected info updated, intent, task due in 2 hours with transcript, Notify, Send email 'Your quote is on its way', account owner to change; Tests write nothing",
+    "FE locales/en/voiceqa-departments.json rules.*, outcome.*: Weighted Scoring, Outgoing, Outcome One of a few choices, reasons; voiceqa-reports.json missed.*",
+    "screen crm-dashboard.png: New deals by source, Win rate, Why deals were lost; FEAT Analytics intents, needs-improvement"
+  ],
+  "updated": "2026-12-10"
+}

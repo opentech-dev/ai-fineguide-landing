@@ -1,0 +1,91 @@
+{
+ "set": "mcp-tools",
+ "slug": "task-boards",
+ "lang": "en",
+ "category": "CRM",
+ "title": "Task boards, statuses and types: MCP tools | Fineguide",
+ "description": "The 20 MCP actions that shape Fineguide task boards: boards and how they show, their status columns, and task types with the defaults new tasks take.",
+ "h1": "Task boards, their columns and task types, shaped from an AI app",
+ "target_phrase": "task board mcp tools",
+ "answer": "Twenty actions set up where tasks live. An AI app can list and read task boards, create a board with its own columns, rename it or make it the default, change how a board shows, add, rename, recolour, hide, reorder and delete status columns, and manage task types with the defaults a new task of each type takes: priority, duration, due-in days, assignee, department and starting text.",
+ "takeaways": [
+  "Six of the twenty actions only read; boards, columns and types are changed by the other fourteen.",
+  "Every status column counts as To do, In progress or Done, whatever it is called.",
+  "A task type's key comes from its name and never changes, so renaming is safe.",
+  "A task type in use cannot be deleted; archiving it keeps the tasks that have it."
+ ],
+ "examples": [
+  {
+   "ask": "Make a Support board with columns New, Waiting on customer, Solved",
+   "does": "crm_create_task_board creates the board with those statuses in order; without a list it would get the default statuses."
+  },
+  {
+   "ask": "Add a column Blocked to the Product board, counted as in progress",
+   "does": "crm_create_task_status adds it to that board with category IN_PROGRESS."
+  },
+  {
+   "ask": "Hide done tasks from the default board after 3 days",
+   "does": "crm_update_default_task_board_settings sets the days after which done tasks leave the board to 3."
+  },
+  {
+   "ask": "Create a task type Site visit: 90 minutes, due in 2 days, assigned to Ana",
+   "does": "crm_create_task_type makes the type with those defaults, and every new Site visit task starts with them."
+  },
+  {
+   "ask": "Put the columns in this order: New, In progress, Review, Done",
+   "does": "The app reads the board's statuses and sends every status id in the new order to crm_reorder_task_statuses."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Boards, columns and types",
+   "md": "Tasks in Fineguide sit on boards, and a board's columns are its statuses. An organization can keep several boards (sales follow-ups, support, onboarding) with one as the default, where new tasks go. Each status column has a name, a colour and a category, To do, In progress or Done, which says what a task in it counts as no matter what the column is called. That is how \"Solved\" on one board and \"Shipped\" on another both count as done.\n\nTask types are the third piece: call, email, meeting and the organization's own, each with a kind (to-do, call, email, meeting, follow-up, ticket), an icon, a colour and defaults that a new task of that type starts with."
+  },
+  {
+   "h2": "Reading the setup",
+   "md": "`crm_list_task_boards` lists the boards and which is the default. `crm_get_task_board` returns one board with its statuses; `crm_list_task_statuses` returns a board's columns in order with their categories (the default board when none is named). `crm_get_task_board_settings` and `crm_get_default_task_board_settings` say how a board shows: its title, the status new tasks start in, whether columns show counts, whether cards show deadlines, and after how many days done tasks leave it. `crm_list_task_types` returns the types with their keys and defaults.\n\nAn app reads these before moving tasks: a status id belongs to one board, so \"mark it done\" needs the done column of the task's own board."
+  },
+  {
+   "h2": "Building and changing boards",
+   "md": "`crm_create_task_board` creates a board with the columns you list, each with a name and colour, or with the default statuses when you list none; it can also become the default board. `crm_update_task_board` renames a board, changes its description or makes it the default, and `crm_update_task_board_settings` (or the default board's own settings action) changes its title, description, starting status, counts, deadlines and how long done tasks stay. `crm_delete_task_board` removes a board.\n\nColumns are changed one at a time: `crm_create_task_status` adds one, `crm_update_task_status` renames, recolours, hides or changes its category, `crm_toggle_task_status` hides or shows it, `crm_reorder_task_statuses` sets the order from the full list of ids, and `crm_delete_task_status` removes one."
+  },
+  {
+   "h2": "Task types and their defaults",
+   "md": "`crm_create_task_type` makes a type with its defaults: the priority a new task starts with, a duration in minutes, how many days after creation it is due, a default assignee and department, and text the task's description starts with. The key is made from the name and never changes, so `crm_update_task_type` can rename a type, restyle it, change its defaults, hide it from pickers, archive a custom type or move it in the list without breaking anything. `crm_reorder_task_types` sets the whole order.\n\n`crm_delete_task_type` removes a type of your own that no task has. One in use is refused; archiving it is the way to retire it, and the tasks that have it keep it. System types cannot be archived."
+  },
+  {
+   "h2": "Designing a board with an AI app",
+   "md": "Setting up a board is where describing beats clicking. \"A support board: New, Waiting on customer, In progress, Solved; Solved counts as done; hide solved tickets after a week; and a task type Ticket that is P1, due in one day, assigned to the support lead\" is one sentence for you and about five calls for the app: create the board with its four columns, set the Solved column's category, change the board's settings, create the type with its defaults. The result appears in the app at once, and every later ticket task starts with the type's priority, due date and assignee without anyone setting them by hand.\n\nBecause these actions change shared structure, they need the CRM module's write permission, and removing boards, columns or types needs delete permission, exactly as the buttons in the app do."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI create a new task board with my own columns?",
+   "a": "Yes. crm_create_task_board takes the columns in order, each with a name and a colour."
+  },
+  {
+   "q": "What does a column's category do?",
+   "a": "It says what a task in it counts as: To do, In progress or Done. A column called Solved can count as Done."
+  },
+  {
+   "q": "Can I make new calls default to 15 minutes?",
+   "a": "Yes: crm_update_task_type sets the call type's default duration, and new call tasks start with it."
+  },
+  {
+   "q": "Can it delete a task type we no longer use?",
+   "a": "If no task has it and it is your own. Otherwise archive it with crm_update_task_type; tasks keep it."
+  }
+ ],
+ "related": [
+  "/mcp/tools/tasks/",
+  "/mcp/tools/custom-fields/",
+  "/mcp/tools/comments/",
+  "/mcp/tools/team/",
+  "/crm/",
+  "/integrations/cursor-vs-code/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_*task_board*, crm_*task_status*, crm_*task_type*, crm_*default_task_board_settings"
+ ],
+ "updated": "2026-12-10"
+}

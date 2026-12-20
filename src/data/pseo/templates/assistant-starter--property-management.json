@@ -1,0 +1,124 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/property-management",
+  "lang": "en",
+  "title": "Property Management AI Assistant Starter: 21 Tenant Q&As",
+  "description": "A property management assistant starter: persona with emergency rules, 21 tenant, applicant and owner answers, five session variables and handoff reasons.",
+  "h1": "Property management assistant starter",
+  "target_phrase": "property management ai assistant template",
+  "answer": "This starter sets up a property management company's AI assistant: a persona that gives the 24-hour number first in any emergency and never discusses one tenant's balance, 21 questions and answers for tenants, applicants and owners, five session variables that turn a message into a repair ticket, and handoff reasons that pass arrears, deposit disputes, complaints and legal notices to your team.",
+  "takeaways": [
+    "Emergency wording sits in the persona, so the 24-hour number comes first on every channel.",
+    "21 answers in three groups: tenants, applicants and owners, with [bracketed] policies to fill.",
+    "Five variables (topic, home address, emergency, entry permission, best times) make each repair report complete.",
+    "Money disputes, complaints, legal notices and adjustment requests always go to a person."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each part into the matching field on **Assistant Persona**, and replace the [brackets].\n\n```text\nASSISTANT PERSONA\nName:            Theo\nCompany:         [Company name]\nRole:            a customer-support role (not General, so the personality settings below apply)\nWelcome message: Hi, I'm Theo from [Company name]. I can log a repair, answer questions\n                 about your tenancy, rent or moving, and help you find a home to rent.\n                 For an emergency, call [24-hour number] now.\nManner of speaking:  calm and clear\nPersuasiveness:      low (tenants need answers, not persuasion)\nVerbosity:           short\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You speak for [Company name], which manages rented homes in [area].\n- Emergencies: a smell of gas, water coming through a ceiling or wall, no heating or hot\n  water in cold weather, no water at all, sparks or burning smells, sewage, or a home that\n  cannot be locked. Give the 24-hour number [number] in your first sentence. For gas, also\n  give [official gas emergency number]. Then ask for the address.\n- For a repair, ask: address and unit, what is wrong, since when, whether it is getting\n  worse, and whether our team may enter with a key. Never tell anyone to repair gas,\n  electrical or structural faults themselves.\n- Answer rent, renewal and moving-out questions from the policies you have learned.\n  Never discuss one tenant's balance, charges or deposit deductions: hand those over.\n- Never promise a repair date; say the coordinator confirms it.\n- Treat every applicant the same: give the same facts about a home to everyone, and\n  describe the home, never the people who live nearby.\n```"
+    },
+    {
+      "h2": "The 21 questions and answers",
+      "md": "Add each pair under **Learning Context → Questions and answers**. The assistant gives these exact answers when a tenant, applicant or owner asks the question in their own words.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context → Questions and answers)\n\nTENANTS\n1. Q: What counts as an emergency?\n   A: Gas smells, water coming in, no heating or hot water in cold weather, no water,\n      electrical danger, sewage, or a home you can't lock. Call [24-hour number] at once.\n\n2. Q: When is my rent due, and how do I set up a standing order?\n   A: Rent is due on [the 1st] of each month. Set up a standing order to [account name,\n      sort code, account number] with your [tenant reference] as the payment reference.\n\n3. Q: I'm going to be late with my rent. What should I do?\n   A: Tell us before the due date. I'll pass your message to our accounts team, who will\n      call you to talk it through.\n\n4. Q: How much notice do you give before a rent increase?\n   A: [We write to you at least [two months] before any change, with the new amount and\n      the date it starts.]\n\n5. Q: How does renewing my tenancy work?\n   A: We contact you [60 days] before your fixed term ends with the renewal terms. Tell us\n      early if you plan to stay or move.\n\n6. Q: How much notice do I give if I want to leave?\n   A: [At least [one month] in writing, ending on a rent day.] Your tenancy agreement has\n      the exact notice period.\n\n7. Q: When will I get my deposit back?\n   A: After the check-out we send you the proposed amount. Once you agree, it is returned\n      within [10] days. Your deposit is protected with [scheme name].\n\n8. Q: Do I need contents insurance?\n   A: Our insurance covers the building, not your belongings. We recommend contents\n      insurance for your own things.\n\n9. Q: Can I have a pet?\n   A: Ask us first. We pass every request to the owner and reply within [two weeks].\n\n10. Q: The washing machine came with the flat. Who fixes it?\n    A: Appliances listed on your inventory are repaired by us. Report the fault and we'll\n       arrange it.\n\n11. Q: Will you tell me before someone visits the flat?\n    A: Yes. Except in an emergency, we give at least [24 hours'] written notice and agree a\n       time with you.\n\n12. Q: When is the gas safety check, and can I see the record?\n    A: The check is done every year by a registered engineer. We give you a copy of the\n       record within 28 days of each check. Ask me for your last one.\n\n13. Q: How do I report anti-social behaviour?\n    A: Tell me what happened, where and when. A housing officer will call you. If anyone\n       is in danger, call [emergency number] first.\n\n14. Q: Can you give me a landlord reference for my next home?\n    A: Yes. Ask your new agent to email [references email] and we reply within [3 working\n       days].\n\nAPPLICANTS\n15. Q: How do I apply for one of your homes?\n    A: View the home first, then fill in the application at [link]. We reply within\n       [2 working days].\n\n16. Q: What checks do you carry out?\n    A: Identity, right to rent where required, income, and a previous-landlord reference.\n       [Referencing includes a financial check.]\n\n17. Q: Is parking included?\n    A: Each listing says whether a space or permit comes with the home.\n\nOWNERS\n18. Q: What does full management include?\n    A: [Finding and referencing tenants, rent collection, repairs, safety checks, inspections\n       and the move-out.] A property manager can send our terms.\n\n19. Q: How often do you inspect my property?\n    A: [Every six months,] with a written report and photos sent to you.\n\n20. Q: When is the rent paid to me?\n    A: [Within [5] working days of the tenant's payment,] with a monthly statement.\n\n21. Q: Who approves repairs on my property?\n    A: [We approve repairs up to [amount] and ask you first above that, except in\n       emergencies.]\n```"
+    },
+    {
+      "h2": "Session variables and handoff reasons",
+      "md": "```text\nSESSION VARIABLES (names in lowercase_with_underscores; workflows read them by name)\n\ntopic                 One of a list   Repair, Emergency, Rent, Renewal, Moving out,\n                                      Application, Owner enquiry, Other\nhome_address          Text            The building, street and unit the person lives in or asks about.\nemergency_reported    Yes or no       The person describes gas, water coming in, no heat or\n                                      water, electrical danger, sewage, or a home they cannot lock.\nentry_permission      Yes or no       The tenant agrees our team may enter with a key.\nbest_times            Text            When the person says they can be reached or be at home.\n+ presets: Name, Phone, Email, Summary, Human Escalated\n\nHUMAN HANDOFF → Your own reasons\nHand over any emergency; any question about one tenant's own balance, charges, arrears or\npayment plan; any disagreement about deposit deductions; complaints about staff, contractors\nor neighbours; anti-social behaviour or harassment; anything about a legal notice, eviction\nor court; any request for an adjustment because of a disability; and any owner asking about\ntheir statement or payments.\n\nMessage when handing over to a person:\nThanks, I've passed this to [team] at [Company name]. We'll reply here [within one working\nday]. For an emergency, please call [24-hour number] now.\n```"
+    },
+    {
+      "h2": "Who is this starter for?",
+      "md": "It fits a company that manages rented homes for owners: a letting and management agency, a build-to-rent operator, a block manager, or a housing association's tenant line. It assumes three kinds of people write in: tenants with repairs and tenancy questions, applicants looking at vacant homes, and owners asking about their property.\n\nThe persona puts safety first. On WhatsApp or the website, a tenant may not read a second reply for minutes, so the 24-hour number has to be in the first sentence. Persuasiveness is low because nothing here is a sale, and the answers stay short because most tenants write from a phone.\n\nAnswer 12 matches a duty landlords in Great Britain work under. The Health and Safety Executive says a landlord must keep a record of each annual gas safety check for 2 years, give a copy to each existing tenant within 28 days of the check being completed, and give a copy to any new tenant before they move in (HSE, read 10 December 2026). Managers in other countries should replace it with the safety check their own tenants ask about."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Your policies first.** Upload the tenant handbook, rent policy, move-out guide and owner terms under **Learning Context → Documents**, and add your vacancy pages under **Websites** so the listings stay in sync.\n- **Repairs on the website chat.** On **Features**, turn on **Visitors can send** Images so tenants can attach a photo of the fault, and turn on the **Support request button**: each request opens in your Inbox and a task is made on your default board.\n- **Tenants and owners apart.** Owners ask different questions and expect a different tone. Use **Clone this assistant**, keep pairs 18–21 on the owner copy, and give owners their own link or number.\n- **Phone line.** On the Voice page, paste the emergency paragraph into **Instructions for calls** and set **Transfer the call to your team** to your on-call phone, **Any time the assistant answers**.\n- **Maintenance system.** If yours has an API, an assistant **Action** can create the job and return a reference in the chat.\n- **Social landlords** should add their repair timescales to pair 1 and to the handover message."
+    },
+    {
+      "h2": "Which workflows put the starter to work?",
+      "md": "In **Workflows → Templates**, turn on **A task for each support request**. It opens a task for every support request from the chat, titled after the tenant and holding what they wrote. Change its board to your maintenance board and its owner to the coordinator before you turn it on.\n\nThen add one workflow of your own in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: this one)\n- → **If / else**: emergency_reported is Yes → **Notify** the on-call manager with home_address and the Summary\n- → else **If / else**: topic is Repair → **Create task** \"Repair\", Notes: home_address, entry_permission and best_times, Priority Medium, Link to contact\n- → else **If / else**: topic is Moving out → **Create task** \"Book check-out\", due in 3 days\n\nUse **Tests** on a real conversation first; a test writes nothing."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Fill in the persona",
+      "text": "Open Assistants → your assistant → Assistant Persona. Enter Name, Company, Role and Welcome message, set the personality, and paste the Custom instructions with your 24-hour number.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Load your policies",
+      "text": "In Learning Context, upload the tenant handbook, rent policy and owner terms under Documents and add vacancy pages under Websites.",
+      "screen": "media/screens/learning-context-documents.png"
+    },
+    {
+      "name": "Add the 21 pairs",
+      "text": "In Learning Context → Questions and answers, use Add a question for each pair and replace every bracket with your own policy.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Create the session variables",
+      "text": "In Session Variables, add topic, home_address, emergency_reported, entry_permission and best_times with the types shown, and keep the presets Name, Phone, Email and Summary."
+    },
+    {
+      "name": "Set the handoff",
+      "text": "In Human Handoff, turn on Hand chats to your team, paste Your own reasons and the Message when handing over to a person.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test, then publish",
+      "text": "Try a gas smell, a leaking tap, a late-rent message and a deposit dispute. Then use Publish for your website or tenant portal, or Advanced → Connect Apps for WhatsApp."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why is the emergency number in the welcome message?",
+      "a": "So a tenant with a gas smell or a flood sees it before typing anything. The custom instructions repeat it in the first reply whenever an emergency is described."
+    },
+    {
+      "q": "Can owners use the same assistant?",
+      "a": "They can, and pairs 18 to 21 answer their usual questions. Many companies clone the assistant for owners so tenants never see owner terms."
+    },
+    {
+      "q": "Will the assistant tell a tenant how much deposit they get back?",
+      "a": "No. It explains how the return works from your policy; the amount and any dispute go to a person under your own reasons."
+    },
+    {
+      "q": "Where do repair reports end up?",
+      "a": "As tasks: from the support request button, from a workflow that reads the session variables, or as callback tasks when tenants phone the assistant."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/help-desk/",
+    "/industries/property-management/ai-receptionist/",
+    "/industries/property-management/whatsapp-assistant/",
+    "/industries/real-estate/",
+    "/templates/workflow/support-request-task/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.hse.gov.uk/gas/domestic/faqlandlord.htm",
+      "title": "Gas safety - landlords and letting agents - HSE",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-documents.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions (General role ignores these), Custom instructions, Clone this assistant",
+    "FE locales/en/agents-context.json tabs.*, faq.*: Documents, Websites kept in sync, Questions and answers, Add a question",
+    "FE locales/en/agents-variables.json: types Text, Yes or no, One of a list; presets Name, Phone, Email, Human Escalated, Summary; lowercase_with_underscores; filled once a conversation ends",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person",
+    "FE locales/en/agents-features.json attachments.*: Visitors can send Images (photos and screenshots); requests.*: Support request button, requests open in the Inbox, a task on the default board",
+    "FE locales/en/agents-voice.json: Instructions for calls; Transfer the call to your team, Any time the assistant answers",
+    "FE modules/agents/actions/ActionsPage.tsx: assistant actions call your systems during a chat",
+    "API modules/workflow/templates/support-request-task.template.ts: A task for each support request, On support request, task titled after the person holding what they wrote, change board/owner; ready to turn on",
+    "FE locales/en/workflows-elements.json: On collected info updated (Which assistant), If / else, Notify, Create task (Notes, Priority, Link to contact, Due); Tests write nothing",
+    "FE locales/en/agents.json publish.*; FE modules/agents/apps/types.ts: Publish, Connect Apps (WhatsApp)"
+  ],
+  "updated": "2026-12-10"
+}

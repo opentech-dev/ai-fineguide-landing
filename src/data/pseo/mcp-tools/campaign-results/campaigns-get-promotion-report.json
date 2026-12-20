@@ -1,0 +1,84 @@
+{
+ "set": "mcp-tools",
+ "slug": "campaign-results/campaigns-get-promotion-report",
+ "action": "campaigns_get_promotion_report",
+ "lang": "en",
+ "category": "Call campaigns",
+ "title": "campaigns_get_promotion_report: who was interested",
+ "description": "campaigns_get_promotion_report gives an AI app a Fineguide promotion call campaign's results: who was reached, who was interested and what they said.",
+ "h1": "campaigns_get_promotion_report: the warm leads an AI call campaign found",
+ "target_phrase": "outbound call campaign results api",
+ "answer": "campaigns_get_promotion_report returns a promotion campaign's results: who was reached, who was interested, and what they said. It takes the campaign's id. It only reads and needs read permission for campaigns in the CRM module; the interested people are where a salesperson's next calls should go.",
+ "takeaways": [
+  "Reached, interested, and their words, in one report.",
+  "Interested contacts are the warm list for follow-up.",
+  "Works only on promotion campaigns; surveys have their own report.",
+  "Read-only."
+ ],
+ "examples": [
+  {
+   "ask": "Who was interested in the spring offer?",
+   "does": "The app reads the report and lists the interested people with what each said."
+  },
+  {
+   "ask": "How many did the promotion reach, and how many were interested?",
+   "does": "It answers with both numbers from the report."
+  },
+  {
+   "ask": "Turn the interested ones into follow-up tasks for Ana",
+   "does": "It reads the report, then creates a task per interested contact assigned to Ana, quoting what each said."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "What a promotion campaign produces",
+   "md": "A promotion campaign has Fineguide's AI voice call a list to present an offer: a new service, a seasonal discount, an invitation. Most calls end with \"not now\"; the value is in the people who said yes or asked to hear more. The promotion report gathers those results, and this action reads it."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`id` is the campaign's id, from campaigns_list_campaigns. The campaign must be a promotion; surveys have campaigns_get_survey_report."
+  },
+  {
+   "h2": "Reading the report",
+   "md": "The report gives who was reached, who was interested, and what they said. Reach shows how well the calling went (unanswered, busy, rejected and failed calls are in the campaign's contact list with their call status). Interest shows how the offer landed. What people said is often the most useful part: the questions they asked tell a salesperson how to open the follow-up call."
+  },
+  {
+   "h2": "From report to pipeline",
+   "md": "Interested people should not wait. With the CRM actions, an app can create a follow-up task per interested contact, assigned to the right salesperson, with what the person said in the task's details, or create a deal for each in the right pipeline stage. Those are changes and need Allow changes; the report itself only reads."
+  },
+  {
+   "h2": "Comparing promotions",
+   "md": "Because every promotion report has the same shape, two promotions can be compared on reach and interest: a different script, a different time of day, a different audience. An app reading both reports side by side can say which did better, with the numbers."
+  },
+  {
+   "h2": "A worked example",
+   "md": "After a two-day promotion for a new maintenance package, the sales lead asks ChatGPT: \"Who wants to hear more, and who should call them?\" The app reads the report: a few hundred people reached, a few dozen interested. It groups the interested ones by what they asked (price, timing, what is included), reads the team list for who is online and within hours, and proposes splitting the follow-ups between two salespeople. On \"go ahead\", it creates one task per interested contact with what they said in the task, assigned as agreed, due the next morning."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI see who was interested?",
+   "a": "Yes: the report lists who was reached, who was interested and what they said."
+  },
+  {
+   "q": "Can it create follow-up tasks for them?",
+   "a": "Yes, with the CRM task actions and Allow changes on."
+  },
+  {
+   "q": "Does it work for surveys?",
+   "a": "No. Surveys have campaigns_get_survey_report."
+  }
+ ],
+ "related": [
+  "/mcp/tools/campaign-results/",
+  "/mcp/tools/campaign-results/campaigns-get-survey-report/",
+  "/mcp/tools/campaigns/",
+  "/mcp/tools/tasks/crm-create-task/",
+  "/campaigns/",
+  "/voice-ai/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts campaigns_get_promotion_report, campaigns_list_campaign_contacts"
+ ],
+ "updated": "2026-12-10"
+}

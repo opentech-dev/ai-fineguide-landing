@@ -1,0 +1,27 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import DeleteAccount from '../../components/legal/DeleteAccount.astro';
+import { getLangFromUrl, useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url) as Lang;
+const t = useTranslations(lang);
+---
+
+<Layout
+  title="Удаление аккаунта | Fineguide.ai"
+  description="Как удалить аккаунт Fineguide в мобильном приложении или на сайте, что удаляется сразу и что остаётся у компании, в которой вы работали."
+  lang={lang}
+>
+  <Navbar t={t} lang={lang} />
+
+  <main id="main-content">
+
+  <DeleteAccount lang={lang} />
+
+  </main>
+
+  <Footer t={t} lang={lang} />
+</Layout>

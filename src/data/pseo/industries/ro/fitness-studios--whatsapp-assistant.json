@@ -1,0 +1,120 @@
+{
+  "set": "industries",
+  "slug": "fitness-studios/whatsapp-assistant",
+  "lang": "ro",
+  "title": "Chatbot WhatsApp pentru săli de fitness | Fineguide",
+  "description": "Chatbot WhatsApp pentru săli de fitness și studiouri: rezervări la clase, liste de așteptare, înghețarea abonamentului după regulile clubului.",
+  "h1": "Chatbot WhatsApp pentru săli de fitness și studiouri de sport",
+  "target_phrase": "chatbot whatsapp pentru sala de fitness",
+  "answer": "Un chatbot WhatsApp pentru o sală de fitness răspunde membrilor pe numărul de business al clubului, iar aplicația rămâne pe telefonul de la recepție. Rezervă locuri la clase și pe lista de așteptare prin sistemul dumneavoastră de programări, explică orarul, regulile pentru invitați și antrenamentele personale, citează exact condițiile de înghețare și reziliere și predă echipei accidentările, sarcina, problemele de plată și cererile de reziliere confirmate.",
+  "takeaways": [
+    "Rezervările la clase și lista de așteptare trec prin sistemul de programări, ca acțiune a asistentului.",
+    "Înghețarea și rezilierea se explică doar din condițiile abonamentului; echipa le procesează.",
+    "Accidentările, sarcina, întrebările medicale și disputele de plată ajung la un om.",
+    "Un flux de lucru face din fiecare cerere de înghețare sau reziliere o sarcină cu motivul notat.",
+    "Apelurile echipei cu membrii care vor să plece se evaluează în Voice QA, cu rezultatul „Păstrat ca membru”."
+  ],
+  "sections": [
+    {
+      "h2": "Ce scriu membrii unei săli de fitness pe WhatsApp?",
+      "md": "Membrii scriu clubului cum scriu unui prieten: scurt, la 6 dimineața înainte de clasă sau la 10 seara, după ce au culcat copiii. Un studio de pilates din Botanica sau o sală de forță din Bălți primesc săptămânal mesaje ca acestea, unele în română, altele în rusă:\n\n- „Mai este loc la spinning mâine la 7:00? Pe site scrie că e plin.”\n- „Pot veni sâmbătă cu o prietenă? Trebuie să plătească?”\n- „Plec la muncă în Italia pentru șase săptămâni. Pot îngheța abonamentul?”\n- „Cum reziliez? Mă mut la Iași.”\n- „Lucrați de Paști și de Crăciun pe stil vechi?”\n- „Cât costă un pachet de 10 antrenamente personale?”\n- „Sunt însărcinată în 20 de săptămâni. Pot face în continuare HIIT?”\n- „Mi-am uitat căștile în vestiarul pentru femei.”\n- „Trebuie să mă programez și la sală sau doar la clase?”\n- „Pot încerca o clasă înainte să-mi fac abonament?”\n- „Mi s-a retras plata de două ori luna asta.”\n- „M-am lovit la genunchi ieri la clasă. Cui îi spun?”\n\nCele mai multe țin de orar, rezervări și reguli. Trei nu sunt pentru asistent: sarcina, accidentarea și plata dublă cer un antrenor calificat sau echipa de abonamente. Înghețarea și rezilierea sunt la mijloc: răspunsul există în condițiile clubului, dar cererea o procesează tot un om."
+    },
+    {
+      "h2": "La ce răspunde asistentul și ce trece la echipă?",
+      "md": "**Răspunde din condițiile și orarul clubului.** Încărcați contractul de abonament, orarul claselor, lista de servicii și regulamentul intern în **Context de învățare → Documente**, iar site-ul clubului la **Site-uri**. Asistentul va spune programul, orele claselor, regulile pentru invitați și pentru clasa de probă, vestiarele, prosoapele, antrenamentele personale și cum funcționează înghețarea și rezilierea, cu formularea din contract. Pentru prețuri, răspunde doar ce scrie în lista încărcată. În **Personalitatea asistentului → Instrucțiuni personalizate** adăugați: „Citează termenele de preaviz, regulile de înghețare și condițiile de reziliere doar din contractul de abonament. Nu promite niciodată o excepție.”\n\n**Rezervă în chat.** Dacă sistemul de programări are API, îl conectați ca acțiune a asistentului (dintr-o comandă cURL, prin n8n sau ca acțiune nouă). Asistentul verifică locurile libere, rezervă un loc sau îl pune pe membru pe lista de așteptare chiar în conversația de pe WhatsApp.\n\n**Predă unui om.** În **Transfer către un operator** porniți **Transferați chaturile echipei** și completați **Motive proprii**:\n\n- o accidentare în timpul sau după o clasă;\n- sarcina, o boală, un tratament sau recuperarea după operație și ce exerciții sunt potrivite;\n- o plată retrasă de două ori, o rambursare sau o contestație;\n- înghețarea sau rezilierea, după ce membrul a auzit condițiile și vrea totuși să continue;\n- o plângere despre un antrenor, alt membru sau siguranța în club;\n- orice privește abonamentul unui copil sau o grupă de juniori.\n\nScrieți și **Mesaj la transferul către un operator**, trimis o singură dată pe WhatsApp: „Mulțumim, am transmis mesajul colegilor de la abonamente. Vă răspund aici în cel mult [2 ore] în programul recepției.” La instrucțiuni mai adăugați: „Nu da sfaturi de exerciții pentru o accidentare, sarcină sau boală. Spune că va răspunde un antrenor calificat și transferă chatul. Dacă cineva descrie durere în piept, leșin sau greutate la respirație, spune-i să sune imediat la 112.”"
+    },
+    {
+      "h2": "Cum se tratează pe WhatsApp înghețarea și rezilierea abonamentului?",
+      "md": "Aici se face reputația unui club. Membrul vrea un răspuns clar, iar clubul vrea să-l păstreze dacă poate, dar doar după propriile reguli.\n\nModelul care funcționează: asistentul răspunde din contract (preavizul, cât poate dura o înghețare, dacă există o taxă, ce se întâmplă cu un abonament anual), întreabă dacă membrul vrea să continue, notează datele și motivul și predă conversația echipei de abonamente, care confirmă în scris. Ca să nu citească echipa tot chatul, folosiți variabile de sesiune: `tip_cerere` (O valoare dintr-o listă: Înghețare, Reziliere, Schimbare abonament, Altceva), `date_cerute` (Text) și `motiv_plecare` (O valoare dintr-o listă: Plecare din oraș sau din țară, Cost, Accidentare sau sănătate, Nu-l folosesc, Nemulțumit de club, Altceva).\n\nÎn Moldova motivul „plec la muncă peste hotare pentru câteva luni” apare des, iar o înghețare bine explicată păstrează adesea membrul pentru toamnă. Asigurați-vă că regulile care se aplică membrilor dumneavoastră sunt scrise clar în contract, iar asistentul le citează, nu le ghicește."
+    },
+    {
+      "h2": "Cum conectați numărul de WhatsApp al clubului?",
+      "md": "Deschideți **Asistenți → (asistentul dumneavoastră) → Avansat → Conectați aplicații** și cardul WhatsApp. Majoritatea studiourilor folosesc **aplicația WhatsApp Business** pe telefonul de la recepție. După conectare, asistentul răspunde pe acel număr, iar aplicația continuă să funcționeze pe telefon, deci recepția vede fiecare conversație și poate interveni oricând.\n\nLa conectare puteți aduce conversațiile din ultimele șase luni și contactele din aplicație: membrii care vă scriu de ani de zile își păstrează istoricul, iar lista lor ajunge în CRM. Cardul arată apoi statusul numărului la Meta: aprobarea numelui afișat, ratingul de calitate și câte persoane noi puteți contacta pe zi.\n\nLa **Funcții → Programul chatului**, **Mesaj în afara programului de lucru** se trimite o dată de fiecare dată când sunteți închiși. Pentru un studio cu recepție între 7:00 și 22:00: „Recepția e închisă până la 7:00. Aici vă pot răspunde la întrebări și vă pot rezerva clase; înghețările și plățile le preia echipa dimineață.” Toate conversațiile de pe WhatsApp, împreună cu chatul de pe site și Instagram, apar în **Mesaje → Conversații**."
+    },
+    {
+      "h2": "Ce întrebări și răspunsuri încarcă o sală de fitness?",
+      "md": "Le adăugați în **Context de învățare → Întrebări și răspunsuri** și înlocuiți ce e între paranteze drepte:\n\n1. **Î:** Cum îmi îngheț abonamentul? **R:** Puteți îngheța între [1 și 3 luni], [o dată pe an], cu un preaviz de [7 zile]. Spuneți-mi datele și transmit cererea colegilor de la abonamente, care o confirmă.\n2. **Î:** Cu cât timp înainte anunț rezilierea? **R:** [Cu o lună calendaristică întreagă, după perioada minimă de [12 luni].] Dacă doriți să continuați, echipa confirmă în scris.\n3. **Î:** Sunt pe lista de așteptare. Aflu dacă se eliberează un loc? **R:** [Da, primiți un mesaj imediat ce se eliberează un loc, până cu [2 ore] înainte de clasă.]\n4. **Î:** Ce se întâmplă dacă anulez târziu? **R:** Anulați cu cel puțin [12 ore] înainte. Anulările mai târzii sau neprezentarea [consumă clasa din pachet].\n5. **Î:** Pot veni cu un invitat? **R:** [Membrii pot aduce [un] invitat de [4] ori pe an. Invitatul completează la recepție o fișă de sănătate și trebuie să aibă cel puțin [16] ani.]\n6. **Î:** Pot păstra sala și renunța la clase? **R:** [Da, treceți pe abonamentul doar pentru sală de la următoarea dată de plată.]\n7. **Î:** Ce se întâmplă dacă o clasă se anulează? **R:** Îi anunțăm pe toți cei înscriși [pe WhatsApp] cât mai devreme, iar [clasa revine în pachet]."
+    },
+    {
+      "h2": "Ce flux de lucru duce cererile de înghețare la echipa de abonamente?",
+      "md": "În **Fluxuri de lucru → Proprii → Flux de lucru nou**:\n\n- **La actualizarea informațiilor colectate** (Care asistent: asistentul clubului; Pe aceste canale: WhatsApp). Pornește o dată pe conversație, la prima actualizare.\n- → **Dacă / altfel**: `tip_cerere` este Înghețare sau Reziliere\n- → da: **Creați o sarcină** („Cerere de {tip_cerere} de la {nume}”; Note: datele cerute, motivul și rezumatul conversației; Persoană responsabilă: managerul de abonamente; Termen: mâine; asociată cu contactul) → **Adăugați sau eliminați etichete**: „Risc de plecare” → **Notificați** managerul.\n- → nu: nimic.\n\nMerită citit lunar câmpul `motiv_plecare`. Cei care pleacă pentru că „nu-l folosesc” sunt o altă problemă decât cei „nemulțumiți de club”.\n\nPentru un mesaj pe care membrul nu l-a început, de pildă anularea unei clase sau un loc eliberat pe lista de așteptare, folosiți pasul **Trimiteți un șablon WhatsApp** cu un șablon aprobat de Meta. Înainte de activare rulați fluxul din **Teste** pe o conversație recentă: testul nu scrie nimic."
+    },
+    {
+      "h2": "Cum evaluați apelurile despre înghețare și reziliere?",
+      "md": "Când un membru insistă să plece, în multe cluburi îl sună un manager. Bine făcut, apelul rezolvă o problemă sau încheie curat abonamentul. Prost făcut, devine un apel insistent despre care membrul le povestește prietenilor. Dacă centrala sau aplicația **Înregistrator Android** înregistrează aceste apeluri, le evaluați în **Voice QA → Departamente → departamentul → Evaluare → Reguli**, cu o categorie „Apeluri de înghețare și reziliere”, la **Ce acoperă**: „apelul echipei cu un membru care a cerut înghețarea sau rezilierea abonamentului”, evaluată **Doar la apelurile cărora li se aplică**, cu reguli de tip **Efectuate** și **Evaluare ponderată**.\n\nAdăugați un **Rezultat** „Păstrat ca membru” (Una dintre câteva opțiuni: Păstrat pe același abonament, Înghețat, Alt abonament, Reziliat), cu **Contează ca succes** pe primele trei. O filă **Necesită atenție** pentru apelurile în care regula „Procesează cererea dacă membrul insistă” a primit 0 îi arată managerului orice apel în care membrul n-a fost lăsat să plece."
+    },
+    {
+      "h2": "Ce cifre arată că WhatsApp lucrează pentru club?",
+      "md": "- **Conversații pe zi și ponderea celor fără transfer**: **Mesaje → Conversații** și pagina **Analiză** a asistentului.\n- **Ce întreabă membrii cel mai des**: **Intențiile clienților** din **Analiză**. O creștere a întrebărilor despre înghețare în iunie vă arată planul de vară.\n- **Cereri de înghețare și reziliere pe lună, după motiv**: sarcinile create de flux în **CRM → Sarcini** și eticheta „Risc de plecare”.\n- **Păstrat, înghețat sau alt abonament după apel**: rezultatul din **Voice QA → Rapoarte**.\n- **Ratingul de calitate** de pe cardul WhatsApp, după fiecare trimitere de șabloane."
+    },
+    {
+      "h2": "Cum arată o luni din ianuarie? Un exemplu",
+      "md": "O ilustrare pentru un studio din Chișinău cu 600 de membri, nu date măsurate:\n\n- **05:30–07:00**: 38 de mesaje, jumătate în rusă. Asistentul rezervă 21 de locuri la clase prin acțiunea de programare, pune 6 membri pe lista de așteptare și răspunde la 9 întrebări despre invitați și parcare.\n- **08:15**: Natalia scrie că e în săptămâna 14 de sarcină și întreabă ce clase sunt sigure. Conversația trece la un om, iar antrenoarea principală îi răspunde din **Mesaje** cu clasele pe care studioul le ține pentru viitoare mame.\n- **12:30**: Andrei, abonat de patru zile, vrea să renunțe. Asistentul îi citează condițiile din contract și predă chatul echipei, care confirmă rezilierea în aceeași zi.\n- **Seara**: vin 5 cereri de înghețare, toate pentru plecări la muncă peste hotare. Fluxul creează 5 sarcini pentru managerul de abonamente, cu datele în note.\n- **La sfârșitul lunii**: Voice QA arată că 11 din 19 apeluri de reziliere s-au încheiat cu membrul păstrat, înghețat sau pe un abonament mai simplu. Două apeluri au picat regula despre procesarea cererii; managerul le discută cu colegul respectiv."
+    }
+  ],
+  "table": {
+    "caption": "Exemplu de reguli Voice QA pentru apelurile de înghețare și reziliere (Efectuate, doar unde se aplică)",
+    "columns": ["Regulă", "Ce înseamnă trecut", "Pondere"],
+    "rows": [
+      ["Întreabă de ce și ascultă", "Întreabă motivul plecării și îl lasă pe membru să termine înainte de a oferi ceva", "20"],
+      ["Spune condițiile cum sunt scrise", "Preavizul, perioada minimă și orice taxă corespund contractului de abonament", "20"],
+      ["Oferă o singură alternativă potrivită", "Propune o dată înghețarea, un abonament mai simplu sau alte clase, după motiv", "20"],
+      ["Procesează cererea dacă membrul insistă", "Dacă membrul vrea totuși să rezilieze, acceptă fără o a doua ofertă", "25"],
+      ["Confirmă în scris", "Spune că schimbarea se confirmă pe WhatsApp sau pe e-mail, cu data ultimei plăți", "15"]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Membrii se pot programa la clase direct pe WhatsApp?",
+      "a": "Da, dacă sistemul dumneavoastră de programări are API. Îl conectați ca acțiune a asistentului, iar asistentul verifică locurile și rezervă sau pune pe lista de așteptare în timpul conversației."
+    },
+    {
+      "q": "Asistentul reziliază singur abonamentele?",
+      "a": "Nu. Explică condițiile, notează datele și motivul și predă cererea echipei de abonamente, care o procesează în sistemul clubului și o confirmă în scris."
+    },
+    {
+      "q": "Recepția mai poate folosi WhatsApp pe telefonul clubului?",
+      "a": "Da. Când conectați numărul din aplicația WhatsApp Business, asistentul răspunde pe el, iar aplicația rămâne funcțională pe telefon."
+    },
+    {
+      "q": "Ce se întâmplă dacă cineva scrie că s-a accidentat?",
+      "a": "Motivele proprii din Transfer către un operator trimit conversația la un om. Membrul primește mesajul de transfer, iar instrucțiunile îi interzic asistentului să dea sfaturi de exerciții pentru o accidentare."
+    },
+    {
+      "q": "Clienții ne scriu și în română, și în rusă. Trebuie doi asistenți?",
+      "a": "Nu. Asistentul răspunde în limba ultimului mesaj al membrului, așa că un singur asistent servește întreaga sală."
+    }
+  ],
+  "related": [
+    "/ro/whatsapp-ai-chatbot/",
+    "/ro/integrations/whatsapp-business-app/",
+    "/ro/industries/beauty-salons/whatsapp-assistant/",
+    "/ro/industries/fitness-studios/crm/",
+    "/ro/industries/physiotherapy-clinics/ai-receptionist/",
+    "/ro/industries/veterinary-clinics/whatsapp-assistant/",
+    "/ro/guides/answer-whatsapp-messages-automatically/",
+    "/ro/call-scoring/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/assistant-connect-apps.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp, whatsapp.sync.*, whatsapp.chips.*: Business app keeps working; six months of chats and contacts; display name, quality rating, daily limit",
+    "FE modules/agents/apps/types.ts: Advanced -> Connect Apps",
+    "FE locales/en/agents-context.json: Documents, Websites, Questions and answers",
+    "FE modules/agents/actions/ActionsPage.tsx: actions From a cURL command / Connect n8n / New action; book during a chat (chat channels)",
+    "FE locales/en/agents.json persona.* Custom instructions; handoff.* Hand chats to your team, Your own reasons, Message when handing over sent once on WhatsApp",
+    "FE locales/en/agents-features.json hours.outsideLabel: Message outside working hours sent once each time you are closed",
+    "FE locales/en/agents-variables.json: One of a list, Text",
+    "FE locales/en/workflows-elements.json: On collected info updated (once per conversation, first update; Which assistant; On these channels), If / else, Create task, Add or remove tags, Notify, Send WhatsApp template",
+    "API templates stickyNotes: Tests write nothing",
+    "FE locales/en/voiceqa-departments.json category.*, outcome.* (One of a few choices, Counts as a success), attention.* (tabs by a rule's points); FEAT Android recorder",
+    "FEAT; FE locales/en/messages-settings.json: Messages -> Conversations with web, Instagram, WhatsApp",
+    "FE locales/en/agents-analytics.json bars.intents; voiceqa-reports.json Progress, Why calls were not",
+    "features.md: the chat assistant replies in the language of the customer's latest message (ai-gptcrawler api/langgraph_agent.py:650, api/gptchat.py:718)",
+    "RO menu names: ai-backoffice-frontend apps/ai-workspace/src/locales/ro/*.json (same ids as en)"
+  ],
+  "updated": "2026-12-14"
+}

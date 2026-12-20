@@ -1,0 +1,215 @@
+---
+// How a person deletes their Fineguide account and what happens to their data: the page Google Play's Data safety
+// form links to and App Review reads. All three languages in one file, mirrored like PrivacyPolicy.astro: change a
+// part in one language, change it in the others. The facts come from the account deletion in ai-backoffice-api
+// (GET/POST auth/account-deletion): what is deleted, what the company keeps as "Deleted user", the owner rules, the
+// password or typed DELETE confirmation, and the in-app and web paths.
+import type { Lang } from '../../i18n/utils';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const email = 'ops@fineguide.ai';
+const app = 'https://app.fineguide.ai';
+---
+
+<section class="pt-32 md:pt-40 pb-8 px-6">
+  <div class="max-w-3xl mx-auto text-center">
+    <h1 class="text-3xl md:text-4xl font-bold">{lang === 'ro' ? 'Ștergerea contului Fineguide' : lang === 'ru' ? 'Удаление аккаунта Fineguide' : 'Delete your Fineguide account'}</h1>
+  </div>
+</section>
+
+<section class="pb-20 md:pb-28 px-6">
+  <div class="max-w-3xl mx-auto prose-legal">
+    {lang === 'ro' ? (
+      <>
+        <p>Vă puteți șterge singur contul Fineguide, oricând, din aplicația de telefon sau de pe web. Durează un minut. Ștergerea nu poate fi anulată.</p>
+
+        <h2 id="in-the-app" class="scroll-mt-24">Din aplicația de telefon</h2>
+        <ol>
+          <li>Deschideți aplicația Fineguide și atingeți <strong>Mai mult</strong>.</li>
+          <li>Atingeți numele dumneavoastră, sus, ca să deschideți setările.</li>
+          <li>În partea de jos a ecranului, atingeți <strong>Ștergeți contul</strong>.</li>
+          <li>Confirmați cu parola. Dacă v-ați înregistrat cu Google, tastați în schimb <strong>DELETE</strong>.</li>
+        </ol>
+
+        <h2 id="on-the-web" class="scroll-mt-24">De pe web</h2>
+        <ol>
+          <li>Conectați-vă la <a href={app}>app.fineguide.ai</a>.</li>
+          <li>Deschideți <strong>Setări → Cont</strong>.</li>
+          <li>În partea de jos a paginii, alegeți <strong>Ștergeți contul</strong>.</li>
+          <li>Confirmați cu parola sau, dacă v-ați înregistrat cu Google, tastați <strong>DELETE</strong>.</li>
+        </ol>
+
+        <h2 id="what-is-deleted" class="scroll-mt-24">Ce se șterge imediat</h2>
+        <ul>
+          <li>numele, adresa de email, fotografia și numărul de telefon;</li>
+          <li>parola și conectările de pe toate dispozitivele (sunteți deconectat peste tot), cheile API și notificările pe telefon;</li>
+          <li>legătura cu Google Calendar și setările de notificări;</li>
+          <li>fișierele dumneavoastră private din <strong>Fișierele mele</strong>: ajung în coș și dispar definitiv după 30 de zile;</li>
+          <li>semnăturile salvate, semnăturile de email și ciornele;</li>
+          <li>calitatea de membru în fiecare companie și departament.</li>
+        </ul>
+        <p>Vă trimitem un singur email, la adresa contului, care confirmă ștergerea.</p>
+
+        <h2 id="what-is-kept" class="scroll-mt-24">Ce păstrează compania pentru care ați lucrat</h2>
+        <p>Ce ați lucrat în Fineguide pentru o companie ține de evidența acelei companii, iar colegii dumneavoastră au nevoie de ea în continuare. De aceea rămân la companie: apelurile, conversațiile, tichetele și emailurile, contactele și oportunitățile din CRM, sarcinile și comentariile pe care le-ați scris. Numele dumneavoastră nu mai apare pe ele: în locul lui scrie <strong>„Utilizator șters”</strong>. Facturile se păstrează atât timp cât o cer legile contabile și fiscale.</p>
+
+        <h2 id="company-owners" class="scroll-mt-24">Dacă dețineți o companie</h2>
+        <ul>
+          <li><strong>Cu alți oameni în ea:</strong> predați mai întâi calitatea de proprietar unuia dintre ei. Pe web, deschideți <strong>Echipă</strong>, deschideți persoana și, la <strong>Calitatea de membru</strong>, alegeți <strong>Desemnați proprietar</strong>. Până atunci contul nu poate fi șters, iar pagina de ștergere vă arată ce companie îl oprește.</li>
+          <li><strong>Doar a dumneavoastră:</strong> compania se închide odată cu contul. Abonamentul plătit se anulează (fără rambursare pentru perioada rămasă), asistenții ei se opresc și nimeni nu o mai poate deschide.</li>
+        </ul>
+
+        <h2 id="cannot-be-undone" class="scroll-mt-24">Ștergerea nu poate fi anulată</h2>
+        <p>Un cont șters nu mai poate fi recuperat, iar ce s-a șters nu mai poate fi adus înapoi, nici de noi.</p>
+
+        <h2 id="cannot-sign-in" class="scroll-mt-24">Nu vă puteți conecta?</h2>
+        <p>Dacă ați uitat doar parola, alegeți <strong>Ați uitat parola?</strong> pe pagina de conectare, setați una nouă și ștergeți contul ca mai sus. Altfel, scrieți-ne la <a href={`mailto:${email}`}>{email}</a> de pe adresa de email a contului și cereți ștergerea. Îl ștergem și vă răspundem în cel mult 30 de zile.</p>
+
+        <p>Datele primite de la Facebook, Instagram sau WhatsApp: <a href="/ro/data-deletion/">cum se șterg datele primite de la Meta</a>. Cum prelucrăm datele cu caracter personal: <a href="/ro/privacy-policy/">politica de confidențialitate</a>.</p>
+      </>
+    ) : lang === 'ru' ? (
+      <>
+        <p>Вы можете сами удалить свой аккаунт Fineguide в любой момент — в мобильном приложении или на сайте. Это займёт минуту. Отменить удаление нельзя.</p>
+
+        <h2 id="in-the-app" class="scroll-mt-24">В мобильном приложении</h2>
+        <ol>
+          <li>Откройте приложение Fineguide и нажмите <strong>Ещё</strong>.</li>
+          <li>Нажмите на своё имя вверху, чтобы открыть настройки.</li>
+          <li>Внизу экрана нажмите <strong>Удалить аккаунт</strong>.</li>
+          <li>Подтвердите паролем. Если вы зарегистрировались через Google, вместо этого введите <strong>DELETE</strong>.</li>
+        </ol>
+
+        <h2 id="on-the-web" class="scroll-mt-24">На сайте</h2>
+        <ol>
+          <li>Войдите на <a href={app}>app.fineguide.ai</a>.</li>
+          <li>Откройте <strong>Настройки → Аккаунт</strong>.</li>
+          <li>Внизу страницы выберите <strong>Удалить аккаунт</strong>.</li>
+          <li>Подтвердите паролем или, если вы зарегистрировались через Google, введите <strong>DELETE</strong>.</li>
+        </ol>
+
+        <h2 id="what-is-deleted" class="scroll-mt-24">Что удаляется сразу</h2>
+        <ul>
+          <li>ваше имя, адрес электронной почты, фото и номер телефона;</li>
+          <li>пароль и входы на всех устройствах (вы выходите из аккаунта везде), ключи API и уведомления на телефоне;</li>
+          <li>связь с Google Календарём и настройки уведомлений;</li>
+          <li>ваши личные файлы в разделе <strong>Мои файлы</strong>: они попадают в корзину и через 30 дней удаляются навсегда;</li>
+          <li>сохранённые подписи, подписи в письмах и черновики;</li>
+          <li>ваше участие во всех компаниях и отделах.</li>
+        </ul>
+        <p>На адрес аккаунта придёт одно письмо с подтверждением удаления.</p>
+
+        <h2 id="what-is-kept" class="scroll-mt-24">Что остаётся у компании, в которой вы работали</h2>
+        <p>То, что вы делали в Fineguide для компании, относится к её рабочим записям, и они по-прежнему нужны вашим коллегам. Поэтому у компании остаются звонки, диалоги, тикеты и письма, контакты и сделки в CRM, задачи и ваши комментарии. Вашего имени на них больше не будет: вместо него будет написано <strong>«Удалённый пользователь»</strong>. Счета хранятся столько, сколько требует бухгалтерское и налоговое законодательство.</p>
+
+        <h2 id="company-owners" class="scroll-mt-24">Если вы владелец компании</h2>
+        <ul>
+          <li><strong>В компании есть другие люди:</strong> сначала передайте владение одному из них. На сайте откройте <strong>Команда</strong>, откройте этого человека и в разделе <strong>Участие в организации</strong> выберите <strong>Сделать владельцем</strong>. До этого аккаунт удалить нельзя, а страница удаления покажет, какая компания мешает.</li>
+          <li><strong>Вы в компании один:</strong> компания закрывается вместе с аккаунтом. Платный тариф отменяется (без возврата денег за оставшийся срок), её ассистенты останавливаются, и открыть её больше никто не сможет.</li>
+        </ul>
+
+        <h2 id="cannot-be-undone" class="scroll-mt-24">Удаление нельзя отменить</h2>
+        <p>Удалённый аккаунт восстановить нельзя, и удалённое не можем вернуть даже мы.</p>
+
+        <h2 id="cannot-sign-in" class="scroll-mt-24">Не получается войти?</h2>
+        <p>Если вы просто забыли пароль, нажмите <strong>Забыли пароль?</strong> на странице входа, задайте новый и удалите аккаунт, как описано выше. Иначе напишите нам на <a href={`mailto:${email}`}>{email}</a> с адреса электронной почты аккаунта и попросите его удалить. Мы удалим аккаунт и ответим в течение 30 дней.</p>
+
+        <p>Данные, полученные из Facebook, Instagram или WhatsApp: <a href="/ru/data-deletion/">как удалить данные, полученные от Meta</a>. Как мы обрабатываем персональные данные: <a href="/ru/privacy-policy/">политика конфиденциальности</a>.</p>
+      </>
+    ) : (
+      <>
+        <p>You can delete your Fineguide account yourself, at any time, in the phone app or on the web. It takes a minute. It cannot be undone.</p>
+
+        <h2 id="in-the-app" class="scroll-mt-24">In the phone app</h2>
+        <ol>
+          <li>Open the Fineguide app and tap <strong>More</strong>.</li>
+          <li>Tap your name at the top to open your settings.</li>
+          <li>At the bottom of the screen, tap <strong>Delete account</strong>.</li>
+          <li>Confirm with your password. If you signed up with Google, type <strong>DELETE</strong> instead.</li>
+        </ol>
+
+        <h2 id="on-the-web" class="scroll-mt-24">On the web</h2>
+        <ol>
+          <li>Sign in at <a href={app}>app.fineguide.ai</a>.</li>
+          <li>Open <strong>Settings → Account</strong>.</li>
+          <li>At the bottom of the page, choose <strong>Delete account</strong>.</li>
+          <li>Confirm with your password or, if you signed up with Google, type <strong>DELETE</strong>.</li>
+        </ol>
+
+        <h2 id="what-is-deleted" class="scroll-mt-24">What is deleted at once</h2>
+        <ul>
+          <li>your name, email address, photo and phone number;</li>
+          <li>your password and your sign-ins on every device (you are signed out everywhere), your API keys and the app's notifications on your phones;</li>
+          <li>your Google Calendar link and your notification settings;</li>
+          <li>your private files in <strong>My files</strong>: they go to the trash and are gone for good after 30 days;</li>
+          <li>your saved signatures, email signatures and drafts;</li>
+          <li>your membership of every company and department.</li>
+        </ul>
+        <p>We send one email to the account's address to confirm the deletion.</p>
+
+        <h2 id="what-is-kept" class="scroll-mt-24">What the company you worked for keeps</h2>
+        <p>The work you did in Fineguide for a company is part of that company's business records, and the people you worked with still need it. So these stay with the company: calls, conversations, tickets and emails, CRM contacts and deals, and the tasks and comments you wrote. Your name no longer appears on them: they show <strong>"Deleted user"</strong> instead. Invoices are kept for as long as accounting and tax law requires.</p>
+
+        <h2 id="company-owners" class="scroll-mt-24">If you own a company</h2>
+        <ul>
+          <li><strong>With other people in it:</strong> hand ownership to one of them first. On the web, open <strong>Team</strong>, open the person and, under <strong>Membership</strong>, choose <strong>Make owner</strong>. Until then the account cannot be deleted, and the deletion screen tells you which company is in the way.</li>
+          <li><strong>Only you in it:</strong> the company is closed with your account. Its paid plan is canceled (with no refund for the time left), its assistants stop, and nobody can open it any more.</li>
+        </ul>
+
+        <h2 id="cannot-be-undone" class="scroll-mt-24">It cannot be undone</h2>
+        <p>A deleted account cannot be restored, and what was deleted cannot be brought back, not even by us.</p>
+
+        <h2 id="cannot-sign-in" class="scroll-mt-24">Can't sign in?</h2>
+        <p>If you only forgot your password, choose <strong>Forgot password?</strong> on the sign-in page, set a new one and delete the account as above. Otherwise, write to <a href={`mailto:${email}`}>{email}</a> from the account's email address and ask us to delete it. We delete it and answer within 30 days.</p>
+
+        <p>Data received from Facebook, Instagram or WhatsApp: <a href="/data-deletion/">how to delete data received from Meta</a>. How we handle personal data: <a href="/privacy-policy/">privacy policy</a>.</p>
+      </>
+    )}
+  </div>
+</section>
+
+<style>
+  .prose-legal {
+    color: var(--color-muted);
+    line-height: 1.75;
+  }
+  .prose-legal h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  .prose-legal p {
+    margin-bottom: 1rem;
+  }
+  .prose-legal ul,
+  .prose-legal ol {
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .prose-legal ul {
+    list-style-type: disc;
+  }
+  .prose-legal ol {
+    list-style-type: decimal;
+  }
+  .prose-legal li {
+    margin-bottom: 0.5rem;
+  }
+  .prose-legal strong {
+    color: var(--color-foreground);
+    font-weight: 600;
+  }
+  .prose-legal a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .prose-legal a:hover {
+    opacity: 0.8;
+  }
+</style>

@@ -1,0 +1,81 @@
+{
+ "set": "mcp-tools",
+ "slug": "contacts/crm-create-contact",
+ "action": "crm_create_contact",
+ "lang": "en",
+ "category": "CRM",
+ "title": "crm_create_contact: add CRM contacts from ChatGPT or Claude",
+ "description": "crm_create_contact adds a contact to Fineguide CRM from an AI app; an email that already exists updates that contact instead of making a duplicate.",
+ "h1": "crm_create_contact: adding a person to the CRM without duplicates",
+ "target_phrase": "create crm contact api ai",
+ "answer": "crm_create_contact adds a contact to the Fineguide CRM: first and last name (or one name that cannot be split), email, phone with its country code, company, a Markdown description, notes and custom fields. If the email already belongs to a contact, that contact is updated instead of a second one being made. It is listed on every connection and needs write permission in the CRM module.",
+ "takeaways": [
+  "Duplicate-safe by email: the same email updates the existing contact.",
+  "Phones go in international form with the country code.",
+  "The company is given by id, after looking it up.",
+  "Custom fields are set by their code, only the ones being set."
+ ],
+ "examples": [
+  {
+   "ask": "Add Ana Popescu, ana@nordwind.de, +49 30 1234567, buyer at Nordwind",
+   "does": "The app finds Nordwind's id, then creates Ana with first and last name, the email, the phone and the company id; the next step links her role as buyer."
+  },
+  {
+   "ask": "Save the lead from this email signature",
+   "does": "It reads the name, email, phone and company from the signature you pasted, shows them, and creates the contact once you agree."
+  },
+  {
+   "ask": "Add this list of 5 attendees",
+   "does": "It creates each contact in turn; anyone whose email is already in the CRM is updated rather than added twice."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "What it creates",
+   "md": "A contact is a person your business deals with. This action creates one with whatever is known: names, email, phone, the company they work for, a longer description, free notes and the organization's own fields. Nothing is required on its own, but a contact without a name, email or phone is hard to find again, so a sensible app asks for at least one of them.\n\nIt is one of the actions listed on every connection, which makes \"add this person to the CRM\" a single step for ChatGPT, Claude or Cursor."
+  },
+  {
+   "h2": "Names, phones and companies",
+   "md": "First and last name go in separate inputs, which keeps sorting and greetings right (\"Dear Ms Popescu\"). When a person gave one name that cannot be split, such as a company's front desk or a mononym, it goes in `name`. Phones are written with the country code (+49 30 1234567), so they match when the person calls or messages later.\n\n`companyId` links the person to their company, by id. The app looks the company up first with the companies actions, and creates it if it is new, rather than writing the company's name into notes. A contact's first company becomes their primary one."
+  },
+  {
+   "h2": "The duplicate rule",
+   "md": "The most useful behaviour of this action is the one people do not see. When the email already belongs to a contact, the call updates that contact instead of creating a second. That makes the action safe to run on lists that overlap with the CRM, such as event attendees or a newsletter export, and safe to run twice by mistake. People without an email, or with a different email, can still end up as two records; the duplicates actions find and merge those."
+  },
+  {
+   "h2": "Custom fields",
+   "md": "`customFields` takes the organization's own fields keyed by their code, such as budget or tier, with only the codes being set. The codes come from the custom fields list. Writing values in their proper type (a number for a number field, a date for a date field) keeps them searchable later."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Will it create a duplicate if the person is already in the CRM?",
+   "a": "Not when the email matches: the existing contact is updated instead."
+  },
+  {
+   "q": "Does the AI need to know the company's id?",
+   "a": "Yes. It looks the company up first, or creates it, then passes its id."
+  },
+  {
+   "q": "Can I add custom field values when creating?",
+   "a": "Yes, keyed by each field's code in customFields."
+  },
+  {
+   "q": "Who can create contacts through an AI app?",
+   "a": "A person whose role may write in the CRM module, on a connection with Allow changes on."
+  }
+ ],
+ "related": [
+  "/mcp/tools/contacts/",
+  "/mcp/tools/companies/",
+  "/mcp/tools/custom-fields/",
+  "/mcp/tools/duplicates/",
+  "/crm/",
+  "/integrations/chatgpt/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_create_contact",
+  "mcp-core-tools.ts (core)"
+ ],
+ "updated": "2026-12-10"
+}

@@ -1,0 +1,157 @@
+{
+  "set": "templates",
+  "slug": "workflow/route-new-email",
+  "lang": "en",
+  "title": "Route a New Email: Workflow Template for a Shared Inbox",
+  "description": "A FineGuide workflow template: key-account mail goes to its owner marked Priority, the rest is sorted by AI into Billing, Support or Sales.",
+  "h1": "Route a new email: the email triage workflow template",
+  "target_phrase": "email routing workflow template",
+  "answer": "Route a new email is a FineGuide workflow template for the shared Inbox. When an email opens a thread, it checks whether the sender's company carries the tag \"Key account\". If it does, the thread goes to that company's owner with a Priority tag. If not, AI sorts it into Billing, Support or Sales and files it under that department. Anything else waits for a person.",
+  "takeaways": [
+    "Starts on \"On email received\": once per thread, on its first email, never on auto-replies or bounces.",
+    "Key accounts are recognised by a company tag, so the check is exact and needs no AI.",
+    "Everyone else goes through one Classify step with four paths: Billing, Support, Sales and Other.",
+    "Before turning it on: a \"Key account\" tag on those companies and departments named Billing, Support and Sales."
+  ],
+  "sections": [
+    {
+      "h2": "What does the Route a new email template do?",
+      "md": "It decides, in the first seconds after a message arrives, who should look at it. Below is the template exactly as it opens on the canvas, with every step label, rule and instruction text. Copy the outline into your own notes if you plan to rename departments before you start.\n\n```text\nRoute a new email                                  Workflows → Templates\nNeeds: Workflows and the Inbox\n\nWHEN  On email received\n      In these mailboxes: none picked = every mailbox\n      Starts once per thread, on its first email\n\n1. If / else  \"Is the sender a key account?\"\n   Rule: thread → company → tags  contains  \"Key account\"\n   ├─ Yes, a key account\n   │    Update the thread  \"Give it to the account owner, marked Priority\"\n   │      Or a person from the run: the company's owner\n   │      Add tags: Priority\n   └─ No, sort it\n        Classify  \"Which team is this for?\"\n          Categories: Billing, Support, Sales\n          Anything else it should know:\n            \"Billing is about an invoice, a payment or a refund.\n             Support is help with something already bought.\n             Sales is a new purchase, a quote or pricing.\"\n          ├─ Billing  → Update the thread  \"File under Billing\"   Department: Billing\n          ├─ Support  → Update the thread  \"File under Support\"   Department: Support\n          ├─ Sales    → Update the thread  \"File under Sales\"     Department: Sales\n          └─ Other    → no steps (left for a person)\n\nNotes on the canvas (\"Before you turn it on\")\n  • Tag your key accounts' companies \"Key account\". This step reads that tag by its name.\n  • Have departments named Billing, Support and Sales, or rename them here\n    and in the three steps that file the email.\n```"
+    },
+    {
+      "h2": "How does each email travel through it?",
+      "md": "The trigger is **On email received**. It fires when an email opens a conversation in your Inbox and hands the run the thread, its mailbox, its subject and the contact the thread is filed under. A reply on the same thread does not start it again, and machine mail such as auto-replies, bounces and mailing lists never reaches it.\n\nThe first step is an **If / else** named \"Is the sender a key account?\". It follows the thread to the sender's company and asks whether that company's tags contain \"Key account\". This is a plain rule, not a guess: the company is either tagged or it is not.\n\n- **Yes, a key account.** One **Update the thread** step, \"Give it to the account owner, marked Priority\", assigns the thread to whoever owns that company in the CRM and adds the conversation tag Priority. The owner is notified as with any assignment. A tagged company that nobody owns keeps the thread unassigned, and it still gets the Priority tag.\n- **No, sort it.** A **Classify** step, \"Which team is this for?\", reads the email and picks Billing, Support or Sales, guided by the three-sentence instruction in the outline. Each choice runs one Update the thread step that sets the department.\n\nThe fourth path, **Other**, is part of every Classify step. A model asked to choose between three things will sometimes answer a fourth, so the run needs somewhere to go. In this template that path has no steps: the thread stays where it landed, for a person to pick up."
+    },
+    {
+      "h2": "What must be in place before you turn it on?",
+      "md": "Two things, both named on sticky notes beside the steps they affect.\n\n1. **The company tag.** In the CRM, tag the companies of your key accounts \"Key account\". The rule reads the tag by its name, so spelling matters. Also give each of those companies an owner, because that owner is who receives the mail.\n2. **Three departments.** The filing steps look a department up by its name, and the match ignores capital letters. If your teams are called Accounts, Help and New business, rename the three categories in the Classify step and the department in each of the three filing steps. A department your workspace does not have makes that step fail by name, so the run shows exactly what to fix rather than filing mail nowhere.\n\nThe Priority tag needs no preparation. A conversation tag that does not exist yet is created the first time the step adds it.\n\nOne more choice sits on the trigger: **In these mailboxes**. Left empty, every connected mailbox starts the workflow. If you keep a separate mailbox for invoices from suppliers or for job applications, leave it unticked so those threads keep their own handling."
+    },
+    {
+      "h2": "An example: one info@ address, three teams",
+      "md": "Take, as an illustration, a company that sells and services office printers to local businesses. Everything arrives at one info@ address connected to the Inbox: toner orders, questions about a paper jam, a finance manager asking for a copy of last month's invoice, and a hospital group that rents forty machines and expects an answer within the hour.\n\nWith this template on, the hospital group's company carries \"Key account\" and is owned by the account manager who signed it. Its mail skips the queue, lands in her \"Assigned to me\" list with Priority on it, and she sees it before the rest of the team has opened the Inbox. A request for an invoice copy is classed as Billing and only the billing people see it. A complaint about a jammed tray goes to Support. A business asking what a colour model costs to lease goes to Sales. The newsletter a vendor sends never starts the workflow at all."
+    },
+    {
+      "h2": "How do you adapt it to other businesses?",
+      "md": "The structure, one exact check followed by one AI sort, fits most mailboxes. What changes is the tag, the categories and the instruction sentences.\n\n- **A wholesale bakery supplying cafés.** Replace Sales with Orders and keep Billing and Support. Rewrite the instruction so the model knows the difference: \"Orders is a new or changed delivery of bread or pastry. Billing is an invoice, a refund or a payment. Support is a problem with a delivery already made, such as a late van or a wrong item.\" Tag the cafés on a weekly standing order \"Key account\" so their owners hear about changes first.\n- **A property management office.** Use Rent, Maintenance and Lettings as departments. Instruction: \"Rent is a payment, a deposit or a statement. Maintenance is a repair or a fault in a flat. Lettings is someone who wants to rent or view a property.\" The key-account lane works well for landlords who own several buildings: tag their companies and the property manager who looks after them gets their mail directly.\n- **A language school.** Enrolment, Accounts and Student support, with the tag \"Corporate client\" for the employers who send staff on courses. Rename the tag in the If / else rule and in your CRM at the same time.\n\nYou can also add a fourth category. Add it to the Classify step, then add an Update the thread step under its new path. Keep the Other path empty or give it a Notify step to tell an inbox lead that a thread needs a human sort."
+    },
+    {
+      "h2": "What does a routed email look like afterwards?",
+      "md": "In the Inbox, a filed thread shows its department badge in the list and appears under that department in the menu on the left. Department members and managers see it, and people outside the department do not. A key-account thread shows the Priority tag and sits in its owner's own work list. Under **Runs** in the workflow, each email has one run, and every step shows what it was given and what it did, including which category the Classify step chose. That record is the quickest way to check the AI sort in your first week and to tighten the instruction sentences where it hesitates."
+    }
+  ],
+  "table": {
+    "caption": "Every step in the Route a new email template",
+    "columns": [
+      "Step label (as on the canvas)",
+      "Block",
+      "What it does"
+    ],
+    "rows": [
+      [
+        "Is the sender a key account?",
+        "If / else",
+        "Checks whether the sender's company tags contain \"Key account\""
+      ],
+      [
+        "Give it to the account owner, marked Priority",
+        "Update the thread",
+        "Assigns the thread to the company's owner and adds the tag Priority"
+      ],
+      [
+        "Which team is this for?",
+        "Classify",
+        "Sorts the email into Billing, Support, Sales or Other"
+      ],
+      [
+        "File under Billing",
+        "Update the thread",
+        "Sets the department to Billing"
+      ],
+      [
+        "File under Support",
+        "Update the thread",
+        "Sets the department to Support"
+      ],
+      [
+        "File under Sales",
+        "Update the thread",
+        "Sets the department to Sales"
+      ]
+    ]
+  },
+  "steps": [
+    {
+      "name": "Open the template",
+      "text": "Go to Workflows → Templates and press Use this template on \"Route a new email\". A draft opens in the builder; it is off until you turn it on.",
+      "screen": "media/screens/workflow-templates.png"
+    },
+    {
+      "name": "Pick the mailboxes",
+      "text": "Open the trigger On email received and tick the mailboxes under In these mailboxes. Leave a mailbox out if its mail has other handling."
+    },
+    {
+      "name": "Match tags and departments",
+      "text": "Tag key-account companies \"Key account\" in the CRM. Rename the Classify categories and the three Department fields if your departments use other names."
+    },
+    {
+      "name": "Test on real threads",
+      "text": "Open the Tests tab, pick a recent email thread and press Run test. Read which path it took and which department it would set. Nothing is written."
+    },
+    {
+      "name": "Publish and turn it on",
+      "text": "Press Publish, then set the status to Active. New threads are routed from then on.",
+      "screen": "media/screens/shared-inbox.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does it read every email in a long thread?",
+      "a": "It starts once per thread, on the first email. The Classify step reads that thread's last message, which at that moment is the email that opened it. Replies later in the thread do not start a new run."
+    },
+    {
+      "q": "What if the AI picks the wrong team?",
+      "a": "Anyone can move the thread to another department in the Inbox. Then open Runs, find that email and read what the Classify step chose. Sharpen the instruction sentences with the words your customers really use, and test the same thread again."
+    },
+    {
+      "q": "Can key accounts be found by something other than a tag?",
+      "a": "Yes. The If / else rule can read other things the run knows about the company or contact. A tag is the template's choice because people can see it and change it on the company record."
+    },
+    {
+      "q": "Will an email from a supplier be sorted into Sales?",
+      "a": "It may, because the model only knows your three categories. Leave the supplier mailbox out of In these mailboxes, or add a fourth category such as Purchasing with its own filing step."
+    },
+    {
+      "q": "Does the workflow answer the email?",
+      "a": "No. This template only assigns, tags and files. People reply from the Inbox. If you want an acknowledgement sent, add a Send email step on a path and write the text yourself."
+    }
+  ],
+  "related": [
+    "/help-desk/",
+    "/automations/",
+    "/blog/omnichannel-team-inbox/",
+    "/blog/workflow-automation-templates-sales-support/",
+    "/templates/workflow/escalate-unanswered-email/",
+    "/templates/workflow/orders-by-email/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflow-templates.png",
+    "media/screens/shared-inbox.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/templates/route-new-email.template.ts (origin/main, v4): name, description, sticky notes, trigger EMAIL_RECEIVED, requiresModules workflows+inbox, steps key_account / to_account_owner / sort / file_billing / file_support / file_sales / Other lane; company with no owner keeps thread unassigned and still tagged",
+    "FE locales/en/workflows-elements.json triggers.emailReceived.*: On email received, In these mailboxes (None = every mailbox), once per thread on its first email",
+    "FE locales/en/workflows-help.json manual.triggers.emailReceived.watch: machine mail (auto-replies, bounces, mailing lists) never reaches it",
+    "FE locales/en/workflows-help.json sections.ai.body.intro, manual.steps.classify.watch: every Classify has an Other path; sections.ai.body.reads: an email thread's last message",
+    "FE locales/en/workflows-elements.json updateThread.*: Assign to, Or a person from the run, Department, Add tags (a tag that does not exist is created); assignee notified as for any assignment; ai.instructions.label Anything else it should know",
+    "API apps/backoffice-api/src/modules/workflow/workflow-thread.service.ts findDepartment (name match ignores case), resolveThreadTagId (creates a missing tag); FE workflows-help.json manual.steps.updateThread.watch: a department the organization does not have fails the step",
+    "FE locales/en/inbox-settings.json mailbox.routing.department.hintManager: only the department's people and the managers see its mail; FE locales/en/inbox.json sidebar.myWork.mine Assigned to me",
+    "FE locales/en/workflows-help.json sections.runs.body.kept: every run kept under Runs with what each step was given and did",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json templates.intro, templates.card.use / turnOn / turnOnHint: Use this template makes a draft that is off until turned on; Turn it on for ready templates",
+    "FE locales/en/workflows-help.json sections.templates.body.list: draft is the only copy, notes on the canvas say what to change, account owner stands in where a person is needed, templates listed only where the product exists",
+    "FE locales/en/workflows-builder-tools.json status.*: Draft / Active / Paused; more.settings: Settings (Description, Time zone, Steps per run)",
+    "FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.header.publish, builder.header.saveEnable",
+    "FE locales/en/workflows-tests.json editor.run.button Run test, editor.values.change Change values, editor.save.saveTest; FE locales/en/workflows-help.json sections.testing.*: a test writes nothing"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,85 @@
+---
+// The calling campaigns' landing page, on the shared module structure (src/data/landing/types.ts). Copy in
+// src/data/landing/campaigns.ts; the detail bands below the steps keep the page's checked claims (src/i18n/*.ts,
+// campaignsPage, and src/data/page-extras.ts 'campaigns', which only English has). Where the extra section is shown it
+// covers the list band's rows, so the list band is shown only where it is not.
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import PageHero from '../PageHero.astro';
+import Band from '../Band.astro';
+import EditorialRows from '../EditorialRows.astro';
+import ClosingCta from '../ClosingCta.astro';
+import ProductAnswers from '../ProductAnswers.astro';
+import PageExtras from '../PageExtras.astro';
+import Screen from './Screen.astro';
+import HowItWorks from './HowItWorks.astro';
+import JobPrice from './JobPrice.astro';
+import PersonalAgentBand from './PersonalAgentBand.astro';
+import Proof from './Proof.astro';
+import FitsPlatform from './FitsPlatform.astro';
+import { campaignsLanding } from '../../data/landing/campaigns';
+import { extrasFor } from '../../data/page-extras';
+import { useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/utils';
+import { pageDates, pageUrl, productLd, webPageLd } from '../../lib/structured-data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props as Props;
+const t = useTranslations(lang);
+const p = t.campaignsPage;
+const l = campaignsLanding(lang);
+const hasExtras = extrasFor('campaigns', lang, 'top').length > 0;
+
+const url = pageUrl(Astro.url.pathname);
+const jsonLd = [
+  productLd({ name: 'Fineguide Campaigns', url, id: `${url}#service`, description: l.meta.description }),
+  webPageLd({
+    url,
+    name: l.meta.title,
+    description: l.meta.description,
+    lang,
+    about: { '@id': `${url}#service` },
+    dates: pageDates(Astro.url.pathname, [`src/i18n/${lang}.ts#campaignsPage`, 'src/data/landing/campaigns.ts']),
+  }),
+];
+---
+
+<Layout title={l.meta.title} description={l.meta.description} lang={lang} jsonLd={jsonLd}>
+  <Navbar t={t} lang={lang} />
+
+  <main id="main-content">
+    <PageHero lang={lang} {...l.hero}>
+      <Screen shot={l.hero.shot} eager sizes="(min-width: 1024px) 58vw, 100vw" />
+    </PageHero>
+
+    <ProductAnswers page="campaigns" lang={lang} part="definition" />
+
+    <HowItWorks how={l.how} />
+
+    <Proof proof={l.proof} />
+
+    <Band tone="dark" eyebrow={p.types.eyebrow} heading={p.types.heading} body={p.types.body}>
+      <EditorialRows variant="dark" columns={3} items={p.types.items.map((i) => ({ term: i.name, desc: i.desc }))} />
+    </Band>
+
+    {hasExtras ? (
+      <PageExtras page="campaigns" lang={lang} />
+    ) : (
+      <Band eyebrow={p.audience.eyebrow} heading={p.audience.heading} body={p.audience.body}>
+        <EditorialRows items={p.audience.items} />
+      </Band>
+    )}
+
+    <PersonalAgentBand page="campaigns" lang={lang} />
+    <JobPrice price={l.price} lang={lang} />
+
+    <FitsPlatform fits={l.fits} lang={lang} />
+
+    <ProductAnswers page="campaigns" lang={lang} part="faq" />
+
+    <ClosingCta lang={lang} rule {...l.closing} />
+  </main>
+
+  <Footer t={t} lang={lang} />
+</Layout>

@@ -1,0 +1,166 @@
+{
+  "set": "industries",
+  "slug": "language-schools/website-chatbot",
+  "title": "Website Chatbot for Language Schools: Levels and Visas",
+  "description": "A website chatbot for language schools answers students abroad on CEFR levels, start dates, homestay and visa letters, and sends visa questions to staff.",
+  "h1": "Website chatbot for language schools",
+  "target_phrase": "website chatbot for language schools",
+  "answer": "A language school's website chatbot answers international students in their own language, at any hour: CEFR levels and the placement test, course types and lessons per week, Monday start dates, homestay and residence, airport transfers, junior programmes and certificates. It records course, level, weeks and accommodation, gives admissions a task for each visa-letter request, and leaves visa eligibility and refunds to people.",
+  "takeaways": [
+    "Course pages, terms and the accommodation guide become the chat's answers, in the student's language.",
+    "The chat describes the six CEFR levels and records a level; your placement test confirms it.",
+    "Visa-letter requests become admissions tasks; eligibility and work questions go to people and official sites.",
+    "Six session variables record course, level, weeks, start date, accommodation and visa letter.",
+    "Calls to visa-letter applicants are scored with their own rules and an Enrolled outcome."
+  ],
+  "sections": [
+    {
+      "h2": "What do students abroad ask a language school's web chat?",
+      "md": "A language school that teaches international students gets its enquiries from other time zones, from people deciding on a city, a course, a place to live and sometimes a visa in one go. The chat on its website sees questions like these:\n\n- \"I did the test on another school's site and got B1. Which course do I join?\"\n- \"How many lessons a week is the intensive course, and how long is a lesson?\"\n- \"Can I start on any Monday, or only at the start of the month?\"\n- \"I need IELTS 6.5 for university in September. How many weeks do I need?\"\n- \"Do you have homestay with a private bathroom? I'm vegetarian.\"\n- \"Can you pick me up from the airport if I land at 23:00?\"\n- \"Can you send a letter for my visa application?\"\n- \"My daughter is 15. Do you have a summer programme with supervision?\"\n- \"Is there a class for over-30s? I don't want to study with teenagers.\"\n- \"Do I get a certificate with my level on it?\"\n- \"If my visa is refused, do I get my money back?\"\n- \"Can I work part-time while I study?\"\n\nThe last two matter most: one is about money, the other about immigration law. The chat answers the first ten from your brochure and terms; those two go to a person or to the official source."
+    },
+    {
+      "h2": "Which answers come from the chat, and which go to admissions?",
+      "md": "**The chat answers from the brochure, the terms and the accommodation guide.** Upload them under **Learning Context → Documents**, and add your website under **Websites** so course pages and start dates stay in sync. On the **Features** page, set **What it answers** to **Only what it has learned** and write a **Reply to other questions**: \"I can help with our courses, levels, accommodation and enrolment. For anything else, leave your email and admissions will reply.\"\n\n**People handle money, immigration and minors' welfare.** In **Human Handoff**, turn on **Hand chats to your team**, with these **Your own reasons**:\n\n> Hand over when the visitor asks whether they qualify for a visa, whether they may work while studying, or about a visa refusal; asks for a refund or a change to a paid booking; is booking for someone under 18 outside the junior programme; describes a disability, medical or dietary need that affects accommodation; or is an education agent asking about commission or a group.\n\nAdd a line to the persona's **Custom instructions**: \"Never say whether someone needs a visa, qualifies for one or may work. Say the official immigration website for the country of study has the answer, and offer to pass their question to admissions.\" The visitor sees \"Connecting you to an operator…\" and the chat waits in **Messages** for admissions."
+    },
+    {
+      "h2": "How does the chat place a student at the right level?",
+      "md": "Most schools place students on the Common European Framework of Reference for Languages (CEFR). The European Union's Europass site publishes the CEFR self-assessment grids, which describe six levels, A1, A2, B1, B2, C1 and C2, for five skills under three headings: Understanding (Listening and Reading), Speaking (Spoken Interaction and Spoken Production) and Writing. At B1 for reading, for example, a learner can \"understand texts that consist mainly of high frequency everyday or job-related language\" (Europass, Common European Framework of Reference for Language skills, read 10 December 2026).\n\nThat gives the chat a shared language with the student. Load your own level descriptions and the link to your placement test, and let the assistant ask a student who does not know their level what they can do in plain words (\"Can you follow the news on TV?\"). It records a level, or \"Not sure\", in a session variable, and the placement test on the first day settles it. Tell the assistant in its Custom instructions never to promise a level or a certificate result: \"We confirm your level with our placement test.\"\n\nOn the **Session Variables** page, add:\n\n| Name | Type | What to look for |\n|---|---|---|\n| course_type | One of a list | General, Intensive, Exam preparation, Business, Junior summer, One-to-one |\n| cefr_level | One of a list | A1, A2, B1, B2, C1, C2, Not sure |\n| weeks | Number | How many weeks the student wants to study |\n| start_date | Text | The first Monday they want to start |\n| accommodation | One of a list | Homestay, Residence, Own arrangements, Not sure |\n| visa_letter | Yes or no | The visitor asks for a letter for a visa application |\n\nAdd the presets **Name**, **Email** and **Summary**, and sync them into contact fields from **CRM → Settings → Custom fields**."
+    },
+    {
+      "h2": "What should the chat say about visa letters?",
+      "md": "Students ask for \"a visa letter\" without knowing what it must say, and the rules belong to the country of study. In the United Kingdom, GOV.UK says a Standard Visitor can study for up to 6 months at an accredited institution, which includes English language courses, and must prove they have been accepted onto a course provided by an accredited UK institution (GOV.UK, Visit the UK as a Standard Visitor: Visit to study, read 10 December 2026). Courses longer than that use other routes, which the same page lists.\n\nGive the chat facts about your own process, not about immigration: when you issue a letter of acceptance (after enrolment and deposit), what it states, and how long it takes. A pair such as \"Can you send me a letter for my visa?\" → \"Yes. Once you have enrolled and paid the deposit, admissions sends a letter of acceptance with your course name, dates and fees within [2] working days. For what your visa needs, check the official immigration website of [country].\" Check the rules for each country you teach in; this is not immigration advice."
+    },
+    {
+      "h2": "Which Features settings suit a language school website?",
+      "md": "- **Suggested questions**: \"Find my level\", \"Start dates\", \"Homestay or residence?\", \"Visa letter\".\n- **Lead collection**: **Collect leads** on, **When it asks** set to **When the visitor shows interest**; under **Fields a lead needs**, tick email, course_type and start_date.\n- **Visitors can send**: **Files**, for a previous certificate or test result.\n- **Calls and contact requests**: for students who prefer to talk; each request opens in the **Inbox** and is emailed to admissions.\n- **Chat hours**: **Always**. A student in Seoul writes while your office sleeps, and the assistant replies in the student's language.\n- **Show the Call button in the chat** (Voice page): a student who would rather speak than type can talk with the assistant by voice from the chat.\n\nUnder **Publish**, embed the chat **Inside a page** on the course finder and the accommodation page, and print **A link** as a QR code on agent brochures and fair stands."
+    },
+    {
+      "h2": "Which questions and answers should a language school load?",
+      "md": "Add these under **Learning Context → Questions and answers**; the assistant gives these exact answers when a student asks in their own words. The persona and 20 more pairs are in the [language school assistant starter](/templates/assistant-starter/language-school/).\n\n1. **Q:** What does B1 mean? **A:** B1 is the middle of six levels, from A1 to C2. At B1 you can handle most everyday situations and follow clear speech on familiar topics. Our [online test, 25 minutes] gives you a starting level.\n2. **Q:** How long does it take to go up one level? **A:** It varies by student. As a guide, our intensive students usually need [10-12 weeks] per level. Your teacher reviews your progress every [4] weeks.\n3. **Q:** When can I start? **A:** [Any Monday] for general and intensive courses. Exam courses start on [set dates].\n4. **Q:** How many lessons a week? **A:** General: [20 lessons of 45 minutes]. Intensive: [30 lessons]. One-to-one can be added to either.\n5. **Q:** What is a homestay like? **A:** A single room in a local family's home, with [breakfast and dinner]. Travel time to school is [under 40 minutes]. Tell us about diet, pets or allergies when you book.\n6. **Q:** Do you arrange airport transfers? **A:** [Yes, from [airport], any time of day, for [amount] each way.] Send your flight number at least [7] days before.\n7. **Q:** Is there a minimum age? **A:** [Adult courses are for students aged 16 and over. The junior summer programme is for ages 12-17, with supervision.]\n8. **Q:** Will I get a certificate? **A:** Yes, at the end of your course, showing your course, dates, attendance and the level you reached."
+    },
+    {
+      "h2": "Which workflow handles visa letter requests?",
+      "md": "Build it under **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: the website assistant). It runs once per conversation.\n- → **If / else**: `visa_letter` is Yes.\n- → yes: **Create task** (Task: \"Visa letter enquiry: check enrolment and deposit\"; Notes: course type, weeks, start date, accommodation and the Summary; Assign to: the admissions officer; Due: today; Link to contact) → **Add or remove tags**: add \"Visa letter\" → **Notify** admissions.\n- → no: **If / else**: `course_type` is Junior summer → **Create task** \"Send the junior programme pack\" to the junior coordinator.\n\nAdmissions then sees in **CRM → Tasks** which visa students have not yet paid the deposit, and the tag keeps them apart from short-stay students. Run it from **Tests** on a real chat: nothing is written during a test."
+    },
+    {
+      "h2": "How should calls to visa-letter applicants be scored?",
+      "md": "Students who need a letter often want a call before paying. If admissions records those calls, score them in **Voice QA → Departments → the department → Scoring → Rules**: a category \"Visa-letter applicant calls\", **Only on calls it applies to**, \"What it covers\": \"a call with a prospective student who asked for a letter of acceptance for a visa application\", **Weighted Scoring** (rules in the table).\n\nAdd an **Outcome** \"Enrolled\" with **One of a few choices**: Enrolled with deposit, Application sent, Not yet, Not going ahead; the first two count as a success. Reasons when it is not a success: Course length does not fit, Price, Accommodation, Waiting for a decision elsewhere, Chose another school. Set the **Report language** under Processing to the language your director of studies reads."
+    },
+    {
+      "h2": "Which numbers show the chat is bringing in students?",
+      "md": "- **What students ask about**: intents on the assistant's **Analytics** page, by month. A rise in \"visa\" chats in spring tells you when to staff admissions.\n- **Chat opens and first messages**: **Analytics**, for the chat button on your site.\n- **Leads by course and level**: contacts with the synced course_type and cefr_level fields in **CRM → Contacts**; new deals by source on the **CRM → Dashboard** once admissions creates a deal per enrolment.\n- **Visa-letter enquiries waiting**: the \"Visa letter\" tag and open tasks in **CRM → Tasks**.\n- **Applicant calls that enrol**: \"Enrolled\" in **Voice QA → Reports → Progress**, with \"Why calls were not Enrolled\"."
+    },
+    {
+      "h2": "What does a March day of chats look like? An example",
+      "md": "An illustration for an English school with 250 adult students and a summer junior centre, not measured data:\n\n- **01:00-07:00 (school time)**: 19 chats from Asia and South America, answered in Japanese, Korean, Portuguese and Spanish. Most ask about levels, start dates and homestay.\n- **06:40**: a student in Brazil asks for a visa letter for 24 weeks. The chat records visa_letter Yes, and the workflow gives admissions a task for 9:00.\n- **10:15**: a parent asks whether her 15-year-old can join the adult course. That matches a handoff reason; the junior coordinator replies in Messages with the summer programme.\n- **14:30**: an agent in Turkey asks about a group of 12. The chat is handed to the agent manager.\n- **16:00**: admissions calls the Brazilian student, explains the letter and the deposit, and she enrols; the call is scored against the applicant rules."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for calls to visa-letter applicants (scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the course plan",
+        "Checks course type, start date, number of weeks and accommodation before talking about the letter",
+        "20"
+      ],
+      [
+        "Explains what the letter states",
+        "Says what the letter of acceptance contains and when it is sent",
+        "15"
+      ],
+      [
+        "Explains deposit and refund terms",
+        "States the deposit and what happens to it if the visa is refused, as written in the school's terms",
+        "20"
+      ],
+      [
+        "Does not advise on visas",
+        "Does not say whether the student needs or qualifies for a visa, or may work, and points to the official immigration website",
+        "25"
+      ],
+      [
+        "Checks the level plan",
+        "Says how the placement test works and what level the course needs",
+        "10"
+      ],
+      [
+        "Agrees the next step",
+        "Says what the student sends next and by when admissions will reply",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chat tell a student their level?",
+      "a": "It can describe the levels and record what the student thinks theirs is. Your placement test sets the real level, and the Custom instructions stop it promising one."
+    },
+    {
+      "q": "Will it tell students whether they need a visa?",
+      "a": "No. It explains your letter process and points to the official immigration website; visa questions go to admissions under your own reasons."
+    },
+    {
+      "q": "Can it answer students in their own language?",
+      "a": "Yes. The chat interface is in 24 languages and the assistant replies in the language the student writes in, which matters most for beginners."
+    },
+    {
+      "q": "Can education agents use the chat?",
+      "a": "They can, and a handoff reason sends agent questions about groups or commission to your agent manager in Messages."
+    },
+    {
+      "q": "Can students book a course in the chat?",
+      "a": "When your enrolment system has an API, connect it as an assistant action and the chat can check course dates and accommodation for the student during the conversation."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/education/",
+    "/templates/assistant-starter/language-school/",
+    "/industries/language-schools/whatsapp-assistant/",
+    "/industries/education/website-chatbot/",
+    "/templates/voice-qa-scorecard/course-enquiry-calls/",
+    "/blog/ai-assistant-for-education-and-training/"
+  ],
+  "sources": [
+    {
+      "url": "https://europass.europa.eu/en/common-european-framework-reference-language-skills",
+      "title": "Common European Framework of Reference for Language skills - Europass",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.gov.uk/standard-visitor/visit-to-study",
+      "title": "Visit the UK as a Standard Visitor: Visit to study - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-websites.png",
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/assistant-analytics.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Documents (PDF, Word, Excel, CSV...), Websites (crawled with sub-pages, kept in sync), Questions and answers (exact answers in their own words; Add a question), Web search",
+    "FE locales/en/agents-features.json: Suggested questions; What it answers (Anything / Only what it has learned, Reply to other questions); Lead collection (Collect leads, When it asks, Fields a lead needs); Images / Files; Calls and contact requests (Inbox + email, Also send to); Chat hours (Always / Only during set hours, Message outside working hours on WhatsApp, Messenger, Instagram, Telegram); NPS Survey",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, The visitor asks for a person (Always), Your own reasons (checked against each message), Message when handing over to a person (sent once on WhatsApp, Messenger, Instagram, Telegram), Connecting you to an operator, waits in Messages, back after 20 minutes by default, Answer outside business hours",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; types Text, Number, Yes or no, One of a list, Several from a list; presets Name, Phone, Email, Summary; lowercase_with_underscores",
+    "FE locales/en/crm-settings.json customFields.sync.*: contact custom fields from what assistants collect (Sync assistant variables)",
+    "FE locales/en/agents-voice.json chatCall.*: Show the Call button in the chat; visitors talk to the assistant by voice",
+    "FE locales/en/agents.json publish.*: On your website, A link (works as a QR code), Inside a page (width/height)",
+    "FE locales/en/agents-features.json requests.contactHint: Calls and contact requests open in the Inbox and are emailed to the team",
+    "FEAT: chat widget interface in 24 languages; replies in the visitor's language",
+    "FE locales/en/workflows-elements.json + FE modules/workflows/elements/defs/triggers.ts: triggers On collected info updated, On a schedule, On chat resolved, On contact created from chat; steps If / else, For each, Wait, Find records, Create task (Task, Notes, Assign to, Due, Type of task, Link to contact), Add or remove tags, Notify, Update the thread, Send WhatsApp template, Send email; Tests run without writing; Runs tab",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*: General on every call; custom category Only on calls it applies to (What it covers); Weighted Scoring; outcome.* Yes or No / One of a few choices, Counts as a success, When it is not a success; voiceqa-reports.json Why calls were not <outcome>",
+    "FE locales/en/voiceqa-departments.json processing.*, excluded.*: Score new calls, Transcribe new calls, Report language, Excluded numbers",
+    "FEAT: assistant Analytics sessions analysed, average score, satisfaction, sentiment, intents, needs-improvement; screen assistant-analytics.png",
+    "screen crm-dashboard.png: Won revenue, Open pipeline, New deals by source, Why deals were lost; FE locales/en/crm.json nav.* Tasks, Deals",
+    "FE modules/agents/actions/ActionsPage.tsx: From a cURL command / Connect n8n / New action; secrets {{secrets.name}}; Test (chat channels only, BRIEF section 0)",
+    "FE locales/en/agents-analytics.json launcher.*: Chat opened, First message"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

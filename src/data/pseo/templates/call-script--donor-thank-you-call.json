@@ -1,0 +1,120 @@
+{
+  "set": "templates",
+  "slug": "call-script/donor-thank-you-call",
+  "lang": "en",
+  "title": "Donor Thank-You Call Script (AI Outreach Campaign)",
+  "description": "A donor thank-you call script for AI outreach campaigns: thanks within a week, one true update, contact preferences, and no ask of any kind.",
+  "h1": "Donor thank-you call script",
+  "target_phrase": "donor thank you call script",
+  "answer": "This script thanks donors by AI phone call within a week of their gift, as an outreach campaign. The assistant says it is automated and asking for nothing, thanks them, shares one true update about what the gift supports, answers simple questions and asks how they prefer to hear from the charity. It never asks for money, never states the amount and never discusses tax.",
+  "takeaways": [
+    "A thank-you call with no ask of any kind, even when the donor offers.",
+    "One true update about the programme the gift supports.",
+    "Each donor's contact preference is recorded the same day.",
+    "The call points to the written receipt and never discusses tax.",
+    "In-memory, anonymous and major gifts are left to a person."
+  ],
+  "sections": [
+    {
+      "h2": "The donor thank-you call script",
+      "md": "Set up the campaign with these blocks in the wizard's order and fill in each [bracket] with your charity's details.\n\n```text\nCAMPAIGN DETAILS\nName:           Thank-you calls - gifts received [week]\nCampaign type:  Outreach (you write the call script yourself)\nDescription:    First-time and returning donors whose gift arrived in the last 7 days\n                and who gave a phone number with consent to be called. Thanks only.\n                No ask of any kind.\n\nAI AGENT\nAssistant:      [your charity's voice assistant]\nFirst message:  Hello {{firstName}}, this is the automated assistant calling for\n                [Charity name], from [number]. I'm calling just to say thank you for\n                your recent gift. I'm not asking for anything.\n\nCustom script:\nYou call {{firstName}} for [Charity name] to thank them for their gift in\n{{gift_month}} to {{gift_purpose}}. You are an automated assistant and you said so.\n\n1. If now is not a good time, say thank you anyway, wish them a good day, end the call.\n2. Thank them warmly in your own words, in one or two sentences.\n3. Share one true update about {{gift_purpose}}: [one sentence from this month's\n   programme report]. Nothing more.\n4. Ask: \"Is there anything you'd like to know about our work?\" Answer only from what\n   you have learned about [Charity name]. If you do not know, say the supporter care\n   team will reply by email.\n5. Ask: \"How would you like to hear from us: by email, by post, or not at all for now?\"\n   Repeat their choice back.\n6. Never ask for another gift, a monthly gift, an upgrade, a legacy or an event ticket,\n   even if they ask how else to help. Say supporter care will email the options.\n7. Never say the amount of their gift, and never say what the gift means for their\n   taxes. If they ask about a receipt, say it will come by [email or post]\n   from [team name].\n8. If they mention a loss or a hard time, listen, thank them gently, and end the call\n   without further questions.\n9. If they ask not to be called again, confirm and end the call.\n10. Close: thank them once more and give [supporter care number].\n\nPlaceholders: {{firstName}} (built in); {{gift_month}}, {{gift_purpose}} (contact\ncustom fields)\n\nRETRY LOGIC\nMax retry attempts:  1\nRetry on:            No answer - after 2880 min\n                     Busy      - after 90 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nChannel:                [line showing the charity's main number]\nMaximum parallel calls: 2\n\nSCHEDULE\nCalling hours:  Mon-Thu 11:00-13:00 and 17:30-19:30, Sat 10:30-12:00\nTime zone:      [your supporters' time zone]\n```"
+    },
+    {
+      "h2": "Why thank donors with a call that asks for nothing?",
+      "md": "A donor's second gift is far less certain than their first, and the thank-you is one of the few moments a charity can shape that. A call within a week, with one true sentence about what the gift supports, tells the donor their money reached real people. The moment the same call asks for more, it becomes a fundraising call, and the donor hears the ask, not the thanks.\n\nSo the script is strict: step 6 bans every kind of ask, including a monthly gift and a legacy, even when the donor asks how else to help. Those questions are passed to supporter care by email, which also gives the donor something in writing. The call also asks how they want to hear from the charity, which is often more valuable than a second gift: a donor who chose \"by post, twice a year\" stays longer than one who receives everything."
+    },
+    {
+      "h2": "Does a thank-you call replace the written receipt?",
+      "md": "No, and the assistant must not suggest it does. In the United States, the IRS page on written acknowledgments (read 10 December 2026) describes the written acknowledgment required to substantiate a charitable contribution of two hundred and fifty dollars or more, and lists what it must contain: the organisation's name, the amount of a cash contribution, a description but not the value of any non-cash contribution, and a statement about any goods or services provided in return. A phone call carries none of that. Step 7 points the donor to the receipt instead and keeps tax out of the conversation entirely; other countries have their own rules for receipts and tax relief, so check yours.\n\nThe call is still an automated call. The FCC's February 2024 ruling (FCC 24-17, read 10 December 2026) confirms that AI technologies that generate human voices are covered by the TCPA's restrictions on artificial voices, so the prior express consent of the called party is needed absent an emergency purpose or exemption. Call only donors who gave consent to be called, and check the rules where your donors live."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Who to leave out**: gifts in memory of someone, gifts from donors in a care setting, anonymous gifts, and major gifts, which deserve a call from a person. Tag them in the CRM and keep them out of the segment.\n- **The update**: write step 3 from your latest programme report. One concrete sentence beats a paragraph: \"Your gift helped keep the night shelter open on 31 nights this month.\"\n- **Unknown purpose**: a donor without gift_purpose is still called; the placeholder is blank and the assistant is told it does not have that detail, so give step 3 a general version.\n- **Counting preferences**: if you want a tally of email, post and no contact, run the questions in steps 4 and 5 as a **Survey** campaign with a consent question first.\n- **Languages**: run separate campaigns with **Call languages** set on the AI agent step for donors who prefer another language."
+    },
+    {
+      "h2": "What should supporter care do after the calls?",
+      "md": "An outreach campaign shows how calls ended in the **Outcome breakdown** (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped). The contact list adds each donor's status, last call, duration, **Result** and the **Recording**, and **Open VoiceQA conversation** opens the transcript.\n\nEach day, read the completed calls for three things: the contact preference from step 5, which you record on the donor's contact; questions promised an email answer in step 4; and anyone who asked not to be called, recorded the same day. If you also score your human fundraisers' calls, keep them in a separate Voice QA department from these thank-you calls, and use the [donor fundraising call scorecard](/templates/voice-qa-scorecard/donor-fundraising-calls/) for the asks."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create an outreach campaign",
+      "text": "In Telephony → Call Campaigns → New campaign, name it for the week's gifts and choose Outreach."
+    },
+    {
+      "name": "Paste the thank-you script",
+      "text": "Choose the charity's assistant, paste the first message and the custom script, and insert {{firstName}}, {{gift_month}} and {{gift_purpose}} with the field buttons."
+    },
+    {
+      "name": "Pick this week's donors",
+      "text": "In Segments, add a segment of donors whose gift arrived in the last 7 days and who agreed to be called, leaving out in-memory, anonymous and major gifts.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Light retries",
+      "text": "Set Max retry attempts to 1, retry no answer after two days and busy after 90 minutes, tick the three Do not retry on reasons, and choose 2 parallel calls on the charity's line."
+    },
+    {
+      "name": "Listen before launching",
+      "text": "Set calling hours and the time zone, make a test call, and ask the assistant how else you can help, to check it does not ask for money."
+    },
+    {
+      "name": "Launch and record preferences",
+      "text": "Launch, then read completed calls daily and save each donor's contact preference on their record.",
+      "screen": "media/screens/campaign-outcome-chart.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will donors mind a call from an automated assistant?",
+      "a": "The first sentence says who is calling, that it is automated and that nothing is being asked. Keep the call short and most donors take it as intended."
+    },
+    {
+      "q": "Why not mention the amount they gave?",
+      "a": "Someone else may answer the phone, and the amount adds nothing to the thanks. The receipt carries the amount."
+    },
+    {
+      "q": "What if a donor wants to give again on the call?",
+      "a": "The assistant thanks them and says supporter care will email the ways to give. Nothing is taken on the call."
+    },
+    {
+      "q": "Should every donor get a thank-you call?",
+      "a": "First gifts and returning donors after a long gap benefit most. Regular monthly donors may prefer an annual call instead of one per gift."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/templates/call-script/lapsed-donor-reactivation/",
+    "/templates/voice-qa-scorecard/donor-fundraising-calls/",
+    "/industries/ngo-fundraising/call-scoring/",
+    "/blog/ai-outbound-call-campaigns/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.irs.gov/charities-non-profits/charitable-organizations/charitable-contributions-written-acknowledgments",
+      "title": "Charitable contributions: Written acknowledgments - Internal Revenue Service",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "title": "FCC Declaratory Ruling FCC 24-17 on AI technologies and the TCPA (CG Docket No. 23-362, released 8 February 2024)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-outcome-chart.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.outreach / survey / promotion: write the script yourself; answers extracted per call into a report; accepted / declined / callback conversion report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message replaces the assistant's greeting, Call languages override for this campaign only, Custom script / Pitch script replaces the assistant's prompt, Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; other tokens are contact custom-field codes",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (commit c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: pick segments or Add all CRM contacts (contacts with a phone number); BRIEF 4.7 CSV/XLSX import; Telephony -> Segments",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed each with Retry after (min), Do not retry on: Person declined the call / Conversation finished / Person asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Channel (SIP / PBX / Twilio trunk, its caller ID), Maximum parallel calls 1-100",
+    "FE locales/en/telephony-campaigns.json schedule.*, checklist.*: start, last day, calling hours per weekday, time zone (Every contact is called on this clock, wherever they are); Test call places a real call with the campaign's exact configuration; Duplicate copies as a new draft",
+    "FE locales/en/telephony-campaigns.json outcomeChart.labels.*: Outcome breakdown Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped; contacts.columns.*: Status, Retries, Last call, Duration, Recording, Result; contacts.row.playRecording, openVoiceQa"
+  ],
+  "updated": "2026-12-10"
+}

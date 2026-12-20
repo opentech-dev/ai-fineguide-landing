@@ -1,0 +1,85 @@
+{
+ "set": "mcp-tools",
+ "slug": "conversations/agents-search-conversations",
+ "action": "agents_search_conversations",
+ "lang": "en",
+ "category": "AI assistants",
+ "title": "agents_search_conversations: search what visitors said",
+ "description": "agents_search_conversations finds Fineguide assistant conversations and messages by what was said, across every assistant, by date, assistant and rating.",
+ "h1": "agents_search_conversations: finding chats by what was said in them",
+ "target_phrase": "search chatbot conversations api",
+ "answer": "agents_search_conversations finds conversations and messages by what was said, across all of the organization's assistants. It narrows by keyword, assistant and dates, and by the visitor's rating (liked, disliked, not rated), and pages through results. It only reads, is listed on every connection, and needs read permission in the Assistants module.",
+ "takeaways": [
+  "Full-text search over what visitors and assistants wrote.",
+  "Works across every assistant, or one.",
+  "Filters: keyword, assistant, date range, rating.",
+  "Read-only."
+ ],
+ "examples": [
+  {
+   "ask": "Did anyone ask about the new subscription this week?",
+   "does": "The app searches the keyword with this week's dates and sums up the questions it found."
+  },
+  {
+   "ask": "Find chats where people mentioned a broken link",
+   "does": "It searches \"broken link\" and lists the conversations with the pages visitors named."
+  },
+  {
+   "ask": "What did unhappy visitors say about delivery?",
+   "does": "It searches delivery with the disliked rating and quotes what they wrote."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "What filters cannot answer",
+   "md": "Conversation lists filter by date, assistant, rating and handoff. Those answer \"how many\" and \"which ones were disliked\", but not \"what are people asking about the new subscription?\". That needs searching the words themselves, which this action does across every conversation the organization's assistants have had."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`filter` holds the keyword (what was said), the assistant's id to keep to one assistant, and a date range in ISO 8601. `rating` keeps conversations the visitor liked (1), disliked (-1) or did not rate (0). `page` and `limit` page through results. The organization is the connection's own; conversations of other organizations are never searched."
+  },
+  {
+   "h2": "Turning results into answers",
+   "md": "A search returns matching conversations and messages; the value is in what an AI app does with them. It can group visitors' questions into themes, quote the most telling messages, count how often a topic came up, and point to the conversations worth reading in full. A product manager can ask on Monday what visitors said about a feature launched on Friday; a support lead can check whether a known issue is still being reported."
+  },
+  {
+   "h2": "From search to fixes",
+   "md": "Searches often reveal questions the assistant answered poorly. The next step is in the knowledge actions: teach the missing answer, re-read the page that changed, or switch off an outdated document. Searching again a week later shows whether the questions still go unanswered."
+  },
+  {
+   "h2": "Reading responsibly",
+   "md": "Conversations contain what visitors wrote, sometimes personal details. The action follows the person's permissions and the connection's organization, and nothing it reads becomes part of the public usage numbers, which count calls to actions only. An app quoting messages should keep the quotes to what the question needs."
+  },
+  {
+   "h2": "A worked example",
+   "md": "A week after a price change, the owner asks Claude: \"What have visitors said about the new prices?\" The app searches for price, prices and cost over the last seven days, across all assistants, and finds a few dozen conversations. It groups them: people asking whether old plans still apply, people comparing two plans, a handful disliking the change. It quotes one message from each group and notes that the assistant answered the first group wrongly in several chats, because an old pricing page is still among its documents. Switching that document off and teaching one answer fixes it; searching again next week confirms."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can it search across all our chatbots at once?",
+   "a": "Yes, across all of the organization's assistants, or one when named."
+  },
+  {
+   "q": "Can I search only disliked conversations?",
+   "a": "Yes, with rating -1."
+  },
+  {
+   "q": "Does it search other companies' chats?",
+   "a": "No. Only the organization the connection belongs to."
+  }
+ ],
+ "related": [
+  "/mcp/tools/conversations/",
+  "/mcp/tools/conversations/agents-get-analytics-overview/",
+  "/mcp/tools/assistant-knowledge/agents-add-answer/",
+  "/mcp/tools/assistants/",
+  "/ai-assistants/",
+  "/messages/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts agents_search_conversations",
+  "mcp-core-tools.ts (core)"
+ ],
+ "updated": "2026-12-10"
+}

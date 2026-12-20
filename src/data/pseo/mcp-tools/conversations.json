@@ -1,0 +1,96 @@
+{
+ "set": "mcp-tools",
+ "slug": "conversations",
+ "lang": "en",
+ "category": "AI assistants",
+ "title": "Conversations and analytics MCP tools for AI chat",
+ "description": "The 6 read-only MCP actions for Fineguide assistant conversations: list, search by what was said, see live chats, and read analytics and scores.",
+ "h1": "Assistant conversations and their analytics, read by an AI app",
+ "target_phrase": "chatbot conversation analytics mcp",
+ "answer": "Six read-only actions open up what Fineguide's assistants discussed with visitors. An AI app can list conversations by assistant, dates, rating or handoff; see the ones active in the last few hours; search conversations and messages by what was said; and read the analytics: an overview of volume, resolution, satisfaction and sentiment, the day-by-day analysis, and each conversation's scores, including whether it needs improving.",
+ "takeaways": [
+  "All six actions only read, so they work on a read-only connection.",
+  "Search finds conversations by the words visitors and assistants used, across every assistant.",
+  "Ratings filter as liked, disliked or not rated; handoff filters the chats handed to a person.",
+  "Scored conversations carry performance, satisfaction, sentiment, resolution and a needs-improvement flag."
+ ],
+ "examples": [
+  {
+   "ask": "What did visitors ask about delivery to Norway this month?",
+   "does": "agents_search_conversations with the keyword and this month's dates returns the matching conversations and messages, and the app sums up what people asked."
+  },
+  {
+   "ask": "Show me the chats visitors disliked last week",
+   "does": "agents_list_conversations with rating -1 and last week's dates lists them with their assistant and whether a person took over."
+  },
+  {
+   "ask": "How did the support assistant do in November?",
+   "does": "agents_get_analytics_overview for November and that assistant returns how many conversations there were, how they were resolved, satisfaction and sentiment."
+  },
+  {
+   "ask": "Which conversations need improving?",
+   "does": "agents_list_analysed_conversations with needs_improvement true returns them with their scores, worst first if asked."
+  },
+  {
+   "ask": "Is anyone chatting right now?",
+   "does": "agents_list_active_conversations lists conversations with a message in the last few hours."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "What these actions read",
+   "md": "Every chat a Fineguide assistant has with a visitor, on the website or a messaging channel, is a conversation. It has its assistant, when it started and last had a message, how the visitor rated it, and whether it was handed to a person. After the fact, Fineguide also scores conversations, which is what the analytics actions read.\n\nNone of these actions changes anything. That makes them the right set for a reporting connection: an AI app with Allow changes switched off can still answer every question on this page, as long as the person's role may read the Assistants module."
+  },
+  {
+   "h2": "Listing and searching",
+   "md": "`agents_list_conversations` lists conversations newest first: when, which assistant, the visitor's rating and whether a person took over. It narrows by assistant, by a date or time range, by rating (liked, disliked, not rated) and by whether the chat was handed to a person, sorts by when it started or its last message, and pages through the results. `agents_list_active_conversations` lists the conversations with a message in the last few hours, a quick way to see what is going on now.\n\n`agents_search_conversations` finds conversations and messages by what was said, across all of the organization's assistants. It narrows by keyword, assistant and dates, and by rating. This is the action behind questions like \"what did people ask about refunds?\" or \"did anyone mention the new price list?\", which no filter on dates or ratings can answer."
+  },
+  {
+   "h2": "Analytics and scores",
+   "md": "`agents_get_analytics_overview` sums up how conversations went over a period, for one assistant or all: how many there were, how they were resolved, satisfaction and sentiment. `agents_get_analytics` returns the same analysis day by day, which shows trends: a dip in satisfaction after a website change, a jump in volume after a campaign.\n\n`agents_list_analysed_conversations` lists conversations as they were scored: performance, satisfaction, sentiment, resolution, and whether one needs improving. It filters on each of those, sorts by date, score, performance or satisfaction, and pages. Asking for the ones that need improving, worst first, gives a reading list that shows where an assistant's knowledge or instructions fall short."
+  },
+  {
+   "h2": "Turning reading into improvements",
+   "md": "The most useful loop combines this group with the knowledge actions. Read the conversations that need improving or were disliked, find the questions behind them, and teach the assistant the missing answers or re-read the page that changed. Then compare the next period's overview with this one. An AI app can run that loop with you in one session, reading here and writing there, with the changes still going through your own permissions."
+  },
+  {
+   "h2": "Privacy of what is read",
+   "md": "These actions read what visitors wrote to your assistants, so they follow the same rules as the app: only the organization the connection belongs to, only what the person's role may read. Nothing about conversations is part of the public usage numbers on this page, which count calls to actions and never their content."
+  },
+  {
+   "h2": "A weekly review in one request",
+   "md": "\"Give me last week for the sales assistant\" can become three calls: the overview for the week (volume, resolution, satisfaction, sentiment), the scored conversations that need improving, and a search for the topics that came up most in those. The app then writes a short review: what went well, which questions went unanswered, which pages or answers to add. Running the same request every Monday builds a habit that keeps an assistant improving without anyone exporting chat logs."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI read our customers' chats?",
+   "a": "An app connected by a member whose role may read the Assistants module can read that organization's conversations, as the member can in the app. Nothing from other organizations."
+  },
+  {
+   "q": "Can it find conversations about a topic?",
+   "a": "Yes: agents_search_conversations finds conversations and messages by what was said, across all assistants."
+  },
+  {
+   "q": "What does needs improving mean?",
+   "a": "A flag on scored conversations, alongside performance, satisfaction, sentiment and resolution scores."
+  },
+  {
+   "q": "Can it reply to a chat?",
+   "a": "Not through these actions; they only read."
+  }
+ ],
+ "related": [
+  "/mcp/tools/assistants/",
+  "/mcp/tools/assistant-knowledge/",
+  "/mcp/tools/conversations/agents-search-conversations/",
+  "/mcp/tools/conversations/agents-get-analytics-overview/",
+  "/mcp/tools/email-inbox/",
+  "/ai-assistants/",
+  "/messages/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts agents_list_conversations, agents_list_active_conversations, agents_search_conversations, agents_get_analytics_overview, agents_get_analytics, agents_list_analysed_conversations"
+ ],
+ "updated": "2026-12-10"
+}

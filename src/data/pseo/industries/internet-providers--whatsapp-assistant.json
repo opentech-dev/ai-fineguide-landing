@@ -1,0 +1,162 @@
+{
+  "set": "industries",
+  "slug": "internet-providers/whatsapp-assistant",
+  "lang": "en",
+  "title": "WhatsApp Assistant for Internet Providers: Outages, Installs",
+  "description": "A WhatsApp assistant for broadband providers: outage and install checks through actions, router answers, safety handoffs, restored-service messages.",
+  "h1": "WhatsApp assistant for internet and broadband providers",
+  "target_phrase": "whatsapp assistant for internet providers",
+  "answer": "A WhatsApp assistant for an internet provider answers the messages that arrive during outages and installs. It checks your incident system for the customer's postcode and an order's install date through assistant actions, explains router lights and Wi-Fi from your own guides, and hands safety-critical faults, missed engineer visits, cancellations and disputes to your team. A workflow can message every affected customer when service is back.",
+  "takeaways": [
+    "Outage and install-date checks run through actions against your own systems during the chat.",
+    "Customers whose alarm or medical device needs the connection go to a person at once.",
+    "Plan and speed answers come from your published labels and switching rules.",
+    "A tag set during an outage lets a workflow send a service-restored template to each affected customer.",
+    "Fault callbacks after a handover get their own Voice QA rules."
+  ],
+  "sections": [
+    {
+      "h2": "What do broadband customers ask their provider on WhatsApp?",
+      "md": "A regional fibre or broadband provider hears from its customers at three moments: while they wait for an installation, when the connection drops, and when something about the contract changes. On WhatsApp the messages are short and arrive in bursts:\n\n- \"Internet's been off since 6am in [street]. Is it everyone or just me?\"\n- \"The light on the box on the wall is red. What does that mean?\"\n- \"When is my installation? Order [number].\"\n- \"The engineer wants to drill through the wall. I rent; do I need permission?\"\n- \"Wi-Fi doesn't reach my office upstairs. Do you sell extenders?\"\n- \"How do I change the Wi-Fi name and password?\"\n- \"We're moving in March. Can we take the broadband with us?\"\n- \"I'm switching from [old provider]. Do I need to cancel them myself?\"\n- \"Will I keep my landline number?\"\n- \"I pay for 500 and get 90 on a speed test. Why?\"\n- \"Is fibre available at [new address] yet?\"\n- \"My mum's care alarm runs over the internet and it's down.\"\n\nMost of these have a known answer: the outage status, the install date, the router guide, the moving rules. The last one does not wait for anyone, and the assistant should hand it to a person at once."
+    },
+    {
+      "h2": "How does the assistant check outages and install dates?",
+      "md": "Through **assistant actions**, which let an assistant call your own systems during a chat. Under **Assistants → (your assistant) → Actions**, add them with **From a cURL command**, **Connect n8n** or **New action**:\n\n- `outage_check`, input: postcode. **When to use it**: \"the customer says the internet or phone is down or slow\". It returns any known incident for that area with its cause and expected fix time.\n- `order_status`, inputs: order number and postcode. **When to use it**: \"the customer asks when their installation is or what is holding it up\". It returns the stage (survey, network build, engineer booked) and the appointment window.\n- `line_test`, input: account number and postcode, where your network system offers a remote test through an API.\n\nKeys are saved as secrets and written as `{{secrets.name}}`; **Test** sends a real request before the action goes live. When `outage_check` finds an incident, the customer gets the fix time in one message and does not wait in a queue behind it.\n\nFor the rest, load your support pages under **Learning Context → Websites** (crawled with sub-pages and kept in sync) and upload router and ONT guides under **Documents**, so \"what does a flashing orange light mean\" is answered from your own guide for your own equipment. On **Features → What it answers**, **Only what it has learned** keeps the assistant from guessing about routers you do not supply.\n\nConnect the number under **Advanced → Connect Apps → WhatsApp**. The assistant answers on your WhatsApp Business **app** number while the app keeps working on the support lead's phone, and chats from the last six months and contacts can be brought in when connecting."
+    },
+    {
+      "h2": "Which chats go to a person?",
+      "md": "In **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**:\n\n> Hand over at once when the customer says a care alarm, medical device or someone's safety depends on the connection. Hand over when the connection is still down after the troubleshooting steps and no outage is known for the postcode; when an engineer missed an appointment; when the customer wants to cancel, leave, or dispute a bill; when someone asks to change the account holder or the details on the account; or when the customer is upset or has complained before.\n\nAdd a **Message when handing over to a person**, sent once on WhatsApp: \"Thanks, I've passed this to our support team with your postcode and what you've tried. They'll reply here.\" The assistant stops, the chat waits in **Messages → Conversations**, and the agent sees every troubleshooting step already done.\n\nFaults happen at night. Under **When the assistant answers again**, turn on **Answer outside business hours**, so a chat handed over at 23:00 gets the assistant back rather than silence, unless someone on the team replied after hours ended. **When a customer waits for a reply** sets how long a handed-over chat may wait in business hours before the assistant answers again."
+    },
+    {
+      "h2": "What should the assistant say about plans, speeds and switching?",
+      "md": "Answer from published facts and say where they come from. In the US, the FCC's rule at 47 CFR 8.1 requires a broadband provider to create and display an accurate broadband consumer label for each stand-alone broadband service it offers, at the point of sale, and to provide the label in English and in any other language it markets its services in (eCFR, read 10 December 2026; the eCFR notes an amendment published in August 2026, so check the text in force). If WhatsApp is one of your sales channels, load each plan's label link as an exact answer, so \"what's the typical speed on the 500 plan?\" gets the figures from your label and the link to it.\n\nSwitching questions differ by country. In the EU, Your Europe says customers have the right to change telecoms provider, mobile or fixed line, without changing their phone number within one working day (europa.eu, read 10 December 2026). Load an answer that explains your own switching steps for each country you serve, and whether the customer has to contact the old provider. UK providers have their own switching process set by the regulator; write it in your own words from the regulator's guidance."
+    },
+    {
+      "h2": "Which questions and answers should a provider load?",
+      "md": "Add these under **Learning Context → Questions and answers** (Add a question → Question, Answer), with your own facts in [brackets]. The [internet provider assistant starter](/templates/assistant-starter/internet-provider/) has a longer set for every channel.\n\n1. **Q:** Do I need to be home for the installation? **A:** Yes, someone aged [18] or over for the whole window, usually [2–4 hours]. The engineer needs to reach the point where the cable enters and a power socket for the router.\n2. **Q:** I rent. Do I need my landlord's permission? **A:** If the engineer needs to drill or fix cable to the outside wall, ask your landlord first. Send me your order number if you'd like us to move the date while you ask.\n3. **Q:** How do I change my Wi-Fi password? **A:** Open [router address] in a browser, sign in with the password on the router's label, then go to [Wireless settings].\n4. **Q:** Why is Wi-Fi slower than my plan? **A:** Plan speeds are measured by cable at the router. Try a cabled test first. Walls, distance and older devices slow Wi-Fi down; [our mesh kit] helps in larger homes.\n5. **Q:** Can I take my broadband when I move? **A:** Yes, if we cover the new address. Tell me the postcode and your moving date and our team will arrange it at least [2 weeks] ahead.\n6. **Q:** What does a red light on the fibre box mean? **A:** The box has no signal from our network. Check that the green fibre cable is clicked in, then I'll check for an outage near you.\n7. **Q:** Do you offer a static IP? **A:** [Yes, on business plans, as an add-on.]\n8. **Q:** Is there a setup fee? **A:** [None on [plans]. On [plan] there is a one-off fee shown on its broadband label.]"
+    },
+    {
+      "h2": "How should fault callbacks be scored?",
+      "md": "When a fault chat is handed over, a support agent often phones the customer to finish it. Score those calls in **Voice QA**. Create a department \"Fault callbacks\" under **Voice QA → Departments → Add Department** with **Weighted Scoring**, and add the rules in the table under **Scoring → Rules**, type **Outgoing**. Under **Scoring → Call data**, add \"Fault found\" (One of a list: Network, Customer equipment, Home wiring, Wi-Fi only, Not found) and \"Engineer booked\" (Yes or no). Make the **Outcome** \"Fixed on the call\" (Yes or No) with reasons such as \"Engineer needed\", \"Customer not at home\" and \"Outage started after the chat\"."
+    },
+    {
+      "h2": "Which workflows go with it?",
+      "md": "Collect **Session Variables**, filled once a conversation ends: `order_number` (Text), `postcode` (Text), `issue_type` (One of a list: No connection, Slow, Wi-Fi coverage, Install date, Moving home, Switching, Bill, Other), `outage_known` (Yes or no) and `safety_dependent` (Yes or no, the customer mentioned an alarm, medical device or safety).\n\n**Turning chats into work** (Workflows → Yours → New workflow):\n\n- **On collected info updated** (Which assistant: the WhatsApp assistant; On these channels: WhatsApp)\n- → **If / else**: safety_dependent is Yes → **Add or remove tags** \"Priority care\" on the contact → **Notify** the support lead\n- → **Split path**: issue_type is No connection and outage_known is No → **Create task** \"Fault: {postcode}\" on a \"Faults\" board, Priority high; outage_known is Yes → **Add or remove tags** \"Outage [area]\" on the contact; issue_type is Moving home → **Create deal** of type \"Home move\", linked to the contact\n\n**Telling customers the service is back.** A second workflow starts **On a post to this workflow**, posted by your network monitoring when an incident closes (What the post carries: area tag). **Find records** finds contacts **With any of these tags**: the area's outage tag; **For each** contact, **Send WhatsApp template** (From your number, Template: your approved \"service restored\" template, To: the contact's phone); then **Add or remove tags** removes the outage tag. Test both from **Tests** first; a test runs on real data and writes nothing."
+    },
+    {
+      "h2": "Which numbers show it is working?",
+      "md": "- **Outage chats closed by the assistant**: conversations where outage_known is Yes and nothing reached **Messages**. On a bad night this is where the support team's time is saved.\n- **Fault chats handed over**, and how long they waited for a person: **Messages → Conversations**.\n- **Install questions**: intents on the assistant's **Analytics** page; a steady rise means your install dates are slipping, not that customers are impatient.\n- **Fixed on the call** rate and its reasons: **Voice QA → Reports → Progress**.\n- **Home moves**: new \"Home move\" deals on **CRM → Dashboard**, under New deals by source.\n- **Number health**: quality rating and daily limit on the WhatsApp card under **Connect Apps**, after each run of service-restored templates."
+    },
+    {
+      "h2": "What does a storm night look like?",
+      "md": "An illustration, not data from a real provider. A fibre provider with 40,000 homes in one county:\n\n- **21:10**: a fallen tree cuts a feeder cable. Network monitoring opens an incident for three villages.\n- **21:15–23:00**: 410 WhatsApp messages. The outage action returns the incident and \"engineers expect to restore service by 06:00\"; the assistant tells each customer and the workflow tags their contacts with the area's outage tag. 12 people ask for a person; their chats wait in Messages for the morning team, and the assistant answers outside business hours in the meantime.\n- **22:40**: a customer writes that her father's care alarm uses the broadband. The assistant hands over at once; the on-call lead phones her within minutes with the mobile backup options.\n- **05:50**: the incident closes. The second workflow sends the service-restored template to every tagged contact and removes the tags.\n- **09:00**: three customers are still offline. Their chats were handed over; the fault callbacks find two routers that need a restart and one damaged drop cable, and Voice QA scores those calls by lunch."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for fault callbacks after a WhatsApp handover (type Outgoing; Weighted, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Uses the chat history",
+        "Agent refers to the steps already tried in the chat and does not ask the customer to repeat them",
+        "15"
+      ],
+      [
+        "Rechecks for an outage",
+        "Agent checks for a new incident in the area before testing the customer's line",
+        "10"
+      ],
+      [
+        "Separates Wi-Fi from the line",
+        "Agent asks for a cabled test or checks the router's line status before blaming Wi-Fi",
+        "20"
+      ],
+      [
+        "Explains each step",
+        "Agent says what each test or restart is for and how long it takes",
+        "10"
+      ],
+      [
+        "Asks about safety-critical devices",
+        "Agent asks whether an alarm or medical device depends on the connection and offers the backup options",
+        "15"
+      ],
+      [
+        "Explains the engineer visit clearly",
+        "When a visit is needed, agent gives the window, who must be home and any charge for faults inside the home",
+        "20"
+      ],
+      [
+        "Gives a reference and next contact",
+        "Agent gives a fault reference and says when the customer will hear next",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the assistant tell a customer whether there's an outage at their address?",
+      "a": "Yes, through an assistant action that asks your network or incident system with the customer's postcode. Without one, it answers from the outage notice you load and update."
+    },
+    {
+      "q": "Who answers a fault message at 3 a.m.?",
+      "a": "The assistant, straight away: it checks for an outage at the customer's postcode and walks through your troubleshooting guide. If the line is still down, the chat waits for your morning team with every step written down."
+    },
+    {
+      "q": "Can it book an engineer visit?",
+      "a": "It can take the request with the postcode, the fault and the steps already tried, as a task for your team. Booking directly in your scheduling system needs an assistant action that calls it."
+    },
+    {
+      "q": "Does the WhatsApp Business app keep working?",
+      "a": "Yes. The assistant answers on your WhatsApp Business app number and the app keeps working on the phone."
+    },
+    {
+      "q": "Can we send a message to everyone affected by an outage?",
+      "a": "A workflow can find the contacts tagged during the outage and send each one your approved WhatsApp template when the incident closes."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/industries/internet-providers/crm/",
+    "/industries/telecom/website-chatbot/",
+    "/templates/assistant-starter/internet-provider/",
+    "/blog/ai-customer-service-for-telecom-operators/",
+    "/blog/whatsapp-business-api-ai-assistant/",
+    "/blog/ai-assistant-actions-call-your-systems/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-8/section-8.1",
+      "title": "47 CFR 8.1 Transparency (broadband consumer labels), eCFR",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://europa.eu/youreurope/citizens/consumers/internet-telecoms/telecommunication-services/index_en.htm",
+      "title": "Fixed line telephone services in the EU (Your Europe)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-connect-apps.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "BRIEF section 0: Assistant Actions confirmed for chat channels",
+    "FE modules/agents/actions/ActionsPage.tsx; FE locales/en/agents-actions.json: From a cURL command, Connect n8n, New action, When to use it, inputs, {{secrets.name}}, Test",
+    "FE locales/en/agents-context.json: Websites (crawled with sub-pages, kept in sync), Documents, Questions and answers",
+    "FE locales/en/agents-features.json scope.*: What it answers, Only what it has learned",
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp, whatsapp.sync.*, whatsapp.chips.*",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person, waits in Messages; handoff.resume.*: When the assistant answers again, Answer outside business hours, When a customer waits for a reply",
+    "FE locales/en/voiceqa.json add.form.*, rulesEditor.types.outgoing; voiceqa-departments.json callData.*, outcome.*",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; Text, One of a list, Yes or no",
+    "FE locales/en/workflows-elements.json: On collected info updated, Which assistant, On these channels, If / else, Split path, Add or remove tags, Notify, Create task, Create deal, On a post to this workflow (What the post carries), Find records (With any of these tags), For each, Send WhatsApp template (From, Template, To); Tests",
+    "API modules/workflow/engine/handlers/send-whatsapp-template.handler.ts: To resolved from the run context",
+    "FEAT: Analytics intents; CRM Dashboard New deals by source; Voice QA Reports Progress"
+  ],
+  "updated": "2026-12-10"
+}

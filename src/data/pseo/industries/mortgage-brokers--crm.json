@@ -1,0 +1,153 @@
+{
+  "set": "industries",
+  "slug": "mortgage-brokers/crm",
+  "lang": "en",
+  "title": "CRM for Mortgage Brokers: Applications to Closing",
+  "description": "A CRM for mortgage brokers: each application as a deal from enquiry to funded, disclosure dates as tasks, realtors and other referrers as companies.",
+  "h1": "CRM for mortgage brokers",
+  "target_phrase": "crm for mortgage brokers",
+  "answer": "A mortgage broker's CRM tracks every borrower's file as a deal from first enquiry through documents, lender submission, disclosures and closing, with the lender, loan purpose and key dates on the deal. It turns each stage change into dated tasks, links each file to the realtor or partner who referred it, records why files did not close, and keeps past clients in view for their next move or refinance.",
+  "takeaways": [
+    "One pipeline per file type: purchase, refinance and, where you do them, investment loans.",
+    "A deal type with lender, loan purpose, application date and closing date asks the right questions on every file.",
+    "Stage changes create the tasks that dated disclosures and document chases need.",
+    "Referral partners are companies, so New deals by source shows which agents send closing files.",
+    "Lost reasons such as Declined by lender or Went direct to bank explain the files that fell away."
+  ],
+  "sections": [
+    {
+      "h2": "What must a broker's CRM answer about each file?",
+      "md": "A broker juggles dozens of files at different stages, each with a borrower who wants an update, a realtor who wants a closing date and a lender who wants one more document. The questions that land on the team every day are record questions:\n\n- Which files are still waiting on bank statements or pay stubs, and since when?\n- Which applications went to the lender this week, and to which lender?\n- When was the Loan Estimate sent on the Patel file?\n- Which files close in the next ten days, and is the Closing Disclosure timing on track?\n- Which realtor sent us the most files that actually closed this year?\n- Why did three purchase files fall through last month?\n- Which past clients bought two years ago and may be thinking about a refinance or a move?\n- Who is handling the file now that the processor is on leave?\n\nThe lender's portal knows the underwriting. Your CRM knows the people, the partners, the promises and the next task. A deal's page shows its stage, how long it has been there, the open tasks, and the chat or call it came from."
+    },
+    {
+      "h2": "How should a broker set up pipelines and deal types?",
+      "md": "In **CRM → Deals**, create a pipeline for purchase files with stages that match your process:\n\n| Stage | What happens |\n|---|---|\n| Enquiry | First contact; not yet a full application |\n| Fact-find booked | Meeting or call booked to collect the borrower's details |\n| Documents in | Income, asset and identity documents received |\n| Submitted to lender | Application sent to the chosen lender |\n| Disclosures sent | Loan Estimate (US) or your country's equivalent sent |\n| Approved with conditions | Lender's conditions being cleared |\n| Closing scheduled | Date set with the title or settlement agent |\n| Funded | Loan closed and funded |\n\nCreate a second pipeline for refinance files, which skip the property search and often move faster. Give each stage a probability, so the deal's **Probability** comes from the stage and the dashboard's **Weighted forecast** is realistic.\n\nUnder **CRM → Settings → Deal types**, add a type such as \"Mortgage file\" with its own fields: loan purpose (Purchase, Refinance, Cash-out refinance, Investment), lender, application date, disclosure sent date, expected closing date, and the referral partner. These are asked for only on that type of deal. Keep amounts in the deal's **Value** so the dashboard can add them up.\n\nUnder **Lost reasons**, add the reasons files really end: Declined by lender, Borrower withdrew, Went direct to bank, Chose another broker, Property fell through, Appraisal came in low, Stopped responding. Add **Lead sources**: Realtor referral, Past client, Builder, Accountant or planner referral, Website chat, Phone."
+    },
+    {
+      "h2": "How do disclosure dates turn into tasks?",
+      "md": "In the US, the CFPB says the lender must provide the Loan Estimate within three business days of receiving the application, and the Closing Disclosure at least three business days before the borrower closes on the mortgage loan (CFPB, read 10 December 2026). Who sends each depends on your arrangement with the lender, and rules differ in other countries, so check what applies to your files. Either way, a broker who tracks the dates avoids last-minute closing delays.\n\nIn **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: deal; Which field: stage; Only when it becomes: left empty) → **If / else** Deal › Stage › Name is Submitted to lender → yes: **Create task** \"Confirm the Loan Estimate has gone to the borrower\", Due in 2 days, Link to deal → **Add a comment** on the deal noting the submission.\n- **On a record changing** (Which record: deal; Which field: stage; Only when it becomes: left empty) → **If / else** Deal › Stage › Name is Closing scheduled → yes: **Create task** \"Check the Closing Disclosure timing with the lender\", Due tomorrow, Priority high → **Notify** the processor.\n\nBoth triggers start on any move of the file; the If / else is what picks its new stage. Task due dates count calendar days, so set them a little early. Try both from **Tests** on a real deal: a test writes nothing."
+    },
+    {
+      "h2": "How do referral partners fit in?",
+      "md": "Realtors, builders, accountants and financial planners send most broker business. Make each agency or firm a **Company**, with the individual agents as **Contacts** linked to it, and pick the partner on each file's deal. Tag your best partners \"Top referrer\" and use a custom company field for the date of your last joint event or meeting.\n\nThe CRM Dashboard's **New deals by source** then shows which sources send files, and filtering the board by partner shows which of their files close. A partner who sends many enquiries that end at Fact-find booked needs a different conversation from one whose files all fund.\n\nWhen a file funds, the template **Deal won** (Workflows → Templates → Use this template) creates follow-up tasks for the owner and tags the company \"Customer\". Rename its tasks for a broker: \"Thank the referring agent\", \"Send the closing gift\", \"Check in after the first payment\". Its **HTTP request** step can pass the file to your accounting system; remove it if you do not need it."
+    },
+    {
+      "h2": "How should document chase calls be scored?",
+      "md": "Most files slow down waiting for documents. The processor's calls to borrowers asking for a missing statement or a signed letter decide how long a file sits in Documents in. Score them in **Voice QA**: add a department \"Processing\" under **Voice QA → Departments → Add Department** with **Weighted Scoring**, and put the rules in the table into a category whose What it covers is \"a call asking a borrower for documents or conditions on their file\", type **Outgoing**, **Only on calls it applies to**. Add **Call data** `documents_promised_by` (Text) and the template **Call summary on the contact**, which makes a callback task on the date a call-back was promised."
+    },
+    {
+      "h2": "Which numbers should a brokerage owner read?",
+      "md": "- **Files funded and pipeline value**: **Won revenue**, **Open pipeline** and **Weighted forecast** on **CRM → Dashboard**.\n- **Win rate and Avg. days to win**: by pipeline; a long average often sits in Documents in.\n- **Why deals were lost**: a rise in Went direct to bank is a pricing or speed question; Stopped responding is a follow-up question.\n- **New deals by source**: referrals per partner and per channel.\n- **Deals needing attention**: files with no next task.\n- **Overdue tasks**: open disclosure and document tasks per processor in **CRM → Tasks**.\n- **Chase call quality**: the Processing department's scores in **Voice QA → Reports**."
+    },
+    {
+      "h2": "What does a week look like at a small brokerage?",
+      "md": "An illustration, not data from a real business. Two brokers and one processor:\n\n- **Monday**: 31 open files. The board shows six in Documents in for more than a week; the processor calls each borrower, and Voice QA scores the calls by lunchtime.\n- **Tuesday**: two files move to Submitted to lender. The workflow makes the Loan Estimate check tasks, due Thursday.\n- **Wednesday**: a realtor asks for a closing date. The broker opens the deal, sees Approved with conditions and one condition left, and answers on the spot.\n- **Thursday**: a purchase falls through after a low appraisal; the deal is marked lost with Appraisal came in low.\n- **Friday**: three files fund. Deal won creates the thank-you tasks for the referring agents, and the dashboard shows one agency sent half of this month's funded files."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for document chase calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms identity before discussing the file",
+        "Agent confirms they are speaking to the borrower before naming lender, amounts or documents",
+        "20"
+      ],
+      [
+        "Names exactly what is missing",
+        "Agent lists each missing document by name, period and account, not just \"some statements\"",
+        "20"
+      ],
+      [
+        "Explains why it is needed",
+        "Agent says the lender asked for it and what it holds up",
+        "10"
+      ],
+      [
+        "Says how to send it",
+        "Agent gives the upload link or address and asks the borrower not to read numbers out on the phone",
+        "15"
+      ],
+      [
+        "Agrees a date",
+        "Agent agrees the day the documents will arrive",
+        "20"
+      ],
+      [
+        "Promises nothing about the decision",
+        "Agent does not say the file will be approved once the documents arrive",
+        "10"
+      ],
+      [
+        "Recaps",
+        "Agent repeats what is missing and the agreed date",
+        "5"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can co-borrowers be on the same file?",
+      "a": "Yes. Link both contacts to the deal. Each keeps their own timeline of chats and calls, and the deal shows both under People."
+    },
+    {
+      "q": "Should the borrower's documents live in the CRM?",
+      "a": "Keep them in your loan origination system or the lender's portal, as most brokers do. Use the CRM for the file's status, dates, tasks and conversations, and link to the portal in the deal's notes."
+    },
+    {
+      "q": "Can we see which realtors send files that close?",
+      "a": "Yes. Pick the partner as the lead source and link their company to the deal. Filter funded deals by source or company to compare partners."
+    },
+    {
+      "q": "Can the processor see tasks in a calendar?",
+      "a": "Tasks with a deadline sync both ways with Google Calendar, so disclosure checks and closing dates show next to their meetings."
+    },
+    {
+      "q": "How do we keep in touch with past clients?",
+      "a": "Tag funded borrowers \"Past client\" and add a task type such as Annual review with its own fields. A workflow can create the first review task when a deal is won."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/mortgage-brokers/call-scoring/",
+    "/industries/mortgage-brokers/ai-receptionist/",
+    "/templates/assistant-starter/mortgage-broker/",
+    "/templates/workflow/deal-won/",
+    "/industries/real-estate/crm/",
+    "/blog/what-is-an-ai-crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-loan-estimate-en-1995/",
+      "title": "What is a Loan Estimate? - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-closing-disclosure-en-1983/",
+      "title": "What is a Closing Disclosure? - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-deal-page.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm-deals.json rail.deal.value, rail.deal.probabilityFromStage, overview.glance.stage.inStage, overview.chat.title, rail.people.title",
+    "FE locales/en/crm-pipelines.json: pipelines with own stages, Default pipeline",
+    "FE locales/en/crm-settings.json dealTypes.hint, typeFields.description; lostReasons.*, leadSources.*; customFields.*",
+    "FE locales/en/workflows-elements.json: On a record changing (Which record, Which field, Only when it becomes left empty), If / else (Deal › Stage › Name), Create task (Due, Priority, Link to deal), Add a comment, Notify; Tests write nothing",
+    "API modules/workflow/templates/deal-won.template.ts: HTTP request, owner tasks, tag company Customer",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: summary on contact, callback task on promised date",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*; voiceqa.json Add Department, Weighted Scoring",
+    "FEAT; CLIN: tags, two-way Google Calendar sync of tasks with a deadline, timelines per contact",
+    "screen crm-dashboard.png: Won revenue, Open pipeline, Weighted forecast, Win rate, Avg. days to win, New deals by source, Why deals were lost, Deals needing attention",
+    "Stage checked by name (Submitted to lender, Closing scheduled): a stage move is announced with the stage's stored id (API apps/backoffice-api/src/modules/crm/events/record-changed.ts:36-71) and Only when it becomes compares that stored value (API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:701-722), so the box is left empty and the first step is If / else Deal › Stage › Name is <stage>: API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:680-702 (the run's deal as the CRM holds it now), :135-145 (named records: id and name); API prisma/schema.prisma Deal @wf expose Stage; FE locales/en/workflows-elements.json condition.* (If / else)"
+  ],
+  "updated": "2026-12-10"
+}

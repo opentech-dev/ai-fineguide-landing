@@ -1,0 +1,147 @@
+{
+  "set": "industries",
+  "slug": "roofing/crm",
+  "lang": "en",
+  "title": "CRM for Roofing Companies: Claims, Storms and Crews",
+  "description": "A CRM setup for roofers: insurance and retail pipelines, claim fields, storm tags, deductible tasks and workflows from inspection to final payment.",
+  "h1": "CRM for roofing companies",
+  "target_phrase": "crm for roofing companies",
+  "answer": "A CRM for a roofing company runs insurance restoration and retail jobs in separate pipelines, keeps the carrier, claim number, adjuster meeting and deductible on each deal, and tags every deal with the storm that produced it. Workflows turn website inspection requests into call tasks within the hour, prepare inspectors for adjuster meetings, and create deductible and materials tasks when a contract is signed.",
+  "takeaways": [
+    "Two pipelines: insurance restoration from inspection to final payment, and retail from inspection to paid.",
+    "Insurance claim deal type fields hold carrier, claim number, adjuster meeting date and deductible.",
+    "A storm tag on every deal shows how far one storm's jobs have moved.",
+    "Workflows: Website form for inspection requests, adjuster prep tasks, and deductible and materials tasks at signing."
+  ],
+  "sections": [
+    {
+      "h2": "What does a roofing company need its CRM to track?",
+      "md": "Roofing work arrives in waves. A hailstorm on a Thursday can bring more inspection requests by Monday than a normal month, and most of those jobs will run through a homeowner's insurance claim with an adjuster, a carrier and a deductible in the middle. A roofing office needs answers to questions like these:\n\n- Which homes from last week's storm have been inspected, and which are still waiting?\n- Which homeowners have filed a claim, and when is each adjuster meeting?\n- Which approved claims are missing a signed contract, and which signed jobs still need materials ordered?\n- Which jobs are waiting on a supplement for items the adjuster missed, such as drip edge or a second layer of tear-off?\n- How many claims were denied or came in below the deductible, and in which neighborhoods?\n- Do door-knocking, the website chat or insurance agent referrals bring the jobs that close?\n- Which retail customers asked for a quote on a metal roof and never answered?\n\nFineGuide's CRM holds contacts, companies, deals and tasks, each with a timeline, files and linked chats and calls, plus tags, comments with @mentions and a dashboard. The rest of this page is a roofing setup."
+    },
+    {
+      "h2": "How should insurance jobs and retail jobs be split?",
+      "md": "They move at different speeds and depend on different people, so give each its own pipeline (CRM → Deals → Create New Pipeline):\n\n| Pipeline | Stages |\n|---|---|\n| Insurance restoration | Inspection booked → Damage found → Claim filed → Adjuster meeting → Claim approved → Contract signed → Materials ordered → Installed → Final payment |\n| Retail roofing | Inspection booked → Estimate sent → Contract signed → Installed → Paid |\n\nSmall repairs (a few blown-off shingles, a flashing leak around a chimney) usually work best as tasks rather than deals, unless the repair turns into a re-roof.\n\nUnder **CRM → Settings → Deal types**, create a type for each kind of job. The fields you add are asked for whenever a deal of that type is made:\n\n- *Insurance claim*: Carrier, Claim number, Date of loss, Adjuster name, Adjuster meeting date, Deductible, Supplement requested (Yes or no).\n- *Retail re-roof*: Roof size in squares, Material (asphalt shingle, metal, tile, flat membrane), Layers to tear off, Financing requested.\n- *Gutters and extras*: Linear feet, Color, Guards wanted.\n\nTick **Show on card** for Adjuster meeting date and Claim number, so the deals board reads like the claims calendar."
+    },
+    {
+      "h2": "Which lost reasons and sources are worth recording?",
+      "md": "Under **CRM → Settings → Lost reasons**, offered in this order when a deal is marked lost:\n\n- Claim denied\n- Damage below the deductible\n- Homeowner chose another roofer\n- Homeowner postponed\n- Price (retail)\n- Roof outside what we install\n\n**Won reasons**: Inspection photos convinced them, Fast tarping, Referral, Workmanship warranty, Financing.\n\n**Lead sources**: Canvassing after a storm, Website chat, Yard sign, Insurance agent referral, Past customer, Search ads.\n\nTwo patterns repay a look each quarter. Many \"Damage below the deductible\" losses in one area mean the inspectors are booking homes with too little damage, which costs crew hours. Many \"Homeowner chose another roofer\" losses after Claim approved usually mean the contract went out too slowly once the carrier said yes.\n\nTag every deal with the storm that produced it, for example \"Hail 2026-05-14 North\". Tags work on contacts, deals and tasks, and filtering by a tag gives you one storm's jobs in a single list."
+    },
+    {
+      "h2": "Where does the deductible fit into the CRM?",
+      "md": "In insurance roofing, the deductible is part of the paperwork. In Texas, the Department of Insurance says it is illegal for a contractor to offer to waive, rebate or absorb a property policyholder's deductible, that contracts above the amount the law sets that involve an insurance settlement must include a notice that the policyholder must pay the deductible, and that a roofer or contractor may not act as a public insurance adjuster on insurance claims (Texas Department of Insurance, \"Roofing and insurance: Know the law\", read 10 December 2026).\n\nA CRM setup that follows that:\n\n- a Yes or no field \"Deductible notice in contract\" on the Insurance claim deal type;\n- the signed contract attached to the deal as a file;\n- a task \"Collect deductible\" created when the deal reaches Contract signed, due before the install date.\n\nRules differ by state and country. Check the ones that apply to you with your adviser; this is not legal advice."
+    },
+    {
+      "h2": "Which workflows keep claim jobs moving?",
+      "md": "**1. Storm inspection requests from your website form.** Start from **Workflows → Templates → Website form** with **Use this template**. When your form posts to the workflow's own address, the contact is found by email, then by phone, or created; a task to call them is made, due within the hour; and they get an email saying you received the request. Rename the template's \"product\" field to \"damage\" (hail, wind, leak), and change the task title to \"Book an inspection for {the contact}\".\n\n**2. Adjuster meeting preparation.** In **Workflows → Yours → New workflow**: **On a record changing**, Which record: A deal, Which field: stage, Only when it becomes: left empty → **If / else** Deal › Stage › Name is Adjuster meeting → yes: **Create task** \"Prepare for the adjuster: photos, measurements, line items\" for the inspector, **Due** in 1 day, **Link to deal** → **Notify** the inspector. The trigger wakes on every stage move; the rule keeps the run for this one stage.\n\n**3. Contract signed.** The same trigger, with **If / else** Deal › Stage › Name is Contract signed → yes: **Create task** \"Collect deductible\", **Priority** High → **Create task** \"Order materials\" for the production manager, **Due** in 2 days → **Add or remove tags**: add \"Production\" on the deal.\n\nRun each under **Tests** first: a test runs the steps on a real deal without writing anything."
+    },
+    {
+      "h2": "How are the calls before an adjuster meeting scored?",
+      "md": "The call that prepares a homeowner for the adjuster's visit decides whether the meeting goes well. Score it in **Voice QA → Departments → (Claims) → Scoring → Rules**, **Weighted**, with the rules in the table in a custom category \"Adjuster meeting prep\", scored **Only on calls it applies to**, rule type Outgoing. Add an **Outcome** \"Meeting confirmed\" (Yes or No), and **Call data** \"Claim number given\" (Yes or no) and \"Second layer mentioned\" (Yes or no). Each CRM contact's calls show their Voice QA score on the contact, so the project manager who calls next knows how the last call went.\n\nThe homeowner's first questions usually come in on the website; the [roofing website chatbot](/industries/roofing/website-chatbot/) collects the address and the damage before this call happens."
+    },
+    {
+      "h2": "Which numbers should a roofing owner read, and where?",
+      "md": "- **Win rate** and **Avg. days to win** on the **CRM Dashboard**, per pipeline. Insurance jobs take longer; a rising average often means adjuster meetings are booked too far out.\n- **Why deals were lost**: the share of Claim denied and Below the deductible tells you about inspection quality.\n- **New deals by source**: whether canvassing or the website chat brings signed contracts.\n- **Open pipeline** and **Weighted forecast**: how many squares are coming, for crew and material planning.\n- **Deals needing attention**: the dashboard's own list.\n- **Deals tagged with one storm**, filtered on **CRM → Deals**, to see how far that storm's jobs have moved."
+    },
+    {
+      "h2": "What does the week after a hailstorm look like? An example",
+      "md": "An illustration, not a real company's data. A roofing company with four crews, after hail on a Thursday evening:\n\n- **Friday–Sunday**: 140 inspection requests arrive from the website form, the website chat and phone. Each becomes a contact and a call task; every deal is tagged \"Hail 2026-05-14 North\".\n- **Monday**: inspectors work through the list. 61 homes have damage worth a claim; their deals move to Damage found. 22 are below the deductible and are marked lost with that reason.\n- **Tuesday**: 38 homeowners have filed claims. As deals reach Adjuster meeting, the inspector gets a preparation task for each.\n- **The next Friday**: 14 claims approved. As each contract is signed, the workflow creates the deductible and materials tasks and tags the deal \"Production\".\n- **A month later**: the owner filters by the storm tag. 31 jobs installed, 9 waiting on supplements, 6 lost to other roofers after approval. Contracts now go out the day the carrier approves."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for calls before an adjuster meeting (Outgoing, Weighted)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the meeting",
+        "Caller confirms the date, the time window and that someone will be home or give access",
+        "20"
+      ],
+      [
+        "Asks for the claim details",
+        "Caller asks the homeowner for the claim number and the adjuster's name if they have them",
+        "15"
+      ],
+      [
+        "Explains the roofer's role",
+        "Caller says the inspector will show the damage to the adjuster, and does not offer to negotiate the claim for the homeowner",
+        "20"
+      ],
+      [
+        "States who pays the deductible",
+        "Caller says the deductible is the homeowner's to pay and makes no offer to cover it",
+        "20"
+      ],
+      [
+        "Prepares the homeowner",
+        "Caller mentions anything useful to have ready, such as photos of interior leaks or the date of the storm",
+        "15"
+      ],
+      [
+        "Says what happens next",
+        "Caller explains when the homeowner will hear from the company after the meeting",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can we see every job from one storm in one list?",
+      "a": "Yes. Tag each deal with the storm, for example its date and area, and filter the deals by that tag."
+    },
+    {
+      "q": "Where do we keep the claim number and the adjuster's name?",
+      "a": "On the deal, as fields of an Insurance claim deal type. Tick Show on card for the ones you want on the deals board."
+    },
+    {
+      "q": "How do we track supplements?",
+      "a": "Add a Yes or no field \"Supplement requested\" to the Insurance claim deal type, and a task with a due date for each supplement you send to the carrier."
+    },
+    {
+      "q": "Can inspection requests from our website go straight into the CRM?",
+      "a": "Yes. The Website form workflow template finds or creates the contact and makes a call task due within the hour. Chats on the website chatbot can save leads into the CRM too."
+    },
+    {
+      "q": "Can production managers see install days on their phones?",
+      "a": "Yes, through Google Calendar. Once a person connects their Google Calendar, CRM tasks with a deadline sync to it as events, both ways, so install tasks show on the phone calendar."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/roofing/website-chatbot/",
+    "/templates/assistant-starter/roofing-company/",
+    "/industries/solar-installers/crm/",
+    "/blog/what-is-an-ai-crm/",
+    "/blog/workflow-automation-templates-sales-support/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.tdi.texas.gov/consumer/storms/roofing-and-insurance-know-the-law.html",
+      "title": "Roofing and insurance: Know the law - Texas Department of Insurance",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm.json nav.*; FEAT CRM with AI: contacts, companies, deals and tasks, each with timeline, files, linked chats and calls; tags, comments with @mentions",
+    "FE locales/en/crm-pipelines.json selector.create 'Create New Pipeline'; create.stages",
+    "FE locales/en/crm-settings.json dealTypes.hint, typeFields.description: fields asked for whenever a deal of this type is made; fieldForm.showOnCard.*",
+    "FE locales/en/crm-settings.json lostReasons.description / wonReasons.description / leadSources.description: offered when a deal is closed, in this order",
+    "FE .claude/rules/crm-module.md Tags: org-scoped labels on contacts, leads (deals) and tasks; filtering by tagIds",
+    "API modules/workflow/templates/website-form.template.ts: On a post to this workflow; contact found by email then phone or created; call task due within the hour; confirmation email; product field to rename",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.* (A deal, Which field, Only when it becomes left empty), If / else (Deal › Stage › Name), createTask.* (Due, Priority, Link to deal), Notify, addTags.* (on the deal)",
+    "API templates stickyNotes: Tests run steps on a real record without writing anything",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.* (Yes or No), callData.*; FEAT each CRM contact's calls show their Voice QA score",
+    "FE screen crm-dashboard.png: Win rate, Avg. days to win, Why deals were lost, New deals by source, Open pipeline, Weighted forecast, Deals needing attention",
+    "FEAT / CLIN CalendarPage: two-way Google Calendar sync of tasks with a deadline",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: chat leads saved in the CRM",
+    "Stage checked by name (Adjuster meeting, Contract signed): a stage move is announced with the stage's stored id (API apps/backoffice-api/src/modules/crm/events/record-changed.ts:36-71) and Only when it becomes compares that stored value (API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:701-722), so the box is left empty and the first step is If / else Deal › Stage › Name is <stage>: API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:680-702 (the run's deal as the CRM holds it now), :135-145 (named records: id and name); API prisma/schema.prisma Deal @wf expose Stage; FE locales/en/workflows-elements.json condition.* (If / else)"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,112 @@
+{
+  "set": "templates",
+  "slug": "call-script/open-day-invitation",
+  "lang": "en",
+  "title": "Open Day Invitation Call Script for Universities, Colleges",
+  "description": "An open day invitation call script for admissions teams: offer, pitch, retry rules and placeholders for a promotion campaign that books visit places.",
+  "h1": "Open day invitation call script",
+  "target_phrase": "open day invitation call script",
+  "answer": "This call script sets up a promotion campaign that phones people who enquired about a university or college and agreed to be called, invites them to the open day, and records each call as accepted, declined or callback. It includes the first message, the offer, a seven-step pitch script, contact-field placeholders, retry logic with three do-not-retry reasons, and after-school calling hours. Replace the [brackets] before launch.",
+  "takeaways": [
+    "Built as a promotion campaign, so the report counts accepted, declined and callback calls.",
+    "The first message names the university and says the call is automated.",
+    "Calls only people who enquired and agreed to be called; a request not to be called ends retries.",
+    "The programme placeholder personalises the call; an empty field still gets a call that asks for the subject.",
+    "Calling hours suit school leavers: weekday late afternoons and Saturday mornings."
+  ],
+  "sections": [
+    {
+      "h2": "The open day invitation script",
+      "md": "Copy each block into the campaign wizard as the steps show, and replace the [brackets].\n\n```text\nCAMPAIGN DETAILS\nName:           Open day invitations - [open day date]\nCampaign type:  Promotion (pitch an offer; each call's outcome, accepted / declined /\n                callback, becomes a conversion report)\nDescription:    People who enquired about [entry year] and agreed to be called.\n                Invite them to the open day on [date].\n\nAI AGENT\nAssistant:      [your admissions assistant with voice calls on]\nFirst message:  Hello {{firstName}}, this is the automated assistant from [University\n                name] admissions. You asked us about {{programme}} recently. Do you have\n                one minute to hear about our open day?\nCall languages: [inherited from the assistant, or override for this campaign]\nOffer:          A place at the [University name] open day on [day, date], [time] to\n                [time], with a talk on {{programme}}, a campus tour and a chance to\n                ask current students questions. \"Accepted\" means the person wants a\n                place booked for them.\n\nPITCH SCRIPT\nYou call people who enquired about studying at [University name] and agreed to be\ncontacted. You are an automated assistant: say so if asked, and never pretend to be\na person.\n1. If they say it is not a good time, ask when would suit, thank them and end.\n2. Say the open day is on [day, date] at [campus address], from [time] to [time].\n   Mention the {{programme}} talk at [talk time]. If you do not have their\n   programme, ask which subject interests them and mention that the subject talks\n   run all day.\n3. Ask whether they would like a place. If yes, ask how many people are coming\n   (most bring a parent or friend, up to [2] guests) and confirm the email you have\n   on record so the booking confirmation reaches them.\n4. If they cannot come, mention the online open day on [date] and offer to have the\n   team send the link.\n5. Answer questions only from what you have learned about the open day, entry\n   requirements and travel. Never say whether they will get an offer, and never\n   discuss an application already submitted: say an admissions officer will call.\n6. If they ask not to be called again, apologise, confirm that they will not be\n   called again, and end the call.\n7. End by repeating the date, the start time and the campus address.\n\nContact-field placeholders: {{firstName}}, {{programme}}\n(programme is a contact custom field; when it is empty the call still goes out and\nthe assistant is told it does not have that detail, so step 2 asks for the subject)\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer  - after 1440 min (next day)\n                     Busy       - after 30 min\n                     Failed     - after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nChannel:                 [your SIP / PBX / Twilio channel, showing the admissions\n                          office number]\nMaximum parallel calls:  [5]\n\nSCHEDULE (set on the campaign page)\nStart: [3 weeks before the open day]   Last day: [4 days before the open day]\nCalling hours: Mon-Fri 16:00-19:30, Sat 10:00-13:00\nTime zone: [the university's time zone; every contact is called on this clock]\n```"
+    },
+    {
+      "h2": "When should an admissions team use it?",
+      "md": "Use it for people who have already shown interest: they enquired on the website chat, at an education fair, by email or by phone, and they agreed to be contacted. Three weeks before the open day is a sensible start, with the last calls four days before, so the events team has final numbers for rooms and catering. It also suits colleges and sixth-form centres running evening open events, and postgraduate fairs, with the times changed.\n\nIt is a **promotion** campaign on purpose. The offer (a place at the open day) gives the post-call analysis a clear meaning for \"accepted\", and the campaign report turns every call into accepted, declined or callback. That count is what the events team needs. A plain outreach campaign would give transcripts to read instead of numbers."
+    },
+    {
+      "h2": "Which calling rules should you check first?",
+      "md": "An open day invitation promotes the university, so in many countries it is treated as a marketing call. In the UK, regulation 19 of the Privacy and Electronic Communications Regulations 2003 says a person must not make direct marketing calls with recorded matter through an automated calling system unless the called line is that of a subscriber who has previously told the caller that, for the time being, they consent to such calls, and the caller must not hide its calling line identity, or must show a line on which it can be contacted (legislation.gov.uk, PECR 2003 regulation 19, read 10 December 2026).\n\nThat is why the campaign description limits the segment to enquirers who agreed to be called, why the outbound channel shows the admissions office number, why the first message says the call is automated and from which university, and why \"Person asked not to be contacted again\" is a do-not-retry reason. Whether an AI voice call counts as an automated call, and what consent you need, depends on your country: check the rules with your data protection adviser before launch."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Segments**: build a segment in **Telephony → Segments** from CRM contacts tagged with the consent you record (for example \"Agreed to calls\") and the entry year, or import a CSV or XLSX of fair sign-ups. Leave out anyone who already has an application in progress; their officer calls them.\n- **Programme field**: `programme` comes from the contact's custom fields. If your website chat collects it as a session variable, sync it in **CRM → Settings → Custom fields** so most contacts have it.\n- **Language**: international enquirers can be called in their own language by overriding **Call languages** for the campaign; the assistant itself keeps its own languages.\n- **Booking**: on calls, the assistant records acceptance and guest numbers; the events team books the place from the report. If your event system has an API, the same assistant can book places directly in web chat or WhatsApp through an action.\n- **Several open days**: one campaign per date, each with its own offer text, so the report counts acceptances per event.\n- **Test first**: place test calls to your own phone with a sample contact that has `programme` filled, and one without it, before **Launch**."
+    },
+    {
+      "h2": "How do you read the results?",
+      "md": "The campaign report shows the outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) and the conversion report for the offer: accepted, declined and callback. Export it each morning. Accepted contacts go to the events team for booking confirmations; callbacks become tasks for an admissions officer; anyone who asked not to be called again should be tagged in the CRM so later segments leave them out. A high **No answer** count on weekday afternoons usually means moving more calling hours to Saturday morning. After the open day, compare acceptances with actual attendance: the gap tells you whether a reminder message is worth adding."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start a promotion campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. In Campaign details, name it after the open day date and choose the promotion type."
+    },
+    {
+      "name": "Set the assistant, first message, offer and pitch",
+      "text": "In AI agent, choose the admissions assistant with voice calls on, paste the First message, the Offer and the Pitch script, inserting {{firstName}} and {{programme}} with the contact-field buttons."
+    },
+    {
+      "name": "Add the people who agreed to be called",
+      "text": "In Segments, pick the segment of enquirers who agreed to calls, or import a CSV or XLSX of fair sign-ups.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the outbound channel",
+      "text": "In Retry logic, set Max retry attempts to 2 with the delays above and tick all three Do not retry on reasons. In Outbound channel, pick the channel that shows the admissions number and set Maximum parallel calls. Check Review and save."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "On the campaign page, set the start, last day, weekday calling hours and the university's time zone. Place test calls with and without a programme, then Launch.",
+      "screen": "media/screens/campaign-outcome-chart.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will the assistant pretend to be a member of staff?",
+      "a": "No. The first message says it is the automated assistant from the admissions office, and the pitch script tells it to say so whenever asked."
+    },
+    {
+      "q": "What happens if we don't know which programme someone asked about?",
+      "a": "The call still goes out. The placeholder is left blank, the assistant is told it does not have that detail, and step 2 of the script asks which subject interests them."
+    },
+    {
+      "q": "Can it answer questions about entry requirements during the call?",
+      "a": "Yes, from what the assistant has learned, such as your programme pages. It never says whether someone will get an offer, and questions about a submitted application go to an admissions officer."
+    },
+    {
+      "q": "How do we stop calling someone who said no?",
+      "a": "Person asked not to be contacted again is a do-not-retry reason, so the campaign stops dialling them. Tag them in the CRM from the exported report so later segments leave them out."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/industries/university-admissions/website-chatbot/",
+    "/industries/university-admissions/crm/",
+    "/industries/education/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/templates/call-script/seasonal-offer-promotion/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/19",
+      "title": "The Privacy and Electronic Communications (EC Directive) Regulations 2003, regulation 19 - legislation.gov.uk",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-outcome-chart.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.promotion: accepted / declined / callback becomes a conversion report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message, Call languages (Override for this campaign), Offer, Pitch script, contact-field placeholders",
+    "BRIEF-W2 A / API commit c23ff988b telephony unknownFieldsNote: contacts missing a field are still called, placeholder blank, assistant told it lacks the detail",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: Segments, Add all CRM contacts with a phone; BRIEF 4.7 CSV/XLSX import",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed with Retry after min, Do not retry on: Person declined the call, Conversation finished, Person asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Outbound channel (SIP / PBX / Twilio), Maximum parallel calls; step7 Review",
+    "BRIEF 4.7: schedule start, last day, calling hours per weekday, one time zone; test calls before Launch; report Outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped), Export",
+    "FE locales/en/crm-settings.json customFields.sync.title",
+    "FE modules/agents/actions/ActionsPage.tsx: actions on chat channels; on calls the outcome is recorded"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,114 @@
+{
+  "set": "templates",
+  "slug": "workflow/tag-new-chat-contacts-by-topic",
+  "lang": "en",
+  "title": "Auto-Tag Contacts from Chatbot Answers: Workflow Recipe",
+  "description": "A FineGuide workflow recipe: each contact a chat creates is tagged Chat lead and with the topic the assistant collected, using Split path and tags.",
+  "h1": "Tag new chat contacts by the topic they asked about",
+  "target_phrase": "auto tag contacts from chatbot",
+  "answer": "This recipe, built from Workflows → New workflow, tags every contact your assistant creates from a chat. Everyone gets Chat lead; then a Split path reads a pick-list Session Variable, such as project_type, and adds a topic tag like Kitchen or Bathroom. The tags show on the contact, filter the contact list, and let later workflows find those people with Find records.",
+  "takeaways": [
+    "You build it yourself; it is not one of the cards on the Templates tab.",
+    "Works from a \"One of a list\" Session Variable, so the topic is always one of your own words.",
+    "A tag that does not exist yet is created the first time the workflow adds it.",
+    "Later sweeps can pick up a topic with Find records, With any of these tags."
+  ],
+  "sections": [
+    {
+      "h2": "Why tag contacts straight from the chat?",
+      "md": "Tags are how a team slices the CRM: the kitchen leads for this month's promotion, the people who asked about windows before the price change. Typing them by hand after each chat is the job nobody does on a busy day. Your assistant already hears the topic, and a Session Variable can write it down as one fixed choice. This recipe turns that choice into a tag the moment the contact exists.\n\nThe example is a renovation company whose assistant answers on the website and on WhatsApp, but the shape fits any business with a handful of product lines: a car dealer (new, used, service), a travel agency (city breaks, cruises, group trips), an accountancy (bookkeeping, payroll, tax returns)."
+    },
+    {
+      "h2": "The recipe",
+      "md": "Labels are the builder's own. The Session Variable name and its choices are an example; use yours.\n\n```text\nRecipe: tag every new chat contact by what they asked about\nBuild it from: Workflows → New workflow   (assembled by you, not listed under Templates)\n\nNeeds: a Session Variable on the assistant, for example\n  project_type   One of a list   Kitchen · Bathroom · Windows and doors · Other\n  What to look for: \"The kind of renovation the visitor is asking about.\"\n\nWHEN  On contact created from chat\n      Which assistant: any   (or the one that takes renovation enquiries)\n\n1. Add or remove tags  \"Everyone from chat\"\n     Add tags: Chat lead        On: The contact\n\n2. Split path  \"Which project?\"\n     Paths (checked top to bottom, the first match wins)\n     ├─ Path name: Kitchen\n     │    Take this path when: Collected values › project_type   is   Kitchen\n     │    Add or remove tags   Add tags: Kitchen      On: The contact\n     ├─ Path name: Bathroom\n     │    Take this path when: Collected values › project_type   is   Bathroom\n     │    Add or remove tags   Add tags: Bathroom     On: The contact\n     └─ Path name: Windows\n          Take this path when: Collected values › project_type   is   Windows and doors\n          Add or remove tags   Add tags: Windows      On: The contact\n\n     An answer of Other, or no answer, matches no path: the run ends with\n     the Chat lead tag only.\n```"
+    },
+    {
+      "h2": "How does the Split path pick the tag?",
+      "md": "**Split path** checks its paths from the top and takes the first one whose rule holds. Each path here has one rule on **Collected values › project_type**, with the operator *is* and one of the variable's choices. Because the variable is a *One of a list* type, the builder offers its choices in a menu, so a rule cannot be misspelled against the value the assistant writes.\n\nThe first step sits above the split on purpose. **Add or remove tags** with *Chat lead* runs for every new contact, whatever they asked, so you can always find everyone who came in through a chat. The topic tag is extra. An answer the paths do not name ends the run quietly, which is what you want for *Other*: nobody gets a wrong tag.\n\n**On: The contact** means the person the chat just created. The trigger hands the run that contact from its first step, so no Find contact step is needed."
+    },
+    {
+      "h2": "What do the tags give you afterwards?",
+      "md": "- In **CRM → Contacts**, filter by *Kitchen* to see every kitchen enquiry that came through the assistant, with the conversation linked on each contact.\n- A scheduled workflow can reach the same people: **Find records**, Find *Contacts*, **With any of these tags** *Kitchen*, then a **For each** with a task or an email for each one.\n- Tags stay on the contact until somebody removes them, so a salesperson who sees *Bathroom* on a returning customer knows what they asked about the first time."
+    },
+    {
+      "h2": "Check it with Tests before switching it on",
+      "md": "In the **Tests** tab, choose a recent chat from the list. Under the picker you see what the run reads, including the collected values. Press **Change values**, set *project_type* to *Bathroom* and press **Run test**: the answer lists both tags it would add and to which contact. Try *Other* as well and confirm that only *Chat lead* would be added. A test changes no contact and creates no tag. Then **Publish** and set the workflow to **Active**."
+    },
+    {
+      "h2": "Adapting the recipe",
+      "md": "- **Tag the company too.** Add a second Add or remove tags step on a path with **On: Their company**, for B2B enquiries where the account matters more than the person.\n- **Several interests at once.** Make the variable *Several from a list* and use the operator *contains* in each path's rule. Since a split takes only the first match, use one If / else per topic instead, one under the other, so a visitor asking about kitchens and bathrooms gets both tags.\n- **Tag by channel.** Add a path rule on **Conversation › Channel** to tag *WhatsApp lead* or *Website lead* as well, handy when you compare where enquiries come from."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Define the topic variable",
+      "text": "In Assistants → your assistant → Session Variables, add a variable such as project_type with the type One of a list and your choices, and say in a sentence what to look for."
+    },
+    {
+      "name": "Create the workflow",
+      "text": "In Workflows press New workflow and pick On contact created from chat as the trigger.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Tag everyone",
+      "text": "Click the + under the trigger, choose Add or remove tags, type Chat lead under Add tags and keep On: The contact."
+    },
+    {
+      "name": "Add the split",
+      "text": "Add Split path and create one path per topic. In Take this path when, pick Collected values › project_type, the operator is, and the choice. Put an Add or remove tags step on each path.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Test and publish",
+      "text": "In Tests run it on a recent chat with different values for project_type, then press Publish and set the status to Active.",
+      "screen": "media/screens/crm-contacts-list.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do the tags have to exist in the CRM before the workflow runs?",
+      "a": "No. A tag named in Add tags that the organization does not have yet is created the first time the step adds it, and reused after that."
+    },
+    {
+      "q": "What happens when the assistant could not tell the topic?",
+      "a": "The variable stays empty, no path matches, and the contact keeps the Chat lead tag only. That keeps guesses out of your topic tags."
+    },
+    {
+      "q": "Can I tag people who were already contacts before they chatted?",
+      "a": "This trigger is for contacts a chat creates. For known customers, build the same split on On collected info updated and start it with Find contact by the collected email, so the tags land on the existing person."
+    },
+    {
+      "q": "Can a tag be removed when the topic changes?",
+      "a": "Yes. Add or remove tags has a Remove tags list next to Add tags, so a path can add Bathroom and remove Kitchen in the same step."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/omnichannel-chatbot/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/templates/workflow/chat-buying-intent-to-deal/",
+    "/templates/workflow/new-contact-follow-up/",
+    "/automations/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/crm-contacts-list.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:707-720 (CONTACT_CREATED_FROM_SESSION: this update, conversation with collected values, the new contact); :471-488 + :510-523 (a SINGLE_SELECT variable is a choice of its options; MULTI_SELECT a list)",
+    "API apps/backoffice-api/src/modules/bot/session-variables/bot-session-variables.service.ts:428-436 (contact_created carries contactId and the variables); API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:647-671 (subject contact from metadata)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/add-tags.handler.ts:17-90 (On contact / deal / company; tag created when missing; remove skips a tag that does not exist); FE locales/en/workflows-help.json manual.steps.addTags.watch (matched by name, keeps working after a rename)",
+    "API apps/backoffice-api/src/modules/workflow/workflow-engine.service.ts:2064-2116 (Split path: first matching path; no match ends the lane); FE locales/en/workflows-elements.json split.* (Paths, Path name, Take this path when)",
+    "API apps/backoffice-api/src/modules/workflow/schema/operators.ts:89-94 (enum: is / is not / is one of; list of choices: contains)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/find-many.handler.ts (With any of these tags); FE locales/en/workflows-elements.json findMany.tags.label; API apps/backoffice-api/src/modules/workflow/workflow-crm.service.ts:1310-1330 (contact tags filter)",
+    "FE locales/en/agents-variables.json types (One of a list, Several from a list); FE locales/en/workflows-elements.json addTags.* (Add tags, Remove tags, On: The contact / The deal / Their company)",
+    "Conversation › Channel values web, facebook, instagram, whatsapp, telegram: API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:97-125; FE modules/workflows/elements/defs/triggers.ts:10-16",
+    "Recipe built by hand from Workflows → New workflow; not one of the 12 templates in API apps/backoffice-api/src/modules/workflow/templates/index.ts (origin/main efc8eee2f)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json list.header.newWorkflow (New workflow), list.tabs (Yours / Templates); FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.palette.title (Add a step), canvas.insert.add, builder.publish.*; FE locales/en/workflows-builder-tools.json status.* (Draft / Active / Paused), more.settings (Description, time zone, steps per run)",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs on a real record, writes nothing, Change values, Save test, nothing sent or notified); API apps/backoffice-api/src/modules/workflow/engine/context.ts:266 (a test run does not wait), :718 (a test run lists an HTTP request and sends nothing)",
+    "FE locales/en/workflows-help.json sections.values.body.* (values inserted as {{ref}}, fallback {{ref ?? text}}, records followed three deep); API apps/backoffice-api/src/modules/workflow/engine/template.ts:5 ({{ref ?? fallback}})"
+  ],
+  "updated": "2026-12-10"
+}

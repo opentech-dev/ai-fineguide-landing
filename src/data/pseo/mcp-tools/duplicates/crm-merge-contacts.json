@@ -1,0 +1,84 @@
+{
+ "set": "mcp-tools",
+ "slug": "duplicates/crm-merge-contacts",
+ "action": "crm_merge_contacts",
+ "lang": "en",
+ "category": "CRM",
+ "title": "crm_merge_contacts: merge duplicate contacts via MCP",
+ "description": "crm_merge_contacts folds one Fineguide contact into another: deals, tasks, comments and details move to the one that stays, the other goes to the trash.",
+ "h1": "crm_merge_contacts: two records of one person, made one",
+ "target_phrase": "merge duplicate contacts api",
+ "answer": "crm_merge_contacts merges two contacts that are the same person. The second contact's deals, tasks, comments and details move to the first, and the second goes to the trash. It takes the id of the contact that stays and the id of the one folded into it, is marked destructive, and needs write permission in the CRM module on a connection with Allow changes on.",
+ "takeaways": [
+  "survivorId stays; loserId is folded in and moved to the trash.",
+  "Deals, tasks, comments and details move to the survivor.",
+  "Usually follows the duplicate scan's list of likely pairs.",
+  "The app should show both records before merging."
+ ],
+ "examples": [
+  {
+   "ask": "Merge Dan Kim into Daniel Kim",
+   "does": "The app shows both records with their deals and last activity, then merges Dan into Daniel once you confirm."
+  },
+  {
+   "ask": "Clean up the duplicates from last week's import",
+   "does": "It lists the most alike pairs from the latest scan, proposes which record stays in each, and merges the pairs you approve one by one."
+  },
+  {
+   "ask": "These two Maria Lopez records are the same, keep the one with the phone number",
+   "does": "It merges the record without the phone into the one with it."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "When to merge",
+   "md": "Two records for one person split a customer's history in half: one has the open deal, the other last month's complaint. Merging puts everything on one record, so whoever opens it next sees the whole picture. Duplicates usually come from different channels (a chat with one email, a call from another number) or from imports, and the duplicate scan lists the likely pairs, most alike first."
+  },
+  {
+   "h2": "The two inputs",
+   "md": "`survivorId` is the contact that stays. `loserId` is the contact folded into it, which then goes to the trash. Choosing which is which matters: the survivor's own details are the base, and the other record's deals, tasks, comments and details move onto it. A good rule is to keep the record with more history or the more complete details, and an app should explain its choice before merging."
+  },
+  {
+   "h2": "What moves, and what happens to the other record",
+   "md": "Everything attached to the second contact moves to the first: deals, tasks, comments and details. The second contact then goes to the trash rather than being erased. That trash copy is a way back for the record itself, but what moved onto the survivor does not move back by itself, which is why the server marks the action destructive and why showing both records first is worth the extra step."
+  },
+  {
+   "h2": "A careful merge, step by step",
+   "md": "An AI app doing this well reads both contacts in full, reads their timelines, and presents a side-by-side: names, emails, phones, companies, open deals, last activity. It proposes the survivor, waits for a yes, and merges. When the two turn out to be different people (two Anna Bergs at different companies), it marks the pair as not the same with the duplicates action, so the scan stops suggesting it."
+  },
+  {
+   "h2": "Merging companies",
+   "md": "Companies have their own action, crm_merge_companies, which moves the second company's contacts, deals and details to the first. Merging contacts does not merge their companies; if both records point to two copies of the same company, merge those separately."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can a merge be undone?",
+   "a": "The merged-away contact goes to the trash and can be restored, but what moved onto the surviving record does not move back by itself."
+  },
+  {
+   "q": "What moves to the contact that stays?",
+   "a": "The other contact's deals, tasks, comments and details."
+  },
+  {
+   "q": "Do I need special permission?",
+   "a": "Write permission in the CRM module, on a connection with Allow changes on."
+  },
+  {
+   "q": "What if the pair is not the same person?",
+   "a": "Mark it with crm_dismiss_duplicate so it is no longer suggested."
+  }
+ ],
+ "related": [
+  "/mcp/tools/duplicates/",
+  "/mcp/tools/contacts/",
+  "/mcp/tools/contacts/crm-create-contact/",
+  "/mcp/tools/contacts/crm-get-contact-timeline/",
+  "/crm/",
+  "/integrations/claude/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_merge_contacts, crm_list_duplicate_contacts, crm_dismiss_duplicate"
+ ],
+ "updated": "2026-12-10"
+}

@@ -2,7 +2,7 @@
  * The people the site names: today its founder, who also writes the blog. One record, so the About page, his profile
  * (/about/liviu-maftuleac/), every byline, the feed and the structured data name him the same way and point at one
  * profile. The facts are the owner's (2026-10-21, revised 2026-11-08): Liviu Maftuleac is the sole founder, owner
- * and holder of Fineguide.AI and Eightcell Labs. `sameAs` holds his LinkedIn (the owner's link, 2026-10-22). Add
+ * and holder of Fineguide.AI and EightCell Labs. `sameAs` holds his LinkedIn (the owner's link, 2026-10-22). Add
  * another social profile only with the owner's word that it is his.
  */
 export const FOUNDER = {

@@ -1,0 +1,151 @@
+{
+  "set": "integrations",
+  "slug": "twilio",
+  "lang": "ru",
+  "title": "Голосовой бот на номерах Twilio | Fineguide",
+  "description": "Подключите номер Twilio к ИИ-ассистенту Fineguide через Elastic SIP Trunk: входящие звонки принимает ИИ, есть кампании обзвона и перевод на сотрудника.",
+  "h1": "Интеграция с Twilio: ИИ-ассистент отвечает на ваши номера Twilio",
+  "target_phrase": "голосовой бот twilio",
+  "answer": "Fineguide подключается к Twilio через Elastic SIP Trunk. Сохраните Account SID и Auth Token в «Телефония» → «Интеграции», укажите в транке Origination URI, который показывает Fineguide, привяжите номер Twilio к транку и назначьте ему ассистента в «Маршрутизация номеров». После этого на звонки по номеру отвечает ассистент, а тот же транк может совершать исходящие звонки в кампаниях обзвона.",
+  "takeaways": [
+    "Twilio передаёт звонки в Fineguide через Elastic SIP Trunk; Fineguide показывает готовый Origination URI вместе с портом.",
+    "«Проверить подключение» читает вашу учётную запись Twilio и проверяет ключи, транк, Origination URI и привязанные номера, ничего не меняя.",
+    "Номер звонит ассистенту только после назначения в «Маршрутизация номеров», и выбрать можно только ассистента с включённым голосом.",
+    "Ассистент приветствует звонящих, узнаёт номера из CRM, переводит звонок команде и принимает заявки на обратный звонок как задачи.",
+    "С Termination SIP URI та же учётная запись Twilio подходит и для исходящих кампаний обзвона."
+  ],
+  "sections": [
+    {
+      "h2": "Что даёт интеграция с Twilio?",
+      "md": "Она позволяет ИИ-ассистенту Fineguide отвечать на номера, которые вы уже арендуете у Twilio. Twilio остаётся вашим оператором: номера принадлежат ему, он соединяет звонящих из обычной телефонной сети и сам выставляет счёт за минуты. Fineguide — то место, куда приходит звонок. Twilio передаёт каждый звонок голосовому серверу Fineguide через **Elastic SIP Trunk**, Fineguide определяет, какому ассистенту принадлежит номер, и ассистент разговаривает со звонящим в реальном времени. ИИ-звонки работают на 14 языках, в том числе на русском и румынском, и ассистент отвечает на языке собеседника.\n\nВ приложении всё это находится в разделе **«Телефония»**. Учётная запись Twilio сохраняется один раз как *интеграция* («Телефония» → «Дополнительно» → «Интеграции»), каждый номер становится *каналом*, привязанным к ней («Инфраструктура» → «Каналы», тип **«Номер Twilio»**), а на странице **«Маршрутизация номеров»** («Входящие звонки») каждому номеру назначается ассистент. Одна интеграция Twilio обслуживает столько каналов, сколько у вас номеров."
+    },
+    {
+      "h2": "Кому и зачем подключать Twilio к Fineguide?",
+      "md": "Чаще всего — тем, у кого телефония уже живёт на Twilio и кто не хочет переносить номера или менять оператора ради ИИ-секретаря. Транспортная компания из Кишинёва с номерами в Румынии и Польше для отправителей грузов, стоматология с одним номером для записи, онлайн-школа с номерами в нескольких странах: каждый оставляет номера там, где они есть, и решает по каждому номеру, какой ассистент Fineguide на него отвечает.\n\nЭто удобно и тем, кто хочет одного ассистента во всех каналах. Ассистент на линии Twilio — тот же, что отвечает в чате на сайте и в мессенджерах, с тем же характером и теми же знаниями (страницы сайта, документы, ваши готовые ответы). Поведение по телефону задаётся отдельно, на странице **«Голос»** ассистента, чтобы звонок был короче и конкретнее, чем переписка."
+    },
+    {
+      "h2": "Что заполнить на стороне Fineguide?",
+      "md": "Откройте **«Телефония» → «Интеграции» → «Подключить интеграцию»** и выберите провайдера **Twilio**. Форма запрашивает:\n\n- **Имя**: ваша подпись, например «Twilio — линия грузоотправителей».\n- **SID учётной записи** и **Токен аутентификации**: два ключа из консоли Twilio. Оба обязательны.\n- **Исходящий номер по умолчанию**: необязательно, номер, который по умолчанию видят при исходящих звонках.\n- **Termination SIP URI (необязательно)**: адрес транка вида `…pstn.twilio.com`. Он нужен только для исходящих звонков; для входящих не используется.\n\nКлючи хранятся в зашифрованном виде, а сохранение не совершает звонков. После нажатия **«Подключить»** на странице интеграции появляется короткий список шагов «Дальше: завершите настройку в Twilio» с уже подставленным адресом и кнопкой **«Копировать»** рядом."
+    },
+    {
+      "h2": "Что настроить в консоли Twilio?",
+      "md": "Список шагов в Fineguide повторяет то, что описано в руководстве Twilio по Elastic SIP Trunking, в том же порядке:\n\n1. **Создайте Elastic SIP Trunk.** В Twilio: Voice → Elastic SIP Trunking → Trunks → Create. Транк — это отдельная сущность, не сам номер.\n2. **Привяжите номер Twilio к транку** на вкладке Numbers. Если канал в Fineguide уже создан, шаг сам назовёт ваши номера. Twilio отправляет звонки только для номеров, привязанных к транку.\n3. **Укажите Origination URI** на вкладке Origination — адрес, который показывает Fineguide. Копируйте его целиком: порт уже включён, ничего собирать вручную не нужно. В документации Twilio Origination URI описан как место в вашей сети, куда доставляются входящие звонки; набранный номер Twilio подставляет в пользовательскую часть адреса, и так Fineguide узнаёт, на какой номер звонили.\n4. **Попросите поддержку Fineguide впустить Twilio.** Голосовой сервер принимает SIP-трафик только с известных адресов. Назовите поддержке свою интеграцию, и она один раз добавит опубликованные Twilio диапазоны сигнализации.\n5. **Назначьте номеру ассистента** на странице «Маршрутизация номеров».\n\nВ документации Twilio также сказано, что ваше оборудование не должно регистрироваться на Elastic SIP Trunk. Fineguide так и делает: канал Twilio никогда не регистрируется, он просто принимает звонки на Origination URI."
+    },
+    {
+      "h2": "Как проверить, что всё работает?",
+      "md": "Нажмите **«Проверить подключение»** на странице интеграции. Проверка читает вашу учётную запись через API Twilio и ничего в ней не меняет. Она выполняет четыре проверки и показывает результат каждой: ключи Twilio приняты, Elastic SIP Trunk существует, Origination URI указывает на Fineguide, и все номера, которых ждут ваши каналы, привязаны к транку. Если всё пройдено, статус интеграции становится зелёным. Поскольку транк Twilio не регистрируется, статус задаёт именно эта проверка — запускайте её снова после любых изменений в консоли Twilio.\n\nОкончательное доказательство — настоящий звонок. Позвоните на номер Twilio с мобильного: вас должен поприветствовать ассистент, назначенный в «Маршрутизация номеров»."
+    },
+    {
+      "h2": "Что делает ассистент, когда звонят на номер Twilio?",
+      "md": "Fineguide ищет набранный номер в «Маршрутизация номеров». Номер без назначения игнорируется, так что никто не ответит, пока вы не решите, какой ассистент за него отвечает. Дальше работают настройки страницы **«Голос»**:\n\n- **«Часы приёма звонков»**: **«Всегда»** или **«По расписанию»**. В нерабочее время ассистент может проиграть сообщение и принять заявку на обратный звонок, дать звонку просто звонить или переадресовать его на другой номер.\n- **«Приветствие»** и голос: первая фраза — ваша или написанная ассистентом, выбранный голос и список языков; ответ звучит на языке звонящего.\n- **Знает, кто звонит**: если номер сохранён в контактах CRM, ассистент получает имя человека и его компанию и может **«Приветствовать по имени тех, кто звонит снова»**.\n- **«Переводить звонок вашей команде»**: если задан **«Номер команды»**, звонящего соединяют с вашей командой прямо во время разговора — в любое время или **«Только в рабочие часы команды»**.\n- **Заявки на обратный звонок**: ассистент записывает, что нужно человеку, и его номер, и добавляет задачу в CRM.\n\nМожно также задать отдельные **«Инструкции для звонков»** и **«Максимальная длительность»**, чтобы забытый разговор не висел бесконечно."
+    },
+    {
+      "h2": "Может ли та же учётная запись Twilio звонить клиентам?",
+      "md": "Да. Укажите Termination SIP URI в интеграции, и канал Twilio станет доступен в **«Кампании обзвона»** («Телефония» → «Операции»). Кампания бывает информационной, опросом или промо: вы выбираете ассистента, который звонит, контакты или сегмент, часы звонков и правила повторов, а затем канал Twilio как *исходящий канал*. Каждый звонок идёт с номером этого канала, а **«Лимит одновременных звонков»** канала задаёт, сколько разговоров он ведёт одновременно во всех кампаниях. Twilio требует номера в формате E.164 с плюсом и номер звонящего, который принадлежит Twilio или подтверждён, поэтому укажите исходящим номером по умолчанию номер из вашей учётной записи."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Сохраните учётную запись Twilio в Fineguide",
+      "text": "«Телефония» → «Интеграции» → «Подключить интеграцию» → Twilio. Введите имя, SID учётной записи и токен аутентификации, при желании исходящий номер по умолчанию и Termination SIP URI, затем «Подключить»."
+    },
+    {
+      "name": "Создайте Elastic SIP Trunk в Twilio",
+      "text": "В консоли Twilio откройте Voice → Elastic SIP Trunking → Trunks → Create."
+    },
+    {
+      "name": "Привяжите номер и задайте Origination URI",
+      "text": "На вкладке Numbers привяжите номер; на вкладке Origination вставьте Origination URI из Fineguide вместе с портом."
+    },
+    {
+      "name": "Попросите поддержку разрешить Twilio",
+      "text": "Напишите в поддержку Fineguide и назовите интеграцию: диапазоны сигнализации Twilio добавят на голосовой сервер один раз."
+    },
+    {
+      "name": "Добавьте канал и назначьте ассистента",
+      "text": "Создайте канал типа «Номер Twilio» в «Телефония» → «Каналы», затем назначьте номеру ассистента с включённым голосом в «Маршрутизация номеров».",
+      "screen": "media/screens/number-routing.png"
+    },
+    {
+      "name": "Проверьте подключение и позвоните",
+      "text": "«Проверить подключение» сверяет ключи, транк, Origination URI и номера и делает статус зелёным; затем позвоните на номер и послушайте ассистента."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Нужно ли переносить номера Twilio в Fineguide?",
+      "a": "Нет. Номера остаются в вашей учётной записи Twilio, и Twilio остаётся оператором. Вы привязываете их к Elastic SIP Trunk, чей Origination URI указывает на Fineguide, и назначаете каждому ассистента в «Маршрутизация номеров»."
+    },
+    {
+      "q": "Почему интеграция Twilio показана неактивной?",
+      "a": "Транк Twilio не регистрируется, поэтому статус сам по себе не меняется. Нажмите «Проверить подключение» на странице интеграции: проверка сверит ключи, транк, Origination URI и номера и сделает статус зелёным, если всё в порядке."
+    },
+    {
+      "q": "Я позвонил на номер Twilio, но никто не ответил. Что проверить?",
+      "a": "Что номер назначен ассистенту в «Маршрутизация номеров», что у ассистента включено «Отвечать на голосовые звонки», что проверка подключения проходит и что поддержка разрешила адреса Twilio для вашей интеграции."
+    },
+    {
+      "q": "Может ли ИИ передать звонок живому сотруднику?",
+      "a": "Да. На странице «Голос» включите «Переводить звонок вашей команде» и укажите номер команды с кодом страны. Перевод можно разрешить в любое время или только в рабочие часы команды, а в остальное время принимать заявки на обратный звонок как задачи в CRM."
+    },
+    {
+      "q": "Можно ли через Twilio делать исходящие ИИ-звонки?",
+      "a": "Да. Добавьте Termination SIP URI в интеграцию и выберите канал Twilio исходящим каналом кампании обзвона. Каждый звонок использует номер и лимит одновременных звонков этого канала."
+    }
+  ],
+  "related": [
+    "/ru/voice-ai/",
+    "/ru/call-center/",
+    "/ru/integrations/sip-trunk/",
+    "/ru/integrations/pbx-api/",
+    "/ru/industries/hotels/ai-receptionist/",
+    "/ru/industries/restaurants/ai-receptionist/",
+    "/ru/guides/answer-business-phone-after-hours/",
+    "/ru/industries/dental-clinics/ai-receptionist/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.twilio.com/docs/sip-trunking/getting-started",
+      "title": "Twilio Docs: Getting started with Elastic SIP Trunking",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.twilio.com/docs/sip-trunking",
+      "title": "Twilio Docs: Elastic SIP Trunking",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.twilio.com/docs/sip-trunking/ip-addresses",
+      "title": "Twilio Docs: Elastic SIP Trunking IP addresses",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/number-routing.png",
+    "media/screens/campaign-report-full.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/telephony/TelephonyLayout.tsx:21-42 (Operations: Call Campaigns, Segments; Infrastructure: Channels; Inbound: Number Routing; Advanced: Integrations)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:325-338 (Integrations, Connect integration, one integration can back many channels)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/telephony/integrations/pages/IntegrationNewPage.tsx:39-43 (Twilio fields: accountSid, authToken required; fromNumber)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:370-373 (Account SID, Auth Token, Default From number)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:413-415 (Termination SIP URI optional, only for outbound)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:419 (Credentials are encrypted at rest. Saving does not place a call)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:429-452 (Twilio setup steps 1-5 and statusNote: trunk never registers, Test connection sets status)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/telephony/integrations/components/CarrierSetupGuide.tsx:112,158 (origination URI shown with Copy; step 2 names the channel numbers)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/telephony/integrations/telephony-integration.service.ts:145-158 (originationUri pre-built with port)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/telephony/integrations/telephony-integration.service.ts:69-131 (Test connection is Twilio-only, sets ACTIVE/INACTIVE/ERROR)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/telephony/integrations/twilio-verify.service.ts:70-223 (checks: Twilio credentials, Elastic SIP Trunk, Origination URI points at us, Number attached to the trunk)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:360-365 (Test connection; checks read Twilio account and change nothing)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice/voice.service.ts:2034 (register: provider !== 'TWILIO')",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:45-48,208 (channel kind Twilio number tied to a Twilio integration)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:247-248 (Concurrency limit across all campaigns)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony.json:253-260 (Number Routing: unmapped numbers ignored; only voice-enabled assistants)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice/voice.service.ts:1719-1760 (inbound resolver: DID mapping to assistant, working hours)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/agents-voice.json:5,33,37,54-56,73-95,105-109 (answer voice calls, languages, greet by name, outside hours options, transfer to team, team hours, callback task, call instructions, longest call)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice/voice.service.ts:620-656 (caller context: whether the number is in the CRM and which company)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/telephony-campaigns-wizard.json:249-255 (outbound channel, caller ID per channel)",
+    "features.md: Outbound AI call campaigns of 3 kinds (outreach, survey, promotion); calls can be transferred to a person"
+  ],
+  "updated": "2026-12-14"
+}

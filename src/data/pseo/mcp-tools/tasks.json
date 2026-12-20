@@ -1,0 +1,97 @@
+{
+ "set": "mcp-tools",
+ "slug": "tasks",
+ "lang": "en",
+ "category": "CRM",
+ "title": "Tasks MCP tools: create and track CRM tasks from AI apps",
+ "description": "The 17 MCP actions for Fineguide tasks: list and search, create with a due time and priority, move between statuses and boards, archive, trash, link chats.",
+ "h1": "Tasks in Fineguide, created and moved by your AI app",
+ "target_phrase": "crm tasks mcp server",
+ "answer": "Seventeen actions cover tasks. An AI app can search tasks by board, status, priority, type, assignee, department, tag or the record they are about; read one whole; create one with a due time, priority, assignee and the record it concerns; change it, move it to another status or board, archive it, trash and restore it, and link a chat to it.",
+ "takeaways": [
+  "Five task actions are listed as tools of their own on every connection: list, get, create, update and set status.",
+  "A new task goes on the default task board; crm_update_task or crm_move_tasks puts it on another.",
+  "Due times are the person's local date and time, written like 2026-10-27T14:15.",
+  "Priorities run from P0 (critical) to P3 (low)."
+ ],
+ "examples": [
+  {
+   "ask": "Remind me to call Daniel Kim tomorrow at 10 about the Acme proposal",
+   "does": "crm_create_task makes the task with tomorrow 10:00 as its due time, the contact's id and the deal's id, assigned to whoever you name or to nobody."
+  },
+  {
+   "ask": "What is overdue for me?",
+   "does": "crm_list_tasks filtered by your user id returns your tasks with their due dates and status, and the app picks the ones past due and not done."
+  },
+  {
+   "ask": "Mark the Hamburg warehouse task done",
+   "does": "crm_search_records finds the task by its title, crm_list_task_statuses gives the board's done status, and crm_set_task_status moves it there."
+  },
+  {
+   "ask": "Move all onboarding tasks for Baltic Freight to the Customer success board",
+   "does": "The app lists them with crm_list_tasks by company, finds the board with crm_list_task_boards, and calls crm_move_tasks once; each lands in that board's default status."
+  },
+  {
+   "ask": "Attach yesterday's chat with this visitor to the follow-up task",
+   "does": "crm_link_task_chat links the chat conversation to the task, so the task shows it."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Tasks as an AI app sees them",
+   "md": "A task in Fineguide is a piece of work with a title, details, a due date and time, a duration, a priority, a type (call, email, meeting or your own), an assignee, a department, a status on its board, tags, custom fields, and the contact, deal or company it is about. Every task also has a number such as TSK-21 that people use in conversation.\n\n`crm_list_tasks` returns tasks with their status, priority, due date, assignee and what they are about, and narrows by words in the title or details, board, status, priority, task type, assignee, contact, deal, company, department or tags; `archived=true` lists the archive. It pages with a cursor, up to 100 a page. `crm_get_task` returns one task with everything on it, and `crm_count_tasks` the total. `crm_list_task_priorities` gives the four priorities with the names your organization uses for them."
+  },
+  {
+   "h2": "Creating a task from a sentence",
+   "md": "\"Remind me to call Daniel tomorrow at 10 about the Acme proposal\" holds everything `crm_create_task` needs: a title, a due time, a contact and a deal. The due time is written in the person's local time (2026-10-27T14:15), which spares the app time-zone arithmetic. Priority is P0 critical, P1 high, P2 medium or P3 low. The assignee is a person's user id, and leaving it out leaves the task unassigned rather than guessing.\n\nThe new task goes on the default task board, in that board's starting status. To put it elsewhere or give it a type, department, company or custom fields, the app follows with `crm_update_task`, which changes only what it is sent: title, details, due time, duration in minutes, priority, type, status, board, assignee, the records it is about, department and custom fields."
+  },
+  {
+   "h2": "Moving work along",
+   "md": "`crm_set_task_status` moves a task to another status of its board, such as done. Statuses belong to boards, so the app reads them with `crm_list_task_statuses` for the task's board first. `crm_move_tasks` moves several tasks to another board at once, into that board's default status (or its first, when it has none set).\n\nFinished work is put away with `crm_archive_task`, or `crm_archive_tasks` for several: off the board and the lists, still on its record. `crm_unarchive_task` puts one back. Mistakes go to the trash with `crm_delete_task` or `crm_delete_tasks`; `crm_list_deleted_tasks` shows the trash and `crm_restore_task` brings a task back."
+  },
+  {
+   "h2": "Tasks and conversations",
+   "md": "A follow-up often starts in a chat. `crm_link_task_chat` links a chat conversation to a task so the task shows it, and `crm_unlink_task_chat` removes the link while the chat stays. With the comments actions, an app can also write on a task's timeline, for example to record what was agreed on a call before marking the task done."
+  },
+  {
+   "h2": "A day of follow-ups, run from Claude",
+   "md": "A salesperson finishes three calls and types: \"Log follow-ups: send Acme the revised quote by Thursday noon, high priority; book a demo with Baltic Freight next week; and close the Hamburg warehouse task.\" The app creates two tasks with `crm_create_task`, each tied to its deal or contact and given its due time and priority, then finds the Hamburg task by its title, reads its board's statuses and moves it to done. Three requests in one message, five calls, and the board in Fineguide shows the result the moment it is done.\n\nThe same app can answer the end-of-day question too: \"what did I not finish today?\" is `crm_list_tasks` filtered by the person's own user id (from `me_get_profile`), read with the due dates and statuses it returns."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can ChatGPT create tasks in my CRM?",
+   "a": "Yes, with Allow changes on and a role that may create tasks. crm_create_task is listed as a tool of its own, so the app does not even need to search for it."
+  },
+  {
+   "q": "Which time zone are due dates in?",
+   "a": "The person's local date and time, written like 2026-10-27T14:15."
+  },
+  {
+   "q": "Can it assign tasks to colleagues?",
+   "a": "Yes, by their user id. The team actions list who can be given a record."
+  },
+  {
+   "q": "What is the difference between archiving and deleting a task?",
+   "a": "Archived tasks leave the board and lists but stay on their record. Deleted tasks go to the trash and can be restored."
+  },
+  {
+   "q": "Can it move many tasks at once?",
+   "a": "crm_move_tasks moves several to another board, crm_archive_tasks archives several and crm_delete_tasks trashes several, each in one call."
+  }
+ ],
+ "related": [
+  "/mcp/tools/task-boards/",
+  "/mcp/tools/comments/",
+  "/mcp/tools/deals/",
+  "/mcp/tools/crm-overview/",
+  "/mcp/tools/tasks/crm-create-task/",
+  "/crm/",
+  "/integrations/claude/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_*task* entries (tasks group)",
+  "mcp-core-tools.ts"
+ ],
+ "updated": "2026-12-10"
+}

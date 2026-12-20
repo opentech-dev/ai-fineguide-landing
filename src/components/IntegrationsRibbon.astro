@@ -1,6 +1,12 @@
 ---
 import type { Translations } from '../i18n/utils';
+import { pseoRecords } from '../pseo/site';
 const { t } = Astro.props as { t: Translations };
+// Under the logos, a link to the integration pages (/integrations/, English only) once there are any; left off the
+// made-language copies (data-english-only).
+const lang = /^\/(ro|ru)\//.test(Astro.url.pathname) ? Astro.url.pathname.slice(1, 3) : 'en';
+const integrations = (await pseoRecords('integrations')).length;
+const allLabel = { en: `Every integration, one page each (${integrations})`, ro: `Fiecare integrare, pe pagina ei (${integrations}, în engleză)`, ru: `Каждая интеграция на своей странице (${integrations}, на английском)` }[lang as 'en' | 'ro' | 'ru'];
 
 // Real vendor brand marks, not stand-in line icons. Nine come from the Simple
 // Icons corpus; Kommo is the mark the workspace app already ships. Both locales
@@ -77,5 +83,10 @@ const WORDMARKS: Record<string, string> = {
         </li>
       ))}
     </ul>
+    {integrations > 0 && (
+      <p class="mt-6" data-english-only>
+        <a href="/integrations/" hreflang="en" class="text-base font-semibold text-[var(--color-primary)] hover:underline">{allLabel} →</a>
+      </p>
+    )}
   </div>
 </section>

@@ -1,0 +1,119 @@
+{
+  "set": "integrations",
+  "slug": "helpscout",
+  "lang": "en",
+  "title": "Help Scout AI chatbot integration: chat to mailbox",
+  "description": "Connect Help Scout to FineGuide with an OAuth app: support requests from the AI assistant's chat arrive as conversations in the mailbox you pick.",
+  "h1": "Help Scout integration: AI chat escalations as Help Scout conversations",
+  "target_phrase": "help scout ai chatbot integration",
+  "answer": "Create an OAuth2 app in Help Scout with FineGuide's redirection URL, paste its App ID and App Secret in FineGuide under Settings → Integrations → HelpScout, press Authorize access, and choose the mailbox that receives tickets. Each support request from an assistant's chat then becomes an active email conversation in that mailbox, tagged support and AI-ChatBot, with the whole chat inside.",
+  "takeaways": [
+    "Setup has three numbered steps in Settings → Integrations → HelpScout: Redirection URL, App ID and Secret, then authorization.",
+    "You create the app yourself in Help Scout under Your Profile → My apps → Create My App.",
+    "One mailbox is active at a time; new conversations go there.",
+    "Conversations arrive with the customer's email and first name, the tags support and AI-ChatBot, and the chat transcript.",
+    "Each assistant decides with its own Send to Help Scout switch."
+  ],
+  "sections": [
+    {
+      "h2": "Why send AI chat requests to Help Scout?",
+      "md": "Help Scout teams like to answer customers from one shared mailbox, with every reply looking like an ordinary email. A FineGuide assistant on your website answers routine questions itself, from the knowledge you gave it. When a visitor needs a person (a billing dispute, a bug, an order that went wrong) the request should reach the same mailbox your team already watches, not a separate dashboard.\n\nThat is what this integration does. It is a good fit for small support teams that run on Help Scout, for SaaS companies whose agents reply by email anyway, and for anyone who wants the AI to filter the easy questions while every real problem still ends up as a normal Help Scout conversation with a customer attached."
+    },
+    {
+      "h2": "How is the Help Scout connection set up?",
+      "md": "Open **Settings → Integrations → HelpScout**. The page is titled **HelpScout setup** and walks you through three numbered steps:\n\n1. **Set the Redirection URL in your HelpScout app.** FineGuide shows the address `https://fineguide.ai/api/core/helpscout-auth/callbacks` with a copy button. In Help Scout, go to *Your Profile → My apps* and press *Create My App*. Give the app a name and paste this address as its redirection URL. Help Scout's developer documentation describes this as the app you create for the Authorization Code flow.\n2. **Enter your App ID and Secret.** Help Scout shows both after the app is created. Each is 32 characters long, and the form checks the length before you can press **Save credentials**.\n3. **Authorize.** Press **Authorize access**. Help Scout's consent page opens; approve it and you return with the connection made.\n\nThe settings stay in FineGuide; you never paste a Help Scout password anywhere."
+    },
+    {
+      "h2": "How do I pick the mailbox that receives tickets?",
+      "md": "Once authorized, the **Mailboxes** section lists the mailboxes your Help Scout user can see (*Select the mailbox that will receive tickets.*). Choosing one asks you to confirm *Set active mailbox*: the selected mailbox becomes active and the previous one is switched off. Only one mailbox is active at a time, which keeps every escalation in one predictable place.\n\nThe **Connection status** block shows whether the integration is *Active* or *Inactive*, *Connected* or *Disconnected*, and when it was enabled and last updated. If no mailbox is set yet, the page shows *Authorization required* with a link to authorize again."
+    },
+    {
+      "h2": "What does a conversation created by FineGuide look like?",
+      "md": "Help Scout receives a new **email-type conversation** with status *active*, created through Help Scout's Mailbox API:\n\n- **Customer:** the visitor's email and first name, as they gave them in the chat.\n- **Mailbox:** the active mailbox you chose.\n- **Tags:** `support` and `AI-ChatBot`, so you can build a Help Scout view or workflow for everything that came from the assistant.\n- **First thread:** the visitor's message, the details the assistant had already collected, and the full conversation with the assistant, line by line, ending with the FineGuide conversation id.\n\nYour agent replies from Help Scout like to any email. The customer gets an ordinary email reply, not a chat message."
+    },
+    {
+      "h2": "Which chats are sent to Help Scout?",
+      "md": "Only requests, never ordinary questions. In an assistant's **Features → Support requests**, the *Support request button* lets visitors leave their details and describe a problem, and *Calls and contact requests* covers visitors asking for a call or to get in touch. Each request opens in FineGuide's Inbox and gets a task on your default board. With **Send to Help Scout** on for that assistant (*Each request also becomes a Help Scout conversation.*), it is also created in Help Scout.\n\nA support request handed to Help Scout is answered there, so FineGuide does not email your team about it a second time. Call and contact requests still reach your team by email too, because someone is waiting to be called back."
+    },
+    {
+      "h2": "What keeps the connection working over time?",
+      "md": "Help Scout's OAuth tokens expire, so FineGuide refreshes them on its own schedule; you authorize once. If Help Scout stops accepting requests, for instance because the mailbox was removed, FineGuide records the failed requests, marks the settings inactive and tells you through the **Integrations** notifications. Requests that failed for a temporary reason on Help Scout's side are retried automatically, and choosing a valid mailbox again sends the others. Nothing is lost in between: every request is also in your FineGuide Inbox.\n\nTo stop, use **Remove integration → Disconnect** (*You will no longer receive new tickets in HelpScout.*)."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Copy the Redirection URL",
+      "text": "In FineGuide open Settings → Integrations → HelpScout and copy the address shown in step 1."
+    },
+    {
+      "name": "Create the app in Help Scout",
+      "text": "In Help Scout go to Your Profile → My apps → Create My App, name it, and paste the redirection URL. Copy the App ID and App Secret it shows."
+    },
+    {
+      "name": "Save the credentials",
+      "text": "Back in FineGuide, paste the 32-character App ID and App Secret in step 2 and press Save credentials."
+    },
+    {
+      "name": "Authorize and choose a mailbox",
+      "text": "Press Authorize access, approve in Help Scout, then pick the mailbox under Mailboxes and confirm Set active mailbox."
+    },
+    {
+      "name": "Turn it on for an assistant",
+      "text": "Open the assistant → Features → Support requests, enable the Support request button, and keep Send to Help Scout on. Send a test request from the chat."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Where do I get the Help Scout App ID and App Secret?",
+      "a": "Create an app in Help Scout under Your Profile → My apps → Create My App, using the redirection URL FineGuide shows. Help Scout then displays the App ID and App Secret."
+    },
+    {
+      "q": "Can I filter AI chat tickets in Help Scout?",
+      "a": "Yes. Every conversation FineGuide creates carries the tags support and AI-ChatBot, so a saved view or a Help Scout workflow can pick them out."
+    },
+    {
+      "q": "Does the customer get my reply by email?",
+      "a": "Yes. The conversation is created as an email conversation with the customer's address, so your reply from Help Scout goes to their inbox."
+    },
+    {
+      "q": "Can I send requests to two mailboxes?",
+      "a": "One mailbox is active at a time. Switch it whenever you like under Mailboxes; new conversations go to the newly active one."
+    },
+    {
+      "q": "Do I have to re-authorize Help Scout every few hours?",
+      "a": "No. You authorize once and FineGuide refreshes Help Scout's tokens by itself."
+    }
+  ],
+  "related": [
+    "/integrations/zendesk/",
+    "/blog/how-to-integrate-fineguide-with-helpscout/",
+    "/help-desk/",
+    "/website-ai-chatbot/",
+    "/messages/",
+    "/blog/human-handoff-ai-to-live-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+      "title": "Help Scout Mailbox API: Authentication (create an OAuth2 app under Your Profile → My apps)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://developer.helpscout.com/mailbox-api/endpoints/conversations/create/",
+      "title": "Help Scout Mailbox API: Create conversation",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [],
+  "facts_from_code": [
+    "ai-backoffice-frontend apps/ai-workspace/src/modules/settings/SettingsLayout.tsx:52-56 (Settings → Integrations → HelpScout)",
+    "ai-backoffice-frontend apps/ai-workspace/src/locales/en/settings.json:356-423 (HelpScout setup steps 1-3, Save credentials, Authorize access, Mailboxes, Set active mailbox, Connection status, Remove integration)",
+    "ai-backoffice-frontend apps/ai-workspace/src/modules/settings/integrations/HelpScoutPage.tsx:23-25 (redirect URL https://fineguide.ai/api/core/helpscout-auth/callbacks), :206-292 (three steps); settings.json:367-368 (32-character App ID and Secret)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/inbox/integrations/helpscout/helpscout.service.ts:585 (secure.helpscout.net authorizeClientApplication), :330-360 (mailboxes listed), :404-420 + :467-510 (token refresh), :622-631 (failed tickets resent)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/ticket/ticket.service.ts:320-357 (conversation: customer email + first name, mailboxId, type email, status active, tags support + AI-ChatBot), :359-381 (transcript with conversation id)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/inbox/integrations/helpscout/docs/integration.md (retryable vs non-retryable failures, token refresh and group check cron jobs)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/ticket/ticket.consumer.ts:180-266 (Inbox mirror, task, per-assistant useHelpscoutIntegration, no extra email for support requests)",
+    "ai-backoffice-frontend apps/ai-workspace/src/modules/agents/features/FeaturesPage.tsx:519-531 + locales/en/agents-features.json requests.helpscout* (Send to Help Scout switch)"
+  ],
+  "updated": "2026-12-10"
+}

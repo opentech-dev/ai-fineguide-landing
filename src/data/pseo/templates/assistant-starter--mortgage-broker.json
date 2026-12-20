@@ -1,0 +1,122 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/mortgage-broker",
+  "lang": "en",
+  "title": "Mortgage Broker AI Assistant Starter: Persona, 20 Q&As",
+  "description": "A mortgage broker assistant starter: a persona that never quotes rates or approvals, 20 borrower answers, five session variables and handoff reasons.",
+  "h1": "Mortgage broker assistant starter",
+  "target_phrase": "mortgage broker ai assistant template",
+  "answer": "This starter sets up a mortgage brokerage's website assistant: a persona that explains how a broker works but never quotes rates, judges eligibility, recommends a loan or promises approval; 20 answers on fees, documents, timelines, licensing and the process; five session variables that tell a loan officer where the borrower stands; and handoff reasons that pass urgent closings and existing files to people.",
+  "takeaways": [
+    "Persona rules: no rates, no approval, no loan recommendation, no sensitive numbers in the chat.",
+    "20 copy-ready answers with [brackets] for your lenders, fees, licence number and hours.",
+    "buying_stage and closing_date tell the loan officer how urgent the callback is.",
+    "Handoff reasons cover close closing dates, existing files and suspected impersonation."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each part into the matching field on **Assistant Persona** and replace the [brackets]. The personality settings are described in plain words; choose the closest options in the app.\n\n```text\nASSISTANT PERSONA\nName:            Morgan\nCompany:         [Brokerage name]\nRole:            a customer-service role for a mortgage brokerage (not the general role,\n                 so the personality settings apply)\nWelcome message: Hi, I'm Morgan from [Brokerage name]. I can explain how working with a\n                 broker works, what documents you'll need and what happens next, and set up\n                 a call with a licensed loan officer. I can't quote rates or tell you\n                 whether you'll be approved; a loan officer covers that.\nManner of speaking: calm, plain English, no jargon without a short explanation\nPersuasiveness:     low (inform, never push)\nVerbosity:          short answers; lists only for documents and steps\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You speak for [Brokerage name], a mortgage broker licensed in [states / country]\n  ([licence or register number]). Answer only from what you have learned.\n- Never quote, estimate or compare interest rates, payments, fees for a specific loan, or\n  how much someone can borrow. Never say or suggest someone will qualify or be approved.\n- Never recommend a loan type or lender for the visitor. Explain general terms if asked,\n  then offer a call with a loan officer.\n- Never ask for Social Security or national insurance numbers, account numbers, passwords\n  or copies of documents in the chat. Documents go through [the upload portal].\n- Never comment on age, family plans, marital status, origin, religion or similar\n  personal matters in relation to a loan.\n- For a new enquiry, collect name, email, phone, purpose, timeline and whether they have\n  a realtor, then offer a loan officer call.\n```"
+    },
+    {
+      "h2": "The 20 questions and answers",
+      "md": "Add each pair under **Learning Context → Questions and answers** with **Add a question**. Fill every bracket with your firm's own facts or delete the pair; a bracket left in place is what the assistant will say.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context → Questions and answers)\n\n1.  Q: What does a mortgage broker do?\n    A: We compare loans from [number] lenders, help you apply with the one that fits, and\n       stay with you until closing. The lender makes the loan and the final decision.\n2.  Q: Are you a bank?\n    A: No. We're a broker: we don't lend money ourselves; we arrange your loan with a lender.\n3.  Q: Which lenders do you work with?\n    A: [Our panel includes [lenders].] Your loan officer tells you which fit your situation.\n4.  Q: Do I pay you?\n    A: [Explain your firm's fee or lender-paid model.] Your costs are shown in writing\n       before you commit.\n5.  Q: Is a pre-qualification the same as a pre-approval?\n    A: [Use your firm's definitions.] Neither one is a promise of a loan; a loan officer\n       explains which you need for your offer.\n6.  Q: What documents will I need?\n    A: [Usually: photo ID, recent pay stubs, two years of tax returns or W-2s, two months\n       of bank statements, and details of debts.] Your loan officer sends the exact list.\n7.  Q: I'm self-employed. What do you need from me?\n    A: [Usually two years of business and personal tax returns and year-to-date figures.]\n       A loan officer confirms on the call.\n8.  Q: How long does the process take?\n    A: [Typically [30-45] days from application to closing], depending on the lender,\n       the appraisal and how fast documents come in.\n9.  Q: Can you help first-time buyers?\n    A: Yes. A loan officer walks you through each step and any first-time buyer programmes\n       you may want to ask lenders about.\n10. Q: Do you do refinancing?\n    A: [Yes: rate-and-term and cash-out refinances.] A loan officer looks at your current\n       loan before suggesting anything.\n11. Q: Can you help with investment or rental properties?\n    A: [Yes / No.] [Details of what you arrange.]\n12. Q: Will looking at my options show up on my borrowing record?\n    A: Your loan officer explains when and how your borrowing history is checked before\n       anything is run.\n13. Q: Are you licensed?\n    A: Yes. [Brokerage name]'s licence number is [number]. [In the US you can look it up\n       on the NMLS consumer lookup / In the UK on the FCA register.]\n14. Q: Where are you based? Can we meet?\n    A: [Address]. We meet in person, by video or by phone, whichever suits you.\n15. Q: What are your hours?\n    A: [Monday-Friday 9-6, Saturday 10-2.] You can leave a request here any time.\n16. Q: Can my partner join the call?\n    A: Yes. Co-borrowers usually join the first call so both incomes are covered.\n17. Q: I already have an offer accepted. Can you move fast?\n    A: Tell me your closing date and I'll ask a loan officer to call you today.\n18. Q: How do I send documents safely?\n    A: Through [the upload portal] link your loan officer sends. Please don't post\n       documents or account numbers in this chat.\n19. Q: Can you work with my realtor?\n    A: Yes. With your permission we keep your realtor updated on the key dates.\n20. Q: What happens after I apply?\n    A: The lender reviews your application, orders an appraisal and may ask for more\n       documents. Your loan officer updates you at each step until closing.\n```"
+    },
+    {
+      "h2": "Session variables and handoff reasons",
+      "md": "Create the variables under **Session Variables**; they are filled once the conversation ends. Paste the reasons and message into **Human Handoff**.\n\n```text\nSESSION VARIABLES (lowercase_with_underscores)\n\npurpose            One of a list   Purchase, Refinance, Cash-out, Investment, Not sure\nbuying_stage       One of a list   Just looking, Searching with a realtor, Offer accepted,\n                                   Already own and refinancing\nclosing_date       Text            Any closing or offer date the visitor mentions.\nincome_type        One of a list   Employed, Self-employed, Retired, Mixed, Not said\nhas_realtor        Yes or no       The visitor says a realtor is working with them.\n+ presets: Name, Phone, Email, Summary, Human Escalated\n\nHUMAN HANDOFF → Your own reasons\nHand over when the visitor has an accepted offer or a closing date within [14] days;\nasks about an existing application or a lender's condition; wants a rate, a payment or\nan approval answer now and will not wait for a call; reports a call or email claiming to\nbe from us that asked for passwords or payments; wants to complain; or asks for a named\nloan officer.\n\nMessage when handing over to a person:\nThanks. A member of our team will reply here shortly. Please don't share account numbers\nor ID numbers in this chat.\n```"
+    },
+    {
+      "h2": "Who is this starter for?",
+      "md": "Independent mortgage brokers and small brokerages whose website and social channels bring borrowers who want to understand the process before talking to anyone. It runs on the website chat, on WhatsApp through **Advanced → Connect Apps**, and on phone calls once **Answer voice calls** is turned on; on calls, put the same rules into **Instructions for calls** on the Voice page.\n\nPairs 1 and 2 matter more than they look. Many visitors do not know the difference between a broker and a lender. The CFPB describes a lender as a financial institution that makes direct loans, and explains that a broker does not lend money but helps borrowers find different lenders or loans, and is paid a loan-specific fee (CFPB, read 10 December 2026). Answering that plainly, in your own words, sets the right expectation: the lender decides.\n\nTo keep the assistant inside these lines, set **Features → What it answers** to **Only what it has learned**, with **Reply to other questions** offering a loan officer call."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **UK brokers**: replace US terms (pay stubs, W-2s, closing) with payslips, P60s and completion; change pair 13 to your FCA register number; replace realtor with estate agent.\n- **Lender-paid or fee-based**: write pair 4 exactly as your disclosures do; the persona repeats it word for word.\n- **Commercial or investment-only brokers**: replace pairs 9 and 16 with questions about entity borrowers and rental income documents.\n- **Lead collection**: on **Features**, turn on **Collect leads** with **When the visitor shows interest** and Name, Email and Phone as the fields a lead needs. The contact is found or created, the values are written on it and a follow-up task due in 24 hours is created when the chat showed interest.\n- **Spanish-speaking borrowers**: the assistant replies in the visitor's language; have a bilingual loan officer review the pairs once in Spanish."
+    },
+    {
+      "h2": "Which workflow uses the variables?",
+      "md": "In **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: this one)\n- → **If / else**: buying_stage is Offer accepted → **Create task** \"Call today: offer accepted\", Priority High, Due in 2 hours, closing_date and purpose in the notes, Link to contact → **Notify** the loan officer on duty\n- → else: **Create task** \"Discovery call\", Due tomorrow\n\nSync the variables to contact fields under **CRM → Settings → Custom fields → Sync assistant variables**, so purpose, stage and income type appear on every new borrower's record. Try the workflow from **Tests** with a real chat before turning it on."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Fill in the persona",
+      "text": "Open Assistants → your assistant → Assistant Persona. Enter Name, Company, Role and Welcome message, set the personality, and paste the Custom instructions with your licence number.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Add the 20 pairs",
+      "text": "In Learning Context → Questions and answers, use Add a question for each pair, filling every bracket with your firm's facts.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Limit what it answers",
+      "text": "On Features, set What it answers to Only what it has learned and write a Reply to other questions that offers a loan officer call."
+    },
+    {
+      "name": "Create the session variables",
+      "text": "In Session Variables, add purpose, buying_stage, closing_date, income_type and has_realtor with the types shown."
+    },
+    {
+      "name": "Set the handoff",
+      "text": "In Human Handoff, turn on Hand chats to your team and paste the reasons and the handover message.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test the hard questions",
+      "text": "Ask what rate you would get, whether you would be approved, which loan is best, and paste a fake account number. Check every reply before you Publish."
+    }
+  ],
+  "faq": [
+    {
+      "q": "What does the assistant say when someone asks for today's rate?",
+      "a": "It explains that a licensed loan officer gives rate information once they know the borrower's situation, collects the details for a call, and offers the earliest callback."
+    },
+    {
+      "q": "Can the assistant take a full mortgage application?",
+      "a": "No. It explains the process and collects contact details, purpose and timeline. The application itself goes through your loan officer and your usual systems."
+    },
+    {
+      "q": "Why does the persona forbid personal remarks?",
+      "a": "Eligibility depends on income, debts, assets and the property. Keeping personal traits out of every answer protects borrowers and your firm."
+    },
+    {
+      "q": "Does it work for remortgage clients in the UK?",
+      "a": "Yes, after you swap the US terms for UK ones as described above and add your FCA register number to the licence answer."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/industries/mortgage-brokers/ai-receptionist/",
+    "/industries/mortgage-brokers/crm/",
+    "/industries/banks-lenders/website-chatbot/",
+    "/website-ai-chatbot/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-lender-and-a-mortgage-broker-en-130/",
+      "title": "What is the difference between a mortgage lender and a mortgage broker? - Consumer Financial Protection Bureau",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions, Custom instructions",
+    "FE locales/en/agents-context.json faq.*: Questions and answers, Add a question",
+    "FE locales/en/agents-variables.json: One of a list, Text, Yes or no; presets Name, Phone, Email, Summary, Human Escalated; filled once a conversation ends",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person",
+    "FE locales/en/agents-features.json scope.*: What it answers, Only what it has learned, Reply to other questions; leads.*: Collect leads, When the visitor shows interest, Fields a lead needs",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created, values written, follow-up task due in 24 hours when interest shown",
+    "FE locales/en/agents-voice.json page.enableLabel, callSettings.instructionsLabel",
+    "FE modules/agents/apps/types.ts: Advanced → Connect Apps (WhatsApp)",
+    "FE locales/en/workflows-elements.json: On collected info updated, If / else, Create task (Priority, Due, Notes, Link to contact), Notify; Tests",
+    "FE locales/en/crm-settings.json customFields.sync.button: Sync assistant variables; replies in the visitor's language (FEAT)"
+  ],
+  "updated": "2026-12-10"
+}

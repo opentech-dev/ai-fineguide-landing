@@ -1,0 +1,12 @@
+---
+// One /templates/<kind>/<slug>/ page per record in src/data/pseo/templates/ that passes the quality gate.
+import PseoPage from '../../../../components/pseo/PseoPage.astro';
+import { pseoRecords, parts, type PseoRecord } from '../../../../pseo/site';
+
+export async function getStaticPaths() {
+  return (await pseoRecords('templates')).map((record) => ({ params: { kind: parts(record)[0], slug: parts(record)[1] }, props: { record } }));
+}
+const { record } = Astro.props as { record: PseoRecord };
+---
+
+<PseoPage record={record} />

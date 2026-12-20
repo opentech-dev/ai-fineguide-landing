@@ -1,0 +1,103 @@
+{
+ "set": "mcp-tools",
+ "slug": "billing",
+ "lang": "en",
+ "category": "Team, account and phone",
+ "title": "Fineguide plan and usage MCP tools: credits, invoices",
+ "description": "The 12 read-only MCP actions about your Fineguide account: plan and usage this cycle, credits and auto-refill, knowledge storage, invoices, saved cards.",
+ "h1": "Your Fineguide plan, usage and invoices, read by an AI app",
+ "target_phrase": "ai usage credits mcp",
+ "answer": "Twelve read-only actions describe your organization's own Fineguide account. An AI app can read the plan and this cycle's usage (credits by model, assistants, members, knowledge characters, credits bought on top), the subscription and renewal, the plans you can choose, auto-refill, knowledge storage per assistant, your invoices with their PDFs, saved cards by brand and last four digits, the billing address and storage packs.",
+ "takeaways": [
+  "All twelve actions only read; nothing is bought, changed or cancelled through them.",
+  "Cards show only their brand, last four digits and expiry.",
+  "Usage history groups by day, month or year and counts messages, conversations or Voice QA.",
+  "These are Fineguide's invoices to you; the invoices you send clients are in the CRM's invoice actions."
+ ],
+ "examples": [
+  {
+   "ask": "How many credits do we have left this month?",
+   "does": "billing_get_usage returns the plan and what was used this cycle, with credits used and left by model."
+  },
+  {
+   "ask": "When does our subscription renew?",
+   "does": "billing_get_subscription returns the plan, seats, status and renewal date."
+  },
+  {
+   "ask": "Send me last month's Fineguide invoice",
+   "does": "billing_list_invoices finds it and returns a link to its PDF; billing_get_invoice shows its lines."
+  },
+  {
+   "ask": "Will credits top up on their own if we run low?",
+   "does": "billing_get_auto_refill returns whether auto-refill is on, its threshold, how many it buys each time, the monthly cap and how many were bought this cycle."
+  },
+  {
+   "ask": "Which assistant uses the most knowledge storage?",
+   "does": "billing_get_knowledge_storage returns each assistant's use against what the plan and storage packs allow."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Your account, not your customers'",
+   "md": "This group is about the organization's own relationship with Fineguide: the plan it is on, what it has used, what it has paid. It is separate from the CRM's invoice actions, which are about the invoices your business sends its own clients. The difference matters in requests: \"send me last month's invoice\" usually means Fineguide's invoice to you; \"send Nordwind their invoice\" means a CRM invoice.\n\nEvery action here only reads, and each needs the Billing module's read permission, so an organization decides through its roles who can read its account this way. Buying credits, changing plans, adding storage or updating a card all happen in the app's billing pages."
+  },
+  {
+   "h2": "Plan and usage",
+   "md": "`billing_get_usage` returns the plan and what the organization has used this billing cycle: credits used and left by model, the number of assistants and members, knowledge characters, credits bought on top, and the history of purchases and credit use. The history groups by day, month or year and counts messages, conversations or Voice QA, which answers \"what is eating our credits?\" with a breakdown rather than a total.\n\n`billing_get_subscription` returns the subscription: plan, seats, status and when it renews. `billing_list_plans` returns the plans the organization can choose and what each includes; for prices, the pricing page is the reference."
+  },
+  {
+   "h2": "Credits on autopilot",
+   "md": "`billing_get_auto_refill` says whether credits are bought on their own when they run low: below how many, how many each time, the monthly cap, and how many were bought this cycle. Reading it alongside usage tells whether the cap will hold until renewal."
+  },
+  {
+   "h2": "Knowledge storage",
+   "md": "Each assistant's websites and documents take storage. `billing_get_knowledge_storage` returns how much each assistant uses against what the plan and any storage packs allow. `billing_list_storage_packs` lists the extra storage packs on sale with their size, `billing_list_my_storage_packs` the packs the organization has bought, and `billing_check_storage_pack_removal` whether one pack can be removed now and how much knowledge would have to go first."
+  },
+  {
+   "h2": "Invoices, cards and address",
+   "md": "`billing_list_invoices` lists Fineguide's invoices to the organization, newest first, with number, amount, currency, status and date and a link to each one's PDF; it filters by status and dates. `billing_get_invoice` shows one invoice line by line. `billing_list_cards` lists the cards saved for paying, each by brand, last four digits and expiry; full card numbers never pass. `billing_get_address` returns the address invoices are made out to."
+  },
+  {
+   "h2": "A month-end check",
+   "md": "\"Are we on track this month?\" reads usage, auto-refill and the subscription in three calls, and the app answers with credits left, the pace of use and whether auto-refill will step in before renewal. For the finance team, \"collect this year's Fineguide invoices\" is the invoice list filtered by dates, with each PDF link."
+  },
+  {
+   "h2": "Reading usage by what drives it",
+   "md": "The usage history is the most useful part for planning. Grouped by month and counting conversations, it shows whether chat volume is growing; counting Voice QA, whether more calls are being scored; counting messages, how busy the assistants are. An app can read the three side by side and say which part of the business is using the credits, which is a better basis for choosing a plan than the total alone. The plan list then shows what each plan includes, and the pricing page has the prices."
+  },
+  {
+   "h2": "Storage before it runs out",
+   "md": "Knowledge storage fills as assistants learn more websites and documents. Reading each assistant's share shows where the space goes; often one assistant holds an old catalogue or a site read with too many sub-pages. Switching off or removing that knowledge is a change made with the knowledge actions; adding a storage pack is done in the app's billing pages."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI buy credits or change our plan?",
+   "a": "No. These actions only read; purchases and plan changes are made in the app."
+  },
+  {
+   "q": "Does it see our full card number?",
+   "a": "No. Cards show only their brand, last four digits and expiry."
+  },
+  {
+   "q": "Which invoices are these?",
+   "a": "Fineguide's invoices to your organization. Invoices you send clients are in the CRM's invoice actions."
+  },
+  {
+   "q": "Who can read billing through an AI app?",
+   "a": "A person whose role has read permission in the Billing module."
+  }
+ ],
+ "related": [
+  "/mcp/tools/team/",
+  "/mcp/tools/assistant-knowledge/",
+  "/mcp/tools/invoices/",
+  "/mcp/tools/billing/billing-get-usage/",
+  "/pricing/",
+  "/workspace/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts billing_* entries (12, all read)"
+ ],
+ "updated": "2026-12-10"
+}

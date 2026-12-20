@@ -1,0 +1,126 @@
+{
+  "set": "integrations",
+  "slug": "webhooks",
+  "lang": "ro",
+  "title": "Webhook pentru chatbot AI: evenimente pe serverul propriu",
+  "description": "Primiți un POST pe server la fiecare mesaj, sesiune deschisă sau închisă și tichet din chatul asistentului, iar formularele de pe site pornesc fluxuri.",
+  "h1": "Webhook-uri Fineguide: evenimentele din chat pleacă, formularele intră",
+  "target_phrase": "webhook chatbot ai",
+  "answer": "Deschideți asistentul, mergeți la Avansat → Webhook-uri și apăsați Webhook nou. Introduceți un URL de destinație https, bifați evenimentele dorite (Mesaj, Sesiune începută, Sesiune încheiată, Tichet, Evaluarea mesajului, Variabilă actualizată, Livrarea mesajului) și, opțional, numiți un antet de securitate a cărui valoare o generează Fineguide. Pentru datele care intră, un flux de lucru cu declanșatorul La o cerere POST către acest flux de lucru primește adresa lui proprie.",
+  "takeaways": [
+    "Webhook-urile de ieșire trimit un POST la adresa https aleasă pentru fiecare eveniment bifat al asistentului.",
+    "Un antet de securitate opțional, cu valoare secretă generată, îi permite serverului să verifice că cererea vine de la Fineguide.",
+    "Webhook-urile se setează pe fiecare asistent, așa că asistentul de vânzări și cel de suport pot raporta în sisteme diferite.",
+    "Webhook-urile de intrare pornesc un flux de lucru: declarați câmpurile așteptate, iar fiecare cerere este verificată după ele.",
+    "Șablonul gata făcut „Website form” găsește sau creează contactul, pune o sarcină de apel în următoarea oră și trimite o confirmare pe e-mail."
+  ],
+  "sections": [
+    {
+      "h2": "La ce folosesc webhook-urile Fineguide?",
+      "md": "Un webhook înseamnă că Fineguide sună la **serverul dumneavoastră** chiar în momentul în care se întâmplă ceva, în loc ca serverul să întrebe din nou și din nou dacă s-a schimbat ceva. Pagina **Webhook-uri** a asistentului o spune într-un rând: primiți o cerere POST pe propriul server când se întâmplă ceva în chaturile acestui asistent.\n\nCâteva utilizări pe care le vedem des:\n\n- copierea fiecărui mesaj din chat în baza de date proprie, pentru rapoarte interne;\n- deschiderea unui tichet în sistemul de suport când un vizitator cere ajutor în chat;\n- o alertă într-un canal Slack sau într-o unealtă de gardă când o conversație se închide cu o notă proastă;\n- trimiterea datelor de contact într-un CRM mai vechi imediat ce asistentul le-a strâns.\n\nPentru o rețea de farmacii din Chișinău, de exemplu, asistentul de pe site răspunde clienților, iar fiecare cerere de rezervare a unui medicament ajunge în sistemul intern al farmaciilor printr-un webhook. Pentru că webhook-urile se configurează pe fiecare asistent, un asistent de vânzări și unul de suport pot raporta în sisteme diferite."
+    },
+    {
+      "h2": "La ce evenimente vă puteți abona?",
+      "md": "Când creați un webhook alegeți din aceste evenimente, cu **Selectați toate** și **Deselectați toate** pentru viteză:\n\n- **Mesaj**: un mesaj nou este trimis sau primit în chatul asistentului.\n- **Sesiune începută**: o sesiune nouă de chat a început.\n- **Sesiune încheiată**: o sesiune de chat se termină.\n- **Tichet**: se creează o cerere de suport, de exemplu din butonul de solicitări de asistență din chat.\n- **Evaluarea mesajului**: un vizitator evaluează unul dintre răspunsurile asistentului.\n- **Variabilă actualizată**: se schimbă o variabilă de sesiune, cum ar fi un nume, un număr de telefon, un număr de comandă sau un buget strâns de asistent.\n- **Livrarea mesajului**: răspunsul unui coleg a fost refuzat de Instagram, Messenger sau alt canal ori a trecut la retrimitere.\n\nFiecare card de pe pagina Webhook-uri arată adresa cu un buton de copiere, evenimentele ascultate și datele de autentificare."
+    },
+    {
+      "h2": "Cum verificați că webhook-ul vine chiar de la Fineguide?",
+      "md": "Dați un nume pentru **Antet de securitate** când creați webhook-ul, de exemplu X-Webhook-Secret. Fineguide generează valoarea și pune acel antet în fiecare cerere trimisă. Pe card, **Date de autentificare** arată **Numele antetului** și **Valoarea secretului**, pe care o afișați și o copiați în configurarea serverului. Serverul compară apoi antetul cu valoarea salvată și respinge orice altceva.\n\nCând editați ulterior webhook-ul, antetul își păstrează valoarea secretă; ștergeți numele dacă nu mai vreți să fie trimis. Fineguide trimite doar la adrese https (o adresă http simplă este refuzată la salvare) și doar la adrese din afara rețelei sale, inclusiv după redirecționări. Fiecare cerere așteaptă serverul cel mult 15 secunde, iar fiecare eveniment se livrează o singură dată, așa că endpointul trebuie să răspundă repede și să facă munca grea după aceea."
+    },
+    {
+      "h2": "Cum pornește un webhook de intrare un flux de lucru?",
+      "md": "Sensul invers ține de **Fluxuri de lucru**. Alegeți declanșatorul **La o cerere POST către acest flux de lucru**, descris în aplicație ca „un formular sau alt sistem trimite date la adresa proprie a acestui flux de lucru”. Fluxul primește o adresă care îi aparține doar lui; tokenul din ea are 32 de octeți aleatorii și este chiar cheia de acces, așa că, dacă adresa ajunge unde nu trebuie, o schimbați și actualizați expeditorul.\n\nLa **Conținutul cererii** declarați fiecare câmp așteptat, tipul lui (**Text**, **Număr**, **Da sau nu** sau **Dată**) și dacă este **Obligatoriu**. Fiecare cerere este verificată după listă: una căreia îi lipsește un câmp obligatoriu este refuzată cu motivul, ca expeditorul să o poată corecta, iar un câmp nedeclarat este ignorat, nu refuzat, pentru că formularele primesc câmpuri noi cu timpul. Fiecare cerere este o execuție separată, iar câmpurile declarate sunt disponibile în toți pașii următori.\n\nExpeditori tipici: formularul de contact de pe site, un procesator de plăți care confirmă o plată, un sistem de rezervări sau o unealtă de automatizare fără cod."
+    },
+    {
+      "h2": "Ce face șablonul „Website form”?",
+      "md": "Galeria de fluxuri are șablonul **Website form**, construit pe acest declanșator. Așteaptă firstName, lastName, email, phone și product, cu email obligatoriu, iar câmpurile le redenumiți după formularul dumneavoastră. Când sosește o cerere, caută contactul după e-mail, apoi după telefon, și creează unul nou dacă nu găsește. Apoi creează o sarcină „Call {name} about {product}” cu termen peste o oră și trimite persoanei un e-mail că cererea a fost primită și că va fi sunată în curând.\n\nUn exemplu: un service auto din Cahul are pe site formularul „Programare la diagnoză”, cu nume, telefon, e-mail și modelul mașinii. Formularul trimite datele la adresa de pe declanșator, contactul apare în CRM, iar maistrul primește sarcina să sune clientul în următoarea oră. Notițele de pe pânza fluxului spun ce trebuie schimbat înainte de pornire: îndreptați formularul spre adresa afișată pe declanșator și scrieți propriul text de confirmare."
+    },
+    {
+      "h2": "Poate un flux de lucru să apeleze înapoi sistemele dumneavoastră?",
+      "md": "Da, cu pasul **Cerere HTTP**: o metodă, o adresă, antete și un corp construit din ce poartă execuția, cu răspunsul disponibil pașilor următori. O eroare 500 sau o depășire a timpului se reîncearcă; o cerere refuzată, nu. Cheile API pentru alte sisteme se salvează o singură dată la **Secrete**, pe pagina fluxurilor, fiecare limitată la adresele la care poate fi trimisă, și se folosesc după nume, ca {{secrets.billing_key}}. Nu mai sunt afișate niciodată și nu se scriu în istoricul execuțiilor.\n\nÎmpreună, un webhook de intrare și un pas Cerere HTTP pun Fineguide în mijlocul procesului: formularul trimite datele, CRM-ul se actualizează, iar sistemul de facturare sau depozitul află imediat."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Deschideți pagina Webhook-uri a asistentului",
+      "text": "În Asistenți deschideți asistentul, alegeți Avansat → Webhook-uri, apoi Webhook nou."
+    },
+    {
+      "name": "Introduceți adresa",
+      "text": "Scrieți la URL de destinație adresa https de pe serverul care trebuie să primească cererile POST."
+    },
+    {
+      "name": "Alegeți evenimentele",
+      "text": "Bifați evenimentele necesare, de exemplu Mesaj, Sesiune încheiată și Tichet, sau Selectați toate."
+    },
+    {
+      "name": "Adăugați un antet de securitate",
+      "text": "Opțional, numiți un Antet de securitate; Fineguide generează valoarea. Copiați-le pe amândouă în server și verificați-le la fiecare cerere."
+    },
+    {
+      "name": "Pentru date care intră, porniți un flux de lucru",
+      "text": "În Fluxuri de lucru folosiți șablonul Website form sau un flux nou cu declanșatorul La o cerere POST către acest flux de lucru, declarați câmpurile și îndreptați formularul spre adresa de pe declanșator.",
+      "screen": "media/screens/workflows-list.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Poate Fineguide să trimită mesajele din chat pe serverul nostru?",
+      "a": "Da. Adăugați un webhook pe pagina Webhook-uri a asistentului, cu evenimentul Mesaj, și fiecare mesaj nou trimis sau primit în chaturile acelui asistent ajunge la adresa https indicată."
+    },
+    {
+      "q": "Cum știu că cererea este autentică?",
+      "a": "Dați webhook-ului un Antet de securitate. Fineguide generează valoarea secretă și o trimite cu fiecare cerere; serverul o compară cu valoarea afișată la Date de autentificare."
+    },
+    {
+      "q": "Formularul de contact de pe site poate crea clienți potențiali în Fineguide?",
+      "a": "Da. Porniți de la șablonul Website form, îndreptați formularul spre adresa de pe declanșator, iar fiecare trimitere găsește sau creează contactul, pune o sarcină de apel și trimite o confirmare pe e-mail."
+    },
+    {
+      "q": "Ce se întâmplă dacă formularul trimite un câmp pe care fluxul nu îl așteaptă?",
+      "a": "Este ignorat. Doar un câmp obligatoriu lipsă face cererea să eșueze, iar răspunsul spune care câmp lipsește."
+    },
+    {
+      "q": "Ce adrese pot primi webhook-urile Fineguide?",
+      "a": "Orice adresă https din internet: serverul propriu, o funcție în cloud sau o unealtă de automatizare. O lipiți la URL de destinație; aceeași adresă poate fi folosită de un singur webhook al asistentului."
+    }
+  ],
+  "related": [
+    "/ro/automations/",
+    "/ro/crm/",
+    "/ro/website-ai-chatbot/",
+    "/ro/integrations/n8n/",
+    "/ro/integrations/rest-api/",
+    "/ro/integrations/google-calendar/",
+    "/ro/integrations/website-chat-widget/",
+    "/ro/guides/import-contacts-from-a-spreadsheet/"
+  ],
+  "sources": [
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods/POST",
+      "title": "MDN: POST request method",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/form",
+      "title": "MDN: <form>: The Form element",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-builder-canvas.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend apps/ai-workspace/src/modules/agents/AgentDetailLayout.tsx:92-101 (Advanced → Webhooks)",
+    "locales/en/agents-webhooks.json:2-6 (POST to your server on assistant chat events), :51-75 (Endpoint URL https only, events, Security Header generated value, URL unique), :31-49 (card: URL, events, Security Credentials header name / secret value)",
+    "locales/en/agents-webhooks.json:77-114 (events; Create Lead deliberately not listed: 'Not sent at the moment')",
+    "ai-backoffice-api apps/chat-api/src/@lib/bullmq.ts:94-108 (WEBHOOK_EVENT incl. VARIABLE_UPDATE, LEAD_FORM); apps/chat-api/src/services/webhooks.ts:27-48 (per-assistant webhook configs, only subscribed events)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/webhooks/webhook.consumer.ts:44-62 (POST, configured header, 15 s timeout, outside addresses only incl. redirects), :31-41 + :78 (job processed once)",
+    "locales/en/workflows-elements.json:61-75 (On a post to this workflow; fields Text/Number/Yes or no/Date; required refused with reason; undeclared ignored)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/workflow/workflow-webhook.controller.ts:5-27 (own address per workflow, token 32 random bytes, rollable)",
+    "locales/en/workflows-help.json:56 (each post its own occasion), :172-176 (HTTP request retries on 500/timeout; Secrets with allowed addresses, never in run history; incoming address is the credential, roll it)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/workflow/templates/website-form.template.ts:21-24, :58-66, :68-147 (Website form: fields, find by email then phone, create contact, call task due in 1 hour, confirmation email)"
+  ],
+  "updated": "2026-12-14"
+}

@@ -1,0 +1,88 @@
+{
+ "set": "mcp-tools",
+ "slug": "campaign-results/campaigns-get-survey-report",
+ "action": "campaigns_get_survey_report",
+ "lang": "en",
+ "category": "Call campaigns",
+ "title": "campaigns_get_survey_report: phone survey results via MCP",
+ "description": "campaigns_get_survey_report gives an AI app a Fineguide survey call campaign's results: each question with how the people called answered.",
+ "h1": "campaigns_get_survey_report: what a phone survey found",
+ "target_phrase": "phone survey results api",
+ "answer": "campaigns_get_survey_report returns a survey campaign's results: each question with how people answered it. It takes the campaign's id. The open answers behind the numbers are read with campaigns_list_survey_comments, for one question or one rating. It only reads and needs read permission for campaigns in the CRM module.",
+ "takeaways": [
+  "One call returns every question's results.",
+  "Open answers are read separately, filtered by question, rating or words.",
+  "Works only on survey campaigns; promotions have their own report.",
+  "Read-only."
+ ],
+ "examples": [
+  {
+   "ask": "What did the customer satisfaction survey show?",
+   "does": "The app reads the report and writes each question's result in a sentence, with the spread of answers."
+  },
+  {
+   "ask": "Which question scored worst?",
+   "does": "It compares the questions' results and names the lowest, then reads the open answers for it."
+  },
+  {
+   "ask": "Make a table of the answers for the team meeting",
+   "does": "It turns the report into a table of questions and answers, ready to paste."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Surveys by phone, read by an AI app",
+   "md": "A survey campaign has Fineguide's AI voice call a list of people and ask them a fixed set of questions: how satisfied they are, whether they would recommend you, what could be better. The answers are collected into a report per campaign. This action reads that report, and an AI app turns it into findings."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`id` is the campaign's id, from campaigns_list_campaigns. The campaign must be a survey; promotion campaigns have their own report action."
+  },
+  {
+   "h2": "Numbers and words together",
+   "md": "The report gives each question with how people answered: the spread of ratings, the count per choice. The numbers show where to look; the open answers explain them. campaigns_list_survey_comments reads what people said, for one question or one rating, searchable by words, a page at a time. Asking for the comments of the people who gave the lowest ratings is usually the fastest route to something concrete."
+  },
+  {
+   "h2": "Writing up results honestly",
+   "md": "A survey describes the people who answered. A good write-up says how many answered each question, quotes real comments rather than stronger paraphrases, and separates what most people said from what a few said strongly. An AI app reading both the report and the comments has what it needs to do this, and can keep its own interpretation apart from the figures."
+  },
+  {
+   "h2": "From findings to follow-ups",
+   "md": "The people who gave low ratings are worth a call from a person. With the CRM actions, an app can create a callback task for each, quoting what they said, so whoever calls knows the issue first. Creating tasks needs Allow changes; reading the report does not."
+  },
+  {
+   "h2": "A worked example",
+   "md": "A clinic ran a short satisfaction survey by phone with three questions: overall rating, waiting time, and whether patients would recommend it. The manager asks for the results. The app reads the report, sees that waiting time scored lowest, and reads the comments of the people who rated it lowest. Most mention the same thing: long waits at the morning slot. The write-up says so plainly, with the count, two quotes and a suggestion to check the morning schedule; the patients who left a low score get a callback task each, if the manager agrees."
+  },
+  {
+   "h2": "Permissions",
+   "md": "Campaigns are part of the CRM module in Fineguide's roles, so reading their reports needs read permission there; the action works on a read-only connection."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI read the open answers too?",
+   "a": "Yes, with campaigns_list_survey_comments, by question, rating or words."
+  },
+  {
+   "q": "Does it work for promotion campaigns?",
+   "a": "No. Promotions have campaigns_get_promotion_report."
+  },
+  {
+   "q": "Does it change anything?",
+   "a": "No. It only reads."
+  }
+ ],
+ "related": [
+  "/mcp/tools/campaign-results/",
+  "/mcp/tools/campaign-results/campaigns-get-promotion-report/",
+  "/mcp/tools/campaigns/",
+  "/mcp/tools/tasks/",
+  "/campaigns/",
+  "/voice-ai/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts campaigns_get_survey_report, campaigns_list_survey_comments, campaigns_list_campaigns"
+ ],
+ "updated": "2026-12-10"
+}

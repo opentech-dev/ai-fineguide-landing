@@ -1,11 +1,19 @@
 // The MCP page (/mcp/, /ro/mcp/, /ru/mcp/): connect ChatGPT, Claude, Cursor, VS Code or any MCP client to a
 // Fineguide workspace. Every fact here is the server's (ai-backoffice-api apps/backoffice-api/src/modules/mcp-server):
 // the address, the sign-in, the tools listed by default (mcp-core-tools.ts) and the action counts by area
-// (mcp-catalog.generated.ts, 312 actions). Kept out of the shared i18n files so the page can change on its own.
+// (mcp-catalog.generated.ts, 335 actions). Kept out of the shared i18n files so the page can change on its own.
+//
+// The landing parts (`landing` in each language: steps, price, proof, fits) say only what this file already said:
+// the price is the FAQ's (every plan, Free included; an action uses credits only where the same action in the app
+// does; CRM reads and writes use none), seats per plan are the pricing page's (src/i18n/en.ts pricingPlans: Free you
+// + 1, Starter you + 3, Business you + 5, Premium you + 10), and the proof figures are this file's own: 335 actions
+// (MCP_TOTAL_ACTIONS), about 40 tools listed by default (MCP_TOOL_GROUPS plus the FAQ), 10 areas (MCP_AREA_COUNTS)
+// and the clients named in `setup`.
 import type { Lang } from '../i18n/utils';
+import type { LandingCopy } from './landing/types';
 
 export const MCP_ENDPOINT = 'https://fineguide.ai/api/core/mcp';
-export const MCP_TOTAL_ACTIONS = 312;
+export const MCP_TOTAL_ACTIONS = 335;
 
 /** The label the navigation and the footer use for this page. */
 export const MCP_NAV_LABEL: Record<Lang, string> = {
@@ -81,16 +89,17 @@ export const MCP_TOOL_GROUPS: Array<{ key: string; tools: Array<[name: string, k
   { key: 'voiceqa', tools: [['voiceqa_list_calls', 'read'], ['voiceqa_get_call', 'read'], ['voiceqa_get_dashboard', 'read']] },
 ];
 
-/** Every action the server reaches, by area (312 in all). */
+/** Every action the server reaches, by area (335 in all). */
 export const MCP_AREA_COUNTS: Array<[key: string, count: number]> = [
-  ['crm', 165],
-  ['assistants', 41],
+  ['crm', 183],
+  ['assistants', 42],
   ['workflows', 26],
   ['voiceqa', 26],
   ['campaigns', 17],
   ['inbox', 16],
   ['billing', 12],
   ['team', 7],
+  ['phonesystems', 4],
   ['profile', 2],
 ];
 
@@ -123,18 +132,25 @@ export interface McpCopy {
   contact: { heading: string; body: string; company: string };
   howto: { name: string; steps: string[] };
   finalCta: { heading: string; subtitle: string; primary: string; secondary: string };
+  /**
+   * The parts every module landing page has (src/data/landing/types.ts). The steps carry no screens: there is no
+   * real screenshot of the sign-in, a client listing Fineguide's tools or a result yet, and none is faked.
+   */
+  landing: Pick<LandingCopy, 'price' | 'proof' | 'fits'> & {
+    how: { eyebrow: string; heading: string; body?: string; steps: Array<{ title: string; body: string }> };
+  };
 }
 
 const en: McpCopy = {
   meta: {
-    title: 'MCP server: connect ChatGPT, Claude and Cursor to Fineguide | Fineguide.ai',
+    title: 'CRM MCP Server for ChatGPT, Claude and Cursor | Fineguide',
     description:
-      'Connect ChatGPT, Claude, Cursor, VS Code or any MCP client to your Fineguide workspace. Your AI works in your CRM, assistants, conversations, workflows, inbox and Voice QA, as you and with your permissions.',
+      'A CRM MCP server: connect ChatGPT, Claude, Cursor or any MCP client to Fineguide and work in your CRM, assistants, inbox, workflows and Voice QA, as you.',
   },
   hero: {
     eyebrow: 'MCP server',
-    title: 'Your AI assistant, working in',
-    titleAccent: 'your Fineguide.',
+    title: 'Ask your AI app about a customer,',
+    titleAccent: 'and it answers from your CRM.',
     subtitle:
       'Connect ChatGPT, Claude, Cursor, VS Code or any MCP client to Fineguide. Ask it to find a deal, log a call, add a task or check how your assistants are doing, and it does it in your workspace, as you, with exactly your permissions.',
     ctaPrimary: 'Start free',
@@ -148,7 +164,7 @@ const en: McpCopy = {
   },
   can: {
     eyebrow: 'What it can do',
-    heading: '312 actions across the whole workspace.',
+    heading: '335 actions across the whole workspace.',
     body: 'The same actions the Fineguide app runs, described for an AI model. Your assistant reads, creates and updates records in one conversation, and every answer comes from your live data.',
     items: [
       { title: 'CRM', body: 'Find, create and update contacts, companies, deals and tasks; move deals through stages; mark them won or lost; comment, tag, merge duplicates and read the sales dashboard.' },
@@ -167,9 +183,10 @@ const en: McpCopy = {
       {
         name: 'ChatGPT',
         steps: [
-          'Open Settings and go to the page where you add MCP servers (Plugins, called Apps & Connectors on some accounts).',
-          'Add a custom MCP server and paste the address.',
+          'In ChatGPT on the web, go to Plugins, press + and choose Add custom MCP server.',
+          'Name it, paste the address under Connection, choose OAuth, tick I understand and want to continue, then select Create as a plugin.',
           'Sign in with Fineguide and approve the connection.',
+          'Custom MCP servers are on ChatGPT Business, Enterprise and Edu; developer mode is no longer needed.',
         ],
       },
       {
@@ -217,13 +234,13 @@ const en: McpCopy = {
       { title: 'Your own account', body: 'Sign in with your Fineguide account through OAuth 2.1 with PKCE. The AI app never sees your password.' },
       { title: 'Your permissions, your plan', body: 'Every action runs with your role and module permissions, your plan’s modules and your credits. The app lists only the tools you may use.' },
       { title: 'One organization, read-only if you like', body: 'You pick the organization when you connect, and can turn off changes so the app only reads.' },
-      { title: 'Disconnect any time', body: 'Settings → AI connectors in the app lists every connected app; disconnecting ends its access within a minute.' },
+      { title: 'Disconnect any time', body: 'Remove Fineguide in your AI app’s own connector settings, or revoke access in Fineguide: an app signed in with your account is cut off when you revoke it, and an API key stops working once deleted, which can take up to an hour to take effect.' },
     ],
   },
   tools: {
     eyebrow: 'Tools',
     heading: 'The tools your AI sees first.',
-    body: 'Forty tools: the actions people use most, plus two that reach everything else. Search finds any of the 312 actions by what it does, and Run action runs it, so your AI app keeps a short tool list.',
+    body: 'Forty tools: the actions people use most, plus two that reach everything else. Search finds any of the 335 actions by what it does, and Run action runs it, so your AI app keeps a short tool list.',
     kinds: { read: 'reads', change: 'changes', meta: 'every action' },
     groups: {
       start: 'Start here',
@@ -288,6 +305,7 @@ const en: McpCopy = {
       inbox: 'Inbox: threads, mailboxes and views',
       billing: 'Plan, usage and invoices',
       team: 'Team and departments',
+      phonesystems: 'Phone systems: connections and the SIP address',
       profile: 'Your profile',
     },
     total: 'In all',
@@ -296,11 +314,11 @@ const en: McpCopy = {
   faq: [
     {
       q: 'What can my AI do in Fineguide through MCP?',
-      a: 'It can work across the workspace: find, create and update contacts, companies, deals and tasks, move deals through the pipeline, comment, manage your AI assistants and their knowledge, search conversations and read their analytics, build and test workflows, and read your inbox threads and Voice QA calls. 312 actions in all.',
+      a: 'It can work across the workspace: find, create and update contacts, companies, deals and tasks, move deals through the pipeline, comment, manage your AI assistants and their knowledge, search conversations and read their analytics, build and test workflows, and read your inbox threads and Voice QA calls. 335 actions in all.',
     },
     {
       q: 'Can the AI see or change more than I can?',
-      a: 'No. Every action runs as you, in the organization you chose, with your role, your module permissions and your plan, exactly as in the app. You can make a connection read-only, and disconnect it any time in Settings → AI connectors.',
+      a: 'No. Every action runs as you, in the organization you chose, with your role, your module permissions and your plan, exactly as in the app. You can make a connection read-only, and disconnect it any time from your AI app’s own connector settings, or by revoking its API key in Fineguide.',
     },
     {
       q: 'Which AI apps work with it?',
@@ -311,14 +329,14 @@ const en: McpCopy = {
       a: 'The MCP server is part of every Fineguide plan, Free included. An action uses credits only where the same action in the app does; reading and changing CRM records uses none.',
     },
     {
-      q: 'Why does my app show about 40 tools when there are 312 actions?',
+      q: 'Why does my app show about 40 tools when there are 335 actions?',
       a: 'Many AI apps work best with a short tool list, so the server lists the most used actions plus Search actions and Run action, which reach all the others. Add ?tools=all to the address to list every action as its own tool.',
     },
   ],
   contact: {
     heading: 'Questions about connecting?',
     body: 'Write to ops@fineguide.ai or call +1 408 313 8452.',
-    company: 'Fineguide is a product of Eightcell Labs, Inc.',
+    company: 'Fineguide is a product of EightCell Labs, Inc.',
   },
   howto: {
     name: 'Connect an AI app to Fineguide over MCP',
@@ -328,6 +346,51 @@ const en: McpCopy = {
       'Sign in with your Fineguide account, pick the organization and choose whether the app may make changes.',
       'Ask your AI to work in Fineguide: find a deal, add a task, or check how your assistants are doing.',
     ],
+  },
+  landing: {
+    how: {
+      eyebrow: 'How it works',
+      heading: 'Connected in a minute, working from the first question.',
+      body: 'Nothing to install on the Fineguide side. You add one address to the AI app you already use.',
+      steps: [
+        { title: 'Copy the address', body: `Copy the server address, ${MCP_ENDPOINT}, from this page.` },
+        { title: 'Add it to your AI app', body: 'Add it as a custom connector or MCP server in ChatGPT, Claude, Claude Code, Cursor, VS Code or another MCP client. The steps for each are below.' },
+        { title: 'Sign in with Fineguide', body: 'Sign in with your Fineguide account, pick the organization, and choose whether the app may make changes or only read.' },
+        { title: 'Ask in plain words', body: 'Ask it to find a deal, add a task or check how your assistants are doing. It answers from your live data, as you.' },
+      ],
+    },
+    price: {
+      eyebrow: 'What it costs',
+      heading: 'On every plan, Free included.',
+      body: 'Each person connects with their own account, so a plan covers as many people as it has seats. Reading and changing CRM records uses no credits; an action uses credits only where the same action in the app does.',
+      rows: [
+        { plan: 1, covers: 'You and 3 teammates can each connect their AI app. The plan’s 3,000 credits are only for actions that use credits in the app too.' },
+        { plan: 2, covers: 'You and 5 teammates can each connect their AI app. The plan’s 8,000 credits are only for actions that use credits in the app too.' },
+        { plan: 3, covers: 'You and 10 teammates can each connect their AI app. The plan’s 25,000 credits are only for actions that use credits in the app too.' },
+      ],
+      note: 'The Free plan includes the MCP server for you and one teammate, with no card needed. Your AI app’s own subscription is separate.',
+      link: 'See every plan',
+    },
+    proof: {
+      eyebrow: 'What it reaches',
+      heading: 'Built on the same actions as the app.',
+      facts: [
+        { value: String(MCP_TOTAL_ACTIONS), label: 'actions your AI app can run, the same ones the Fineguide app runs' },
+        { value: '40', label: 'tools listed first, so apps that cap their tool list still work' },
+        { value: String(MCP_AREA_COUNTS.length), label: 'areas: CRM, assistants, workflows, Voice QA, campaigns, inbox and more' },
+        { value: '0', label: 'credits to read and change CRM records' },
+      ],
+    },
+    fits: {
+      eyebrow: 'Part of one platform',
+      heading: 'One connection reaches every part of Fineguide you use.',
+      body: 'Your AI app works with the same records your team sees in the app, with your permissions.',
+      items: [
+        { name: 'CRM', desc: 'Find, create and update contacts, companies, deals and tasks, move deals through stages and comment on them.', href: '/crm' },
+        { name: 'Automations', desc: 'List, build, test, publish and pause workflows, and see every run and why one failed.', href: '/automations' },
+        { name: 'AI assistants', desc: 'Change your assistants’ settings, add websites to their knowledge and teach them questions and answers.', href: '/ai-assistants' },
+      ],
+    },
   },
   finalCta: {
     heading: 'Bring your workspace into every AI conversation.',
@@ -339,82 +402,83 @@ const en: McpCopy = {
 
 const ro: McpCopy = {
   meta: {
-    title: 'Server MCP: conectează ChatGPT, Claude și Cursor la Fineguide | Fineguide.ai',
+    title: 'Server MCP pentru CRM: ChatGPT, Claude și Cursor | Fineguide',
     description:
-      'Conectează ChatGPT, Claude, Cursor, VS Code sau orice client MCP la spațiul tău Fineguide. AI-ul tău lucrează în CRM, asistenți, conversații, fluxuri, inbox și Voice QA, în numele tău și cu permisiunile tale.',
+      'Server MCP pentru CRM: conectați ChatGPT, Claude, Cursor sau orice client MCP la Fineguide și lucrează în CRM, asistenți, inbox, fluxuri și Voice QA, în numele dumneavoastră.',
   },
   hero: {
     eyebrow: 'Server MCP',
-    title: 'Asistentul tău AI, la lucru în',
-    titleAccent: 'Fineguide.',
+    title: 'Întrebați aplicația AI despre un client,',
+    titleAccent: 'și răspunde din CRM-ul dumneavoastră.',
     subtitle:
-      'Conectează ChatGPT, Claude, Cursor, VS Code sau orice client MCP la Fineguide. Cere-i să găsească o tranzacție, să noteze un apel, să adauge o sarcină sau să verifice cum merg asistenții tăi, iar el o face în spațiul tău de lucru, în numele tău, exact cu permisiunile tale.',
-    ctaPrimary: 'Începe gratuit',
-    ctaSecondary: 'Cum te conectezi',
+      'Conectați ChatGPT, Claude, Cursor, VS Code sau orice client MCP la Fineguide. Cereți-i să găsească o tranzacție, să noteze un apel, să adauge o sarcină sau să verifice cum merg asistenții, iar el o face în spațiul dumneavoastră de lucru, în numele dvs. și exact cu permisiunile pe care le aveți.',
+    ctaPrimary: 'Începeți gratuit',
+    ctaSecondary: 'Cum vă conectați',
   },
   endpoint: {
     label: 'Adresa serverului',
-    note: 'Streamable HTTP. Te autentifici cu contul Fineguide (OAuth 2.1) sau trimiți o cheie API.',
-    copy: 'Copiază',
+    note: 'Streamable HTTP. Vă autentificați cu contul Fineguide (OAuth 2.1) sau trimiteți o cheie API.',
+    copy: 'Copiați',
     copied: 'Copiat',
   },
   can: {
     eyebrow: 'Ce poate face',
-    heading: '312 acțiuni în tot spațiul de lucru.',
-    body: 'Aceleași acțiuni pe care le rulează aplicația Fineguide, descrise pentru un model AI. Asistentul tău citește, creează și actualizează înregistrări într-o singură conversație, iar fiecare răspuns vine din datele tale reale.',
+    heading: '335 acțiuni în tot spațiul de lucru.',
+    body: 'Aceleași acțiuni pe care le rulează aplicația Fineguide, descrise pentru un model AI. Asistentul dumneavoastră citește, creează și actualizează înregistrări într-o singură conversație, iar fiecare răspuns vine din datele dvs. reale.',
     items: [
       { title: 'CRM', body: 'Găsește, creează și actualizează contacte, companii, tranzacții și sarcini; mută tranzacțiile între etape; le marchează câștigate sau pierdute; comentează, etichetează, unește duplicatele și citește panoul de vânzări.' },
       { title: 'Asistenți AI și cunoștințe', body: 'Citește și modifică asistenții și setările lor, adaugă site-uri la cunoștințele lor, le gestionează documentele și îi învață întrebări și răspunsuri.' },
-      { title: 'Conversații și analitică', body: 'Caută ce au întrebat clienții, vezi care conversații au ajuns la un om și citește rezultatele, satisfacția și sentimentul fiecărui asistent.' },
-      { title: 'Fluxuri de lucru', body: 'Listează, construiește, testează, publică și oprește fluxuri, pornește unul dintr-un șablon și vezi fiecare rulare și de ce a eșuat.' },
-      { title: 'Inbox', body: 'Citește firele de email așa cum le vezi în inboxul comun, cu mesajele, notițele, starea, responsabilul și etichetele lor.' },
+      { title: 'Conversații și analitică', body: 'Caută ce au întrebat clienții, vede care conversații au ajuns la un om și citește rezultatele, satisfacția și sentimentul fiecărui asistent.' },
+      { title: 'Fluxuri de lucru', body: 'Listează, construiește, testează, publică și oprește fluxuri, pornește unul dintr-un șablon și vede fiecare rulare și de ce a eșuat.' },
+      { title: 'Inbox', body: 'Citește firele de email așa cum le vedeți în inboxul comun, cu mesajele, notițele, starea, responsabilul și etichetele lor.' },
       { title: 'Voice QA', body: 'Citește apelurile evaluate cu transcrierile lor, regulă cu regulă, plus personalul, departamentele, cazurile și panoul de bord.' },
     ],
   },
   setup: {
     eyebrow: 'Conectare',
-    heading: 'Te conectezi într-un minut.',
-    body: 'Adaugă adresa în aplicația ta AI și autentifică-te cu Fineguide când ți se cere. Tu alegi organizația și dacă aplicația poate face modificări.',
+    heading: 'Vă conectați într-un minut.',
+    body: 'Adăugați adresa în aplicația dumneavoastră AI și autentificați-vă cu Fineguide când vi se cere. Dumneavoastră alegeți organizația și dacă aplicația poate face modificări.',
     clients: [
       {
         name: 'ChatGPT',
         steps: [
-          'Deschide Settings și mergi la pagina unde adaugi servere MCP (Plugins, numită Apps & Connectors pe unele conturi).',
-          'Adaugă un server MCP personalizat și lipește adresa.',
-          'Autentifică-te cu Fineguide și aprobă conexiunea.',
+          'În ChatGPT pe web, mergeți la Plugins, apăsați + și alegeți Add custom MCP server.',
+          'Dați-i un nume, lipiți adresa la Connection, alegeți OAuth, bifați I understand and want to continue, apoi selectați Create as a plugin.',
+          'Autentificați-vă cu Fineguide și aprobați conexiunea.',
+          'Serverele MCP personalizate sunt disponibile în ChatGPT Business, Enterprise și Edu; modul dezvoltator nu mai este necesar.',
         ],
       },
       {
         name: 'Claude',
         steps: [
-          'Deschide Customize → Connectors, apasă +, apoi Add custom connector.',
-          'Lipește adresa, apasă Connect și autentifică-te cu Fineguide.',
+          'Deschideți Customize → Connectors, apăsați +, apoi Add custom connector.',
+          'Lipiți adresa, apăsați Connect și autentificați-vă cu Fineguide.',
           'Pe planurile Team și Enterprise, un proprietar îl adaugă o singură dată în Organization settings → Connectors.',
         ],
       },
       {
         name: 'Claude Code',
-        steps: ['Rulează o dată comanda, apoi scrie /mcp în Claude Code ca să te autentifici.'],
+        steps: ['Rulați o dată comanda, apoi scrieți /mcp în Claude Code ca să vă autentificați.'],
         code: `claude mcp add --transport http fineguide ${MCP_ENDPOINT}`,
         codeLabel: 'Terminal',
       },
       {
         name: 'Cursor',
-        steps: ['Adaugă serverul în ~/.cursor/mcp.json (sau .cursor/mcp.json într-un proiect), apoi autentifică-te când îți cere Cursor.'],
+        steps: ['Adăugați serverul în ~/.cursor/mcp.json (sau .cursor/mcp.json într-un proiect), apoi autentificați-vă când vă cere Cursor.'],
         code: `{\n  "mcpServers": {\n    "fineguide": { "url": "${MCP_ENDPOINT}" }\n  }\n}`,
         codeLabel: 'mcp.json',
       },
       {
         name: 'VS Code (GitHub Copilot)',
-        steps: ['Adaugă serverul în .vscode/mcp.json sau rulează MCP: Add Server din Command Palette și alege HTTP. Pornește-l și autentifică-te.'],
+        steps: ['Adăugați serverul în .vscode/mcp.json sau rulați MCP: Add Server din Command Palette și alegeți HTTP. Porniți-l și autentificați-vă.'],
         code: `{\n  "servers": {\n    "fineguide": { "type": "http", "url": "${MCP_ENDPOINT}" }\n  }\n}`,
         codeLabel: '.vscode/mcp.json',
       },
       {
         name: 'Windsurf și alți clienți',
         steps: [
-          'Orice client care se conectează la un server MCP la distanță prin Streamable HTTP funcționează la fel: îi dai adresa și te autentifici.',
-          'Un client fără autentificare OAuth trimite în schimb una dintre cheile tale API (în aplicație: Settings → API keys).',
+          'Orice client care se conectează la un server MCP la distanță prin Streamable HTTP funcționează la fel: îi dați adresa și vă autentificați.',
+          'Un client fără autentificare OAuth trimite în schimb una dintre cheile dumneavoastră API (în aplicație: Settings → API keys).',
         ],
         code: 'Authorization: Bearer fgk_…',
         codeLabel: 'Antet',
@@ -423,22 +487,22 @@ const ro: McpCopy = {
   },
   safety: {
     eyebrow: 'Autentificare și siguranță',
-    heading: 'Lucrează în numele tău, niciodată mai mult.',
-    body: 'O conexiune ești tu, într-o singură organizație. Fineguide verifică fiecare acțiune la fel cum verifică un clic în aplicație.',
+    heading: 'Lucrează în numele dumneavoastră, niciodată mai mult.',
+    body: 'O conexiune sunteți dumneavoastră, într-o singură organizație. Fineguide verifică fiecare acțiune la fel cum verifică un clic în aplicație.',
     items: [
-      { title: 'Contul tău', body: 'Te autentifici cu contul Fineguide prin OAuth 2.1 cu PKCE. Aplicația AI nu îți vede niciodată parola.' },
-      { title: 'Permisiunile și planul tău', body: 'Fiecare acțiune rulează cu rolul și permisiunile tale pe module, cu modulele planului tău și cu creditele tale. Aplicația vede doar instrumentele pe care le poți folosi.' },
-      { title: 'O organizație, doar citire dacă vrei', body: 'Alegi organizația când te conectezi și poți opri modificările, ca aplicația doar să citească.' },
-      { title: 'Deconectare oricând', body: 'Settings → AI connectors din aplicație listează fiecare aplicație conectată; deconectarea îi oprește accesul în cel mult un minut.' },
+      { title: 'Contul dumneavoastră', body: 'Vă autentificați cu contul Fineguide prin OAuth 2.1 cu PKCE. Aplicația AI nu vă vede niciodată parola.' },
+      { title: 'Permisiunile și planul dumneavoastră', body: 'Fiecare acțiune rulează cu rolul și permisiunile dvs. pe module, cu modulele planului și cu creditele dumneavoastră. Aplicația vede doar instrumentele pe care le puteți folosi.' },
+      { title: 'O organizație, doar citire dacă vreți', body: 'Alegeți organizația când vă conectați și puteți opri modificările, ca aplicația doar să citească.' },
+      { title: 'Deconectare oricând', body: 'Eliminați Fineguide din setările de conectori ale aplicației AI sau revocați accesul în Fineguide: o aplicație conectată cu contul dumneavoastră pierde accesul când îl revocați, iar o cheie API nu mai funcționează după ce o ștergeți, ceea ce poate dura până la o oră.' },
     ],
   },
   tools: {
     eyebrow: 'Instrumente',
-    heading: 'Instrumentele pe care AI-ul tău le vede primele.',
-    body: 'Patruzeci de instrumente: acțiunile folosite cel mai des, plus două care ajung la tot restul. Căutarea găsește oricare dintre cele 312 acțiuni după ce face, iar Run action o rulează, așa că aplicația ta AI păstrează o listă scurtă.',
+    heading: 'Instrumentele pe care AI-ul dumneavoastră le vede primele.',
+    body: 'Patruzeci de instrumente: acțiunile folosite cel mai des, plus două care ajung la tot restul. Căutarea găsește oricare dintre cele 335 acțiuni după ce face, iar Run action o rulează, așa că aplicația dumneavoastră AI păstrează o listă scurtă.',
     kinds: { read: 'citește', change: 'modifică', meta: 'orice acțiune' },
     groups: {
-      start: 'Începe aici',
+      start: 'Începeți aici',
       contacts: 'Contacte și companii',
       deals: 'Tranzacții și pipeline-uri',
       tasks: 'Sarcini',
@@ -449,8 +513,8 @@ const ro: McpCopy = {
     },
     lines: {
       fineguide_search_actions: 'Găsește orice acțiune Fineguide după ce face, cu argumentele ei.',
-      fineguide_run_action: 'Rulează orice acțiune după nume, în numele tău.',
-      me_get_profile: 'Cine ești: nume, email și rol.',
+      fineguide_run_action: 'Rulează orice acțiune după nume, în numele dumneavoastră.',
+      me_get_profile: 'Cine sunteți: nume, email și rol.',
       crm_search_records: 'Găsește sarcini și tranzacții după număr (TSK-21, DEAL-7) sau după cuvinte din titlu.',
       crm_list_contacts: 'Listează și caută contacte, cu telefoane, etichete și companie.',
       crm_get_contact: 'Detaliile unui contact, cu tranzacțiile lui.',
@@ -481,7 +545,7 @@ const ro: McpCopy = {
       agents_list_conversations: 'Conversațiile, cele mai noi primele, cu evaluarea și predarea către un om.',
       agents_search_conversations: 'Găsește conversații și mesaje după ce s-a spus.',
       agents_get_analytics_overview: 'Cum au mers conversațiile unui asistent: rezolvare, satisfacție și sentiment.',
-      inbox_list_threads: 'Firele de email pe care le vezi, cu stare, responsabil, căsuță și etichete.',
+      inbox_list_threads: 'Firele de email pe care le vedeți, cu stare, responsabil, căsuță și etichete.',
       inbox_get_thread: 'Un fir întreg: fiecare mesaj, notițele și starea lui.',
       workflows_list_workflows: 'Fluxurile de lucru cu declanșatorul și starea lor.',
       workflows_list_runs: 'Rulările unui flux și de ce a eșuat una.',
@@ -490,7 +554,7 @@ const ro: McpCopy = {
       voiceqa_get_dashboard: 'Statisticile Voice QA pe o perioadă, pe departament și categorie de reguli.',
     },
     allHeading: 'Toate acțiunile, pe domenii',
-    allBody: 'Adaugă ?tools=all la adresă și aplicația ta listează fiecare acțiune ca instrument separat.',
+    allBody: 'Adăugați ?tools=all la adresă și aplicația dumneavoastră listează fiecare acțiune ca instrument separat.',
     areas: {
       crm: 'CRM: contacte, companii, tranzacții, pipeline-uri, sarcini, etichete, comentarii, câmpuri personalizate și duplicate',
       assistants: 'Asistenți AI, cunoștințe, conversații și analitică',
@@ -500,7 +564,8 @@ const ro: McpCopy = {
       inbox: 'Inbox: fire, căsuțe și vizualizări',
       billing: 'Plan, consum și facturi',
       team: 'Echipa și departamentele',
-      profile: 'Profilul tău',
+      phonesystems: 'Sisteme telefonice: conexiuni și adresa SIP',
+      profile: 'Profilul dumneavoastră',
     },
     total: 'În total',
   },
@@ -508,57 +573,102 @@ const ro: McpCopy = {
   faq: [
     {
       q: 'Ce poate face AI-ul meu în Fineguide prin MCP?',
-      a: 'Poate lucra în tot spațiul: găsește, creează și actualizează contacte, companii, tranzacții și sarcini, mută tranzacțiile prin pipeline, comentează, gestionează asistenții AI și cunoștințele lor, caută conversații și le citește analitica, construiește și testează fluxuri și citește firele din inbox și apelurile din Voice QA. 312 acțiuni în total.',
+      a: 'Poate lucra în tot spațiul: găsește, creează și actualizează contacte, companii, tranzacții și sarcini, mută tranzacțiile prin pipeline, comentează, gestionează asistenții AI și cunoștințele lor, caută conversații și le citește analitica, construiește și testează fluxuri și citește firele din inbox și apelurile din Voice QA. 335 acțiuni în total.',
     },
     {
       q: 'Poate AI-ul să vadă sau să modifice mai mult decât mine?',
-      a: 'Nu. Fiecare acțiune rulează în numele tău, în organizația aleasă, cu rolul, permisiunile pe module și planul tău, exact ca în aplicație. Poți face conexiunea doar pentru citire și o poți deconecta oricând din Settings → AI connectors.',
+      a: 'Nu. Fiecare acțiune rulează în numele dumneavoastră, în organizația aleasă, cu rolul, permisiunile pe module și planul dvs., exact ca în aplicație. Puteți face conexiunea doar pentru citire și o puteți deconecta oricând din setările de conectori ale aplicației AI sau revocând cheia API în Fineguide.',
     },
     {
       q: 'Cu ce aplicații AI funcționează?',
-      a: 'Cu orice aplicație care se conectează la un server MCP la distanță prin Streamable HTTP: ChatGPT, Claude, Claude Code, Cursor, VS Code cu GitHub Copilot, Windsurf și altele. Aplicațiile cu autentificare OAuth au nevoie doar de adresă; celelalte trimit una dintre cheile tale API Fineguide.',
+      a: 'Cu orice aplicație care se conectează la un server MCP la distanță prin Streamable HTTP: ChatGPT, Claude, Claude Code, Cursor, VS Code cu GitHub Copilot, Windsurf și altele. Aplicațiile cu autentificare OAuth au nevoie doar de adresă; celelalte trimit una dintre cheile dumneavoastră API Fineguide.',
     },
     {
       q: 'Costă ceva?',
       a: 'Serverul MCP face parte din fiecare plan Fineguide, inclusiv Free. O acțiune folosește credite doar acolo unde aceeași acțiune din aplicație folosește; citirea și modificarea înregistrărilor din CRM nu folosesc credite.',
     },
     {
-      q: 'De ce aplicația mea arată în jur de 40 de instrumente, deși sunt 312 acțiuni?',
-      a: 'Multe aplicații AI lucrează mai bine cu o listă scurtă, așa că serverul listează acțiunile cele mai folosite plus Search actions și Run action, care ajung la toate celelalte. Adaugă ?tools=all la adresă ca să listezi fiecare acțiune ca instrument separat.',
+      q: 'De ce aplicația mea arată în jur de 40 de instrumente, deși sunt 335 acțiuni?',
+      a: 'Multe aplicații AI lucrează mai bine cu o listă scurtă, așa că serverul listează acțiunile cele mai folosite plus Search actions și Run action, care ajung la toate celelalte. Adăugați ?tools=all la adresă ca să listați fiecare acțiune ca instrument separat.',
     },
   ],
   contact: {
     heading: 'Întrebări despre conectare?',
-    body: 'Scrie la ops@fineguide.ai sau sună la +1 408 313 8452.',
-    company: 'Fineguide este un produs al Eightcell Labs, Inc.',
+    body: 'Scrieți la ops@fineguide.ai sau sunați la +1 408 313 8452.',
+    company: 'Fineguide este un produs al EightCell Labs, Inc.',
   },
   howto: {
-    name: 'Conectează o aplicație AI la Fineguide prin MCP',
+    name: 'Conectați o aplicație AI la Fineguide prin MCP',
     steps: [
-      `Copiază adresa serverului MCP Fineguide: ${MCP_ENDPOINT}`,
-      'Adaug-o ca server MCP personalizat sau conector în aplicația ta AI (ChatGPT, Claude, Cursor, VS Code sau alt client MCP).',
-      'Autentifică-te cu contul Fineguide, alege organizația și dacă aplicația poate face modificări.',
-      'Cere-i AI-ului să lucreze în Fineguide: să găsească o tranzacție, să adauge o sarcină sau să verifice cum merg asistenții.',
+      `Copiați adresa serverului MCP Fineguide: ${MCP_ENDPOINT}`,
+      'Adăugați-o ca server MCP personalizat sau conector în aplicația dumneavoastră AI (ChatGPT, Claude, Cursor, VS Code sau alt client MCP).',
+      'Autentificați-vă cu contul Fineguide, alegeți organizația și dacă aplicația poate face modificări.',
+      'Cereți-i AI-ului să lucreze în Fineguide: să găsească o tranzacție, să adauge o sarcină sau să verifice cum merg asistenții.',
     ],
   },
+  landing: {
+    how: {
+      eyebrow: 'Cum funcționează',
+      heading: 'Conectat într-un minut, util de la prima întrebare.',
+      body: 'Nimic de instalat în Fineguide. Adăugați o singură adresă în aplicația AI pe care o folosiți deja.',
+      steps: [
+        { title: 'Copiați adresa', body: `Copiați adresa serverului, ${MCP_ENDPOINT}, de pe această pagină.` },
+        { title: 'Adăugați-o în aplicația AI', body: 'Adăugați-o ca conector personalizat sau server MCP în ChatGPT, Claude, Claude Code, Cursor, VS Code sau alt client MCP. Pașii pentru fiecare sunt mai jos.' },
+        { title: 'Conectați-vă cu Fineguide', body: 'Conectați-vă cu contul Fineguide, alegeți organizația și decideți dacă aplicația poate face modificări sau doar citește.' },
+        { title: 'Întrebați cu cuvintele dumneavoastră', body: 'Cereți-i să găsească o tranzacție, să adauge o sarcină sau să verifice cum merg asistenții. Răspunde din datele actuale, în numele dumneavoastră.' },
+      ],
+    },
+    price: {
+      eyebrow: 'Cât costă',
+      heading: 'În fiecare plan, inclusiv Free.',
+      body: 'Fiecare persoană se conectează cu propriul cont, așa că un plan acoperă atâtea persoane câte locuri are. Citirea și modificarea înregistrărilor din CRM nu folosesc credite; o acțiune folosește credite doar acolo unde aceeași acțiune din aplicație folosește.',
+      rows: [
+        { plan: 1, covers: 'Dumneavoastră și 3 colegi vă puteți conecta fiecare aplicația AI. Cele 3.000 de credite ale planului merg doar pe acțiunile care folosesc credite și în aplicație.' },
+        { plan: 2, covers: 'Dumneavoastră și 5 colegi vă puteți conecta fiecare aplicația AI. Cele 8.000 de credite ale planului merg doar pe acțiunile care folosesc credite și în aplicație.' },
+        { plan: 3, covers: 'Dumneavoastră și 10 colegi vă puteți conecta fiecare aplicația AI. Cele 25.000 de credite ale planului merg doar pe acțiunile care folosesc credite și în aplicație.' },
+      ],
+      note: 'Planul Free include serverul MCP pentru dumneavoastră și un coleg, fără card. Abonamentul aplicației AI este separat.',
+      link: 'Vedeți toate planurile',
+    },
+    proof: {
+      eyebrow: 'Ce poate folosi',
+      heading: 'Construit pe aceleași acțiuni ca aplicația.',
+      facts: [
+        { value: String(MCP_TOTAL_ACTIONS), label: 'acțiuni pe care le poate rula aplicația AI, aceleași pe care le rulează aplicația Fineguide' },
+        { value: '40', label: 'instrumente listate primele, ca să meargă și aplicațiile care limitează lista' },
+        { value: String(MCP_AREA_COUNTS.length), label: 'zone: CRM, asistenți, fluxuri, Voice QA, campanii, inbox și altele' },
+        { value: '0', label: 'credite pentru a citi și modifica înregistrări din CRM' },
+      ],
+    },
+    fits: {
+      eyebrow: 'Parte dintr-o singură platformă',
+      heading: 'O singură conexiune ajunge la fiecare parte din Fineguide pe care o folosiți.',
+      body: 'Aplicația AI lucrează cu aceleași înregistrări pe care echipa le vede în aplicație, cu permisiunile dumneavoastră.',
+      items: [
+        { name: 'CRM', desc: 'Găsește, creează și actualizează contacte, companii, tranzacții și sarcini, mută tranzacțiile între etape și le comentează.', href: '/crm' },
+        { name: 'Automatizări', desc: 'Listează, construiește, testează, publică și oprește fluxuri și arată fiecare rulare și de ce a eșuat una.', href: '/automations' },
+        { name: 'Asistenți AI', desc: 'Modifică setările asistenților, adaugă site-uri la cunoștințele lor și îi învață întrebări și răspunsuri.', href: '/ai-assistants' },
+      ],
+    },
+  },
   finalCta: {
-    heading: 'Adu spațiul tău de lucru în fiecare conversație cu AI.',
-    subtitle: 'Creează un cont Fineguide gratuit, apoi conectează aplicația ta AI într-un minut.',
-    primary: 'Începe gratuit',
-    secondary: 'Vorbește cu noi',
+    heading: 'Aduceți spațiul dumneavoastră de lucru în fiecare conversație cu AI.',
+    subtitle: 'Creați un cont Fineguide gratuit, apoi conectați aplicația dumneavoastră AI într-un minut.',
+    primary: 'Începeți gratuit',
+    secondary: 'Vorbiți cu noi',
   },
 };
 
 const ru: McpCopy = {
   meta: {
-    title: 'MCP-сервер: подключите ChatGPT, Claude и Cursor к Fineguide | Fineguide.ai',
+    title: 'MCP-сервер для CRM: ChatGPT, Claude и Cursor | Fineguide',
     description:
-      'Подключите ChatGPT, Claude, Cursor, VS Code или любой MCP-клиент к своему пространству Fineguide. Ваш ИИ работает в CRM, ассистентах, диалогах, сценариях, почте и Voice QA от вашего имени и с вашими правами.',
+      'MCP-сервер для CRM: подключите ChatGPT, Claude, Cursor или любой MCP-клиент к Fineguide и работайте в CRM, ассистентах, почте и Voice QA от своего имени.',
   },
   hero: {
     eyebrow: 'MCP-сервер',
-    title: 'Ваш ИИ-ассистент работает',
-    titleAccent: 'в Fineguide.',
+    title: 'Спросите ИИ-приложение о клиенте,',
+    titleAccent: 'и оно ответит по данным вашей CRM.',
     subtitle:
       'Подключите ChatGPT, Claude, Cursor, VS Code или любой MCP-клиент к Fineguide. Попросите найти сделку, записать звонок, добавить задачу или проверить, как работают ваши ассистенты, и он сделает это в вашем пространстве, от вашего имени и ровно с вашими правами.',
     ctaPrimary: 'Начать бесплатно',
@@ -572,7 +682,7 @@ const ru: McpCopy = {
   },
   can: {
     eyebrow: 'Что он умеет',
-    heading: '312 действий во всём пространстве.',
+    heading: '335 действий во всём пространстве.',
     body: 'Те же действия, что выполняет приложение Fineguide, описанные для ИИ-модели. Ассистент читает, создаёт и обновляет записи в одном диалоге, и каждый ответ основан на ваших живых данных.',
     items: [
       { title: 'CRM', body: 'Находит, создаёт и обновляет контакты, компании, сделки и задачи; переводит сделки по этапам; отмечает их выигранными или проигранными; комментирует, ставит теги, объединяет дубли и читает дашборд продаж.' },
@@ -591,9 +701,10 @@ const ru: McpCopy = {
       {
         name: 'ChatGPT',
         steps: [
-          'Откройте Settings и перейдите на страницу, где добавляются MCP-серверы (Plugins, в некоторых аккаунтах Apps & Connectors).',
-          'Добавьте свой MCP-сервер и вставьте адрес.',
+          'В ChatGPT в браузере откройте Plugins, нажмите + и выберите Add custom MCP server.',
+          'Задайте имя, вставьте адрес в поле Connection, выберите OAuth, отметьте I understand and want to continue и нажмите Create as a plugin.',
           'Войдите через Fineguide и подтвердите подключение.',
+          'Свои MCP-серверы доступны в ChatGPT Business, Enterprise и Edu; режим разработчика больше не нужен.',
         ],
       },
       {
@@ -641,13 +752,13 @@ const ru: McpCopy = {
       { title: 'Ваш собственный аккаунт', body: 'Вход через аккаунт Fineguide по OAuth 2.1 с PKCE. ИИ-приложение никогда не видит ваш пароль.' },
       { title: 'Ваши права и ваш тариф', body: 'Каждое действие выполняется с вашей ролью и правами на модули, модулями вашего тарифа и вашими кредитами. Приложение видит только те инструменты, которые вам доступны.' },
       { title: 'Одна организация, при желании только чтение', body: 'Вы выбираете организацию при подключении и можете запретить изменения, чтобы приложение только читало.' },
-      { title: 'Отключение в любой момент', body: 'В приложении Settings → AI connectors показывает все подключённые приложения; после отключения доступ прекращается в течение минуты.' },
+      { title: 'Отключение в любой момент', body: 'Удалите Fineguide в настройках коннекторов самого ИИ-приложения или отзовите доступ в Fineguide: приложение, вошедшее через ваш аккаунт, теряет доступ при отзыве, а API-ключ перестаёт работать после удаления, на что может уйти до часа.' },
     ],
   },
   tools: {
     eyebrow: 'Инструменты',
     heading: 'Инструменты, которые ваш ИИ видит первыми.',
-    body: 'Сорок инструментов: самые частые действия и ещё два, которые открывают всё остальное. Поиск находит любое из 312 действий по описанию, а Run action его выполняет, поэтому список инструментов в приложении остаётся коротким.',
+    body: 'Сорок инструментов: самые частые действия и ещё два, которые открывают всё остальное. Поиск находит любое из 335 действий по описанию, а Run action его выполняет, поэтому список инструментов в приложении остаётся коротким.',
     kinds: { read: 'читает', change: 'изменяет', meta: 'любое действие' },
     groups: {
       start: 'С чего начать',
@@ -712,6 +823,7 @@ const ru: McpCopy = {
       inbox: 'Почта: переписки, ящики и представления',
       billing: 'Тариф, расход и счета',
       team: 'Команда и отделы',
+      phonesystems: 'Телефония: подключения и SIP-адрес',
       profile: 'Ваш профиль',
     },
     total: 'Всего',
@@ -720,11 +832,11 @@ const ru: McpCopy = {
   faq: [
     {
       q: 'Что мой ИИ может делать в Fineguide через MCP?',
-      a: 'Работать во всём пространстве: находить, создавать и обновлять контакты, компании, сделки и задачи, вести сделки по воронке, комментировать, управлять ИИ-ассистентами и их знаниями, искать диалоги и читать их аналитику, создавать и тестировать сценарии, читать переписки из почты и звонки из Voice QA. Всего 312 действий.',
+      a: 'Работать во всём пространстве: находить, создавать и обновлять контакты, компании, сделки и задачи, вести сделки по воронке, комментировать, управлять ИИ-ассистентами и их знаниями, искать диалоги и читать их аналитику, создавать и тестировать сценарии, читать переписки из почты и звонки из Voice QA. Всего 335 действий.',
     },
     {
       q: 'Может ли ИИ видеть или менять больше, чем я?',
-      a: 'Нет. Каждое действие выполняется от вашего имени, в выбранной организации, с вашей ролью, правами на модули и вашим тарифом — точно как в приложении. Подключение можно сделать только для чтения и отключить в любой момент в Settings → AI connectors.',
+      a: 'Нет. Каждое действие выполняется от вашего имени, в выбранной организации, с вашей ролью, правами на модули и вашим тарифом — точно как в приложении. Подключение можно сделать только для чтения и отключить в любой момент в настройках коннекторов самого ИИ-приложения или отозвав API-ключ в Fineguide.',
     },
     {
       q: 'С какими ИИ-приложениями это работает?',
@@ -735,14 +847,14 @@ const ru: McpCopy = {
       a: 'MCP-сервер входит во все тарифы Fineguide, включая Free. Действие тратит кредиты только там, где их тратит то же действие в приложении; чтение и изменение записей CRM кредитов не тратит.',
     },
     {
-      q: 'Почему приложение показывает около 40 инструментов, если действий 312?',
+      q: 'Почему приложение показывает около 40 инструментов, если действий 335?',
       a: 'Многие ИИ-приложения лучше работают с коротким списком, поэтому сервер показывает самые частые действия плюс Search actions и Run action, которые открывают все остальные. Добавьте ?tools=all к адресу, чтобы показать каждое действие отдельным инструментом.',
     },
   ],
   contact: {
     heading: 'Вопросы о подключении?',
     body: 'Пишите на ops@fineguide.ai или звоните +1 408 313 8452.',
-    company: 'Fineguide — продукт Eightcell Labs, Inc.',
+    company: 'Fineguide — продукт EightCell Labs, Inc.',
   },
   howto: {
     name: 'Подключение ИИ-приложения к Fineguide по MCP',
@@ -752,6 +864,51 @@ const ru: McpCopy = {
       'Войдите через аккаунт Fineguide, выберите организацию и решите, может ли приложение вносить изменения.',
       'Попросите ИИ поработать в Fineguide: найти сделку, добавить задачу или проверить, как работают ассистенты.',
     ],
+  },
+  landing: {
+    how: {
+      eyebrow: 'Как это работает',
+      heading: 'Подключение за минуту, польза с первого вопроса.',
+      body: 'В Fineguide ничего не нужно устанавливать. Вы добавляете один адрес в ИИ-приложение, которым уже пользуетесь.',
+      steps: [
+        { title: 'Скопируйте адрес', body: `Скопируйте адрес сервера, ${MCP_ENDPOINT}, с этой страницы.` },
+        { title: 'Добавьте его в ИИ-приложение', body: 'Добавьте его как свой коннектор или MCP-сервер в ChatGPT, Claude, Claude Code, Cursor, VS Code или другом MCP-клиенте. Шаги для каждого ниже.' },
+        { title: 'Войдите через Fineguide', body: 'Войдите в аккаунт Fineguide, выберите организацию и решите, может ли приложение вносить изменения или только читать.' },
+        { title: 'Спрашивайте своими словами', body: 'Попросите найти сделку, добавить задачу или проверить, как работают ассистенты. Ответ строится на актуальных данных, от вашего имени.' },
+      ],
+    },
+    price: {
+      eyebrow: 'Сколько стоит',
+      heading: 'Во всех тарифах, включая Free.',
+      body: 'Каждый подключается со своим аккаунтом, поэтому тариф покрывает столько людей, сколько в нём мест. Чтение и изменение записей CRM не тратит кредиты; действие тратит кредиты только там, где их тратит то же действие в приложении.',
+      rows: [
+        { plan: 1, covers: 'Вы и 3 коллеги можете подключить каждый своё ИИ-приложение. 3 000 кредитов тарифа идут только на действия, которые тратят кредиты и в приложении.' },
+        { plan: 2, covers: 'Вы и 5 коллег можете подключить каждый своё ИИ-приложение. 8 000 кредитов тарифа идут только на действия, которые тратят кредиты и в приложении.' },
+        { plan: 3, covers: 'Вы и 10 коллег можете подключить каждый своё ИИ-приложение. 25 000 кредитов тарифа идут только на действия, которые тратят кредиты и в приложении.' },
+      ],
+      note: 'Тариф Free включает MCP-сервер для вас и одного коллеги, без карты. Подписка на само ИИ-приложение оплачивается отдельно.',
+      link: 'Все тарифы',
+    },
+    proof: {
+      eyebrow: 'Что доступно',
+      heading: 'На тех же действиях, что и приложение.',
+      facts: [
+        { value: String(MCP_TOTAL_ACTIONS), label: 'действий, которые может выполнить ИИ-приложение, те же, что выполняет приложение Fineguide' },
+        { value: '40', label: 'инструментов в списке по умолчанию, чтобы работали и приложения с ограничением списка' },
+        { value: String(MCP_AREA_COUNTS.length), label: 'разделов: CRM, ассистенты, сценарии, Voice QA, кампании, почта и другие' },
+        { value: '0', label: 'кредитов на чтение и изменение записей CRM' },
+      ],
+    },
+    fits: {
+      eyebrow: 'Часть одной платформы',
+      heading: 'Одно подключение открывает все части Fineguide, которыми вы пользуетесь.',
+      body: 'ИИ-приложение работает с теми же записями, что команда видит в приложении, и с вашими правами.',
+      items: [
+        { name: 'CRM', desc: 'Находит, создаёт и обновляет контакты, компании, сделки и задачи, ведёт сделки по этапам и комментирует их.', href: '/crm' },
+        { name: 'Автоматизации', desc: 'Показывает, создаёт, тестирует, публикует и приостанавливает сценарии, показывает каждый запуск и причину сбоя.', href: '/automations' },
+        { name: 'ИИ-ассистенты', desc: 'Меняет настройки ассистентов, добавляет сайты в их знания и учит их вопросам и ответам.', href: '/ai-assistants' },
+      ],
+    },
   },
   finalCta: {
     heading: 'Ваше рабочее пространство — в каждом разговоре с ИИ.',

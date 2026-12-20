@@ -1,0 +1,96 @@
+{
+ "set": "mcp-tools",
+ "slug": "tags",
+ "lang": "en",
+ "category": "CRM",
+ "title": "Tags MCP tools: label contacts, deals, tasks and chats",
+ "description": "The 20 MCP actions for Fineguide tags: CRM tags on contacts, companies, deals and tasks, bulk tagging, and the separate tags on chats and email threads.",
+ "h1": "Tags on CRM records and conversations, managed from an AI app",
+ "target_phrase": "crm tags mcp",
+ "answer": "Twenty actions manage tags. Fifteen are for CRM tags, the coloured labels on contacts, companies, deals and tasks: list, read, create, rename or recolour, delete, see a record's tags, put a tag on or take it off one record, and tag or untag many contacts at once. Five are for conversation tags, a separate set that chats and email threads carry.",
+ "takeaways": [
+  "CRM tags and conversation tags are two different lists; the server keeps them apart.",
+  "A tag must exist before it is put on a record, and a name the organization already has is refused.",
+  "crm_tag_contacts adds and removes tags on many contacts in one call.",
+  "Deleting a tag takes it off every record that has it."
+ ],
+ "examples": [
+  {
+   "ask": "Tag everyone who came from the Berlin webinar as webinar-berlin",
+   "does": "The app creates the tag if it is new, finds the contacts, and calls crm_tag_contacts once with all their ids and the tag to add."
+  },
+  {
+   "ask": "Which tags do we use?",
+   "does": "crm_list_tags returns each CRM tag's name and colour; crm_list_conversation_tags lists the ones on chats and email threads."
+  },
+  {
+   "ask": "Take the trial tag off Acme's deal, it is a customer now",
+   "does": "crm_untag_deal removes the tag from that deal; the tag itself stays for other records."
+  },
+  {
+   "ask": "Rename the tag hot-lead to priority and make it red",
+   "does": "crm_update_tag changes its name and colour on every record that has it."
+  },
+  {
+   "ask": "Add an urgent tag we can use on support chats",
+   "does": "crm_create_conversation_tag creates it in the conversation tag list, the one the inbox and chats use."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Two kinds of tags",
+   "md": "Fineguide keeps two separate sets of labels, and the server names them separately so an AI app cannot mix them up. CRM tags (`crm_list_tags`) go on contacts, companies, deals and tasks; they are what lists filter by and what campaigns and segments can pick contacts by. Conversation tags (`crm_list_conversation_tags`) go on chats and email threads; they are what the inbox filters and routes by. Each tag has a name and a colour.\n\nThe difference matters in requests. \"Tag this customer VIP\" is a CRM tag on a contact. \"Tag this chat as a complaint\" is a conversation tag on a conversation. An app that reads both lists before acting picks the right one."
+  },
+  {
+   "h2": "Managing the CRM tag list",
+   "md": "`crm_list_tags` returns every CRM tag with its id, name and colour, and `crm_get_tag` one tag. `crm_create_tag` adds a tag of 1 to 50 characters with an optional colour; a name the organization already has is refused, and the server points the app back to the list to find the existing tag. `crm_update_tag` renames or recolours a tag, which changes it on every record that carries it. `crm_delete_tag` deletes a tag and takes it off every record, which is why it is marked as destructive."
+  },
+  {
+   "h2": "Tagging records",
+   "md": "Each kind of record has the same three actions: list its tags, put a tag on, take a tag off. For contacts that is `crm_list_contact_tags`, `crm_tag_contact` and `crm_untag_contact`; deals and tasks have their own trio. Putting a tag on needs the tag to exist already, and taking one off leaves the tag itself in place for other records.\n\nFor many contacts at once there is `crm_tag_contacts`: one call with a list of contact ids, tags to add and tags to remove. It is the action behind requests like \"tag everyone who attended the webinar\", where the app first finds the contacts (by a search, an import or a list you paste) and then tags them in one go."
+  },
+  {
+   "h2": "Conversation tags",
+   "md": "The conversation tag list has the same five actions: list, get, create, rename or recolour, and delete. Deleting one takes it off every chat and thread that has it. Putting a conversation tag on a particular chat or thread is done in the inbox; the actions here manage the list itself, which the inbox's rules and filters use."
+  },
+  {
+   "h2": "A tagging plan an AI app can keep",
+   "md": "Tags drift: \"vip\", \"VIP\", \"v.i.p.\" on three different records. A practical routine is to ask the app now and then to list all CRM tags, spot near-duplicates and propose a clean-up, then rename the keepers and move records from the duplicates with the record-level actions before deleting the leftovers. Because tags are shared by the whole organization, this needs the CRM module's write and delete permissions, as in the app."
+  },
+  {
+   "h2": "Tags in campaigns and lists",
+   "md": "CRM tags are also what other parts of Fineguide pick contacts by. A call campaign can add the contacts that carry a tag, and lists filter by any of several tags or by none of them. That gives tagging through an AI app a practical payoff: \"tag everyone in the CRM who bought in the last year and has no open deal as winback\" followed by picking that tag when you add contacts to a campaign in the app turns one sentence into a call list. The campaign actions can then show how many contacts each tag would add before you do it."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI tag hundreds of contacts at once?",
+   "a": "crm_tag_contacts adds and removes tags on a list of contacts in one call. The app finds the contacts first, then tags them together."
+  },
+  {
+   "q": "Are chat tags the same as CRM tags?",
+   "a": "No. Conversation tags on chats and email threads are a separate list with their own actions."
+  },
+  {
+   "q": "What happens if I delete a tag?",
+   "a": "It is taken off every record (or every conversation, for a conversation tag) that has it."
+  },
+  {
+   "q": "Can two tags have the same name?",
+   "a": "No. Creating a CRM tag with a name the organization already has is refused."
+  }
+ ],
+ "related": [
+  "/mcp/tools/contacts/",
+  "/mcp/tools/deals/",
+  "/mcp/tools/segments/",
+  "/mcp/tools/email-inbox/",
+  "/crm/",
+  "/integrations/claude/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_*tag* entries, crm_*conversation_tag*",
+  ".claude/rules/crm-module.md (tags)"
+ ],
+ "updated": "2026-12-10"
+}

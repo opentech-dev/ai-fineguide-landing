@@ -9,6 +9,10 @@
  * confirm on a vendor page is `null` and the table says so. It is never guessed. When a vendor page changes,
  * fix the text here and update CHECKED (and `checked` on the competitor).
  *
+ * Each competitor carries its own `checked`, and a page prints the newest one of its competitors (`checkedOf`).
+ * HubSpot, Kommo and amoCRM were re-read on 2026-12-17 (their `checked`); Pipedrive, Bitrix24, Odoo and Zoho
+ * are still on CHECKED.
+ *
  * Fineguide's own column is built from public/llms.txt and the product pages; the one line about Fineguide's
  * own plans under the table comes from src/data/pricing.ts (`fineguidePlansFrom`). It never says where
  * Fineguide is hosted or which providers it runs on.
@@ -28,6 +32,8 @@ import * as p_respond_io_trengo from './compare-pages/respond-io-trengo';
 import * as p_chatbase from './compare-pages/chatbase';
 import * as p_five9 from './compare-pages/five9';
 import * as p_synthflow from './compare-pages/synthflow';
+// Vendors that only a software guide (src/data/best) names, with no /compare/ page of their own.
+import { competitors as GUIDE_ONLY } from './best/vendors';
 
 /** The pages added on 2026-11-25 (and on 2026-11-27: respond.io + Trengo, Chatbase, Five9, Synthflow) (one file each: competitors, hub entry, en/ro/ru copy), facts checked that day. */
 const MORE = [p_aircall_talkdesk, p_callminer_observe_ai, p_freshdesk, p_intercom, p_jivochat, p_salesforce, p_tidio, p_vapi_retell, p_zapier_make, p_zendesk, p_respond_io_trengo, p_chatbase, p_five9, p_synthflow] as unknown as Array<{ competitors: Competitor[]; page: ComparePageMeta; copy: Record<CompareLang, unknown> }>;
@@ -89,7 +95,7 @@ const kommo: Competitor = {
   id: 'kommo',
   name: 'Kommo',
   url: 'https://www.kommo.com/',
-  checked: CHECKED,
+  checked: '2026-12-17',
   facts: {
     ai: {
       en: 'AI reply suggestions, summaries and writing help on every plan. AI agents: up to 3 on Advanced, up to 50 on Pro. Agents reply to incoming messages only and cannot start a conversation.',
@@ -98,9 +104,9 @@ const kommo: Competitor = {
       src: ['plans', 'ai-agent'],
     },
     channels: {
-      en: 'WhatsApp, Instagram, TikTok, Facebook Messenger and Telegram, live chat and two-way email sync. Base: 1 WhatsApp number and 1 Instagram account; Advanced: 3 of each; Pro: unlimited channels.',
-      ro: 'WhatsApp, Instagram, TikTok, Facebook Messenger și Telegram, chat live și email sincronizat în ambele sensuri. Base: 1 număr WhatsApp și 1 cont Instagram; Advanced: câte 3; Pro: canale nelimitate.',
-      ru: 'WhatsApp, Instagram, TikTok, Facebook Messenger и Telegram, онлайн-чат и двусторонняя синхронизация почты. Base: 1 номер WhatsApp и 1 аккаунт Instagram; Advanced: по 3; Pro: без ограничения каналов.',
+      en: 'WhatsApp, Instagram, TikTok, Facebook Messenger and Telegram, live chat and two-way email sync. Base: 1 WhatsApp number and 1 Instagram account; Advanced: 3 of each (on both, plus one per added user); Pro: unlimited WhatsApp numbers and Instagram accounts. TikTok: one account on every plan.',
+      ro: 'WhatsApp, Instagram, TikTok, Facebook Messenger și Telegram, chat live și email sincronizat în ambele sensuri. Base: 1 număr WhatsApp și 1 cont Instagram; Advanced: câte 3 (pe ambele, plus câte unul pentru fiecare utilizator adăugat); Pro: numere WhatsApp și conturi Instagram nelimitate. TikTok: un singur cont pe toate planurile.',
+      ru: 'WhatsApp, Instagram, TikTok, Facebook Messenger и Telegram, онлайн-чат и двусторонняя синхронизация почты. Base: 1 номер WhatsApp и 1 аккаунт Instagram; Advanced: по 3 (на обоих тарифах плюс по одному на каждого добавленного пользователя); Pro: без ограничения номеров WhatsApp и аккаунтов Instagram. TikTok: один аккаунт на всех тарифах.',
       src: ['plans'],
     },
     phone: {
@@ -117,9 +123,9 @@ const kommo: Competitor = {
       src: ['languages'],
     },
     data: {
-      en: 'Kommo’s privacy policy (revised 3 July 2026) says it may store personal information anywhere in the world, including the United States.',
-      ro: 'Politica de confidențialitate Kommo (revizuită pe 3 iulie 2026) spune că poate stoca datele personale oriunde în lume, inclusiv în Statele Unite.',
-      ru: 'Политика конфиденциальности Kommo (редакция от 3 июля 2026) допускает хранение персональных данных в любой стране мира, включая США.',
+      en: 'Kommo’s privacy policy (revised 8 December 2026) says it may store personal information anywhere in the world, including the United States.',
+      ro: 'Politica de confidențialitate Kommo (revizuită pe 8 decembrie 2026) spune că poate stoca datele personale oriunde în lume, inclusiv în Statele Unite.',
+      ru: 'Политика конфиденциальности Kommo (редакция от 8 декабря 2026) допускает хранение персональных данных в любой стране мира, включая США.',
       src: ['privacy'],
     },
   },
@@ -145,12 +151,12 @@ const amocrm: Competitor = {
   id: 'amocrm',
   name: 'amoCRM',
   url: 'https://www.amocrm.ru/',
-  checked: CHECKED,
+  checked: '2026-12-17',
   facts: {
     ai: {
-      en: 'amoAI text processing, reply suggestions and conversation summaries. The AI agent is on Профессиональный, Enterprise and Enterprise Lite; you connect your own OpenAI or YandexGPT API key, and the provider cannot be changed afterwards.',
-      ro: 'amoAI: procesare de text, sugestii de răspuns și rezumate ale conversațiilor. Agentul AI este pe Профессиональный, Enterprise și Enterprise Lite; conectezi propria cheie API OpenAI sau YandexGPT, iar furnizorul nu mai poate fi schimbat după aceea.',
-      ru: 'amoAI: обработка текста, предложение ответов и резюме бесед. ИИ-агент доступен на «Профессиональном», Enterprise и Enterprise Lite; подключается ваш собственный API-ключ OpenAI или YandexGPT, сменить провайдера после подключения нельзя.',
+      en: 'amoAI text processing, reply suggestions and conversation summaries. The AI agent, on Профессиональный, Enterprise and Enterprise Lite, answers incoming messages on the channels and pipeline stages you pick, from URLs, DOC, DOCX and PDF files, text and a product catalogue; it can create tasks, move deals and fill fields, and replies in Russian, English or the language of the message.',
+      ro: 'amoAI: procesare de text, sugestii de răspuns și rezumate ale conversațiilor. Agentul AI, pe Профессиональный, Enterprise și Enterprise Lite, răspunde la mesajele primite pe canalele și etapele din pâlnie pe care le alegeți, din URL-uri, fișiere DOC, DOCX și PDF, texte și un catalog de produse; poate crea sarcini, muta tranzacții și completa câmpuri și răspunde în rusă, engleză sau în limba mesajului.',
+      ru: 'amoAI: обработка текста, предложение ответов и резюме бесед. ИИ-агент на «Профессиональном», Enterprise и Enterprise Lite отвечает на входящие сообщения в выбранных вами каналах и на выбранных этапах воронки, по URL-страницам, файлам DOC, DOCX и PDF, текстам и каталогу товаров; он может создавать задачи, переводить сделки по этапам и заполнять поля и отвечает на русском, английском или на языке сообщения.',
       src: ['plans', 'ai-agent'],
     },
     channels: {
@@ -195,7 +201,7 @@ const hubspot: Competitor = {
   id: 'hubspot',
   name: 'HubSpot',
   url: 'https://www.hubspot.com/',
-  checked: CHECKED,
+  checked: '2026-12-17',
   facts: {
     ai: {
       en: 'AI agents: the Customer Agent answers across chat, email, forms and calling; Prospecting and Data agents and Agent Builder are also listed.',
@@ -216,15 +222,15 @@ const hubspot: Competitor = {
       src: ['plans'],
     },
     callScoring: {
-      en: 'Conversation intelligence (call transcription and coaching) on Professional and Enterprise.',
-      ro: 'Conversation intelligence (transcrierea apelurilor și coaching) pe Professional și Enterprise.',
-      ru: 'Conversation intelligence (расшифровка звонков и коучинг) на Professional и Enterprise.',
+      en: 'Call transcription and coaching on Professional and Enterprise; conversation intelligence, with tracked terms, on Enterprise.',
+      ro: 'Transcrierea apelurilor și coaching pe Professional și Enterprise; conversation intelligence, cu termeni urmăriți, pe Enterprise.',
+      ru: 'Расшифровка звонков и коучинг — на Professional и Enterprise; conversation intelligence с отслеживаемыми терминами — на Enterprise.',
       src: ['plans'],
     },
     languages: {
-      en: '17 interface languages; Romanian and Russian are not among them (they appear only as content-creation languages).',
-      ro: '17 limbi de interfață; româna și rusa nu sunt printre ele (apar doar ca limbi pentru crearea de conținut).',
-      ru: '17 языков интерфейса; румынского и русского среди них нет (они есть только как языки создания контента).',
+      en: '17 interface languages; Romanian and Russian are not among them (they appear only as languages for content creation and for call and meeting transcription).',
+      ro: '17 limbi de interfață; româna și rusa nu sunt printre ele (apar doar ca limbi pentru crearea de conținut și pentru transcrierea apelurilor și a întâlnirilor).',
+      ru: '17 языков интерфейса; румынского и русского среди них нет (они есть только как языки создания контента и расшифровки звонков и встреч).',
       src: ['languages'],
     },
     data: {
@@ -246,6 +252,7 @@ const hubspot: Competitor = {
   reviewComplaints: [],
   sources: [
     { id: 'plans', title: 'HubSpot: Sales Hub plans and features', url: 'https://www.hubspot.com/pricing/sales' },
+    { id: 'crm', title: 'HubSpot: CRM (more than 2,000 apps in the HubSpot Marketplace)', url: 'https://www.hubspot.com/products/crm' },
     { id: 'whatsapp', title: 'HubSpot Knowledge Base: Connect WhatsApp to the inbox', url: 'https://knowledge.hubspot.com/inbox/connect-whatsapp-to-the-conversations-inbox' },
     { id: 'languages', title: 'HubSpot Knowledge Base: HubSpot language offerings', url: 'https://knowledge.hubspot.com/help-and-resources/hubspot-language-offerings' },
     { id: 'hosting', title: 'HubSpot Knowledge Base: Cloud infrastructure and data hosting', url: 'https://knowledge.hubspot.com/account-security/hubspot-cloud-infrastructure-and-data-hosting-frequently-asked-questions' },
@@ -321,7 +328,7 @@ const bitrix24: Competitor = {
     },
     phone: {
       en: 'Built-in telephony: rent a virtual number from the built-in provider, connect your office or cloud PBX with the SIP connector, or use a Market app.',
-      ro: 'Telefonie integrată: închiriezi un număr virtual de la furnizorul integrat, conectezi centrala ta (de birou sau în cloud) prin conectorul SIP sau folosești o aplicație din Market.',
+      ro: 'Telefonie integrată: închiriați un număr virtual de la furnizorul integrat, conectați propria centrală (de birou sau în cloud) prin conectorul SIP sau folosiți o aplicație din Market.',
       ru: 'Встроенная телефония: аренда виртуального номера у встроенного провайдера, подключение офисной или облачной АТС через SIP-коннектор или приложение из Market.',
       src: ['telephony'],
     },
@@ -334,7 +341,7 @@ const bitrix24: Competitor = {
     languages: null,
     data: {
       en: 'Cloud, or the on-premise edition on your own server, with access to the source code.',
-      ro: 'În cloud sau ediția on-premise pe serverul tău, cu acces la codul sursă.',
+      ro: 'În cloud sau ediția on-premise pe propriul server, cu acces la codul sursă.',
       ru: 'Облако или коробочная версия на вашем сервере с доступом к исходному коду.',
       src: ['plans'],
     },
@@ -460,6 +467,7 @@ zoho.dataLocation = zoho.facts.data;
 export const COMPETITORS: Record<CompetitorId, Competitor> = {
   kommo, amocrm, hubspot, pipedrive, bitrix24, odoo, zoho,
   ...Object.fromEntries(MORE.flatMap((m) => m.competitors).map((c) => [c.id, c])),
+  ...Object.fromEntries((GUIDE_ONLY as unknown as Competitor[]).map((c) => [c.id, c])),
 };
 
 // ---------------------------------------------------------------------------------------------------------
@@ -560,7 +568,7 @@ export const FINEGUIDE_SOURCES: Source[] = [
   { id: 'fg-messages', title: 'Fineguide: Messages & Inbox', url: '/messages/' },
   { id: 'fg-voice-ai', title: 'Fineguide: AI Telephony', url: '/voice-ai/' },
   { id: 'fg-campaigns', title: 'Fineguide: Campaigns', url: '/campaigns/' },
-  { id: 'fg-voice-qa', title: 'Fineguide: Voice QA', url: '/voice-qa/' },
+  { id: 'fg-voice-qa', title: 'Fineguide: Voice QA', url: '/call-scoring/' },
   { id: 'fg-crm', title: 'Fineguide: CRM', url: '/crm/' },
   { id: 'fg-enterprise', title: 'Fineguide: Enterprise', url: '/enterprise/' },
   { id: 'fg-privacy', title: 'Fineguide: Privacy Policy', url: '/privacy-policy/' },
@@ -591,19 +599,19 @@ export function fineguidePlansFrom(lang: CompareLang): string {
 export const FINEGUIDE_FACTS: Record<RowKey, Fact> = {
   ai: {
     en: 'AI assistants on every plan. They answer from the knowledge you give them (URLs, documents, PDFs), follow your persona and handoff rules, call your own systems through custom actions and hand the conversation to a person. On paid plans they also write the fields you define into CRM leads.',
-    ro: 'Asistenți AI pe toate planurile. Răspund din cunoștințele pe care le dai (URL-uri, documente, PDF-uri), respectă persona și regulile de predare, apelează sistemele tale prin acțiuni personalizate și predau conversația unui om. Pe planurile plătite scriu și câmpurile alese de tine în lead-urile din CRM.',
+    ro: 'Asistenți AI pe toate planurile. Răspund din cunoștințele pe care le dați (URL-uri, documente, PDF-uri), respectă persona și regulile de predare, apelează sistemele dumneavoastră prin acțiuni personalizate și predau conversația unui om. Pe planurile plătite scriu și câmpurile alese de dvs. în lead-urile din CRM.',
     ru: 'ИИ-ассистенты на всех тарифах. Отвечают по вашим материалам (ссылки, документы, PDF), следуют заданной роли и правилам передачи, вызывают ваши системы через собственные действия и передают разговор человеку. На платных тарифах они также записывают нужные поля в лиды CRM.',
     src: ['fg-assistants', 'fg-pricing'],
   },
   channels: {
-    en: 'Website chat widget, WhatsApp, Telegram (a bot or a user account), Instagram, Messenger, Slack and Discord, and inside amoCRM, Kommo and JivoChat. One team inbox for chat and your own email (IMAP and SMTP).',
-    ro: 'Widgetul de chat de pe site, WhatsApp, Telegram (bot sau cont de utilizator), Instagram, Messenger, Slack și Discord, plus direct în amoCRM, Kommo și JivoChat. Un singur inbox de echipă pentru chat și emailul tău (IMAP și SMTP).',
-    ru: 'Чат-виджет на сайте, WhatsApp, Telegram (бот или пользовательский аккаунт), Instagram, Messenger, Slack и Discord, а также внутри amoCRM, Kommo и JivoChat. Общий inbox команды для чатов и вашей собственной почты (IMAP и SMTP).',
+    en: 'Website chat widget, WhatsApp, Telegram (a bot or a user account), Instagram, Messenger and Slack, and inside amoCRM, Kommo and JivoChat. One team inbox for chat and your own email (IMAP and SMTP).',
+    ro: 'Widgetul de chat de pe site, WhatsApp, Telegram (bot sau cont de utilizator), Instagram, Messenger și Slack, plus direct în amoCRM, Kommo și JivoChat. Un singur inbox de echipă pentru chat și emailul dumneavoastră (IMAP și SMTP).',
+    ru: 'Чат-виджет на сайте, WhatsApp, Telegram (бот или пользовательский аккаунт), Instagram, Messenger и Slack, а также внутри amoCRM, Kommo и JivoChat. Общий inbox команды для чатов и вашей собственной почты (IMAP и SMTP).',
     src: ['fg-assistants', 'fg-messages'],
   },
   phone: {
     en: 'AI assistants on live inbound and outbound calls over your own phone system (SIP), in 14 languages including Romanian and Russian; outbound call campaigns (outreach, survey, promotion).',
-    ro: 'Asistenți AI pe apeluri în direct, primite și efectuate, prin propria ta centrală telefonică (SIP), în 14 limbi, inclusiv română și rusă; campanii de apeluri (prospectare, sondaj, promoție).',
+    ro: 'Asistenți AI pe apeluri în direct, primite și efectuate, prin propria dumneavoastră centrală telefonică (SIP), în 14 limbi, inclusiv română și rusă; campanii de apeluri (prospectare, sondaj, promoție).',
     ru: 'ИИ-ассистенты на живых входящих и исходящих звонках через вашу телефонию (SIP), на 14 языках, включая русский и румынский; исходящие обзвоны (привлечение, опрос, промо).',
     src: ['fg-voice-ai', 'fg-campaigns'],
   },
@@ -614,14 +622,14 @@ export const FINEGUIDE_FACTS: Record<RowKey, Fact> = {
     src: ['fg-voice-qa'],
   },
   languages: {
-    en: 'Workspace in English. Chat widget interface in 24 languages, including Romanian and Russian; AI phone calls in 14. Website in English, Romanian and Russian; support in English and Romanian.',
-    ro: 'Workspace-ul este în engleză. Interfața widgetului de chat, în 24 de limbi, inclusiv română și rusă; apelurile AI, în 14. Site în română, engleză și rusă; suport în română și engleză.',
-    ru: 'Рабочее пространство — на английском. Интерфейс чат-виджета — на 24 языках, включая русский и румынский; ИИ-звонки — на 14. Сайт — на английском, румынском и русском; поддержка — на английском и румынском.',
+    en: 'Workspace in 19 languages. Chat widget interface in 24 languages, including Romanian and Russian; AI phone calls in 14. Website in English, Romanian and Russian; support in English and Romanian.',
+    ro: 'Workspace-ul, în 19 limbi. Interfața widgetului de chat, în 24 de limbi, inclusiv română și rusă; apelurile AI, în 14. Site în română, engleză și rusă; suport în română și engleză.',
+    ru: 'Рабочее пространство — на 19 языках. Интерфейс чат-виджета — на 24 языках, включая русский и румынский; ИИ-звонки — на 14. Сайт — на английском, румынском и русском; поддержка — на английском и румынском.',
     src: ['fg-llms'],
   },
   data: {
     en: 'Personal data handled under the GDPR where it applies, as the privacy policy describes. On-premise deployment on your own infrastructure under an Enterprise contract.',
-    ro: 'Datele personale sunt prelucrate conform GDPR, acolo unde se aplică, așa cum descrie politica de confidențialitate. Instalare on-premise pe infrastructura ta, prin contract Enterprise.',
+    ro: 'Datele personale sunt prelucrate conform GDPR, acolo unde se aplică, așa cum descrie politica de confidențialitate. Instalare on-premise pe infrastructura dumneavoastră, prin contract Enterprise.',
     ru: 'Персональные данные обрабатываются по GDPR, где он применяется, как описано в политике конфиденциальности. Развёртывание on-premise на вашей инфраструктуре — по договору Enterprise.',
     src: ['fg-privacy', 'fg-enterprise'],
   },

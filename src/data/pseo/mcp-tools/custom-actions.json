@@ -1,0 +1,96 @@
+{
+ "set": "mcp-tools",
+ "slug": "custom-actions",
+ "lang": "en",
+ "category": "AI assistants",
+ "title": "Custom actions MCP tools: let assistants call your systems",
+ "description": "The 5 MCP actions for Fineguide custom actions: calls to your own systems an assistant makes in a chat, such as an order lookup or a booking.",
+ "h1": "Custom actions: an assistant calling your own systems, set up from an AI app",
+ "target_phrase": "chatbot api actions mcp",
+ "answer": "Five actions manage custom actions, the calls to another system a Fineguide assistant makes in a conversation, such as looking up an order or checking a booking. An AI app can list an assistant's custom actions, read one whole (address, method, headers, body and parameters, with secrets shown only by name), create one, change or switch one off, and remove one.",
+ "takeaways": [
+  "The assistant calls a custom action when its description says it should, filling the parameters from the conversation.",
+  "Parameters go in the query, the path, the body or the headers, each typed and optionally required.",
+  "Authentication keys are never sent through the AI app: they are saved on the Secrets page and added on the action's page.",
+  "A saved secret appears as {{secrets.<name>}}, never as its value."
+ ],
+ "examples": [
+  {
+   "ask": "Let the assistant look up an order status from our shop's API",
+   "does": "agents_create_custom_action creates a GET call with the order number as a path parameter and a description telling the assistant to use it when a visitor asks where their order is; the API key is then added on the action's page."
+  },
+  {
+   "ask": "What can our support assistant do besides answering?",
+   "does": "agents_list_custom_actions lists its custom actions with what each calls."
+  },
+  {
+   "ask": "Show me the booking action",
+   "does": "agents_get_custom_action returns it whole: address, method, headers, body and parameters, with any key shown as a secret's name."
+  },
+  {
+   "ask": "Switch off the stock check for now",
+   "does": "agents_update_custom_action sends the action back unchanged except enabled set to false."
+  },
+  {
+   "ask": "Remove the old CRM sync action",
+   "does": "agents_delete_custom_action removes it from the assistant."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "What a custom action does",
+   "md": "A custom action turns a Fineguide assistant from something that answers into something that can check and do. It is a call to another system's address that the assistant makes during a conversation when it decides it should: find an order's status in your shop, see whether a time slot is free, look up a policy number. The assistant fills in the call's parameters from what the visitor said and uses the system's answer in its reply.\n\nEach action has a name, a description of when the assistant should call it, an HTTP method, an address with placeholders for parameters, a content type, headers, typed parameters and, for methods that send one, a body with placeholders. The description is the trigger: \"Call this when the visitor asks where their order is\" is what makes the assistant reach for it."
+  },
+  {
+   "h2": "Reading custom actions",
+   "md": "`agents_list_custom_actions` lists an assistant's custom actions with what each calls, searchable by keyword. `agents_get_custom_action` returns one whole: address, method, headers, body and the parameters the assistant fills in. Any saved secret shows as `{{secrets.<name>}}`, never its value, so reading an action never exposes a key."
+  },
+  {
+   "h2": "Creating and changing them",
+   "md": "`agents_create_custom_action` gives an assistant a new action. The parameters each have a name, a type (text, number or yes/no), whether they are required, where they go (query, path, body or headers), a description, and optionally the allowed values. The address carries {param} where a path parameter goes, and the body carries {{param}} placeholders.\n\nOne rule is firm: a header that authenticates, such as Authorization or an API key, is not sent through the AI app. The key is saved by a person on the Secrets page, and the header is added on the action's page in Fineguide. That keeps credentials out of chat transcripts and out of any AI app's memory.\n\n`agents_update_custom_action` changes an action, which is sent whole: the app reads it, changes what you asked and sends it back, and the same call switches an action on or off. An action with an authenticating header is changed on its page, for the same reason as above. `agents_delete_custom_action` removes one."
+  },
+  {
+   "h2": "Good custom actions",
+   "md": "Keep each action to one job with a clear description, so the assistant knows exactly when to call it. Ask only for parameters a visitor can give (an order number, an email), and make the answer short, since the assistant reads it to compose a reply. Test with a real conversation before relying on it. In the app, actions can also be built from a pasted cURL command or an imported n8n workflow, with a test panel."
+  },
+  {
+   "h2": "Custom actions or workflows?",
+   "md": "Both reach other systems, but at different moments. A custom action runs inside the conversation, while the visitor waits, because the answer is needed for the reply: the order is in transit, the slot at 15:00 is free. A workflow runs after something happened (a chat ended, a lead was created) and its HTTP step sends data on without the visitor waiting for it. Use a custom action when the assistant must know something to answer, and a workflow when the system must be told something afterwards."
+  },
+  {
+   "h2": "Permissions for these actions",
+   "md": "Reading an assistant's custom actions needs read permission in the Assistants module and works on a read-only connection. Creating and changing them needs write permission, removing them delete permission, exactly as on the assistant's page in the app."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI app see my API keys?",
+   "a": "No. Keys are saved on the Secrets page; an action shows a key only by its secret's name, never its value."
+  },
+  {
+   "q": "When does the assistant call a custom action?",
+   "a": "When the conversation matches the action's description, filling its parameters from what the visitor said."
+  },
+  {
+   "q": "Can I switch an action off without deleting it?",
+   "a": "Yes: agents_update_custom_action with enabled false keeps it unused."
+  },
+  {
+   "q": "Can it build an action from a cURL command?",
+   "a": "In the app, yes; through MCP, the app writes the action's address, method, parameters and body itself."
+  }
+ ],
+ "related": [
+  "/mcp/tools/assistants/",
+  "/mcp/tools/workflows/",
+  "/mcp/tools/custom-actions/agents-create-custom-action/",
+  "/integrations/api-actions/",
+  "/integrations/rest-api/",
+  "/ai-assistants/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts agents_list_custom_actions, agents_get_custom_action, agents_create_custom_action, agents_update_custom_action, agents_delete_custom_action",
+  "features.md (custom actions from cURL / n8n, stored secrets)"
+ ],
+ "updated": "2026-12-10"
+}

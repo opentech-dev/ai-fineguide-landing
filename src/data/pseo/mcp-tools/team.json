@@ -1,0 +1,103 @@
+{
+ "set": "mcp-tools",
+ "slug": "team",
+ "lang": "en",
+ "category": "Team, account and phone",
+ "title": "Team and access MCP tools: people, roles, who is online",
+ "description": "The 8 read-only MCP actions about your Fineguide team: your own profile, members and their rights per module, invitations, departments, who is online.",
+ "h1": "Your team, its access and who is online, read by an AI app",
+ "target_phrase": "team permissions mcp",
+ "answer": "Eight read-only actions describe the people in a Fineguide organization. An AI app can read who you are, list everyone with their rights per module, read one person's role, list pending invitations, read which modules the organization uses, list departments with their people, assistants and mailboxes, list who a record can be given to, and see who is online and how busy they are.",
+ "takeaways": [
+  "All eight actions only read; people are invited and given roles in the app.",
+  "me_get_profile is how an app learns your own user id, which many other actions ask for.",
+  "Rights are shown per module as read, change and delete.",
+  "The team overview shows who is online, their load, and whether they are within working hours."
+ ],
+ "examples": [
+  {
+   "ask": "Who am I signed in as?",
+   "does": "me_get_profile returns your name, email and platform role."
+  },
+  {
+   "ask": "Who can delete deals?",
+   "does": "org_list_people returns everyone with what they may read, change and delete in each module, and the app lists those with delete rights in the CRM."
+  },
+  {
+   "ask": "Assign this task to Ana",
+   "does": "org_list_assignable_people finds Ana's user id, and the task actions use it as the assignee."
+  },
+  {
+   "ask": "Who is online in support right now, and how busy are they?",
+   "does": "org_get_team_overview returns who is online, how many conversations each handles and whether they are within working hours."
+  },
+  {
+   "ask": "Which invitations are still open?",
+   "does": "org_list_invitations lists the invitations not yet accepted, to whom and with what access."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Why an AI app needs to know the team",
+   "md": "Many actions take a person: a task's assignee, a deal's owner, a mention in a comment, a thread's assignee. An AI app cannot guess user ids, and the server tells it never to. These actions are where the ids come from, along with the context that makes requests like \"give it to whoever handles Spanish customers\" or \"who is free right now\" answerable.\n\nAll eight only read. Inviting people, changing roles and editing departments happen in the app."
+  },
+  {
+   "h2": "You and the people around you",
+   "md": "`me_get_profile` returns who the connection is signed in as: name, email and platform role. It is listed on every connection because so much depends on it: \"my tasks\", \"assign it to me\" and \"deals I own\" all need the person's own user id.\n\n`org_list_people` lists everybody in the organization with name, email, whether they are the owner, and what each may read, change and delete in every module. `org_get_person` returns one person's role and rights. `org_list_invitations` lists invitations sent and not yet accepted, with the access each would give. `org_get_module_access` returns which modules the organization lets its members use, and with what rights.\n\nReading rights through an AI app is a practical way to audit them: \"who can delete CRM records?\" or \"who has access to billing?\" become one call and a filtered answer, instead of opening each person's settings."
+  },
+  {
+   "h2": "Departments and assignment",
+   "md": "`org_list_departments` lists the departments: name, the people in each and who leads it, the assistants and mailboxes it handles, and how its conversations are shared out. `org_list_assignable_people` lists everybody a conversation or a record can be given to, with their role and whether they lead or own. The second list is what an app should use for assignees, since it holds exactly the people who can receive work."
+  },
+  {
+   "h2": "Who is working now",
+   "md": "`org_get_team_overview` shows who is online now, how many conversations each person is handling, and whether they are within their working hours. It answers the live questions of a support team: who can take this chat, who is overloaded, whether anyone is on outside hours."
+  },
+  {
+   "h2": "Permissions and what this group shows",
+   "md": "These actions show the team as the app does to the signed-in person, within their organization. They reveal names, emails and rights of colleagues, which is ordinary inside a team; the published usage numbers count calls to these actions and nothing about who was read."
+  },
+  {
+   "h2": "A worked example: routing work to the right person",
+   "md": "A support lead types: \"Give the Nordwind follow-up to whoever in the Spanish desk is free.\" The app reads the departments to find the Spanish desk and its people, reads the team overview to see who is online, within hours and handling the fewest conversations, and then sets that person as the task's assignee with the CRM task actions. If nobody in the desk is online, it says so and asks whether to assign it anyway. Each step reads live data, so the answer reflects the team at that minute."
+  },
+  {
+   "h2": "Auditing access with an AI app",
+   "md": "Access drifts as people change roles. A quarterly check through an AI app is quick: list everyone with their rights per module, list the open invitations, and read which modules the organization uses. The app can flag what looks unusual, such as delete rights on the CRM for someone in finance, or an invitation that has waited for weeks. Fixing it stays in the app's team settings."
+  },
+  {
+   "h2": "Permissions for this group",
+   "md": "The people, rights, departments and assignment lists are gated on the CRM module's read permission, and me_get_profile needs only a signed-in member. That means most members can read their team through an AI app as they can in the app itself."
+  }
+ ],
+ "faq": [
+  {
+   "q": "How does the AI know my user id?",
+   "a": "From me_get_profile, which returns who the connection is signed in as."
+  },
+  {
+   "q": "Can it change someone's role?",
+   "a": "No. These actions read; roles and invitations are managed in the app."
+  },
+  {
+   "q": "Can it see who is online?",
+   "a": "Yes: org_get_team_overview shows who is online, their current conversations and whether they are within working hours."
+  },
+  {
+   "q": "Which list should it use for assignees?",
+   "a": "org_list_assignable_people: everyone a conversation or record can be given to."
+  }
+ ],
+ "related": [
+  "/mcp/tools/tasks/",
+  "/mcp/tools/email-inbox/",
+  "/mcp/tools/team/org-get-team-overview/",
+  "/mcp/tools/billing/",
+  "/workspace/",
+  "/messages/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts me_get_profile, org_list_people, org_get_person, org_list_invitations, org_get_module_access, org_list_departments, org_list_assignable_people, org_get_team_overview"
+ ],
+ "updated": "2026-12-10"
+}

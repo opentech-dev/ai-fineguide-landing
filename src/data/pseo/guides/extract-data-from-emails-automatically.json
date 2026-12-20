@@ -1,0 +1,115 @@
+{
+  "set": "guides",
+  "slug": "extract-data-from-emails-automatically",
+  "lang": "en",
+  "title": "How to extract data from emails automatically",
+  "description": "Pull order numbers, dates and reasons out of incoming emails with the AI Extract step in a FineGuide workflow, then create tasks and route threads.",
+  "h1": "How to extract data from incoming emails automatically with FineGuide",
+  "target_phrase": "extract data from emails automatically",
+  "answer": "Connect the mailbox to the FineGuide Inbox, then build a workflow on \"On email received\" (pick the mailbox under \"In these mailboxes\"). Add an \"Extract\" step and list the \"Values to find\", each with a Name, a Type (Text, Number, Yes or no, Date, One of) and \"What to look for\". Later steps use the values: create a task, update the thread, add tags, or send them to your system.",
+  "takeaways": [
+    "The Extract step reads the email's last message by default and returns each value in the type you declare.",
+    "A value the model cannot find is left empty, so plan what the workflow does then.",
+    "\"One of\" values let the model pick from your own choices, ready for If / else or tags.",
+    "Tests run the workflow on a real email without writing anything."
+  ],
+  "sections": [
+    {
+      "h2": "Why extract data from emails?",
+      "md": "Shared mailboxes are full of emails that all carry the same few facts in different words: return requests with an order number and a reason, booking requests with a date and a group size, supplier notices with a delivery date, applications with a role and a start date. Someone reads each one, copies the facts into another system and decides who handles it. It is slow, error-prone and boring.\n\nWith FineGuide the email lands in your **Inbox** and a workflow reads it for you. The **Extract** step pulls out the values you name, typed (a number is a number, a date is a date), and the rest of the workflow acts on them: a task with the right due date, the thread routed to the right department, a tag that makes the email findable."
+    },
+    {
+      "h2": "What do you need before you start?",
+      "md": "- **A mailbox in the Inbox**: a Google or IMAP/SMTP mailbox connected to FineGuide's shared Inbox.\n- **A clear job**: which emails, which facts, and what should happen next. \"Return requests: order number, reason, whether the item is damaged; create a task for the returns desk\" is a job. \"Read emails and do something useful\" is not.\n- **A few real example emails** to test with, including messy ones (forwarded threads, missing order numbers).\n\nIf your job is orders, start from the ready template **\"Orders by email\"** under Workflows → Templates; this guide uses another example."
+    },
+    {
+      "h2": "How do you set up the Extract step?",
+      "md": "1. **Trigger**: **\"On email received\"**: \"An email opens a conversation in your inbox: the thread, its mailbox, and the contact it is filed under. Starts once per thread, on its first email.\" Under **\"In these mailboxes\"** pick the mailbox (\"None = every mailbox\").\n2. **Extract**: \"Pull named values out of the text, each as the type you declare\". **\"Which text\"** is, left alone, \"the email's last message\". Under **\"Values to find\"** add each value:\n   - **Name**: \"Later steps read the value by this name\" (for example `order_number`).\n   - **Type**: **Text**, **Number**, **Yes or no**, **Date** or **One of** (with **Choices**: \"The model picks one of these, or leaves the value empty\").\n   - **What to look for**: one plain sentence, such as \"The order number the customer quotes, like R-12345\".\n   - **\"Anything else it should know\"**: optional context, such as \"Our order numbers always start with R-\".\n3. **Act on the values**: **If / else** on a value, **Create task** with the values in the title and notes, **Update the thread** (assign, department, tags), **Create contact** or **Update contact**, or **HTTP request** to your own system.\n\nThe step's help is important: \"The model answers what it can find. A value it cannot find is left empty, so anything that depends on one should say what to do then.\" Put an If / else after Extract for the values you cannot do without."
+    },
+    {
+      "h2": "Which other AI steps fit email jobs?",
+      "md": "- **Classify**: \"Sort the text into one of your categories, each with its own lane\"; \"Anything the model cannot place takes the Other lane\". Use it first when one mailbox receives several kinds of email.\n- **Summarize**: \"Write a short summary of the text\", at most 10 to 500 words; useful for a task's notes or an internal note.\n- The ready template **\"Route a new email\"** combines classification and routing for a shared mailbox."
+    },
+    {
+      "h2": "A worked example: return requests at an online shop",
+      "md": "*An illustration, not a customer.* An online sports shop receives about 40 return emails a day at returns@. Each needs the order number, the reason and whether the item arrived damaged.\n\nThe workflow: **\"On email received\"** in the returns mailbox → **Extract** with `order_number` (Text, \"the order number, like SP-123456\"), `reason` (One of: wrong size, damaged, changed mind, wrong item, other) and `damaged` (Yes or no, \"the customer says the item arrived broken or damaged\") → **If / else**: `order_number` is empty? Yes: **Update the thread** with the tag `needs-order-number` and assign it to the desk. No: **Create task** \"Return [order_number]: [reason]\" on the Returns board, priority High when `damaged` is yes, and **Update the thread** with the tag `return`.\n\nThe team runs it on the **Tests** tab against ten real emails: eight are read correctly; two forwarded threads quote an old order number, so the description is changed to \"the order number of the item being returned, from the newest message\". Then the workflow is turned on."
+    },
+    {
+      "h2": "Mistakes to avoid when extracting from emails",
+      "md": "- **Listening to every mailbox.** Pick the mailbox; \"None = every mailbox\".\n- **Vague descriptions.** \"Date\" could be the order date or the delivery date. Say which.\n- **No plan for empty values.** Missing values are normal; route those emails to a person.\n- **Free text where choices fit.** \"One of\" values are easier to route and count than free text.\n- **Skipping tests.** Real emails are messier than examples; Tests show what the model reads before anything is written."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Connect the mailbox",
+      "text": "Connect a Google or IMAP/SMTP mailbox to the Inbox.",
+      "screen": "media/screens/shared-inbox.png"
+    },
+    {
+      "name": "Start a workflow on new emails",
+      "text": "In Workflows → New workflow choose \"On email received\" and pick the mailbox under \"In these mailboxes\".",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Add the Extract step",
+      "text": "Add Extract and list the Values to find: Name, Type and \"What to look for\" for each.",
+      "screen": "media/screens/workflow-ai-extract-step.png"
+    },
+    {
+      "name": "Handle missing values",
+      "text": "Add If / else after Extract for values you cannot do without."
+    },
+    {
+      "name": "Act on the values",
+      "text": "Create a task, update the thread (assign, department, tags) or send the values to your system.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Test on real emails, then turn it on",
+      "text": "Run it in Tests on several real emails, refine the descriptions, and turn it on."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can FineGuide read data out of incoming emails?",
+      "a": "Yes. A workflow on \"On email received\" with an Extract step pulls the values you name out of the email, each in the type you declare."
+    },
+    {
+      "q": "Which value types can the Extract step return?",
+      "a": "Text, Number, Yes or no, Date, and One of (a choice from your own list)."
+    },
+    {
+      "q": "What if the email does not contain a value?",
+      "a": "The value is left empty. Add an If / else step so those emails go to a person."
+    },
+    {
+      "q": "Does the assistant reply to these emails?",
+      "a": "The workflow acts on the data (tasks, routing, tags, your own system); your team answers in the Inbox, and a workflow can also send an email with the \"Send email\" step."
+    },
+    {
+      "q": "Is there a ready-made version for orders?",
+      "a": "Yes. The \"Orders by email\" template reads order number, product, quantity and delivery date and creates a warehouse task."
+    }
+  ],
+  "related": [
+    "/templates/workflow/orders-by-email/",
+    "/templates/workflow/route-new-email/",
+    "/integrations/email/",
+    "/automations/",
+    "/blog/workflow-automation-templates-sales-support/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/shared-inbox.png",
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-ai-extract-step.png",
+    "media/screens/workflow-builder-canvas.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/workflows-elements.json triggers.emailReceived.* (description, In these mailboxes, None = every mailbox), extract.* (description, types Text/Number/Yes or no/Date/One of, variables.help empty when not found, name.help, options.help, description placeholder), ai.source.help (email's last message), ai.instructions.label, classify.*, summarize.* (10–500 words)",
+    "FE locales/en/workflows-elements.json createTask.*, updateThread.*, crm.contact.*, http.*, condition.*",
+    "BRIEF 0/4.1: Google or IMAP/SMTP mailboxes; no AI email replies; BRIEF 4.5 templates \"Orders by email\", \"Route a new email\" (pseo-work/code/orders-by-email.template.ts)",
+    "screens workflow-ai-extract-step.png (Values to find with Name, Type, What to look for; typed Output)"
+  ],
+  "updated": "2026-12-10"
+}

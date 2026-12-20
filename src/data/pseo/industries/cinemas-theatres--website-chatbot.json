@@ -1,0 +1,154 @@
+{
+  "set": "industries",
+  "slug": "cinemas-theatres/website-chatbot",
+  "title": "Website Chatbot for Cinemas and Theatres: Access, Ratings",
+  "description": "A website chatbot for cinemas and theatres: age ratings, captioned and relaxed performances, seat questions, ticket exchange requests and group bookings.",
+  "h1": "Website chatbot for cinemas and theatres",
+  "target_phrase": "website chatbot for theatres",
+  "answer": "A website chatbot for a cinema or theatre answers the questions people ask before they buy: can my 10-year-old see a 12A, which performance is captioned or relaxed, is seat F12 a restricted view, how long is the interval. It checks seats through your ticketing system where it has an API, turns exchange requests into box office tasks, and collects school and group enquiries.",
+  "takeaways": [
+    "Age rating questions get your rating, the content advice link and your own admission rule.",
+    "Captioned, audio-described, relaxed and signed performances are answered from a schedule you keep in sync.",
+    "Exchange and refund requests arrive through the Support request button and become box office tasks.",
+    "School and group enquiries are saved as leads with the show, date and group size.",
+    "Seat availability can be checked in chat through an assistant action on your ticketing system."
+  ],
+  "sections": [
+    {
+      "h2": "What do audiences ask a cinema or theatre website?",
+      "md": "Most questions come in the hour before someone books, often from a parent or from the person organising a group. A typical week's list for a mixed venue that shows films and stages live work:\n\n- \"My son is 10. Can he come to the 12A film with me?\"\n- \"Which screenings of the new animation have subtitles?\"\n- \"Is there an audio-described performance of the play?\"\n- \"What is a relaxed performance? Can my daughter move around and make noise?\"\n- \"Is row K in the circle a restricted view?\"\n- \"Where are the wheelchair spaces, and can I book a seat next to one for my carer?\"\n- \"How long is the show, and is there an interval?\"\n- \"What happens if I arrive after it starts?\"\n- \"I can't make Thursday. Can I swap my tickets to Saturday?\"\n- \"I booked the wrong date by mistake. Can I get a refund?\"\n- \"Do you do school matinees, and how many teachers go free?\"\n- \"Can I bring my own food into the screen?\"\n- \"My e-tickets never arrived.\"\n\nA venue's own website usually has the answers spread over five pages: the show page, the access page, seating plans, the terms of sale and the groups page. The chat puts them in one reply."
+    },
+    {
+      "h2": "How should the chat answer age-rating questions?",
+      "md": "With the official rating, the ratings body's content advice and your own rule at the door. In the UK, the British Board of Film Classification says that no one younger than 12 may be permitted to attend a 12A cinema screening unless accompanied by an adult, that adults taking a child under 12 should consider whether the film is suitable for that child, and that they should check the BBFC's content advice for the film in advance (BBFC, read 10 December 2026). For live shows, load the age guidance the producer gives you.\n\nSet the assistant up so it never improvises:\n\n- Upload a weekly listing (CSV or Excel) under **Learning Context → Documents** with each film's rating and each show's age guidance.\n- Under **Web search**, allow **only these sites**: your own website and the ratings body's site. Web search is used only when nothing the assistant has learned answers the question.\n- In **Custom instructions** on the Persona page: \"Give the rating or age guidance and link to the official content advice. Never say whether a film or show is suitable for a particular child; that is the parent's decision. Say our staff may ask for proof of age for 15 and 18 films.\"\n\nCheck the rating system and admission rules for your own country."
+    },
+    {
+      "h2": "How does the chat answer access questions?",
+      "md": "Access questions need exact dates and exact seats, so they come from a document you update, not from a general access page. Upload an access schedule under **Documents** listing every captioned, subtitled, audio-described, relaxed and signed performance or screening, with the time and the screen or theatre. Add your access page under **Websites**, where it is kept in sync.\n\nIn the United States, the Department of Justice rule under Title III of the ADA requires movie theaters to have and maintain the equipment to provide closed movie captioning and audio description at a patron's seat whenever they show a digital movie distributed with those features, to give notice to the public about their availability, and to ensure staff are available to help patrons with the equipment before, during and after the showing. The rule does not require theaters to add captioning or audio description to movies distributed without them (ADA.gov questions and answers on the final rule, read 10 December 2026). A chat that answers \"which screenings have audio description and how do I get the headset?\" is one more place where that availability is easy to find. Check the rules for your own country.\n\nAdd \"How do I get a captioning device or headset?\" and \"Can I bring a companion for free?\" as exact answers under **Questions and answers**, worded to match your own scheme."
+    },
+    {
+      "h2": "How are exchanges and refunds handled?",
+      "md": "Not by the assistant. Ticket changes touch money and seat maps, so they go to the box office as requests.\n\nOn the **Features** page, turn on the **Support request button**. A visitor who wants to swap a date, has missing e-tickets or booked the wrong performance leaves their details and describes the problem; the request opens in your **Inbox**, where the box office replies. Then open **Workflows → Templates** and turn on **A task for each support request**, which is ready to turn on: each request becomes a task on your default board, titled after the person and holding what they wrote. Change the board to the one your box office watches, give the task a priority, or assign it to the box office supervisor.\n\nLoad your exchange policy as an exact answer, so the visitor knows what to expect before pressing the button: \"[Exchanges are free up to [48] hours before the performance, into any other performance of the same show, subject to availability. We do not refund tickets unless a performance is cancelled.]\""
+    },
+    {
+      "h2": "Can the chat check which seats are free?",
+      "md": "Yes, in the chat, when your ticketing system has an API. Under **Actions**, add an action **From a cURL command** with the availability request from your ticketing system's documentation, or use **Connect n8n** if the system is easier to reach that way. In **When to use it**, write: \"Checks free seats for a performance when a visitor names a show, a date and a number of seats.\" Keep the API key in a header as `{{secrets.ticketing_key}}`, and use **Test** before you turn it on.\n\nThe assistant then answers \"there are 4 seats together in row H of the stalls for Saturday's matinee\" and links to the booking page. Payment and seat holds stay in your ticketing system."
+    },
+    {
+      "h2": "Which details should the chat collect from group bookers?",
+      "md": "Schools, youth groups and companies book weeks ahead and want a person. Under **Session Variables**:\n\n| Variable | Type | What to look for |\n|---|---|---|\n| group_type | One of a list | School, Youth or community group, Company, Other |\n| show_name | Text | The film or show the group wants |\n| group_size | Number | Number of tickets needed, including adults |\n| preferred_dates | Text | Dates or weeks the booker mentions |\n| access_needs | Yes or no | Anyone in the group needs a wheelchair space, captions or audio description |\n\nOn the **Features** page, turn on **Collect leads** with **When it asks** set to **When the visitor shows interest**. The contact is found or created, the values are written on it, the chat is linked, and a follow-up task due in 24 hours appears when the chat showed interest. Add a **Suggested question** \"School and group bookings\" so teachers find the route in one tap."
+    },
+    {
+      "h2": "Which questions and answers should a venue load?",
+      "md": "Under **Learning Context → Questions and answers**, replacing the [brackets]:\n\n1. **Q:** What is a relaxed performance? **A:** [The house lights stay low, loud sounds are softened, and you can come and go or make noise. There is a chill-out space in the [foyer].]\n2. **Q:** How long before the start should we arrive? **A:** [Doors open [30] minutes before. Latecomers are let in at a suitable break.]\n3. **Q:** Is there an interval? **A:** [Running times and intervals are on each show page.] [Films start after about [20] minutes of trailers.]\n4. **Q:** Can I bring food and drink in? **A:** [Drinks in plastic cups are allowed in the auditorium. Hot food is not.]\n5. **Q:** How do I book a wheelchair space? **A:** [Spaces are in rows [A and P]. Book online under \"Access seats\" or ask the box office; a companion seat is next to each space.]\n6. **Q:** How many free teacher places do schools get? **A:** [One free adult for every [10] students.]\n7. **Q:** Do you sell gift vouchers? **A:** [Yes, at [link], valid for [12] months for any performance.]\n8. **Q:** My e-tickets didn't arrive. **A:** Check your spam folder first. If they are not there, press the support request button with your booking email and the box office will resend them."
+    },
+    {
+      "h2": "How should the group sales team's follow-up calls be scored?",
+      "md": "A teacher's group enquiry turns into a booking on the phone. In **Voice QA → Departments**, add \"Group sales\" with **Weighted Scoring**; under **Scoring → Rules**, add a category \"Group enquiry follow-up\" scored **Only on calls it applies to**, with \"What it covers\": an outgoing call to someone who asked about a school or group booking. Use the rules in the table. Set an **Outcome** \"Group booked\" (Yes or No) with reasons such as Dates not available, Over the school's budget, Transport problem, Still deciding, Chose another venue."
+    },
+    {
+      "h2": "Which numbers should a venue watch?",
+      "md": "- **Top intents** on the assistant's **Analytics** page: if access questions rise before a new run opens, publish the access dates earlier.\n- **Support requests per week** and their tasks on the box office board.\n- **Group leads** on the CRM Dashboard under **New deals by source**, and **Group booked** in **Voice QA → Reports → Progress**.\n- **Satisfaction** and **sentiment** on Analytics."
+    },
+    {
+      "h2": "What does panto season look like? An example",
+      "md": "An illustration, not a real venue's data. A 900-seat regional theatre that also runs a two-screen cinema, the first week of December:\n\n- **Monday**: 520 chats. About 140 ask about the pantomime's age guidance and running time, 60 about relaxed and signed performances (answered from the access schedule), and 90 about film ratings for the weekend's family films.\n- **Tuesday 16:10**: a primary school teacher asks about 64 tickets for a January matinee with two wheelchair users. The chat collects the details; the group sales manager calls the next morning and the outcome is Group booked: Yes.\n- **Wednesday to Friday**: 75 support requests, mostly date swaps. Each becomes a task on the box office board with the visitor's own words.\n- **Saturday**: the seat action answers 210 \"are there four seats together?\" questions before visitors open the booking page."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for group enquiry follow-up calls (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the enquiry",
+        "Agent names the show, group size and dates from the chat",
+        "15"
+      ],
+      [
+        "Offers suitable performances",
+        "Agent offers at least two performances that fit the group's dates and school hours",
+        "20"
+      ],
+      [
+        "Covers access needs",
+        "Agent asks about wheelchair spaces, captions or audio description and confirms what is available",
+        "20"
+      ],
+      [
+        "Explains group terms",
+        "Agent explains free adult places, the deposit and when final numbers are due",
+        "20"
+      ],
+      [
+        "Mentions age guidance",
+        "Agent gives the show's age guidance or the film's rating",
+        "10"
+      ],
+      [
+        "Confirms the next step",
+        "Agent says when the hold or invoice will be sent",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot tell parents whether a film is suitable for their child?",
+      "a": "It gives the official rating, links to the ratings body's content advice and states your admission rule. Your Custom instructions leave the suitability decision with the parent."
+    },
+    {
+      "q": "Can it swap tickets to another date?",
+      "a": "The visitor sends a support request from the chat, which opens in your Inbox, and the A task for each support request template puts it on the box office board."
+    },
+    {
+      "q": "How does it know which performances are captioned?",
+      "a": "From the access schedule you upload under Documents and your access page under Websites, which is kept in sync."
+    },
+    {
+      "q": "Can visitors see whether there are seats left?",
+      "a": "Yes, when your ticketing system has an API: an assistant action checks availability during the chat and the assistant links to the booking page."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/cinemas-theatres/ai-receptionist/",
+    "/templates/assistant-starter/theatre/",
+    "/templates/workflow/support-request-task/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/blog/train-a-chatbot-on-your-documents/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.bbfc.co.uk/rating/12",
+      "title": "12A/12 - Suitable for 12 years and over - BBFC",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://archive.ada.gov/regs2016/movie_captioning_qa.html",
+      "title": "Questions and Answers: DOJ's Final Rule Under Title III Requiring Movie Theaters to Provide Closed Captioning and Audio Description - ADA.gov",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-documents.png",
+    "media/screens/learning-context-web-search.png",
+    "media/screens/assistant-actions.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Documents (CSV, Excel), Websites kept in sync, Questions and answers, Web search (used only when nothing it has learned answers; only these sites)",
+    "FE locales/en/agents.json persona.*: Custom instructions",
+    "FE locales/en/agents-features.json requests.* (Support request button, opens in your Inbox, a task on your default board), leads.*, questions.*",
+    "API apps/backoffice-api/src/modules/workflow/templates/support-request-task.template.ts: A task for each support request, readyToRun, On support request, task on the default board titled after the person with what they wrote",
+    "FE locales/en/agents-actions.json; FE modules/agents/actions/ActionsPage.tsx: From a cURL command, Connect n8n, When to use it, {{secrets.name}}, Test; BRIEF 0 actions for chat channels",
+    "FE locales/en/agents-variables.json: One of a list, Text, Number, Yes or no",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created, values written, chat linked, follow-up task due in 24 hours",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*; voiceqa-reports.json Progress",
+    "FEAT; screen assistant-analytics.png: intents, satisfaction, sentiment; screen crm-dashboard.png: New deals by source"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

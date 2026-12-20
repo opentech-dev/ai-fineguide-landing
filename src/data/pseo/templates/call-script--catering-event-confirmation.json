@@ -1,0 +1,118 @@
+{
+  "set": "templates",
+  "slug": "call-script/catering-event-confirmation",
+  "lang": "en",
+  "title": "Catering Event Confirmation Call Script (AI Survey)",
+  "description": "An AI call script that phones catering clients two weeks before their event: date and time, final numbers, dietary changes, access and the day's contact.",
+  "h1": "Catering event confirmation call script",
+  "target_phrase": "catering event confirmation call script",
+  "answer": "This script lets an AI voice assistant phone each catering client about two weeks before their event and confirm, in about three minutes, that the date and serving time still stand, the expected number of guests, any change in dietary needs or allergies, access at the venue, and the contact on the day. It runs as a survey campaign, so every answer lands in one report.",
+  "takeaways": [
+    "Six questions cover what a kitchen and an events team need 14 days out.",
+    "The assistant says it is automated, gives your number, and never discusses prices or menu changes.",
+    "Allergy changes are written down word for word and the chef confirms them in writing.",
+    "Answers per question come back in one report, ready for the production sheets.",
+    "Retries are limited, and anyone who asks not to be called again is not redialled."
+  ],
+  "sections": [
+    {
+      "h2": "The event confirmation call script",
+      "md": "Copy each block into the campaign wizard as the steps show, and replace the [brackets]. Contact fields in double braces are filled per client when the call is placed.\n\n```text\nCAMPAIGN DETAILS\nName:           Event confirmations - events from [date] to [date]\nCampaign type:  Survey (ask a set of questions; answers are extracted per call into a report)\nDescription:    Clients with a booked event in 14-16 days. Confirm the day, final\n                numbers, dietary changes, access and the on-site contact.\n\nAI AGENT\nAssistant:      [your catering assistant, with voice calls on]\nFirst message:  Hello {{firstName}}, this is the automated assistant from [Catering company\n                name], calling about your event on {{event_date}}.\nPrompt:\n  You call clients of [Catering company name] about one booked event, two weeks before\n  it. Be warm and brief; the whole call should take about three minutes.\n  - Say at the start that you are an automated assistant calling for [Catering company\n    name], and give our number [office phone] if they want to call back.\n  - Speak only about this event: {{event_type}} at {{venue_name}} on {{event_date}},\n    booked for {{booked_guests}} guests.\n  - If the person is not {{firstName}}, ask who organises the event, give no details\n    and end politely.\n  - Do not discuss prices, invoices or changes to the menu. Say the events team will\n    call back about those.\n  - For any allergy, write down exactly what they say and tell them the chef confirms\n    allergen information for the final menu in writing.\n  - End by repeating what they confirmed and our office number.\n\nSURVEY QUESTIONS\nConsent question (required first; a refusal ends the call):\n  \"I'd like to confirm a few details for your event. It takes about three minutes.\n   Is now a good time?\"\n\nQ1  Is the event still going ahead on {{event_date}} at {{venue_name}}, with food\n    served from {{service_time}}?\n    Answer type: One of the options you write\n    Options:     Yes, all the same / Yes, but the time has changed / The date has changed /\n                 It has been cancelled\n    Follow-up on \"Yes, but the time has changed\" and \"The date has changed\":\n                 \"What is the new time or date? Our coordinator will call you to confirm.\"\n    Required:    yes\n\nQ2  You booked for {{booked_guests}} guests. How many guests are you expecting now?\n    Answer type: Whatever they say\n    Required:    yes\n\nQ3  Have any guests' dietary needs or allergies changed since you booked?\n    Answer type: They say yes or no\n    Follow-up on \"Yes\": \"Please tell me each change, with the number of guests. Our chef\n                 will confirm the allergen information for the final menu in writing.\"\n    Required:    yes\n\nQ4  What time can our team get into the venue to set up, and is there anywhere\n    to park or unload?\n    Answer type: Whatever they say\n    Required:    no\n\nQ5  Who will be our contact on the day, and what is their mobile number?\n    Answer type: Whatever they say\n    Required:    yes\n\nQ6  Would you like our events coordinator to call you before the event?\n    Answer type: They say yes or no\n    Required:    no\n\nSEGMENTS\nImport a CSV or XLSX of clients with events 14-16 days away, with columns:\nfirst name, phone, event_type, event_date, service_time, venue_name, booked_guests\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            no answer, after 180 min / busy, after 20 min / failed, after 30 min\nDo not retry on:     declined / completed / asked not to be contacted again\n\nOUTBOUND CHANNEL\nChannel:                 [your Twilio or SIP channel]\nMaximum parallel calls:  [3]\n\nSCHEDULE\nStart:          [Monday] - Last day: [Wednesday]\nCalling hours:  Monday to Friday, 10:00-12:30 and 14:00-18:30\nTime zone:      [your time zone] (every contact is called on this clock)\n```"
+    },
+    {
+      "h2": "When should a caterer run these calls?",
+      "md": "Use it for every event where numbers or dietary needs can still change: weddings, corporate dinners, conferences and large parties. Two weeks out is the useful moment. The kitchen has not yet ordered stock, staff rotas are still open, and most booking terms set the final-numbers date around then, so a changed headcount can still be priced in.\n\nThe call replaces the job coordinators dread on a Monday: ringing twenty clients, leaving voicemails, and writing answers on paper. Running it as a **Survey** rather than an outreach call means each answer is extracted into a report: how many events are unchanged, which have moved, the new guest counts, and every dietary change in the client's own words. The coordinator works only on the calls that need a person: the moved dates, the yes answers to Q6, and the allergy changes."
+    },
+    {
+      "h2": "Which calling rules shape the script?",
+      "md": "Automated calls are regulated, and AI voices count. In the United States, the FCC announced on 8 February 2024 a Declaratory Ruling recognising that calls using AI voices that imitate human speech are \"artificial\" under the Telephone Consumer Protection Act (TCPA), so they are held to the same standards as other artificial or prerecorded voice calls; the FCC's announcement notes that its rules require telemarketers to obtain prior express written consent before robocalling consumers (FCC news release, read 10 December 2026).\n\nThis campaign is a service call to people who booked with you, not marketing, and it is written that way: no offers, no prices, a first message that names your company and says it is automated, your number for calling back, a consent question before anything else, and **Do not retry on** for anyone who declines or asks not to be called again. Even so, check the rules in your country and state, and add a line to your booking form in which the client agrees to a confirmation call to the number they give."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Contact fields**: {{firstName}} comes from the contact. event_type, event_date, service_time, venue_name and booked_guests must exist as contact custom fields (create them under **CRM → Settings → Custom fields**) and come in with each CSV or XLSX import. A client missing one of them is still called: the placeholder is left blank and the assistant is told it does not have that detail, so fill every column before importing.\n- **Drop-off orders**: delete Q4 and Q5, and change Q1 to the delivery time.\n- **Weddings**: add a question \"Has the order of the day changed: the time of the speeches or the first dance?\" (Whatever they say), since speeches move serving times.\n- **Languages**: in **AI agent**, override **Call languages** for clients who booked in another language.\n- **Fewer questions**: if a coordinator already called a client this month, leave that client out of the import rather than asking twice.\n- **Two weeks is not your deadline**: import clients by their own final-numbers date, two working days before it."
+    },
+    {
+      "h2": "How do coordinators use the results?",
+      "md": "After each day's calls, the campaign report shows the outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) and the answers to each question; for Q3 and Q6, the share of yes. **Export** it and work through it in this order:\n\n1. **Q1 not \"Yes, all the same\"**: call the client today; a moved date can clash with another booking.\n2. **Q3 yes**: send the dietary changes to the chef, and send the client the written allergen confirmation.\n3. **Q2 different from booked_guests**: update the event deal and the production sheet; prices change if your terms say so.\n4. **Q5**: copy the on-site contact to the delivery run task.\n5. **No answer after both retries**: the coordinator calls by hand.\n\nOn the [catering CRM page](/industries/catering/crm/) these answers feed the *Dietary and allergen list* and *Delivery run* tasks."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start a survey campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. In Campaign details, name it after the event dates and choose Campaign type: Survey."
+    },
+    {
+      "name": "Choose the assistant and paste the first message and prompt",
+      "text": "In AI agent, pick your catering assistant with voice calls on, paste the First message and the Prompt, and insert each contact field with the field buttons."
+    },
+    {
+      "name": "Write the consent question and six questions",
+      "text": "In Survey questions, write the consent question first, then add Q1 to Q6 with their answer types, the follow-ups on Q1 and Q3, and mark Q1, Q2, Q3 and Q5 Required."
+    },
+    {
+      "name": "Import the clients",
+      "text": "In Segments, import a CSV or XLSX of clients with events 14 to 16 days away, with the event columns matching your contact custom fields.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the channel",
+      "text": "In Retry logic, set Max retry attempts to 2 with the delays shown and tick all three Do not retry on reasons. In Outbound channel, pick your channel and the Maximum parallel calls, then check Review."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "Set the start, last day, calling hours per weekday and your time zone. Place a test call to your own phone with a sample client, listen to it, then Launch.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will clients know they are talking to an automated assistant?",
+      "a": "Yes. The first message and the prompt both say it is the automated assistant from your company, and give your office number for calling back."
+    },
+    {
+      "q": "Can the assistant change the menu or the price on the call?",
+      "a": "No. The prompt keeps the call to confirming details. Changes are noted and your events team calls back about them."
+    },
+    {
+      "q": "What if the client's assistant or partner answers?",
+      "a": "The prompt tells the assistant to ask who organises the event, give no details to anyone else and end politely; the retry and your coordinator follow up."
+    },
+    {
+      "q": "Can I hear a call before clients get one?",
+      "a": "Yes. Place a test call to your own number from the campaign before launch; it uses the campaign's own assistant, prompt, first message and questions."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/industries/catering/crm/",
+    "/templates/assistant-starter/catering-company/",
+    "/industries/catering/website-chatbot/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/templates/call-script/clinic-appointment-confirmation/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/DOC-400393A1.pdf",
+      "title": "FCC news release, 8 February 2024: Declaratory Ruling on AI voices in robocalls under the TCPA",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-survey-answers.png",
+    "media/screens/campaign-report.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json steps.*: Campaign details, AI agent, Survey questions, Segments, Retry logic, Outbound channel, Review; step1.type.survey: answers extracted per call into a report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.firstMessage.*, step2.intro.* (Prompt replaces the assistant's own prompt for this campaign; questions asked in order after it), step2.languages.* (Call languages override)",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS firstName; custom-field codes from contact custom fields; unknownFieldsNote (c23ff988b, BRIEF-W2 A): a contact missing a referenced field is still called, the token is blanked and the assistant is told it does not have that detail",
+    "FE locales/en/telephony-campaigns-wizard.json editor.consent.*: consent required first, a refusal ends the call; editor.types.*: One of the options you write, Whatever they say, They say yes or no; follow-up question; Required; questions.errors.numericOption (numbers not as options)",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: segments, CSV/XLSX import",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10; Retry on no answer / busy / failed with own delay in minutes; Do not retry on declined / completed / asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Outbound channel, Maximum parallel calls; BRIEF 0: Twilio or your own SIP trunk",
+    "FE locales/en/telephony-campaigns.json detail.*: schedule (start, last day, calling hours per weekday, one time zone), Test call tab, Launch; report outcome breakdown, survey answers per question with yes share, Export",
+    "FE locales/en/telephony-campaigns.json testCallForm.intro: test call uses the campaign's exact assistant, prompt, first message, survey script",
+    "FE locales/en/crm-settings.json customFields.*: CRM -> Settings -> Custom fields"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,122 @@
+{
+  "set": "templates",
+  "slug": "call-script/seasonal-offer-promotion",
+  "lang": "en",
+  "title": "Seasonal Offer Promotion Call Script (AI Promotion Campaign)",
+  "description": "AI promotion call script for a seasonal service offer to past customers: offer, pitch script, accepted / declined / callback report, retries.",
+  "h1": "Seasonal offer promotion call script",
+  "target_phrase": "seasonal offer promotion call script",
+  "answer": "This call script lets an AI voice assistant offer a seasonal service, such as a pre-winter heating service or an air conditioning tune-up, to past customers who agreed to automated offer calls. It runs as a Promotion campaign: the Offer defines accepting, the Pitch script says who is calling and why in the first sentence, and each call ends as accepted, declined or callback in a conversion report.",
+  "takeaways": [
+    "Promotion campaign: Offer plus Pitch script, with results counted as accepted, declined or callback.",
+    "The first sentence names the assistant, the company and that the call is about an offer.",
+    "No scare talk: the script never says a system is unsafe or about to fail.",
+    "Only past customers who agreed to automated offer calls go in the segment."
+  ],
+  "sections": [
+    {
+      "h2": "The seasonal offer script",
+      "md": "Copy each block into the campaign wizard as the steps show. Replace [brackets] with your offer, prices and dates.\n\n```text\nCAMPAIGN DETAILS\nName:           Pre-winter service offer – [year]\nCampaign type:  Promotion (each call's outcome – accepted / declined / callback –\n                becomes a conversion report)\nDescription:    Past customers who agreed to offers by automated call, with a boiler or\n                furnace we installed or serviced, not serviced in the last 10 months.\n\nAI AGENT\nAssistant:      [your voice-enabled assistant]\nFirst message:  Hi {{firstName}}, this is Riley, an automated assistant calling from\n                [Company name] with a seasonal offer on heating servicing. Is now an okay\n                time for a minute?\n\nOffer:\nAn annual service of the customer's boiler or furnace at [offer price], with the\nvisit booked before [date]. Includes [safety checks, cleaning, a written report]. Normal\nprice [normal price].\n\nPitch script:\nYou are calling {{firstName}} for [Company name] with a seasonal offer. They are a past\ncustomer in {{address_town}}; we last worked on their {{system}} on {{last_visit}}.\n\n1. In the first sentence, say who you are, that you are an automated assistant, the\n   company name, and that this is a call about an offer.\n2. If it is not a good time, ask whether they would like a call back, and when.\n3. Describe the offer in two sentences: what the service includes, the offer price,\n   the normal price, and the date visits must be booked by.\n4. Say why now, using only these facts: [engineers' diaries fill up in the first cold\n   week; servicing before winter lets faults be found before the heating is needed].\n   Never say the heating is unsafe or likely to fail.\n5. If they accept, ask which windows suit them (weekday morning, weekday afternoon,\n   Saturday) and say the office will call within one working day to confirm the date.\n   Do not take payment details.\n6. If they have a question you cannot answer from what you have learned, say an\n   engineer or the office will call, and ask when suits them.\n7. If they decline, thank them and end the call. Do not try a second time.\n8. If they mention a fault now (no heat, a leak, an error code), say the service team\n   will call today and give [number]. If they smell gas, tell them to call [gas\n   emergency number] now.\n9. If they ask not to be called again, confirm it and end the call.\n10. Close by repeating what was agreed and the office number [number].\n\nContact-field placeholders: {{firstName}} (built in);\n{{system}}, {{address_town}}, {{last_visit}} (contact custom fields; when one is empty the\ncall still goes out and the assistant works without it)\n\nRETRY LOGIC\nMax retry attempts:  1\nRetry on:            No answer – after 1440 min\n                     Busy      – after 60 min\n                     Failed    – after 120 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nMaximum parallel calls: 4\n\nSCHEDULE (campaign page)\nStart: [mid-September]   Last day: [date bookings close]\nCalling hours: Mon–Fri 10:00–12:00 and 16:00–19:00, Sat 10:00–12:00 (customers' time zone)\n```"
+    },
+    {
+      "h2": "When does a seasonal promotion make sense?",
+      "md": "Home services work is seasonal. Heating firms are flat out from the first frost and quiet in late summer; air conditioning contractors are the other way round. A promotion that books servicing into the quiet weeks smooths the year: engineers stay busy, customers get a slot that suits them, and faults are found before the busy season rather than during it.\n\nGood seasonal offers for a promotion campaign:\n\n- a pre-winter boiler or furnace service, booked for September and October;\n- a spring air conditioning or heat pump tune-up, booked before the first heatwave;\n- a gutter and roof check before autumn storms, for roofing firms;\n- a solar panel health check and clean in spring, for installers with past customers;\n- a service plan sign-up with the first service included.\n\nThe campaign type matters. A **Promotion** campaign needs an **Offer**: a short summary of the deal that the post-call analysis uses to classify each call as accepted, declined or callback and to label the report. That is what makes it measurable."
+    },
+    {
+      "h2": "Which outbound calling rules apply to an offer call?",
+      "md": "An offer call is telemarketing, and automated offer calls are the most tightly regulated kind. Points to check for your own country before launching (this is not legal advice):\n\n- **What must be said first (United States).** The FTC's Telemarketing Sales Rule guide lists disclosures a telemarketer must make before any sales pitch is given: the identity of the seller, that the purpose of the call is to sell goods or services, and the nature of the goods or services. Step 1 of the script covers the first two in one sentence and step 3 the third. The same guide says calls to a person's home are prohibited outside 8 a.m. to 9 p.m. local time at the location called, without prior consent (FTC, read 10 December 2026).\n- **Consent to automated calls (United States).** The FCC recognises calls using AI voices as \"artificial\" under the TCPA, and its February 2024 release says the TCPA requires telemarketers to get prior express written consent before robocalling consumers (FCC, read 10 December 2026).\n- **Consent to automated calls (United Kingdom).** Under regulation 19 of the Privacy and Electronic Communications Regulations, recorded matter for direct marketing may be sent by an automated calling system only to a subscriber who has previously notified the caller that they consent (legislation.gov.uk, read 10 December 2026).\n\nThat is why the segment is limited to customers who agreed to offers by automated call. Keep a record of when and how each one agreed, for example a tag on the contact."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Air conditioning**: change the offer to a pre-summer tune-up, the reason in step 4 to the first hot weeks, and the start date to early spring.\n- **Service plans**: make the Offer \"the [plan name] service plan with this year's service included\" and add the plan's monthly price and what it covers to the facts in step 3.\n- **Who to call**: build the segment in **Telephony → Segments** from customers whose last service is 10 months old or more, with the consent tag. Leave out anyone with an open job or an open complaint.\n- **Placeholders**: {{firstName}}, {{lastName}}, {{name}}, {{email}} and {{phone}} come from the contact. {{system}}, {{address_town}} and {{last_visit}} must be contact custom fields. When one is empty the call still goes out and the assistant works without that detail, so fill them before launch.\n- **Several languages**: use Call languages on the AI agent step to call a group of customers in their own language, as a separate campaign.\n- **Parallel calls**: four calls at once suits an office that confirms bookings the next day. If acceptances pile up, lower it."
+    },
+    {
+      "h2": "How do you read the conversion report?",
+      "md": "Each answered call is classified against the Offer as accepted, declined or callback, and the report shows the split next to the **Outcome breakdown** (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped). Export it daily while the campaign runs:\n\n- **Accepted**: the office calls within one working day to confirm a date, as the script promised.\n- **Callback**: these customers had a question the assistant could not answer from its facts. A person calls them; note the question, and add the answer to the assistant's facts for next year.\n- **Declined**: no further calls this season.\n\nAfter the campaign, compare accepted calls with the visits actually booked. If many accept and few book, the office confirmation is too slow; if many ask for a callback, the offer text is unclear."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start a promotion campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. Enter the name and description and choose Campaign type: Promotion."
+    },
+    {
+      "name": "Describe the offer and write the pitch",
+      "text": "In AI agent, pick your voice-enabled assistant, paste the First message, write the Offer, and paste the Pitch script, inserting {{system}}, {{address_town}} and {{last_visit}} with the Insert a contact field buttons."
+    },
+    {
+      "name": "Add consenting past customers",
+      "text": "In Segments, pick the segment of past customers with the consent tag and a service due, or import them as a CSV or XLSX with the three custom fields.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the channel",
+      "text": "In Retry logic, set Max retry attempts to 1, the Retry on delays, and tick all three Do not retry on reasons. In Outbound channel, choose your number and Maximum parallel calls 4, then save on Review."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "On the campaign page, set the start, the last day, calling hours per weekday and the time zone. Place a test call to your own phone with a sample contact, then Launch.",
+      "screen": "media/screens/campaign-report-full.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is the difference between a promotion and an outreach campaign?",
+      "a": "A promotion campaign has an Offer, and each call's outcome is classified as accepted, declined or callback into a conversion report. An outreach campaign uses a script you write and reports how calls ended."
+    },
+    {
+      "q": "Can the assistant book the service date on the call?",
+      "a": "This script takes the customer's preferred windows and says the office will confirm the date within one working day, so the diary stays with your office."
+    },
+    {
+      "q": "Will it push customers who say no?",
+      "a": "No. Step 7 ends the call after a decline, and Do not retry on: Person declined the call stops further attempts."
+    },
+    {
+      "q": "What happens when a contact is missing a field the script uses?",
+      "a": "The call still goes out. The assistant is told it does not have that detail, such as last_visit, and makes the offer without it. Fill the fields before launch when the pitch depends on them."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/home-services/ai-receptionist/",
+    "/industries/home-services/crm/",
+    "/templates/call-script/post-installation-survey/",
+    "/voice-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/complying-telemarketing-sales-rule",
+      "title": "Complying with the Telemarketing Sales Rule - FTC",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.fcc.gov/public/attachments/DOC-400393A1.txt",
+      "title": "FCC press release on AI voices in robocalls under the TCPA (February 2024)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/19",
+      "title": "The Privacy and Electronic Communications (EC Directive) Regulations 2003, regulation 19 - legislation.gov.uk",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-report-full.png",
+    "media/screens/campaign-outcome-chart.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.promotion: Pitch an offer; each call's outcome (accepted / declined / callback) becomes a conversion report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.offer.*: Offer used to classify each call as accepted / declined / callback and to label the report; step2.script.label Pitch script; step2.firstMessage.*",
+    "FE locales/en/telephony-campaigns-wizard.json step2.script.insertHint: placeholders filled per contact at dial time",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; custom-field codes",
+    "FE locales/en/telephony-campaigns-wizard.json step2.languages.*: Call languages override for this campaign",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: segments, CSV/XLSX; step5.*: retry logic; step6.*: Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json checklist.*: schedule start, last day, calling hours, time zone, test calls; report.exportLabel.promotion; outcomeChart.*",
+    "FE locales/en/telephony-segments.json: Telephony -> Segments",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail"
+  ],
+  "updated": "2026-12-10"
+}

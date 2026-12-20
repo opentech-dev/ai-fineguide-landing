@@ -42,3 +42,16 @@ against the wrong ladder. The build was green each time.
 
 Every one of them was proved to fail on the defect that prompted it before
 being trusted - a guard that has never been seen to go red is not a guard.
+
+## The weekly source check
+
+`scripts/changes/` re-reads every outside page the programmatic pages and the
+comparisons cite, every Monday (Jenkins job `fact-check`, `build.config`;
+`weekly.sh` says what it does, `check.mjs` how it reads and compares). It feeds
+the "Facts checked" dates, `/changes/` ("What changed") and
+`src/data/pseo/_review.json`. Its test runs it end to end against a local fake
+site, never the real data:
+
+```bash
+node scripts/changes/test.mjs          # add --llm to ask the model for the sentence too
+```

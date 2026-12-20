@@ -1,0 +1,91 @@
+{
+ "set": "mcp-tools",
+ "slug": "invoices",
+ "lang": "en",
+ "category": "Invoices and billing plans",
+ "title": "Invoices MCP tools: draft and send invoices from AI apps",
+ "description": "The 11 MCP actions for Fineguide invoices: list and read, create and edit drafts, send, mark paid, void, and the invoicing settings every invoice prints.",
+ "h1": "Invoices to your clients, drafted and sent from an AI app",
+ "target_phrase": "send invoice mcp server",
+ "answer": "Eleven actions cover the invoices your organization sends its clients. An AI app can list invoices by status, client or billing plan, read one with its history, create a draft, change it, send it (it then takes the next number and the PDF is emailed), mark it paid, void it, and read or change the invoicing settings and client billing details.",
+ "takeaways": [
+  "Creating an invoice never emails anything: it makes a draft with no number until it is sent.",
+  "Sending cannot be undone; a sent invoice can only be voided, and voiding does not tell the client.",
+  "Line prices are written in cents (12.50 is 1250) and amounts in different currencies are never added together.",
+  "The next invoice number can only go up within its prefix."
+ ],
+ "examples": [
+  {
+   "ask": "Draft an invoice to Nordwind for 3 days of consulting at our day rate, 19% VAT, due in 14 days",
+   "does": "The app reads the bill-to details and the invoicing options, then crm_create_invoice makes a draft with one line of quantity 3, the day rate in cents and 19% VAT, dated today and due in 14 days."
+  },
+  {
+   "ask": "Which invoices are overdue?",
+   "does": "crm_list_invoices with status SENT returns sent invoices with their due dates, and the app keeps those whose due date has passed."
+  },
+  {
+   "ask": "Send the Nordwind draft",
+   "does": "crm_send_invoice gives it the next number and emails the PDF from the chosen mailbox; the app checks back until it reads SENT."
+  },
+  {
+   "ask": "Nordwind paid invoice INV-0042 yesterday",
+   "does": "crm_mark_invoice_paid marks it paid on yesterday's date."
+  },
+  {
+   "ask": "Void INV-0040, it was billed to the wrong company",
+   "does": "crm_void_invoice voids it with that reason in its history; it keeps its number and stops counting as owed."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Invoices your business sends",
+   "md": "These are the invoices your organization issues to its own clients from the CRM, not Fineguide's bill to you (that is the billing group). Each invoice has a client (a company or a contact), lines, a currency, an issue date and a due date, the mailbox it is emailed from, a teammate responsible for it, an email subject and message, and optionally the deal it is for. Its status is DRAFT, SENT, PAID or VOID; an invoice is overdue when it is SENT and its due date has passed.\n\n`crm_list_invoices` returns invoices newest first (up to 500) with number, client, status, totals, dates and whether one is being sent or waits for approval, and narrows by status, a company or contact, or a billing plan. `crm_get_invoice` returns one invoice whole: who it bills, its lines and totals, dates, the email it goes out in, and its history of being made, sent, paid, voided and any failed sends."
+  },
+  {
+   "h2": "Drafting an invoice correctly",
+   "md": "`crm_create_invoice` always makes a draft: nothing is emailed and no number is given until the invoice is sent. Before calling it, the app reads two things. `crm_get_bill_to` returns what an invoice prints about a company or contact (name, tax id, billing address) and the people there who can receive it, with their emails. `crm_get_invoicing_options` returns the mailboxes invoices can be sent from and the teammates who can be responsible.\n\nThe invoice itself names who is billed and who receives it, the currency, the lines, the dates, the mailbox, the responsible teammate, and the subject and message of the email the PDF is attached to. Each line has a description, a quantity, a unit price in cents and a VAT percent or none; totals are worked out from the lines. The subject and message can hold fields like {{invoice.number}}, {{invoice.total}} and {{invoice.dueOn}}, which are filled in when it is sent. The client's name, tax id and address are read from the CRM rather than sent by the app, so they are always the record's own.\n\n`crm_update_invoice` changes a draft, sending the whole invoice back with the change; it is refused once the invoice is sent or being sent."
+  },
+  {
+   "h2": "Sending, payment and voiding",
+   "md": "`crm_send_invoice` is the step with consequences. The draft takes the next number in your series and its PDF is emailed from its mailbox; a draft that was waiting for approval is approved by sending it. The call answers at once with sending set, and the invoice reads SENT once the email has gone. It cannot be undone.\n\n`crm_mark_invoice_paid` marks a sent invoice paid on the day it was paid; only SENT invoices can be. `crm_void_invoice` voids a draft or a sent invoice with an optional reason kept in its history: it stops counting as owed and keeps its number. Voiding is final, and the client is not told, so a correction usually means voiding and then drafting the right invoice."
+  },
+  {
+   "h2": "The invoicing settings",
+   "md": "`crm_get_invoicing_settings` returns what every invoice prints about your business (legal name, address, tax id, VAT number, billing email, bank name, IBAN, SWIFT, logo), the numbering (prefix and next number) and the defaults (currency, payment terms in days, VAT percent, footer). `crm_update_invoicing_settings` changes only what it is sent; what is printed changes on every invoice sent from then on. The next number can only go up within a prefix, never down, so a series has no gaps or repeats."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can ChatGPT send invoices for me?",
+   "a": "It can draft one and, with Allow changes on and your role's permission, send it with crm_send_invoice. Sending gives the invoice its number and emails the PDF; it cannot be undone."
+  },
+  {
+   "q": "Why are prices in cents?",
+   "a": "Lines take the unit price in cents (12.50 is 1250) so amounts are exact. Totals are worked out from the lines."
+  },
+  {
+   "q": "Does voiding an invoice notify the client?",
+   "a": "No. The invoice stops counting as owed and keeps its number; the client is not told."
+  },
+  {
+   "q": "Can the AI change the invoice numbering?",
+   "a": "It can set the prefix and the next number in the invoicing settings, but the next number can only go up within a prefix."
+  },
+  {
+   "q": "Where does the client's address come from?",
+   "a": "From the CRM: crm_get_bill_to shows what the invoice will print, and the address is set on the company or contact."
+  }
+ ],
+ "related": [
+  "/mcp/tools/recurring-billing/",
+  "/mcp/tools/companies/",
+  "/mcp/tools/contacts/",
+  "/mcp/tools/invoices/crm-send-invoice/",
+  "/mcp/tools/mailboxes/",
+  "/crm/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_*invoice*, crm_get_invoicing_settings, crm_update_invoicing_settings, crm_get_invoicing_options, crm_get_bill_to"
+ ],
+ "updated": "2026-12-10"
+}

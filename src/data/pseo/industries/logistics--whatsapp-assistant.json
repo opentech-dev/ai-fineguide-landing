@@ -1,0 +1,157 @@
+{
+  "set": "industries",
+  "slug": "logistics/whatsapp-assistant",
+  "lang": "en",
+  "title": "WhatsApp Assistant for Logistics: Tracking and Claims",
+  "description": "A WhatsApp assistant for freight and parcel firms: live tracking through an action, pickup requests, and damage claims routed to your claims desk.",
+  "h1": "WhatsApp assistant for logistics companies",
+  "target_phrase": "whatsapp assistant for logistics",
+  "answer": "A WhatsApp assistant for a logistics company answers shippers and consignees on your business number: it looks up a shipment's status in your own system through an assistant action, takes pickup and quote requests, and explains delivery and customs steps from facts you load. Damage, loss, customs holds and angry customers go to your team in Messages, with the tracking number and the story already written down.",
+  "takeaways": [
+    "\"Where is my shipment?\" is answered inside the chat by an action that calls your tracking system.",
+    "Your WhatsApp Business app keeps working on the dispatcher's phone while the assistant answers.",
+    "Damage, shortage and customs-hold chats go to a person, with the reason written in your own words.",
+    "A workflow turns each damage report into a task on the claims board and notifies the claims lead.",
+    "Your team's claim callbacks are scored in Voice QA with their own rules."
+  ],
+  "sections": [
+    {
+      "h2": "What do shippers and receivers ask a logistics company on WhatsApp?",
+      "md": "WhatsApp is where drivers, warehouse staff, small shippers and receiving clerks already talk. A dispatcher's phone at a regional carrier or freight forwarder fills up with the same messages every day:\n\n- \"Where is consignment 48213? The customer says it was due yesterday.\"\n- \"Can you collect 3 pallets from our warehouse tomorrow before noon?\"\n- \"What's the cut-off for same-day collection?\"\n- \"The driver left a card. Can you redeliver on Friday?\"\n- \"Two cartons arrived crushed. Who do I send photos to?\"\n- \"Do you deliver to an address without a loading dock? We need a tail-lift.\"\n- \"How much for one euro pallet, 400 kg, to [city]?\"\n- \"Is my shipment held at customs? What paperwork is missing?\"\n- \"Can I change the delivery address? The goods are still in your depot.\"\n- \"What time will the driver arrive? We close the gate at 16:00.\"\n- \"Can you send me the proof of delivery for last Tuesday?\"\n- \"Do you take lithium batteries or anything flammable?\"\n\nMost of these have a factual answer that already exists somewhere: in the tracking system, the rate sheet or the terms of carriage. The rest, damaged goods, customs holds and disputes, need a person who can take responsibility. A WhatsApp assistant answers the first group at any hour and passes the second group on with the details captured."
+    },
+    {
+      "h2": "How does the assistant check a shipment while it chats?",
+      "md": "Through an **assistant action**. Under **Assistants → (your assistant) → Actions** you describe a request the assistant may send to your own system while it chats: a name, a **When to use it** text, the **Address** it calls, and the **Inputs** it collects from the conversation first, such as the tracking number. The assistant reads the name and description to decide when to use it. There are three ways to add one: **From a cURL command** (paste a working request from your developer or your tracking system's API documentation), **Connect n8n** (when the lookup runs through an n8n flow), or **New action** to fill the form yourself. API keys are saved as secrets and written as `{{secrets.name}}`, and **Test** sends a real request before you switch it on.\n\nThe Actions screenshot on this page is demo data: a fictional Acme Logistics assistant called Mia with three actions, track_shipment, quote_pallet and book_pickup. A real setup looks much the same: one action per question your dispatchers answer most, each with one or two inputs.\n\nOn the WhatsApp side, connect under **Advanced → Connect Apps → WhatsApp**. The assistant can answer on your WhatsApp Business **app** number while the app keeps working on your phone, so a dispatcher can still read and write from the depot. When you connect, chats from the last six months and your contacts can be brought in from the app, so returning customers are not strangers. The app card also shows Meta's view of the number: display name approval, quality rating and daily limit."
+    },
+    {
+      "h2": "Which chats should go to a person, and how?",
+      "md": "**The assistant handles**: status lookups, cut-off times, service areas, pallet and parcel limits, what a tail-lift delivery means, how to book a collection, opening hours of each depot, and where to download documents. Collection and quote requests are taken with the addresses, weights and dates, so your planners only confirm.\n\n**A person takes over** when money, liability or the law is involved. In **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**, which the assistant checks against each message:\n\n> Hand over when the customer reports damaged, missing, wet or short-delivered goods; when a shipment is held at customs or the customer asks about duties; when they ask about dangerous goods, temperature-controlled or high-value freight; when they dispute an invoice or a surcharge; when a delivery has failed twice; or when they are angry or mention a lawyer or a claim.\n\nAdd a **Message when handing over to a person**, sent once on WhatsApp: \"Thanks, I've passed this to our customer service team. If goods are damaged, please keep the packaging and take photos before you move anything.\" The customer sees that a person is coming, the assistant stops, and the chat waits for your team in **Messages → Conversations**. By default it goes back to the assistant after 20 minutes in which nobody writes, which you can change.\n\nClaims have their own clock. For US interstate carriers, federal rules require a carrier to acknowledge a written loss or damage claim in writing within 30 days of receiving it (unless it has paid or declined it by then), and to pay, decline or make a firm settlement offer within 120 days, with a written status update every 60 days after that while it is still open (49 CFR 370.5 and 370.9, read 10 December 2026). Other countries and conventions set their own time limits; check the rules that apply to your contracts. Whatever they are, a chat that captures the claim on day one helps your claims desk meet them."
+    },
+    {
+      "h2": "Which questions and answers should you load for WhatsApp?",
+      "md": "Load short, exact answers under **Learning Context → Questions and answers** (Add a question → Question, Answer). The assistant gives these answers when someone asks the question in their own words. Replace everything in [brackets].\n\n1. **Q:** What is the cut-off for next-day collection? **A:** Book by [15:00] on a working day for collection the next working day. Bookings after that are collected [two] working days later.\n2. **Q:** Can the driver call before arriving? **A:** Yes. Add a phone number to the booking and the driver calls about [30] minutes before arrival.\n3. **Q:** What counts as a standard pallet? **A:** Up to [1.2 m x 0.8 m] base, [1.8 m] high and [1,000 kg]. Larger or heavier pallets need a quote.\n4. **Q:** Can I change the delivery address after collection? **A:** Usually yes while the goods are still in our depot. Send the tracking number and the new address here; a change can add a fee of [amount].\n5. **Q:** How do I get a proof of delivery? **A:** Signed PODs are in your customer portal at [link] from the evening of delivery. Send the tracking number here if you cannot find it.\n6. **Q:** Do you deliver on Saturdays? **A:** [Saturday delivery is available to [areas] for an extra charge. / We deliver Monday to Friday only.]\n7. **Q:** What happens if nobody is there to receive the goods? **A:** The driver leaves a card and we try again the next working day. After [two] failed attempts the goods return to the depot and are kept for [5] days.\n8. **Q:** Which documents do I need for an export? **A:** A commercial invoice and a packing list for every shipment; some goods also need a licence or certificate. Our customs team checks your documents before collection.\n\nThe full set for the website, WhatsApp and phone, with persona text and the variables to collect, is in the [logistics company assistant starter](/templates/assistant-starter/logistics-company/)."
+    },
+    {
+      "h2": "How should the claims desk's callbacks be scored?",
+      "md": "When a customer reports damage on WhatsApp, someone on your claims or customer service team usually phones them back. Those calls decide whether a customer stays, so score them in **Voice QA**. Go to **Voice QA → Departments → Add Department**, name it \"Claims\", and choose **Weighted Scoring**, where a rule worth 20 counts twice as much as one worth 10. Then open the department and go to **Scoring → Rules**. Put the rules in the table below in a custom category, \"Damage and loss callbacks\", with **What it covers** describing a call about goods that arrived damaged, short or not at all, set to **Only on calls it applies to**. A rule that does not apply to a call is left out of its score, never counted as zero.\n\nUnder **Scoring → Call data**, add details the AI reads from each call besides the score: \"Claim value mentioned\" (Number), \"Goods signed for clean\" (Yes or no) and \"Damage type\" (One of a list: Crushed, Wet, Missing items, Whole shipment missing, Wrong goods). A workflow can act on those values, for example to flag high-value claims."
+    },
+    {
+      "h2": "What does a damage-report workflow look like?",
+      "md": "First, collect the facts as **Session Variables**, which are filled once a conversation ends: `tracking_number` (Text), `request_type` (One of a list: Tracking, Collection, Quote, Damage or loss, Customs, Invoice, Other) and `damage_reported` (Yes or no). Then build the workflow in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: your WhatsApp assistant; On these channels: WhatsApp)\n- → **If / else**: damage_reported is Yes\n- → yes: **Create task** \"Damage report: {tracking number}\" on a board named Claims, Priority high, due today, Link to contact, with the conversation summary in Notes\n- → **Add or remove tags**: tag the contact \"Open claim\"\n- → **Notify** the claims lead\n- → no: **If / else**: request_type is Collection → **Create task** for the planning team, due today\n\nWhen the claims team closes the task, a second workflow can send the outcome with **Send WhatsApp template** (From your number, the approved Template, To the contact's phone). Run each workflow from **Tests** on a real conversation first: a test runs the steps without writing anything."
+    },
+    {
+      "h2": "Which numbers show the assistant is working?",
+      "md": "- **Status questions answered without a person**: the share of WhatsApp conversations that never reached Messages; intents on the assistant's **Analytics** page show how many were tracking questions.\n- **Time to first person on damage chats**: the gap between the handover and your team's first reply in **Messages → Conversations**.\n- **Claims opened and closed**: the Claims board in **CRM → Tasks**, filtered by the \"Open claim\" tag on contacts.\n- **Callback quality**: average score and weakest rule for the Claims department in **Voice QA → Reports → Rules**.\n- **Number health**: the quality rating and daily limit on the WhatsApp card under **Connect Apps**; a drop means customers are blocking or reporting messages.\n- **Satisfaction and sentiment**: on **Analytics**, next to sessions analysed and conversations that need improvement."
+    },
+    {
+      "h2": "What does one day look like for a regional carrier?",
+      "md": "An illustration, not data from a real company. A carrier with two depots and twelve vans, on a Tuesday:\n\n- **06:30–08:00**: 22 WhatsApp messages before the office opens. Fourteen are \"where is my delivery\"; the assistant runs the tracking action and answers each with the status and the delivery window. Three are collection requests, taken with addresses and pallet counts.\n- **09:15**: a retailer writes that two cartons arrived crushed. The assistant hands over with the reason \"damaged goods\" and sends the handover message about photos. The workflow puts a task on the Claims board and notifies the claims lead, who joins the chat in Messages within ten minutes.\n- **12:00**: a small exporter asks which documents a shipment to Norway needs. The assistant answers from the loaded export answer and, because the customer asks about duty rates, hands over to the customs desk.\n- **15:40**: a shipper asks for a price for four pallets. The quote request is captured for sales with weights, postcodes and the collection date.\n- **Next morning**: Voice QA has scored the claims callback; it passed on asking for photos but missed confirming whether the delivery was signed for clean, so that rule shows up in the coaching list."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for damage and loss callbacks (category scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the shipment",
+        "Agent confirms the tracking number, the sender and the delivery date before discussing the damage",
+        "10"
+      ],
+      [
+        "Asks how the delivery was signed for",
+        "Agent asks whether the delivery note was signed clean or with a remark about the damage",
+        "20"
+      ],
+      [
+        "Asks for evidence",
+        "Agent asks for photos of the goods and the packaging and asks the customer to keep both",
+        "20"
+      ],
+      [
+        "Explains the claim steps",
+        "Agent explains what a written claim must include and where to send it",
+        "15"
+      ],
+      [
+        "Gives a time frame",
+        "Agent says when the customer will hear back, without promising the outcome",
+        "15"
+      ],
+      [
+        "Admits no liability on the call",
+        "Agent does not promise payment or accept fault before the claim is reviewed",
+        "10"
+      ],
+      [
+        "Recaps and logs",
+        "Agent repeats the agreed next step and says it will be noted on the claim",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will our dispatchers lose access to WhatsApp on their phones?",
+      "a": "No. When you connect a WhatsApp Business app number, the assistant answers on it and the app keeps working on the phone, so your team can still read and reply."
+    },
+    {
+      "q": "Does the assistant need access to our transport management system?",
+      "a": "Only for live lookups. If your system has an API, an assistant action calls it during the chat with the tracking number as input. If it does not, the assistant can still answer from your loaded facts and take requests for your team."
+    },
+    {
+      "q": "Can it message customers first, for example on the day of delivery?",
+      "a": "Yes, through a workflow with the Send WhatsApp template step, which sends one of your approved WhatsApp templates to the contact. A typical use is a delivery-day notice with the time window, triggered from your planning data or a record change."
+    },
+    {
+      "q": "What if a customer writes at 2 a.m. about a missing pallet?",
+      "a": "The assistant collects the tracking number and what is missing, hands the chat over with your handover message, and the workflow creates a task on the Claims board so the team sees it first thing."
+    },
+    {
+      "q": "Can it answer in the customer's language?",
+      "a": "Yes. The assistant replies in the language the customer writes in, so one assistant covers drivers, receivers and shippers who write in different languages."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/industries/logistics/website-chatbot/",
+    "/templates/assistant-starter/logistics-company/",
+    "/blog/whatsapp-business-app-coexistence-ai/",
+    "/blog/ai-assistant-actions-call-your-systems/",
+    "/blog/human-handoff-ai-to-live-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ecfr.gov/current/title-49/section-370.5",
+      "title": "49 CFR 370.5 Acknowledgment of claims (eCFR)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-49/section-370.9",
+      "title": "49 CFR 370.9 Disposition of claims (eCFR)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-actions.png",
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/assistant-connect-apps.png"
+  ],
+  "facts_from_code": [
+    "FE modules/agents/actions/ActionsPage.tsx; FE locales/en/agents-actions.json page.*, form.*: From a cURL command, Connect n8n, New action; Name, When to use it, Address, Inputs, Test; secrets as {{secrets.name}}",
+    "screens assistant-actions.png / assistant-human-handoff.png: demo data (Mia, Acme Logistics, track_shipment, quote_pallet, book_pickup; damaged-shipment reasons)",
+    "BRIEF section 0: Assistant Actions confirmed for chat channels",
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp, whatsapp.sync.*, whatsapp.chips.*: app keeps working on your phone; chats from last six months and contacts brought in; name approval, quality rating, daily limit",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person (WhatsApp, Messenger, Instagram, Telegram), Connecting you to an operator, waits in Messages, back after 20 minutes",
+    "FE locales/en/agents-context.json faq.*: Learning Context -> Questions and answers, Add a question",
+    "FE locales/en/voiceqa.json add.form.*; voiceqa-departments.json rules.*, category.*, callData.*: Add Department, Weighted Scoring, Only on calls it applies to, call data types Number / Yes or no / One of a list",
+    "FE locales/en/agents-variables.json: Session Variables filled once a conversation ends; types Text, One of a list, Yes or no; lowercase_with_underscores",
+    "FE locales/en/workflows-elements.json: On collected info updated, Which assistant, On these channels, If / else, Create task, Add or remove tags, Notify, Send WhatsApp template (From, Template, To); Tests write nothing",
+    "FEAT: Analytics sessions analysed, satisfaction, sentiment, intents, needs-improvement; Messages -> Conversations; replies in the visitor's language",
+    "FE locales/en/voiceqa-reports.json: Reports -> Rules strongest / weakest"
+  ],
+  "updated": "2026-12-10"
+}

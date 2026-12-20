@@ -1,0 +1,13 @@
+---
+// One /guides/<slug>/ page (a how-to guide) per record in src/data/pseo/guides/ that passes the quality gate
+// (src/pseo/gate.mjs): the job, its steps in the app with the app's own screens (HowTo), a worked example, questions.
+import PseoPage from '../../../components/pseo/PseoPage.astro';
+import { pseoRecords, parts, type PseoRecord } from '../../../pseo/site';
+
+export async function getStaticPaths() {
+  return (await pseoRecords('guides')).map((record) => ({ params: { slug: parts(record)[0] }, props: { record } }));
+}
+const { record } = Astro.props as { record: PseoRecord };
+---
+
+<PseoPage record={record} />

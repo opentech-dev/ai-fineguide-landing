@@ -1,0 +1,158 @@
+{
+  "set": "industries",
+  "slug": "coworking-spaces/crm",
+  "lang": "en",
+  "title": "CRM for Coworking Spaces: Members, Offices, Renewals",
+  "description": "CRM for coworking operators: pipelines for offices, desks and virtual offices, broker deals, notice and move-out tasks, renewal calls and lost reasons.",
+  "h1": "CRM for coworking spaces",
+  "target_phrase": "crm for coworking spaces",
+  "answer": "A CRM for a coworking space tracks three kinds of sale: team offices that need a tour and a proposal, desk memberships that start with a trial day, and virtual office services that need checks before they go live. Each member company holds its people, agreements and calls; notices, move-ins and renewal dates are tasks with owners; and lost reasons show whether you lose on price, space or location.",
+  "takeaways": [
+    "Separate pipelines for team offices, desk memberships and virtual offices, each with its own stages.",
+    "Companies hold the member team; deal types ask for desks, office number, term and broker every time.",
+    "Notice, move-out, renewal and address-service checks are typed tasks with deadlines on the board.",
+    "The Deal won template starts move-in tasks; a scheduled check puts every new notice in front of the general manager the same day.",
+    "Voice QA scores renewal and notice calls, where most revenue is kept or lost."
+  ],
+  "sections": [
+    {
+      "h2": "What does a coworking operator need to see in the CRM?",
+      "md": "A coworking business sells the same square metres again and again, so most of its revenue is decided after the first sale: whether a team renews, grows into a bigger office or gives notice. The questions a general manager asks on Monday morning:\n\n- Which team offices come up for renewal in the next 90 days, and has anyone spoken to them?\n- Which members gave notice this month, and why?\n- Which tours from last week have no proposal yet?\n- Which deals came through a broker, and which commissions are due?\n- Which virtual office customers are still waiting for their checks before mail handling starts?\n- Which companies have grown by three or more people since they joined, and would a bigger office suit them?\n- Did the people who chatted on the website at night ever come for a tour?\n\nFineGuide's CRM keeps contacts, companies, deals and tasks, each with a timeline, files, and the chats and calls linked to it. Here is a setup built around those questions."
+    },
+    {
+      "h2": "Which pipelines and deal types suit a coworking space?",
+      "md": "Create three pipelines under **CRM → Deals → Create New Pipeline**:\n\n| Pipeline | Stages |\n|---|---|\n| Team offices | Enquiry → Tour booked → Tour done → Proposal sent → Agreement out → Signed → Moved in |\n| Desk memberships | Enquiry → Trial day booked → Trial done → Joined |\n| Virtual office | Enquiry → Checks requested → Checks complete → Active |\n\nUnder **CRM → Settings → Deal types**, add a type for each product. Fields added to a type are asked for whenever a deal of that type is made:\n\n- *Team office*: Desks, Office number, Location, Start date, Term in months, Broker (Yes or no).\n- *Dedicated desk* and *Hot desk*: Location, Start date, Meeting room hours included.\n- *Virtual office*: Services (Mail handling, Mail scanning, Registered address, Meeting room hours), Checks complete (Yes or no).\n\nPut the agreement value for its whole term in **Value**, and a **Probability %** per stage (Tour done 30%, Proposal sent 50%, Agreement out 80%), so the **Weighted forecast** shows what the next quarter's sales are likely to add. Always link the deal to the member's **company**: when a team of four grows to eleven, the company page shows its first desk deal, its office move and every renewal on one timeline.\n\nBrokers bring many team office deals. Add each broker as a company and as a **Lead source**, and give the *Team office* type a *Commission due* task (see below) so payments to brokers are not forgotten."
+    },
+    {
+      "h2": "Which tasks keep notices, move-ins and renewals on time?",
+      "md": "Under **CRM → Settings → Task types**, create types with their own fields:\n\n- *Tour*: Location, Visitors. Due at the tour time.\n- *Renewal conversation*: Office number, Current term ends. Due 90 days before the end of the term.\n- *Notice received*: Office number, Last day. Created the day notice arrives.\n- *Move-out inspection*: Office number, Keys and cards returned (Yes or no).\n- *Address service checks*: Documents received (Yes or no). Due before mail handling starts.\n- *Commission due*: Broker, Amount.\n\nTick **Show on card** for Office number and Last day, so the tasks board reads like the community team's wall planner. Tasks with a deadline sync both ways with Google Calendar, so a renewal conversation sits in the manager's diary next to the tours.\n\n**Address services carry their own duties.** In the UK, HMRC's guidance says a business whose work is to provide a registered office, business, correspondence or administrative address is a trust or company service provider, that it must register with HMRC for money laundering supervision unless it is already supervised by another body, and that it must not run that business until HMRC has confirmed its application (GOV.UK, read 10 December 2026). The *Virtual office* pipeline's \"Checks requested\" stage and the *Address service checks* task make sure no customer's mail service starts before your own checks are done. Check what applies in each country where you operate."
+    },
+    {
+      "h2": "Which lost reasons tell a coworking operator something useful?",
+      "md": "Under **CRM → Settings → Lost reasons**, list them in the order the team will pick from:\n\n- Price\n- Location or commute\n- No office of the right size free\n- Start date too far away\n- Team went remote\n- Chose another space\n- No reply after the tour\n- Notice given (for renewals that were not won)\n\n**Won reasons**: Location, Community and events, Flexible term, Meeting rooms included, Price, Grew from a desk membership.\n\n**Lead sources**: Website chat, Walk-in, Broker, Member referral, Listing site, Event, Phone.\n\nAfter a few months, \"No office of the right size free\" next to \"Grew from a desk membership\" tells you whether to turn two four-person offices into one eight-person office. \"No reply after the tour\" is the reason to watch: those are people your team stopped calling."
+    },
+    {
+      "h2": "Where do leads from the chat and the phone come in?",
+      "md": "With lead collection on in the [coworking website chat](/industries/coworking-spaces/website-chatbot/), a visitor who asks about an office is saved as a contact with the team size, membership type and start date they gave, the chat is linked, and a follow-up task due in 24 hours is created when the chat showed interest. Turn those values into contact fields under **CRM → Settings → Custom fields** with \"Create or refresh contact fields from what your assistants collect\".\n\nFor the companies themselves, add custom fields on companies such as Headcount and Locations used. Members who call your main number can be greeted by an AI phone assistant that takes a callback request; the request arrives in the CRM as a callback task with the caller's number and what they asked."
+    },
+    {
+      "h2": "Which workflows should run on member records?",
+      "md": "**1. Deal won.** In **Workflows → Templates**, choose **Deal won** and **Use this template**, which makes a draft copy. As shipped, it sends the won deal to a billing system through an HTTP request, makes three tasks for the deal's owner (kickoff tomorrow, setup in 3 days, check-in in 14 days), tags the company \"Customer\" and emails the contact a welcome. For a coworking space, rename the tasks *Access cards and keys*, *Desk and office set-up* and *Two-week check-in*, rewrite the welcome email with the Wi-Fi, house rules and community manager's name, and point the billing step at your membership or billing system, with its key under Workflow secrets, or remove it.\n\n**2. A notice reaches the general manager the same day.** Agree one habit in the community team: whoever receives a notice creates the *Notice received* task with a title that starts \"Notice:\", for example \"Notice: office 4.12, last day 31 March\". Then, in **Workflows → Yours → New workflow**:\n\n```text\nWHEN  On a schedule\n      Times: 09:00, 13:00, 17:00\n      Days:  Monday … Friday\n1. Find records   (step id: find_notices)\n     Find: Tasks\n     Where: Title   contains  Notice:\n            Status  is        Todo\n   ├─ Found records → For each  (List to loop over: Matching tasks; Call each item: task)\n   │      Notify  Tell: general manager   Subject: {{item.title}}\n   │              What it says: {{item.description}}\n   │              Links to: A task — That record's id: current item › Task ID\n   │      Notify  Tell: sales lead        Subject: Office coming free: {{item.title}}\n   └─ No matches → nothing\n```\n\nThe manager books the *Exit conversation* for the next day and the *Move-out inspection* for the last day, then moves the notice task to In Progress. Until that happens, the notice returns at each check, so a notice handed in late on a Friday is back in front of the manager on Monday morning.\n\n**3. Stale deals.** The template **Stale deals, weekday mornings** finds open deals that have sat in their stage for more than 7 days with no open task at 9:00 on weekdays, gives each owner a follow-up task due tomorrow and tells the sales manager how many. Shorten it to 3 days for the Team offices pipeline: a company that toured on Monday is touring two more spaces this week.\n\nRun each in **Tests** on a real record first; a test writes nothing."
+    },
+    {
+      "h2": "How are renewal and notice calls scored?",
+      "md": "The call when a member's term is ending, or when they have just given notice, keeps or loses a year of revenue. Add a \"Member renewals\" department in **Voice QA → Departments → Add Department** with **Weighted Scoring**, and the rules in the table under **Scoring → Rules**, in a category scored **Only on calls it applies to** whose \"What it covers\" describes a member discussing renewal, notice, downsizing or moving to another office. Under **Call data**, add `renewal_intent` (One of a list: Renewing, Growing, Shrinking, Leaving, Undecided) and `reason_given` (Text). A **Needs attention** tab for calls where the rule \"Offers an alternative\" scored zero shows the manager whom to call back this week. Each contact's calls show their Voice QA score on the contact page."
+    },
+    {
+      "h2": "Which numbers should a coworking manager watch?",
+      "md": "- **Won revenue** and **Weighted forecast** on the **CRM Dashboard**, per pipeline.\n- **Win rate** for team offices after a tour: the clearest measure of the tour itself.\n- **Avg. days to win**: from enquiry to signed agreement; brokers' deals often move faster.\n- **Why deals were lost**: price, space or location.\n- **New deals by source**: brokers against your own website chat and referrals.\n- **Overdue tasks** in **CRM → Tasks**, above all *Renewal conversation* and *Address service checks*.\n- **Renewal call outcomes** in **Voice QA → Reports**, and the weakest rule under **Rules**."
+    },
+    {
+      "h2": "What does a week in the community team look like? An example",
+      "md": "An illustration for a three-site operator, not real data:\n\n- **Monday 9:00**: the stale deals workflow gives the sales lead five follow-up tasks: three tours with no proposal, two trial days with no decision.\n- **Monday 11:00**: a design studio gives notice on office 4.12, and the community manager logs \"Notice: office 4.12\". At 13:00 the check tells the general manager, who books an exit conversation for Tuesday, and the sales lead learns that a six-desk office frees up in two months.\n- **Tuesday**: in the exit conversation the studio says it needs four more desks. The manager offers office 2.03 at the other site; Voice QA later marks the call \"Growing\" rather than \"Leaving\".\n- **Wednesday**: a virtual office deal sits in \"Checks requested\"; the *Address service checks* task is overdue, so mail handling stays off until the documents arrive.\n- **Friday**: two broker deals are signed. **Deal won** creates the access card and set-up tasks, and a *Commission due* task for each broker."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for member renewal and notice calls (scored only on calls they apply to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Asks why",
+        "Asks what has changed for the team before discussing terms",
+        "20"
+      ],
+      [
+        "Checks the team's plans",
+        "Asks about headcount and days in the office for the next 6 to 12 months",
+        "15"
+      ],
+      [
+        "Offers an alternative",
+        "Offers a smaller or larger office, another site, desks or a different term where it fits",
+        "25"
+      ],
+      [
+        "States the dates",
+        "Confirms the notice period, the last day and any renewal deadline",
+        "15"
+      ],
+      [
+        "Agrees a next step",
+        "Agrees a date for a decision, a viewing of another office or the move-out inspection",
+        "15"
+      ],
+      [
+        "Recaps in writing",
+        "Says what was agreed will be sent by email",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Should members be contacts or companies?",
+      "a": "Both. The company is the member; its people are contacts linked to it. Deals for desks, offices and renewals all hang off the company, so its whole history is on one page."
+    },
+    {
+      "q": "How do we stop a renewal date passing unnoticed?",
+      "a": "Create a Renewal conversation task 90 days before the term ends, assigned to the manager. It shows on the tasks board and in their Google Calendar."
+    },
+    {
+      "q": "Can we see which brokers bring the best deals?",
+      "a": "Yes. Record each broker as a lead source, and New deals by source and Win rate on the CRM Dashboard show which ones bring deals that are signed."
+    },
+    {
+      "q": "Can chat leads become deals automatically?",
+      "a": "Yes. Leads from the website chat arrive as contacts with what they told the assistant, and a workflow on collected info can create the deal in the right pipeline."
+    },
+    {
+      "q": "Can the Deal won email include our Wi-Fi and house rules?",
+      "a": "Yes. The welcome email in the Deal won template is yours to rewrite before you turn the workflow on."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/coworking-spaces/website-chatbot/",
+    "/templates/workflow/deal-won/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/templates/assistant-starter/coworking-space/",
+    "/blog/what-is-an-ai-crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/guidance/check-if-you-need-to-register-for-money-laundering-supervision-if-youre-a-trust-or-company-service-provider",
+      "title": "Check if you need to register for money laundering supervision if you're a trust or company service provider - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-companies-list.png",
+    "media/screens/crm-tasks-board.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm.json nav.*; FEAT CRM: contacts, companies, deals, tasks each with timeline, files, linked chats and calls",
+    "FE locales/en/crm-pipelines.json selector.create 'Create New Pipeline'; form.fields.value, probability 'Probability %', company",
+    "FE locales/en/crm-settings.json dealTypes / taskTypes / typeFields: fields asked for whenever a deal or task of this type is made; customFields.entities companies (custom fields on companies)",
+    "FE locales/en/crm-settings.json fieldForm.showOnCard.*: Show on card on the task board",
+    "FEAT / CLIN CalendarPage: two-way Google Calendar sync of tasks with a deadline",
+    "FE locales/en/crm-settings.json lostReasons / wonReasons / leadSources",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal; FE locales/en/crm-settings.json customFields.sync.title",
+    "CLIN: API modules/voice/voice.service.ts createCallbackTask: callback task with phone and request",
+    "API modules/workflow/templates/deal-won.template.ts: HTTP request to billing with secret, kickoff tomorrow / setup in 3 days / check-in in 14 days, company tagged Customer, welcome email",
+    "API modules/workflow/templates/stale-deals-weekday-mornings.template.ts: 9:00 weekdays, more than 7 days in stage, no open task, task due tomorrow, notify",
+    "Notice title word \"Notice:\" is a team convention for tasks people create; API templates stickyNotes: Tests write nothing",
+    "FE locales/en/workflows-elements.json triggers.schedule.*; FE workflows-help.json manual.triggers.schedule.* (Times, Days, the workflow's own time zone under More -> Settings, a slot missed by more than five minutes is skipped); API workflow/schema/workflow-data.ts:645-647 (a scheduled run starts with nothing but the organization)",
+    "API prisma/schema.prisma model Task (@wf expose Title, Description, Deadline, Priority, Board, Status); API workflow/workflow-crm.service.ts:1333-1337 (task status/board/assignee), :1410-1420 (named by name, case-insensitive), :1553-1595 (text columns, contains, case-insensitive); engine/context.ts CrmListFilter (rules AND-combined); FE workflows-elements.json findMany.* (Find, Tasks, Where); never archived, at most 500",
+    "FE workflows-elements.json forEach.* (List to loop over: Matching tasks; Call each item), notify.* (Tell, Subject, What it says, Links to); API workflow-engine.service.ts:998-1020 (inside the loop {{item.title}}, {{item.description}}, task id); engine/handlers/notify.handler.ts:1-23",
+    "API crm/task-status/task-status.service.ts:7-11 (default columns Todo, In Progress, Done): a task found by Status is Todo is found again at each scheduled time until it is moved on",
+    "FE workflows-help.json sections.testing.body.* (Tests runs the workflow without notifying anyone)",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*, attention.*: Weighted Scoring, Only on calls it applies to, call data One of a list / Text, Needs attention tabs; FEAT each CRM contact's calls show their Voice QA score",
+    "screen crm-dashboard.png: Won revenue, Weighted forecast, Win rate, Avg. days to win, Why deals were lost, New deals by source"
+  ],
+  "updated": "2026-12-10"
+}

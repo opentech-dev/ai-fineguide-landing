@@ -1,0 +1,118 @@
+{
+  "set": "templates",
+  "slug": "call-script/webinar-attendance-confirmation",
+  "lang": "en",
+  "title": "Webinar Attendance Confirmation Call Script (AI Survey)",
+  "description": "A webinar confirmation call script run as an AI survey: will they join live, is the start time right where they are, do they have the link, their question.",
+  "h1": "Webinar attendance confirmation call script",
+  "target_phrase": "webinar attendance confirmation call",
+  "answer": "This script calls webinar registrants one or two days before the session as an AI survey campaign. After consent, the assistant asks whether they will join live, checks the start time in their own location, confirms they have the joining link and collects the question they want the speaker to answer. The host gets an attendance forecast, links to resend and a list of audience questions.",
+  "takeaways": [
+    "Turns a registration list into a forecast of live attendees, recording-only and drop-outs.",
+    "Checks the start time in each registrant's own location.",
+    "Missing joining links are collected and resent the same afternoon.",
+    "Audience questions reach the speaker the day before.",
+    "The call mentions no products or other events."
+  ],
+  "sections": [
+    {
+      "h2": "The webinar attendance confirmation script",
+      "md": "Set up the campaign with these blocks, in wizard order, and fill in the [brackets] with your session details.\n\n```text\nCAMPAIGN DETAILS\nName:           [Webinar title] - attendance check\nCampaign type:  Survey (answers are extracted per call into a report)\nDescription:    Registrants for [webinar title] on {{webinar_date}}, called 1-2 days\n                before. Confirm they plan to join, the start time where they are,\n                that they have the link, and their question for the speaker.\n\nAI AGENT\nAssistant:      [your voice assistant]\nFirst message:  Hi {{firstName}}, this is the automated assistant from [Company],\n                calling from [number] about the webinar you signed up for.\nPrompt:\n  You call people registered for \"[webinar title]\" on {{webinar_date}} at [start time\n  and time zone]. Speaker: [name, role]. Length: [60] minutes. Speak briefly.\n  - This is a reminder, not a sales call. Do not mention products, prices, trials or\n    other events.\n  - If they ask what the webinar covers, use only: [three-line agenda].\n  - If they cannot attend, tell them the recording will be emailed to registrants\n    [if true].\n  - If they want to unregister, confirm it, and ask no more questions.\n  - If they ask not to be called again, confirm and end the call.\n\nSURVEY QUESTIONS\nConsent (read exactly; required; a refusal ends the call):\n  \"I have three quick questions about the session on {{webinar_date}}. Is that okay?\"\n\nQ1  Are you planning to join the session live?\n    Answer type: One of the options you write\n    Options:     Yes, live / Probably / No, the recording is enough /\n                 No, please unregister me\n    Follow-up on Probably: \"Is there anything that might stop you joining?\"\n    Required:    on\nQ2  It starts at [start time, time zone]. Is that the right time where you are?\n    Answer type: They say yes or no\n    Follow-up on No: \"Which city are you in, so we can send you the local time?\"\n    Required:    off\nQ3  Have you got the joining link in your email?\n    Answer type: They say yes or no\n    Follow-up on No: \"Which email address should we send it to?\"\n    Required:    off\nQ4  What is the one question you would most like [speaker] to answer?\n    Answer type: Whatever they say\n    Required:    off\n\nPlaceholders: {{firstName}} (built in); {{webinar_date}} (contact custom field)\n\nRETRY LOGIC\nMax retry attempts:  1\nRetry on:            No answer - after 300 min\n                     Busy      - after 20 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nMaximum parallel calls: 5\n\nSCHEDULE\nStart:          two working days before the webinar\nLast day:       the day before the webinar\nCalling hours:  Mon-Fri 09:30-12:00 and 13:30-17:00 (business registrants)\nTime zone:      [the zone most registrants are in]\n```"
+    },
+    {
+      "h2": "What does a confirmation call change?",
+      "md": "Registration and attendance are different numbers. People sign up for a webinar weeks ahead, then the date arrives in the middle of a busy week, the invitation sits under fifty other emails, or the time was shown in a zone they misread. A two-minute call a day or two before deals with each of those: it reminds them, checks the start time in their own location, makes sure they have the link, and asks for the question they want answered.\n\nThat last question does double duty. The speaker gets real questions to build the session around, and a person who has asked something has a reason to turn up and hear the answer. For the host, Q1 turns a registration list into a forecast: how many expect to come live, how many only want the recording, and how many have quietly dropped out."
+    },
+    {
+      "h2": "Which rules apply to a reminder call by an AI voice?",
+      "md": "For calls to people in the United States, the FCC's Declaratory Ruling FCC 24-17 (released 8 February 2024, read 10 December 2026) confirms that AI technologies that generate human voices count as an \"artificial or prerecorded voice\" under the TCPA, so the calls need the prior express consent of the called party unless an emergency purpose or exemption applies. It also quotes the FCC rule that every such message must, at the beginning, clearly state the identity of the business responsible for the call.\n\nThe first message gives the company name and number in its opening line, and the prompt keeps the call to the webinar itself, with no products or other events. Your registration form is the place to say that registrants may get a reminder call. Rules differ by country, so check them for the regions on your list, especially when registrants are consumers rather than business contacts."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Global audiences**: one campaign calls everyone on one clock. Split registrants by region into two or three campaigns with their own calling hours, and keep the Q2 follow-up so anyone in an unexpected zone still gets the right local time.\n- **Big lists**: call only part of the list, for example registrants from target accounts or people who registered more than a week ago, and let email remind the rest.\n- **Workshops with limited seats**: add an option \"No, give my seat to someone else\" to Q1, then offer freed seats to your waiting list.\n- **Missing dates**: if webinar_date is empty for some contacts they are still called; the placeholder is left blank and the assistant is told it does not have that detail, so keep the date in the prompt as well.\n- **A series**: use **Duplicate** on the campaign page for each episode, change the title, date and agenda, and attach the new registrants."
+    },
+    {
+      "h2": "How does the host use the report?",
+      "md": "The survey report shows how Q1 splits across the four options, the share who confirmed the time and the link, and every speaker question in **Comments**. Filter Q3 by No to collect the email addresses that need the link resent, and act on them the same afternoon. Unregister the people who asked, so they are not sent the follow-up sequence.\n\nHand the speaker the Q4 answers, grouped by theme, the day before. After the event, compare the Yes, live count with actual attendance: a big gap points at the joining experience rather than the reminder. **Export** the survey report into the event's folder so the next session's forecast starts from real numbers."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the survey campaign",
+      "text": "In Telephony → Call Campaigns → New campaign, name it after the webinar and choose Survey."
+    },
+    {
+      "name": "Paste the agent texts",
+      "text": "Choose the assistant, paste the first message and the prompt with the agenda, speaker and start time, and insert {{firstName}} and {{webinar_date}}."
+    },
+    {
+      "name": "Write the consent and four questions",
+      "text": "Q1 is One of the options you write with a follow-up on Probably; Q2 and Q3 are They say yes or no with follow-ups on No; Q4 is Whatever they say.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    },
+    {
+      "name": "Load the registrants",
+      "text": "Import the registration export as a CSV or XLSX with a webinar_date column, or pick a segment of registrants in Telephony → Segments.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Retries, channel and schedule",
+      "text": "Set 1 retry for no answer after five hours and busy after 20 minutes, tick the three Do not retry on reasons, choose 5 parallel calls, then set the start, last day and calling hours."
+    },
+    {
+      "name": "Test and launch",
+      "text": "Place a test call, answer Probably and No to hear the follow-ups, then launch two working days before the session.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is a call too much for a free webinar?",
+      "a": "For a large public webinar, email reminders may be enough. Calls pay off for smaller sessions, sales webinars with named accounts, and training where attendance matters."
+    },
+    {
+      "q": "What if someone asks a detailed question about our product?",
+      "a": "The prompt keeps the assistant to the agenda. It records the question in Q4, so the speaker can answer it during the session."
+    },
+    {
+      "q": "Can the same campaign confirm in-person events?",
+      "a": "Change Q2 to the venue and Q3 to parking or access needs. For an in-person event with an offer attached, the event invitation script fits better."
+    },
+    {
+      "q": "How do we stop calling people who already unregistered?",
+      "a": "Remove them from the segment before launch. Anyone who asks on the call to unregister picks that option in Q1, and the prompt ends the questions there."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/templates/call-script/event-invitation/",
+    "/templates/call-script/b2b-nps-survey/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/voice-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "title": "FCC Declaratory Ruling FCC 24-17 on AI technologies and the TCPA (CG Docket No. 23-362, released 8 February 2024)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-survey-answers.png",
+    "media/screens/campaign-contacts.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.outreach / survey / promotion: write the script yourself; answers extracted per call into a report; accepted / declined / callback conversion report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message replaces the assistant's greeting, Call languages override for this campaign only, Custom script / Pitch script replaces the assistant's prompt, Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; other tokens are contact custom-field codes",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (commit c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail",
+    "FE locales/en/telephony-campaigns-wizard.json editor.*, questions.*: consent Required first, read out exactly as written, a refusal ends the call; A number on a scale / They say yes or no / One of the options you write (options as words) / Whatever they say; Required; follow-up question asked on chosen answers",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: pick segments or Add all CRM contacts (contacts with a phone number); BRIEF 4.7 CSV/XLSX import; Telephony -> Segments",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed each with Retry after (min), Do not retry on: Person declined the call / Conversation finished / Person asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Channel (SIP / PBX / Twilio trunk, its caller ID), Maximum parallel calls 1-100",
+    "FE locales/en/telephony-campaigns.json schedule.*, checklist.*: start, last day, calling hours per weekday, time zone (Every contact is called on this clock, wherever they are); Test call places a real call with the campaign's exact configuration; Duplicate copies as a new draft",
+    "FE locales/en/telephony-campaigns.json outcomeChart.labels.*: Outcome breakdown Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped; contacts.columns.*: Status, Retries, Last call, Duration, Recording, Result; contacts.row.playRecording, openVoiceQa",
+    "FE locales/en/telephony-campaigns.json surveyReport.*, comments.*: per-question answers, Average for scales, Yes share, comments filtered by question and answer with Respondent column; report.exportLabel survey report export"
+  ],
+  "updated": "2026-12-10"
+}

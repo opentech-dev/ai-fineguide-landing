@@ -1,0 +1,119 @@
+{
+  "set": "templates",
+  "slug": "call-script/gym-member-win-back",
+  "lang": "en",
+  "title": "Gym Member Win-Back Call Script (AI Campaign)",
+  "description": "An AI call script to win back former gym members: first message, comeback offer, pitch by leaving reason, retries, calling hours and consent checks.",
+  "h1": "Gym member win-back call script",
+  "target_phrase": "gym member win back script",
+  "answer": "This call script lets an AI voice assistant phone former gym or studio members with a comeback offer. It names the club and says it is an automated assistant in the first sentence, chooses its pitch from the reason each member left, does not pitch to people who moved or left for health reasons, stops calling anyone who says no, and runs as a promotion campaign with an accept-rate report.",
+  "takeaways": [
+    "Promotion campaign: one Offer, a Pitch script and an accepted / declined / callback report.",
+    "The pitch changes with the member's recorded leaving reason.",
+    "No pitch to members who moved away or left for health reasons.",
+    "Call only former members whose consent to automated calls you have recorded.",
+    "One retry; never retried after a decline or a request not to be called."
+  ],
+  "sections": [
+    {
+      "h2": "The win-back call script",
+      "md": "Copy each block into the campaign wizard as shown in the steps, and replace the [brackets] with your club's details.\n\n```text\nCAMPAIGN DETAILS\nName:           Win-back - former members, [month]\nCampaign type:  Promotion (pitch an offer; each call's outcome becomes a conversion report)\nDescription:    Members who left 2 to 12 months ago and agreed to be contacted by phone.\n                Goal: bring them back on the comeback offer.\n\nAI AGENT\nAssistant:      [your voice-enabled club assistant]\nFirst message:  Hi {{firstName}}, this is Sam, the automated assistant from [Club name].\n                You were a member with us until recently, and I'm calling with a comeback\n                offer. Have you got a minute?\n\nOffer:          First month back at [offer], no joining fee, for former members who rejoin\n                by [date].\n\nPitch script:\nYou are calling {{firstName}} {{lastName}}, a former member of [Club name] at {{home_club}}.\nWhen they left, the reason recorded was: {{leaving_reason}}.\n\n1. In the first sentence, say who you are, that you are the club's automated assistant, and\n   why you are calling.\n2. If it is not a good time, ask when to call back, thank them and end the call.\n3. Ask how they have been and whether they are still training anywhere. Listen.\n4. Choose your pitch from the recorded reason:\n   - Cost: mention the offer and the [off-peak plan] at [price].\n   - Not using it: mention [class packs of 5], which have no minimum term.\n   - Timetable: mention the new [early and late classes] at {{home_club}}.\n   - Unhappy with the club: say you are sorry, ask what went wrong, and offer a call from\n     the club manager. Do not pitch the offer unless they ask.\n   - Moving away or Injury or health: do not pitch. Wish them well, ask if they would like\n     to hear from us again, and end the call.\n5. If they are interested, explain the offer once, exactly as written above, and say the\n   membership team will send a link to rejoin by [WhatsApp / email] today.\n6. If they want to think, ask when to call back.\n7. If they say no, thank them and ask if they would like to stop receiving offers from the\n   club. Confirm what they choose.\n8. Never discuss health, injuries or exercise advice. Never criticise another gym.\n9. Close by repeating what was agreed and the club number [number].\n\nContact-field placeholders: {{firstName}}, {{lastName}}, {{home_club}}, {{leaving_reason}}\n(home_club and leaving_reason are contact custom fields; when one is empty the\ncall still goes out and the assistant works without it)\n\nRETRY LOGIC\nMax retry attempts:  1\nRetry on:            No answer  - retry after 1440 min (next day)\n                     Busy       - retry after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished - no need to redial\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nChannel:                 your Twilio or SIP channel with the club's caller ID\nMaximum parallel calls:  2\n\nSCHEDULE\nCalling hours:  Tue-Thu 11:00-13:00 and 17:30-19:30, Sat 10:00-12:00 (club time zone)\n```"
+    },
+    {
+      "h2": "When should a club run a win-back campaign?",
+      "md": "Former members are the cheapest new members a club can find: they know the building, the instructors and the app. A short phone campaign reaches people who ignore emails. Good moments to run it:\n\n- **January and September**, when people restart routines and compare gyms;\n- **after a change that answers a common leaving reason**: new early classes, an off-peak plan, a refurbished changing room;\n- **two to twelve months after leaving**: sooner feels pushy; much later, most people have settled elsewhere.\n\nWho to call matters more than what to say. Build the segment from contacts tagged \"Former member\" with a `leaving_reason` recorded and a note that they agreed to be contacted by phone. People who left because they moved away or for health reasons get a short, kind call with no pitch; the script handles that, but you can also leave them out of the segment entirely."
+    },
+    {
+      "h2": "Which calling rules apply to an automated win-back call?",
+      "md": "A win-back call is a marketing call, and placed by an AI voice it is treated as an automated call in many countries. Two examples:\n\n- **United States.** In its Declaratory Ruling of February 2024 (FCC 24-17), the Federal Communications Commission confirmed that the TCPA's restrictions on the use of \"artificial or prerecorded voice\" encompass current AI technologies that generate human voices, so such calls require the prior express consent of the called party, absent an emergency purpose or exemption. Where these calls introduce an advertisement or contain telemarketing, the Commission's rules require the caller to obtain the prior express written consent of the called party (47 CFR 64.1200(a)(2), (3)) (FCC, read 10 December 2026).\n- **United Kingdom.** Regulation 19 of the Privacy and Electronic Communications Regulations 2003 says a person shall neither transmit, nor instigate the transmission of, communications comprising recorded matter for direct marketing purposes by means of an automated calling or communication system, except where the called line's subscriber has previously notified the caller that they consent, and the caller's line identity is shown or a contact number is given (legislation.gov.uk, read 10 December 2026).\n\nSo: call only former members whose consent to such calls you have recorded, say in the first sentence who is calling and that it is an automated assistant, give the club number at the close, and keep calling hours sociable. Check the rules for your own country with your adviser before launching."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Placeholders**: {{firstName}}, {{lastName}}, {{name}}, {{email}} and {{phone}} come from the contact; {{home_club}} and {{leaving_reason}} must exist as contact custom fields. When a field is empty for a contact, the call still goes out: the assistant is told it does not have that detail and works around it without saying a placeholder aloud. A single-site studio can delete {{home_club}}.\n- **The offer**: the **Offer** field is what the report uses to decide whether a call was accepted, declined or a callback, so describe one clear offer. Two offers in one campaign make the results hard to read; run two campaigns instead.\n- **Outreach instead of promotion**: if you only want to ask former members back to an open day, use an Outreach campaign with a Custom script; you lose the accept-rate report.\n- **A survey first**: some clubs ask before they pitch. A Survey campaign with a consent question first, \"Why did you leave?\" (One of the options you write) and \"Would you consider coming back if we [changed X]?\" (They say yes or no) gives the reasons to build the next offer on.\n- **Language**: use **Call languages** to override the assistant's languages for this campaign only.\n- **Retries**: one retry is enough for a marketing call; set 0 for anyone you have already reached by email this month."
+    },
+    {
+      "h2": "How do you read the results?",
+      "md": "The promotion report shows the **Accept rate** (Accepted, Call back and Declined out of the people reached), **Sentiment** across calls, and the outcome breakdown: Completed, No answer, Busy, Rejected, Not interested, Failed and Skipped. A high Skipped count usually means many contacts lack `leaving_reason` or `home_club`.\n\nThen act on it: **Export** the accepted calls for the membership team to send the rejoin link the same day; give each Call back a task with the date they asked for; tag everyone who asked not to be contacted again \"No marketing\" in the CRM so the next campaign's segment leaves them out. The [fitness studio CRM page](/industries/fitness-studios/crm/) shows how to keep leaving reasons on contacts so the next campaign starts from better data."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start a promotion campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. In Campaign details, enter the name and description and choose Campaign type: Promotion."
+    },
+    {
+      "name": "Set the assistant, first message, offer and pitch",
+      "text": "In AI agent, pick the club's voice assistant, paste the First message, describe the Offer and paste the Pitch script, inserting the contact fields with the buttons so each placeholder is recognised."
+    },
+    {
+      "name": "Choose who is called",
+      "text": "In Segments, pick a segment built in Telephony → Segments from former members with consent to calls, or import a CSV or XLSX with the home_club and leaving_reason columns.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the outbound channel",
+      "text": "In Retry logic, set Max retry attempts to 1, the Retry on delays, and tick all three Do not retry on reasons. In Outbound channel, choose your channel and Maximum parallel calls 2, then check Review."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "On the campaign page, set the start date, last day, calling hours per weekday and the time zone. Place test calls to your own phone, then Launch.",
+      "screen": "media/screens/campaign-outcome-chart.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will former members know they are talking to an automated assistant?",
+      "a": "Yes. The first message says so in the first sentence. Keep that line in every version of the script."
+    },
+    {
+      "q": "What happens when someone left because of an injury?",
+      "a": "Step 4 tells the assistant not to pitch: it wishes them well, asks whether they would like to hear from the club again, and ends the call."
+    },
+    {
+      "q": "How are accepted calls counted?",
+      "a": "Each completed call is classified as accepted, declined or callback against the offer you described, and the promotion report shows the accept rate of the people reached."
+    },
+    {
+      "q": "Can we hear the calls before launching?",
+      "a": "Yes. Place test calls to your own phone first; they use the campaign's assistant, first message, script and outbound number."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/fitness-studios/crm/",
+    "/industries/fitness-studios/whatsapp-assistant/",
+    "/templates/assistant-starter/fitness-studio/",
+    "/voice-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "title": "Declaratory Ruling FCC 24-17: Implications of Artificial Intelligence Technologies on Protecting Consumers from Unwanted Robocalls and Robotexts - FCC",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/19",
+      "title": "The Privacy and Electronic Communications (EC Directive) Regulations 2003, regulation 19 - legislation.gov.uk",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-report.png",
+    "media/screens/campaign-outcome-chart.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.*: Campaign type outreach / survey / promotion (Pitch an offer; accepted / declined / callback conversion report)",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant, First message, Call languages override, Offer (used to classify accepted / declined / callback), Pitch script / Custom script, Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; custom-field codes from contact custom fields",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10; Retry on no answer / busy / failed with delay in minutes; Do not retry on declined / completed / asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Outbound channel, Maximum parallel calls; step3 segments, CSV/XLSX import",
+    "FE locales/en/telephony-campaigns-wizard.json questions.*: survey consent question first, answer types One of the options you write / They say yes or no",
+    "FE locales/en/telephony-campaigns.json promotionReport.*: Accept rate (Accepted, Call back, Declined of reached), Sentiment; outcome breakdown Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped; Export",
+    "FE locales/en/telephony-campaigns.json testCallForm.intro: test call uses the campaign's assistant, first message, script and outbound number; schedule start, last day, calling hours per weekday, time zone",
+    "FE locales/en/telephony.json layout.items.*: Telephony -> Call Campaigns, Segments",
+    "FEAT: Twilio or SIP",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail"
+  ],
+  "updated": "2026-12-10"
+}

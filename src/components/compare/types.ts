@@ -15,7 +15,6 @@ export interface CompareCopy {
   /** Two or three sentences that answer the question on their own. */
   shortAnswer: string;
   tableHeading: string;
-  competitorStronger: { heading: string; items: Line[] };
   fineguideStronger: { heading: string; items: Line[] };
   choose: {
     heading: string;

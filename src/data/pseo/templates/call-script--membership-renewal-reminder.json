@@ -1,0 +1,122 @@
+{
+  "set": "templates",
+  "slug": "call-script/membership-renewal-reminder",
+  "lang": "en",
+  "title": "Membership Renewal Reminder Call Script for Clubs",
+  "description": "An AI call script for membership renewal reminders: names the renewal date and membership type, handles already renewed, category changes and leavers.",
+  "h1": "Membership renewal reminder call script",
+  "target_phrase": "membership renewal reminder call script",
+  "answer": "This call script lets an AI voice assistant remind club members that their membership is due for renewal. It says who is calling and that it is an automated assistant, names each member's membership type and renewal date from contact fields, sends the renewal link through the team, handles \"I've already renewed\", category changes and members who are leaving, and stops calling anyone who asks.",
+  "takeaways": [
+    "Two contact fields, membership_type and renewal_date, make every call specific.",
+    "The script covers five answers: renewing, already renewed, changing category, unsure and leaving.",
+    "The renewal link goes out from the membership team after the call.",
+    "Run as a promotion, the report shows how many members said yes.",
+    "Calling rules for automated calls differ by country; the script identifies the club first."
+  ],
+  "sections": [
+    {
+      "h2": "The renewal reminder script",
+      "md": "Copy each block into the campaign wizard as the steps show, and replace the [brackets].\n\n```text\nCAMPAIGN DETAILS\nName:           Renewals - [season / year], members due [month]\nCampaign type:  Promotion (each call's outcome, accepted / declined / callback, becomes a\n                conversion report)\nDescription:    Current members whose membership ends in [month] and who agreed to be\n                called by the club. Goal: confirm they are renewing for [season].\n\nAI AGENT\nAssistant:      [your voice-enabled club assistant]\nFirst message:  Hi {{firstName}}, this is Alex, the automated assistant from [Club name].\n                I'm calling because your {{membership_type}} membership is due for renewal\n                on {{renewal_date}}. Is now a good moment for a quick word?\n\nOffer:          Renew your {{membership_type}} membership for [season] on the published\n                [season] fees, before {{renewal_date}}, and keep [your locker / your\n                team place / priority booking].\n\nPitch script:\nYou are calling {{firstName}} {{lastName}}, a current member of [Club name].\nTheir membership type is {{membership_type}} and it ends on {{renewal_date}}.\n\n1. In the first sentence, say your name, that you are the club's automated assistant, the\n   club's name and why you are calling.\n2. If it is not a good time, ask when to call back, thank them and end the call.\n3. Remind them of the renewal date and what renewing keeps for them, as written in the\n   offer. Give the fee only from the [season] fee list; never estimate.\n4. If they want to renew, say the membership team will send the renewal link by\n   [email / WhatsApp] today, and ask if their email or payment method has changed.\n5. If they say they have already renewed, thank them, apologise for the call and say\n   the team will update the record.\n6. If they want to change category (for example junior to adult, full to five-day,\n   playing to social), note what they want and say the membership secretary will call.\n7. If they are unsure, ask what would help them decide and when to call back.\n8. If they are leaving, do not argue. Ask, only once, if they would like to say why,\n   thank them and say the club will confirm the end of their membership in writing.\n9. If they ask not to be called again, confirm that you will pass this on, and end the\n   call politely.\n10. Never discuss health, injuries, disputes or complaints: say a person from the club will\n    call back.\n11. Close by repeating what was agreed and the club number [number].\n\nContact-field placeholders: {{firstName}}, {{lastName}}, {{membership_type}},\n{{renewal_date}} (membership_type and renewal_date are contact custom fields; a contact\nmissing one is still called, the placeholder is left blank and the assistant is told it\ndoes not have that detail)\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer  - retry after 2880 min (two days later)\n                     Busy       - retry after 90 min\nDo not retry on:     Person declined the call\n                     Conversation finished - no need to redial\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nChannel:                 your Twilio or SIP channel with the club's caller ID\nMaximum parallel calls:  3\n\nSCHEDULE\nStart:          [30] days before the first renewal date in the segment\nLast day:       [5] days before the last renewal date\nCalling hours:  Mon-Fri 10:00-12:00 and 17:00-19:30, Sat 10:00-12:00 (club time zone)\n```"
+    },
+    {
+      "h2": "When should a club call members about renewal?",
+      "md": "Clubs with a fixed membership year (golf clubs, tennis and cricket clubs, sports clubs with season subscriptions, leisure clubs with annual plans) lose a share of members every year who simply forget, or mean to renew and never get round to it. An email reminder is easy to miss in a busy inbox; a short call in the month before the renewal date reaches people who never open club emails.\n\nGood timing: start about 30 days before the first renewal date in the batch, and finish a few days before the last one, so the team has time to send the link and take payment. Run one campaign per renewal month rather than one for the whole year, so the renewal date in the script is always close.\n\nChoose who to call carefully. Build the segment from current members with a renewal date in that month who have agreed to calls from the club, and leave out anyone tagged as not wanting calls, members already renewed, and members with an open complaint or dispute, who should hear from a person."
+    },
+    {
+      "h2": "Which calling rules apply to an automated renewal call?",
+      "md": "A call placed by an AI voice is treated as an automated call in many places, and a call that encourages a purchase may count as marketing. Three official texts show what to check:\n\n- **United States.** Under 47 CFR 64.1200(b)(1), artificial or prerecorded voice messages must, at the beginning of the message, state clearly the identity of the business, individual or other entity responsible for initiating the call. Under 64.1200(c)(1), no person or entity shall initiate any telephone solicitation to a residential telephone subscriber before 8 a.m. or after 9 p.m., local time at the called party's location (govinfo.gov, 2024 edition, read 10 December 2026).\n- **United Kingdom.** Regulation 19 of the Privacy and Electronic Communications Regulations 2003 says a person shall neither transmit, nor instigate the transmission of, communications comprising recorded matter for direct marketing purposes by means of an automated calling or communication system, except where the subscriber has previously notified the caller that they consent. Regulation 21 covers unsolicited direct marketing calls to subscribers who have told the caller not to call, or whose numbers are on the register of numbers that do not want such calls (legislation.gov.uk, read 10 December 2026).\n\nIn practice: call members whose consent to calls you have recorded, open with the club's name and that an automated assistant is calling, keep calling hours sociable in the member's time zone, and record every \"do not call me\" in the CRM. Whether a renewal reminder counts as marketing where you are is a question for your adviser; check the rules for your own country before launching."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Placeholders**: {{firstName}}, {{lastName}}, {{name}}, {{email}} and {{phone}} come from the contact. {{membership_type}} and {{renewal_date}} must exist as contact custom fields (**CRM → Settings → Custom fields**). Write the date as people say it (\"31 March\"), since the assistant reads it aloud.\n- **The offer**: the **Offer** field is what the report uses to decide whether each call was accepted, declined or a callback, so keep it to the one thing you ask: renewing for next season. An early-renewal discount, if you run one, goes in the offer and the fee list, never improvised in the call.\n- **Golf club**: add a line about keeping their handicap record active and competition entry; for a sports club, keeping their team place and league registration.\n- **No promotion report wanted**: run it as an **Outreach** campaign with the same text as a **Custom script**; you lose the accept-rate report.\n- **Language**: set **Call languages** for this campaign only, if many members prefer another language.\n- **Who answers callbacks**: callbacks the members ask for are worked by the membership secretary from the campaign report."
+    },
+    {
+      "h2": "How do you read the results and act on them?",
+      "md": "A promotion campaign's report shows the **Accept rate** (accepted, callback and declined among the people reached), **Sentiment** across the calls, and the outcome breakdown: Completed, No answer, Busy, Rejected, Not interested, Failed and Skipped.\n\nThen, the same day:\n\n- **Export** the report and send the renewal link to each member who accepted.\n- Give every **callback** a task with the date the member asked for.\n- Tag members who said they are leaving \"Leaving [season]\" and keep their reason in a custom field; the [sports club CRM page](/industries/sports-clubs/crm/) shows where that history lives.\n- Tag anyone who asked not to be called again \"No calls\", and leave that tag out of every future segment.\n\nA high **No answer** count at one time of day is a reason to move the calling hours, not to add more retries."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the promotion campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. In Campaign details, enter the name and description and choose Campaign type: Promotion."
+    },
+    {
+      "name": "Set the assistant, first message, offer and script",
+      "text": "In AI agent, pick the club's voice assistant, paste the First message and Offer, and paste the Pitch script, inserting membership_type and renewal_date with the contact-field buttons."
+    },
+    {
+      "name": "Choose the members to call",
+      "text": "In Segments, add a segment of members renewing that month who agreed to calls (built in Telephony → Segments), or import a CSV or XLSX with the membership_type and renewal_date columns.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the channel",
+      "text": "In Retry logic, set Max retry attempts to 2 with the delays shown, and tick all three Do not retry on reasons. In Outbound channel, choose your channel and Maximum parallel calls 3, then check Review."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "On the campaign page, set the start date, last day, calling hours per weekday and the club's time zone. Place test calls to your own phone, listen to them, then Launch.",
+      "screen": "media/screens/campaign-report.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the renewal call take payment?",
+      "a": "The script has the assistant tell the member that the membership team will send the renewal link the same day; payment happens through your usual link or system."
+    },
+    {
+      "q": "What if a member has already renewed?",
+      "a": "Step 5 of the script thanks them, apologises for the call and says the team will update the record. Remove renewed members from the segment before each campaign to keep these calls rare."
+    },
+    {
+      "q": "Which clubs can use this script?",
+      "a": "Any club or membership organisation with a renewal date per member: golf, tennis, sports, leisure and social clubs. Change the offer line to what renewing keeps for your members."
+    },
+    {
+      "q": "What happens if a renewal date is missing for some members?",
+      "a": "They are still called. The placeholder is left blank and the assistant is told it does not have that detail, so it talks about the renewal without the date."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/sports-clubs/crm/",
+    "/industries/golf-courses/crm/",
+    "/templates/call-script/gym-member-win-back/",
+    "/voice-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title47-vol3/xml/CFR-2024-title47-vol3-sec64-1200.xml",
+      "title": "47 CFR 64.1200 - Delivery restrictions (2024 edition) - govinfo.gov",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/19",
+      "title": "The Privacy and Electronic Communications (EC Directive) Regulations 2003, regulation 19 - legislation.gov.uk",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.legislation.gov.uk/uksi/2003/2426/regulation/21",
+      "title": "The Privacy and Electronic Communications (EC Directive) Regulations 2003, regulation 21 - legislation.gov.uk",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-report.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.*: Campaign type outreach / survey / promotion (accepted / declined / callback conversion report)",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant, First message, Call languages override, Offer (used to classify accepted / declined / callback), Pitch script / Custom script, Insert a contact field",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; custom-field codes from contact custom fields",
+    "API campaign-merge.util.ts unknownFieldsNote (c23ff988b; BRIEF-W2 A): a contact missing a referenced field is still called; the placeholder is blanked and the assistant is told it does not have that detail",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: Segments, segments from Telephony -> Segments; CSV/XLSX import (BRIEF 4.7)",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts, Retry on no answer / busy with delay in minutes, Do not retry on declined / completed / asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Outbound channel, Maximum parallel calls; FEAT: Twilio or SIP",
+    "FE locales/en/telephony-campaigns.json: schedule start, last day, calling hours per weekday, one time zone; test calls before Launch; promotion report Accept rate, Sentiment; report Export (CSV / printable); outcome breakdown Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped; Export",
+    "FE locales/en/crm-settings.json customFields.*: CRM -> Settings -> Custom fields"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,152 @@
+{
+  "set": "industries",
+  "slug": "rv-boat-dealers/crm",
+  "lang": "en",
+  "title": "CRM for RV and Boat Dealers: Sales, Trade-Ins, Service",
+  "description": "A CRM for RV and boat dealers: deal types with HIN and VIN fields, lender and trade-in stages, show leads and a yearly winterizing to launch cycle.",
+  "h1": "CRM for RV and boat dealers",
+  "target_phrase": "crm for rv and boat dealers",
+  "answer": "A CRM for an RV or boat dealer keeps each owner's units, hull numbers or VINs and engine serials on one contact, follows every sale from show lead through trade-in appraisal, lender decision and delivery, and runs the yearly service cycle from winterizing to spring commissioning. In FineGuide, deal types ask for the right fields per unit, chats fill contact fields, and workflows create the dated service and check-in calls.",
+  "takeaways": [
+    "Two pipelines: unit sales from show lead to delivery, and service and storage.",
+    "Deal types for new and used RVs and boats, consignment and winter storage, each with its own fields.",
+    "HIN, VIN and engine serial on the owner's contact help a recall notice find the right person.",
+    "A won winterizing deal creates the spring commissioning call five months later.",
+    "The 30-day check-in call is scored on warranty capture and the next booking."
+  ],
+  "sections": [
+    {
+      "h2": "What makes an RV or boat sale hard to track?",
+      "md": "An RV or boat deal is long and has many hands on it. A family meets your team at a winter show, asks questions online for three months, brings a trade-in that needs an appraisal, applies for a loan through a lender you work with, waits for a factory order, and finally takes delivery with a walkthrough on the lot or a launch at the marina. Then the same owner comes back every autumn for winterizing and every spring for commissioning.\n\nThe questions a dealer needs to answer at any moment:\n\n- Which show leads from February have not had a second contact?\n- Whose trade-in was appraised, and is the figure still valid?\n- Which finance applications are with a lender, and since when?\n- Which factory orders are due in, and is the rigging or pre-delivery inspection booked?\n- Which owners winterized with us last year and have not booked this year?\n- Which owners have which hull identification number or VIN, in case a manufacturer recall comes?\n\nOne contact, one deal per unit, and every chat, call and task on the timeline is how the answers stay in one place."
+    },
+    {
+      "h2": "How do you set up pipelines and deal types for RVs and boats?",
+      "md": "Use two pipelines in **CRM → Deals**.\n\n**Unit sales**, with your own stages: New lead, Contacted, Viewing or sea trial, Trade-in appraised, With lender, Deposit taken, Rigging and pre-delivery, Delivered, then Won and Lost. Give each stage a probability: a deal with a lender is worth more in the **Weighted forecast** than a show lead.\n\n**Service and storage**, for the yearly work: Requested, Booked, In the shop or yard, Ready, Done.\n\nThen define **Deal types** under **CRM → Settings → Deal types**. A deal type is a kind of deal, the fields it asks for and how it counts in reports:\n\n- **New RV** and **Used RV**: VIN, model year, length, slide-outs, generator hours\n- **New boat** and **Used boat**: HIN, engine make and serial number, horsepower, engine hours, trailer included\n- **Consignment**: owner's asking price agreed in writing, listing date, slip or lot location\n- **Winterizing and storage**: unit, services booked, indoor or outdoor, pick-up date\n\n**Lost reasons** (**CRM → Settings → Lost reasons**): Bought elsewhere, Trade-in gap, Lender declined, Tow vehicle not suitable, No slip or storage space, Waiting for show pricing, Season ended, Stopped replying. **Lead sources**: Boat or RV show, Website chat, Phone, Walk-in, Marketplace listing, Service customer, Referral."
+    },
+    {
+      "h2": "Where should hull numbers, VINs and engine serials live?",
+      "md": "On the contact, so they stay with the owner after the deal closes. In **CRM → Settings → Custom fields**, create contact fields: \"HIN\" (Text), \"VIN\" (Text), \"Engine serial\" (Text), \"Unit model year\" (Number), \"Storage location\" (Dropdown: Indoor, Outdoor, Marina, Home) and \"Last winterized\" (Date). Choose **Show on card** for the HIN or VIN, so it appears on deal cards.\n\nThere is a practical reason beyond tidy records. In the United States, 33 CFR Part 179 requires a boat manufacturer to send notice of a defect within 30 days of discovering it, and its follow-up report to the Coast Guard counts first purchasers who were not notified because their name or address was out of date (govinfo, read 10 December 2026). A dealer that keeps each owner's HIN, engine serial and current address on one record can help a notice reach the right owner when a manufacturer asks. Recall rules for RVs and for other countries differ; check the ones that apply to the brands you sell."
+    },
+    {
+      "h2": "How do chats, calls and finance steps reach the deal?",
+      "md": "When the website, WhatsApp, Instagram or Messenger assistant collects a lead, the contact is found or created by email, then by phone, the collected values are written onto it, and the conversation is linked. If the assistant collects `trade_in`, `unit_of_interest` and `finance_wanted` as **Session Variables**, press **Sync assistant variables** in **CRM → Settings → Custom fields** to turn them into contact fields. Each field the assistant fills carries a mark, so the team knows where it came from.\n\nFinancing stays with people. The finance manager moves the deal to With lender, adds the lender and the date in a comment, and @mentions the salesperson when the answer comes back. A lost deal closed with \"Lender declined\" can be reopened later with a larger deposit or a smaller unit.\n\nCalls appear on the contact's timeline with their Voice QA score. **Call summary on the contact**, from **Workflows → Templates**, writes a short summary of each transcribed call as a comment and creates a task when someone promised to call back on a date."
+    },
+    {
+      "h2": "Which workflows run the yearly service cycle?",
+      "md": "**From winter storage to spring commissioning.** In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: A deal; Which field: status; Only when it becomes: WON)\n- → **If / else**: the deal type is Winterizing and storage\n- → yes: **Create task** \"Call to book spring commissioning and launch\" (Due: In… 5 months from now; Type of task: Call; Assign to: the service writer; Link to contact)\n- → **Add or remove tags**: \"Winterized 2026\" on the contact\n\nChange the five months to fit your climate: launch season in the Gulf is not launch season on the Great Lakes.\n\n**After a unit sale.** From **Workflows → Templates**, **Deal won** runs when a deal's status becomes won. Rename its Kickoff, Setup and Check-in tasks to \"Rigging and pre-delivery inspection\" (tomorrow), \"Delivery walkthrough or launch\" (in 3 days) and \"30-day check-in call\" (in 14 days; move it to 30), and use its HTTP request to send the sale to your dealer management system, with the key saved under **Secrets**.\n\n**Leads from shows.** **Stale deals, weekday mornings** creates a follow-up task for open deals that sat in a stage for more than 7 days without an open task. After a show, add a rule for the New lead stage to its **Find records** step and lower the 7 days to 3 for the first fortnight."
+    },
+    {
+      "h2": "Which Voice QA rules fit the 30-day check-in call?",
+      "md": "A month after delivery, the owner has used the unit for real: a weekend at the lake, a first long tow. The check-in call catches warranty items early and books the next service. If it is recorded, score it in **Voice QA → Departments → the department → Scoring → Rules**, in a category scored **Only on calls it applies to** with \"What it covers\": \"an outgoing call to an owner about a month after delivery of an RV or a boat\". Use **Weighted Scoring** so warranty capture counts most. Add **Call data** \"Warranty items raised\" (Yes or no) and \"Next service booked\" (One of a list: Winterizing, Spring commissioning, First engine service, None)."
+    },
+    {
+      "h2": "Which numbers should an RV or boat dealer read?",
+      "md": "On **CRM → Dashboard**:\n\n- **Weighted forecast** by month: in a business where half the year's deliveries happen in spring, a thin forecast in January is the early warning.\n- **Avg. days to win**: long for this trade; compare show leads with web chat leads.\n- **New deals by source**: what each show you paid for actually produced.\n- **Why deals were lost**: \"Tow vehicle not suitable\" or \"No slip or storage space\" are problems a dealer can solve with a different unit or a storage offer.\n- **Won revenue**, with deal types counting separately, so service and storage are visible next to unit sales.\n\nIn **CRM → Tasks**: spring commissioning calls due this month and how many were booked."
+    },
+    {
+      "h2": "What does an April morning look like in the CRM?",
+      "md": "An illustration for a dealer with a boat yard and an RV lot, not data from a real business.\n\n- **07:45**: 34 \"Call to book spring commissioning\" tasks fell due this week; the service writer works them from **CRM → Tasks** with each owner's HIN, engine serial and storage location on the contact.\n- **09:30**: a Used boat deal moves to Trade-in appraised; the appraiser's figure and photos are in a comment, and the salesperson is @mentioned.\n- **11:00**: the finance manager moves a New RV deal to Deposit taken after the lender's approval; the stage probability lifts the forecast.\n- **14:00**: two deals close as won. Deal won creates the rigging, launch and check-in tasks; the sale goes to the dealer management system.\n- **16:30**: a family who met the team at the January show and chatted twice since books a sea trial; their contact shows both chats and the trade-in details collected in the first one."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for the 30-day check-in call after an RV or boat delivery (weighted)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Asks about each main system",
+        "Asks about engine or tow, generator, electrics, water and slide-outs or electronics, not just 'all good?'",
+        "20"
+      ],
+      [
+        "Logs every issue as a warranty item",
+        "Repeats each fault the owner mentions and says it will be raised under warranty, as the warranty document states",
+        "25"
+      ],
+      [
+        "Explains the warranty process as written",
+        "Says who handles the claim and how, without promising what the manufacturer will cover",
+        "15"
+      ],
+      [
+        "Books the next service",
+        "Offers a date for winterizing, commissioning or the first engine service",
+        "20"
+      ],
+      [
+        "Checks the owner's details",
+        "Confirms phone, email and address are still correct for service and recall notices",
+        "10"
+      ],
+      [
+        "Ends with a contact name",
+        "Gives the owner the name and number of their service contact",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can we keep boats and RVs in one CRM?",
+      "a": "Yes. Use deal types such as New boat, Used RV and Consignment. Each asks for its own fields, like HIN and engine hours for boats or VIN and slide-outs for RVs, and counts separately in reports."
+    },
+    {
+      "q": "Can marinas and campgrounds be records too?",
+      "a": "Yes. Add them as companies and link owners and deals to them, so you see which units are kept at which marina."
+    },
+    {
+      "q": "Can the CRM remind us to book spring commissioning?",
+      "a": "A workflow can: when a winterizing deal is won, a Create task step makes a call task due five months later, assigned to the service writer."
+    },
+    {
+      "q": "How do we track finance applications with outside lenders?",
+      "a": "Give the pipeline a With lender stage, note the lender and the date in a comment, and close declined deals with the lost reason Lender declined so you can count and revisit them."
+    },
+    {
+      "q": "Can we bring in our existing owner list?",
+      "a": "Yes. Contacts, companies and deals can be imported, and Duplicates flags owners who appear twice, for example once from a show list and once from service."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/rv-boat-dealers/website-chatbot/",
+    "/industries/car-dealerships/crm/",
+    "/templates/workflow/deal-won/",
+    "/templates/workflow/call-summary-on-contact/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/best/ai-crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/CFR-2024-title33-vol2/xml/CFR-2024-title33-vol2-part179.xml",
+      "title": "33 CFR Part 179 Defect Notification - govinfo",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-deal-page.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm.json nav.*: Dashboard, Contacts, Companies, Duplicates, Tasks, Deals, Reports, Settings",
+    "FE locales/en/crm-pipelines.json: several pipelines, own stages, Probability %",
+    "FE locales/en/crm-settings.json dealTypes.hint, typeFields.*: kind of deal, fields one asks for, how it counts in reports",
+    "FE locales/en/crm-settings.json lostReasons.*, leadSources.*",
+    "FE locales/en/crm.json labels.customFieldType.*: Text, Number, Date, Dropdown; BRIEF 4.7 Show on card",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact by email then phone, values written, conversation linked",
+    "FE locales/en/crm-settings.json customFields.sync.*: Sync assistant variables; FE crm.json customFields.section.botChip: assistant mark",
+    "FEAT 'CRM with AI': comments with @mentions, timelines, each contact's calls show Voice QA score, import/export, duplicates",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: summary comment, callback task on promised date",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.*; If / else; createTask.*; Add or remove tags; findMany.rules.* (Find records, Where rules)",
+    "FE locales/en/workflows-widgets.json relativeDate.in.units.months: Due In… N months from now",
+    "API modules/workflow/templates/deal-won.template.ts: status WON; HTTP request with secret; tasks tomorrow / 3 days / 14 days",
+    "API modules/workflow/templates/stale-deals-weekday-mornings.template.ts: open deals >7 days in stage with no open task",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, callData.*",
+    "screen crm-dashboard.png: Won revenue, Weighted forecast, Avg. days to win, New deals by source, Why deals were lost"
+  ],
+  "updated": "2026-12-10"
+}

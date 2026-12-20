@@ -1,0 +1,615 @@
+---
+// The free call score: one recording in, a score, a summary and the rules out, against the free scorer's one general
+// scorecard (the API in src/lib/call-score.mjs). English only for now (src/pseo/config.mjs, ENGLISH_ONLY_PAGES); its
+// copy is src/data/call-scoring.ts.
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../../components/Navbar.astro';
+import Footer from '../../components/Footer.astro';
+import Band from '../../components/Band.astro';
+import EditorialRows from '../../components/EditorialRows.astro';
+import StepList from '../../components/StepList.astro';
+import ClosingCta from '../../components/ClosingCta.astro';
+import { useTranslations } from '../../i18n/utils';
+import { pageDates, pageUrl, webPageLd } from '../../lib/structured-data';
+import { CALL_SCORE_TOOL_PATH, CALL_SCORING_PATH, CALL_SCORING_SIGNUP, callScoreTool as c } from '../../data/call-scoring';
+
+const t = useTranslations('en');
+const url = pageUrl(CALL_SCORE_TOOL_PATH);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    '@id': `${url}#tool`,
+    name: 'Fineguide free call score',
+    url,
+    description: c.meta.description,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  },
+  webPageLd({ url, name: c.meta.title, description: c.meta.description, lang: 'en', about: { '@id': `${url}#tool` }, dates: pageDates(CALL_SCORE_TOOL_PATH, []) }),
+];
+// MP3 and WAV only: the scorer counts their real length from the audio (src/lib/call-score.mjs).
+const accept = '.mp3,.wav,audio/mpeg,audio/wav,audio/x-wav';
+const button = 'inline-flex items-center justify-center px-7 py-3.5 text-base font-semibold rounded-lg transition-all';
+---
+
+<Layout title={c.meta.title} description={c.meta.description} lang="en" jsonLd={jsonLd} hreflang={[['en', CALL_SCORE_TOOL_PATH]]} chat="on-demand">
+  <Navbar t={t} lang="en" />
+
+  <main id="main-content">
+    <section class="pt-36 pb-16 md:pt-44 md:pb-24 px-6">
+      <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-start gap-12 lg:gap-16">
+        <div class="w-full lg:w-[42%] flex-shrink-0 lg:pt-4">
+          <p class="eyebrow mb-5">{c.hero.eyebrow}</p>
+          <h1 class="font-[var(--font-display)] text-[clamp(2.25rem,9vw,3rem)] sm:text-6xl font-semibold tracking-tight leading-[1.02] text-[var(--color-foreground)] text-balance">
+            {c.hero.title}
+            <span class="text-[var(--color-primary)]">{c.hero.titleAccent}</span>
+          </h1>
+          <p class="mt-8 max-w-2xl text-xl text-[var(--color-muted)] leading-relaxed text-pretty">{c.hero.subtitle}</p>
+        </div>
+
+        <div class="w-full lg:w-[58%]">
+          <div id="call-score" class="panel-frame scroll-mt-24 p-5 sm:p-8">
+            <div id="cs-error" role="alert" hidden class="scroll-mt-24 mb-6 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-base text-rose-900"></div>
+
+            <form id="cs-form" novalidate class="space-y-6">
+              <div>
+                <p class="text-sm font-semibold text-[var(--color-foreground)]">{c.form.fileLabel}</p>
+                <label
+                  id="cs-drop"
+                  class="cs-drop mt-2 flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-[var(--color-border)] bg-[var(--color-background)] px-4 py-8 text-center transition-colors hover:border-[var(--color-accent)] focus-within:border-[var(--color-accent)] focus-within:ring-2 focus-within:ring-[var(--color-accent)]/30"
+                >
+                  <svg class="h-8 w-8 text-[var(--color-accent)]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+                  </svg>
+                  <span id="cs-file-empty" class="text-base">
+                    <span class="font-semibold text-[var(--color-primary)]">{c.form.fileChoose}</span>
+                    <span class="text-[var(--color-muted)]">{c.form.fileDrop}</span>
+                  </span>
+                  <span id="cs-file-chosen" hidden class="text-base">
+                    <span id="cs-file-name" class="font-semibold text-[var(--color-foreground)] break-all"></span>
+                    <span id="cs-file-size" class="text-[var(--color-muted)]"></span>
+                    <span class="mt-1 block text-sm font-medium text-[var(--color-primary)] underline underline-offset-4">{c.form.fileChange}</span>
+                  </span>
+                  <input id="cs-file" name="file" type="file" accept={accept} class="sr-only" aria-describedby="cs-file-hint" />
+                </label>
+                <p id="cs-file-hint" class="mt-2 text-sm text-[var(--color-muted)]">{c.form.fileHint}</p>
+              </div>
+
+              <div>
+                <label for="cs-email" class="text-sm font-semibold text-[var(--color-foreground)]">{c.form.emailLabel}</label>
+                <input
+                  id="cs-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  required
+                  maxlength="254"
+                  aria-describedby="cs-email-hint"
+                  class="mt-2 block w-full rounded-lg border border-[var(--color-border)] bg-white px-4 py-3 text-base text-[var(--color-foreground)] focus:border-[var(--color-accent)] focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/30"
+                />
+                <p id="cs-email-hint" class="mt-2 text-sm text-[var(--color-muted)]">{c.form.emailHint}</p>
+              </div>
+
+              {/* Left empty by people: hidden from them and from screen readers, filled in by form-filling bots. */}
+              <div class="cs-hp" aria-hidden="true">
+                <label for="cs-website">{c.form.honeypot}</label>
+                <input id="cs-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <label class="flex items-start gap-3 text-base text-[var(--color-foreground)]">
+                <input id="cs-consent" name="consent" type="checkbox" required class="mt-1 h-5 w-5 shrink-0 accent-[var(--color-primary)]" />
+                <span>
+                  {c.form.consent}
+                  <a href="/privacy-policy/" target="_blank" rel="noopener" class="font-medium text-[var(--color-primary)] underline underline-offset-4">{c.form.consentLink}</a>
+                  {c.form.consentRest}
+                </span>
+              </label>
+
+              <div class="flex flex-col gap-3">
+                <button id="cs-submit" type="submit" class={`${button} w-full text-white bg-[var(--color-primary)] hover:opacity-90 disabled:opacity-60 disabled:cursor-wait`}>
+                  {c.form.submit}
+                </button>
+                <p class="text-sm text-[var(--color-muted)] text-center">{c.form.rights}</p>
+              </div>
+            </form>
+
+            <div id="cs-progress" hidden>
+              <h2 class="text-xl font-semibold tracking-tight text-[var(--color-foreground)]">{c.progress.heading}</h2>
+              <p id="cs-progress-file" class="mt-1 text-sm text-[var(--color-muted)] break-all"></p>
+              <ol class="mt-7 space-y-6" aria-live="polite">
+                <li class="cs-step flex gap-4" data-step="upload" data-state="active">
+                  <span class="cs-mark" aria-hidden="true"></span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-baseline justify-between gap-3">
+                      <span class="cs-step-label text-base font-medium">{c.progress.upload}</span>
+                      <span id="cs-upload-pct" class="text-sm tabular-nums text-[var(--color-muted)]">0%</span>
+                    </div>
+                    <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--color-tint)]">
+                      <div id="cs-upload-bar" class="h-full w-0 rounded-full bg-[var(--color-primary)] transition-[width] duration-200"></div>
+                    </div>
+                  </div>
+                </li>
+                <li class="cs-step flex gap-4" data-step="scoring" data-state="pending">
+                  <span class="cs-mark" aria-hidden="true"></span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-baseline justify-between gap-3">
+                      <span class="cs-step-label text-base font-medium">{c.progress.scoring}</span>
+                      <span id="cs-elapsed" class="text-sm tabular-nums text-[var(--color-muted)]"></span>
+                    </div>
+                    <div class="cs-busy mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--color-tint)]"><div></div></div>
+                  </div>
+                </li>
+                <li class="cs-step flex gap-4" data-step="result" data-state="pending">
+                  <span class="cs-mark" aria-hidden="true"></span>
+                  <span class="cs-step-label text-base font-medium">{c.progress.result}</span>
+                </li>
+              </ol>
+              <p class="mt-7 text-sm text-[var(--color-muted)]">{c.progress.note}</p>
+            </div>
+
+            <div id="cs-result" hidden>
+              <h2 id="cs-result-heading" tabindex="-1" class="text-xl font-semibold tracking-tight text-[var(--color-foreground)] focus:outline-none">{c.result.heading}</h2>
+              <p id="cs-result-file" class="mt-1 text-sm text-[var(--color-muted)] break-all"></p>
+              <div class="mt-5 flex items-end gap-3">
+                <span id="cs-score" class="font-[var(--font-display)] text-6xl font-semibold leading-none tabular-nums text-[var(--color-primary)]"></span>
+                <span class="pb-1 text-base text-[var(--color-muted)]">{c.result.outOf}</span>
+              </div>
+              <div class="mt-4 h-2 overflow-hidden rounded-full bg-[var(--color-tint)]">
+                <div id="cs-score-bar" class="h-full w-0 rounded-full bg-[var(--color-primary)] transition-[width] duration-700"></div>
+              </div>
+
+              <div id="cs-summary-wrap">
+                <p class="eyebrow mt-8">{c.result.summary}</p>
+                <p id="cs-summary" class="mt-2 text-base md:text-lg leading-relaxed text-[var(--color-foreground)] text-pretty"></p>
+              </div>
+
+              <div id="cs-rules-wrap">
+                <div class="mt-8 flex items-baseline justify-between gap-3">
+                  <p class="eyebrow">{c.result.rules}</p>
+                  <p id="cs-rules-count" class="text-sm text-[var(--color-muted)]"></p>
+                </div>
+                <ul id="cs-rules" class="mt-3 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]"></ul>
+              </div>
+
+              <div data-cta="tool-result" class="mt-8 rounded-xl bg-[var(--color-tint)] p-5 sm:p-6">
+                <p class="text-lg font-semibold tracking-tight text-[var(--color-foreground)]">{c.result.ctaHeading}</p>
+                <p class="mt-2 text-base text-[var(--color-muted)] leading-relaxed">{c.result.ctaBody}</p>
+                <div class="mt-5 flex flex-col sm:flex-row gap-3">
+                  <a id="cs-signup" href={CALL_SCORING_SIGNUP} class={`${button} text-white bg-[var(--color-primary)] hover:opacity-90`}>{c.result.cta}</a>
+                  <button id="cs-again" type="button" class={`${button} text-[var(--color-foreground)] border border-[var(--color-border)] bg-white hover:border-[var(--color-foreground)]`}>{c.result.again}</button>
+                </div>
+              </div>
+            </div>
+
+            <template id="cs-rule-tpl">
+              <li class="flex gap-3 py-3.5">
+                <svg data-met class="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" viewBox="0 0 20 20" fill="currentColor" role="img" aria-label={c.result.met}>
+                  <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z" clip-rule="evenodd" />
+                </svg>
+                <svg data-missed class="mt-0.5 h-5 w-5 shrink-0 text-rose-700" viewBox="0 0 20 20" fill="currentColor" role="img" aria-label={c.result.missed}>
+                  <path fill-rule="evenodd" d="M5.3 5.3a1 1 0 0 1 1.4 0L10 8.6l3.3-3.3a1 1 0 1 1 1.4 1.4L11.4 10l3.3 3.3a1 1 0 0 1-1.4 1.4L10 11.4l-3.3 3.3a1 1 0 0 1-1.4-1.4L8.6 10 5.3 6.7a1 1 0 0 1 0-1.4Z" clip-rule="evenodd" />
+                </svg>
+                <span class="min-w-0">
+                  <span data-name class="block text-base font-medium text-[var(--color-foreground)]"></span>
+                  <span data-comment class="block text-sm text-[var(--color-muted)] leading-relaxed"></span>
+                </span>
+              </li>
+            </template>
+          </div>
+          <p class="mt-5 text-base text-[var(--color-muted)]">
+            {c.hero.more}
+            <a href={CALL_SCORING_PATH} class="font-medium text-[var(--color-primary)] underline underline-offset-4">{c.hero.moreLink}</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <Band tone="tint" eyebrow={c.what.eyebrow} heading={c.what.heading}>
+      <EditorialRows items={c.what.items} />
+    </Band>
+
+    <Band eyebrow={c.how.eyebrow} heading={c.how.heading}>
+      <StepList steps={c.how.steps} />
+    </Band>
+
+    <Band tone="tint" eyebrow={c.questions.eyebrow} heading={c.questions.heading}>
+      <EditorialRows items={c.questions.items} />
+    </Band>
+
+    <ClosingCta lang="en" {...c.closing} primaryHref={CALL_SCORING_SIGNUP} secondaryHref={CALL_SCORING_PATH} />
+  </main>
+
+  <Footer t={t} lang="en" />
+</Layout>
+
+<style>
+  .cs-hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .cs-drop[data-over] {
+    border-color: var(--color-accent);
+    background: var(--color-tint);
+  }
+  .cs-mark {
+    position: relative;
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: 0.05rem;
+    border-radius: 9999px;
+    border: 2px solid var(--color-border);
+    background: #fff;
+  }
+  .cs-step[data-state='active'] .cs-mark {
+    border-color: var(--color-accent);
+  }
+  .cs-step[data-state='active'] .cs-mark::after {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border-radius: 9999px;
+    background: var(--color-accent);
+    animation: cs-pulse 1.2s ease-in-out infinite;
+  }
+  .cs-step[data-state='done'] .cs-mark {
+    border-color: var(--color-primary);
+    background: var(--color-primary)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z' clip-rule='evenodd'/%3E%3C/svg%3E")
+      center / 0.9rem no-repeat;
+  }
+  .cs-step[data-state='pending'] .cs-step-label {
+    color: var(--color-muted);
+  }
+  .cs-step[data-state='pending'] .cs-busy,
+  .cs-step[data-state='done'] .cs-busy {
+    visibility: hidden;
+  }
+  .cs-busy > div {
+    width: 35%;
+    height: 100%;
+    border-radius: 9999px;
+    background: var(--color-primary);
+    animation: cs-slide 1.4s ease-in-out infinite;
+  }
+  @keyframes cs-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @keyframes cs-slide {
+    from {
+      transform: translateX(-110%);
+    }
+    to {
+      transform: translateX(300%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cs-busy > div,
+    .cs-step[data-state='active'] .cs-mark::after {
+      animation: none;
+    }
+    .cs-busy > div {
+      width: 100%;
+      opacity: 0.4;
+    }
+  }
+</style>
+
+<script>
+  import {
+    GIVE_UP_MS,
+    acceptedId,
+    clock,
+    formProblem,
+    pollDelay,
+    readStatus,
+    refusal,
+    safeSignupUrl,
+    sizeText,
+  } from '../../lib/call-score.mjs';
+  import { callScoreTool } from '../../data/call-scoring';
+  import { apiBotCheckHeaders, isBotCheckRefusal } from '../../lib/bot-check';
+
+  type Status = NonNullable<ReturnType<typeof readStatus>>;
+  type Done = Extract<Status, { status: 'done' }>;
+
+  // The free scorer, on the site's own address in production (fineguide.ai/api/core). PUBLIC_CALL_SCORE_API points a
+  // local build at another one.
+  const API = String(import.meta.env.PUBLIC_CALL_SCORE_API || '/api/core').replace(/\/+$/, '');
+  const KEY = 'fg-call-score';
+  const E = callScoreTool.errors;
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('cs-form');
+  const fileInput = $<HTMLInputElement>('cs-file');
+  const drop = $<HTMLLabelElement>('cs-drop');
+  const email = $<HTMLInputElement>('cs-email');
+  const consent = $<HTMLInputElement>('cs-consent');
+  const website = $<HTMLInputElement>('cs-website');
+  const submit = $<HTMLButtonElement>('cs-submit');
+  const errorBox = $('cs-error');
+  const progress = $('cs-progress');
+  const result = $('cs-result');
+
+  let seconds: Promise<number | null> = Promise.resolve(null);
+  let run = 0; // each upload or resume; a newer one stops the older one's polling
+  let ticker: ReturnType<typeof setInterval> | undefined;
+
+  const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  /** The length the browser can read from the file, or null (the scorer then decides). */
+  function readSeconds(file: File): Promise<number | null> {
+    return new Promise((resolve) => {
+      const src = URL.createObjectURL(file);
+      const audio = new Audio();
+      const done = (v: number | null) => {
+        clearTimeout(timer);
+        URL.revokeObjectURL(src);
+        audio.removeAttribute('src');
+        resolve(v);
+      };
+      const timer = setTimeout(() => done(null), 4000);
+      audio.preload = 'metadata';
+      audio.onloadedmetadata = () => done(Number.isFinite(audio.duration) ? audio.duration : null);
+      audio.onerror = () => done(null);
+      audio.src = src;
+    });
+  }
+
+  function showFile() {
+    const file = fileInput.files?.[0];
+    $('cs-file-empty').hidden = !!file;
+    $('cs-file-chosen').hidden = !file;
+    if (!file) return;
+    $('cs-file-name').textContent = file.name;
+    $('cs-file-size').textContent = `· ${sizeText(file.size)}`;
+    seconds = readSeconds(file);
+    hideError();
+  }
+
+  function showError(text: string) {
+    errorBox.textContent = text;
+    errorBox.hidden = false;
+    errorBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  function hideError() {
+    errorBox.hidden = true;
+    errorBox.textContent = '';
+  }
+
+  function view(which: 'form' | 'progress' | 'result') {
+    form.hidden = which !== 'form';
+    progress.hidden = which !== 'progress';
+    result.hidden = which !== 'result';
+    submit.disabled = false;
+    if (which !== 'progress' && ticker) clearInterval(ticker);
+  }
+
+  function step(name: 'upload' | 'scoring' | 'result', state: 'pending' | 'active' | 'done') {
+    progress.querySelector<HTMLElement>(`[data-step="${name}"]`)!.dataset.state = state;
+  }
+
+  function uploadShown(fraction: number) {
+    const pct = `${Math.round(Math.min(1, Math.max(0, fraction)) * 100)}%`;
+    $('cs-upload-bar').style.width = pct;
+    $('cs-upload-pct').textContent = pct;
+  }
+
+  function scoringFrom(startedAt: number, fileName: string) {
+    $('cs-progress-file').textContent = fileName;
+    uploadShown(1);
+    step('upload', 'done');
+    step('scoring', 'active');
+    step('result', 'pending');
+    const tick = () => ($('cs-elapsed').textContent = clock(Date.now() - startedAt));
+    tick();
+    if (ticker) clearInterval(ticker);
+    ticker = setInterval(tick, 1000);
+  }
+
+  /** Back to the form, which keeps what was typed, with the reason. */
+  function stop(text: string) {
+    run++;
+    sessionStorage.removeItem(KEY);
+    view('form');
+    showError(text);
+  }
+
+  function showResult(done: Done, fileName: string) {
+    const { score, summary, rules } = done.result;
+    $('cs-result-file').textContent = fileName;
+    $('cs-score').textContent = String(score);
+    const bar = $('cs-score-bar');
+    bar.style.width = '0';
+    $('cs-summary').textContent = summary;
+    $('cs-summary-wrap').hidden = !summary;
+    const list = $('cs-rules');
+    list.replaceChildren();
+    const tpl = $<HTMLTemplateElement>('cs-rule-tpl');
+    for (const r of rules) {
+      const li = (tpl.content.firstElementChild as HTMLElement).cloneNode(true) as HTMLElement;
+      li.querySelector(r.passed ? '[data-missed]' : '[data-met]')?.remove();
+      li.querySelector('[data-name]')!.textContent = r.name;
+      const comment = li.querySelector<HTMLElement>('[data-comment]')!;
+      comment.textContent = r.comment;
+      comment.hidden = !r.comment;
+      list.append(li);
+    }
+    const met = rules.filter((r) => r.passed).length;
+    $('cs-rules-count').textContent = `${met} of ${rules.length} ${callScoreTool.result.met}`;
+    $('cs-rules-wrap').hidden = rules.length === 0;
+    $<HTMLAnchorElement>('cs-signup').href = safeSignupUrl(done.signupUrl);
+    hideError();
+    view('result');
+    requestAnimationFrame(() => requestAnimationFrame(() => (bar.style.width = `${score}%`)));
+    $('cs-result-heading').focus({ preventScroll: true });
+    $('call-score').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  async function poll(id: string, startedAt: number, fileName: string) {
+    const mine = ++run;
+    let misses = 0;
+    scoringFrom(startedAt, fileName);
+    view('progress');
+    while (mine === run) {
+      const elapsed = Date.now() - startedAt;
+      if (elapsed > GIVE_UP_MS) return stop(E.slow);
+      await sleep(pollDelay(elapsed));
+      if (mine !== run) return;
+      let res: Response;
+      try {
+        res = await fetch(`${API}/public/call-score/${encodeURIComponent(id)}`, { cache: 'no-store', headers: { Accept: 'application/json' } });
+      } catch {
+        if (++misses > 12) return stop(E.network);
+        continue;
+      }
+      if (mine !== run) return;
+      if (res.status === 404) return stop(E.lost);
+      if (res.status === 429) {
+        const wait = Number(res.headers.get('Retry-After'));
+        if (wait > 0) await sleep(Math.min(wait, 60) * 1000);
+        continue;
+      }
+      const status = res.ok ? readStatus(await res.json().catch(() => null)) : null;
+      if (!status) {
+        if (++misses > 12) return stop(E.server);
+        continue;
+      }
+      misses = 0;
+      if (status.status === 'done') {
+        step('scoring', 'done');
+        step('result', 'done');
+        return showResult(status, fileName);
+      }
+      if (status.status === 'failed') return stop(status.message || E.failed);
+    }
+  }
+
+  /** The upload, with its progress; status 0 when nothing answered. */
+  function upload(body: FormData, headers: Record<string, string>): Promise<{ status: number; body: unknown; retryAfter: string | null }> {
+    return new Promise((resolve) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', `${API}/public/call-score`);
+      xhr.timeout = 10 * 60_000;
+      xhr.setRequestHeader('Accept', 'application/json');
+      for (const [name, value] of Object.entries(headers)) xhr.setRequestHeader(name, value);
+      xhr.upload.onprogress = (e) => e.lengthComputable && uploadShown(e.loaded / e.total);
+      xhr.onload = () => {
+        let parsed: unknown = null;
+        try {
+          parsed = JSON.parse(xhr.responseText);
+        } catch {
+          // not JSON: the status decides
+        }
+        resolve({ status: xhr.status, body: parsed, retryAfter: xhr.getResponseHeader('Retry-After') });
+      };
+      xhr.onerror = xhr.ontimeout = xhr.onabort = () => resolve({ status: 0, body: null, retryAfter: null });
+      xhr.send(body);
+    });
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (submit.disabled) return;
+    hideError();
+    const file = fileInput.files?.[0] ?? null;
+    submit.disabled = true;
+    const problem = formProblem({ file, seconds: file ? await seconds : null, email: email.value, consent: consent.checked });
+    if (problem) {
+      submit.disabled = false;
+      showError(E[problem]);
+      (problem === 'email' ? email : problem === 'consent' ? consent : fileInput).focus();
+      return;
+    }
+    // The robot check (Cloudflare Turnstile): nothing to see for most people; a box at the bottom of the page for one
+    // Cloudflare is unsure about. Nothing while the API has the check off.
+    let check: Record<string, string>;
+    try {
+      check = await apiBotCheckHeaders('call-score', API);
+    } catch (err) {
+      submit.disabled = false;
+      showError(isBotCheckRefusal(err) ? E.botCheck : E.network);
+      return;
+    }
+    const body = new FormData();
+    body.append('file', file!, file!.name);
+    body.append('email', email.value.trim());
+    body.append('consent', 'true');
+    body.append('website', website.value);
+
+    run++;
+    $('cs-progress-file').textContent = file!.name;
+    uploadShown(0);
+    step('upload', 'active');
+    step('scoring', 'pending');
+    step('result', 'pending');
+    $('cs-elapsed').textContent = '';
+    view('progress');
+    // The form is taller than the progress, so on a phone the progress would sit above the screen.
+    $('call-score').scrollIntoView({ block: 'start', behavior: 'smooth' });
+
+    const answer = await upload(body, check);
+    const id = answer.status === 202 || answer.status === 200 || answer.status === 201 ? acceptedId(answer.body) : null;
+    if (id) {
+      const startedAt = Date.now();
+      sessionStorage.setItem(KEY, JSON.stringify({ id, at: startedAt, name: file!.name }));
+      void poll(id, startedAt, file!.name);
+      return;
+    }
+    const why = answer.status >= 200 && answer.status < 300 ? refusal(500, null) : refusal(answer.status, answer.body, answer.retryAfter);
+    let text = why.message ?? E[why.key];
+    if (why.key === 'limited' && why.retry && !/try again/i.test(text)) text = `${text} ${E.tryAgain} ${why.retry}.`;
+    stop(text);
+  });
+
+  fileInput.addEventListener('change', showFile);
+  for (const type of ['dragenter', 'dragover'] as const) {
+    drop.addEventListener(type, (e) => {
+      e.preventDefault();
+      drop.dataset.over = '';
+    });
+  }
+  drop.addEventListener('dragleave', () => delete drop.dataset.over);
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    delete drop.dataset.over;
+    const file = e.dataTransfer?.files?.[0];
+    if (!file) return;
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    fileInput.files = dt.files;
+    showFile();
+  });
+
+  $('cs-again').addEventListener('click', () => {
+    run++;
+    sessionStorage.removeItem(KEY);
+    fileInput.value = '';
+    showFile();
+    hideError();
+    view('form');
+    fileInput.focus();
+  });
+
+  // A reload while a call is being scored, or just after, carries on where it was.
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(KEY) ?? 'null') as { id?: unknown; at?: unknown; name?: unknown } | null;
+    const id = acceptedId(saved);
+    if (id && typeof saved?.at === 'number' && Date.now() - saved.at < GIVE_UP_MS) {
+      void poll(id, saved.at, typeof saved.name === 'string' ? saved.name : '');
+    } else if (saved) {
+      sessionStorage.removeItem(KEY);
+    }
+  } catch {
+    sessionStorage.removeItem(KEY);
+  }
+</script>

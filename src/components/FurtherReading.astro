@@ -1,0 +1,138 @@
+---
+/**
+ * "Further reading" under a page: the software guide of the page's category first (/best/<slug>/ in the page's
+ * language), then blog posts by path (titles come from the blog itself; a post that is not published is skipped).
+ * Links from the product and solution pages are how readers, search engines and answer engines reach the guides and
+ * how-to posts that already rank on page two. Pages can also list several guides (the home page lists them all) and the
+ * /compare/ pages of their category, each named "Fineguide vs <tool>" as on the comparison pages themselves.
+ */
+import { blogPosts } from '../blog';
+import { guide, bestPath } from '../data/best';
+import { COMPARE_PAGES, comparePath, pick } from '../data/compare';
+import type { Lang } from '../i18n/utils';
+import { listName, pagesLinkingTo, pseoRecords, setCopy, SETS, type SetId } from '../pseo/site';
+
+interface Props {
+  lang: Lang;
+  /** Slug of a guide in src/data/best/index.ts. */
+  guideSlug?: string;
+  /** More guides after the first one (src/data/best/index.ts slugs). */
+  guideSlugs?: string[];
+  /** Slugs of /compare/<slug>/ pages, listed after the guides. */
+  compares?: string[];
+  /** The list's eyebrow, when "Further reading" is not the right word for it. */
+  label?: string;
+  /** Blog paths like '/blog/what-is-an-ai-crm/'. */
+  posts?: string[];
+  /** Render without its own section frame (inside a section that already has one). */
+  bare?: boolean;
+}
+
+const { lang, guideSlug, guideSlugs = [], compares = [], label, posts = [], bare = false } = Astro.props as Props;
+const guides = [...(guideSlug ? [guideSlug] : []), ...guideSlugs].map((slug) => guide(slug));
+const vs = compares.map((slug) => {
+  const p = COMPARE_PAGES.find((x) => x.slug === slug);
+  if (!p) throw new Error(`FurtherReading: no comparison "${slug}" in COMPARE_PAGES`);
+  return { href: comparePath(lang, slug), label: `Fineguide vs ${pick(p.label, lang)}` };
+});
+const all = await blogPosts();
+// A post's Russian or Romanian twin: the same subject, written in that language (the blog keeps no link between them).
+const POST_TWINS: Record<string, Partial<Record<'ro' | 'ru', string>>> = {
+  'call-center-qa-checklist': { ru: 'chek-list-otsenki-zvonkov' },
+  'kommo-integration-guide': { ru: 'rukovodstvo-po-integratsii-s-amocrm' },
+  'zendesk-freshdesk-alternative-ai-help-desk': { ru: 'analog-zendesk-ai-helpdesk' },
+  'ai-alternative-to-intercom-crisp-jivochat': { ru: 'analog-jivosite-ai' },
+};
+// On a Romanian or Russian page a post is listed by its twin in that language when there is one; a post that exists
+// only in English keeps its English title, marked (EN), so the reader knows the link changes language.
+const reading = posts
+  .map((p) => all.find((x) => x.path === p))
+  .filter((x) => x !== undefined)
+  .map((post) => {
+    if (lang === 'en' || post.lang === lang) return { path: post.path, title: post.title, english: false };
+    const slug = POST_TWINS[post.slug]?.[lang];
+    const twin = slug ? all.find((x) => x.slug === slug && x.lang === lang) : undefined;
+    return twin ? { path: twin.path, title: twin.title, english: false } : { path: post.path, title: post.title, english: true };
+  })
+  .filter((r, i, list) => list.findIndex((x) => x.path === r.path) === i);
+const LABEL = label ?? { en: 'Further reading', ro: 'De citit mai departe', ru: 'Читать дальше' }[lang];
+// The programmatic pages (src/data/pseo) that name this page among their related links: its integration, industry,
+// alternatives and template pages, on the English page (they are in English only; data-english-only keeps them off the
+// made-language copies). The home page lists the hubs that have pages instead.
+const here = Astro.url.pathname;
+// On a Romanian or Russian page, the pages written in that language that name it (src/pseo/lang.mjs).
+const isHomePath = /^\/((ro|ru)\/)?$/.test(here);
+const back = !isHomePath ? await pagesLinkingTo(here, 8, ['integrations', 'industries', 'alternatives', 'vs', 'templates']) : [];
+// The how-to guides that name this page (a job done with it, step by step), then their hub.
+const howTo = !isHomePath ? await pagesLinkingTo(here, 6, ['guides']) : [];
+const isHome = /^\/((ro|ru)\/)?$/.test(here);
+const hubSets = isHome ? [...new Set((await pseoRecords()).map((r) => r.set))] : [];
+// A Romanian or Russian home page links that language's hub where the set has pages in it (src/pseo/lang.mjs).
+const localSets = lang === 'en' ? new Set<string>() : new Set((await pseoRecords(undefined, lang)).map((r) => r.set));
+const hubLocal = (s: string) => localSets.has(s);
+const hubHref = (s: string) => (hubLocal(s) ? `/${lang}${SETS[s].base}` : SETS[s].base);
+const hubLabel = (s: string) => (hubLocal(s) ? setCopy(s as SetId, lang as 'ro' | 'ru').label : { en: `${SETS[s].label}: all pages`, ro: `${SETS[s].label} (EN)`, ru: `${SETS[s].label} (EN)` }[lang]);
+const show = guides.length > 0 || vs.length > 0 || reading.length > 0 || back.length > 0 || howTo.length > 0 || isHome;
+---
+
+{show && (
+  <div class={bare ? 'mt-14' : 'px-6 pb-20 md:pb-24'}>
+    <div class={bare ? '' : 'max-w-7xl mx-auto'}>
+      <p class="eyebrow mb-3">{LABEL}</p>
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+        {guides.map((g) => (
+          <li class="border-t border-[var(--color-border)] py-4">
+            <a href={bestPath(lang, g.slug)} class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{g.copy[lang].crumb}</a>
+          </li>
+        ))}
+        {vs.map((c) => (
+          <li class="border-t border-[var(--color-border)] py-4">
+            <a href={c.href} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{c.label}</a>
+          </li>
+        ))}
+        {reading.map((r) => (
+          <li class="border-t border-[var(--color-border)] py-4">
+            {r.english ? (
+              <a href={r.path} hreflang="en" class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors"><span lang="en">{r.title}</span> (EN)</a>
+            ) : (
+              <a href={r.path} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{r.title}</a>
+            )}
+          </li>
+        ))}
+        {[...back, ...howTo].map((r) => lang === 'en' ? (
+          <li class="border-t border-[var(--color-border)] py-4" data-english-only>
+            <a href={r.path} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{listName(r)}</a>
+          </li>
+        ) : (
+          <li class="border-t border-[var(--color-border)] py-4">
+            <a href={r.path} class="text-base md:text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{listName(r)}</a>
+          </li>
+        ))}
+        {howTo.length > 0 && lang === 'en' && (
+          <li class="border-t border-[var(--color-border)] py-4" data-english-only>
+            <a href={SETS.guides.base} class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">All how-to guides</a>
+          </li>
+        )}
+        {howTo.length > 0 && lang !== 'en' && (
+          <li class="border-t border-[var(--color-border)] py-4">
+            <a href={`/${lang}${SETS.guides.base}`} class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{{ ro: 'Toate ghidurile pas cu pas', ru: 'Все пошаговые руководства' }[lang as 'ro' | 'ru']}</a>
+          </li>
+        )}
+        {isHome && (
+          <li class="border-t border-[var(--color-border)] py-4" data-english-only>
+            <a href="/changelog/" hreflang="en" class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{{ en: 'What’s new in Fineguide', ro: 'Ce e nou în Fineguide (EN)', ru: 'Что нового в Fineguide (EN)' }[lang]}</a>
+          </li>
+        )}
+        {hubSets.map((s) => hubLocal(s) ? (
+          <li class="border-t border-[var(--color-border)] py-4">
+            <a href={hubHref(s)} class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{hubLabel(s)}</a>
+          </li>
+        ) : (
+          <li class="border-t border-[var(--color-border)] py-4" data-english-only>
+            <a href={SETS[s].base} hreflang="en" class="text-base md:text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{hubLabel(s)}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+)}

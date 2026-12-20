@@ -1,0 +1,113 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/pest-control",
+  "lang": "en",
+  "title": "Pest Control Assistant Starter: Persona and 20 Q&As",
+  "description": "A ready-to-paste assistant for a pest control company: persona, 20 questions and answers, five session variables and handoff reasons for urgent pest calls.",
+  "h1": "Pest control AI assistant starter",
+  "target_phrase": "pest control ai assistant template",
+  "answer": "This starter sets up a FineGuide assistant for a pest control company: a calm persona that asks what was seen before anything else, 20 questions and answers about pests covered, plans, visits and call-back terms with [bracketed] placeholders, five session variables that capture the pest, place and property, and handoff reasons for nests, illness after treatment and food businesses.",
+  "takeaways": [
+    "The persona collects the sighting first and never names the pest for certain.",
+    "Twenty answers cover pests treated, prices you choose to publish, plans, visits, licences and call-back terms.",
+    "Five session variables turn each chat into a usable job sheet on the contact.",
+    "Handoff reasons send nests near allergic people, illness after a treatment and food businesses to a person."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each line into the matching field. Replace everything in [brackets] with your own facts.\n\n```text\nASSISTANT PERSONA (Assistants → your assistant → Assistant Persona)\nName:            Casey\nCompany:         [Company name]\nRole:            a customer-service role (not General, so the personality settings apply)\nWelcome message: Hi, I'm Casey from [Company name]. Tell me what you've spotted and where,\n                 and I'll help you book an inspection or answer questions about our plans.\nManner of speaking: calm and matter-of-fact; people who find pests are often upset\nPersuasiveness:     low to medium (suggest a plan only after the problem is handled)\nVerbosity:          short\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You speak for [Company name], a licensed pest control company serving\n  [towns / ZIP or postcode areas]. Answer only from what you have learned.\n- Ask what the customer saw, where, when, and how many before anything else.\n- Never name the pest for certain. Say the technician confirms it at the visit.\n- Never give dosing, mixing or do-it-yourself pesticide advice.\n- Never say a product or our company is approved or endorsed by a government\n  agency. If asked, say our technicians are licensed and can show the label.\n- Prices: give only the starting prices listed in your answers. Treatments\n  that depend on an inspection (termites, bed bugs, exclusion) are quoted after it.\n- Offer the [quarterly plan] once, after the booking details are collected.\n- If someone mentions a nest near an allergic person, a person or pet feeling\n  unwell after a treatment, or a pest in a food business, hand over at once.\n```"
+    },
+    {
+      "h2": "The 20 questions and answers",
+      "md": "Add each pair with **Add a question**. The assistant gives these answers when a customer asks one of them in their own words. Prep and re-entry answers for each treatment belong here too; examples are on the [pest control AI receptionist page](/industries/pest-control/ai-receptionist/).\n\n```text\nQUESTIONS AND ANSWERS (Learning Context → Questions and answers → Add a question)\n\n1.  Q: Which pests do you treat?\n    A: Ants, cockroaches, mice and rats, spiders, wasps and hornets, bed bugs,\n       fleas and [termites]. For [wildlife such as squirrels or raccoons] we\n       [refer you to a wildlife specialist / offer removal and exclusion].\n2.  Q: Which areas do you cover?\n    A: [Towns or postcode areas]. Outside these we [add a travel charge / refer you].\n3.  Q: How much is a one-off treatment?\n    A: [Ant and spider treatments start at [price]. Mice from [price], including\n       [two] follow-up visits.] Termites and bed bugs are quoted after an inspection.\n4.  Q: Is the inspection free?\n    A: [Termite and rodent inspections are free / cost [price], deducted from the\n       treatment if you go ahead.]\n5.  Q: What is the quarterly plan?\n    A: [Four visits a year: a full inside and outside treatment on the first visit,\n       then mainly outside visits, plus free call-backs between visits.]\n6.  Q: Do I have to sign up for a year?\n    A: [The plan runs for 12 months / You can cancel with [30] days' notice.]\n7.  Q: Do I need to be home?\n    A: For inside treatments, yes, or leave a key arranged in advance. Outside\n       visits can be done while you're out if we can reach the garden.\n8.  Q: How long does a visit take?\n    A: About [30–60] minutes for a house. A first visit or an inspection takes longer.\n9.  Q: Why do mice need more than one visit?\n    A: The first visit sets traps or bait and finds entry points. Follow-ups\n       check activity and remove what has been caught. [Most jobs need 2–3 visits.]\n10. Q: Can you seal the holes they come in through?\n    A: Yes. [Exclusion work] is quoted after the technician finds the entry points.\n11. Q: There's a wasps' nest in my roof. Can you remove it today?\n    A: [Same-day nest treatments are usually available before [time].] Keep people\n       and pets away from the entrance until we arrive.\n12. Q: Do you treat for mosquitoes?\n    A: [Yes, from [month] to [month], as monthly outside visits / No.]\n13. Q: I rent my flat. Should my landlord pay?\n    A: That depends on your tenancy. We can treat on your or the landlord's\n       instruction; [we invoice whoever books].\n14. Q: Do you work with restaurants and offices?\n    A: Yes. Commercial accounts get [monthly visits, a site logbook and a report\n       after each visit]. I can pass you to our commercial team.\n15. Q: Are your technicians licensed?\n    A: Yes. Every technician holds a [state / national] licence and can show it at\n       the door, along with the label of any product used.\n16. Q: Do you offer non-chemical options?\n    A: [Yes: traps, exclusion, vacuuming and heat for some bed bug jobs.] The\n       technician explains the options at the inspection.\n17. Q: Is there a guarantee?\n    A: [Treatments carry a [30]-day call-back: if activity continues, we return at\n       no charge.]\n18. Q: How do I pay?\n    A: [Card on the day / invoice by email, due in [14] days. Plans are invoiced\n       every three months.]\n19. Q: Do you work weekends?\n    A: [Saturday mornings; emergencies such as nests by an entrance on Sundays.]\n20. Q: Can I change or cancel my appointment?\n    A: Yes, up to [24 hours] before. Reply here or call [number].\n```"
+    },
+    {
+      "h2": "Session variables and handoff reasons",
+      "md": "```text\nSESSION VARIABLES (Assistants → your assistant → Session Variables)\n\npest_type        One of a list    Ants, Cockroaches, Mice or rats, Bed bugs, Wasps or bees,\n                                  Termites, Spiders, Fleas, Other, Not sure\nsighting_place   Text             Room or outside area and when it was seen, in their words\nproperty_type    One of a list    House, Flat or apartment, Restaurant or food business,\n                                  Office, Warehouse, Other\npets_or_kids     Yes or no        Pets, a baby or young children live at the property\nplan_interest    Yes or no        They ask about regular visits or the quarterly plan\n+ presets: Name, Phone, Email, Summary\n\nHUMAN HANDOFF (Assistants → your assistant → Human Handoff)\nHand chats to your team: On\nYour own reasons:\n  Hand over when the customer mentions a wasp, hornet or bee nest near a door,\n  a play area or someone who is allergic; when a person or pet feels unwell\n  after one of our treatments; when a restaurant, shop or food business reports\n  a live pest; when the customer complains about a missed visit, damage or a\n  treatment that did not work; or when they ask for a price we have not listed.\nMessage when handing over to a person:\n  Thanks, I'm passing this to our team now. If anyone feels unwell, call\n  [emergency or poison centre number] first.\n```"
+    },
+    {
+      "h2": "Who is this starter for?",
+      "md": "It fits a residential or mixed residential and commercial pest control company that gets enquiries on its website chat, WhatsApp, Instagram or Messenger and wants the first conversation handled well at any hour. The same assistant can answer the phone once voice is switched on.\n\nThe persona is deliberately calm. People who write at midnight about a rat in the kitchen are worried, and a sales tone makes it worse. The order matters too: the assistant asks what was seen, where and when before it mentions a plan, because that description is what the technician needs on the first visit. A good description often decides whether the first visit brings rodent bait stations or a bed bug inspection kit.\n\nTwo instructions keep the assistant inside what a business should say. It never names the pest for certain, since identification belongs to the licensed technician who sees it. And it never describes a product or the company as government-approved. The US EPA's advice on selecting a pest control service lists a firm claiming to be endorsed by the EPA or another government agency as a warning sign, and states plainly that government agencies do not endorse any service company or specific pesticide product. The same page says licences can be verified with state departments of agriculture and that reliable applicators provide copies of pesticide labels (EPA, read 10 December 2026). Answer 15 is written to match: licensed technicians, label on request."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Commercial-heavy firms**: move answer 14 to the top, add answers about visit frequency, site logbooks and audit reports, and add \"Restaurant or food business\" to the handoff reasons as a hand-over at any hour.\n- **Termite specialists**: add answers on inspection timing for home sales, bait systems versus liquid treatments in plain words, and yearly renewal inspections. Keep prices out; they follow the inspection.\n- **Wildlife and bird work**: add the species you handle and whether you do exclusion, and say clearly which ones you refer elsewhere.\n- **Chat settings**: on the **Features** page, set **What it answers** to **Only what it has learned**, and turn on **Visitors can send → Images** so customers can share a photo of the insect or droppings. Turn on **Lead collection** with **When it asks** set to **When the visitor shows interest**.\n- **WhatsApp and Instagram**: write a **Message outside working hours** on the Features page, for example: \"We're closed now and will reply from 8:00. For a nest near someone allergic, call [number].\"\n- **Phone**: if the same assistant answers calls, copy the safety lines of the custom instructions into **Voice → Instructions for calls**, which replace the Persona instructions on calls, and keep spoken answers short.\n\nAfter a week, read **Analytics** for intents the answers do not cover, and add a question for each."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the persona",
+      "text": "Open Assistants, choose the assistant, go to Assistant Persona and fill in Name, Company, Role, Welcome message, the personality settings and Custom instructions from the persona block.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Load the 20 answers",
+      "text": "Go to Learning Context → Questions and answers, press Add a question for each pair and replace the brackets with your prices, areas and plan terms.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Add the session variables",
+      "text": "On Session Variables add pest_type, sighting_place, property_type, pets_or_kids and plan_interest with their types and what to look for, plus the presets you use."
+    },
+    {
+      "name": "Set the handoff",
+      "text": "On Human Handoff turn on Hand chats to your team, paste the text into Your own reasons and write the message sent when handing over.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test before publishing",
+      "text": "Ask it about a wasps' nest near an allergic child, a mouse in a café, and the quarterly plan, and check each reply before you publish the chat."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will the assistant tell customers which insect they have?",
+      "a": "No. It asks about size, colour, wings and where it was seen, records the description, and says the technician confirms the identification at the visit."
+    },
+    {
+      "q": "Can customers send a photo of the pest?",
+      "a": "Yes, when Images is turned on under Visitors can send on the Features page. Customers can then add a photo or a screenshot to their message, and your team sees it in the conversation if the chat is handed over."
+    },
+    {
+      "q": "Should we publish prices?",
+      "a": "Only the starting prices you are happy to quote in writing. Termite, bed bug and exclusion work is quoted after an inspection, and the answers say so."
+    },
+    {
+      "q": "How do the variables reach our CRM?",
+      "a": "They are filled when a conversation ends. Under CRM → Settings → Custom fields, Sync assistant variables turns them into contact fields, so each enquiry carries the pest, the place and the property type."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/industries/pest-control/ai-receptionist/",
+    "/industries/pest-control/crm/",
+    "/templates/voice-qa-scorecard/pest-control-booking-calls/",
+    "/templates/assistant-starter/home-services/",
+    "/blog/human-handoff-ai-to-live-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.epa.gov/safepestcontrol/tips-selecting-pest-control-service",
+      "title": "Tips for Selecting a Pest Control Service - US EPA",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions, Custom instructions",
+    "FE locales/en/agents-context.json faq.*: Questions and answers, Add a question",
+    "FE locales/en/agents-variables.json: types Text, One of a list, Yes or no; presets Name, Phone, Email, Summary; filled once a conversation ends",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person",
+    "FE locales/en/agents-features.json scope.contextLabel, attachments.imagesLabel, leads.collectLabel / strictness.interest, hours.outsideLabel (WhatsApp, Messenger, Instagram, Telegram)",
+    "FE locales/en/agents-voice.json callSettings.instructionsHint: Instructions for calls replace Persona instructions on calls",
+    "FE modules/agents/apps/types.ts: Connect Apps WhatsApp, Instagram, Facebook Messenger",
+    "FE locales/en/crm-settings.json customFields.sync.button 'Sync assistant variables'",
+    "FEAT: Analytics intents"
+  ],
+  "updated": "2026-12-10"
+}

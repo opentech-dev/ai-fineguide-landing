@@ -1,0 +1,122 @@
+{
+  "set": "guides",
+  "slug": "make-sure-every-callback-request-is-called-back",
+  "lang": "en",
+  "title": "How to make sure every callback request is called back",
+  "description": "Turn callback requests from your AI phone assistant into owned, dated tasks: task board, assignment, deadlines, calendar sync, a reminder workflow.",
+  "h1": "How to make sure every callback request gets a call back with FineGuide",
+  "target_phrase": "callback request tracking",
+  "answer": "Callback requests from AI calls land on your CRM's default task board as \"Callback request: [name] ([phone])\" with the caller's request. Each morning open CRM → Tasks, assign each one, set a deadline and priority, and move it to Done after the call. A workflow \"On a record changing\" (a task, when created) can notify the person on duty, and tasks with a deadline can sync to Google Calendar.",
+  "takeaways": [
+    "Every callback request becomes a task with the caller's name, number and what they need, in the first column of the default board.",
+    "New callback tasks are unassigned and have no deadline: someone must own them each day.",
+    "The calendar view shows tasks by deadline and a \"No deadline\" strip for the ones nobody has scheduled.",
+    "A workflow can tell the person on duty the moment a callback task appears."
+  ],
+  "sections": [
+    {
+      "h2": "Why do callback requests get lost?",
+      "md": "A promise to call back is the easiest promise to break. The request comes in at a busy moment, gets written on a sticky note or remembered \"for later\", and by the next day nobody knows who said they would call. The customer remembers, though: a business that does not call back after saying it would looks worse than one that never answered.\n\nWith a FineGuide voice assistant, callback requests are written down for you. When a caller cannot or does not want to be put through, or calls outside your hours, the assistant \"notes what the caller needs and their number, and adds a callback task to your CRM\". What is left is the part software cannot do on its own: making sure a person owns each task and calls."
+    },
+    {
+      "h2": "What does a callback task contain?",
+      "md": "In FineGuide's code, each request becomes a task titled **\"Callback request: [name] ([phone])\"** (the name when the caller gave one). The description starts \"Voice callback request\" and holds the **Phone**, the **Name** and the **Request** in a few lines. The task lands on your organization's **default task board**, in its first column, at **Medium** priority, with no assignee and no deadline.\n\nThat last detail is the point of this guide: an unassigned task with no deadline is visible, but nobody is told it is theirs. Two habits close that gap."
+    },
+    {
+      "h2": "How do you work callback tasks each day?",
+      "md": "Open **CRM → Tasks** and the default board (the board selector marks it \"Default\"). The board view shows columns such as To do, In progress and Done; each card shows the contact, priority, due date and a TSK number. Then, for every new callback card:\n\n1. **Assign it**: open the task and set who calls.\n2. **Set a deadline**: today for anything urgent, tomorrow for the rest.\n3. **Raise the priority** for urgent requests (High or Critical).\n4. **Link the contact** if the caller is already a customer, so the call shows on their timeline.\n5. **Move it** through the columns as you work it, and to Done after the call.\n\nSwitch to the **calendar** view to see tasks by deadline; its **\"No deadline\"** strip lists every task nobody has scheduled yet, the quickest way to spot forgotten callbacks. The **table** view shows Title, Priority, Status, Assigned To, Deadline and Contact for the whole board at once.\n\nIf your team uses Google Calendar, two-way sync puts tasks with a deadline in the assignee's calendar, marked on the card \"Synced with Google Calendar\"."
+    },
+    {
+      "h2": "How can a workflow make sure someone is told?",
+      "md": "In **Workflows → New workflow**, use the trigger **\"On a record changing\"** with \"Which record\" set to **A task** and **\"Fire when the record is created\"**. Add an **If / else** step that checks the task's title contains \"Callback request\" (text values can be compared with \"is\" or \"contains\"). On the Yes path, add **\"Notify\"**: \"Tell somebody on the team, in the app\"; the person \"get[s] an in-app notification, and an email unless they turned workflow emails off\". Put the caller's details in the subject, such as \"New callback request: [task title]\".\n\nA second workflow can catch stragglers: **\"On a schedule\"** at 11:00 on weekdays, **\"Find records\"** for tasks whose title contains \"Callback request\" and that are still in the first column, then Notify the team lead with the count. Test both on the **Tests** tab before turning them on."
+    },
+    {
+      "h2": "A worked example: a veterinary practice",
+      "md": "*An illustration, not a customer.* A veterinary practice's assistant answers calls during surgery hours and at night. Callers who want to speak to a vet about a sick animal leave a callback request.\n\nThe practice manager builds the \"notify on new callback\" workflow, telling the receptionist on duty. Each morning at 8:30 the receptionist opens the default board, assigns the overnight requests to the vets on shift, sets deadlines (urgent ones before 10:00), and marks them High. The vets see their callbacks in Google Calendar. At 11:00 the straggler workflow tells the manager if any callback request is still in the first column. After a month, the \"No deadline\" strip in the calendar view is empty every morning."
+    },
+    {
+      "h2": "Mistakes to avoid with callback requests",
+      "md": "- **Nobody owns the board.** Name one person per day who assigns new callback tasks.\n- **Callbacks without a deadline.** They never show up in a calendar and are easy to postpone forever.\n- **Calling back without reading the request.** The task has what the caller said; open it before you dial.\n- **Leaving tasks open after the call.** Move them to Done, or the next person calls again.\n- **Promising a time the team cannot keep.** If the assistant's call instructions say \"we'll call you within the hour\", make sure someone can."
+    },
+    {
+      "h2": "How do you know callbacks are handled?",
+      "md": "Each week, check the default board: how many \"Callback request\" tasks were created, how many reached Done, and how long they took. The calendar view's \"No deadline\" strip and the straggler workflow's notices show where the process slips. If many callbacks are about the same question, the assistant could probably answer it on the call; add it to the assistant's knowledge."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Set the assistant to take callback requests",
+      "text": "On the Voice page choose \"Take a callback request\", or \"Also take callback requests\" with transfers."
+    },
+    {
+      "name": "Open the default task board",
+      "text": "In CRM → Tasks pick the board marked Default; callback cards land in its first column.",
+      "screen": "media/screens/crm-tasks-board.png"
+    },
+    {
+      "name": "Assign, date and prioritise each callback",
+      "text": "Open each \"Callback request\" task, set Assigned To, a deadline and priority, and link the contact."
+    },
+    {
+      "name": "Check the calendar for undated tasks",
+      "text": "Switch to the calendar view and clear the \"No deadline\" strip."
+    },
+    {
+      "name": "Notify the person on duty automatically",
+      "text": "Create a workflow \"On a record changing\" (A task, Fire when the record is created) → If / else title contains \"Callback request\" → Notify.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Add a daily straggler check",
+      "text": "Add an \"On a schedule\" workflow with Find records for open callback tasks and Notify the team lead.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Close the loop",
+      "text": "Move each task to Done after the call."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Where do callback requests from the AI phone assistant go?",
+      "a": "To your CRM's default task board, as tasks titled \"Callback request\" with the caller's name, number and request."
+    },
+    {
+      "q": "Are callback tasks assigned automatically?",
+      "a": "They arrive unassigned with medium priority and no deadline; assign them, or use a workflow to notify the person on duty."
+    },
+    {
+      "q": "Can callback tasks appear in Google Calendar?",
+      "a": "Yes. With two-way Google Calendar sync, tasks that have a deadline appear in the calendar."
+    },
+    {
+      "q": "How do I find callbacks nobody scheduled?",
+      "a": "In the task calendar view, the \"No deadline\" strip lists every task without a deadline."
+    },
+    {
+      "q": "Can I get an email when a callback request comes in?",
+      "a": "Yes, with a workflow whose Notify step tells a teammate in the app and by email."
+    }
+  ],
+  "related": [
+    "/integrations/google-calendar/",
+    "/crm/",
+    "/voice-ai/",
+    "/blog/ai-phone-assistant-for-small-business/",
+    "/automations/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/crm-tasks-board.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/workflows-list.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/voice/voice.service.ts:1826-1878 createCallbackTask (title \"Callback request: name (phone)\", description Voice callback request / Phone / Name / Request, default board, first status, priority P2, no assignee or due)",
+    "FE locales/en/agents-voice.json handoff.callbackOnly.*, handoff.callback.*",
+    "FE locales/en/crm-tasks.json boardSelector.defaultBadge, calendar.unscheduled.title (\"No deadline\"), table.columns.*, form.fields.*, card.syncedWithCalendar",
+    "FE locales/en/workflows-elements.json triggers.recordChanged.* (A task, Fire when the record is created), condition.*, notify.*, triggers.schedule.*, findMany.*; FE workflows-help (text \"is or contains\")",
+    "BRIEF 4.7 two-way Google Calendar sync of tasks with a deadline; Tests tab"
+  ],
+  "updated": "2026-12-10"
+}

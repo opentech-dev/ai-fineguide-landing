@@ -1,0 +1,80 @@
+{
+ "set": "mcp-tools",
+ "slug": "assistants/agents-create-assistant",
+ "action": "agents_create_assistant",
+ "lang": "en",
+ "category": "AI assistants",
+ "title": "agents_create_assistant: a chat assistant from an AI app",
+ "description": "agents_create_assistant creates a Fineguide chat assistant from another AI app: a name, the company it speaks for, a role and a text model.",
+ "h1": "agents_create_assistant: a new chat assistant, from a conversation",
+ "target_phrase": "create ai chatbot api",
+ "answer": "agents_create_assistant creates a Fineguide chat assistant. It needs a name, the company it represents, a role (support, sales and so on) and a text model; background about the business and an avatar are optional. The new assistant answers from what it is taught afterwards: websites, documents, and questions and answers. It needs write permission in the Assistants module.",
+ "takeaways": [
+  "Required: name, company, roleId, crawlerModelAlias.",
+  "Roles, models and avatars come from their own list actions.",
+  "Knowledge is added next, with the knowledge actions.",
+  "Settings such as language and handoff are set with agents_update_assistant_settings."
+ ],
+ "examples": [
+  {
+   "ask": "Create a sales assistant for Lopez Studio that knows we design websites for restaurants",
+   "does": "The app reads the roles and text models, then creates the assistant with the sales role, a model, and the background you gave."
+  },
+  {
+   "ask": "Make a second support assistant for our Spanish site",
+   "does": "It creates the assistant, then sets its language to es and adds the Spanish help pages as a website to learn from."
+  },
+  {
+   "ask": "Set up an assistant like our main one, but for the clinic brand",
+   "does": "It reads the main assistant's role, model and settings, creates the new one with the same role and model, and copies the settings you choose."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "What it creates",
+   "md": "A Fineguide assistant is the AI that answers visitors in the website chat and on the channels you connect. Creating one through an AI app gives you a working starting point in one step: named, attached to your company, with a role and a model, ready to be taught."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`name` is what the assistant is called. `company` is the organization it speaks for. `details` is background about the business, which it answers from. `roleId` is what kind of assistant it is (support, sales and so on), an id from agents_list_roles. `crawlerModelAlias` is the text model it answers with, an alias from agents_list_models with type TEXT. `avatarId` is optional, from agents_list_avatars.\n\nReading the three lists first is what lets an app pick valid values rather than guess; it can also explain the choices (which models are available to this organization, which roles exist) before creating."
+  },
+  {
+   "h2": "Teaching it",
+   "md": "A fresh assistant knows its background and nothing else. The server says so plainly: it answers from what it is taught afterwards. The next calls are the knowledge actions: add the website it should learn (with the pages under it, read again weekly), check the documents uploaded in the app, and write the exact answers for what must be said one way, such as opening hours or refund terms."
+  },
+  {
+   "h2": "Setting it up",
+   "md": "Settings come last, with agents_update_assistant_settings: the welcome message, instructions in your own words, the language, whether to answer only from its knowledge, lead collection, handoff to a person and the hours the chat shows. Putting the assistant on the website or a channel is done in the app, where the embed code and channel connections live."
+  },
+  {
+   "h2": "A complete first session",
+   "md": "In one conversation, an AI app can create the assistant, teach it the website, add five key answers, set the language and the handoff condition, and then read the first conversations as they arrive. Each step uses your own permissions, and every change is visible in the app as it happens."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can Claude build a whole chatbot for my website?",
+   "a": "It can create the assistant, teach it your site and answers, and set it up. Adding the chat to your website is done in the app with its embed code."
+  },
+  {
+   "q": "Which models can it choose?",
+   "a": "The text models agents_list_models returns for your organization."
+  },
+  {
+   "q": "Does the new assistant know anything at first?",
+   "a": "Only the background you give; it answers from websites, documents and answers taught next."
+  }
+ ],
+ "related": [
+  "/mcp/tools/assistants/",
+  "/mcp/tools/assistant-knowledge/",
+  "/mcp/tools/assistants/agents-update-assistant-settings/",
+  "/mcp/tools/assistant-knowledge/agents-add-website/",
+  "/ai-assistants/",
+  "/integrations/website-chat-widget/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts agents_create_assistant, agents_list_roles, agents_list_models, agents_list_avatars"
+ ],
+ "updated": "2026-12-10"
+}

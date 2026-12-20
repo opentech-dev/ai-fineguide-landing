@@ -2,11 +2,16 @@
 import type { Translations, Lang } from '../i18n/utils';
 import { getLocalizedPath } from '../i18n/utils';
 import { MCP_NAV_LABEL } from '../data/mcp';
+import { pseoRecords, setCopy, type SetId } from '../pseo/site';
+import { LOCAL_SETS } from '../pseo/lang.mjs';
+import { HAS_CHANGES } from '../changes/data';
+import { CALL_SCORE_TOOL_LIVE } from '../data/call-scoring';
+import { MOLDOVA_CONTACT, MOLDOVA_CONTACT_TEXT } from '../data/local-contact';
 const { t, lang = 'en' } = Astro.props as { t: Translations; lang?: Lang };
 
 // The capability pages (src/data/solutions), under their own heading so the product list stays the modules.
 const solutions = {
-  en: { heading: 'Solutions', items: [['/business-automation', 'AI business automation'], ['/omnichannel-chatbot', 'Omnichannel AI chatbot'], ['/ai-customer-service', 'AI customer service'], ['/call-center', 'Call center software'], ['/help-desk', 'Help desk'], ['/knowledge-base', 'AI knowledge base']] },
+  en: { heading: 'Solutions', items: [['/business-automation', 'AI business automation'], ['/omnichannel-chatbot', 'Omnichannel AI chatbot'], ['/ai-customer-service', 'AI customer service'], ['/call-center', 'AI call center software'], ['/help-desk', 'Help desk'], ['/knowledge-base', 'AI knowledge base']] },
   ro: { heading: 'Soluții', items: [['/business-automation', 'Automatizarea afacerii cu AI'], ['/omnichannel-chatbot', 'Chatbot AI omnicanal'], ['/ai-customer-service', 'Customer service cu AI'], ['/call-center', 'Soft pentru call center'], ['/help-desk', 'Helpdesk'], ['/knowledge-base', 'Bază de cunoștințe AI']] },
   ru: { heading: 'Решения', items: [['/business-automation', 'Автоматизация бизнеса с ИИ'], ['/omnichannel-chatbot', 'Омниканальный ИИ-чат-бот'], ['/ai-customer-service', 'ИИ для обслуживания клиентов'], ['/call-center', 'Программа для колл-центра'], ['/help-desk', 'Хелпдеск'], ['/knowledge-base', 'База знаний с ИИ']] },
 }[lang];
@@ -27,11 +32,55 @@ const extras = {
   ro: { guides: 'Ghiduri de software', facts: 'Fineguide pe scurt' },
   ru: { guides: 'Обзоры программ', facts: 'Fineguide в фактах' },
 }[lang];
+// A hub is linked once it has a page to list.
+const published = new Set((await pseoRecords()).map((r) => `/${r.path.split('/')[1]}/`));
+// The English-only pages (src/pseo/config.mjs): the programmatic sets' hubs, what's new, and "What changed" (the
+// weekly source check's feed, src/changes/data.ts) once it has a change. Linked from every
+// language's footer to the English page; left off the made-language copies (data-english-only).
+const englishOnly = {
+  en: [['/integrations/', 'Integrations'], ['/alternatives/', 'Alternatives'], ['/vs/', 'X vs Y'], ['/industries/', 'All industries'], ['/templates/', 'Templates'], ['/guides/', 'How-to guides'], ['/changelog/', 'What’s new'], ['/changes/', 'What changed']],
+  ro: [['/integrations/', 'Integrări (EN)'], ['/alternatives/', 'Alternative (EN)'], ['/vs/', 'X vs Y (EN)'], ['/industries/', 'Toate domeniile (EN)'], ['/templates/', 'Șabloane (EN)'], ['/guides/', 'Ghiduri pas cu pas (EN)'], ['/changelog/', 'Noutăți (EN)'], ['/changes/', 'Ce s-a schimbat (EN)']],
+  ru: [['/integrations/', 'Интеграции (EN)'], ['/alternatives/', 'Альтернативы (EN)'], ['/vs/', 'X против Y (EN)'], ['/industries/', 'Все отрасли (EN)'], ['/templates/', 'Шаблоны (EN)'], ['/guides/', 'Пошаговые руководства (EN)'], ['/changelog/', 'Что нового (EN)'], ['/changes/', 'Что изменилось (EN)']],
+}[lang].filter(([href]) => ['/industries/', '/changelog/'].includes(href) || published.has(href) || (href === '/changes/' && HAS_CHANGES));
+// On the Romanian and Russian pages, the sets written in that language (src/pseo/lang.mjs) link their own hub instead.
+const localHubs: Array<[string, string]> = [];
+if (lang === 'ro' || lang === 'ru') {
+  for (const set of LOCAL_SETS as SetId[]) {
+    if (!(await pseoRecords(set, lang)).length) continue;
+    const c = setCopy(set, lang);
+    localHubs.push([c.base, c.label]);
+    const i = englishOnly.findIndex(([href]) => href === `/${set}/`);
+    if (i >= 0) englishOnly.splice(i, 1);
+  }
+}
+// The Voice AI index (src/pseo/voice-index/): English only, linked from every language's footer.
+englishOnly.push(['/voice-ai-index/', { en: 'Voice AI index', ro: 'Voice AI index (EN)', ru: 'Voice AI index (EN)' }[lang]]);
+// For developers, in every language: "API" (the word stays) is the REST API's public reference that the API serves,
+// "Docs" the developer page (/docs/, English only: the REST API, webhooks, the MCP server, API keys, integrations).
+const docsLabel = { en: 'Docs', ro: 'Documentație', ru: 'Документация' }[lang];
 const legal = {
   en: { rights: '#your-rights', dataProtection: 'Data protection', cookies: 'Cookie settings' },
   ro: { rights: '#drepturile-tale', dataProtection: 'Protecția datelor', cookies: 'Setări cookie' },
   ru: { rights: '#your-rights', dataProtection: 'Защита данных', cookies: 'Настройки cookie' },
 }[lang];
+// The call-scoring offer and the free call score tool: English only for now (src/pseo/config.mjs, ENGLISH_ONLY_PAGES),
+// linked from every language's footer to the English page and left off the made-language copies, as above.
+// The call-scoring page itself is the product link above (Voice QA was merged into it). Call coaching (Deep dive) is
+// English only; the free tool is held back until the free call scorer answers (CALL_SCORE_TOOL_LIVE in
+// src/data/call-scoring.ts).
+const callScoringLinks = {
+  en: [['/call-coaching/', 'Call coaching'], ['/tools/call-score/', 'Free call score']],
+  ro: [['/call-coaching/', 'Coaching pe apeluri (EN)'], ['/tools/call-score/', 'Scor gratuit pentru un apel (EN)']],
+  ru: [['/call-coaching/', 'Коучинг по звонкам (EN)'], ['/tools/call-score/', 'Бесплатная оценка звонка (EN)']],
+}[lang].filter(([href]) => CALL_SCORE_TOOL_LIVE || href !== '/tools/call-score/');
+// The company behind Fineguide, said the same way on every product (owner, 2026-12-07); the name stays untranslated.
+const productOf = {
+  en: 'A product of EightCell Labs, Inc.',
+  ro: 'Un produs EightCell Labs, Inc.',
+  ru: 'Продукт компании EightCell Labs, Inc.',
+}[lang];
+// The local contact for customers in Moldova, on the Romanian and Russian pages only (src/data/local-contact.ts).
+const localContact = lang === 'ro' || lang === 'ru' ? MOLDOVA_CONTACT_TEXT[lang] : null;
 ---
 
 <!-- The bottom padding keeps the last line clear of the chat bar fixed to the bottom of the window. -->
@@ -43,6 +92,13 @@ const legal = {
         <p class="text-sm text-[var(--color-muted)] mt-2 max-w-xs">
           {t.footer.tagline}
         </p>
+        {localContact && (
+          <p class="text-sm text-[var(--color-muted)] mt-4 max-w-xs">
+            <span class="font-semibold text-[var(--color-foreground)]">{localContact.footer}</span><br />
+            <a href={`tel:${MOLDOVA_CONTACT.tel}`} class="hover:text-[var(--color-foreground)] transition-colors">{MOLDOVA_CONTACT.phone}</a><br />
+            {localContact.address}
+          </p>
+        )}
       </div>
       <div class="flex flex-wrap gap-x-12 gap-y-8">
         <div>
@@ -52,7 +108,7 @@ const legal = {
             <a href={getLocalizedPath('/ai-assistants', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.nav.assistants}</a>
             <a href={getLocalizedPath('/crm', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.nav.crm}</a>
             <a href={getLocalizedPath('/messages', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.nav.messages}</a>
-            <a href={getLocalizedPath('/voice-qa', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.nav.voiceQa}</a>
+            <a href={getLocalizedPath('/call-scoring', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.nav.voiceQa}</a>
             <a href={getLocalizedPath('/voice-ai', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.nav.voiceAi}</a>
             <a href={getLocalizedPath('/campaigns', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.nav.campaigns}</a>
             <a href={getLocalizedPath('/workspace', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.nav.workspace}</a>
@@ -66,6 +122,9 @@ const legal = {
           <div class="flex flex-col gap-2">
             {solutions.items.map(([href, label]) => (
               <a href={getLocalizedPath(href, lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{label}</a>
+            ))}
+            {callScoringLinks.map(([href, label]) => (
+              <a href={href} hreflang="en" data-english-only class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{label}</a>
             ))}
           </div>
         </div>
@@ -92,6 +151,14 @@ const legal = {
             <a href={getLocalizedPath('/facts', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{extras.facts}</a>
             <a href={getLocalizedPath('/compare', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.footer.compare}</a>
             <a href={getLocalizedPath('/best', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{extras.guides}</a>
+            <a href="https://fineguide.ai/api/core/docs" class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors" translate="no">API</a>
+            <a href="/docs/" hreflang="en" class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{docsLabel}</a>
+            {localHubs.map(([href, label]) => (
+              <a href={href} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{label}</a>
+            ))}
+            {englishOnly.map(([href, label]) => (
+              <a href={href} hreflang="en" data-english-only class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{label}</a>
+            ))}
             <a href={getLocalizedPath('/enterprise', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.footer.enterprise}</a>
             <a href={getLocalizedPath('/partners', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.footer.partners}</a>
             <a href={getLocalizedPath('/schedule-demo', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.footer.scheduleDemo}</a>
@@ -105,6 +172,10 @@ const legal = {
       <p class="text-sm text-[var(--color-muted)]">
         &copy; {new Date().getFullYear()} Fineguide.ai. {t.footer.copyright}
       </p>
+      <p class="text-sm text-[var(--color-muted)]">{productOf}</p>
+      <a href="https://rankshark.pro/tools/fineguide" title="Fineguide on RankShark" class="inline-flex opacity-90 hover:opacity-100 transition-opacity">
+        <img src="https://rankshark.pro/badge/fineguide.svg?theme=light" alt="Fineguide on RankShark" width="217" height="40" loading="lazy" decoding="async" />
+      </a>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
         <a href={getLocalizedPath('/privacy-policy', lang)} class="text-sm text-[var(--color-muted)] hover:text-[var(--color-foreground)] transition-colors">{t.footer.privacy}</a>

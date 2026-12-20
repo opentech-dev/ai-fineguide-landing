@@ -1,0 +1,147 @@
+{
+  "set": "industries",
+  "slug": "museums/website-chatbot",
+  "title": "Website Chatbot for Museums: Visits, Schools, Collections",
+  "description": "A website chatbot for museums and galleries: opening times, exhibition tickets, access, what is on display, and school visit enquiries for learning teams.",
+  "h1": "Website chatbot for museums and galleries",
+  "target_phrase": "website chatbot for museums",
+  "answer": "A website chatbot for a museum answers the visit-planning questions that fill the enquiries inbox: is entry free, do I need to book the exhibition, is the Egyptian gallery open, can I bring a buggy, is there step-free access. It also routes two enquiries that need specialists: school visit requests go to the learning team with group size and dates, and object or research questions go to the collections team.",
+  "takeaways": [
+    "Opening hours, free versus ticketed exhibitions and late openings come from your website, kept in sync.",
+    "A list of what is on display and on loan answers \"can I see this object?\" before the trip.",
+    "School visits are collected with year group, size and dates, and the teacher gets the pre-visit pack by email.",
+    "Research requests, object donation offers and image licensing go to the collections team.",
+    "The chat replies in the visitor's language, useful for museums with many overseas visitors."
+  ],
+  "sections": [
+    {
+      "h2": "What do people ask a museum website?",
+      "md": "Most museum websites answer visiting questions somewhere, but on six different pages. Visitors write to the enquiries address instead, and the front-of-house team spends mornings answering the same things:\n\n- \"Is general admission free? Do I need to book a time slot?\"\n- \"Is the new exhibition included, or is it a separate ticket?\"\n- \"Are you open late on Fridays?\"\n- \"Is the Viking gallery open? It was closed for refurbishment last year.\"\n- \"Is the painting of the harbour by [artist] on display, or is it on loan?\"\n- \"Can we bring a pushchair in? Is there a lift to every floor?\"\n- \"Do you have wheelchairs to borrow?\"\n- \"Is there a quiet time for autistic visitors?\"\n- \"How do I book a school visit for 60 Year 4 pupils?\"\n- \"Do you have a lunch room for school groups?\"\n- \"I have my grandfather's war medals. Would the museum like them?\"\n- \"I'm researching my family. Can I see the archive?\"\n- \"Can I use a photo of an object in my book?\"\n\nThe first eight are facts the museum already has. The last three need a curator or an archivist, and a reply that sets the right expectation the first time."
+    },
+    {
+      "h2": "How does the chat know what is open and what is on display?",
+      "md": "From three sources you load once and keep current:\n\n- **Websites** under **Learning Context**: your visit, exhibitions and events pages, crawled with their sub-pages and kept in sync. When a gallery closes for work and the website says so, the chat says so.\n- **Documents**: a spreadsheet (Excel or CSV) of highlight objects with their gallery, \"on display\", \"in store\" or \"on loan to [institution] until [date]\". This answers the question visitors travel for: \"can I see it?\" Update it when objects move.\n- **Questions and answers** for exact wording: ticket rules, membership, bag policy.\n\nOn the **Features** page, set **What it answers** to **Only what it has learned**, with a **Reply to other questions** such as \"I can help with visiting, exhibitions and group bookings. For questions about objects, our collections team can help: tell me your question and email address.\" Add **Suggested questions**: \"Opening times and tickets\", \"Is it on display?\", \"Access and facilities\", \"School and group visits\".\n\nThe chat replies in the visitor's language, and the chat interface itself is available in 24 languages."
+    },
+    {
+      "h2": "How does the chat handle school visit enquiries?",
+      "md": "Teachers need specifics before they can get a trip approved, and they often ask for documents the learning team sends again and again. In England, the Department for Education's guidance on health and safety on educational visits says that schools using an outside organisation to provide an activity must check the organisation has appropriate safety standards and public liability insurance, and that schools can check whether an organisation holds the LOtC Quality Badge (GOV.UK, read 10 December 2026). Check what schools in your own country are asked to collect.\n\nSo upload the documents teachers ask for under **Documents**: your schools pack, the workshop list, a summary of your risk assessment for school visits and the details of your public liability insurance, and state in **Questions and answers** whether you hold the LOtC Quality Badge. The chat answers \"can you send your risk assessment?\" with what you have published, and links the pack.\n\nThen collect the booking details under **Session Variables**:\n\n| Variable | Type | What to look for |\n|---|---|---|\n| visit_type | One of a list | School, University or college, Adult group, Tour operator, Individual |\n| year_group | Text | Year group, age range or key stage mentioned |\n| group_size | Number | Number of pupils or visitors |\n| preferred_dates | Text | Dates, weeks or terms named |\n| workshop_interest | Several from a list | Workshops or themes the teacher asks about, such as Romans, Egyptians, Art, Science |\n| send_needs | Yes or no | The teacher mentions pupils with special educational needs or disabilities |\n\nTurn on **Collect leads** with **When it asks** set to **When the visitor shows interest**, and tick name, email and phone under **Fields a lead needs**. The contact is found or created, the values are written on it, the chat is linked, and a follow-up task due in 24 hours appears when the chat showed interest."
+    },
+    {
+      "h2": "Which workflow gets the teacher a reply the same day?",
+      "md": "Build it in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: the museum assistant). It starts once per conversation.\n- → **If / else**: visit_type is School\n  - yes: **Send email** (Which: **Write a new email**; To: the contact's email; Subject: \"Your school visit enquiry\"; What it says: thanks, the link to the schools pack, and \"our learning team will call you within two working days to confirm a date\")\n  - → **Create task** \"Call about a school visit\" for the learning officer, Due in 2 days, with year_group, group_size, preferred_dates and workshop_interest in **Notes**, **Link to contact**\n  - → **If / else**: send_needs is Yes → **Notify** the access officer.\n  - no: **If / else**: visit_type is Tour operator → **Create deal** in a \"Group trade\" pipeline.\n\nRun it in **Tests** on a real conversation first; a test runs the steps without writing anything."
+    },
+    {
+      "h2": "What goes to the collections team or a person?",
+      "md": "Under **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**:\n\n> Hand over when the visitor offers to give, sell or lend an object to the museum; asks for research access to the archive or the stores; asks to use or license an image; asks for the value or authenticity of something they own; reports a problem during a visit, lost property or an accident; or asks about a booking already made.\n\nThe visitor sees \"Connecting you to an operator…\", the assistant stops, and the chat waits in **Messages** for the team. In **Messages** settings, put collections enquiries in their own department so a curator sees them rather than front of house. Add an instruction to **Custom instructions** on the Persona page: \"Never value an object, say whether it is genuine, or promise that the museum will accept a donation.\""
+    },
+    {
+      "h2": "Which questions and answers should a museum load?",
+      "md": "Under **Learning Context → Questions and answers**, replacing the [brackets]:\n\n1. **Q:** Do I need to book for free entry? **A:** [Booking a free timed ticket is recommended at weekends and in school holidays. On weekdays you can walk in.]\n2. **Q:** Is the exhibition included in free entry? **A:** [No. [Exhibition name] has its own ticket; members and under-[12]s go free.]\n3. **Q:** Can I take photos? **A:** [Yes, without flash, in the permanent galleries. Photography is not allowed in [exhibition name].]\n4. **Q:** Do you have a cloakroom for large bags? **A:** [Yes, free lockers on the ground floor. Bags larger than [cabin size] are not allowed in the galleries.]\n5. **Q:** Is there a quiet time? **A:** [Quiet openings run on the first [Sunday] of each month, [9:00 to 10:00], with lower lights and sound.]\n6. **Q:** Can I borrow a wheelchair? **A:** [We have [4] wheelchairs to borrow at the information desk, first come first served.]\n7. **Q:** Where can school groups eat lunch? **A:** [Our lunch room seats [60] and is booked with your visit.]\n8. **Q:** How much is membership? **A:** [See our membership page: [link].]"
+    },
+    {
+      "h2": "How should the learning team's calls to teachers be scored?",
+      "md": "The follow-up call to a teacher confirms a date, a workshop and the practical details that make the day work. In **Voice QA → Departments**, create \"Learning\" with **Weighted Scoring**. Under **Scoring → Rules**, add a category \"School visit calls\" scored **Only on calls it applies to**, with \"What it covers\": the learning team calls a teacher about a school visit enquiry. The rules in the table are type **Outgoing**. Set an **Outcome** \"Visit booked\" (Yes or No) with reasons such as No date in term, Transport cost, Workshop full, Head did not approve, No reply."
+    },
+    {
+      "h2": "Which numbers should a museum watch?",
+      "md": "- **Top intents** on the assistant's **Analytics** page. A spike in \"is it open?\" after a gallery closure means the website notice is hard to find.\n- **School enquiries per month** from the visit_type values, and **Visit booked** in **Voice QA → Reports**, with **Why calls were not Visit booked**.\n- **Collections handovers** in **Messages**, and how long they wait for a curator.\n- **Satisfaction** and **sentiment** on Analytics, and the **NPS Survey** at the end of chats if you turn it on."
+    },
+    {
+      "h2": "What does a week in spring look like? An example",
+      "md": "An illustration, not a real museum's data. A city museum with free general admission and one ticketed exhibition:\n\n- **Monday to Sunday**: 690 chats. 300 ask about opening times, tickets and the exhibition; 120 about access and facilities; 85 ask whether a named object is on display, answered from the objects list.\n- **Tuesday 19:30**: a teacher asks about a Romans workshop for 58 Year 4 pupils in June, two of them wheelchair users. The workflow sends the schools pack, creates a task for the learning officer and notifies the access officer. The learning officer calls on Wednesday; Voice QA records Visit booked: Yes.\n- **Thursday**: three people offer objects, including a set of war medals. Each chat is handed to the collections department in Messages.\n- **Saturday**: a visitor from Spain asks about the exhibition in Spanish and gets the answer in Spanish."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for calls to teachers about school visits (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Uses the enquiry details",
+        "Officer mentions the year group, group size and dates the teacher gave",
+        "15"
+      ],
+      [
+        "Offers dates and a workshop",
+        "Officer offers at least two dates and a workshop that fits the curriculum topic",
+        "20"
+      ],
+      [
+        "Covers SEND and access",
+        "Officer asks about pupils with special educational needs or disabilities and explains the support available",
+        "20"
+      ],
+      [
+        "Gives the paperwork",
+        "Officer tells the teacher where to find the risk assessment summary and insurance details",
+        "15"
+      ],
+      [
+        "Explains the day",
+        "Officer explains arrival, coach drop-off, bags and the lunch room",
+        "15"
+      ],
+      [
+        "Confirms in writing",
+        "Officer says the booking confirmation will be emailed and by when",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot tell visitors whether an object is on display?",
+      "a": "Yes, from the objects list you upload under Documents with each object's gallery and status. Update the file when objects move or go on loan."
+    },
+    {
+      "q": "Can teachers get our risk assessment from the chat?",
+      "a": "The chat answers from the documents you load, so it can point teachers to your published risk assessment summary and schools pack."
+    },
+    {
+      "q": "What happens when someone offers to donate an object?",
+      "a": "Write it into Your own reasons. The chat is handed over and waits in Messages for your collections team, and your Custom instructions stop the assistant valuing it or promising to accept it."
+    },
+    {
+      "q": "Can the chat send the schools pack automatically?",
+      "a": "Yes. A workflow on collected information can send an email with the pack link and create a call-back task for the learning team."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/museums/whatsapp-assistant/",
+    "/templates/assistant-starter/museum/",
+    "/industries/education/website-chatbot/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/blog/train-a-chatbot-on-your-documents/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/health-and-safety-on-educational-visits/health-and-safety-on-educational-visits",
+      "title": "Health and safety on educational visits - Department for Education (GOV.UK)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-websites.png",
+    "media/screens/learning-context-documents.png",
+    "media/screens/workflow-step-settings.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Websites crawled with sub-pages and kept in sync, Documents (Excel, CSV, PDF), Questions and answers",
+    "FE locales/en/agents-features.json scope.* (Only what it has learned, Reply to other questions), questions.*, leads.* (Collect leads, When the visitor shows interest, Fields a lead needs), nps.*",
+    "FEAT: replies in the visitor's language; chat widget interface in 24 languages",
+    "FE locales/en/agents-variables.json: One of a list, Text, Number, Several from a list, Yes or no",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created, values written, chat linked, follow-up task due in 24 hours",
+    "FE locales/en/workflows-elements.json: On collected info updated (Which assistant, once per conversation), If / else, Send email (Which: Write a new email, To, Subject, What it says), Create task (Due, Notes, Link to contact), Notify, Create deal",
+    "API templates stickyNotes: Tests run steps without writing anything",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Connecting you to an operator, waits in Messages; persona.* Custom instructions",
+    "FE locales/en/messages-settings.json tabs.departments: departments in Messages settings",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*; voiceqa-reports.json missed.*",
+    "FEAT; screen assistant-analytics.png: intents, satisfaction, sentiment"
+  ],
+  "lang": "en",
+  "updated": "2026-12-10"
+}

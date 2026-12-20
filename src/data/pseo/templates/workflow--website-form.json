@@ -1,0 +1,159 @@
+{
+  "set": "templates",
+  "slug": "workflow/website-form",
+  "lang": "en",
+  "title": "Website Form to CRM: Workflow Template with Call-Back Task",
+  "description": "A FineGuide workflow for website forms: find the contact by email or phone or create one, set a call-back task due in an hour, email a confirmation.",
+  "h1": "Website form workflow: contact, call-back task and confirmation",
+  "target_phrase": "website form to crm workflow",
+  "answer": "The Website form template turns each form submission into CRM work. Your form posts first name, last name, email, phone and product to the workflow's own address. The workflow finds the contact by email, then by phone, or creates one. It then makes a task to call them about that product within the hour and emails them that the request arrived.",
+  "takeaways": [
+    "Trigger \"On a post to this workflow\": five declared fields, and email is required.",
+    "Two lookups before any create, so a returning customer is never duplicated by a second enquiry.",
+    "All three lanes join into one \"Then\" lane, so the task and the email are written once.",
+    "The confirmation goes out through the Inbox and is filed on a thread there, so the customer's reply reaches a person."
+  ],
+  "sections": [
+    {
+      "h2": "What is inside the Website form template?",
+      "md": "A trigger with five declared fields, two Find contact steps, one Create contact, then a task and an email that every lane shares. The outline below is the template as it opens, followed by a sample post your form could send.\n\n```text\nWebsite form                                       Workflows → Templates\nNeeds: Workflows\n\nWHEN  On a post to this workflow\n      (the workflow's own address, shown on the trigger)\n      What the post carries:\n        firstName  Text\n        lastName   Text\n        email      Text   Required\n        phone      Text\n        product    Text\n\n1. Find contact  \"Do we know them by email?\"\n     Look up by: Email   Value: {{trigger.email}}\n   ├─ Contact found ─────────────────────────────┐\n   └─ No match                                   │\n        Find contact  \"Do we know them by phone?\"│\n          Look up by: Phone  Value: {{trigger.phone}}\n        ├─ Contact found ────────────────────────┤\n        └─ No match                              │\n             Create contact  \"Create the contact\"│\n               firstName ← {{trigger.firstName}} │\n               lastName  ← {{trigger.lastName}}  │\n               email     ← {{trigger.email}}     │\n               phone     ← {{trigger.phone}}     │\n                                                 ▼\n   Then (every lane continues here)\n2. Create task  \"Call them within the hour\"\n     Task:  Call {{contact.name}} about {{trigger.product}}\n     Notes: From the website form.\n     Due:   1 hour after the post\n\n3. Send email  \"Tell them we got it\"\n     Which:   Write a new email\n     To:      {{trigger.email}}\n     Subject: Thanks for getting in touch\n     What it says:\n       Hi {{contact.firstName ?? there}}, we have your request about\n       {{trigger.product}} and will call you shortly.\n\nNotes on the canvas (\"Before you turn it on\")\n  • Point your form at the address shown here. It sends firstName, lastName,\n    email, phone and product; rename the fields to match your form.\n  • Read the confirmation email text and make it yours.\n```\n\nA post that starts it looks like this:\n\n```json\n{\n  \"firstName\": \"Ana\",\n  \"lastName\": \"Rossi\",\n  \"email\": \"ana.rossi@example.com\",\n  \"phone\": \"+44 20 7946 0123\",\n  \"product\": \"Kitchen refit\"\n}\n```"
+    },
+    {
+      "h2": "How does the form reach the workflow?",
+      "md": "The trigger **On a post to this workflow** gives the workflow an address of its own, shown on the trigger. Your form, or the form tool on your website, posts the fields to that address when somebody presses Send.\n\nThe trigger lists **What the post carries**: firstName, lastName, email, phone and product, all Text, with email marked **Required**. Each post is checked against that list. A post without an email is refused with a reason its sender can act on, so a broken form shows up at once instead of creating contacts with no address. A field you did not declare is ignored rather than refused, so adding a \"How did you hear about us?\" box to the form later does not break anything.\n\nTreat the address like a key. Anybody holding it can start the workflow, so keep it in your website's settings, not in public page code you share, and roll it if it leaks."
+    },
+    {
+      "h2": "Why look up by email and then by phone?",
+      "md": "People fill in forms more than once, and they do not always use the same details. The first **Find contact** looks for the email address. If that finds nobody, the second looks for the phone number, which catches the customer who used a work address last time and a personal one today. Only when both come back **No match** does **Create contact** add a new person, filled from the four name and contact fields.\n\nAll three outcomes meet in the lane called **Then**. From there, `{{contact.name}}` means the same thing whichever way the contact was found, so the task and the email are written once instead of three times. If you add a step to the Then lane, every submission gets it."
+    },
+    {
+      "h2": "What happens after the contact is known?",
+      "md": "**Create task**, \"Call them within the hour\", writes *Call [name] about [product]* with the note *From the website form.* and a due time one hour after the post. The template leaves Assign to empty, so the task waits on your default board for whoever picks it up; set a person or a board in the step if a named salesperson takes all form leads.\n\n**Send email**, \"Tell them we got it\", writes a new email to the address from the form with the subject *Thanks for getting in touch*. The greeting uses the contact's first name with a fallback, so somebody who left the name blank reads *Hi there* instead of an awkward gap. It promises a call, which is exactly what the task makes sure of."
+    },
+    {
+      "h2": "An example: a kitchen fitter's quote form",
+      "md": "For illustration, picture a company that designs and fits kitchens. Its website has a \"Book a free design visit\" form with name, email, phone and a drop-down for the type of work: Kitchen refit, Worktops only, or Appliances. The drop-down posts as product.\n\nA homeowner fills it in at 11:40 on a Saturday. Seconds later she has an email confirming her request about a Kitchen refit, and the sales board shows *Call Ana Rossi about Kitchen refit*, due 12:40. She had enquired a year ago from her work email; the phone lookup finds that old contact, so the salesperson calling her sees the earlier conversation on the contact's timeline instead of starting from nothing."
+    },
+    {
+      "h2": "How do you adapt it for other businesses?",
+      "md": "- **A solar installer.** Rename product to systemType and add a postcode field to the trigger. Put postcode into the task notes so the surveyor can see the area before calling. Change the email to say a surveyor will call to arrange a roof check.\n- **A tutoring centre.** Parents ask about a subject and a year group. Map the form's subject box to product and add yearGroup (Text). Many parents fill the form in the evening, so in the task set Due to the next morning instead of one hour, and soften the email: *we will call you tomorrow morning*.\n- **A car leasing broker.** Product carries the model asked about. Add a budget field typed Number, then insert an If / else before the task: monthly budgets at or above your premium threshold get a task with Priority High for a senior broker; the rest go to the general board.\n\nIn the **Contact found** lane you can also add **Update contact**, so a phone number given today is saved on the existing contact. Rename any field on the trigger to the exact name your form sends, and update the steps that read it."
+    }
+  ],
+  "table": {
+    "caption": "The fields the form posts, and what reads them",
+    "columns": [
+      "Field",
+      "Type",
+      "Required",
+      "Read by"
+    ],
+    "rows": [
+      [
+        "firstName",
+        "Text",
+        "No",
+        "Create contact; the email greeting (through the contact)"
+      ],
+      [
+        "lastName",
+        "Text",
+        "No",
+        "Create contact"
+      ],
+      [
+        "email",
+        "Text",
+        "Yes",
+        "First lookup, Create contact, Send email To"
+      ],
+      [
+        "phone",
+        "Text",
+        "No",
+        "Second lookup, Create contact"
+      ],
+      [
+        "product",
+        "Text",
+        "No",
+        "Task title, email text"
+      ]
+    ]
+  },
+  "steps": [
+    {
+      "name": "Start from the template",
+      "text": "In Workflows → Templates press Use this template on \"Website form\". Save the draft so the trigger shows its address.",
+      "screen": "media/screens/workflow-templates.png"
+    },
+    {
+      "name": "Match the field names",
+      "text": "Open the trigger On a post to this workflow. Rename the fields under What the post carries to the names your form sends, and keep email Required."
+    },
+    {
+      "name": "Adjust the task and the email",
+      "text": "In Call them within the hour, choose a board or a person if you like. In Tell them we got it, rewrite the subject and What it says.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Test with a sample post",
+      "text": "Open Tests: a sample post is filled in from the declared fields. Change it to an email you already have in the CRM, then to a new one, and press Run test each time. Nothing is written or sent."
+    },
+    {
+      "name": "Publish, turn on, connect the form",
+      "text": "Press Publish and set the status to Active. Then paste the address into your form tool or website code so each submission posts to it."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does my website need special code?",
+      "a": "It needs to post the form fields to the workflow's address. Many form tools have a setting for sending submissions to a URL; a developer can also add it to your site in a few lines."
+    },
+    {
+      "q": "What if two people submit with the same email?",
+      "a": "The first lookup finds the existing contact, so no duplicate is created. Each submission still gets its own call task and confirmation email, because each post is its own occasion."
+    },
+    {
+      "q": "Can I use it for several forms?",
+      "a": "Yes. Start the template once per form, so each form has its own address, its own fields and its own task wording. Or post a field naming the form and use it in the task notes."
+    },
+    {
+      "q": "Can the task go to the right salesperson automatically?",
+      "a": "Add a Split path before the task, with one path per product or region, and a Create task in each path assigned to the right person."
+    },
+    {
+      "q": "Where does the customer's reply to the confirmation go?",
+      "a": "Send email goes through the Inbox's own sending, and the message is filed on a thread a person can read. When the customer answers it, the reply arrives on that thread in the Inbox."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/automations/",
+    "/business-automation/",
+    "/templates/workflow/new-contact-follow-up/",
+    "/templates/workflow/quote-request-from-chat/",
+    "/blog/workflow-automation-templates-sales-support/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflow-step-settings.png",
+    "media/screens/workflow-templates.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/templates/website-form.template.ts (origin/main, v4): name, description, sticky notes, trigger WEBHOOK with fields firstName/lastName/email (required)/phone/product, requiresModules workflows, find_contact by email then phone, create_contact, join \"Then\", create_task title/notes/due 1 hour, send_email new to trigger.email with subject and text",
+    "FE locales/en/workflows-elements.json triggers.webhook.*: On a post to this workflow, What the post carries, Required, a post missing a required field is refused with the reason, an undeclared field is ignored",
+    "FE locales/en/workflows-help.json manual.triggers.webhook.watch: the address is the credential, roll it if it leaks; sections.triggers.body.oncePerThing: each post is its own occasion",
+    "API apps/backoffice-api/src/modules/workflow/workflow-webhook.controller.ts: POST workflow-hooks/:token, the token is the credential",
+    "FE locales/en/workflows-elements.json findContact.* (Look up by Email / Phone, Contact found / No match), crm.contact.create, crm.contact.update (Update contact), sendEmail.mode.new Write a new email, createTask.priority High",
+    "FE locales/en/workflows-help.json sections.values.body.emptyList: {{contact.firstName ?? there}} fallback reads Hi there",
+    "FE locales/en/workflows.json canvas.join.*: paths continue together; FE workflows-help.json sections.building.body.paths",
+    "FE locales/en/workflows-help.json sections.testing.body.pick: for a webhook workflow you fill in the post; manual.steps.sendEmail.watch: a test run sends nothing",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/send-email.handler.ts header: sends through the inbox's own send path, filed on a thread a person can read; create-task.handler.ts:43 unset board is the default board",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json templates.intro, templates.card.use / turnOn / turnOnHint: Use this template makes a draft that is off until turned on; Turn it on for ready templates",
+    "FE locales/en/workflows-help.json sections.templates.body.list: draft is the only copy, notes on the canvas say what to change, account owner stands in where a person is needed, templates listed only where the product exists",
+    "FE locales/en/workflows-builder-tools.json status.*: Draft / Active / Paused; more.settings: Settings (Description, Time zone, Steps per run)",
+    "FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.header.publish, builder.header.saveEnable",
+    "FE locales/en/workflows-tests.json editor.run.button Run test, editor.values.change Change values, editor.save.saveTest; FE locales/en/workflows-help.json sections.testing.*: a test writes nothing"
+  ],
+  "updated": "2026-12-10"
+}

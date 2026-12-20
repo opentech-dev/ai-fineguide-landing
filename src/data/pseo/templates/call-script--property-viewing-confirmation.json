@@ -1,0 +1,121 @@
+{
+  "set": "templates",
+  "slug": "call-script/property-viewing-confirmation",
+  "lang": "en",
+  "title": "Property Viewing Confirmation Call Script (AI Calls)",
+  "description": "An AI call script that confirms tomorrow's property viewings: consent first, attend, cancel or move, party size, an opt-out question and retry settings.",
+  "h1": "Property viewing confirmation call script",
+  "target_phrase": "property viewing confirmation call script",
+  "answer": "This script lets an AI voice assistant phone each buyer or tenant the day before a viewing, name the agency first, confirm the address and time, take a cancellation or a request for another time, note how many people are coming and offer to stop future automated calls. It runs as a survey campaign, so the negotiators start the day with counted answers instead of a list of unanswered texts.",
+  "takeaways": [
+    "A survey campaign: attend, cancel or move, counted per question in the report.",
+    "The agency's name comes first and nothing about price, offers or the area is said.",
+    "Address, time, negotiator and meeting point come from contact fields set at booking.",
+    "One retry the same day; never after a refusal, a finished call or an opt-out.",
+    "Cancellations surface the evening before, in time to give the slot to another buyer."
+  ],
+  "sections": [
+    {
+      "h2": "The viewing confirmation script",
+      "md": "Copy each block into the campaign wizard as the steps show, and replace the [brackets].\n\n```text\nCAMPAIGN DETAILS\nName:           Viewing confirmations - [date]\nCampaign type:  Survey (ask a set of questions; answers extracted per call into a report)\nDescription:    Buyers and tenants booked to view tomorrow. Confirm, cancel or move,\n                and note how many people are coming.\n\nAI AGENT\nAssistant:      [your agency assistant with voice calls on]\nFirst message:  Hello, this is the automated assistant from [Agency registered name],\n                [branch] branch. I'm calling {{firstName}} about tomorrow's viewing.\nCall languages: [inherit, or override for this campaign]\nPrompt:\n  You call people who booked a property viewing with [Agency registered name] to confirm it.\n  Keep the call short and friendly.\n  - If the person is not {{firstName}}, ask them to have {{firstName}} call\n    [branch phone number], thank them and end the call. Give no address or time.\n  - After a yes to the viewing, say once: \"{{negotiator}} will meet you at\n    {{meeting_point}}.\"\n  - Answer nothing about price, offers, the seller or the neighbourhood. Say the\n    negotiator will be happy to help at the viewing or on [branch phone number].\n  - Do not mention other properties or offers.\n  - Before ending, say the branch number: [branch phone number].\n\nSURVEY QUESTIONS\nConsent question (required first; a refusal ends the call):\n  \"Is now a good time to confirm your viewing? It takes under a minute.\"\n\nQ1  You're booked to view {{property_address}} tomorrow, {{viewing_date}}, at\n    {{viewing_time}}. Can you still make it?\n    Answer type: One of the options you write\n    Options:     Yes, I'll be there / Please cancel it / I need another time\n    Follow-up on \"I need another time\":\n                 \"Which days and times would work better? The negotiator will call\n                  you to rearrange.\"\n    Required:    on\nQ2  How many people will come to the viewing, including you?\n    Answer type: A number on a scale, from 1 to 6\n    Required:    off\nQ3  Would you like to stop receiving these automated confirmation calls?\n    Answer type: They say yes or no\n    Required:    on\n\nContact-field placeholders: {{firstName}}, {{property_address}}, {{viewing_date}},\n{{viewing_time}}, {{negotiator}}, {{meeting_point}}\n(the last five are contact custom fields filled when the viewing is booked)\n\nRETRY LOGIC\nMax retry attempts:  1\nRetry on:            No answer  - after 180 min\n                     Busy       - after 30 min\n                     Failed     - after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nSCHEDULE\nCalling hours:  Mon-Fri 10:00-13:00 and 16:00-19:00, Sat 10:00-13:00, branch time zone\nMaximum parallel calls: [2]\n```"
+    },
+    {
+      "h2": "When should an agency use confirmation calls?",
+      "md": "Use it where a missed viewing costs a negotiator an hour: accompanied viewings at homes across town, rentals where the current tenant must be warned, Saturday blocks of back-to-back viewings, and new listings where several buyers want the same slots. A message the evening before is easy to ignore; a short call gets a yes, a no or a new time.\n\nIt is a **Survey** rather than an outreach call because the result needs to be counted. After the evening batch, the report shows how many will attend, how many cancelled and how many need another time, plus how many people are coming to each viewing. A negotiator exports it, gives cancelled slots to buyers on the waiting list, and rings the reschedules first thing.\n\nTwo things are deliberately missing from the script: anything about price or offers, and any mention of other listings. A confirmation call that turns into a sales pitch is a different kind of call, and in many countries different rules apply to it."
+    },
+    {
+      "h2": "Which rules shape this script?",
+      "md": "In the US, the Federal Communications Commission confirmed in a February 2024 declaratory ruling that the Telephone Consumer Protection Act's restrictions on calls using an \"artificial or prerecorded voice\" cover AI technologies that generate human voices, so such calls need the prior express consent of the person called unless an emergency purpose or an exemption applies (FCC 24-17, read 10 December 2026). The FCC's rule at 47 CFR 64.1200(b) adds that every artificial or prerecorded voice message must state clearly at the beginning the identity of the business responsible for the call, using the name under which it is registered, and must state a telephone number for that business during or after the message (eCFR, read 10 December 2026).\n\nThat is why the first message starts with the agency's registered name, the prompt ends with the branch number, and Q3 offers an easy way to stop the calls. Ask for consent where people book: a line on the viewing form such as \"We'll confirm your viewing by an automated call to this number\" with a box to tick. Other countries have their own rules on automated calls; check yours, and only call people whose consent your records support."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Contact fields.** Create property_address, viewing_date, viewing_time, negotiator and meeting_point as contact custom fields in **CRM → Settings → Custom fields**, and fill them when a viewing is booked. When a field is empty the call still goes out and the assistant works without that detail, so check the fields before the batch.\n- **Daily list.** Build a segment of tomorrow's viewers under **Telephony → Segments**, or import a CSV or XLSX from your diary each afternoon.\n- **Lettings.** Change Q1's address line to \"the flat at {{property_address}}\" and add to the prompt: \"Remind them to bring photo ID.\"\n- **Languages.** Override **Call languages** in the AI agent step to call buyers who booked in Spanish or Polish in their own language.\n- **Branches.** One campaign per branch, each with its own first message, number and calling hours.\n- **Opt-outs.** After each batch, export the report and tag everyone who said yes to Q3, so the next day's segment leaves them out."
+    },
+    {
+      "h2": "How do you read the results each evening?",
+      "md": "The campaign report shows the outcome breakdown (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) and, for each survey question, the answers given. Read it in this order:\n\n1. **\"Please cancel it\"**: free those slots and offer them to the buyers waiting for that listing.\n2. **\"I need another time\"**: the follow-up answer holds the days that suit; the negotiator calls back in the morning.\n3. **Q2 above 4**: a large group at a small flat may need two negotiators or a later slot.\n4. **Skipped**: almost always an empty custom field. Fix the booking record and confirm by hand.\n5. **No answer after the retry**: send a written confirmation instead.\n\nIf negotiators' own follow-up calls are recorded, score them with the [buyer inquiry scorecard](/templates/voice-qa-scorecard/real-estate-buyer-inquiry/) rules."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start a survey campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. In Campaign details, name it after the viewing date and choose the Survey campaign type."
+    },
+    {
+      "name": "Set the assistant, first message and prompt",
+      "text": "In AI agent, choose the agency assistant with voice calls on, paste the First message and the Prompt, and insert each contact field with the field buttons so it is recognised."
+    },
+    {
+      "name": "Write the consent question and three questions",
+      "text": "In Survey questions, write the consent question first. Add Q1 as One of the options you write with three options and a follow-up on \"I need another time\", Q2 as A number on a scale from 1 to 6, and Q3 as They say yes or no."
+    },
+    {
+      "name": "Add tomorrow's viewers",
+      "text": "In Segments, pick the segment of tomorrow's viewers or import a CSV or XLSX with the five viewing fields.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and the outbound channel",
+      "text": "In Retry logic, set Max retry attempts to 1 with the delays shown and tick all three Do not retry on reasons. In Outbound channel, pick your Twilio or SIP channel and the Maximum parallel calls, then check Review and save."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "Set the start date, last day, calling hours per weekday and the branch time zone. Place a test call to your own phone with a sample contact, then Launch.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can the assistant rebook the viewing during the call?",
+      "a": "It records the days and times that suit the buyer, and a negotiator rearranges the viewing. Everyone who chose \"I need another time\" is listed in the report."
+    },
+    {
+      "q": "What if the buyer asks whether the seller would take a lower price?",
+      "a": "The prompt tells the assistant not to discuss price, offers or the seller, and to say the negotiator can help at the viewing or on the branch number."
+    },
+    {
+      "q": "Why ask how many people are coming?",
+      "a": "Large groups at small homes, or several groups in one block of viewings, may need a second negotiator or a different slot. Knowing the night before avoids a crowded doorstep."
+    },
+    {
+      "q": "Can I hear the call before buyers do?",
+      "a": "Yes. Before launching, place a test call to your own phone with a sample contact; it uses the campaign's assistant, first message, survey and outbound number."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/blog/ai-outbound-call-campaigns/",
+    "/industries/real-estate/ai-receptionist/",
+    "/industries/real-estate/",
+    "/templates/voice-qa-scorecard/real-estate-buyer-inquiry/"
+  ],
+  "sources": [
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "title": "Implications of Artificial Intelligence Technologies on Protecting Consumers from Unwanted Robocalls and Robotexts, Declaratory Ruling FCC 24-17 - FCC",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200",
+      "title": "47 CFR 64.1200 Delivery restrictions - eCFR",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-survey-answers.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.survey: Ask a set of questions; answers are extracted per call into a report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant with voice on, First message, Call languages override, Prompt replaces the assistant's prompt for this campaign; contact-field placeholders",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName; custom-field codes from contact custom fields",
+    "FE locales/en/telephony-campaigns-wizard.json questions.*, editor.*: consent required first, a refusal ends the call; One of the options you write, A number on a scale, They say yes or no; Required; follow-up question on chosen options",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: segments, all CRM contacts with a phone; BRIEF 4.7 CSV/XLSX import; FE locales/en/telephony.json layout.items.segments",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed with a delay in minutes, Do not retry on declined / finished / asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Outbound channel, Maximum parallel calls",
+    "FE locales/en/telephony-campaigns.json; BRIEF 4.7: Schedule start, last day, calling hours per weekday, one time zone; test calls before Launch; outcome breakdown; survey answers per question; Export",
+    "FE locales/en/crm-settings.json customFields.*: contact custom fields",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail"
+  ],
+  "updated": "2026-12-10"
+}

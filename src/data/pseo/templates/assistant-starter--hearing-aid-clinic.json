@@ -1,0 +1,127 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/hearing-aid-clinic",
+  "lang": "en",
+  "title": "Hearing Aid Clinic Assistant Starter: Persona, 20 Q&As",
+  "description": "Ready text for a hearing clinic's AI assistant: a patient persona, 20 Q&As on tests, trials, repairs and supplies, variables and warning-sign handoff.",
+  "h1": "Hearing aid clinic assistant starter",
+  "target_phrase": "hearing aid clinic ai assistant template",
+  "answer": "This starter gives a hearing aid clinic's AI assistant a patient, plain-spoken persona; 20 questions and answers on hearing tests, wax removal, trial periods, warranty, repairs, supplies and access; five session variables that record the reason, who is booking and whether a warning sign came up; and handoff reasons that pass sudden hearing changes, pain, discharge and dizziness to a clinician.",
+  "takeaways": [
+    "A persona that writes in short sentences and never judges anyone's hearing.",
+    "20 Q&A pairs for patients who wear aids and for relatives booking a first test.",
+    "Five session variables, including who is booking and any warning sign mentioned.",
+    "Warning signs follow the FDA's over-the-counter label list; replace with your country's guidance.",
+    "A workflow turns warning signs, supply orders and relative bookings into the right tasks."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each line into the matching field on **Assistant Persona** and replace every [bracket].\n\n```text\nASSISTANT PERSONA\nName:            Clara\nCompany:         [Clinic name]\nRole:            choose a customer-service role from the list\n                 (not General, so the personality settings below apply)\nWelcome message: Hello, I'm Clara from [Clinic name]. I can help you book a hearing\n                 test, look after your hearing aids, order supplies or arrange a repair.\nManner of speaking:  patient and warm; short, clear sentences\nPersuasiveness:      as low as it goes (people decide with their audiologist)\nVerbosity:           brief, one step at a time\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You answer for [Clinic name], a hearing clinic in [town]. Use only what you have learned.\n- Write in short sentences. Put dates, times and prices on their own line.\n- Never say what may cause a hearing problem, whether hearing is getting worse, or\n  which hearing aid someone needs. The audiologist decides that after a test.\n- If the person mentions sudden hearing loss or a sudden change in hearing, ear pain,\n  fluid or blood from the ear, dizziness or a spinning feeling, worse hearing or\n  ringing in one ear only, tell them to contact [their doctor or urgent service] today,\n  then hand the chat to the team.\n- Relatives often write for a parent or partner. Help them book, and ask who the\n  clinic should contact.\n- Quote prices from the price list only; never discount.\n```"
+    },
+    {
+      "h2": "The 20 questions and answers",
+      "md": "Add each pair under **Learning Context → Questions and answers**. The assistant gives these answers when someone asks in their own words.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context -> Questions and answers)\n\n1.  Q: How do I book a hearing test?\n    A: Tell me which days suit you, or book at [link]. The team confirms the time\n       by [phone / email].\n2.  Q: How long is the appointment?\n    A: About [60] minutes: a talk about your hearing, the test, and the results\n       explained.\n3.  Q: Does a hearing test cost anything?\n    A: [It is free / It costs [price], deducted if you go on to buy hearing aids.]\n4.  Q: Can I bring someone with me?\n    A: Yes, please do. A familiar voice is used in part of the appointment.\n5.  Q: Do you remove ear wax?\n    A: Yes, by [microsuction], [price] for one or both ears, about [20] minutes.\n       Please don't use cotton buds the week before.\n6.  Q: Do you visit people at home?\n    A: [Yes, within [area], for people who can't travel. Home visits cost [price].]\n7.  Q: Which hearing aid brands do you fit?\n    A: [Brand], [brand] and [brand]. The audiologist recommends a model after your test.\n8.  Q: What styles are there?\n    A: Behind-the-ear, receiver-in-canal and in-the-ear styles. Which ones suit you\n       depends on your hearing and your ears.\n9.  Q: Rechargeable or batteries?\n    A: Both are available. Rechargeable aids charge overnight in a case; battery aids\n       need a new battery every [5-10] days.\n10. Q: Is there a trial period?\n    A: Yes, [30] days from fitting, with [two] follow-up visits included. If you return\n       the aids, [the fitting fee of [price] is kept / you get a full refund].\n11. Q: What does the warranty cover?\n    A: Repairs and faults for [3] years from fitting. [Loss and damage cover is\n       available for [price] a year.]\n12. Q: My hearing aid stopped working. What can I try?\n    A: Change the wax guard, check the battery or that the aid is charging, and clean\n       the dome. If it is still quiet, I can arrange a repair.\n13. Q: How do I order domes, wax guards or batteries?\n    A: Tell me your aid model or show us your care card. We post supplies within\n       [2] working days, or you can collect.\n14. Q: Can my hearing aids connect to my phone?\n    A: Most current models stream calls and music from phones. The audiologist sets it\n       up at your fitting.\n15. Q: Do you service aids bought elsewhere?\n    A: [Yes, cleaning and checks for [price]. Repairs depend on the brand.]\n16. Q: Do you sell over-the-counter hearing aids?\n    A: [We fit prescription hearing aids after a test. We can explain the difference at\n       your appointment.]\n17. Q: Can you help with ringing in my ears?\n    A: Our audiologists offer [tinnitus appointments of [60] minutes]. Book one and the\n       audiologist talks it through with you.\n18. Q: Do you make ear moulds or hearing protection?\n    A: Yes, custom moulds for [swimming, music, shooting and sleep], ready in about\n       [2] weeks after the impression is taken.\n19. Q: Can I pay in instalments?\n    A: [Yes, over [12] months / We take card and bank transfer.] Ask at your appointment.\n20. Q: Where are you, and is there a hearing loop?\n    A: [Address]. [Free parking at the rear.] A hearing loop is fitted at reception\n       and in both rooms.\n```"
+    },
+    {
+      "h2": "Session variables and handoff reasons",
+      "md": "```text\nSESSION VARIABLES (lowercase_with_underscores; workflows read them by name)\n\nenquiry_reason      One of a list     Hearing test, Aid problem or repair, Supplies,\n                                      Wax removal, Moulds or protection, Tinnitus, Other\naid_status          One of a list     No hearing aids, Aids from this clinic,\n                                      Aids from elsewhere\nbooking_for         One of a list     Self, Partner, Parent, Other relative\ncontact_preference  One of a list     Phone, Email, Through the relative writing\nred_flag_mentioned  Yes or no         The person mentioned sudden hearing loss, ear pain,\n                                      discharge, dizziness, or a change in one ear only.\n+ presets: Name, Phone, Email, Summary, Human Escalated\n\nHUMAN HANDOFF -> Your own reasons\nHand the chat to the team when the person mentions sudden hearing loss, ear pain,\ndischarge, dizziness, or a change in one ear only; asks what their test results mean or\nwhich aid they need; wants to return aids or complains about a fitting; or asks about a\nrepair that is not covered by the steps in answer 12.\n\nMessage when handing over to a person:\nThank you. I've passed this to the [Clinic name] team, who will reply [today while we're\nopen]. If your hearing has suddenly changed, please contact [your doctor or urgent\nservice] today.\n```"
+    },
+    {
+      "h2": "Who is this starter for?",
+      "md": "An independent hearing clinic, a hearing centre inside an optician or pharmacy, or a small group of clinics with audiologists or hearing aid dispensers. It is written for two kinds of people who contact a clinic: older patients who already wear aids and need supplies, repairs and care, and family members who are trying to get a parent or partner to have a first test.\n\nThe pairs keep to what a front desk explains: tests and their cost, wax removal, home visits, brands and styles in general terms, the trial period, warranty, first checks for a quiet aid, supplies, phone streaming, aids bought elsewhere, tinnitus and mould appointments, payment and access."
+    },
+    {
+      "h2": "Which warning signs does the persona send to a clinician?",
+      "md": "The custom instructions and handoff reasons list the signs that mean a person should see a clinician rather than book a routine test. They follow the warning signs the FDA lists for over-the-counter hearing aid labels, which tell people to see a doctor, preferably an ear-nose-throat specialist, if they have had fluid, pus or blood coming out of the ear in the past 6 months, if the ear is painful or uncomfortable, if they get really dizzy or have vertigo, if their hearing changed suddenly in the past 6 months, if they have worse hearing in one ear, or if they hear ringing or buzzing in only one ear (FDA, read 10 December 2026).\n\nReplace the wording with your own country's guidance and your clinic's referral route. The assistant never weighs these signs up; it gives the wording and hands over."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Load care sheets**: the manufacturer care guides for the models you fit, uploaded under **Learning Context → Documents**, let the assistant go beyond answer 12 for each model.\n- **Relatives**: keep answer 4 and the booking_for variable. Many first tests are booked by a son or daughter, and the clinic should know whom to call.\n- **On the phone**: paste the warning-sign lines into **Voice → Instructions for calls**, add \"speak slowly and repeat every date and time\", and allow a longer **Longest call**.\n- **No home visits or moulds**: delete answers 6 and 18 rather than leaving them vague.\n- **Stay within the facts**: on **Features**, choose **Only what it has learned** and a **Reply to other questions** such as \"I can help with appointments, aids and supplies. Your audiologist will answer questions about your hearing.\""
+    },
+    {
+      "h2": "Which workflow uses these variables?",
+      "md": "Build it in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: the clinic assistant)\n- → **If / else**: red_flag_mentioned is yes → **Create task** \"Audiologist to call back today\", Priority: High, Due today, Link to contact → **Notify** the duty audiologist\n- → otherwise **Split path**: path \"Supplies\" when enquiry_reason is Supplies → **Create task** \"Post supplies\", Board: Dispatch, Due in 1 day; path \"Relative booking\" when booking_for is not Self → **Create task** \"Book first test with the family\", assigned to the patient care coordinator\n\nRun it from **Tests** on a real conversation; a test writes nothing."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Write the persona",
+      "text": "Open Assistants → your assistant → Assistant Persona. Fill in Name, Company, Role and Welcome message, set the personality, and paste the Custom instructions with your referral route.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Upload care guides and prices",
+      "text": "In Learning Context → Documents, upload the price list and the care guides for each model you fit, and add the clinic website under Websites.",
+      "screen": "media/screens/learning-context-documents.png"
+    },
+    {
+      "name": "Add the 20 pairs",
+      "text": "In Learning Context → Questions and answers, use Add a question for each pair, filling in prices, trial terms and warranty years.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Create the five variables",
+      "text": "Under Session Variables, add enquiry_reason, aid_status, booking_for, contact_preference and red_flag_mentioned with the types listed."
+    },
+    {
+      "name": "Set the handoff",
+      "text": "On Human Handoff, turn on Hand chats to your team, paste Your own reasons and the Message when handing over to a person.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test with real questions, then publish",
+      "text": "Ask the questions your front desk hears, including one from a relative and one about sudden hearing loss. Then Publish it on your website or connect WhatsApp under Advanced → Connect Apps."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will the assistant recommend a hearing aid?",
+      "a": "No. It describes the brands and styles you fit in general terms and books a test; the audiologist recommends a model afterwards."
+    },
+    {
+      "q": "Can it help a patient whose aid stopped working?",
+      "a": "Yes, with the first checks in answer 12 and the care guides you upload. If the aid is still quiet, it takes a repair request."
+    },
+    {
+      "q": "What happens if someone writes that they suddenly lost hearing?",
+      "a": "The custom instructions make it give your urgent wording, the handoff passes the chat to your team, and the workflow on this page creates a same-day task for the duty audiologist."
+    },
+    {
+      "q": "Can relatives use the chat for a parent?",
+      "a": "Yes. The booking_for and contact_preference variables record who wrote and whom the clinic should contact."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/industries/hearing-aid-clinics/ai-receptionist/",
+    "/industries/hearing-aid-clinics/crm/",
+    "/industries/clinics/",
+    "/templates/assistant-starter/medical-clinic/",
+    "/blog/human-handoff-ai-to-live-agent/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.fda.gov/medical-devices/hearing-aids/otc-hearing-aids-what-you-should-know",
+      "title": "OTC Hearing Aids: What You Should Know - FDA",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-documents.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions (General role ignores these), Custom instructions",
+    "FE locales/en/agents-context.json tabs.*, faq.*: Documents, Websites, Questions and answers, Add a question",
+    "FE locales/en/agents-variables.json: One of a list, Yes or no; presets Name, Phone, Email, Summary, Human Escalated; lowercase_with_underscores",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person",
+    "FE locales/en/agents-features.json scope.*: Only what it has learned, Reply to other questions",
+    "FE locales/en/agents-voice.json callSettings.*: Instructions for calls, Longest call",
+    "FE locales/en/agents.json publish.*; FE modules/agents/apps/types.ts: Publish, Connect Apps (WhatsApp)",
+    "FE locales/en/workflows-elements.json triggers.infoCollected.*, condition.*, split.*, createTask.* (Board, Due, Priority High, Assign to, Link to contact), notify.*; tests write nothing"
+  ],
+  "updated": "2026-12-10"
+}

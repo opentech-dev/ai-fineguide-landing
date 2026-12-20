@@ -1,0 +1,88 @@
+{
+ "set": "mcp-tools",
+ "slug": "deals/crm-set-deal-status",
+ "action": "crm_set_deal_status",
+ "lang": "en",
+ "category": "CRM",
+ "title": "crm_set_deal_status: mark deals won or lost with a reason",
+ "description": "crm_set_deal_status lets an AI app close a Fineguide deal as won or lost (lost needs a reason from your list) or open it again.",
+ "h1": "crm_set_deal_status: closing a deal as won or lost, properly",
+ "target_phrase": "mark deal lost reason api",
+ "answer": "crm_set_deal_status marks a deal won, lost or open again, and moves its card to the won stage, the lost stage or back. Lost requires a reason from the organization's lost reasons; won may carry a won reason. It is listed on every connection, needs write permission in the CRM module, and is the only way an AI app closes a deal as lost.",
+ "takeaways": [
+  "Status is OPEN, WON or LOST.",
+  "LOST needs lostReasonId; WON may take wonReasonId.",
+  "The card moves to the matching stage, or back for OPEN.",
+  "Reasons come from the lists the organization keeps."
+ ],
+ "examples": [
+  {
+   "ask": "We lost Acme to a cheaper offer",
+   "does": "The app reads the lost reasons, picks Price, and sets the deal LOST with that reason."
+  },
+  {
+   "ask": "Baltic signed, mark it won, they chose us for support",
+   "does": "It reads the won reasons and sets the deal WON with Support quality, if that reason exists."
+  },
+  {
+   "ask": "Reopen Acme, they are back in talks",
+   "does": "Setting OPEN takes the deal out of the lost stage, back into the pipeline."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Why closing a deal is its own action",
+   "md": "Stage moves and outcomes are kept apart on purpose. Changing a deal's details (crm_update_deal) never closes it, and moving it between stages (crm_move_deal_stage) cannot lose it. Closing is this action, with its own rule: a lost deal must say why. That rule is what lets anyone ask later \"why do we lose deals?\" and get an answer from the records rather than from memory."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`leadId` is the deal. `status` is OPEN, WON or LOST. `lostReasonId` is required for LOST and is an id from crm_list_deal_lost_reasons; `wonReasonId` is optional for WON, from crm_list_deal_won_reasons. A good app reads the right list, matches the reason you gave in words to one of its entries, and asks when nothing fits instead of inventing a reason."
+  },
+  {
+   "h2": "What happens",
+   "md": "The deal's status changes and its card moves: to the pipeline's won stage, to its lost stage, or back into the pipeline for OPEN. The timeline records it, and the deal reports count it in the period's won or lost figures. Workflows triggered by record changes can react to it, for example with follow-up work once a deal is won."
+  },
+  {
+   "h2": "When the reason is not on the list",
+   "md": "Lists of reasons are meant to stay short so reports stay readable. If the reason you give does not match an entry, the app should offer the closest one or ask whether to add a new reason. Adding one is a separate change with the deal-types-and-reasons actions; an archived reason cannot be picked."
+  },
+  {
+   "h2": "Won, lost, and archived",
+   "md": "Closing a deal does not take it off the board immediately; boards can hide won and lost deals after a number of days. To put a finished deal away for good while keeping it in reports, archive it after closing."
+  },
+  {
+   "h2": "A note on accuracy",
+   "md": "An AI app closing a deal should repeat back what it is about to do: the deal by its name and number, the status, and the reason in the list's own words. Closing is easy to undo with OPEN, but a wrong lost reason quietly skews the reports, so it is worth one line of confirmation before the call."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI close a deal as lost without a reason?",
+   "a": "No. LOST requires a lost reason from the organization's list."
+  },
+  {
+   "q": "Is a won reason required?",
+   "a": "No, it is optional."
+  },
+  {
+   "q": "Can it reopen a lost deal?",
+   "a": "Yes: set the status to OPEN."
+  },
+  {
+   "q": "Where do the reasons come from?",
+   "a": "From the organization's lost and won reason lists, which the deal-types-and-reasons actions manage."
+  }
+ ],
+ "related": [
+  "/mcp/tools/deals/",
+  "/mcp/tools/deal-types-and-reasons/",
+  "/mcp/tools/deals/crm-move-deal-stage/",
+  "/mcp/tools/crm-overview/crm-get-deal-forecast/",
+  "/crm/",
+  "/integrations/claude/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_set_deal_status, crm_list_deal_lost_reasons, crm_list_deal_won_reasons"
+ ],
+ "updated": "2026-12-10"
+}

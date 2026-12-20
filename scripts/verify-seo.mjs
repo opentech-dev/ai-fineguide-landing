@@ -9,6 +9,7 @@
 // descriptions across URLs make Google pick one page and drop the other.
 import fs from 'node:fs';
 import path from 'node:path';
+import { isEnglishOnly } from '../src/pseo/config.mjs';
 
 const SITE = 'https://fineguide.ai';
 const TITLE_MAX = 60;
@@ -80,13 +81,14 @@ for (const file of list) {
       m[2],
     ]),
   );
-  for (const k of ['en', 'ro', 'x-default']) {
+  // The English-only pages (src/pseo/config.mjs) name English and x-default alone.
+  for (const k of isEnglishOnly(route) ? ['en', 'x-default'] : ['en', 'ro', 'x-default']) {
     if (!alts[k]) bad(route, `missing hreflang="${k}"`);
   }
   if (alts.en && alts['x-default'] && alts.en !== alts['x-default'])
     bad(route, 'x-default does not match the en alternate');
   // the pair must be reciprocal: this page's own url has to be one of them
-  if (canon.v && alts.en && alts.ro && canon.v !== alts.en && canon.v !== alts.ro)
+  if (canon.v && alts.en && alts.ro && canon.v !== alts.en && canon.v !== alts.ro && canon.v !== alts.ru)
     bad(route, 'canonical is not among its own hreflang alternates');
 
   // --- social card, and the file it points at must actually exist ---

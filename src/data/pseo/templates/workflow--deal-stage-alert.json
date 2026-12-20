@@ -1,0 +1,115 @@
+{
+  "set": "templates",
+  "slug": "workflow/deal-stage-alert",
+  "lang": "en",
+  "title": "Deal Stage Change Notification: Workflow Recipe",
+  "description": "A FineGuide workflow recipe: when a deal is moved into a stage you name, such as Negotiation, the manager and the owner are notified and a task is set.",
+  "h1": "Get notified when a deal reaches a chosen pipeline stage",
+  "target_phrase": "deal stage change notification",
+  "answer": "Build it from Workflows → New workflow on the trigger On a record changing, watching the stage field of deals. An If / else checks the new stage by name, Negotiation in the example. When it matches, your sales manager and the deal's owner both get a notification that opens the deal, with who moved it and its value, and the owner gets a task to prepare the contract within two days.",
+  "takeaways": [
+    "A recipe built by hand from New workflow; it is not a Templates card.",
+    "Fires for every stage move, by drag on the board or by a workflow, and the If / else keeps only the one you care about.",
+    "The stage is checked by its name, so the rule reads the way your team talks.",
+    "One notification reaches two people: a picked teammate and the deal's owner read from the run."
+  ],
+  "sections": [
+    {
+      "h2": "Which stage moves deserve an alert?",
+      "md": "Not every move. A deal going from *New* to *Contacted* is routine. A deal entering *Negotiation*, *Contract sent* or *Site survey booked* is a moment when a manager may want to help with pricing, a director may want to call the client, or legal needs a heads-up. Waiting for the Monday pipeline review loses days on exactly the deals closest to money.\n\nThis recipe watches every stage change and speaks up only for the stage you choose. It suits B2B sales teams, agencies, installers with a survey step, and any pipeline where one stage triggers work for somebody other than the deal owner."
+    },
+    {
+      "h2": "The recipe",
+      "md": "Negotiation is an example; use the exact name of your stage.\n\n```text\nRecipe: alert the manager when a deal reaches a chosen stage\nBuild it from: Workflows → New workflow   (built by you, not taken from Templates)\n\nWHEN  On a record changing\n      Which record: A deal\n      Which field: stage\n      Only when it becomes: (leave empty: the stage is checked by name below)\n\n1. If / else  \"Did it reach Negotiation?\"\n     If these rules are met\n       Deal › Stage › Name   is   Negotiation\n   ├─ Yes\n   │    Notify  \"Tell the manager and the owner\"\n   │      Tell:                     your sales manager\n   │      And a person from the run: Deal › Owner\n   │      Subject:       {{lead.name}} is in Negotiation\n   │      What it says:  {{change.changedBy.name ?? A workflow}} moved {{lead.name}}\n   │                     ({{lead.value}}) to Negotiation. Expected close:\n   │                     {{lead.expectedCloseDate ?? not set}}.\n   │      Links to:      A deal    That record's id: Deal › Deal ID\n   │\n   │    Create task  \"Prepare the contract\"\n   │      Task:   Prepare the contract for {{lead.name}}\n   │      Or a person from the run: Deal › Owner\n   │      Due:    In… 2 days from now\n   │      Type of task: To-do\n   │      Link to deal: the deal the run is about\n   └─ No → nothing (every other stage move)\n```"
+    },
+    {
+      "h2": "Why check the stage in an If / else and not on the trigger?",
+      "md": "**On a record changing** with *Which record: A deal* and *Which field: stage* starts once for every change to a deal's stage: a card dragged on the board, a stage picked on the deal page, or a **Move pipeline stage** step in another workflow. Naming a field means changes to it, not creates, and one event is sent per changed field.\n\n*Only when it becomes* compares the stored value, and a stage is stored by its id, which nobody can read or type from memory. So the trigger takes every stage move, and the first step asks **Deal › Stage › Name is Negotiation**. The deal the run starts with is the deal as the CRM holds it now, so its stage, owner, value and expected close date are all there to read."
+    },
+    {
+      "h2": "What do the two people receive?",
+      "md": "**Notify** tells the teammate under **Tell** and the person under **And a person from the run**, here *Deal › Owner*. Both get the same text, in the app's bell and by email unless they turned workflow emails off. **{{change.changedBy.name}}** names whoever moved the card, with *A workflow* as the fallback when an automation did it. The value is written with its currency, and the expected close date as a date, the way a person would write them. Pressing the notification opens the deal.\n\nThe **Create task** step puts the next piece of work on the owner's list, hanging off the same deal, so it shows on the deal page. If a deal has no owner, the notification still reaches the manager and the task sits unassigned on the board for someone to take."
+    },
+    {
+      "h2": "Testing a stage move without moving anything",
+      "md": "In **Tests**, pick a deal and say what changed: the field *stage*, and a new value. Run it once with a deal whose current stage is Negotiation and once with one in another stage, and read the result: who would be told, the exact text, and the task, or nothing at all on the second run. No notification goes out and no task is made. Then **Publish** and set the status to **Active**, and drag a test deal into Negotiation to see it live."
+    },
+    {
+      "h2": "Ways to extend it",
+      "md": "- **Several stages, several people.** Replace the If / else with a **Split path**: *Contract sent* tells legal, *Negotiation* tells the sales manager, *Site survey booked* tells the surveyor.\n- **Big deals only.** Add a second rule, *Deal › Value is at least 20000*, so small deals move quietly.\n- **Tag the account.** Add **Add or remove tags** with *On: Their company* and the tag *In negotiation*, which you remove again in a deal-won or deal-lost workflow."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start a new workflow",
+      "text": "In Workflows press New workflow and choose On a record changing. Set Which record to A deal and type stage under Which field.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Check the stage name",
+      "text": "Add If / else with the rule Deal › Stage › Name is your stage, spelled as it appears on the board.",
+      "screen": "media/screens/crm-deal-board.png"
+    },
+    {
+      "name": "Notify two people",
+      "text": "Under Yes add Notify. Pick your manager under Tell, Deal › Owner under And a person from the run, write the subject and text, and set Links to A deal with the deal's ID.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Add the owner's task",
+      "text": "Add Create task with the deal's owner as the person from the run and a due date of 2 days from now.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Test, publish, activate",
+      "text": "In Tests pick a deal, enter stage as what changed, run it, then Publish and set the status to Active."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does it fire when a workflow moves the deal?",
+      "a": "Yes. A Move pipeline stage step changes the stage like a person does, so it starts this recipe too, and the notification names \"A workflow\" as the mover."
+    },
+    {
+      "q": "What happens if somebody renames the stage?",
+      "a": "Update the name in the If / else rule to match. The rule compares names, so it follows whatever the board calls the stage."
+    },
+    {
+      "q": "Will the manager be told twice if a deal goes back and forth?",
+      "a": "Each move into Negotiation is a new change, so a deal that leaves and comes back is announced again. That is usually useful: it means the deal is moving."
+    },
+    {
+      "q": "Can the owner get a meeting instead of a to-do?",
+      "a": "Yes. Set Type of task to Meeting in the Create task step. The type decides which custom fields the task asks for and which filters in the CRM find it."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/best/ai-crm/",
+    "/blog/what-is-an-ai-crm/",
+    "/templates/workflow/deal-won/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/templates/workflow/lost-deal-win-back/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/crm-deal-board.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/workflow-step-settings.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:680-702 (RECORD_CHANGED: change, contact, and the deal as the CRM holds it now), :353-366 (Change: field, before, after, changedAt, changedBy)",
+    "API apps/backoffice-api/src/modules/crm/events/record-changed.ts:36-71 (one event per changed field; stageId announced as stage; after = the stored value), :90-131 (metadata leadId, contactId); lead.service.ts:1093-1105 (every written field of a deal update announced, incl. stage)",
+    "API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:701-722 (Which record, Which field, Only when it becomes compares the stored value; a named field means changes, not creates)",
+    "API apps/backoffice-api/src/modules/workflow/workflow-crm.service.ts:1091-1105 (Move pipeline stage updates the deal through the CRM, announced like any stage change)",
+    "API prisma/schema.prisma Deal @wf expose: Stage (named record id + name), Owner, Value with currency, Expected close date; API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:135-145 (named records: id, name)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/notify.handler.ts:1-23 (picked teammate and person from the run both told; links to a deal); FE locales/en/workflows-elements.json notify.* ; FE workflows-help.json sections.values.body.writing (value with its currency, dates as dates)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/create-task.handler.ts:89-136 (deal = the run's deal; person from the run; unassigned when nobody); FE workflows-help.json sections.testing.body.pick (record-changed test: say what changed)",
+    "Recipe built by hand from Workflows → New workflow; not one of the 12 templates in API apps/backoffice-api/src/modules/workflow/templates/index.ts (origin/main efc8eee2f)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json list.header.newWorkflow (New workflow), list.tabs (Yours / Templates); FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.palette.title (Add a step), canvas.insert.add, builder.publish.*; FE locales/en/workflows-builder-tools.json status.* (Draft / Active / Paused), more.settings (Description, time zone, steps per run)",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs on a real record, writes nothing, Change values, Save test, nothing sent or notified); API apps/backoffice-api/src/modules/workflow/engine/context.ts:266 (a test run does not wait), :718 (a test run lists an HTTP request and sends nothing)",
+    "FE locales/en/workflows-help.json sections.values.body.* (values inserted as {{ref}}, fallback {{ref ?? text}}, records followed three deep); API apps/backoffice-api/src/modules/workflow/engine/template.ts:5 ({{ref ?? fallback}})"
+  ],
+  "updated": "2026-12-10"
+}

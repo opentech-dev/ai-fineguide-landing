@@ -1,0 +1,116 @@
+{
+  "set": "industries",
+  "slug": "furniture-stores/website-chatbot",
+  "lang": "ro",
+  "title": "Chatbot pentru site de mobilă: dimensiuni și livrare",
+  "description": "Chatbot pentru site-ul unui magazin de mobilă: dimensiuni la ambalaj, termene la comandă, urcat la etaj și montaj, oferte predate echipei.",
+  "h1": "Chatbot pentru site-ul unui magazin de mobilă",
+  "target_phrase": "chatbot pentru site magazin de mobila",
+  "answer": "Un chatbot pentru site-ul unui magazin de mobilă răspunde seara la întrebările de măsurat: încape canapeaua pe ușă, ce piese se demontează, cât durează mobila la comandă, dacă livrarea include urcatul la etaj și montajul. Răspunde din fișa de dimensiuni și din paginile produselor, află data livrării din sistemul de comenzi printr-o acțiune și predă echipei dimensiunile la comandă și reclamațiile.",
+  "takeaways": [
+    "Dimensiunile, mărimea ambalajului și piesele demontabile vin doar din datele dumneavoastră despre produse.",
+    "Termenele de execuție se spun înainte de comandă; data livrării vine din sistemul de comenzi, printr-o acțiune.",
+    "Dimensiunile speciale, deteriorările și livrările întârziate trec la echipă, în Mesaje.",
+    "Cererile de ofertă pentru mobilă la comandă devin sarcini pentru responsabilul de comenzi.",
+    "Apelurile consultanților către acești clienți se evaluează în Voice QA, cu rezultatul „Comandă plasată”."
+  ],
+  "sections": [
+    {
+      "h2": "Ce întreabă cumpărătorii de mobilă în chatul de pe site?",
+      "md": "Mobila se cumpără la centimetru. Cine se uită la o canapea de colț la 22:00 ține ruleta într-o mână și pagina produsului în cealaltă. Întrebările sunt despre cum va intra piesa în casă, când ajunge și cine o urcă:\n\n- „Canapeaua are 92 cm adâncime. Trece printr-o ușă de 76 cm?”\n- „Picioarele și pernele de la spătar se scot la livrare?”\n- „Stau la etajul 5 într-un bloc fără lift, pe Ciocana. O urcați voi?”\n- „Montați patul și luați cartoanele?”\n- „Scrie 8–10 săptămâni pentru catifea. De ce atât, și pot avea mai repede din stoc?”\n- „Masa e din stejar masiv sau furnir?”\n- „Ce înălțime are șezutul fotoliului? Mama are nevoie de minimum 48 cm.”\n- „Puteți face biblioteca cu 20 cm mai îngustă?”\n- „Am lăsat avans în martie. Când vine comanda?”\n\nCele mai multe au un răspuns fix în datele despre produse. Câteva cer un om: dimensiuni la comandă, o livrare care a întârziat deja, o piesă venită zgâriată. Chatbotul dă exact răspunsurile măsurabile și predă restul cu numărul comenzii și pozele deja în conversație."
+    },
+    {
+      "h2": "De unde știe chatbotul dimensiunile corecte?",
+      "md": "Doar din cifrele pe care i le dați. În **Context de învățare** adăugați paginile produselor la **Site-uri** (citite cu tot cu subpagini și sincronizate, deci o colecție nouă intră fără reîncărcare) și o fișă de dimensiuni la **Documente**, ca Excel sau CSV: câte un rând pe produs, cu lățime, adâncime, înălțime, înălțimea șezutului, mărimea **ambalajului** celei mai mari cutii și ce se demontează. Ambalajul e cifra de care are nevoie întrebarea despre ușă.\n\nApoi scrieți regula în **Personalitatea asistentului → Instrucțiuni personalizate**:\n\n> Dă dimensiunile doar din datele despre produse, în centimetri. La o întrebare despre ușă sau scară, compară ambalajul celei mai mari piese cu măsurile clientului, spune ce se demontează, iar dacă diferența e sub 5 cm sau scara face cotituri, propune o verificare de către echipa de livrare, nu un „da”.\n\nÎn **Funcții**, la **La ce răspunde**, alegeți **Doar la ceea ce a învățat**, ca asistentul să nu estimeze niciodată o mărime din cunoștințe generale. La **Ce pot trimite vizitatorii** bifați **Imagini**: o poză cu casa scării și ruleta întinsă îi spune mai mult planificatorului decât un paragraf."
+    },
+    {
+      "h2": "Cum răspunde chatul despre termenele de livrare?",
+      "md": "**Înainte de comandă** întrebarea e termenul de execuție: produse din stoc, tapițerie la comandă, mobilă adusă de la furnizor. Scrieți fiecare termen ca interval, cu ce depinde de el (stofa, finisajul, concediul fabricii), pe pagina produsului sau în fișa de dimensiuni. O canapea de 10 săptămâni trebuie spusă clar înainte de avans, în chat ca pe site.\n\n**După comandă** întrebarea e data. Aceasta e informație vie, deci vine din sistemul dumneavoastră de comenzi printr-o **acțiune a asistentului**. În **Asistenți → (asistentul dumneavoastră) → Acțiuni** adăugați una **Dintr-o comandă cURL**, prin **Conectați n8n** sau ca **Acțiune nouă**. Numiți-o, de exemplu, `data_livrare`, iar la „Când se folosește” scrieți: „Caută statusul și data livrării unei comenzi când clientul întreabă când vine mobila.” Cereți numărul comenzii și telefonul din comandă ca parametri obligatorii, păstrați cheia API ca `{{secrets.nume}}` și apăsați **Testați** cu o comandă reală."
+    },
+    {
+      "h2": "Ce conversații trec la un consultant?",
+      "md": "În **Transfer către un operator** porniți **Transferați chaturile echipei** și scrieți la **Motive proprii**:\n\n> Transferă când clientul cere o dimensiune, o stofă sau un finisaj care nu e în ofertă; raportează zgârieturi, defecte sau piese lipsă după livrare; spune că piesa n-a intrat pe ușă în ziua livrării; vrea să anuleze sau să schimbe o comandă la comandă; întreabă de plata în rate; spune că livrarea a întârziat față de data confirmată; se plânge de echipa de livrare.\n\nClientul vede „Vă conectăm la un operator…”, asistentul se oprește, iar conversația așteaptă în **Mesaje → Conversații**, cu tot istoricul și pozele. Dacă nimeni nu scrie 20 de minute, asistentul preia din nou; schimbați asta la **Când răspunde din nou asistentul**.\n\nCine preferă să fie sunat folosește **Solicitări de apel și de contact** din pagina **Funcții**: fiecare cerere ajunge în **Mesaje primite** și echipa primește un e-mail. De obicei le preiau consultanții din showroom, pentru că un client care vrea să discute configurația unei canapele modulare e aproape de cumpărare."
+    },
+    {
+      "h2": "Ce răspunsuri exacte încarcă un magazin de mobilă?",
+      "md": "Adăugați-le în **Context de învățare → Întrebări și răspunsuri** (**Adăugați o întrebare**) și înlocuiți ce e între paranteze:\n\n1. **Î:** Cum verific dacă intră canapeaua pe ușă? **R:** Măsurați lățimea și înălțimea ușii, cel mai îngust punct al holului sau al scării și orice cotitură. Comparați-le cu dimensiunea ambalajului de pe pagina produsului. La canapelele noastre picioarele [se deșurubează].\n2. **Î:** Urcați mobila la etaj? **R:** [Echipa de doi oameni urcă până la etajul [4] fără lift. Mai sus, anunțați-ne înainte de comandă.]\n3. **Î:** Montați ce livrați? **R:** [Paturile, dulapurile și mesele se montează în camera aleasă de dumneavoastră. Ambalajul îl luăm noi.]\n4. **Î:** Livrați în raioane? **R:** [Da, în [raioanele], în zilele de [marți și vineri].]\n5. **Î:** Pot vedea mostre de stofă? **R:** [Da, în showroom-ul din [adresă], [program].]\n6. **Î:** Comodele vin cu prindere de perete? **R:** Da, [fiecare comodă și dulap] vine cu un kit de fixare anti-răsturnare. Fixați mobila de perete înainte de folosire, mai ales dacă aveți copii mici."
+    },
+    {
+      "h2": "Ce flux de lucru face dintr-un chat cu dimensiuni speciale o ofertă?",
+      "md": "Porniți de la șablonul „Quote request from a chat” (**Fluxuri de lucru → Șabloane → Folosiți acest șablon**; numele apare în engleză). Rulează **La actualizarea informațiilor colectate**, o dată pe chat, și verifică dacă intenția colectată de asistent conține o cerere de ofertă. Dacă da, creează o sarcină de pregătire a ofertei cu termen de 2 ore și îl notifică pe cel care o face.\n\nCe schimbați pentru mobilă:\n\n- Persoana responsabilă devine consultantul pentru comenzi speciale, nu proprietarul contului.\n- Adăugați o variabilă de sesiune `piesa_si_dimensiunea` (Text: „produsul și dimensiunile sau stofa cerute”) și puneți-o în **Note**, ca oferta să poată fi calculată fără să citiți tot chatul.\n\nRulați fluxul din **Teste** pe o conversație reală: testul parcurge pașii fără să scrie nimic.\n\nPentru colectarea datelor, în **Funcții** porniți **Colectați clienți potențiali**, cu **Când întreabă** setat pe **Când vizitatorul manifestă interes**, și cereți numele și telefonul. Clientul devine contact în CRM, cu chatul legat, iar o sarcină de revenire apare cu termen de 24 de ore."
+    },
+    {
+      "h2": "Cum evaluați apelurile consultanților către clienții din chat?",
+      "md": "Un client care a cerut în chat o canapea la comandă primește de obicei un apel de la consultant, iar apelul decide comanda. În **Voice QA → Departamente** adăugați „Vânzări showroom”, cu **Evaluare ponderată**, deschideți **Evaluare → Reguli** și creați categoria „Reveniri pentru comenzi speciale”, cu **Ce acoperă**: „magazinul sună un client care a întrebat de o piesă la comandă”, evaluată **Doar la apelurile cărora li se aplică**, cu regulile din tabel de tip **Efectuate**.\n\nAdăugați un **Rezultat** „Comandă plasată” (Una dintre câteva opțiuni: Comandă plasată, Vizită în showroom programată, Mostre trimise, Renunță), primele trei contând ca succes, cu motive ca Termen prea lung, Preț, Dimensiune imposibilă. Rapoartele arată apoi dacă pierdeți mai multe vânzări pe termen sau pe preț."
+    },
+    {
+      "h2": "Cum arată o duminică seara? Un exemplu",
+      "md": "O ilustrare, nu date reale. Un magazin cu două showroom-uri, în Chișinău și Bălți, și o echipă de livrare de doi oameni, o duminică din octombrie:\n\n- **19:00–23:30**: 36 de conversații cu showroom-urile închise. 11 sunt despre uși și scări; asistentul compară ambalajele cu măsurile și propune verificare pentru 3 la limită. 8 întreabă de termenele la tapițerie, 6 de data livrării, aflată din sistemul de comenzi.\n- **21:40**: Maria cere canapeaua de colț cu 30 cm mai scurtă. Chatul trece la om, numele și telefonul ei se salvează, iar fluxul creează o sarcină pentru luni dimineață.\n- **Luni, 11:00**: consultantul o sună, confirmă dimensiunile camerei, explică cele 10 săptămâni și programează o vizită în showroom. Voice QA evaluează apelul după-amiază."
+    }
+  ],
+  "table": {
+    "caption": "Exemplu de reguli Voice QA pentru apelurile către clienții care au cerut mobilă la comandă în chat (Efectuate, doar unde se aplică)",
+    "columns": ["Regulă", "Ce înseamnă trecut", "Pondere"],
+    "rows": [
+      ["Pornește de la chat", "Consultantul pomenește piesa și dimensiunea sau stofa cerute în chat", "10"],
+      ["Verifică camera și accesul", "Întreabă dimensiunea camerei și cea mai îngustă ușă, hol sau cotitură de scară", "20"],
+      ["Dă termenul ca interval", "Spune intervalul de execuție pentru stofa sau finisajul ales și ce îl poate schimba", "20"],
+      ["Explică avansul și anularea", "Înainte de comandă explică avansul și condițiile de anulare pentru mobila la comandă", "20"],
+      ["Propune mostre sau o vizită", "Când clientul ezită, oferă mostre sau o vizită în showroom", "10"],
+      ["Confirmă serviciul de livrare", "Confirmă camera, montajul și eventuala ridicare a mobilei vechi", "10"],
+      ["Stabilește pasul următor", "Apelul se încheie cu o ofertă scrisă, o comandă sau o vizită, cu dată", "10"]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Poate chatbotul să-mi spună dacă intră canapeaua pe ușa blocului?",
+      "a": "Compară dimensiunea ambalajului și piesele demontabile din fișa dumneavoastră cu măsurile date de client. Când diferența e mică sau scara face cotituri, propune o verificare de către echipa de livrare, nu un răspuns sigur."
+    },
+    {
+      "q": "De unde ia chatul data livrării pentru o comandă plătită?",
+      "a": "Din sistemul dumneavoastră de comenzi, printr-o acțiune a asistentului care caută comanda după număr. Termenele dinainte de comandă vin din paginile produselor și din fișa de dimensiuni."
+    },
+    {
+      "q": "Clienții pot trimite o poză cu scara sau holul?",
+      "a": "Da. Bifați Imagini la Ce pot trimite vizitatorii, în pagina Funcții. Poza rămâne în conversație, deci planificatorul o vede la transfer."
+    },
+    {
+      "q": "Chatul răspunde și noaptea, când showroom-ul e închis?",
+      "a": "Da, dacă programul chatului e Întotdeauna. Conversațiile transferate așteaptă în Mesaje până la tura următoare a echipei."
+    }
+  ],
+  "related": [
+    "/ro/website-ai-chatbot/",
+    "/ro/industries/ecommerce/",
+    "/ro/industries/ecommerce/website-chatbot/",
+    "/ro/industries/furniture-stores/whatsapp-assistant/",
+    "/ro/industries/auto-parts/website-chatbot/",
+    "/ro/industries/pharmacies/website-chatbot/",
+    "/ro/best/ai-chatbots-for-websites/",
+    "/ro/call-scoring/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/learning-context-documents.png",
+    "media/screens/assistant-action-edit.png",
+    "media/screens/messages-handover-website.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Learning Context Websites (crawled with sub-pages, kept in sync), Documents (Excel, CSV), Questions and answers, Add a question",
+    "FE locales/en/agents.json persona.*: Custom instructions",
+    "FE locales/en/agents-features.json scope.* (What it answers, Only what it has learned), attachments.* (Visitors can send, Images), questions.* (Suggested questions), leads.* (Collect leads, When it asks, When the visitor shows interest, Fields a lead needs from Session Variables), requests.contactLabel (Calls and contact requests: opens in Inbox, emailed to team), hours.* (Chat hours, Always), nps.*",
+    "FEAT; CLIN: chat widget interface in 24 languages, replies in the visitor's language",
+    "FE locales/en/agents-actions.json page.*, form.*: Actions, From a cURL command, Connect n8n, New action, Name (letters and underscores), When to use it, secret only in a header, Test; BRIEF 0: actions confirmed for chat channels",
+    "FE modules/agents/actions/ActionsPage.tsx: secrets as {{secrets.name}}",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, 'Connecting you to an operator…', assistant stops, chat waits in Messages, back after 20 minutes, When the assistant answers again",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created, conversation linked, follow-up task due in 24 hours on interest",
+    "FE locales/en/agents.json publish.*: Publish, On your website, Inside a page",
+    "API modules/workflow/templates/quote-request-from-chat.template.ts: On collected info updated once per chat, intent contains 'quote', task due in 2 hours to account owner, notify, email visitor if email collected",
+    "FE locales/en/agents-variables.json: session variable types Text",
+    "API templates stickyNotes: Tests run steps without writing anything",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.*: Weighted, Only on calls it applies to, Outgoing rule type (voiceqa.json rulesEditor), Outcome One of a few choices, Counts as a success, reasons; voiceqa-reports.json missed.*: Why calls were not …",
+    "FEAT; screen assistant-analytics.png: Analytics intents, sessions analysed",
+    "RO menu names: ai-backoffice-frontend apps/ai-workspace/src/locales/ro/*.json (same ids as en)"
+  ],
+  "updated": "2026-12-14"
+}

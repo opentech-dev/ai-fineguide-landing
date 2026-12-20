@@ -10,8 +10,10 @@
  *
  * The arrival is remembered for the account made at app.fineguide.ai, in cookies on the parent domain: `fg_src` (the
  * source), `fg_ref` (its referring host) and `fg_utm` (the link's other utm words and the landing page) for 30 days —
- * the latest link from elsewhere wins — and `fg_first`, the very first arrival, for 90 days. The values are the same
- * for everyone who followed that link: no id, no address, nothing that tells one person from another.
+ * the latest link from elsewhere wins; and `fg_first`, the very first arrival, for 90 days (a typed address or a
+ * bookmark too, with no source, so a direct visitor's landing page is known). A click on a register link that names an
+ * offer (`?start=call-scoring`) keeps it in `fg_start` for 30 days. The values are the same for everyone who followed
+ * that link: no id, no address, nothing that tells one person from another.
  *
  * Our own browsers are not visitors: one with `fg.internal` in its localStorage (test and screenshot scripts set it
  * with scripts/site-eval/internal.mjs) or the `fg_ours` cookie (app.fineguide.ai sets it when one of our accounts signs
@@ -30,6 +32,7 @@ export const SOURCE_COOKIE = 'fg_src';
 export const ORIGIN_COOKIE = 'fg_ref';
 export const UTM_COOKIE = 'fg_utm';
 export const FIRST_COOKIE = 'fg_first';
+export const START_COOKIE = 'fg_start';
 export const OURS_COOKIE = 'fg_ours';
 export const INTERNAL_FLAG = 'fg.internal';
 const QUEUE_KEY = 'fg_q';
@@ -221,8 +224,12 @@ export function recordArrival(): void {
       return;
     }
     // A tagged link on one of our own pages keeps what is remembered (unless nothing is yet); a visit with no source
-    // at all (typed, bookmarked) leaves everything as it is.
+    // at all (typed, bookmarked) leaves the last source as it is, and only when it is the very first arrival is it
+    // kept as `fg_first`, with no source, so the account this browser makes knows the page it first landed on.
     if (source && (!internal || !currentSource()) && !internalBrowser()) remember(source, external ? cleanSource(ref) : null, utm, location.pathname);
+    else if (!source && !cookie(FIRST_COOKIE) && !internalBrowser()) {
+      setCookie(FIRST_COOKIE, JSON.stringify({ s: null, o: null, lp: location.pathname, at: new Date().toISOString().slice(0, 10) }), 90);
+    }
     if (!live()) return;
     send({ kind: 'visit', source, ...utm, path: location.pathname, referrer: ref || null });
   } catch {
@@ -277,6 +284,26 @@ function toGoogle(name: string, params: Record<string, string | undefined>): voi
   } catch { /* never in the way of the click */ }
 }
 
+/** The offer a register link names (`app.fineguide.ai/register?start=call-scoring`), as the API stores it. */
+export function startOfLink(href: string): string | null {
+  try {
+    return cleanSource(new URL(href, location.href).searchParams.get('start'))?.slice(0, 40) || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Keeps the offer of a clicked register link in `fg_start` for 30 days, so the account knows it even when the sign-up
+ * leaves the page it opened (to sign in first, or to come back later). The app also reads it from its own address.
+ */
+function rememberStart(href: string): void {
+  try {
+    const start = startOfLink(href);
+    if (start) setCookie(START_COOKIE, start, 30);
+  } catch { /* never in the way of the click */ }
+}
+
 const GOOGLE_EVENT: Record<string, string> = { register: 'sign_up_click', demo: 'contact_click', contact: 'contact_click', email: 'contact_click', phone: 'contact_click' };
 
 export function trackCtas(): void {
@@ -285,6 +312,7 @@ export function trackCtas(): void {
       if (e.type === 'auxclick' && e.button !== 1) return;
       const a = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
       const detail = a ? ctaKind(a.href) : null;
+      if (a && detail === 'register') rememberStart(a.href);
       if (!a || !detail || !live()) return;
       const place = ctaPlace(a);
       send({ kind: 'cta', detail, place, source: currentSource(), path: location.pathname });

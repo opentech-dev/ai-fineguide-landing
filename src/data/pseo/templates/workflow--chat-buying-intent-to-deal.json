@@ -1,0 +1,126 @@
+{
+  "set": "templates",
+  "slug": "workflow/chat-buying-intent-to-deal",
+  "lang": "en",
+  "title": "Create a Deal from a Chatbot Conversation: Recipe",
+  "description": "A FineGuide workflow recipe: when a chat adds a new contact whose intent reads as a purchase, open a deal, give sales a call task and notify them.",
+  "h1": "Create a deal from a chatbot conversation that shows buying interest",
+  "target_phrase": "create deal from chatbot conversation",
+  "answer": "Build this in Workflows → New workflow. It starts On contact created from chat, checks whether the collected intent contains \"Purchase\", and if so opens a deal for the new contact with the intent, channel and chat summary filled in. A call task due in two hours lands on your sales lead, who is also notified. Chats about anything else create the contact and nothing more.",
+  "takeaways": [
+    "A recipe you assemble yourself; it does not appear on the Templates tab.",
+    "Runs once per new contact a chat creates, with the values the assistant collected in that update.",
+    "The deal is created for the new contact, so it shows on the contact's timeline and on the deals board.",
+    "Only chats whose intent starts with \"Purchase inquiry\" become deals; questions and complaints do not."
+  ],
+  "sections": [
+    {
+      "h2": "What job does this recipe do?",
+      "md": "Your website or WhatsApp assistant already turns a visitor who leaves an email or phone number into a CRM contact. What it does not do on its own is decide that the person is a sales opportunity. This recipe adds that decision. When the conversation's intent reads like a purchase, a deal is opened on your board, so the lead shows up in the pipeline forecast instead of sitting in the contact list until somebody notices.\n\nIt suits businesses where a chat often ends with \"how much for…\" or \"can I order…\": a furniture shop, a solar installer, a language school selling courses, a B2B supplier. Use it when you want every buying chat counted in the pipeline from the minute it ends."
+    },
+    {
+      "h2": "The recipe, step by step",
+      "md": "Every label below is what the builder shows. Values in double braces are picked with the value button beside a field, or dragged in from the Input column.\n\n```text\nRecipe: a deal for every chat that shows buying interest\nBuild it from: Workflows → New workflow   (your own workflow, not a Templates card)\n\nWHEN  On contact created from chat\n      Which assistant: your sales assistant   (empty = any assistant)\n      On these channels: none picked = every channel\n\n1. If / else  \"Is this a buyer?\"\n     If these rules are met   Match: all rules\n       Conversation › Collected values › intent   contains   Purchase\n   ├─ Yes\n   │    Create deal  \"Open the deal\"\n   │      Deal details (＋ Add field)\n   │        Name         ← {{contact.name ?? New chat buyer}}: {{conversation.collected.intent}}\n   │        Intent       ← {{conversation.collected.intent}}\n   │        Source       ← Chat, {{conversation.channel}}\n   │        Description  ← {{conversation.collected.summary ?? See the chat}}\n   │\n   │    Create task  \"Call the buyer\"\n   │      Task:   Call {{contact.name ?? the new buyer}} about {{conversation.collected.intent}}\n   │      Notes:  {{conversation.transcript}}\n   │      Or a person from the run: Organization › Owner   (swap in your sales lead)\n   │      Due:    Before or after…  2 hours after now\n   │      Type of task: Call        Priority: High\n   │      Link to deal: the deal the run is about (the one just opened)\n   │\n   │    Notify  \"Tell sales\"\n   │      Tell:          your sales lead\n   │      Subject:       New buyer from chat: {{contact.name ?? a visitor}}\n   │      What it says:  {{conversation.assistant.name}} spoke with someone\n   │                     ready to buy: {{conversation.collected.intent}}\n   │      Links to:      A task    That record's id: Call the buyer › Task\n   └─ No → nothing\n\nAssistant → Session Variables it reads: intent and summary (both presets),\nplus email or phone, which is what lets the chat create the contact.\n```"
+    },
+    {
+      "h2": "Why does it start on a new contact, and how does it know who is buying?",
+      "md": "**On contact created from chat** fires when the assistant has collected an email or a phone number and no contact with either exists yet. The run starts with three things: the update the assistant just collected, the conversation with its assistant, channel and transcript, and the contact that was just made. Because the contact is part of the run from the first step, **Create deal** opens the deal for that person with no Find step in front of it. The deal arrives with a pipeline and an opening stage, takes the contact's company if there is one, and appears on the contact's timeline.\n\nThe buying signal comes from the **intent** preset in Session Variables. Its instruction asks the model for a short label such as *Purchase inquiry - corner sofa*, *Pricing request - delivery* or *Complaint - late order*. The rule \"contains Purchase\" catches the first kind and lets the others through to the empty No lane. If your team also treats price questions as sales, add a second rule, *intent contains Pricing*, and set Match to **any rule**."
+    },
+    {
+      "h2": "What does the sales lead see?",
+      "md": "Two things arrive together. The **Call the buyer** task is a Call type with High priority, due two hours after the chat, with the whole transcript in its notes, so nobody has to open the conversation to know what was asked. It hangs off the new deal, so it is listed on the deal page as well as in Tasks. Then **Notify** puts one line in the bell, with the subject *New buyer from chat: [name]*, and pressing it opens the task. The person you pick under Tell also gets it by email unless they turned workflow emails off.\n\nThe assignee is the account owner until you change it. Choose your sales lead under **Assign to**, or keep a person from the run if contacts already get an owner when they arrive."
+    },
+    {
+      "h2": "Trying it on a real chat first",
+      "md": "Open the **Tests** tab and pick a recent chat where the visitor left contact details. The left side shows what the run reads. Press **Change values** and set *intent* to *Purchase inquiry - oak dining table* to follow the Yes lane, then to *General information - opening hours* to see the No lane. Press **Run test**: the result says, in sentences, the deal it would open, the task and its due time, and who would be told. Nothing is created and nobody gets a notification. Save the buyer case with **Save test** so you can run it again after an edit. When both lanes read right, press **Publish** and set the status to **Active**."
+    },
+    {
+      "h2": "Ways to adapt it",
+      "md": "- **Two kinds of buyer.** If you sell both installations and service plans, build two copies of the recipe, each with its own rule on intent and its own Source text.\n- **One assistant per product line.** Set **Which assistant** on the trigger and change the Source text, for example *Chat, kitchens*. The Source on each deal then shows which assistant the buyer came from.\n- **Faster replies on WhatsApp.** Set **On these channels** to WhatsApp and shorten the due time to 30 minutes, since people there expect a quick answer.\n- **A budget value.** Add a Session Variable such as *budget* (Number) and put it in the deal's Description, so the salesperson knows the size before calling."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Collect the right values",
+      "text": "In Assistants → your assistant → Session Variables, add the presets intent and summary, and make sure email or phone is collected, so the chat can create the contact."
+    },
+    {
+      "name": "Start a new workflow",
+      "text": "Open Workflows and press New workflow. Choose the trigger On contact created from chat and, if you run several assistants, pick yours under Which assistant.",
+      "screen": "media/screens/workflows-list.png"
+    },
+    {
+      "name": "Add the buying rule",
+      "text": "Click the + under the trigger and pick If / else. Add the rule Conversation › Collected values › intent, contains, Purchase.",
+      "screen": "media/screens/workflow-builder-canvas.png"
+    },
+    {
+      "name": "Open the deal and the task",
+      "text": "Under Yes add Create deal and fill Name, Intent, Source and Description with values from the run. Below it add Create task with the title, notes, due time, Call type and High priority from the recipe.",
+      "screen": "media/screens/workflow-step-settings.png"
+    },
+    {
+      "name": "Tell your sales lead",
+      "text": "Add Notify, pick your sales lead under Tell, write the subject and text, and set Links to A task with the task from Call the buyer."
+    },
+    {
+      "name": "Test, publish, switch on",
+      "text": "In Tests run it on a recent chat with changed intent values, then press Publish and set the status to Active.",
+      "screen": "media/screens/crm-deal-board.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "What if a returning customer shows buying interest in a chat?",
+      "a": "This trigger fires for people the chat adds as new contacts. For customers you already know, build a second recipe on On collected info updated with the same rule, starting with Find contact by the collected email so the deal is opened for the right person."
+    },
+    {
+      "q": "Which pipeline stage does the new deal start in?",
+      "a": "The opening stage of your pipeline. A Move pipeline stage step after Create deal can place it further along, for example in a Qualified column."
+    },
+    {
+      "q": "Can the deal get an amount?",
+      "a": "Put the budget the visitor mentioned in the Description, for example from a budget Session Variable, and the salesperson sets the deal value on the deal page after the call."
+    },
+    {
+      "q": "Will a chat that ends in a complaint create a deal?",
+      "a": "No. A complaint gets an intent such as Complaint - late delivery, which does not contain Purchase, so the run takes the No lane and stops after the contact was created."
+    },
+    {
+      "q": "Does it work for chats on Instagram and Messenger too?",
+      "a": "Yes. The trigger covers every channel your assistant answers unless you pick some under On these channels, and the Source field records which one the buyer came from."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/website-ai-chatbot/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/templates/workflow/quote-request-from-chat/",
+    "/templates/workflow/new-contact-follow-up/",
+    "/templates/workflow/tag-new-chat-contacts-by-topic/",
+    "/automations/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/workflows-list.png",
+    "media/screens/workflow-builder-canvas.png",
+    "media/screens/workflow-step-settings.png",
+    "media/screens/crm-deal-board.png"
+  ],
+  "facts_from_code": [
+    "API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:707-720 (CONTACT_CREATED_FROM_SESSION starts with trigger (this update), conversation, and the contact the chat just created); :367-399 (Conversation: assistant, channel, contact, status, collected, transcript)",
+    "API apps/backoffice-api/src/modules/bot/session-variables/bot-session-variables.service.ts:247-255 (info_collected), :354-437 (contact created only from an email or phone, publishes contact_created with metadata contactId + variables and channel); API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:647-671 (run subject = metadata.contactId), :756-758 (On these channels filter), :47-90 (contact_created → CONTACT_CREATED_FROM_SESSION)",
+    "API apps/backoffice-api/src/modules/workflow/workflow-run-data.service.ts:434 + :667-670 (conversation.collected = the event's variables)",
+    "FE apps/ai-workspace/src/modules/agents/variables/predefinedVariables.ts:89-131 (presets summary and intent; intent labels \"Purchase inquiry - [product]\", \"Pricing request\", \"Complaint - [issue]\")",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/crm-entity.handler.ts:39-96 (Create deal), :197-205 (the new deal is linked to the run's contact); API apps/backoffice-api/src/modules/workflow/workflow-crm.service.ts:804-812 (deal gets a pipeline and opening stage, the contact's company, a timeline entry)",
+    "API prisma/schema.prisma model Deal @wf expose: Name, Intent, Source, Description, Deal type writable; Value readonly",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/create-task.handler.ts:101-136 (person from the run, due date input, deal = the run's deal); API apps/backoffice-api/src/modules/workflow/schema/relative-date.ts:81-97 (N hours after now); API apps/backoffice-api/src/modules/crm/record-type/record-type-keys.ts:32-39 (task type Call)",
+    "API apps/backoffice-api/src/modules/workflow/engine/handlers/notify.handler.ts (Tell + person from the run, subject, links to a task); FE locales/en/workflows-elements.json notify.*, createTask.*, crm.deal.create.*, condition.*, triggers.contactCreated.*",
+    "API apps/backoffice-api/src/modules/workflow/schema/operators.ts:89 (text: contains), :17-44",
+    "Recipe built by hand from Workflows → New workflow; not one of the 12 templates in API apps/backoffice-api/src/modules/workflow/templates/index.ts (origin/main efc8eee2f)",
+    "FE apps/ai-workspace/src/locales/en/workflows-list.json list.header.newWorkflow (New workflow), list.tabs (Yours / Templates); FE locales/en/workflows.json builder.tabs.* (Builder / Tests / Runs), builder.palette.title (Add a step), canvas.insert.add, builder.publish.*; FE locales/en/workflows-builder-tools.json status.* (Draft / Active / Paused), more.settings (Description, time zone, steps per run)",
+    "FE locales/en/workflows-help.json sections.testing.body.* (Tests runs on a real record, writes nothing, Change values, Save test, nothing sent or notified); API apps/backoffice-api/src/modules/workflow/engine/context.ts:266 (a test run does not wait), :718 (a test run lists an HTTP request and sends nothing)",
+    "FE locales/en/workflows-help.json sections.values.body.* (values inserted as {{ref}}, fallback {{ref ?? text}}, records followed three deep); API apps/backoffice-api/src/modules/workflow/engine/template.ts:5 ({{ref ?? fallback}})"
+  ],
+  "updated": "2026-12-10"
+}

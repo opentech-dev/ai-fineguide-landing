@@ -1,0 +1,80 @@
+{
+ "set": "mcp-tools",
+ "slug": "assistants/agents-update-assistant-settings",
+ "action": "agents_update_assistant_settings",
+ "lang": "en",
+ "category": "AI assistants",
+ "title": "agents_update_assistant_settings: tune a chat assistant",
+ "description": "agents_update_assistant_settings changes a Fineguide assistant's persona, features and handoff from an AI app: instructions, leads, ratings, hours.",
+ "h1": "agents_update_assistant_settings: how an assistant behaves, changed in words",
+ "target_phrase": "chatbot settings api",
+ "answer": "agents_update_assistant_settings changes an assistant's settings as its Persona, Features and Human handoff pages set them: welcome message, instructions, language and style; answering only from its knowledge or with web search; suggested questions and source links; attachments; lead collection and the contact form; ratings and the weekly report; handoff to a person; and the hours the chat shows. Only what changes is sent.",
+ "takeaways": [
+  "One action covers dozens of settings; send only what changes.",
+  "Read the current settings first, especially suggested questions, whose shape must be kept.",
+  "The chat's look and the assistant's voice are set on their own pages in the app.",
+  "Hiding \"Powered by FineGuide\" works only where the plan allows it."
+ ],
+ "examples": [
+  {
+   "ask": "Answer only from our own pages and say \"Please email support@ for anything else\" otherwise",
+   "does": "The app sets restrictToContext to true and the out-of-scope answer to that sentence."
+  },
+  {
+   "ask": "Ask every visitor for their email before answering",
+   "does": "It turns on lead collection with strictness 3 and lists email among the required values."
+  },
+  {
+   "ask": "Hand over to a person when someone asks about a refund or sounds angry",
+   "does": "It turns on handoff with that condition in plain words."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Settings by description",
+   "md": "An assistant's behaviour lives in many switches spread over three pages of the app. Through an AI app, you describe the behaviour and the app finds the switches: \"be brief and friendly, answer in the visitor's language, only from our own content, and hand angry customers to a person\" touches about six settings in one call."
+  },
+  {
+   "h2": "The main groups",
+   "md": "Voice: `welcomeMessage`, `customPrompts` (instructions followed in every conversation, in your own words), `language` (empty means the visitor's), and the style, persuasiveness and length of answers as personality ids from agents_list_personalities.\n\nKnowledge use: `restrictToContext` with an `outOfContextAnswer`, or `allowWebSearch` with domains to include or exclude.\n\nWhat visitors see: suggested questions at the start, follow-up questions after answers, links to the pages an answer came from, attachments and images allowed or not, the chat button's corner and label, full-screen and close buttons.\n\nLeads and requests: `allowLeadCollection` with a strictness of 1 (ask once), 2 (ask again) or 3 (ask before answering) and the required values; a button for visitors to raise a support request; a contact form shown at the start or required.\n\nRatings and reports: asking visitors to rate the conversation, the question, an optional or required reason with categories, and a weekly email report.\n\nHandoff and hours: `handoffEnabled` with `handoffConditionPrompt` in plain words; a weekly schedule of slots in a time zone, outside of which the chat is not shown."
+  },
+  {
+   "h2": "Change carefully",
+   "md": "Only what is sent changes, so a precise request changes precisely. The server singles out suggested questions: the app should read the current settings first and keep their shape, because they are stored as the assistant's config holds them. Reading first is good practice for any change to a live assistant, so the previous wording can be restored if needed."
+  },
+  {
+   "h2": "Instructions that work",
+   "md": "The instructions setting is the most powerful and the easiest to overload. Short, concrete instructions work best: who the assistant speaks for, what it should always do (offer a callback, mention the returns window), what it must not do (promise delivery dates), and how to sound. An AI app helping you write them can read recent conversations first, through the conversation actions, and propose instructions that address what visitors actually asked, rather than a generic prompt. After a change, reading the next day's conversations shows whether it helped."
+  },
+  {
+   "h2": "Permissions",
+   "md": "Reading the settings needs read permission in the Assistants module; changing them needs write permission, on a connection with Allow changes on."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can the AI change my chatbot's instructions?",
+   "a": "Yes: customPrompts holds the instructions the assistant follows in every conversation."
+  },
+  {
+   "q": "Can it make the chat appear only during office hours?",
+   "a": "Yes, with the schedule settings: days, time slots and a time zone."
+  },
+  {
+   "q": "Can it change the chat's colours?",
+   "a": "No. The look is set on its own page in the app."
+  }
+ ],
+ "related": [
+  "/mcp/tools/assistants/",
+  "/mcp/tools/assistants/agents-create-assistant/",
+  "/mcp/tools/collected-values/",
+  "/mcp/tools/conversations/",
+  "/ai-assistants/",
+  "/integrations/website-chat-widget/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts agents_update_assistant_settings, agents_get_assistant_settings, agents_list_personalities"
+ ],
+ "updated": "2026-12-10"
+}

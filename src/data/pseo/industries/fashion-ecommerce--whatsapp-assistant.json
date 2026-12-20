@@ -1,0 +1,158 @@
+{
+  "set": "industries",
+  "slug": "fashion-ecommerce/whatsapp-assistant",
+  "lang": "en",
+  "title": "WhatsApp Assistant for Fashion Stores: Size and Exchanges",
+  "description": "A WhatsApp assistant for fashion e-commerce: size advice from garment measurements, care answers from labels, and size swaps turned into exchange tasks.",
+  "h1": "WhatsApp assistant for fashion stores",
+  "target_phrase": "whatsapp assistant for fashion stores",
+  "answer": "A WhatsApp assistant for a fashion store answers the changing-room questions shoppers send from their phones: which size, how long, is it lined, can it be tumble dried, can I swap it. It advises from your garment measurements and fit notes, quotes care labels word for word, turns size swaps into exchange tasks through a workflow, and passes faults and styling requests to your team.",
+  "takeaways": [
+    "Size advice comes from garment measurements, fit and stretch per product, not general size charts.",
+    "Care answers quote the label and never suggest a method the label does not give.",
+    "Exchange requests become same-day tasks on an Exchanges board through a workflow.",
+    "Faults, exceptions and styling requests go to your team with a handover message on WhatsApp.",
+    "Stylist callbacks are scored in Voice QA with an Order placed outcome."
+  ],
+  "sections": [
+    {
+      "h2": "What do fashion shoppers ask on WhatsApp?",
+      "md": "On WhatsApp, fashion questions are personal and specific to one garment. Shoppers write the way they would ask a friend in the changing room, often with their own measurements or a screenshot of the product:\n\n- \"I'm a 10 in most brands. Which size in your straight-leg jeans?\"\n- \"How tall is the model, and which size is she wearing?\"\n- \"I'm 160 cm. Where does the maxi dress end on me?\"\n- \"Is the white shirt see-through? Is the dress lined?\"\n- \"Does the merino jumper itch?\"\n- \"Can I tumble dry it?\"\n- \"The M is too tight across the shoulders. Can I swap it for an L?\"\n- \"Do I pay delivery again on an exchange?\"\n- \"Will the black blazer come back in a 38?\"\n- \"What time does Thursday's drop go live?\"\n- \"Will it arrive by Saturday? It's for a wedding.\"\n- \"Can I exchange an online order in your [Market Street] shop?\"\n\nThe answers live in three places: your size charts and garment measurements, your care labels and fabric details, and your exchange rules. Order details live in your shop system. A WhatsApp assistant answers from the first three straight away and keeps the exchange moving, so a shopper who ordered the wrong size ends up with the right one instead of a refund."
+    },
+    {
+      "h2": "How does the assistant give size advice it can stand behind?",
+      "md": "Size advice is only as good as the numbers behind it. Under **Learning Context → Documents**, upload a sheet per product line as Excel or CSV with the garment's own measurements per size (chest, waist, hip, inside leg, back length, sleeve), the fit (slim, regular, relaxed, oversized), the stretch in the fabric, and the model's height and size for each product. Add your size guide page under **Websites** so it stays in sync.\n\nThen put the rules in **Assistant Persona → Custom instructions**:\n\n> For size questions, compare the shopper's measurements with the garment measurements for that product, not with general size conversions. Mention the fit and the fabric stretch. If the shopper is between sizes, say which way the product runs and recommend the size the size sheet suggests. Never guess a size from height or weight alone; ask for one measurement instead.\n\nWhen shoppers ask which size they are, set **Follow-up questions** on in the persona so the assistant asks for the one measurement that decides it, such as the waist for jeans or the chest for a blazer. Fit feedback is worth keeping: a session variable `fit_feedback` (One of a list: Runs small, Runs large, True to size, Too long, Too short; what to look for: \"how the shopper says a garment they own from us fits\") is filled once the conversation ends, and over a season it tells the buying team which styles to re-grade."
+    },
+    {
+      "h2": "How should the assistant answer fabric and care questions?",
+      "md": "From the label, and only from the label. Put the fibre composition and the care instructions of each product in the product data you load, word for word as they appear on the garment.\n\nIn the United States, the FTC's guide to the Care Labeling Rule says a care label must say whether the product should be washed by hand or by machine and whether it should be dried by machine or another method, must give ironing information if the product needs repeated ironing, must warn against a procedure a consumer could reasonably use that would harm the product, and that the maker must have a reasonable basis for every instruction. It also says that for an item that can be both washed and drycleaned, the label needs only one of these instructions (FTC, read 10 December 2026).\n\nThat last point is why the assistant must not improvise. If the label says \"Dry clean only\", it says so; if a shopper asks \"can I hand wash it anyway?\", the answer is that the label gives one method and the store cannot advise another. A **Custom instructions** line does it: \"For care questions, quote the care instructions from the product data. Never suggest a method the label does not give.\" Check the labelling rules where you sell."
+    },
+    {
+      "h2": "How do exchanges for a different size work on WhatsApp?",
+      "md": "An exchange is the outcome a fashion store wants, so make it the easy path. Create these **Session Variables**, which are filled once the conversation ends:\n\n- `order_number` (Text)\n- `wants` (One of a list: Exchange, Return, Information only)\n- `exchange_item` (Text): \"the product and colour the shopper wants to exchange\"\n- `from_size` and `to_size` (Text)\n\nThen build, in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: this one; On these channels: WhatsApp).\n- → **If / else**: `wants` is Exchange.\n- → Yes: **Create task** \"Exchange [exchange_item] [from_size] to [to_size], order [order_number]\", Board: Exchanges, Priority: High, Due: today, **Link to contact**.\n- → **Add or remove tags**: On The contact; Add \"Exchange requested\".\n\nWhere your shop system has an API, an **assistant action** under **Actions** can check that the order exists and whether the new size is in stock during the chat, with the order number and the postcode as required inputs; the shopper then hears \"the L is in stock\" before the task is made. Run the workflow from **Tests** on a real conversation first; a test writes nothing."
+    },
+    {
+      "h2": "Which chats should go to a person?",
+      "md": "On **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**:\n\n> Hand over when the shopper reports a fault such as a broken zip, a pulled seam or colour running in the wash; says an item arrived used, stained or without tags; asks for an exception to the exchange or returns window; wants to change an order that has shipped; needs an outfit for a date we may not be able to deliver by; or is upset.\n\nWrite the **Message when handing over to a person**, sent once on WhatsApp: \"Thanks, I've passed this to our styling and customer care team. They reply here between [10:00 and 19:00].\" The chat waits in **Messages → Conversations**; the person who picks it up sees any photos the shopper sent in the thread and replies on WhatsApp from the browser. If your team also answers from the **WhatsApp Business app**, it keeps working on the phone alongside the assistant.\n\nFor messages at night, set **Chat hours** to **Only during set hours** on **Features** and fill **Message outside working hours**, which is sent once each time you are closed: \"We're closed now. I can still help with sizes, care and exchanges; the team replies from 10:00.\""
+    },
+    {
+      "h2": "Which questions and answers suit a fashion store's WhatsApp?",
+      "md": "Short answers about fit, fabric and exchanges, for a phone screen. Add them under **Learning Context → Questions and answers** and replace the [brackets]. The persona and the full returns set are in the [fashion store assistant starter](/templates/assistant-starter/fashion-store/).\n\n1. **Q:** How tall is the model? **A:** Each product page gives the model's height and the size she or he is wearing, under \"Size and fit\".\n2. **Q:** Do your jeans stretch? **A:** Styles with [2%] elastane or more are marked \"Stretch\" and give about [one size] across the waist after wear.\n3. **Q:** Do I pay delivery on an exchange? **A:** [No. Exchanges for another size are free in [country]; we send the new size when the return is scanned.]\n4. **Q:** Can I exchange an online order in a shop? **A:** [Yes, in any of our shops within [30] days, with the order email.]\n5. **Q:** When does the new collection go live? **A:** [Drops go live at [10:00] on [Thursdays]. Items are not held before then.]\n6. **Q:** Can you reserve an item for me? **A:** [We can't hold online stock. Shops can hold an item for [24] hours if you call them.]\n7. **Q:** Will my order arrive by Saturday? **A:** Express orders placed before [14:00] on a working day arrive [next working day]. For a fixed date, choose express and tell me your order number.\n8. **Q:** Is the white shirt see-through? **A:** The product page says \"Sheer\" on styles that are. [Our poplin shirts are not sheer.]"
+    },
+    {
+      "h2": "How should personal styling callbacks be scored?",
+      "md": "Some WhatsApp conversations end with \"can someone call me?\": a wedding guest outfit, a full work wardrobe, a returning customer who spends a lot. A stylist calls back, and the call is where the sale is won. Score these calls in **Voice QA → Departments → (Styling) → Scoring → Rules**, in a category \"Styling callbacks\" with \"What it covers\": \"A stylist calls a shopper back to help choose an outfit or several items\", scored **Only on calls it applies to**, with **Weighted Scoring** and the rules in the table as type **Outgoing**.\n\nAdd the **Outcome** \"Order placed\" (Yes or No) with reasons such as Not in stock in size, Would not arrive in time, Price, Still deciding, and **Call data** \"Occasion\" (One of a list: Wedding, Work, Holiday, Party, Everyday). **Reports → Progress → Why calls were not Order placed** shows whether stock or delivery dates lose more styling sales."
+    },
+    {
+      "h2": "Which numbers show the WhatsApp assistant is working?",
+      "md": "- **Size and care questions answered without a person**: intents on the assistant's **Analytics** page against the WhatsApp chats waiting in **Messages → Conversations**.\n- **Exchanges instead of returns**: tasks on the Exchanges board in **CRM → Tasks**, and contacts tagged \"Exchange requested\".\n- **Fit signals**: the `fit_feedback` values on contacts once you turn the variables into contact fields under **CRM → Settings → Custom fields**.\n- **Styling callbacks**: the Order placed rate and Occasion values in **Voice QA → Reports**.\n- **Number health**: the quality rating on the WhatsApp card under **Connect Apps**."
+    },
+    {
+      "h2": "What does a day of WhatsApp look like for a fashion store?",
+      "md": "An illustration, not data from a real store. An online fashion label with two shops, the Thursday of a new drop:\n\n- **09:00–10:00**: 31 messages asking what time the drop goes live and whether a named dress will be in it; the assistant answers from the drop answer and the product data.\n- **10:00–13:00**: 48 size questions. The assistant asks for a waist or chest measurement in 19 of them and recommends from the garment measurements; 6 shoppers are between sizes and get the size sheet's advice.\n- **14:20**: a shopper asks to swap a blazer from 38 to 40. The stock action shows the 40 is available; the workflow makes an exchange task for the warehouse, due today.\n- **16:00**: a shopper writes that a silk top lost colour in the wash. The chat hands over with the handover message; customer care asks for the care label photo in the same thread.\n- **17:30**: a stylist calls a shopper who needs a wedding outfit for Saturday, picks three dresses in stock in her size and confirms express delivery. Voice QA scores the call that evening."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for stylist callbacks to WhatsApp shoppers (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Asks about the occasion and date",
+        "Stylist asks what the outfit is for and the date it is needed",
+        "15"
+      ],
+      [
+        "Gets sizes the right way",
+        "Stylist asks for measurements or sizes in garments the shopper owns from us, not only a usual size",
+        "15"
+      ],
+      [
+        "Suggests items in stock",
+        "Stylist suggests items available in the shopper's size, with alternatives",
+        "20"
+      ],
+      [
+        "Checks the delivery date",
+        "Stylist confirms the items can arrive before the date, and which delivery to choose",
+        "20"
+      ],
+      [
+        "Explains exchanges",
+        "Stylist explains how to exchange sizes if something does not fit",
+        "10"
+      ],
+      [
+        "Sends the picks in writing",
+        "Stylist says the suggested items will be sent in the WhatsApp chat",
+        "10"
+      ],
+      [
+        "Agrees the next step",
+        "Call ends with an order, a hold in a shop or a follow-up time",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the assistant tell a shopper which size to order?",
+      "a": "Yes, from the garment measurements, fit and stretch you load for each product. It asks for one measurement when it needs it, and never guesses from height or weight alone."
+    },
+    {
+      "q": "Can it answer whether a garment can go in the dryer?",
+      "a": "It quotes the care instructions from your product data, word for word. When the label gives one method, it does not suggest another."
+    },
+    {
+      "q": "How does a size exchange reach the warehouse?",
+      "a": "The assistant collects the order number, the item and both sizes as session variables, and a workflow on collected info creates a task on your Exchanges board, due the same day."
+    },
+    {
+      "q": "Can a stylist take over a WhatsApp chat?",
+      "a": "Yes. The handoff reasons pass the chat to your team in Messages, and the stylist replies there; the shopper receives the reply in the same WhatsApp thread."
+    },
+    {
+      "q": "Can we learn which styles run small?",
+      "a": "Collect a fit_feedback session variable in each conversation and turn it into a contact field; over a season it shows which styles shoppers say run small or large."
+    }
+  ],
+  "related": [
+    "/whatsapp-ai-chatbot/",
+    "/industries/ecommerce/whatsapp-assistant/",
+    "/industries/fashion-ecommerce/website-chatbot/",
+    "/templates/assistant-starter/fashion-store/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/blog/whatsapp-business-app-coexistence-ai/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ftc.gov/business-guidance/resources/clothes-captioning-complying-care-labeling-rule",
+      "title": "Clothes Captioning: Complying with the Care Labeling Rule - Federal Trade Commission",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-documents.png",
+    "media/screens/assistant-persona.png",
+    "media/screens/messages-handover-website.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Learning Context Documents (Excel, CSV), Websites (kept in sync), Questions and answers",
+    "FE locales/en/agents.json persona.*: Custom instructions, Follow-up questions",
+    "FE locales/en/agents-variables.json: session variables filled once a conversation ends; types Text, One of a list; lowercase_with_underscores; workflows act on them",
+    "FE locales/en/crm-settings.json customFields.sync.title: contact fields from what assistants collect",
+    "FE locales/en/workflows-elements.json: On collected info updated (Which assistant, On these channels), If / else, Create task (Board, Priority, Due, Link to contact), Add or remove tags (On The contact)",
+    "FE locales/en/agents-actions.json: actions look up an order / check during the chat, inputs Required; BRIEF 0: actions confirmed for chat channels",
+    "API templates stickyNotes: Tests write nothing",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person (sent once on WhatsApp), chat waits in Messages",
+    "FE locales/en/messages-conversations.json thread.attachment.*: attachments shown in the thread; FEAT: reply from Messages goes to the original channel",
+    "FE locales/en/agents-apps.json whatsapp.connectedNow.businessApp: app keeps working on your phone; whatsapp.chips.*: quality rating",
+    "FE locales/en/agents-features.json hours.*: Chat hours, Only during set hours, Message outside working hours sent once each time you are closed on WhatsApp",
+    "FE locales/en/voiceqa-departments.json rules.*, category.*, outcome.* (Yes or No, reasons), callData.* (One of a list): Weighted, Only on calls it applies to; voiceqa.json rulesEditor Outgoing; voiceqa-reports.json missed.*",
+    "FEAT; screen assistant-analytics.png: Analytics intents"
+  ],
+  "updated": "2026-12-10"
+}

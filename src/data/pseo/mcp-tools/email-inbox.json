@@ -1,0 +1,95 @@
+{
+ "set": "mcp-tools",
+ "slug": "email-inbox",
+ "lang": "en",
+ "category": "Email inbox",
+ "title": "Email inbox MCP tools: read threads, draft replies via AI",
+ "description": "The 6 MCP actions for Fineguide's shared email inbox: list and count threads, read one whole, see who is on it, and put a draft reply in your reply box.",
+ "h1": "The shared email inbox, read and answered in draft from an AI app",
+ "target_phrase": "shared inbox mcp server",
+ "answer": "Six actions work with Fineguide's shared email inbox. An AI app can list and count the threads you can see, read a thread whole with every message, note and tag, see the outside people on it with their CRM contacts, read what you had started writing, and put a reply into your own reply box for you to check and send. The app sends nothing.",
+ "takeaways": [
+  "inbox_write_reply never sends: it fills your reply box, and you read, change and send it.",
+  "The reply should answer the last message in the language it was written in; the reply box adds your signature.",
+  "Writing a reply replaces whatever you had started in that reply box.",
+  "Filters include status, assignee (you, unassigned, others), unread, mentions, mailbox, department, tag and CRM record."
+ ],
+ "examples": [
+  {
+   "ask": "What is waiting for me in the inbox?",
+   "does": "inbox_list_threads with assignee me and status OPEN returns your threads with subject, who wrote last and when, and the app lists them by urgency."
+  },
+  {
+   "ask": "Summarise the thread with Nordwind about the delivery delay",
+   "does": "inbox_list_threads finds it by words in the subject and inbox_get_thread returns every message and note, which the app sums up."
+  },
+  {
+   "ask": "Draft a polite reply saying the shipment leaves on Friday",
+   "does": "After reading the thread, inbox_write_reply puts the reply in your reply box on it, in the language of the last message; you open the thread, check it and send."
+  },
+  {
+   "ask": "How many unread threads does the support mailbox have?",
+   "does": "inbox_count_threads returns the counts per folder, mailbox and tag for you."
+  },
+  {
+   "ask": "Who is on this thread, and are they in the CRM?",
+   "does": "inbox_list_thread_participants lists the outside people with the contact each one is, or none yet."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "The inbox, as an AI app can use it",
+   "md": "Fineguide's inbox gathers email from the organization's mailboxes into threads that a team shares: each thread has a status (open, pending, snoozed, resolved), an assignee, a department, conversation tags, notes, and a link to the CRM contact, company or deal it concerns. The inbox actions let an AI app help with the part of email that takes the longest: reading, summarising and drafting.\n\nFive of the six actions only read. The sixth writes, but only into your own reply box, and it sends nothing. That design keeps a person on every email that leaves the organization."
+  },
+  {
+   "h2": "Finding and reading threads",
+   "md": "`inbox_list_threads` lists the threads the person can see, newest first, with subject, status, who wrote last and when, mailbox, assignee, department, contact and tags. It narrows by status; by who has the thread (you, nobody, others); by unread, mentioned in a note, or written on by you; by mailbox, department, tag, contact, company or deal; and by words in the subject, senders and text. `inbox_count_threads` returns how many threads sit in each folder for the person, the same numbers the inbox's sidebar shows.\n\n`inbox_get_thread` returns one thread whole: every message with who sent it to whom and when, the notes, status, assignee, department, tags and contact. `inbox_list_thread_participants` lists the people on the thread from outside the organization, each with the CRM contact they are or none yet, which helps an app decide whether to create a contact."
+  },
+  {
+   "h2": "Drafting a reply that a person sends",
+   "md": "`inbox_write_reply` writes a reply into the person's own reply box on a thread, as plain text or Markdown, either to whoever last wrote or to everybody on the last message. The person sees it the next time they open the thread, reads it over, changes what they want and sends it. The app does not send email.\n\nThe server gives the app three instructions with this action: read the thread first; answer its last message in the language it was written in; leave out the signature, which the reply box adds. It also warns that the draft replaces whatever the person had started writing there. `inbox_get_unsent_text` reads that unsent text first, so a careful app can check before overwriting a half-written answer, or build on it."
+  },
+  {
+   "h2": "Where this helps most",
+   "md": "Long threads and other languages. A thread with twenty messages becomes a five-line summary and a draft in a minute; a customer writing in German gets a German draft from a colleague who reads it with the app's help. The person stays the sender, with the reply in their own reply box, under their own name."
+  },
+  {
+   "h2": "Linking mail to the CRM",
+   "md": "Threads carry their CRM context, and the filters work in both directions. From a deal, an app can list that deal's threads to see the whole email history before a negotiation; from a company, every thread with anyone there. From a thread, the participants action shows which senders are already contacts. Together with the contact actions, that turns \"add everyone on this thread to the CRM and link them to Nordwind\" into a short sequence the app can run with you, creating only the people who are not there yet."
+  },
+  {
+   "h2": "Permissions and what stays private",
+   "md": "The inbox shows each person the threads their departments and assignments allow, and the actions follow the same rule: the app sees what the person would see in the inbox, nothing more. Reading needs the Inbox module's read permission; writing a reply into the reply box needs write permission."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can ChatGPT send emails from our inbox?",
+   "a": "No. inbox_write_reply only fills your reply box; you read it and press send."
+  },
+  {
+   "q": "What language will the draft be in?",
+   "a": "The server asks the app to answer the last message in the language it was written in."
+  },
+  {
+   "q": "Will it overwrite what I was typing?",
+   "a": "Writing a reply replaces what was in that reply box. inbox_get_unsent_text lets the app read it first."
+  },
+  {
+   "q": "Can it see every mailbox?",
+   "a": "It sees the threads the person can see, as the inbox shows them to that person."
+  }
+ ],
+ "related": [
+  "/mcp/tools/mailboxes/",
+  "/mcp/tools/contacts/",
+  "/mcp/tools/tags/",
+  "/mcp/tools/email-inbox/inbox-write-reply/",
+  "/messages/",
+  "/integrations/email/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts inbox_list_threads, inbox_count_threads, inbox_get_thread, inbox_list_thread_participants, inbox_get_unsent_text, inbox_write_reply"
+ ],
+ "updated": "2026-12-10"
+}

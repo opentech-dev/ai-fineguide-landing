@@ -1,0 +1,124 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/coworking-space",
+  "lang": "en",
+  "title": "Coworking Space AI Assistant Starter: Persona, 20 Q&As",
+  "description": "A coworking space assistant starter: a persona that books tours, 20 answers for prospects, members and virtual office clients, six variables, handoffs.",
+  "h1": "Coworking space assistant starter",
+  "target_phrase": "coworking space ai assistant template",
+  "answer": "This starter sets up a coworking space's AI assistant in one sitting: a friendly persona that offers a tour before any contract talk, 20 questions and answers for prospects, members and virtual office customers, six session variables that turn a chat into a tour request, and handoff reasons that pass discounts, contracts, access problems and registered address questions to the community team.",
+  "takeaways": [
+    "The persona invites visits and never offers discounts or custom terms on its own.",
+    "20 answers in four groups: visiting and joining, billing, using the space, virtual office and mail.",
+    "Six variables, including tour_requested and team_size, feed a CRM lead and a tour task.",
+    "Contract, notice, access card and registered address questions always reach a person."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each part into the matching field on **Assistant Persona**, and replace the [brackets].\n\n```text\nASSISTANT PERSONA\nName:            Juno\nCompany:         [Space name]\nRole:            a customer-support role (not General, so the personality settings below apply)\nWelcome message: Hi, I'm Juno from [Space name]. Ask me about desks, offices, day passes,\n                 meeting rooms or our virtual office. I can also set up a tour for you.\nManner of speaking:  friendly and relaxed\nPersuasiveness:      medium (invite people to visit, never push a contract)\nVerbosity:           short\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You speak for [Space name], a coworking space at [addresses].\n- When someone asks about an office or a desk, ask how many people, from when, and\n  which location. Offer a tour or a trial day before talking about contracts.\n- Give prices only as published in what you have learned. Never offer a discount,\n  a free month or custom terms: say the community team will come back on that.\n- For members: answer house rules, Wi-Fi, printing, rooms and guests from the\n  member guide. Access card, billing or contract problems go to the community team.\n- For the virtual office: explain how post and parcels are received and passed on.\n  Never say whether a particular company may register at our address.\n- Never describe other members or say which companies work here.\n- If someone reports a fire, a flood, an injury or someone unwell in the building,\n  tell them to call [emergency number] first, then hand over to the team.\n```"
+    },
+    {
+      "h2": "The 20 questions and answers",
+      "md": "Add each pair under **Learning Context → Questions and answers** with **Add a question**. The assistant gives these exact answers when someone asks the question in their own words. Answers in [brackets] are examples: write your own rules there.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context → Questions and answers)\n\nVISITING AND JOINING\n1. Q: Where exactly is the entrance?\n   A: [Street entrance at 12 Example Road, next to the bakery.] Press the intercom\n      for reception; at weekends, members use their card.\n2. Q: How do I book a tour?\n   A: Tell me your name, team size and a day that suits you, and the community\n      team confirms the time. Tours take about [20] minutes.\n3. Q: Can I start tomorrow?\n   A: Hot desks and day passes, yes. Dedicated desks usually [within two working\n      days]; team offices depend on what is free.\n4. Q: Is there a joining fee or deposit?\n   A: [No joining fee. Team offices pay a deposit of [one month] before move-in.]\n5. Q: Do you have offices for one or two people?\n   A: [Yes, at [location]: two-person offices with lockable doors and furniture.]\n\nMEMBERSHIP AND BILLING\n6. Q: How is membership paid?\n   A: [Monthly in advance by card or direct debit. Invoices are emailed on the 1st.]\n7. Q: Can I pause my membership for a month?\n   A: [Desk memberships can be paused once a year for up to [one month].] Ask the\n      community team to arrange it.\n8. Q: Can I change from a hot desk to a dedicated desk?\n   A: Yes, from the start of any month, if a desk is free. The team confirms.\n9. Q: Is VAT or sales tax included in the prices?\n   A: [Prices on our website exclude [VAT / sales tax], which is added to invoices.]\n10. Q: Do you offer a discount for charities or startups?\n    A: Some programmes exist. The community team will reply with what fits you.\n\nUSING THE SPACE\n11. Q: What are the staffed hours?\n    A: Reception is staffed [Monday to Friday, 8:30 to 18:00]. Members with\n       [24/7 access] use their card at other times.\n12. Q: How do I connect to the printer?\n    A: [Scan the QR code on the printer, sign in with your member email, and print\n       from your laptop.] Your monthly print allowance resets on the 1st.\n13. Q: Can I book a meeting room for a client who is not a member?\n    A: Yes. Book the room, and your guest signs in at reception on arrival.\n14. Q: Is there a quiet area?\n    A: [The library room on floor 2 is silent; calls go in the phone booths.]\n15. Q: Can I store a bike or a suitcase?\n    A: [Bike racks in the courtyard; luggage only for the day, at reception.]\n16. Q: Do you host member events?\n    A: [Breakfast every second Friday and a talk once a month.] Members get the\n       calendar by email.\n\nVIRTUAL OFFICE AND MAIL\n17. Q: What happens to my post?\n    A: We receive it during staffed hours, notify you by email, and [scan,\n       forward or hold it for collection], depending on your plan.\n18. Q: What do I need to start US mail handling with you?\n    A: A completed USPS Form 1583 and two IDs: one government-issued photo ID and\n       one that confirms your home address. You sign it in front of our team,\n       on a live video call with us, or before a notary.\n19. Q: Can you sign for registered or recorded post?\n    A: [Yes, during staffed hours. We keep it for [14] days for collection.]\n20. Q: Can I use the address on my website and business cards?\n    A: [Yes, with a virtual office plan. Registered office use is a separate\n       service; the team checks whether it suits your company.]\n```"
+    },
+    {
+      "h2": "Session variables and handoff reasons",
+      "md": "```text\nSESSION VARIABLES (names in lowercase_with_underscores; workflows read them by name)\n\nvisitor_type        One of a list   Prospect, Member, Member's guest, Virtual office customer, Other\nmembership_type     One of a list   Day pass, Hot desk, Dedicated desk, Team office,\n                                    Virtual office, Meeting room only\nteam_size           Number          How many people would work from the space.\nstart_date          Text            When the person wants to start, in their words.\ntour_requested      Yes or no       The person asks to visit, see the space or book a tour.\nlocation            One of a list   [Your sites]\n+ presets: Name, Phone, Email, Summary, Intent, Human Escalated\n\nHUMAN HANDOFF → Your own reasons\nHand over any request for a discount or custom terms; any question about a contract,\nnotice, deposit or invoice for a current member; access card or door problems; a\ncomplaint about noise, cleaning or another member; any question about whether a\nparticular company may use our address as its registered office; and any report of a\nfire, flood, injury or someone unwell in the building, after giving the emergency number.\n\nMessage when handing over to a person:\nThanks, I've passed this to the community team at [Space name]. We usually reply\n[within two hours on weekdays]. For anything urgent in the building, call [front desk number].\n```"
+    },
+    {
+      "h2": "Who is this starter for?",
+      "md": "It fits an independent coworking space or a small group of sites that sells day passes, desks, team offices and a virtual office, and wants one assistant for three audiences: people deciding where to work, members already in the building, and virtual office customers who never visit. The variable `visitor_type` keeps them apart in reports and workflows.\n\nThe persona's persuasiveness sits in the middle on purpose. A coworking sale is made on the tour, so the assistant's job is to get people through the door, not to close a contract in the chat. Short answers suit visitors who open the chat on a phone between meetings.\n\nAnswer 18 is written for spaces in the United States. The USPS form PS Form 1583, Application for Delivery of Mail Through Agent (June 2024 edition), asks for two forms of identification for the applicant: one must be a government-issued photo ID and the second must confirm the applicant's address on the form. The applicant signs or acknowledges the form in the physical or live audio-and-video presence of the agent's authorised employee or of a notary public commissioned in a US state, territory, possession or the District of Columbia (USPS, read 10 December 2026). Spaces elsewhere should replace answer 18 with the documents their own mail service asks for."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Load the real documents first.** Upload the membership terms, the member guide and the virtual office terms under **Learning Context → Documents**, and your pricing and locations pages under **Websites**, so prices come from the source and stay in sync.\n- **One assistant per site, or one for all.** With several sites, keep one assistant and the `location` variable; if each site has its own team and prices, use **Clone this assistant** and change the facts.\n- **Meeting rooms.** If your booking system has an API, add an assistant **Action** that checks free rooms during the chat, with its key stored as `{{secrets.name}}`.\n- **Members' photos of problems.** On **Features**, turn on **Visitors can send** Images so a member can show a broken chair or a leaking tap, and the **Support request button** so each request opens in your Inbox with a task on your default board.\n- **Phone.** On the **Voice** page, paste the parts of the custom instructions that matter on calls into **Instructions for calls**, and choose **Take a callback request** for anything the assistant should not settle on the phone.\n- **Stay strict on prices.** With **What it answers** set to **Only what it has learned** and a **Reply to other questions** such as \"I'll ask the community team for you\", the assistant will not guess a price you never published."
+    },
+    {
+      "h2": "Which workflows put the starter to work?",
+      "md": "In **Workflows → Templates**, **Follow up a new contact** is ready to turn on: when a contact is created and has a phone number, it opens a follow-up task for the contact's owner, due tomorrow. That catches every prospect who left a number in the chat.\n\nThen build one of your own in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: Juno)\n- → **If / else**: `tour_requested` is Yes → **Create task** \"Book a tour for [Name]\", **Due** in 2 hours, with `team_size`, `membership_type`, `start_date` and `location` in **Notes**, **Link to contact**\n- → else **If / else**: `visitor_type` is Member → **Notify** the community manager with the Summary\n\nTest both on real chats from **Tests**; a test writes nothing."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Fill in the persona",
+      "text": "Open Assistants → your assistant → Assistant Persona. Enter Name, Company, Role and Welcome message, set the manner, persuasiveness and verbosity, and paste the Custom instructions with your emergency number.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Load your terms and pages",
+      "text": "In Learning Context, upload the membership terms, member guide and virtual office terms under Documents, and add the pricing and locations pages under Websites.",
+      "screen": "media/screens/learning-context-documents.png"
+    },
+    {
+      "name": "Add the 20 pairs",
+      "text": "In Learning Context → Questions and answers, use Add a question for each pair and replace every bracket with your own rule or price.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Create the six variables",
+      "text": "In Session Variables, add visitor_type, membership_type, team_size, start_date, tour_requested and location with the types shown, and keep the presets."
+    },
+    {
+      "name": "Set the handoff",
+      "text": "In Human Handoff, turn on Hand chats to your team and paste Your own reasons and the Message when handing over to a person.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Try it, then publish",
+      "text": "Ask for a discount, a tour for six people, a printer problem and whether your company can register at the address. Then use Publish to add the chat to your website and print its link as a QR code for the building."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why doesn't the assistant offer discounts?",
+      "a": "Discounts and custom terms depend on the team, the term and what is free. The custom instructions and handoff reasons send them to the community team, who can see all three."
+    },
+    {
+      "q": "Can members and prospects share one assistant?",
+      "a": "Yes. The visitor_type variable records who was chatting, so workflows send tour requests to sales and member questions to the community manager."
+    },
+    {
+      "q": "Is answer 18 right outside the US?",
+      "a": "No, it describes the USPS form for mail handling in the United States. Replace it with the documents your own mail or address service asks for."
+    },
+    {
+      "q": "How do tour requests reach our team?",
+      "a": "With lead collection on, the visitor becomes a CRM contact with a follow-up task, and the workflow above adds a tour task due within two hours."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/industries/coworking-spaces/website-chatbot/",
+    "/industries/coworking-spaces/crm/",
+    "/templates/workflow/new-contact-follow-up/",
+    "/blog/human-handoff-ai-to-live-agent/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://about.usps.com/forms/ps1583.pdf",
+      "title": "PS Form 1583, Application for Delivery of Mail Through Agent (June 2024) - USPS",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-documents.png",
+    "media/screens/learning-context-faq.png",
+    "media/screens/assistant-human-handoff.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions (General role ignores these), Custom instructions, Clone this assistant",
+    "FE locales/en/agents-context.json tabs.*, faq.*: Documents, Websites kept in sync, Questions and answers, Add a question",
+    "FE locales/en/agents-variables.json: types Text, Number, Yes or no, One of a list; presets Name, Phone, Email, Summary, Intent, Human Escalated; lowercase_with_underscores",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Message when handing over to a person",
+    "FE locales/en/agents-features.json attachments.* Visitors can send Images; requests.* Support request button (Inbox + task on default board); scope.* Only what it has learned, Reply to other questions",
+    "FE modules/agents/actions/ActionsPage.tsx: assistant actions with {{secrets.name}} (chat channels)",
+    "FE locales/en/agents-voice.json: Instructions for calls; Take a callback request",
+    "API modules/workflow/templates/new-contact-follow-up.template.ts: contact created with a phone number, follow-up task for the owner due tomorrow; ready to turn on",
+    "FE locales/en/workflows-elements.json: On collected info updated (Which assistant), If / else, Create task (Due, Notes, Link to contact), Notify; Tests write nothing",
+    "FE locales/en/agents.json publish.*: Publish, A link works as a QR code"
+  ],
+  "updated": "2026-12-10"
+}

@@ -1,0 +1,163 @@
+{
+  "set": "industries",
+  "slug": "internet-providers/crm",
+  "lang": "en",
+  "title": "CRM for Internet Providers: Orders, Installs, Renewals",
+  "description": "A CRM setup for internet providers: home and business pipelines, install tasks in Google Calendar, contract end dates, home moves and WhatsApp updates.",
+  "h1": "CRM for internet and broadband providers",
+  "target_phrase": "crm for internet providers",
+  "answer": "A CRM for an internet provider follows each address from enquiry to live service and on to renewal. In FineGuide you run home orders and business connectivity as separate pipelines, give installs their own task type that syncs with Google Calendar, store contract end dates and the plan sold, and let workflows send a WhatsApp message when an install is booked and a renewal task before the term ends.",
+  "takeaways": [
+    "Two pipelines: home orders won when the service is live, and business connectivity with surveys and quotes.",
+    "Deal types per product, including Home move, each with its own fields.",
+    "An Installation task type with fields on the card, synced with Google Calendar.",
+    "Contract end dates and label references answer contract questions months after the sale.",
+    "Workflows: install booked message, Deal won to billing, renewal task 8 weeks before the end date."
+  ],
+  "sections": [
+    {
+      "h2": "What does an internet provider's CRM have to keep track of?",
+      "md": "An internet provider sells to an address before it sells to a person. Whether a deal can close depends on coverage, a survey, sometimes a landlord or a building manager, and an engineer's diary. After the install, the customer's record matters again at three points: when they move house, when their contract term ends, and when the price or terms change. The questions a provider's sales and retention team ask every week:\n\n- Which orders are waiting for an install date, and for how long?\n- How many enquiries did we lose because the address was not yet covered, and where?\n- Which customers' minimum terms end in the next two months?\n- Who told us they are moving, and has anyone called them?\n- Which business quotes for leased lines are waiting on a site survey?\n- Which plan, and which broadband label, did this customer sign up on?\n\nFineGuide's CRM keeps those answers on deals, tasks and contacts, and workflows move them along without someone chasing a spreadsheet."
+    },
+    {
+      "h2": "How should pipelines and deal types be set up?",
+      "md": "Under **CRM → Deals**, create two pipelines:\n\n- **Home orders**: Enquiry → Address checked → Order placed → Install booked → Installed. Mark a deal won when the service is live, not when the order is placed, so **Win rate** counts real connections.\n- **Business connectivity**: Enquiry → Site survey → Quote sent → Contract signed → Circuit live. These deals take months and carry larger values.\n\nUnder **CRM → Settings → Deal types**, add one type per product, each with fields of its own that are asked for whenever a deal of that type is made:\n\n| Deal type | Its own fields |\n|---|---|\n| Home fibre | Plan (dropdown), Address covered (checkbox), Requested install week (date) |\n| Business broadband | Lines needed (number), Static IP (checkbox) |\n| Leased line | Bandwidth (dropdown), Survey date (date), Building access contact (text) |\n| Home move | Moving date (date), New postcode (text), Keep phone number (checkbox) |\n| Upgrade | Current plan, New plan (dropdowns) |\n\nAdd **Contract end date** (date) and **Label reference** (text) as custom fields on every deal, and set **Lost reasons** that tell you something: Address not covered yet, Install wait too long, Landlord or building refused access, Price, Stayed with current provider, Moved before install. **Lead sources**: Website chat, WhatsApp, Phone, Door-to-door, Referral, Comparison site."
+    },
+    {
+      "h2": "Which contract rules should the records carry?",
+      "md": "The fields above exist because contract rules make you answer questions months after the sale. Two official examples, to check against the rules where you operate:\n\n- **EU contract terms.** Your Europe says that before a customer signs for internet services, the provider must give information on prices, standard terms and quality of service such as download speeds; that after signing, the provider must notify the customer well in advance of any contract change, such as a price rise, and let them withdraw without penalty if they do not accept it; and that providers must offer a contract for an initial period of 12 months or less, while contracts longer than 2 years are illegal (europa.eu, read 10 December 2026). A contract end date on each deal, and a record of who was told about a change and when, answer those questions in seconds.\n- **US broadband labels.** Under 47 CFR 8.1, providers keep an archive of their broadband consumer labels for at least two years after a plan stops being sold, and must give an existing customer the archived label for their plan within thirty days of asking (eCFR, read 10 December 2026; an amendment published in August 2026 is noted there, so check the text in force). A label reference on the deal tells your team which one to send.\n\nWrite changes to terms as a comment on the contact (with **@mentions** for the retention team), so the timeline shows what the customer was told."
+    },
+    {
+      "h2": "How do installation appointments run through tasks?",
+      "md": "Under **CRM → Settings → Task types**, create an \"Installation\" task type with its own fields: Appointment window (dropdown: 08:00–12:00, 12:00–16:00, 16:00–20:00), Engineer (text), Access notes (long text) and Router serial (text). Turn on **Show on card** for the window and the engineer, so the **Tasks** board reads like a dispatch sheet.\n\nTasks with a deadline sync both ways with Google Calendar, so an installer's day appears in the calendar they already use, and a change there comes back to the task.\n\nWhen a deal moves to **Install booked**, a workflow does the rest (see below): it creates the Installation task, linked to the deal and contact, and sends the customer a WhatsApp template with the date. The day before, the [installation appointment confirmation call script](/templates/call-script/installation-appointment-confirmation/) can phone each customer to confirm someone will be home."
+    },
+    {
+      "h2": "How do chat and phone enquiries become deals?",
+      "md": "Your website chat, WhatsApp and phone assistants collect the details sales needs as **Session Variables**: `postcode`, `current_provider`, `contract_end_month`, `lines_needed` and `intent` (One of a list: New connection, Business, Moving home, Upgrade, Fault, Bill). Under **CRM → Settings → Custom fields**, **Sync assistant variables** creates or refreshes contact fields from what your assistants collect, so the postcode and current provider sit on the contact.\n\nWhen a chat shows interest and lead collection is on, the contact is found or created by email, then phone, the collected values are written on it, and a follow-up task is due in 24 hours. A workflow **On collected info updated** can add the deal: **If / else** intent is New connection → **Create deal** in Home orders, deal type Home fibre, linked to the contact; intent is Moving home → **Create deal** of type Home move."
+    },
+    {
+      "h2": "Which workflows keep orders and renewals moving?",
+      "md": "**Install booked.** In **Workflows → Yours → New workflow**:\n\n- **On a record changing** (Which record: deal; Which field: stage; Only when it becomes: left empty)\n- → **If / else**: Deal › Stage › Name is Install booked; the trigger fires for every order stage, the rule picks this one\n- → yes: **Create task** of type Installation, Link to deal, Link to contact, Board: Installs\n- → **Send WhatsApp template** (From: your WhatsApp number; Template: your approved \"install booked\" template; To: the deal contact's phone)\n\n**Connected.** Start from **Workflows → Templates → Deal won** (**Use this template**). When a deal is marked won it posts the deal to your own system with an **HTTP request**, using a key saved as a workflow secret, makes three tasks for the owner (kickoff tomorrow, setup in 3 days, check-in in 14 days) and emails a welcome. For a provider, point the request at your billing or provisioning system, rename the 14-day task \"Check speeds and Wi-Fi with the customer\", and add one more **Create task**: \"Contract ending: offer renewal\", Due 8 weeks before the deal's Contract end date. Due dates can be set a number of days or weeks before or after a date the run reads.\n\n**Stuck orders.** **Stale deals, weekday mornings** makes a follow-up task for every open deal that has sat in its stage for more than 7 days with no open task. Set it to 5 days for Home orders, where a week in \"Order placed\" usually means a missing survey. Test each from **Tests**; nothing is written by a test."
+    },
+    {
+      "h2": "How should home-move calls be scored?",
+      "md": "Customers moving house are the easiest to lose and the cheapest to keep. When the team calls them back, score those calls in **Voice QA**: create a department \"Home moves\" under **Voice QA → Departments → Add Department** with **Weighted Scoring**, and add the rules in the table under **Scoring → Rules**. Under **Scoring → Outcome**, ask \"Did the customer agree to move their service with us?\" (**Yes or No**) and list reasons for a no: New address not covered, Moving in with someone who has broadband, Moving abroad, Price, Wants to compare first. **Reports → Progress** then shows why moves were lost, and the \"New address not covered\" count tells the network team where demand is."
+    },
+    {
+      "h2": "Which numbers should a provider watch?",
+      "md": "On **CRM → Dashboard**, with the pipeline filter:\n\n- **Win rate** on Home orders: enquiries that became live connections.\n- **Avg. days to win**: the real time from enquiry to service, which customers feel more than any speed.\n- **Why deals were lost**: a growing \"Install wait too long\" share is an engineering capacity problem.\n- **New deals by source**: WhatsApp and chat compared with door-to-door and comparison sites.\n- **Open pipeline** and **Weighted forecast** on Business connectivity, before each quarter.\n\nIn **CRM → Tasks**, watch overdue Installation tasks and renewal tasks. In **Voice QA → Reports**, the Home moves outcome and its reasons."
+    },
+    {
+      "h2": "What does a week look like for a provider's sales team?",
+      "md": "An illustration, not data from a real provider. A fibre provider adding a new town to its network:\n\n- **Monday**: 64 enquiries from the new town arrive through chat and WhatsApp. The workflow creates Home fibre deals; 19 addresses are not covered yet and are closed as lost with \"Address not covered yet\", which keeps a count for the network team.\n- **Tuesday**: the stale-deals workflow finds eight orders stuck in Order placed for five days. Each owner gets a task; six are waiting for a landlord's permission.\n- **Wednesday**: 30 deals move to Install booked. Each gets an Installation task and a WhatsApp message with the date; installers see the jobs in their Google Calendar.\n- **Thursday**: three customers say in chat that they are moving. Home move deals appear; the retention team calls each one, and Voice QA scores the calls that night.\n- **Friday**: renewal tasks for contracts ending in eight weeks are due for 41 customers. The team offers the new plans and records the outcomes on the deals."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for home-move calls (Weighted, total 100)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Confirms the moving date and new address",
+        "Agent confirms the date and the full new address, including flat number",
+        "15"
+      ],
+      [
+        "Checks coverage before promising",
+        "Agent checks the new address is covered before offering a plan or a date",
+        "20"
+      ],
+      [
+        "Explains what happens to the contract",
+        "Agent says whether the current term carries over and whether any fee applies",
+        "20"
+      ],
+      [
+        "Plans the gap",
+        "Agent explains when the old line stops and the new one starts, and offers a solution for any gap",
+        "15"
+      ],
+      [
+        "Covers the phone number and equipment",
+        "Agent asks whether the customer keeps their number and says what to do with the router",
+        "10"
+      ],
+      [
+        "Books the install or the transfer",
+        "Agent books a date or says when the customer will get one",
+        "10"
+      ],
+      [
+        "Recaps in writing",
+        "Agent says a confirmation with the dates will follow by email or WhatsApp",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can we see which addresses we lost because we don't cover them yet?",
+      "a": "Yes. Close those deals with the lost reason Address not covered yet; the dashboard counts lost reasons, and the deal or contact keeps the postcode."
+    },
+    {
+      "q": "Can installation jobs show up in the installers' calendars?",
+      "a": "Tasks with a deadline sync both ways with Google Calendar, so each installer sees their jobs in the calendar they already use."
+    },
+    {
+      "q": "Can the CRM remind us before a customer's contract ends?",
+      "a": "Yes. A workflow can create a renewal task due a set number of weeks before the date in the deal's Contract end date field."
+    },
+    {
+      "q": "Can a WhatsApp message go out when an install is booked?",
+      "a": "Yes. A workflow that runs when the deal reaches Install booked can send your approved WhatsApp template to the deal's contact."
+    },
+    {
+      "q": "How do details from our chat assistant reach the CRM?",
+      "a": "The assistant collects them as session variables; Sync assistant variables turns them into contact fields, and workflows can create deals from them."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/internet-providers/whatsapp-assistant/",
+    "/industries/telecom/call-scoring/",
+    "/templates/call-script/installation-appointment-confirmation/",
+    "/templates/workflow/deal-won/",
+    "/blog/session-variables-chat-to-crm-data/",
+    "/blog/what-is-an-ai-crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://europa.eu/youreurope/citizens/consumers/internet-telecoms/internet-access/index_en.htm",
+      "title": "Using and accessing the internet in the EU (Your Europe)",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-A/part-8/section-8.1",
+      "title": "47 CFR 8.1 Transparency (broadband consumer labels), eCFR",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-tasks-board.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm.json nav.*; crm-pipelines.json (Deals, pipelines, Type filter); crm-deals.json stageBand (Switch pipeline, Lost reason)",
+    "FE locales/en/crm-settings.json: Deal types / Task types with fields of their own (typeFields.*), Custom fields, fieldForm.showOnCard (Show on card: on each task's card on the board), Lost reasons, Lead sources, customFields.sync (Sync assistant variables)",
+    "FE apps/ai-workspace/src/modules/crm/types.ts CustomFieldType: TEXT, TEXTAREA, NUMBER, DATE, URL, CHECKBOX, SINGLE_SELECT, MULTI_SELECT",
+    "FEAT / CLIN: two-way Google Calendar sync of tasks with a deadline; comments with @mentions",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact by email then phone, values written, follow-up task due in 24 hours",
+    "FE locales/en/agents-variables.json: Session Variables, One of a list",
+    "FE locales/en/workflows-elements.json: On a record changing (Which record, Which field, Only when it becomes left empty), Create task (Type of task, Link to deal, Link to contact, Board, Due), Send WhatsApp template (From, Template, To), On collected info updated, If / else, Create deal; Tests",
+    "API modules/workflow/schema/relative-date.ts: date inputs 'in N days/weeks/months' or N minutes/hours/days/weeks before or after a value the run reads",
+    "API modules/workflow/templates/deal-won.template.ts; stale-deals-weekday-mornings.template.ts",
+    "FE locales/en/crm-dashboard.json kpis (Win rate, Avg. days to win, Open pipeline, Weighted forecast; All pipelines filter); screen crm-dashboard.png (Why deals were lost, New deals by source)",
+    "FE locales/en/voiceqa.json add.form.*; voiceqa-departments.json outcome.*; voiceqa-reports.json Progress",
+    "Stage checked by name (Install booked): a stage move is announced with the stage's stored id (API apps/backoffice-api/src/modules/crm/events/record-changed.ts:36-71) and Only when it becomes compares that stored value (API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:701-722), so the box is left empty and the first step is If / else Deal › Stage › Name is <stage>: API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:680-702 (the run's deal as the CRM holds it now), :135-145 (named records: id and name); API prisma/schema.prisma Deal @wf expose Stage; FE locales/en/workflows-elements.json condition.* (If / else)"
+  ],
+  "updated": "2026-12-10"
+}

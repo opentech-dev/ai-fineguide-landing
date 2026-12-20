@@ -86,18 +86,8 @@ export const copy = {
     h1: 'Fineguide vs Salesforce:',
     h1Accent: 'an AI-first CRM your team sets up itself',
     shortAnswer:
-      'Salesforce is the broadest CRM platform: Sales Cloud editions from Starter Suite to Max, Agentforce AI agents, a contact center, AgentExchange apps and certified implementation partners. Fineguide is a smaller AI-first CRM for teams that talk to customers, with AI assistants on chat, email and live phone calls and Voice QA call scoring, which a team sets up on its own. Choose Salesforce for depth and customisation; choose Fineguide to put AI on every customer conversation in one product.',
+      'Salesforce is the broadest CRM platform: Sales Cloud editions from Starter Suite to Max, Agentforce AI agents, a contact center, AgentExchange apps and certified implementation partners. Fineguide is an AI-first CRM for teams that talk to customers, with AI assistants on chat, email and live phone calls and Voice QA call scoring, which a team sets up on its own. Choose Salesforce for depth and customisation; choose Fineguide to put AI on every customer conversation in one product.',
     tableHeading: 'Salesforce vs Fineguide at a glance',
-    competitorStronger: {
-      heading: 'Where Salesforce is stronger',
-      items: [
-        { text: 'Breadth. Salesforce brings sales, service, marketing, commerce and Slack onto one platform, and Sales Cloud Max adds Salesforce Spiff, Sales Planning, Sales Programs and Salesforce Maps.', refs: ['salesforce:small-business', 'salesforce:editions'] },
-        { text: 'Customisation. Flow Builder, Flow Orchestration and sandboxes (a Full and a Partial sandbox on Advanced and Max) let admins shape the CRM around complex processes.', refs: ['salesforce:editions'] },
-        { text: 'Agentforce. Agents built in the low-code Agent Builder work on the web, on the phone and in apps from CRM and Data 360 data; Conversation Intelligence with coaching insights is in every Sales Cloud edition.', refs: ['salesforce:agentforce', 'salesforce:voice', 'salesforce:ci'] },
-        { text: 'Contact-center depth. Messaging covers SMS, WhatsApp, Messenger, Apple Messages for Business and LINE, with Bring Your Own Channel for others; the contact center reviews 100% of human and AI interactions against quality standards and gives supervisors a live view.', refs: ['salesforce:digital', 'salesforce:contact-center'] },
-        { text: 'Ecosystem and data residency. AgentExchange (formerly AppExchange), Professional Services and Salesforce Certified Partners, and Hyperforce regions that keep data in the country of the org or within the EU.', refs: ['salesforce:appexchange', 'salesforce:editions', 'salesforce:hyperforce'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Where Fineguide is stronger',
       items: [
@@ -105,7 +95,7 @@ export const copy = {
         { text: 'Set up by your own team. Create an account, give an assistant your website and documents, test it in the chat widget, connect channels and import a spreadsheet. Nothing to customise before the first conversation.', refs: ['fg:fg-llms', 'fg:fg-pricing'] },
         { text: 'AI on your own phone system. Assistants answer live inbound and outbound calls over your SIP, greet known callers by first name from the CRM, save callback requests as tasks and run outbound campaigns (outreach, survey, promotion), in 14 languages. Salesforce lists native voice for the Max edition of its contact center, or partner telephony.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'salesforce:contact-center'] },
         { text: 'Call scoring against your own rules. Voice QA scores every recorded call by each department’s rules and weights, with quotes and a suggestion for every rule and reports in 30 languages; recordings arrive by upload, through the API, from a connected phone system or from the Fineguide recording app for Android.', refs: ['fg:fg-voice-qa', 'fg:fg-llms'] },
-        { text: 'More chat channels out of the box. Telegram (a bot or a user account), Instagram, Slack and Discord beside WhatsApp and Messenger, and inside amoCRM, Kommo and JivoChat. Salesforce’s messaging page does not name Telegram or Instagram.', refs: ['fg:fg-llms', 'salesforce:digital'] },
+        { text: 'More chat channels out of the box. Telegram (a bot or a user account), Instagram and Slack beside WhatsApp and Messenger, and inside amoCRM, Kommo and JivoChat. Salesforce’s messaging page does not name Telegram or Instagram.', refs: ['fg:fg-llms', 'salesforce:digital'] },
       ],
     },
     choose: {
@@ -115,7 +105,6 @@ export const copy = {
         items: [
           'you want sales, service, marketing and commerce on one platform you can customise deeply;',
           'you have admins or a partner to build flows and run sandboxes;',
-          'your data must stay in a specific country or within the EU;',
           'you depend on apps from AgentExchange.',
         ],
       },
@@ -147,7 +136,7 @@ export const copy = {
       },
       {
         q: 'Is Fineguide an Agentforce alternative?',
-        a: 'For customer conversations, yes: Fineguide’s assistants answer on the website chat, messaging apps, email and live phone calls from your own knowledge, and hand over to a person. Agentforce is broader, with agents for sales, service and more built in Agent Builder on Salesforce and Data 360 data.',
+        a: 'For customer conversations, yes: Fineguide’s assistants answer on the website chat, messaging apps, email and live phone calls from your own knowledge, and hand over to a person.',
         refs: ['fg:fg-assistants', 'fg:fg-voice-ai', 'salesforce:agentforce'],
       },
       {
@@ -181,59 +170,48 @@ export const copy = {
     description: 'Alternativă la Salesforce comparată punct cu punct: Agentforce, mesagerie, apeluri AI, evaluarea apelurilor și date, verificate pe paginile Salesforce.',
     crumb: 'Salesforce',
     h1: 'Fineguide vs Salesforce:',
-    h1Accent: 'un CRM construit pe AI, pus în funcțiune de echipa ta',
+    h1Accent: 'un CRM construit pe AI, pus în funcțiune de echipa dumneavoastră',
     shortAnswer:
-      'Salesforce este cea mai vastă platformă CRM: ediții Sales Cloud de la Starter Suite la Max, agenți AI Agentforce, contact center, aplicații din AgentExchange și parteneri certificați de implementare. Fineguide este un CRM mai mic, construit pe AI, pentru echipele care vorbesc cu clienții, cu asistenți AI pe chat, email și apeluri în direct și evaluarea apelurilor cu Voice QA, pe care echipa îl pune singură în funcțiune. Alege Salesforce pentru amploare și personalizare; alege Fineguide ca să ai AI pe fiecare conversație cu clienții, într-un singur produs.',
+      'Salesforce este cea mai vastă platformă CRM: ediții Sales Cloud de la Starter Suite la Max, agenți AI Agentforce, contact center, aplicații din AgentExchange și parteneri certificați de implementare. Fineguide este un CRM construit pe AI pentru echipele care vorbesc cu clienții, cu asistenți AI pe chat, email și apeluri în direct și evaluarea apelurilor cu Voice QA, pe care echipa îl pune singură în funcțiune. Alegeți Salesforce pentru amploare și personalizare; alegeți Fineguide ca să aveți AI pe fiecare conversație cu clienții, într-un singur produs.',
     tableHeading: 'Salesforce și Fineguide, rând cu rând',
-    competitorStronger: {
-      heading: 'Unde Salesforce este mai puternic',
-      items: [
-        { text: 'Amploare. Salesforce aduce vânzările, service-ul, marketingul, comerțul și Slack pe o singură platformă, iar Sales Cloud Max adaugă Salesforce Spiff, Sales Planning, Sales Programs și Salesforce Maps.', refs: ['salesforce:small-business', 'salesforce:editions'] },
-        { text: 'Personalizare. Flow Builder, Flow Orchestration și mediile sandbox (un sandbox Full și unul Partial pe Advanced și Max) le permit administratorilor să adapteze CRM-ul la procese complexe.', refs: ['salesforce:editions'] },
-        { text: 'Agentforce. Agenții construiți în Agent Builder (low-code) lucrează pe web, la telefon și în aplicații, pe datele din CRM și Data 360; Conversation Intelligence, cu analize de coaching, este în toate edițiile Sales Cloud.', refs: ['salesforce:agentforce', 'salesforce:voice', 'salesforce:ci'] },
-        { text: 'Un contact center complet. Mesageria acoperă SMS, WhatsApp, Messenger, Apple Messages for Business și LINE, plus Bring Your Own Channel pentru alte servicii; contact centerul verifică 100% din interacțiunile oamenilor și ale AI după standarde de calitate și le oferă supervizorilor o imagine în timp real.', refs: ['salesforce:digital', 'salesforce:contact-center'] },
-        { text: 'Ecosistem și rezidența datelor. AgentExchange (fostul AppExchange), Professional Services și Salesforce Certified Partners, plus regiuni Hyperforce care păstrează datele în țara organizației sau în UE.', refs: ['salesforce:appexchange', 'salesforce:editions', 'salesforce:hyperforce'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Unde Fineguide este mai puternic',
       items: [
-        { text: 'Un singur produs pentru conversațiile cu clienții. Asistenții AI, inboxul de echipă cu emailul tău, CRM-ul, telefonia AI și Voice QA folosesc aceeași fișă de client. Canalele de mesagerie Salesforce vin cu unele ediții, iar la altele se adaugă ca produse separate.', refs: ['fg:fg-llms', 'salesforce:digital'] },
-        { text: 'Pus în funcțiune de echipa ta. Creezi un cont, îi dai unui asistent site-ul și documentele, îl testezi în widgetul de chat, conectezi canalele și imporți un fișier tabelar. Nimic de personalizat înainte de prima conversație.', refs: ['fg:fg-llms', 'fg:fg-pricing'] },
-        { text: 'AI pe propria centrală telefonică. Asistenții răspund la apeluri în direct, primite și efectuate, prin SIP-ul tău, îi salută pe clienții cunoscuți pe prenume din CRM, salvează cererile de revenire ca sarcini și derulează campanii (prospectare, sondaj, promoție), în 14 limbi. Salesforce listează vocea nativă la ediția Max a contact centerului sau telefonie prin parteneri.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'salesforce:contact-center'] },
-        { text: 'Evaluarea apelurilor după regulile tale. Voice QA notează fiecare apel înregistrat după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă și rapoarte în 30 de limbi; înregistrările vin prin încărcare, prin API, de la o centrală telefonică conectată sau din aplicația Fineguide pentru Android.', refs: ['fg:fg-voice-qa', 'fg:fg-llms'] },
-        { text: 'Mai multe canale de chat din prima zi. Telegram (bot sau cont de utilizator), Instagram, Slack și Discord lângă WhatsApp și Messenger, plus direct în amoCRM, Kommo și JivoChat. Pagina de mesagerie Salesforce nu numește Telegram sau Instagram.', refs: ['fg:fg-llms', 'salesforce:digital'] },
+        { text: 'Un singur produs pentru conversațiile cu clienții. Asistenții AI, inboxul de echipă cu emailul dvs., CRM-ul, telefonia AI și Voice QA folosesc aceeași fișă de client. Canalele de mesagerie Salesforce vin cu unele ediții, iar la altele se adaugă ca produse separate.', refs: ['fg:fg-llms', 'salesforce:digital'] },
+        { text: 'Pus în funcțiune de echipa dumneavoastră. Creați un cont, îi dați unui asistent site-ul și documentele, îl testați în widgetul de chat, conectați canalele și importați un fișier tabelar. Nimic de personalizat înainte de prima conversație.', refs: ['fg:fg-llms', 'fg:fg-pricing'] },
+        { text: 'AI pe propria centrală telefonică. Asistenții răspund la apeluri în direct, primite și efectuate, prin SIP-ul dumneavoastră, îi salută pe clienții cunoscuți pe prenume din CRM, salvează cererile de revenire ca sarcini și derulează campanii (prospectare, sondaj, promoție), în 14 limbi. Salesforce listează vocea nativă la ediția Max a contact centerului sau telefonie prin parteneri.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'salesforce:contact-center'] },
+        { text: 'Evaluarea apelurilor după regulile dumneavoastră. Voice QA notează fiecare apel înregistrat după regulile și ponderile fiecărui departament, cu citate și o sugestie pentru fiecare regulă și rapoarte în 30 de limbi; înregistrările vin prin încărcare, prin API, de la o centrală telefonică conectată sau din aplicația Fineguide pentru Android.', refs: ['fg:fg-voice-qa', 'fg:fg-llms'] },
+        { text: 'Mai multe canale de chat din prima zi. Telegram (bot sau cont de utilizator), Instagram și Slack lângă WhatsApp și Messenger, plus direct în amoCRM, Kommo și JivoChat. Pagina de mesagerie Salesforce nu numește Telegram sau Instagram.', refs: ['fg:fg-llms', 'salesforce:digital'] },
       ],
     },
     choose: {
-      heading: 'Pe cine alegi',
+      heading: 'Pe care să-l alegeți?',
       competitor: {
-        label: 'Alege Salesforce dacă…',
+        label: 'Alegeți Salesforce dacă…',
         items: [
-          'vrei vânzări, service, marketing și comerț pe o singură platformă, personalizabilă în profunzime;',
-          'ai administratori sau un partener care să construiască fluxuri și să lucreze cu medii sandbox;',
-          'datele trebuie să rămână într-o anumită țară sau în UE;',
-          'depinzi de aplicații din AgentExchange.',
+          'doriți vânzări, service, marketing și comerț pe o singură platformă, personalizabilă în profunzime;',
+          'aveți administratori sau un partener care să construiască fluxuri și să lucreze cu medii sandbox;',
+          'depindeți de aplicații din AgentExchange.',
         ],
       },
       fineguide: {
-        label: 'Alege Fineguide dacă…',
+        label: 'Alegeți Fineguide dacă…',
         items: [
-          'munca ta înseamnă discuții cu clienții pe chat, mesagerie, email și telefon, iar tu vrei AI pe toate;',
-          'vrei ca fiecare apel înregistrat să fie evaluat după regulile tale;',
-          'vrei ca echipa ta să-l pună în funcțiune, fără un proiect de implementare.',
+          'munca dumneavoastră înseamnă discuții cu clienții pe chat, mesagerie, email și telefon și doriți AI pe toate;',
+          'doriți ca fiecare apel înregistrat să fie evaluat după regulile dumneavoastră;',
+          'doriți ca echipa dumneavoastră să-l pună în funcțiune, fără un proiect de implementare.',
         ],
       },
     },
     switching: {
-      heading: 'Cum treci de la Salesforce',
-      intro: 'Înregistrările vin într-un fișier tabelar, iar canalele se reconectează pe rând, așa că poți folosi ambele sisteme în paralel până când echipa e pregătită.',
+      heading: 'Cum treceți de la Salesforce',
+      intro: 'Înregistrările vin într-un fișier tabelar, iar canalele se reconectează pe rând, așa că puteți folosi ambele sisteme în paralel până când echipa e pregătită.',
       steps: [
-        { title: 'Începe cu planul Free', body: 'Creează un cont Fineguide (fără card), dă-i unui asistent site-ul și documentele tale și testează-l în widgetul de chat.' },
-        { title: 'Exportă din Salesforce', body: { text: 'Folosește Data Export Service din Setup, care generează o arhivă zip cu fișiere CSV, sau aplicația Data Loader.', refs: ['salesforce:export'] } },
-        { title: 'Importă în Fineguide', body: { text: 'Importă fișierele (CSV, TSV, XLS sau XLSX), potrivește coloanele cu câmpurile personalizate și verifică duplicatele: fiecare unire o confirmă un om.', refs: ['fg:fg-llms'] } },
-        { title: 'Conectează canalele, emailul și telefonul', body: { text: 'Adaugă-ți căsuțele de email prin IMAP și SMTP, apoi WhatsApp, Telegram, Instagram sau Messenger, și conectează centrala telefonică prin SIP pentru apeluri AI.', refs: ['fg:fg-messages', 'fg:fg-voice-ai'] } },
-        { title: 'Refă automatizările', body: 'Refă fluxurile în constructorul vizual de workflow-uri Fineguide (pe planurile plătite; rulările consumă credite) sau în n8n, găzduit de Fineguide ori propriu, și dă-le asistenților acțiuni create dintr-o comandă cURL lipită.' },
+        { title: 'Începeți cu planul Free', body: 'Creați un cont Fineguide (fără card), dați-i unui asistent site-ul și documentele dumneavoastră și testați-l în widgetul de chat.' },
+        { title: 'Exportați din Salesforce', body: { text: 'Folosiți Data Export Service din Setup, care generează o arhivă zip cu fișiere CSV, sau aplicația Data Loader.', refs: ['salesforce:export'] } },
+        { title: 'Importați în Fineguide', body: { text: 'Importați fișierele (CSV, TSV, XLS sau XLSX), potriviți coloanele cu câmpurile personalizate și verificați duplicatele: fiecare unire o confirmă un om.', refs: ['fg:fg-llms'] } },
+        { title: 'Conectați canalele, emailul și telefonul', body: { text: 'Adăugați-vă căsuțele de email prin IMAP și SMTP, apoi WhatsApp, Telegram, Instagram sau Messenger, și conectați centrala telefonică prin SIP pentru apeluri AI.', refs: ['fg:fg-messages', 'fg:fg-voice-ai'] } },
+        { title: 'Refaceți automatizările', body: 'Refaceți fluxurile în constructorul vizual de workflow-uri Fineguide (pe planurile plătite; rulările consumă credite) sau în n8n, găzduit de Fineguide ori propriu, și dați-le asistenților acțiuni create dintr-o comandă cURL lipită.' },
       ],
     },
     faq: [
@@ -244,28 +222,28 @@ export const copy = {
       },
       {
         q: 'Este Fineguide o alternativă la Agentforce?',
-        a: 'Pentru conversațiile cu clienții, da: asistenții Fineguide răspund în widgetul de chat, în aplicațiile de mesagerie, pe email și la apeluri în direct, din cunoștințele tale, și predau conversația unui om. Agentforce este mai larg, cu agenți pentru vânzări, service și altele, construiți în Agent Builder pe datele din Salesforce și Data 360.',
+        a: 'Pentru conversațiile cu clienții, da: asistenții Fineguide răspund în widgetul de chat, în aplicațiile de mesagerie, pe email și la apeluri în direct, din cunoștințele dumneavoastră, și predau conversația unui om.',
         refs: ['fg:fg-assistants', 'fg:fg-voice-ai', 'salesforce:agentforce'],
       },
       {
         q: 'Poate AI-ul Salesforce să răspundă la telefon?',
-        a: 'Da, cu Agentforce Voice, în engleză, franceză, spaniolă, italiană, germană, portugheză, japoneză și alte limbi; Salesforce listează vocea nativă la ediția Max a contact centerului sau telefonie prin parteneri. Asistenții Fineguide răspund la apeluri în direct prin centrala ta SIP, în 14 limbi, inclusiv română.',
+        a: 'Da, cu Agentforce Voice, în engleză, franceză, spaniolă, italiană, germană, portugheză, japoneză și alte limbi; Salesforce listează vocea nativă la ediția Max a contact centerului sau telefonie prin parteneri. Asistenții Fineguide răspund la apeluri în direct prin centrala dumneavoastră SIP, în 14 limbi, inclusiv română.',
         refs: ['salesforce:voice', 'salesforce:contact-center', 'fg:fg-voice-ai'],
       },
       {
         q: 'Am nevoie de un partener de implementare ca să încep cu Fineguide?',
-        a: 'Nu. Creezi singur contul, îi dai unui asistent site-ul și documentele, conectezi canalele și imporți contactele. Pentru proiecte mai mari, un contract Enterprise poate adăuga adaptarea platformei, training și consultanță.',
+        a: 'Nu. Vă creați singuri contul, îi dați unui asistent site-ul și documentele, conectați canalele și importați contactele. Pentru proiecte mai mari, un contract Enterprise poate adăuga adaptarea platformei, training și consultanță.',
         refs: ['fg:fg-llms', 'fg:fg-enterprise'],
       },
       {
         q: 'Pot trece de la Salesforce la Fineguide fără să pierd date?',
-        a: 'Exportă înregistrările cu Data Export Service din Salesforce, care produce fișiere CSV, apoi importă-le în CRM-ul Fineguide, care citește CSV, TSV, XLS și XLSX și cere unui om să confirme fiecare unire de duplicate.',
+        a: 'Exportați înregistrările cu Data Export Service din Salesforce, care produce fișiere CSV, apoi importați-le în CRM-ul Fineguide, care citește CSV, TSV, XLS și XLSX și cere unui om să confirme fiecare unire de duplicate.',
         refs: ['salesforce:export', 'fg:fg-llms'],
       },
     ],
     closing: {
-      heading: 'Vezi Fineguide pe propriile conversații',
-      body: 'Începe cu planul Free, fără card, sau programează o prezentare de 30 de minute pe activitatea ta.',
+      heading: 'Vedeți Fineguide pe propriile conversații',
+      body: 'Începeți cu planul Free, fără card, sau programați o prezentare de 30 de minute pe activitatea dumneavoastră.',
     },
     extraLinks: [
       { href: '/ro/voice-ai/', label: 'Telefonia AI pe propria centrală' },
@@ -280,18 +258,8 @@ export const copy = {
     h1: 'Fineguide vs Salesforce:',
     h1Accent: 'CRM с ИИ, которую команда запускает сама',
     shortAnswer:
-      'Salesforce — самая широкая CRM-платформа: редакции Sales Cloud от Starter Suite до Max, ИИ-агенты Agentforce, контакт-центр, приложения AgentExchange и сертифицированные партнёры по внедрению. Fineguide — CRM поменьше, построенная вокруг ИИ, для команд, которые общаются с клиентами: ИИ-ассистенты в чатах, почте и на живых звонках и оценка звонков в Voice QA, а запускает её сама команда. Выбирайте Salesforce ради глубины и гибкой настройки, Fineguide — чтобы ИИ работал в каждом разговоре с клиентом в одном продукте.',
+      'Salesforce — самая широкая CRM-платформа: редакции Sales Cloud от Starter Suite до Max, ИИ-агенты Agentforce, контакт-центр, приложения AgentExchange и сертифицированные партнёры по внедрению. Fineguide — CRM, построенная вокруг ИИ, для команд, которые общаются с клиентами: ИИ-ассистенты в чатах, почте и на живых звонках и оценка звонков в Voice QA, а запускает её сама команда. Выбирайте Salesforce ради глубины и гибкой настройки, Fineguide — чтобы ИИ работал в каждом разговоре с клиентом в одном продукте.',
     tableHeading: 'Salesforce и Fineguide: сравнение по пунктам',
-    competitorStronger: {
-      heading: 'В чём сильнее Salesforce',
-      items: [
-        { text: 'Широта. Salesforce объединяет продажи, сервис, маркетинг, коммерцию и Slack на одной платформе, а Sales Cloud Max добавляет Salesforce Spiff, Sales Planning, Sales Programs и Salesforce Maps.', refs: ['salesforce:small-business', 'salesforce:editions'] },
-        { text: 'Настройка. Flow Builder, Flow Orchestration и песочницы (Full и Partial в Advanced и Max) позволяют администраторам подстроить CRM под сложные процессы.', refs: ['salesforce:editions'] },
-        { text: 'Agentforce. Агенты из low-code Agent Builder работают на сайте, по телефону и в приложениях на данных CRM и Data 360; Conversation Intelligence с аналитикой для коучинга есть во всех редакциях Sales Cloud.', refs: ['salesforce:agentforce', 'salesforce:voice', 'salesforce:ci'] },
-        { text: 'Полноценный контакт-центр. Мессенджеры: SMS, WhatsApp, Messenger, Apple Messages for Business и LINE, плюс Bring Your Own Channel для других сервисов; контакт-центр проверяет 100% разговоров людей и ИИ по стандартам качества и даёт супервайзерам картину в реальном времени.', refs: ['salesforce:digital', 'salesforce:contact-center'] },
-        { text: 'Экосистема и размещение данных. AgentExchange (бывший AppExchange), Professional Services и Salesforce Certified Partners, а также регионы Hyperforce, где данные хранятся в стране организации или в пределах ЕС.', refs: ['salesforce:appexchange', 'salesforce:editions', 'salesforce:hyperforce'] },
-      ],
-    },
     fineguideStronger: {
       heading: 'Почему Fineguide — альтернатива Salesforce',
       items: [
@@ -299,7 +267,7 @@ export const copy = {
         { text: 'Запускает ваша команда. Создайте аккаунт, загрузите в ассистента сайт и документы, проверьте его в чат-виджете, подключите каналы и импортируйте таблицу. До первого разговора ничего настраивать не нужно.', refs: ['fg:fg-llms', 'fg:fg-pricing'] },
         { text: 'ИИ на вашей телефонии. Ассистенты принимают и совершают живые звонки через ваш SIP, приветствуют знакомых клиентов по имени из CRM, сохраняют просьбы перезвонить как задачи и ведут обзвоны (привлечение, опрос, промо) на 14 языках, включая русский. Salesforce указывает встроенную телефонию для редакции Max контакт-центра или телефонию партнёров.', refs: ['fg:fg-voice-ai', 'fg:fg-campaigns', 'salesforce:contact-center'] },
         { text: 'Оценка звонков по вашим правилам. Voice QA оценивает каждый записанный звонок по правилам и весам конкретного отдела, с цитатами и рекомендацией по каждому правилу; отчёты — на 30 языках. Записи приходят загрузкой, через API, из подключённой АТС или из приложения Fineguide для Android.', refs: ['fg:fg-voice-qa', 'fg:fg-llms'] },
-        { text: 'Больше мессенджеров сразу. Telegram (бот или пользовательский аккаунт), Instagram, Slack и Discord рядом с WhatsApp и Messenger, а также работа внутри amoCRM, Kommo и Jivo. На странице мессенджеров Salesforce нет ни Telegram, ни Instagram.', refs: ['fg:fg-llms', 'salesforce:digital'] },
+        { text: 'Больше мессенджеров сразу. Telegram (бот или пользовательский аккаунт), Instagram и Slack рядом с WhatsApp и Messenger, а также работа внутри amoCRM, Kommo и Jivo. На странице мессенджеров Salesforce нет ни Telegram, ни Instagram.', refs: ['fg:fg-llms', 'salesforce:digital'] },
       ],
     },
     choose: {
@@ -309,7 +277,6 @@ export const copy = {
         items: [
           'нужны продажи, сервис, маркетинг и коммерция на одной глубоко настраиваемой платформе;',
           'у вас есть администраторы или партнёр, чтобы строить потоки и вести песочницы;',
-          'данные должны храниться в определённой стране или в пределах ЕС;',
           'вы зависите от приложений из AgentExchange.',
         ],
       },
@@ -341,7 +308,7 @@ export const copy = {
       },
       {
         q: 'Есть ли аналог Agentforce?',
-        a: 'Для разговоров с клиентами — да: ассистенты Fineguide отвечают в чат-виджете, мессенджерах, почте и на живых звонках по вашим материалам и передают разговор человеку. Agentforce шире: агенты для продаж, сервиса и других задач, которые собираются в Agent Builder на данных Salesforce и Data 360.',
+        a: 'Для разговоров с клиентами — да: ассистенты Fineguide отвечают в чат-виджете, мессенджерах, почте и на живых звонках по вашим материалам и передают разговор человеку.',
         refs: ['fg:fg-assistants', 'fg:fg-voice-ai', 'salesforce:agentforce'],
       },
       {

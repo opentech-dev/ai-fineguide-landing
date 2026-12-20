@@ -1,0 +1,84 @@
+{
+ "set": "mcp-tools",
+ "slug": "tags/crm-tag-contacts",
+ "action": "crm_tag_contacts",
+ "lang": "en",
+ "category": "CRM",
+ "title": "crm_tag_contacts: tag many CRM contacts at once via MCP",
+ "description": "crm_tag_contacts adds and removes Fineguide CRM tags on many contacts in one call, so an AI app can label a whole list, such as event attendees.",
+ "h1": "crm_tag_contacts: labelling a whole list of contacts in one call",
+ "target_phrase": "bulk tag contacts api",
+ "answer": "crm_tag_contacts adds and removes tags on several contacts at once: a list of contact ids, the tags to add and the tags to take off. It is the action behind \"tag everyone who came to the webinar\", and the tags must exist first. It needs write permission in the CRM module; for one contact, crm_tag_contact and crm_untag_contact do the same.",
+ "takeaways": [
+  "One call for many contacts: add some tags, remove others.",
+  "Tags must exist; crm_create_tag makes a new one.",
+  "The contact ids come from a search, a list or an import.",
+  "Tagged contacts can then be picked by tag for campaigns and lists."
+ ],
+ "examples": [
+  {
+   "ask": "Tag everyone in this attendee list as webinar-march",
+   "does": "The app creates the tag if it is new, finds each attendee by email, and tags all the found contacts in one call, listing anyone it could not find."
+  },
+  {
+   "ask": "Swap the trial tag for customer on these six accounts' contacts",
+   "does": "One call removes trial and adds customer on all of them."
+  },
+  {
+   "ask": "Untag everyone tagged newsletter-old",
+   "does": "It lists the contacts with that tag and removes it from them in one call."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Why a bulk action matters",
+   "md": "Tagging one contact at a time is fine for a note after a call. Lists are different: two hundred event attendees, the forty customers on an old plan, everyone who asked about a product. Calling a single-contact action two hundred times is slow and uses up the connection's 120 calls a minute. crm_tag_contacts does the whole list in one call, with any mix of tags added and removed."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`contactIds` is the list of contacts, by id. `addTagIds` lists the tags to put on, and `removeTagIds` the tags to take off, both by tag id from crm_list_tags. A tag must exist before it can be added; if the request names a new tag, the app creates it first with crm_create_tag, and a name the organization already has is refused there, which points it back to the existing tag."
+  },
+  {
+   "h2": "Building the list of contacts",
+   "md": "The hard part is usually finding the contacts, not tagging them. The contact list searches by exact email or phone, by words, by tags already on them (any of several, or none of several), by company, by created dates and by custom fields. From a pasted list, an app looks up each email; anyone not found is reported back, and you decide whether to create them. Only then does it tag the found contacts together."
+  },
+  {
+   "h2": "What tags then do",
+   "md": "Tags make a group findable everywhere: contact lists filter by them, and a call campaign can add the contacts that carry a tag, showing how many each tag would add before anyone is added. A clear naming habit (event-month, plan-name) keeps that useful months later, when nobody remembers what \"list2\" was."
+  },
+  {
+   "h2": "Removing tags safely",
+   "md": "Removing a tag from contacts never deletes the tag itself. To retire a tag everywhere, crm_delete_tag deletes it and takes it off every record, which is a larger change and worth a separate confirmation."
+  }
+ ],
+ "faq": [
+  {
+   "q": "How many contacts can it tag at once?",
+   "a": "It takes a list of contact ids in one call; the app finds the contacts first."
+  },
+  {
+   "q": "Can it add and remove tags in the same call?",
+   "a": "Yes: addTagIds and removeTagIds together."
+  },
+  {
+   "q": "What if the tag does not exist yet?",
+   "a": "The app creates it with crm_create_tag first."
+  },
+  {
+   "q": "Does removing a tag delete it?",
+   "a": "No. Only crm_delete_tag deletes a tag."
+  }
+ ],
+ "related": [
+  "/mcp/tools/tags/",
+  "/mcp/tools/contacts/",
+  "/mcp/tools/segments/",
+  "/mcp/tools/campaigns/",
+  "/crm/",
+  "/integrations/claude/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_tag_contacts, crm_tag_contact, crm_untag_contact, crm_create_tag, crm_list_contacts (tagIds, excludeTagIds)"
+ ],
+ "updated": "2026-12-10"
+}

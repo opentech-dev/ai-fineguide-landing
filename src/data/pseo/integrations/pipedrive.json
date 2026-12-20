@@ -1,0 +1,120 @@
+{
+  "set": "integrations",
+  "slug": "pipedrive",
+  "lang": "en",
+  "title": "Pipedrive import: move deals and contacts to FineGuide",
+  "description": "Import a Pipedrive export into FineGuide CRM: companies, people and deals with stages, owners and won/lost dates, previewed before anything is written.",
+  "h1": "Move from Pipedrive: import your export into FineGuide CRM",
+  "target_phrase": "pipedrive import",
+  "answer": "Export organizations, people and deals from Pipedrive as Excel or CSV, then drop each file into FineGuide CRM: Companies → Import, Contacts → Import / Export, and Deals → Import. FineGuide recognises a Pipedrive export as it is, matches its columns, shows what each row will do before writing, and keeps Pipedrive's ids so a newer export later updates records instead of duplicating them.",
+  "takeaways": [
+    "A Pipedrive export is read as it is: Deal - Title, Organization - Name and Person - Email style columns are matched automatically.",
+    "Pipedrive ids are kept, so importing a newer export updates the same deals and companies instead of adding them twice.",
+    "A preview shows new, updated, already the same and not imported rows, with the reason for each refusal, before anything is written.",
+    "Deals keep their pipeline stage, owner, value, currency, expected close date, and won or lost date and reason.",
+    "Imports run in the background, send no notifications and start no workflows."
+  ],
+  "sections": [
+    {
+      "h2": "Who is the Pipedrive import for?",
+      "md": "Teams leaving Pipedrive for a CRM that has AI assistants, a shared inbox and call scoring built in usually have years of deals they cannot afford to retype. FineGuide's CRM import was written with Pipedrive exports in mind: the file you download from Pipedrive goes in as it is, without renaming columns in a spreadsheet first.\n\nIt also works for a softer move. Some teams keep Pipedrive running for a few weeks while the assistants start filling FineGuide with new leads. Because the import remembers Pipedrive's ids, you can import a fresh export at the end of each week and only the changes are written: deals that moved stage, values that changed, deals that were won or lost."
+    },
+    {
+      "h2": "How do I export my data from Pipedrive?",
+      "md": "Pipedrive's help centre describes the export under the account menu: *Tools and apps → Export data*. Choose the data type, choose **Excel** or **CSV**, press *Export*, and download the file from *Generated exports*. Pipedrive notes that exporting by data type needs global admin permissions, and that a deals export includes the deal fields plus the linked organizations and contact people.\n\nExport three files: **Organizations**, **People** and **Deals**. FineGuide reads Excel (.xlsx, .xls), CSV and TSV."
+    },
+    {
+      "h2": "In what order should I import the files?",
+      "md": "Import in the order records depend on each other:\n\n1. **Companies first** (your Organizations file) in **CRM → Companies → Import**. Companies are matched by Pipedrive id, then by email, then by exact name, so a second run never makes a second *Acme Ltd*.\n2. **Contacts next** (your People file) in **CRM → Contacts → Import / Export**. Map each column to a contact field (First name, Last name, Full name, Email, Phones, Description, Notes) or press *+ Create custom field…* to keep an extra Pipedrive field. Each contact needs an email or a phone.\n3. **Deals last** in **CRM → Deals → Import** (*Import deals from a file*). A deal is linked to the contact whose email or phone appears in its person columns, and to the company named in its organization column. Importing contacts and companies first is what makes those links appear."
+    },
+    {
+      "h2": "What does FineGuide do with a Pipedrive deals file?",
+      "md": "When you drop the file, the import says *Read as a Pipedrive export.* and suggests a field for every column. Pipedrive's prefixed headers such as *Deal - Title* are read by their last part, so *Title* becomes the deal's name. If the file has an ID column, the note reads *Its IDs are kept, so importing a newer export later updates these deals instead of adding them twice.*; otherwise it asks you to choose the ID column. Your own columns can also fill FineGuide custom fields whose name matches.\n\nThe import understands Pipedrive's habits:\n\n- **Several emails or phones in one cell**, with labels such as *(Work)*, are split into separate values.\n- **Owners** are matched to your FineGuide team by email, or by a full name exactly one team member has, because Pipedrive exports the owner's name.\n- **Won time and Lost time** are two columns in Pipedrive; only the one that matches how the deal ended is read, and a won or lost deal is closed on that date, never on the day of the import.\n- **Lost reasons** are matched by name to the lost reasons you set up in FineGuide's CRM settings, so your loss reports keep working.\n- **Pipeline and stage** are matched by name; rows with an empty pipeline go to your default pipeline. Times are read in your time zone.\n\nA deal that was deleted to the trash in FineGuide and appears in the file again is restored from the trash instead of being created a second time."
+    },
+    {
+      "h2": "Can I see what the import will change before it runs?",
+      "md": "Yes, and nothing is written until you press **Import**. The **What the import will do** panel counts *new*, *updated*, *already the same* and *not imported* rows. Rows that will be refused are listed with a sentence you can act on, for example that a stage does not exist in the pipeline or a lost deal has no reason, and **Download rows not imported** gives you just those rows to fix and import again. Updated deals show each field that will change, from what to what; an update only writes the columns the file has a value for and never clears one.\n\nThe footnote says it plainly: *Importing sends no notifications and starts no workflows.* Your team is not flooded with assignment emails and your automations do not fire for a thousand historic deals."
+    },
+    {
+      "h2": "What happens while a large import runs?",
+      "md": "Imports run in the background. The page shows the progress (*240 of 1,200 rows*) and you can leave it: *You can leave this page: the import carries on.* **Stop** finishes the rows being written at that moment, then writes no more; importing the same file again picks up where it stopped, because the rows already written come out as *already the same*. **Recent imports** keeps the result of each run, who started it and when, with the counts of new, updated, unchanged and refused rows."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Export from Pipedrive",
+      "text": "In Pipedrive open the account menu → Tools and apps → Export data and export Organizations, People and Deals as Excel or CSV."
+    },
+    {
+      "name": "Import companies",
+      "text": "In FineGuide open CRM → Companies → Import and drop the organizations file. Check the suggested columns and the preview, then press Import.",
+      "screen": "media/screens/crm-companies-list.png"
+    },
+    {
+      "name": "Import contacts",
+      "text": "Open CRM → Contacts → Import / Export, drop the people file, map each column to a contact field (Email or Phones at least), and press Start Import.",
+      "screen": "media/screens/crm-contacts-list.png"
+    },
+    {
+      "name": "Import deals",
+      "text": "Open CRM → Deals → Import, drop the deals file, confirm the note Read as a Pipedrive export, fix any refused rows from the download, and press Import.",
+      "screen": "media/screens/crm-deal-board.png"
+    },
+    {
+      "name": "Re-import later if needed",
+      "text": "If Pipedrive stays in use for a while, import a newer deals export later: rows with the same Pipedrive id are updated, not duplicated."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I have to rename the columns of my Pipedrive export?",
+      "a": "No. The deals and companies import reads a Pipedrive export as it is and suggests a field for each column, including prefixed headers like Deal - Title and Organization - Name."
+    },
+    {
+      "q": "Will importing twice create duplicate deals?",
+      "a": "No. Pipedrive's ids are kept, so a second import finds the same deals and updates them. A deal without an id is matched by its name together with its company or contact."
+    },
+    {
+      "q": "Are won and lost deals kept with the right dates?",
+      "a": "Yes. A won or lost deal is closed on the won or lost time from the file, and a lost one gets the matching lost reason from your CRM settings."
+    },
+    {
+      "q": "What if the deal owner from Pipedrive is not in my FineGuide team?",
+      "a": "That row is listed under Will not be imported with the reason. Invite the person to your organization, or name the owner by email, and import the corrected rows."
+    },
+    {
+      "q": "Will my team get hundreds of notifications during the import?",
+      "a": "No. Importing sends no notifications and starts no workflows."
+    }
+  ],
+  "related": [
+    "/compare/pipedrive/",
+    "/crm/",
+    "/best/ai-crm/",
+    "/blog/what-is-an-ai-crm/",
+    "/blog/fineguide-crm-with-built-in-ai-assistants-for-automated-lead-capture/",
+    "/automations/"
+  ],
+  "sources": [
+    {
+      "url": "https://support.pipedrive.com/en/article/exporting-data-from-pipedrive",
+      "title": "Pipedrive Knowledge Base: Exporting data from Pipedrive",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-companies-list.png",
+    "media/screens/crm-contacts-list.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend apps/ai-workspace/src/locales/en/crm.json:334-500 (Import deals/companies, A Pipedrive export reads as it is, ID in Pipedrive, Read as a Pipedrive export, IDs kept, preview tiles, Download rows not imported, footnote no notifications/workflows, Stop, Recent imports)",
+    "ai-backoffice-frontend apps/ai-workspace/src/locales/en/crm-pipelines.json:6-7,37-38 (Import deals from a file; a Pipedrive export)",
+    "ai-backoffice-frontend apps/ai-workspace/src/locales/en/crm-contacts.json:197-280 (contacts Import / Export, mapping targets, + Create custom field, Email or Phones required, Start Import)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/crm/import/crm-import.service.ts:735-739 (Pipedrive export detected by Deal/Organization/Person headers; ids namespaced pipedrive)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/crm/import/import-mapping.ts:68-128 (synonyms incl. pipedrive id, prefixed headers read by last part, custom field match)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/crm/import/import-values.ts:159-185 (several emails/phones in one cell)",
+    "ai-backoffice-api apps/backoffice-api/src/modules/crm/import/import-plan.ts:1-10 (preview decides create/update/unchanged/refuse), :38-54 (owner by email or unique full name), :151-160 (companies by id, email, name; updates never clear), :410-416 (deals by id, else name with company/contact; won/lost on the file's date), :535-570 (won/lost date and lost reason), :711-745 (contact by email/phone, company by email/name), :346 (trashed deal restored)"
+  ],
+  "updated": "2026-12-10"
+}

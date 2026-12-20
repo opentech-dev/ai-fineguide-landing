@@ -9,9 +9,9 @@ const guide: BestGuide = {
     {
       id: 'fineguide',
       bestFor: {
-        en: 'Small and mid-size teams that want the CRM and the AI in one place: assistants that answer on chat, messaging apps, email and live calls and write the fields you define into CRM leads.',
-        ro: 'Echipele mici și mijlocii care vor CRM-ul și AI-ul în același loc: asistenți care răspund pe chat, mesagerie, email și apeluri în direct și scriu câmpurile alese de tine în lead-urile din CRM.',
-        ru: 'Небольшим и средним командам, которым нужны CRM и ИИ в одном месте: ассистенты отвечают в чатах, мессенджерах, почте и на живых звонках и записывают нужные поля в лиды CRM.',
+        en: 'Small and mid-size teams that want the CRM and the AI in one place: assistants that answer on chat, messaging apps and live calls and write the fields you define into CRM leads.',
+        ro: 'Echipele mici și mijlocii care vor CRM-ul și AI-ul în același loc: asistenți care răspund pe chat, mesagerie și apeluri în direct și scriu câmpurile alese de dumneavoastră în lead-urile din CRM.',
+        ru: 'Небольшим и средним командам, которым нужны CRM и ИИ в одном месте: ассистенты отвечают в чатах, мессенджерах и на живых звонках и записывают нужные поля в лиды CRM.',
       },
     },
     {
@@ -77,11 +77,15 @@ const guide: BestGuide = {
       },
     },
   ],
+  fineguidePage: '/crm',
   related: [
     { path: '/crm', label: { en: 'Fineguide CRM', ro: 'CRM-ul Fineguide', ru: 'CRM Fineguide' } },
+    { path: '/chatbot-crm', label: { en: 'Chatbot CRM: a CRM with a built-in AI chatbot', ro: 'CRM cu chatbot AI inclus', ru: 'CRM со встроенным ИИ-чат-ботом' } },
+    { path: '/crm-for-sales-reps', label: { en: 'CRM for sales reps', ro: 'CRM pentru agenți de vânzări', ru: 'CRM для менеджеров по продажам' } },
     { path: '/ai-assistants', label: { en: 'AI Assistants that write into the CRM', ro: 'Asistenți AI care scriu în CRM', ru: 'ИИ-ассистенты, которые пишут в CRM' } },
     { path: '/voice-ai', label: { en: 'AI phone calls on your own lines', ro: 'Apeluri AI pe propriile linii', ru: 'ИИ-звонки на ваших линиях' } },
     { path: '/automations', label: { en: 'Workflow automation', ro: 'Automatizarea fluxurilor', ru: 'Автоматизация процессов' } },
+    { path: '/best/ai-chatbots-for-websites', label: { en: 'Best AI chatbots for websites', ro: 'Cele mai bune chatboturi AI pentru site', ru: 'Лучшие ИИ чат-боты для сайта' } },
   ],
   summary: {
     en: 'Fineguide, Bitrix24, HubSpot, Kommo, Odoo, Pipedrive, Salesforce and Zoho CRM: what the AI does in each, which messaging channels it covers and how it handles calls.',
@@ -98,7 +102,7 @@ const guide: BestGuide = {
       h1: 'The best AI CRM software',
       h1Accent: ' in 2026',
       shortAnswer:
-        'The AI CRMs most teams compare are Fineguide, Bitrix24, HubSpot, Kommo, Odoo, Pipedrive, Salesforce and Zoho CRM. Salesforce and HubSpot suit larger companies that want a big ecosystem; Pipedrive suits pipeline-focused sales teams; Kommo suits selling in messengers; Bitrix24 and Odoo bundle the CRM with a wider suite. Fineguide is the AI-first one, where assistants answer on chat, messaging apps, email and live phone calls and write what they learn into the CRM.',
+        'The AI CRMs most teams compare are Fineguide, Bitrix24, HubSpot, Kommo, Odoo, Pipedrive, Salesforce and Zoho CRM. Salesforce and HubSpot suit larger companies that want a big ecosystem; Pipedrive suits pipeline-focused sales teams; Kommo suits selling in messengers; Bitrix24 and Odoo bundle the CRM with a wider suite. Fineguide is the AI-first one, where assistants answer on chat, messaging apps and live phone calls and write what they learn into the CRM.',
       definition: {
         heading: 'What is an AI CRM?',
         body:
@@ -119,7 +123,7 @@ const guide: BestGuide = {
         { q: 'What is the best AI CRM for a small business?', a: 'One where the AI does real work without extra tools. Pipedrive suits a pipeline-focused sales team, Kommo suits selling in messengers, and Fineguide suits a small team that wants AI assistants answering customers on chat, WhatsApp, email and phone and writing leads into the same CRM.' },
         { q: 'What is the best AI-powered CRM in 2026?', a: 'For large organisations, Salesforce (Agentforce) and HubSpot (AI agents across chat, email and calling) lead on ecosystem size; for an AI-first CRM where the assistants and the customer record are one system, Fineguide.' },
         { q: 'What is the best CRM with WhatsApp integration?', a: 'Fineguide, Kommo, Bitrix24 and Zoho CRM list WhatsApp as built in. HubSpot needs Marketing Hub or Service Hub Professional or Enterprise to connect WhatsApp to the inbox, Pipedrive’s WhatsApp integration is in beta, and Odoo’s WhatsApp app is in Odoo Enterprise.' },
-        { q: 'What is the best CRM with a built-in AI chatbot?', a: 'Fineguide’s AI assistants answer on the website, WhatsApp, Telegram, Instagram, Messenger, Slack and Discord from the knowledge you give them. Odoo has a Livechat AI agent, Kommo has AI agents for incoming messages, and HubSpot’s Customer Agent answers across chat, email and forms.' },
+        { q: 'What is the best CRM with a built-in AI chatbot?', a: 'Fineguide’s AI assistants answer on the website, WhatsApp, Telegram, Instagram, Messenger and Slack from the knowledge you give them. Odoo has a Livechat AI agent, Kommo has AI agents for incoming messages, and HubSpot’s Customer Agent answers across chat, email and forms.' },
         { q: 'Which CRM has built-in telephony and AI call analysis?', a: 'Bitrix24 has built-in telephony and CoPilot scores call recordings against a script; HubSpot has calling and conversation intelligence on Professional and Enterprise; Fineguide puts AI assistants on live calls over your own phone system and scores recorded calls with Voice QA.' },
         { q: 'What are good HubSpot and Salesforce alternatives for a small team?', a: 'Pipedrive and Zoho CRM for a classic sales CRM, Kommo for messenger sales, and Fineguide for a CRM where AI assistants on chat, email and calls feed the record directly.' },
       ],
@@ -134,7 +138,7 @@ const guide: BestGuide = {
       h1: 'Cele mai bune CRM-uri cu AI',
       h1Accent: ' în 2026',
       shortAnswer:
-        'CRM-urile cu AI pe care le compară cele mai multe echipe sunt Fineguide, Bitrix24, HubSpot, Kommo, Odoo, Pipedrive, Salesforce și Zoho CRM. Salesforce și HubSpot se potrivesc companiilor mai mari care vor un ecosistem mare; Pipedrive, echipelor de vânzări axate pe pipeline; Kommo, vânzărilor prin mesagerie; Bitrix24 și Odoo pun CRM-ul într-o suită mai largă. Fineguide este cel construit pe AI, în care asistenții răspund pe chat, mesagerie, email și apeluri în direct și scriu ce află în CRM.',
+        'CRM-urile cu AI pe care le compară cele mai multe echipe sunt Fineguide, Bitrix24, HubSpot, Kommo, Odoo, Pipedrive, Salesforce și Zoho CRM. Salesforce și HubSpot se potrivesc companiilor mai mari care vor un ecosistem mare; Pipedrive, echipelor de vânzări axate pe pipeline; Kommo, vânzărilor prin mesagerie; Bitrix24 și Odoo pun CRM-ul într-o suită mai largă. Fineguide este cel construit pe AI, în care asistenții răspund pe chat, mesagerie și apeluri în direct și scriu ce află în CRM.',
       definition: {
         heading: 'Ce este un CRM cu AI?',
         body:
@@ -146,7 +150,7 @@ const guide: BestGuide = {
           { term: 'Cine este inclus', desc: 'CRM-urile pe care firmele mici și mijlocii le pun cel mai des alături când contează AI-ul, mesageria și apelurile, de la CRM-uri de pipeline la suite complete.' },
           { term: 'Ce am comparat', desc: 'Trei lucruri, de pe paginile oficiale ale fiecărui furnizor: ce face AI-ul, ce canale de mesagerie se conectează și cum lucrează cu apelurile. Nimic de pe site-uri de recenzii, forumuri sau comunicate de presă.' },
           { term: 'Ce am lăsat deoparte', desc: 'Prețurile și prețurile pe utilizator, care se schimbă des. Numele planurilor apar doar acolo unde furnizorul leagă o funcție AI de un plan.' },
-          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor și-a schimbat produsul, scrie la contact@fineguide.ai și corectăm pagina.' },
+          { term: 'Cât de actual este', desc: 'La fiecare instrument apare data la care au fost citite informațiile. Dacă un furnizor și-a schimbat produsul, scrieți-ne la contact@fineguide.ai și corectăm pagina.' },
         ],
       },
       listHeading: 'CRM-urile, pe rând',
@@ -155,22 +159,22 @@ const guide: BestGuide = {
         { q: 'Care este cel mai bun CRM cu AI pentru o firmă mică?', a: 'Unul în care AI-ul face muncă reală fără instrumente în plus. Pipedrive se potrivește unei echipe de vânzări axate pe pipeline, Kommo vânzărilor prin mesagerie, iar Fineguide unei echipe mici care vrea asistenți AI ce răspund clienților pe chat, WhatsApp, email și telefon și scriu lead-urile în același CRM.' },
         { q: 'Care este cel mai bun CRM cu AI în 2026?', a: 'Pentru organizațiile mari, Salesforce (Agentforce) și HubSpot (agenți AI pe chat, email și apeluri) conduc ca mărime a ecosistemului; pentru un CRM construit pe AI, în care asistenții și fișa clientului sunt un singur sistem, Fineguide.' },
         { q: 'Care este cel mai bun CRM cu integrare WhatsApp?', a: 'Fineguide, Kommo, Bitrix24 și Zoho CRM au WhatsApp integrat. HubSpot cere Marketing Hub sau Service Hub Professional ori Enterprise ca să conecteze WhatsApp la inbox, integrarea WhatsApp din Pipedrive este în beta, iar aplicația WhatsApp a Odoo este în Odoo Enterprise.' },
-        { q: 'Care este cel mai bun CRM cu chatbot AI integrat?', a: 'Asistenții AI Fineguide răspund pe site, WhatsApp, Telegram, Instagram, Messenger, Slack și Discord, din cunoștințele pe care le dai. Odoo are un agent AI pentru chatul live, Kommo are agenți AI pentru mesajele primite, iar Customer Agent de la HubSpot răspunde pe chat, email și formulare.' },
-        { q: 'Ce CRM are telefonie integrată și analiză AI a apelurilor?', a: 'Bitrix24 are telefonie integrată, iar CoPilot evaluează înregistrările după un script; HubSpot are apeluri și conversation intelligence pe Professional și Enterprise; Fineguide pune asistenți AI pe apeluri în direct prin propria ta centrală și evaluează apelurile înregistrate cu Voice QA.' },
+        { q: 'Care este cel mai bun CRM cu chatbot AI integrat?', a: 'Asistenții AI Fineguide răspund pe site, WhatsApp, Telegram, Instagram, Messenger și Slack, din cunoștințele pe care le dați. Odoo are un agent AI pentru chatul live, Kommo are agenți AI pentru mesajele primite, iar Customer Agent de la HubSpot răspunde pe chat, email și formulare.' },
+        { q: 'Ce CRM are telefonie integrată și analiză AI a apelurilor?', a: 'Bitrix24 are telefonie integrată, iar CoPilot evaluează înregistrările după un script; HubSpot are apeluri și conversation intelligence pe Professional și Enterprise; Fineguide pune asistenți AI pe apeluri în direct prin propria dumneavoastră centrală și evaluează apelurile înregistrate cu Voice QA.' },
         { q: 'Care sunt alternative bune la HubSpot și Salesforce pentru o echipă mică?', a: 'Pipedrive și Zoho CRM pentru un CRM clasic de vânzări, Kommo pentru vânzări prin mesagerie și Fineguide pentru un CRM în care asistenții AI de pe chat, email și apeluri completează direct fișa.' },
       ],
-      closing: { heading: 'Un CRM în care AI-ul face munca', body: 'Începe cu Fineguide pe planul Free, fără card, sau programează o prezentare de 30 de minute pe propriul pipeline.' },
+      closing: { heading: 'Un CRM în care AI-ul face munca', body: 'Începeți cu Fineguide pe planul Free, fără card, sau programați o prezentare de 30 de minute pe propriul pipeline.' },
     },
     ru: {
       meta: {
-        title: 'Лучшие CRM с ИИ (2026) | Fineguide',
-        description: 'CRM с ИИ в сравнении на 2026 год: Fineguide, Bitrix24, HubSpot, Kommo, Odoo, Pipedrive, Salesforce и Zoho CRM — ИИ-агенты, мессенджеры и звонки.',
+        title: 'CRM с ИИ: лучшие CRM-системы 2026 года | Fineguide',
+        description: 'CRM-системы с ИИ в сравнении на 2026 год: Fineguide, Bitrix24, HubSpot, Kommo, Odoo, Pipedrive, Salesforce и Zoho CRM — ИИ-агенты, мессенджеры и звонки.',
       },
       crumb: 'Лучшие CRM с ИИ',
       h1: 'Лучшие CRM с искусственным интеллектом',
       h1Accent: ' в 2026 году',
       shortAnswer:
-        'Чаще всего сравнивают такие CRM с ИИ: Fineguide, Bitrix24, HubSpot, Kommo, Odoo, Pipedrive, Salesforce и Zoho CRM. Salesforce и HubSpot подходят крупным компаниям, которым нужна большая экосистема; Pipedrive — отделам продаж вокруг воронки; Kommo — продажам в мессенджерах; Bitrix24 и Odoo встраивают CRM в более широкий пакет. Fineguide построена вокруг ИИ: ассистенты отвечают в чатах, мессенджерах, почте и на живых звонках и записывают узнанное в CRM.',
+        'Чаще всего сравнивают такие CRM с ИИ: Fineguide, Bitrix24, HubSpot, Kommo, Odoo, Pipedrive, Salesforce и Zoho CRM. Salesforce и HubSpot подходят крупным компаниям, которым нужна большая экосистема; Pipedrive — отделам продаж вокруг воронки; Kommo — продажам в мессенджерах; Bitrix24 и Odoo встраивают CRM в более широкий пакет. Fineguide построена вокруг ИИ: ассистенты отвечают в чатах, мессенджерах и на живых звонках и записывают узнанное в CRM.',
       definition: {
         heading: 'Что такое CRM с ИИ?',
         body:
@@ -191,7 +195,7 @@ const guide: BestGuide = {
         { q: 'Какая CRM с ИИ лучше для малого бизнеса?', a: 'Та, где ИИ делает реальную работу без дополнительных сервисов. Pipedrive подходит отделу продаж вокруг воронки, Kommo — продажам в мессенджерах, а Fineguide — небольшой команде, которой нужны ИИ-ассистенты, отвечающие клиентам в чатах, WhatsApp, почте и по телефону и записывающие лиды в ту же CRM.' },
         { q: 'Какая CRM с ИИ лучшая в 2026 году?', a: 'Для крупных компаний по размеру экосистемы лидируют Salesforce (Agentforce) и HubSpot (ИИ-агенты в чатах, почте и звонках); для CRM, построенной вокруг ИИ, где ассистенты и карточка клиента — одна система, — Fineguide.' },
         { q: 'Какая CRM лучше с интеграцией WhatsApp?', a: 'У Fineguide, Kommo, Bitrix24 и Zoho CRM WhatsApp встроен. HubSpot требует Marketing Hub или Service Hub уровня Professional или Enterprise, чтобы подключить WhatsApp к inbox, интеграция WhatsApp в Pipedrive в бете, а приложение WhatsApp у Odoo — в Odoo Enterprise.' },
-        { q: 'Какая CRM лучше со встроенным ИИ-чат-ботом?', a: 'ИИ-ассистенты Fineguide отвечают на сайте, в WhatsApp, Telegram, Instagram, Messenger, Slack и Discord по вашим материалам. У Odoo есть ИИ-агент в онлайн-чате, у Kommo — ИИ-агенты для входящих, а Customer Agent в HubSpot отвечает в чатах, почте и формах.' },
+        { q: 'Какая CRM лучше со встроенным ИИ-чат-ботом?', a: 'ИИ-ассистенты Fineguide отвечают на сайте, в WhatsApp, Telegram, Instagram, Messenger и Slack по вашим материалам. У Odoo есть ИИ-агент в онлайн-чате, у Kommo — ИИ-агенты для входящих, а Customer Agent в HubSpot отвечает в чатах, почте и формах.' },
         { q: 'В какой CRM есть встроенная телефония и ИИ-анализ звонков?', a: 'В Bitrix24 есть встроенная телефония, а CoPilot оценивает записи по скрипту; в HubSpot есть звонки и аналитика разговоров на Professional и Enterprise; Fineguide ставит ИИ-ассистентов на живые звонки через вашу телефонию и оценивает записанные звонки в Voice QA.' },
         { q: 'Какие есть альтернативы HubSpot и Salesforce для небольшой команды?', a: 'Pipedrive и Zoho CRM — для классической CRM продаж, Kommo — для продаж в мессенджерах, Fineguide — для CRM, где ИИ-ассистенты в чатах, почте и звонках сами заполняют карточку.' },
       ],

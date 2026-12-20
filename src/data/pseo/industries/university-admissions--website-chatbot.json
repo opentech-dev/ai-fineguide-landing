@@ -1,0 +1,150 @@
+{
+  "set": "industries",
+  "slug": "university-admissions/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for University Admissions: Deadlines, Visas",
+  "description": "A university admissions chatbot: answers deadlines, entry requirements and visa steps from your own pages, and routes each applicant to the right team.",
+  "h1": "Website chatbot for university admissions",
+  "target_phrase": "website chatbot for university admissions",
+  "answer": "A website chatbot for a university admissions office answers prospective students at any hour and in their own language: application deadlines, entry requirements, English test scores, fees as published, scholarships and the steps international applicants take for a study visa, pointing to the official visa pages. It records the programme, intake and country, creates the enquiry in the CRM, and hands application status, decisions and personal circumstances to admissions staff.",
+  "takeaways": [
+    "Deadlines, entry requirements and fees come only from the prospectus and programme pages you load.",
+    "International applicants get the order of steps and a link to the official visa page, never visa advice.",
+    "Variables record level of study, programme, intake, country and whether a visa will be needed.",
+    "Application status, decisions, appeals and personal circumstances go to admissions staff.",
+    "A workflow routes visa-needing applicants to the international team the same day."
+  ],
+  "sections": [
+    {
+      "h2": "What do prospective students ask an admissions chat?",
+      "md": "Admissions websites are busy at hours when the office is closed: applicants in other time zones, school leavers after their evening revision, parents on Sunday. The questions cluster around a few weeks of the year, but they repeat:\n\n- \"When is the application deadline for the September intake?\"\n- \"I have 34 points in the IB. Is that enough for Computer Science?\"\n- \"Do you accept the Duolingo English Test, or only IELTS?\"\n- \"What IELTS score do I need for the Master's in Public Health?\"\n- \"Can I start in January instead of September?\"\n- \"Is there an application fee, and can it be waived?\"\n- \"How do I apply for a scholarship? Is it a separate form?\"\n- \"I'm from Nigeria. When can I apply for my student visa?\"\n- \"Will the modules I took at community college count towards my degree?\"\n- \"Do first-year students get a room in halls?\"\n- \"Can I visit the campus before I decide?\"\n- \"I submitted my application two weeks ago. Has it been reviewed?\"\n\nThe first eleven have one correct answer that sits on your programme pages, prospectus and policies. The last is about one person's file and needs the applicant portal or a person. A chatbot earns its place by answering the first kind correctly, from your text, every time."
+    },
+    {
+      "h2": "What should the chat answer, and what stays with admissions officers?",
+      "md": "**Answered from your pages**: deadlines per intake, entry requirements per programme, accepted English tests and scores, published tuition fees, scholarship rules, how to apply, recognition of earlier study, accommodation rules, visit days. Add your programme and admissions pages under **Learning Context → Websites**: they are crawled with their sub-pages and kept in sync, so a changed deadline reaches the chat without retyping. Upload the prospectus and fee schedule under **Documents**.\n\nOn the **Features** page, set **What it answers** to **Only what it has learned**, with a **Reply to other questions** such as: \"I can help with programmes, entry requirements, deadlines and applying. For anything else, leave your email and an admissions officer will reply.\" A chat that guesses an entry grade does real damage; one that quotes your page does not.\n\nAdd to the Persona's **Custom instructions**: \"Give entry requirements, deadlines and fees exactly as written on the programme page, and include the link. Never say whether a particular applicant will get an offer. Never give immigration advice: describe the steps and link to the official visa page.\"\n\n**Handed to staff**: on **Human Handoff**, turn on **Hand chats to your team** and add **Your own reasons**:\n\n- the status of a submitted application, an offer, a rejection or an appeal;\n- a disability, health condition or support need that affects studying;\n- a visa refusal or an immigration problem;\n- a request for a fee waiver, deferral or extension because of personal circumstances;\n- an agent or a school counsellor writing on behalf of several applicants.\n\nThe visitor sees \"Connecting you to an operator…\", and the chat waits in **Messages** for the admissions team, who reply in the same chat."
+    },
+    {
+      "h2": "How should the chat talk about study visas?",
+      "md": "With dates and links, not opinions. International applicants ask the same question in many forms: \"When can I apply for my visa?\" The answer depends on the country of study, and the official page states it. For the UK, GOV.UK says the earliest you can apply for a Student visa is 6 months before you start your course, if you're outside the UK, and that you must have been offered a place on a course by a licensed student sponsor (GOV.UK, Student visa, read 10 December 2026).\n\nA useful pair for a UK university: \"You can apply for your Student visa from 6 months before your course starts, once you have an offer from us. The steps and documents are on the official page: [link to GOV.UK]. Our international team can explain what we send you and when.\" Universities in other countries should write the same pair from their own government's page. Anything beyond the steps (a refusal, a gap in study, a previous visa problem) is a handoff reason, not a chat answer."
+    },
+    {
+      "h2": "Which Features settings suit an admissions website?",
+      "md": "- **Suggested questions**: \"Entry requirements\", \"Application deadlines\", \"English language tests\", \"Scholarships\". Change them before each intake's deadline season.\n- **Lead collection**: **Collect leads**, **When it asks: When the visitor shows interest**. Under **Fields a lead needs**, tick email and the programme variable, so the CRM never gets an enquiry without a subject.\n- **Calls and contact requests**: an applicant can ask for a call; each request opens in the **Inbox** and is emailed to your team, with **Also send to** for the international office address.\n- **Chat hours**: **Always**. A third of your applicants may be asleep when your office is open.\n- **NPS Survey**: on, with feedback categories such as Entry requirements, Fees, Visa, Accommodation.\n- **Publish**: **On your website** for every admissions page, **Inside a page** on each programme page with your own width and height, and **A link** as a QR code on fair stands and in the printed prospectus.\n\nThe chat interface is available in 24 languages and replies in the visitor's language, so an applicant from Vietnam can ask in Vietnamese while your pages stay in English."
+    },
+    {
+      "h2": "Which session variables should admissions collect?",
+      "md": "Create them on **Session Variables** (lowercase_with_underscores). They are filled once a conversation ends.\n\n| Name | Type | What to look for |\n|---|---|---|\n| study_level | One of a list | Undergraduate first year, Transfer, Postgraduate taught, Research degree |\n| programme | Text | The programme or subject the visitor asks about |\n| intake | One of a list | The intake they mention, for example September, January |\n| country_of_residence | Text | The country the applicant lives in |\n| needs_visa | Yes or no | The visitor says they will need a study visa |\n| wants_visit | Yes or no | The visitor asks about a campus visit or open day |\n\nAdd the presets **Name**, **Email** and **Intent**. In **CRM → Settings → Custom fields**, create or refresh contact fields from what your assistants collect. When a lead is collected, the contact is found or created by email and then phone, these values are written on it and the conversation is linked; one that showed interest gets a follow-up task due in 24 hours."
+    },
+    {
+      "h2": "Which workflow gets international applicants to the right team?",
+      "md": "In **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: the admissions assistant; On these channels: web).\n- → **If / else**: `needs_visa` is Yes → **Create task** (Task: \"International enquiry: {programme}, {intake}\"; Notes: country, study level and the chat summary; Assign to: the international officer for that region; Due: tomorrow; Type of task: Call; Link to contact) → **Add or remove tags**: \"International\".\n- → else **If / else**: `wants_visit` is Yes → **Send email** to the visitor with your visit-day booking link → **Add or remove tags**: \"Visit interest\".\n\nTurn on the ready template **Follow up a new contact** too if your officers call applicants who leave a phone number. Test the workflow from **Tests** on a real chat first; a test writes nothing."
+    },
+    {
+      "h2": "How should officers' calls to international chat leads be scored?",
+      "md": "Many offices follow up promising international enquiries by phone or video call. If those calls are recorded, score them in **Voice QA → Departments → the department → Scoring → Rules**: a category \"International enquiry calls\", \"What it covers\": \"an outgoing call to a prospective international student who asked about a programme in the website chat\", **Only on calls it applies to**, rule type **Outgoing**, **Weighted Scoring**.\n\nAdd an **Outcome** \"Application started\" (Yes or No), with reasons when it is not a success: Entry requirements not met, English score too low, Fees, Chose another university, Deadline missed. Set **Processing → Report language** to the officers' language while calls happen in the applicants' languages."
+    },
+    {
+      "h2": "Which numbers show the chat is helping admissions?",
+      "md": "- **Chat opened and first message sent**: the assistant's **Analytics** page shows how often the chat button's label and page teasers were shown and how often visitors opened the chat and wrote.\n- **What applicants ask**: Client Intents. More visa intents in May tells the international team to add webinar dates.\n- **Unanswered topics**: Needs Improvement in **Analytics**, which shows where your pages lack an answer.\n- **Enquiries by country and programme**: the synced contact fields in **CRM → Contacts**.\n- **International follow-up results**: the Application started outcome in **Voice QA → Reports → Progress**."
+    },
+    {
+      "h2": "What does deadline week look like? An example",
+      "md": "An illustration for a mid-sized university, not real data:\n\n- **Sunday 23:00 (campus time)**: 64 chats in the previous 12 hours, 40 of them from outside the country. Most ask whether a grade or test score meets a programme's requirements; the chat quotes the programme page and links it.\n- **Monday 02:15**: an applicant in Lagos asks when she can apply for her UK visa. The chat gives the 6-month rule, the GOV.UK link, and her `needs_visa` variable starts a task for the Africa officer.\n- **Monday 09:00**: four chats wait in **Messages**: two status questions, one fee-deferral request and one student explaining a disability. Each goes to the right officer.\n- **Friday**: the international officers' calls show 9 of 22 ended with an application started; the commonest reason for the rest is English score too low, and the team adds a pre-sessional English page to the chat's websites."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for officers' calls to international chat leads (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the chat",
+        "Names the programme and intake the applicant asked about in the chat",
+        "10"
+      ],
+      [
+        "Checks qualifications against the published requirements",
+        "Asks for the applicant's qualification and grades and compares them with the programme page",
+        "20"
+      ],
+      [
+        "States the English requirement as published",
+        "Names the accepted tests and the score from the programme page",
+        "20"
+      ],
+      [
+        "Gives deadlines and fees as written",
+        "Deadline, deposit and tuition fee match the published pages",
+        "15"
+      ],
+      [
+        "Explains visa steps without advising",
+        "Describes the order of steps and points to the official government page; gives no immigration advice",
+        "20"
+      ],
+      [
+        "Agrees a next step with a date",
+        "The applicant agrees to start the application, book a webinar or send documents by a date",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chat tell an applicant whether they will get an offer?",
+      "a": "No. It quotes the published entry requirements and links the programme page; Custom instructions tell it never to predict an offer, and application decisions are a handoff reason."
+    },
+    {
+      "q": "Can it look up where an application has got to?",
+      "a": "In the chat, yes, when your applicant system has an API: connect it as an assistant action and the chat can read the status. Without one, status questions are handed to an admissions officer."
+    },
+    {
+      "q": "Will it keep up when we change a deadline?",
+      "a": "Yes, when the deadline lives on a page you added under Websites: pages are crawled with their sub-pages and kept in sync."
+    },
+    {
+      "q": "Can one chat serve undergraduate and postgraduate admissions?",
+      "a": "Yes. The study_level variable records which one, and a workflow can send each to its own team. Separate assistants with their own documents also work when the two offices run very differently."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/education/",
+    "/industries/education/website-chatbot/",
+    "/industries/university-admissions/crm/",
+    "/industries/university-admissions/call-scoring/",
+    "/templates/call-script/open-day-invitation/",
+    "/blog/session-variables-chat-to-crm-data/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/student-visa",
+      "title": "Student visa: Overview - GOV.UK",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-websites.png",
+    "media/screens/assistant-analytics.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Websites crawled with sub-pages and kept in sync; Documents",
+    "FE locales/en/agents-features.json scope.* (Only what it has learned, Reply to other questions), questions.*, leads.* (Collect leads, When the visitor shows interest, Fields a lead needs), requests.contact* (Calls and contact requests, Inbox, emailed, Also send to), hours.* Always, nps.* (feedback categories)",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Connecting you to an operator, chat waits in Messages",
+    "FE locales/en/agents.json publish.*: On your website, Inside a page (width, height), A link (QR code)",
+    "FEAT: chat widget interface in 24 languages, replies in the visitor's language",
+    "FE locales/en/agents-variables.json: One of a list, Text, Yes or no; presets Name, Email, Intent; filled once a conversation ends",
+    "FE locales/en/crm-settings.json customFields.sync.title",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact by email then phone, values written, conversation linked, follow-up task due in 24 hours on interest",
+    "FE locales/en/workflows-elements.json: On collected info updated (Which assistant, On these channels), If / else, Create task, Add or remove tags, Send email",
+    "API modules/workflow/templates/new-contact-follow-up.template.ts",
+    "FE modules/agents/actions/ActionsPage.tsx: actions in chat",
+    "FE locales/en/voiceqa-departments.json category.*, outcome.*, processing.* Report language; voiceqa-reports.json Progress",
+    "FE locales/en/agents-analytics.json launcher.* (Label shown, Page teasers shown, Chat opened, First message), bars.intents, donuts.needsImprovement",
+    "API templates stickyNotes: Tests write nothing"
+  ],
+  "updated": "2026-12-10"
+}

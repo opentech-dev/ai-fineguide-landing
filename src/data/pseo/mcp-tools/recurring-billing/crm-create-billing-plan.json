@@ -1,0 +1,80 @@
+{
+ "set": "mcp-tools",
+ "slug": "recurring-billing/crm-create-billing-plan",
+ "action": "crm_create_billing_plan",
+ "lang": "en",
+ "category": "Invoices and billing plans",
+ "title": "crm_create_billing_plan: set up recurring invoices via MCP",
+ "description": "crm_create_billing_plan sets up a Fineguide billing plan from an AI app: one client invoiced on a schedule, approved first or sent automatically.",
+ "h1": "crm_create_billing_plan: one client, invoiced on a schedule",
+ "target_phrase": "recurring billing api",
+ "answer": "crm_create_billing_plan creates a billing plan: one client billed on a schedule from a start date, each invoice made on its date with the plan's lines. It names the client, currency, lines, schedule, sending mode, mailbox, responsible teammate and email text. With APPROVE, the safe default, a teammate checks and sends each invoice; with AUTO, each is emailed with nobody checking.",
+ "takeaways": [
+  "Schedules: weekly, monthly, quarterly, yearly, or every few months.",
+  "A monthly plan bills on day 1 to 28 or the last day.",
+  "APPROVE is the default an app should choose unless asked otherwise.",
+  "Line prices are in cents; totals come from the lines."
+ ],
+ "examples": [
+  {
+   "ask": "Bill Baltic Freight the hosting fee on the last day of every month, starting this month, 30 days to pay",
+   "does": "The app reads the bill-to details and invoicing options, then creates a monthly plan on the last day with dueDays 30 and sendMode APPROVE."
+  },
+  {
+   "ask": "Quarterly maintenance invoice for Nordwind from January, sent automatically",
+   "does": "It creates a quarterly plan with sendMode AUTO, after repeating that each invoice will go out with nobody checking."
+  },
+  {
+   "ask": "A weekly cleaning invoice every Monday until the end of June",
+   "does": "It creates a weekly plan on Mondays with an end date."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "What it sets up",
+   "md": "A billing plan is a standing order to invoice one client: a retainer, a subscription, a service contract. Once created, it makes an invoice on each date of its schedule, with the same lines, from the same mailbox, to the same recipient. The work an AI app does here is to translate a sentence (\"the hosting fee on the last day of every month\") into a schedule, lines and settings that the plan then repeats on its own."
+  },
+  {
+   "h2": "The inputs, grouped",
+   "md": "Who: `billTo`, with the client (company or contact, by id) and the email and person the invoice goes to, from crm_get_bill_to; the client's name, tax id and address are read from the CRM. What: `currency`, and `lines`, each a description, a quantity, a unit price in cents and a VAT percent or none. When: `schedule`, with the frequency (WEEK, MONTH, QUARTER, YEAR, or MONTHS with an interval), the day of the month (1 to 28 or LAST) or the weekday, the first invoice date, an end date or none, and the payment terms in days. How: `sendMode`, `mailboxId` and `responsibleId` from crm_get_invoicing_options, and the email's `subject` and `message`, which can carry the invoice's number, total and due date. And `name`, as the plan is listed."
+  },
+  {
+   "h2": "Approve first or automatic",
+   "md": "The sending mode is the decision that matters most. APPROVE gives the responsible teammate a task to check and send each invoice: nothing reaches the client until a person has looked. AUTO emails each invoice on its date with nobody looking. The server calls APPROVE the safe default and tells the app to choose it unless asked otherwise, so an app should only pick AUTO when you say so, and should repeat what it means."
+  },
+  {
+   "h2": "After creating",
+   "md": "The plan can be read with crm_get_billing_plan, changed with crm_update_billing_plan (sending it whole, with the version it read), paused and resumed, or asked to make its next invoice early. Each invoice it makes is an ordinary invoice, listed and filtered by plan, paid and voided like any other."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Will the invoices be sent without anyone checking?",
+   "a": "Only with sendMode AUTO. With APPROVE, the default, a teammate gets a task to check and send each one."
+  },
+  {
+   "q": "Can a plan bill on the last day of the month?",
+   "a": "Yes: the day of the month can be 1 to 28 or LAST."
+  },
+  {
+   "q": "Can it end on a date?",
+   "a": "Yes, with an end date in the schedule; or none to run until changed."
+  },
+  {
+   "q": "Where does the client's address come from?",
+   "a": "From the CRM record of the company or contact billed."
+  }
+ ],
+ "related": [
+  "/mcp/tools/recurring-billing/",
+  "/mcp/tools/invoices/",
+  "/mcp/tools/invoices/crm-send-invoice/",
+  "/mcp/tools/tasks/",
+  "/crm/",
+  "/integrations/claude/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_create_billing_plan, crm_get_bill_to, crm_get_invoicing_options"
+ ],
+ "updated": "2026-12-10"
+}

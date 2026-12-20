@@ -1,0 +1,106 @@
+---
+/**
+ * A YouTube video on a page, loaded only when somebody asks for it. Until then it is our own still frame (in
+ * public/images/video/, so the page asks YouTube for nothing) with a play button; a click swaps in YouTube's
+ * privacy-enhanced player (youtube-nocookie.com, allowed by frame-src in apache/fineguide.conf), playing. The
+ * chapters under it start the video at their moment. Without JavaScript the frame and the chapters are links to
+ * the video on YouTube.
+ *
+ * The page puts `videoLd(...)` (src/lib/structured-data.ts) in its JSON-LD with the same facts, so search engines
+ * can show the video and its chapters ("key moments").
+ */
+interface Chapter {
+  /** seconds from the start */
+  at: number;
+  label: string;
+}
+interface Props {
+  /** the YouTube video id */
+  id: string;
+  title: string;
+  /** our copy of the still frame, 1280 wide, and a 640 wide one beside it named `<name>-640.jpg` */
+  poster: string;
+  chapters?: Chapter[];
+  /** "Play the video: <title>" */
+  playLabel: string;
+  chaptersLabel?: string;
+}
+
+const { id, title, poster, chapters = [], playLabel, chaptersLabel } = Astro.props as Props;
+const small = poster.replace(/\.jpg$/, '-640.jpg');
+const watch = (at = 0) => `https://www.youtube.com/watch?v=${id}${at ? `&t=${at}s` : ''}`;
+const clock = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+---
+
+<figure class="video-player" data-video={id} data-title={title}>
+  <div class="relative aspect-video w-full overflow-hidden rounded-xl border border-[var(--color-border)] bg-[#0f1117] shadow-2xl">
+    <a href={watch()} class="video-start group absolute inset-0 block" aria-label={playLabel} data-at="0">
+      <img
+        src={poster}
+        srcset={`${small} 640w, ${poster} 1280w`}
+        sizes="(min-width: 1280px) 1216px, 100vw"
+        alt=""
+        width="1280"
+        height="720"
+        loading="lazy"
+        decoding="async"
+        class="h-full w-full object-cover"
+      />
+      <span class="absolute inset-0 bg-black/20 transition-colors group-hover:bg-black/10" aria-hidden="true"></span>
+      <span
+        class="absolute left-1/2 top-1/2 flex h-20 w-20 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[var(--color-primary)] text-white shadow-xl transition-transform group-hover:scale-105"
+        aria-hidden="true"
+      >
+        <svg class="ml-1 h-8 w-8" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l10.6-6.86a1 1 0 0 0 0-1.7L9.52 4.3A1 1 0 0 0 8 5.14Z" /></svg>
+      </span>
+    </a>
+  </div>
+  {
+    chapters.length > 0 && (
+      <figcaption class="mt-5">
+        {chaptersLabel && <p class="mb-3 text-sm font-semibold uppercase tracking-wider text-[var(--color-muted)]">{chaptersLabel}</p>}
+        <ol class="flex flex-wrap gap-2">
+          {chapters.map((c) => (
+            <li>
+              <a
+                href={watch(c.at)}
+                class="video-start inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-white px-3.5 py-1.5 text-sm text-[var(--color-foreground)] transition-colors hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+                data-at={c.at}
+              >
+                <span class="tabular-nums text-[var(--color-muted)]">{clock(c.at)}</span>
+                {c.label}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </figcaption>
+    )
+  }
+</figure>
+
+<script>
+  // A click on the frame or a chapter puts YouTube's privacy-enhanced player in the frame, playing from that moment.
+  // Nothing from YouTube loads before that click.
+  document.querySelectorAll<HTMLElement>('.video-player').forEach((figure) => {
+    const id = figure.dataset.video;
+    const box = figure.querySelector<HTMLElement>('.aspect-video');
+    if (!id || !box) return;
+    const play = (at: number) => {
+      const src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1${at ? `&start=${at}` : ''}`;
+      const frame = document.createElement('iframe');
+      frame.src = src;
+      frame.title = figure.dataset.title ?? '';
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.className = 'absolute inset-0 h-full w-full';
+      box.replaceChildren(frame);
+      box.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+    figure.querySelectorAll<HTMLAnchorElement>('.video-start').forEach((a) =>
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        play(Number(a.dataset.at) || 0);
+      }),
+    );
+  });
+</script>

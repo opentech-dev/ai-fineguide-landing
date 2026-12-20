@@ -1,0 +1,84 @@
+{
+ "set": "mcp-tools",
+ "slug": "custom-fields/crm-create-custom-field",
+ "action": "crm_create_custom_field",
+ "lang": "en",
+ "category": "CRM",
+ "title": "crm_create_custom_field: add your own CRM fields via MCP",
+ "description": "crm_create_custom_field adds a field to Fineguide contacts, deals, companies or tasks from an AI app: text, number, date, link, checkbox or choices.",
+ "h1": "crm_create_custom_field: a new field on every record, or on one type",
+ "target_phrase": "add custom field crm api",
+ "answer": "crm_create_custom_field adds a field of the organization's own to contacts, deals, companies or tasks, or only to one deal type or task type. A field has a name of 1 to 80 characters and a type: text, long text, number, date, URL, checkbox, single choice or multiple choice, with options for the choice types. It needs write permission in the CRM module.",
+ "takeaways": [
+  "entityType is CONTACT, LEAD (deals), COMPANY or TASK.",
+  "A field can belong to one deal type or task type instead of every record.",
+  "Choice fields take their options as labels.",
+  "The new field's code is what other actions write values with."
+ ],
+ "examples": [
+  {
+   "ask": "Add a Contract end date to companies",
+   "does": "The app creates a DATE field on COMPANY named Contract end date."
+  },
+  {
+   "ask": "Give renewal deals a Previous plan field with Basic, Team and Business",
+   "does": "It creates a SINGLE_SELECT field on LEAD for the renewal deal type only, with those three options."
+  },
+  {
+   "ask": "Track the number of seats on contacts",
+   "does": "It creates a NUMBER field on CONTACT named Seats."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "Designing data by describing it",
+   "md": "Adding a field in a CRM is usually a settings screen with several choices to get right. Through an AI app it becomes a sentence: \"add a Contract end date to companies\". The app picks the type that fits (a date here), the record kind, and whether the field belongs to everything of that kind or to one type only."
+  },
+  {
+   "h2": "Inputs",
+   "md": "`entityType` says which records get the field: CONTACT, LEAD for deals, COMPANY or TASK. `name` is what people see, 1 to 80 characters. `type` is one of TEXT, TEXTAREA (long text), NUMBER, DATE, URL, CHECKBOX, SINGLE_SELECT or MULTI_SELECT. `options` lists the choices for the two choice types, each as a label. `dealTypeId` (deals only) or `taskTypeId` (tasks only) gives the field to one type instead of every record of the kind."
+  },
+  {
+   "h2": "Choosing the type",
+   "md": "The type decides what the field can do later. A number field can be compared (budget at least 10,000) and a date field can be filtered by range; the same values in a text field cannot. A single-choice field keeps answers consistent (Gold, Silver, Bronze rather than gold, GOLD and Gold tier), which matters as soon as anyone filters or reports on it. A sensible app proposes the type and explains the choice when it is not obvious."
+  },
+  {
+   "h2": "Fields for one type only",
+   "md": "Some details only make sense on some records: a Site address on Site visit tasks, a Previous plan on Renewal deals. Giving a field to one type keeps the forms of every other record clean. The field can be moved to another type, or to all, later with crm_update_custom_field."
+  },
+  {
+   "h2": "After creating",
+   "md": "The field gets a code, and that code is what every create and update action uses in its customFields input. The app reads it back with the custom fields list before writing values. Fields an assistant fills are a separate case: crm_sync_assistant_fields keeps deal fields in line with what assistants collect."
+  }
+ ],
+ "faq": [
+  {
+   "q": "What field types can the AI create?",
+   "a": "Text, long text, number, date, URL, checkbox, single choice and multiple choice."
+  },
+  {
+   "q": "Can a field appear only on certain deals?",
+   "a": "Yes: give it to one deal type with dealTypeId."
+  },
+  {
+   "q": "How does it then fill the field?",
+   "a": "Through the record's create or update action, keyed by the field's code."
+  },
+  {
+   "q": "Is there a length limit on the name?",
+   "a": "1 to 80 characters."
+  }
+ ],
+ "related": [
+  "/mcp/tools/custom-fields/",
+  "/mcp/tools/contacts/",
+  "/mcp/tools/deals/",
+  "/mcp/tools/deal-types-and-reasons/",
+  "/crm/",
+  "/integrations/chatgpt/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts crm_create_custom_field, crm_list_custom_fields"
+ ],
+ "updated": "2026-12-10"
+}

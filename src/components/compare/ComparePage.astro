@@ -3,7 +3,8 @@
  * One head-to-head comparison: Fineguide against one competitor (or Kommo and amoCRM together, which are
  * the same company's two editions). The facts and their sources come from src/data/compare.ts; the page
  * file passes its own copy. Sections run in the order answer engines quote them: short answer, table,
- * where they are stronger, where Fineguide is stronger, who should choose which, switching, FAQ, sources.
+ * where Fineguide is stronger, who should choose which, switching, FAQ, sources. Marketing promotes: no page lists
+ * what Fineguide lacks (no "where they are stronger" section); "who should choose which" says what each one suits.
  *
  * The table compares capabilities only: no competitor prices, by the owner's decision (see the header of
  * src/data/compare.ts). Under it, one line states Fineguide's own plans (PlansLine.astro).
@@ -31,8 +32,10 @@ import {
   type CompareLang,
   type Fact,
 } from '../../data/compare';
+import { BEST_GUIDES, bestPath } from '../../data/best';
 import { LABELS, checkedLine } from './labels';
 import type { CompareCopy, Line } from './types';
+import { fineguideRef, pageDates, rivalRef, routeFile } from '../../lib/structured-data';
 
 interface Props {
   lang: CompareLang;
@@ -50,6 +53,13 @@ const L = LABELS[lang];
 const page = COMPARE_PAGES.find((p) => p.slug === slug);
 if (!page) throw new Error(`Unknown comparison "${slug}": add it to COMPARE_PAGES in src/data/compare.ts`);
 const rivals = page.competitors.map((id) => COMPETITORS[id]);
+// The software guides (/best/…) that link here, linked back from "Keep reading": first the ones about this
+// comparison's tools (e.g. Kommo alternatives), then the ones that list a tool of it.
+const about = (g: (typeof BEST_GUIDES)[number]) => g.related.some((r) => r.path === `/compare/${slug}`);
+const guides = [...BEST_GUIDES.filter(about), ...BEST_GUIDES.filter((g) => !about(g) && g.picks.some((p) => p.compare === slug))].map((g) => ({
+  href: bestPath(lang, g.slug),
+  label: g.copy[lang].crumb,
+}));
 const CHECKED = checkedOf(page.competitors);
 const path = comparePath(lang, slug);
 const url = new URL(path, SITE).href;
@@ -64,7 +74,7 @@ for (const r of rivals) {
   }
 }
 const copyRefs = [
-  ...[...copy.competitorStronger.items, ...copy.fineguideStronger.items, ...copy.switching.steps.map((s) => s.body)].flatMap(
+  ...[...copy.fineguideStronger.items, ...copy.switching.steps.map((s) => s.body)].flatMap(
     (l) => (typeof l === 'string' ? [] : l.refs),
   ),
   ...copy.faq.flatMap((f) => f.refs ?? []),
@@ -98,7 +108,7 @@ const productLinks = [
   { href: sitePath(lang, '/pricing/'), label: L.links.pricing },
   { href: sitePath(lang, '/ai-assistants/'), label: L.links.assistants },
   { href: sitePath(lang, '/crm/'), label: L.links.crm },
-  { href: sitePath(lang, '/voice-qa/'), label: L.links.voiceQa },
+  { href: sitePath(lang, '/call-scoring/'), label: L.links.voiceQa },
   { href: sitePath(lang, '/contact/'), label: L.links.contact },
   ...(copy.extraLinks ?? []),
 ];
@@ -108,30 +118,23 @@ const otherComparisons = COMPARE_PAGES.filter((p) => p.slug !== slug).map((p) =>
 }));
 
 const jsonLd = [
+  // A written comparison, so an Article: published when its route file landed, modified at the newest of its copy
+  // in this language and the day the facts were read (src/lib/structured-data.ts). The products it compares are
+  // Service nodes: a SoftwareApplication without ratings fails Google's rich-results check.
   {
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
-    name: copy.title,
-    url,
-    inLanguage: lang,
+    '@type': 'Article',
+    headline: copy.title,
     description: copy.description,
-    dateModified: CHECKED,
-    isPartOf: { '@type': 'WebSite', name: 'Fineguide.ai', url: `${SITE}/` },
-    about: [
-      {
-        '@type': 'SoftwareApplication',
-        name: 'Fineguide',
-        url: `${SITE}/`,
-        applicationCategory: 'BusinessApplication',
-        operatingSystem: 'Web',
-      },
-      ...rivals.map((r) => ({
-        '@type': 'SoftwareApplication',
-        name: r.name,
-        url: r.url,
-        applicationCategory: 'BusinessApplication',
-      })),
-    ],
+    url,
+    mainEntityOfPage: url,
+    inLanguage: lang,
+    ...pageDates(path, [routeFile(path) ?? '', `src/data/compare-pages/${slug}.ts#${lang}`], [CHECKED]),
+    author: { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Fineguide.AI', url: `${SITE}/` },
+    publisher: { '@type': 'Organization', '@id': `${SITE}/#org`, name: 'Fineguide.AI', logo: { '@type': 'ImageObject', url: `${SITE}/images/fineguide-mark-512.png` } },
+    image: `${SITE}/images/og-default.png`,
+    isPartOf: { '@id': `${SITE}/#website` },
+    about: [fineguideRef, ...rivals.map((r) => rivalRef(r.name, r.url))],
   },
   {
     '@context': 'https://schema.org',
@@ -226,21 +229,6 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
           </table>
         </div>
         <PlansLine lang={lang} class="mt-10" />
-      </div>
-    </section>
-
-    <!-- Where the competitor is stronger -->
-    <section class="py-20 md:py-28 px-6 border-t border-[var(--color-border)]/60">
-      <div class="max-w-7xl mx-auto">
-        <h2 class={`${h2} text-[var(--color-foreground)]`}>{copy.competitorStronger.heading}</h2>
-        <ul class="mt-12 max-w-4xl">
-          {copy.competitorStronger.items.map((item) => (
-            <li class="border-t border-[var(--color-border)] py-5 text-lg text-[var(--color-foreground)] leading-relaxed">
-              {lineText(item)}
-              <Refs nums={lineNums(item)} />
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
 
@@ -345,6 +333,11 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
                   <a href={l.href} class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{l.label}</a>
                 </li>
               ))}
+              {guides.map((l) => (
+                <li class="border-t border-[var(--color-border)] py-4">
+                  <a href={l.href} class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)] transition-colors">{l.label}</a>
+                </li>
+              ))}
               <li class="border-t border-[var(--color-border)] py-4">
                 <a href={comparePath(lang)} class="inline-flex items-center gap-1.5 text-base font-semibold text-[var(--color-primary)] hover:underline">
                   {L.hubEyebrow}
@@ -362,7 +355,7 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
     <!-- Sources -->
     <section id="sources" class="scroll-mt-24 py-16 md:py-20 px-6 border-t border-[var(--color-border)]/60">
       <div class="max-w-7xl mx-auto">
-        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{L.sourcesHeading}</h2>
+        <h2 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">{L.sourcesHeading.replace('2026-10-21', CHECKED)}</h2>
         <ol class="mt-8 max-w-4xl space-y-4 text-sm text-[var(--color-muted)] leading-relaxed">
           {footnotes.map((f) => (
             <li id={`source-${f.n}`} class="scroll-mt-24 flex gap-3">
@@ -370,7 +363,7 @@ const h2 = 'text-3xl md:text-4xl lg:text-5xl font-semibold tracking-tight leadin
               <span class="min-w-0">
                 <a
                   href={f.url}
-                  rel={f.external ? 'nofollow noopener' : undefined}
+                  rel={f.external ? 'noopener' : undefined}
                   class="text-[var(--color-foreground)] underline decoration-[var(--color-border)] underline-offset-4 hover:text-[var(--color-primary)]"
                 >
                   {f.title}

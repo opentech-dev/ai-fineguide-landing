@@ -1,0 +1,92 @@
+{
+ "set": "mcp-tools",
+ "slug": "assistants",
+ "lang": "en",
+ "category": "AI assistants",
+ "title": "AI assistants MCP tools: create and tune chat assistants",
+ "description": "The 12 MCP actions for Fineguide chat assistants: list, create with a role and model, change persona and settings, hours, handoff, ratings, delete.",
+ "h1": "Chat assistants, created and tuned from another AI app",
+ "target_phrase": "ai chatbot settings mcp",
+ "answer": "Twelve actions manage Fineguide's chat assistants. An AI app can list and find assistants, read one with its role, model and settings, create one (it needs a role and a text model), change its name, company, background, avatar, model or role, change its settings from welcome message and instructions to web search, lead collection, ratings, hours and human handoff, and delete one.",
+ "takeaways": [
+  "Eight of the twelve actions only read, including the lists of roles, avatars, personalities and models to choose from.",
+  "A new assistant answers from what it is taught afterwards: websites, documents and questions and answers.",
+  "The settings action covers the Persona, Features and Human handoff pages; the look and the voice are set on their own pages.",
+  "Deleting an assistant stops it answering on every website and channel it is on."
+ ],
+ "examples": [
+  {
+   "ask": "Create a support assistant for Lopez Studio that speaks Spanish",
+   "does": "The app reads the roles and text models, calls agents_create_assistant with the name, the company, the support role and a model, then sets the language to es with agents_update_assistant_settings."
+  },
+  {
+   "ask": "Make the assistant only answer from our own knowledge",
+   "does": "agents_update_assistant_settings sets restrictToContext to true and an out-of-scope answer such as asking the visitor to email support."
+  },
+  {
+   "ask": "Hand chats to a person when the visitor asks about refunds",
+   "does": "It turns on handoff and writes the condition in plain words with handoffConditionPrompt."
+  },
+  {
+   "ask": "Show the chat only from 9 to 18 on weekdays, Berlin time",
+   "does": "The schedule setting gets the time zone Europe/Berlin and a 09:00 to 18:00 slot for Monday to Friday."
+  },
+  {
+   "ask": "Which model does our sales assistant use?",
+   "does": "agents_find_assistants finds it by name and agents_get_assistant returns its model, role and settings."
+  }
+ ],
+ "sections": [
+  {
+   "h2": "An assistant managing assistants",
+   "md": "Fineguide's assistants are the AI that answers your visitors in the website chat and on your messaging channels. Through the MCP server, another AI app (ChatGPT, Claude, an agent in Cursor) can set them up and adjust them, which is useful when you manage several assistants or keep changing their instructions as you learn what visitors ask.\n\nEach assistant has a name, the company it speaks for, background about the business, a role (support, sales and so on), the text model it answers with, an avatar, and a long list of settings. `agents_list_assistants` lists them, `agents_find_assistants` finds one by name or id, and `agents_get_assistant` returns one with its role, model, avatar and settings."
+  },
+  {
+   "h2": "Creating an assistant",
+   "md": "`agents_create_assistant` needs a name, the company it represents, a role id and a text model alias; background details and an avatar are optional. The lists to pick from are their own actions: `agents_list_roles`, `agents_list_models` (type TEXT for chat), `agents_list_avatars` and `agents_list_personalities` for the manners of speaking, degrees of persuasiveness and lengths of answer the settings choose from.\n\nA new assistant knows only its background at first. It answers from what it is taught next: websites, documents, and questions with their answers, all handled by the knowledge actions. `agents_update_assistant` later changes the name, company, background, avatar, model or role, sending only what changes. `agents_delete_assistant` deletes an assistant, and it then stops answering on every website and channel it is on, which is why the server marks the action destructive."
+  },
+  {
+   "h2": "The settings, as the app's pages set them",
+   "md": "`agents_get_assistant_settings` returns an assistant's settings; `agents_update_assistant_settings` changes them, as the Persona, Features and Human handoff pages do. What is in it:\n\n- **Voice of the assistant:** the welcome message, instructions it follows in every conversation in your own words, the language it answers in (empty means the visitor's), and the style, persuasiveness and length of its answers.\n- **Where answers come from:** answer only from its own websites, documents and answers, with a set reply for questions they do not cover; or allow web search, limited to or excluding domains you list.\n- **What visitors see:** suggested questions at the start, follow-up questions after an answer, links to the pages an answer came from, attachments and images allowed or not.\n- **Leads and requests:** asking for the visitor's details (once, again, or before answering), the values every visitor is asked for, a button to raise a support request, and a contact form shown at the start or required.\n- **Ratings and reports:** asking visitors to rate the conversation, with a question, a reason and reason categories, and a weekly email report of conversations.\n- **Handoff and hours:** handing a conversation to a person, with the condition written in plain words, and a schedule of hours per weekday in a time zone outside of which the chat is not shown.\n- **The chat button:** its corner, its label, the full-screen and close buttons, and hiding \"Powered by FineGuide\" where the plan allows it.\n\nThe look of the chat and the assistant's voice for calls are set on their own pages in the app, not through this action."
+  },
+  {
+   "h2": "A careful way to change a live assistant",
+   "md": "An assistant that is answering customers right now deserves the same care as a live website. Read its current settings first with the get action, change one thing at a time, and keep the previous wording of instructions in the conversation so you can put it back. The suggested-questions setting is a good example: the server asks the app to read the existing setting first and keep its shape, because sending a different structure would replace what visitors see."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Can Claude create a new chatbot in Fineguide?",
+   "a": "Yes, with Allow changes on and write permission in the Assistants module: agents_create_assistant with a name, company, role and text model, then the knowledge actions to teach it."
+  },
+  {
+   "q": "Can the AI change what model my assistant uses?",
+   "a": "Yes, with agents_update_assistant and a text model alias from agents_list_models."
+  },
+  {
+   "q": "Can it make the assistant answer only from my documents?",
+   "a": "Yes: restrictToContext makes it answer only from its websites, documents and answers, with the reply you set for anything else."
+  },
+  {
+   "q": "Can it change the chat widget's colours?",
+   "a": "Not through this action; the look is set on its own page in the app."
+  },
+  {
+   "q": "What happens if I delete an assistant?",
+   "a": "It stops answering on every website and channel it is on."
+  }
+ ],
+ "related": [
+  "/mcp/tools/assistant-knowledge/",
+  "/mcp/tools/collected-values/",
+  "/mcp/tools/custom-actions/",
+  "/mcp/tools/conversations/",
+  "/mcp/tools/assistants/agents-create-assistant/",
+  "/ai-assistants/",
+  "/integrations/website-chat-widget/"
+ ],
+ "facts_from_code": [
+  "mcp-catalog.generated.ts agents_list_assistants, agents_find_assistants, agents_get_assistant, agents_create_assistant, agents_update_assistant, agents_delete_assistant, agents_get_assistant_settings, agents_update_assistant_settings, agents_list_roles, agents_list_avatars, agents_list_personalities, agents_list_models"
+ ],
+ "updated": "2026-12-10"
+}

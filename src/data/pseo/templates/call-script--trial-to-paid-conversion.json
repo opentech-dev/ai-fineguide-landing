@@ -1,0 +1,122 @@
+{
+  "set": "templates",
+  "slug": "call-script/trial-to-paid-conversion",
+  "lang": "en",
+  "title": "Trial to Paid Conversion Call Script (AI Promotion)",
+  "description": "A trial-to-paid call script for AI promotion campaigns: find blockers, say what happens when the trial ends, email an upgrade link, never take payment.",
+  "h1": "Trial to paid conversion call script",
+  "target_phrase": "trial to paid conversion call script",
+  "answer": "This script calls free-trial users three to five days before their trial ends, as an AI promotion campaign. The assistant asks what they have tried and what is in the way, answers simple setup questions, says plainly what happens when the trial ends, and offers to email an upgrade link that shows price and terms. It never takes payment. Accepted, call back and declined calls land in the conversion report.",
+  "takeaways": [
+    "The call starts with blockers, not the offer.",
+    "Paying happens on a page that shows the price and terms, never on the call.",
+    "The assistant states plainly what happens when the trial ends.",
+    "Users who want help or more time are counted as call back and get a walkthrough.",
+    "Declined notes collected over weeks point at product fixes."
+  ],
+  "sections": [
+    {
+      "h2": "The trial-to-paid conversion script",
+      "md": "Fill the wizard with these blocks, top to bottom, and replace the [brackets] with your plan, trial rules and help facts.\n\n```text\nCAMPAIGN DETAILS\nName:           Trial to paid - trials ending [week]\nCampaign type:  Promotion (each call becomes accepted / declined / callback in a\n                conversion report)\nDescription:    Trial users who agreed to calls, 3-5 days before {{trial_end_date}}.\n                Find blockers, offer help, and send the upgrade link to those ready.\n\nAI AGENT\nAssistant:      [your voice assistant, trained on your help centre]\nFirst message:  Hi {{firstName}}, this is the automated assistant from [Product], on\n                [number]. You're on a free trial that ends on {{trial_end_date}}, and\n                I'm calling to see how it's going. Have you got two minutes?\n\nOffer:\n  Continue after the trial on the [plan name] plan, by following an upgrade link we\n  email today; the plan's price and terms are shown on that page before any payment.\n  [Optional: the first [month / quarter] at [discount wording], until [date].]\n\nPitch script:\nYou call {{firstName}}, who signed up for a [Product] trial to {{signup_goal}}.\nYou are an automated assistant and say so at the start.\n\n1. If it is a bad moment, ask for a better time and end the call.\n2. Ask one open question: \"What have you managed to try so far?\"\n3. Ask: \"Is anything getting in the way?\" Listen. For setup questions, answer only\n   from what you have learned from our help centre, in one or two steps. For bugs,\n   billing or data questions, say a specialist will email or call within [one\n   working day].\n4. Say what happens when the trial ends: [the account pauses and nothing is charged /\n   the plan starts automatically on {{trial_end_date}} - write what is true].\n5. Describe the offer in two sentences using only the Offer text. Do not invent\n   discounts, deadlines or features.\n6. Ask: \"Would you like the upgrade link emailed to {{email}} now?\"\n   - Yes: confirm the address and say the link shows the price and terms before\n     anything is paid. Never take card or bank details on the call.\n   - Not yet: offer a [20-minute] walkthrough with our team or more trial time\n     [if you allow it]; note which they prefer.\n   - No: ask once what was missing, thank them, end the call.\n7. If they ask not to be called again, confirm and end the call.\n8. Close: repeat what happens next and the support address [support email].\n\nPlaceholders: {{firstName}}, {{email}} (built in); {{trial_end_date}},\n{{signup_goal}} (contact custom fields from your sign-up form)\n\nRETRY LOGIC\nMax retry attempts:  1\nRetry on:            No answer - after 1440 min\n                     Busy      - after 40 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nMaximum parallel calls: 4\n\nSCHEDULE\nCalling hours:  Mon-Fri 10:00-12:00 and 14:00-17:30\nTime zone:      [one per region]\n```"
+    },
+    {
+      "h2": "When is a call worth it in a free trial?",
+      "md": "Most trials are decided in the first few days, and the ones that fail usually fail quietly: the person hit a setup step they did not understand, could not import their data, or never found the feature they signed up for. Emails about \"getting the most from your trial\" rarely reach those people. A short call three to five days before the trial ends asks the two questions that matter, what have you tried and what is in the way, and either removes the blocker or hands it to someone who can.\n\nIt pays off when a paid account is worth enough to justify a call: business software, online tools with team plans, paid memberships with a trial period. Keep the segment to trial users who gave a phone number and agreed to be called. People who never logged in after signing up need a different message, so put them in a separate campaign with a shorter script."
+    },
+    {
+      "h2": "Why does the call never take payment?",
+      "md": "Two reasons: trust, and the rules around automatic charges. For subscriptions sold online in the United States, 15 U.S.C. 8403 (the Restore Online Shoppers' Confidence Act, read on govinfo.gov on 10 December 2026) says a seller using a negative option feature must clearly and conspicuously disclose all material terms of the transaction before obtaining the consumer's billing information, and obtain the consumer's express informed consent before charging their card or account. Sending a link to a page that shows the price and terms, and letting the customer upgrade there, keeps those steps where they belong. Step 4 also makes the assistant say plainly what happens when the trial ends.\n\nThe call itself uses an AI voice. The FCC's ruling FCC 24-17 (read 10 December 2026) treats AI technologies that generate human voices as an artificial voice under the TCPA, which requires the prior express consent of the called party absent an emergency purpose or exemption. Ask for that consent on the sign-up form, and check the rules for every country you call."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Sign-up goal**: {{signup_goal}} comes from a sign-up form question like \"What do you want to use [Product] for?\". A contact without it is still called; the field is left blank and the assistant is told it does not have that detail, so step 2 still works.\n- **No discount**: delete the optional line in the Offer. Many products convert better with a walkthrough than with a price cut.\n- **Team plans**: add after step 2: \"Ask how many colleagues will use it\", and let the Offer name the plan for that size.\n- **Trial extensions**: if you allow them, say so in step 6 and decide who grants them; the call back group in the report is where those requests appear.\n- **Help facts**: train the assistant on your help centre through its learning context, so answers in step 3 match your docs."
+    },
+    {
+      "h2": "How do you read the conversion report?",
+      "md": "The promotion report sorts reached calls into **Accepted**, **Call back** and **Declined**, shows the **Accept rate** out of people reached, a **Sentiment** card and an **Outcome funnel**. The **Outcomes** table has a note for each call, which is where the blockers from step 3 appear, and **Open contact in CRM** takes you to the trial user's record.\n\nEach afternoon: email upgrade links to everyone accepted, book walkthroughs for the call back group, and pass bug reports to support. After two or three weeks, read the declined notes together. If the same missing feature or confusing setup step keeps coming up, that is a product fix worth more than any change to the script. Compare the accept rate with actual paid conversions, because accepting a link is not the same as paying."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Create the promotion campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign, name it for the trials ending that week, and choose Promotion."
+    },
+    {
+      "name": "Set the offer and pitch",
+      "text": "Pick the assistant, paste the first message, write the Offer as continuing on your paid plan, and paste the pitch script. Insert {{firstName}}, {{email}}, {{trial_end_date}} and {{signup_goal}}."
+    },
+    {
+      "name": "Pick trials ending soon",
+      "text": "In Segments, add a segment of trial users whose trial ends in 3-5 days and who agreed to calls, or import them as a CSV or XLSX with trial_end_date and signup_goal.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "One retry is enough",
+      "text": "Set Max retry attempts to 1, tick all three Do not retry on reasons, choose the outbound channel and 4 parallel calls."
+    },
+    {
+      "name": "Test as a trial user",
+      "text": "Set the calling hours and time zone, then make a test call and raise a real setup problem to hear how step 3 answers it."
+    },
+    {
+      "name": "Launch weekly",
+      "text": "Launch, work through the report each afternoon, and Duplicate the campaign each week for the next group of trials.",
+      "screen": "media/screens/campaign-report-full.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Will the assistant pressure trial users to upgrade?",
+      "a": "No. It asks about blockers first, describes the offer once from fixed text, and accepts a no. Users who want time or help are counted as call back, not pushed."
+    },
+    {
+      "q": "Can it fix technical problems during the call?",
+      "a": "It can walk through simple setup steps it has learned from your help centre. Bugs, billing and data questions are noted for a specialist to follow up."
+    },
+    {
+      "q": "Why call before the trial ends rather than after?",
+      "a": "Before the end date the user is still active and a blocker can still be removed. After it, the call becomes a win-back, which is a harder conversation."
+    },
+    {
+      "q": "Do we need a discount for this to work?",
+      "a": "No. The Offer can simply be continuing on the paid plan. The walkthrough option is often what converts users who were stuck."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/templates/assistant-starter/saas-company/",
+    "/templates/voice-qa-scorecard/saas-demo-booking-calls/",
+    "/industries/saas-support/website-chatbot/",
+    "/blog/ai-outbound-call-campaigns/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap110-sec8403.htm",
+      "title": "15 U.S.C. 8403 - Negative option marketing on the Internet (Restore Online Shoppers' Confidence Act), govinfo.gov",
+      "read": "2026-12-10"
+    },
+    {
+      "url": "https://docs.fcc.gov/public/attachments/FCC-24-17A1.pdf",
+      "title": "FCC Declaratory Ruling FCC 24-17 on AI technologies and the TCPA (CG Docket No. 23-362, released 8 February 2024)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-contacts.png",
+    "media/screens/campaign-report-full.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.outreach / survey / promotion: write the script yourself; answers extracted per call into a report; accepted / declined / callback conversion report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.*: AI assistant (voice on), First message replaces the assistant's greeting, Call languages override for this campaign only, Custom script / Pitch script replaces the assistant's prompt, Insert a contact field",
+    "FE locales/en/telephony-campaigns-wizard.json step2.offer.*: Offer, a short summary of the deal used to classify each call as accepted / declined / callback and to label the report",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName, lastName, name, email, phone; other tokens are contact custom-field codes",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts unknownFieldsNote (commit c23ff988b): a contact missing a referenced field is still called; the token is blanked and the assistant is told it does not have that detail",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*: pick segments or Add all CRM contacts (contacts with a phone number); BRIEF 4.7 CSV/XLSX import; Telephony -> Segments",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts 0-10, Retry on no answer / busy / failed each with Retry after (min), Do not retry on: Person declined the call / Conversation finished / Person asked not to be contacted again",
+    "FE locales/en/telephony-campaigns-wizard.json step6.*: Channel (SIP / PBX / Twilio trunk, its caller ID), Maximum parallel calls 1-100",
+    "FE locales/en/telephony-campaigns.json schedule.*, checklist.*: start, last day, calling hours per weekday, time zone (Every contact is called on this clock, wherever they are); Test call places a real call with the campaign's exact configuration; Duplicate copies as a new draft",
+    "FE locales/en/telephony-campaigns.json promotionReport.*: Accept rate (Accepted / Call back / Declined of reached), Sentiment, Outcome funnel, Outcomes table with Notes and Open contact in CRM; API campaign-promotion.util.ts PROMOTION_DISPOSITIONS accepted / declined / callback",
+    "FE locales/en/agents-context.json: Learning Context (Documents, Websites crawled with sub-pages)"
+  ],
+  "updated": "2026-12-10"
+}

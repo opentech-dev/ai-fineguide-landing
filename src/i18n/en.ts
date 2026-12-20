@@ -4,8 +4,8 @@ export const en = {
     overview: 'Home',
     platform: 'Platform',
     assistants: 'AI Assistants',
-    crm: 'CRM',
-    voiceQa: 'Voice QA',
+    crm: 'AI CRM',
+    voiceQa: 'Call scoring',
     voiceAi: 'AI Telephony',
     workspace: 'Workspace',
     // Sections on the homepage, not pages of their own. Linked from the footer
@@ -25,7 +25,7 @@ export const en = {
 
   // --- Footer ---
   footer: {
-    tagline: 'The next-generation platform for business operations, bringing conversations, CRM, voice, and workspace onto one AI-native spine.',
+    tagline: 'One platform for every customer conversation: AI assistants on chat and phone, a team inbox, a CRM and call scoring.',
     product: 'Product',
     company: 'Company',
     about: 'About',
@@ -41,9 +41,9 @@ export const en = {
 
   // --- Homepage meta ---
   indexMeta: {
-    title: 'Fineguide | AI-first CRM and business automation platform',
+    title: 'Fineguide | AI assistants, CRM and call scoring in one platform',
     description:
-      'An AI-first CRM: AI assistants on your website and messaging apps, deals and tasks, a shared inbox, AI phone calls and call scoring. Start free.',
+      'AI that answers your chats and calls, one inbox for your team, a CRM that fills itself and a score on every call. One platform for every customer conversation. Start free.',
   },
 
   // --- Hero ---
@@ -71,7 +71,7 @@ export const en = {
     modules: [
       {
         name: 'Assistants',
-        desc: 'AI that answers customers on web, WhatsApp, Telegram, Instagram, Messenger, Slack, and Discord.',
+        desc: 'AI that answers customers on web, WhatsApp, Telegram, Instagram, Messenger, and Slack.',
       },
       {
         name: 'CRM',
@@ -87,7 +87,7 @@ export const en = {
       },
       {
         name: 'Inbox',
-        desc: 'Email proper: connect your own mailboxes and domains over IMAP and SMTP, with routing rules.',
+        desc: 'Email proper: connect your own mailboxes and domains over IMAP and SMTP, with rules that sort new mail.',
       },
       {
         name: 'Workspace',
@@ -111,7 +111,7 @@ export const en = {
     body:
       'Deploy assistants that read your knowledge, follow your rules, and capture what matters. They greet customers on every channel where you do business, and turn each conversation into structured records your team can act on.',
     features: [
-      'Channels: Web · WhatsApp · Telegram · Instagram · Messenger · Slack · Discord',
+      'Channels: Web · WhatsApp · Telegram · Instagram · Messenger · Slack',
       'Knowledge from URLs, documents, and PDFs',
       'Configurable persona, voice, and escalation rules',
       'Extracts intent and customer data directly into CRM leads',
@@ -158,7 +158,7 @@ export const en = {
     title: 'Every conversation lands somewhere a person can take over.',
     body:
       'Chat and email arrive in one team inbox, with a routing queue, rules and departments behind it. The assistant handles what it can; the moment it cannot, a colleague already has the thread and the customer record in front of them.',
-    linkLabel: 'Explore Messages & Inbox',
+    linkLabel: 'Explore the shared inbox',
   },
   // --- Campaigns (outbound telephony) ---
   campaigns: {
@@ -166,7 +166,7 @@ export const en = {
     title: 'Outbound calling that runs itself.',
     body:
       'Build an audience, choose what the call is for, and let your assistants work the list. Test against your own number first, watch it run, and pause it whenever you want.',
-    linkLabel: 'Explore campaigns',
+    linkLabel: 'Explore outbound AI calling',
   },
 
   // --- Workspace + Automations two-up ---
@@ -188,13 +188,12 @@ export const en = {
       title: 'Connect Fineguide to the rest of your tools.',
       body:
         'Run n8n automations on an instance Fineguide hosts for you, or connect the one you already run. Give your assistants actions that call your own systems, and send what happens in a conversation to any address that accepts a webhook.',
-      linkLabel: 'Explore automations',
+      linkLabel: 'Explore workflow automation',
       features: [
         'An n8n instance hosted for you by Fineguide, or your own connected to it',
         'Import an n8n workflow that starts with a webhook as an assistant action',
         'Custom actions built from a pasted cURL command, with stored secrets and a test panel',
         'Webhooks on messages, sessions, tickets, ratings and collected information',
-        'Facebook Lead Ads form submissions passed on as a webhook event',
         'Hundreds of ready-made integrations through n8n',
       ],
     },
@@ -204,6 +203,14 @@ export const en = {
   numbers: {
     eyebrow: 'By the numbers',
     items: [
+      // Counted in the production database (read-only), 2026-12-10: conversations started in November 2026 in which a
+      // customer wrote at least one message and the business's assistant replied at least once, in workspaces that are
+      // not deleted, minus our own test workspaces (1,753 in all, 1,700 without ours), rounded down. Recount before
+      // changing the month; ro.ts and ru.ts carry the same figure.
+      {
+        figure: '1500+',
+        prose: 'conversations in November 2026 where a customer wrote to a business and its Fineguide assistant replied. Our own test workspaces are not counted.',
+      },
       {
         figure: '24/7',
         prose: 'assistants answering on every channel you have connected, nights and weekends included.',
@@ -245,8 +252,8 @@ export const en = {
   // props in both index.astro files, so the Romanian page rendered them in
   // English.
   moduleLinks: {
-    assistants: 'Explore Assistants',
-    crm: 'Explore CRM',
+    assistants: 'Explore AI assistants',
+    crm: 'Explore the AI CRM',
   },
 
   integrationsRibbon: {
@@ -257,7 +264,6 @@ export const en = {
       'Instagram',
       'Messenger',
       'Slack',
-      'Discord',
       'AmoCRM',
       'Kommo',
       'Zendesk',
@@ -280,7 +286,7 @@ export const en = {
     meta: {
       title: 'AI Assistants for WhatsApp, Telegram & Web | Fineguide',
       description:
-        'AI assistants that read your knowledge base, follow your rules and capture what matters, on web chat, WhatsApp, Telegram, Instagram, Slack and Discord.',
+        'AI assistants that read your knowledge base, follow your rules and capture what matters, on web chat, WhatsApp, Telegram, Instagram and Slack.',
     },
     hero: {
       title: 'AI assistants that handle',
@@ -304,7 +310,7 @@ export const en = {
       groups: [
         {
           label: 'Direct',
-          items: 'Web widget · WhatsApp · Telegram · Instagram · Messenger · Slack · Discord',
+          items: 'Web widget · WhatsApp · Telegram · Instagram · Messenger · Slack',
         },
         {
           label: 'CRM bridges',
@@ -336,7 +342,7 @@ export const en = {
         {
           title: 'Session Variables',
           body:
-            'Define the fields the assistant extracts mid-conversation, such as name, intent, budget, and pain point, and they flow into CRM leads automatically.',
+            'Define the fields the assistant extracts mid-conversation, such as name, intent, budget, and pain point, and they land on the customer’s CRM contact automatically.',
         },
         {
           title: 'Actions',
@@ -358,18 +364,18 @@ export const en = {
       steps: [
         'Customer starts a conversation on any connected channel',
         'Assistant identifies intent, extracts the fields you defined, and answers from your knowledge',
-        'A CRM lead is created, or merged with an existing contact, without manual entry',
-        'Custom fields populate the lead so the data is searchable, segmentable, and automation-ready',
+        'The person becomes a CRM contact, or is matched to the contact you already have, without manual entry',
+        'Custom fields fill in the contact so the data is searchable, segmentable, and automation-ready',
         'Live conversations roll up in the workspace; analytics aggregate by assistant, channel, and time',
       ],
     },
     leadAnatomy: {
-      eyebrow: 'Anatomy of a lead',
-      heading: 'A lead is more than a name and a phone number.',
+      eyebrow: 'Anatomy of a contact',
+      heading: 'A contact is more than a name and a phone number.',
       body:
-        'Assistants capture the fields you care about, automatically, on every channel. Identity comes built in. Custom fields like budget, required service, or move-in date are the ones you define for your business.',
+        'Assistants write the fields you care about onto the customer’s contact, automatically, on every channel. Identity comes built in. Custom fields like budget, required service, or move-in date are the ones you define for your business.',
       card: {
-        title: 'Lead #4218',
+        title: 'Contact',
         meta: 'WhatsApp · 2 minutes ago',
         fields: [
           { label: 'Name', value: 'Maria Popescu', ai: false },
@@ -378,12 +384,11 @@ export const en = {
           { label: 'Required service', value: 'Voice QA · 5 agents', ai: true },
           { label: 'Budget', value: '€2,000 - €4,000 / month', ai: true },
           { label: 'Intent', value: 'Pricing & demo', ai: true },
-          { label: 'Stage', value: 'Qualified', ai: false },
-          { label: 'Next action', value: 'Schedule call', ai: false },
+          { label: 'Conversation', value: 'WhatsApp chat, linked', ai: false },
         ],
         footerLabel: 'AI',
         footerNote:
-          'Fields tagged AI are populated by the assistant based on the conversation. Define your own in the assistant configuration.',
+          'Fields tagged AI are filled in on the contact by the assistant, from the conversation. Define your own in the assistant configuration.',
       },
       industries: {
         heading: 'Different business, different fields.',
@@ -415,15 +420,15 @@ export const en = {
   // --- CRM page (custom layout) ---
   crmPage: {
     meta: {
-      title: 'CRM Built on One Customer Record | Fineguide.ai',
+      title: 'AI CRM with AI Assistants, Deals and Tasks | Fineguide',
       description:
-        'A CRM organised around the customer record: contacts, companies, deals, tasks and duplicate review, with assistants capturing the person mid-conversation.',
+        'An AI CRM where AI assistants answer customers and fill in the contact record, with companies, deals, tasks, duplicate review and sales reports. Start free.',
     },
     hero: {
-      title: 'One customer record. Every team.',
-      titleAccent: ' Every conversation.',
+      title: 'An AI CRM with one customer record.',
+      titleAccent: ' Every team. Every conversation.',
       subtitle:
-        'Your assistant captures the person and books the follow-up. Your team works the deal. Everyone reads the same record, without the export-and-import dance between tools.',
+        'Fineguide is an AI CRM for small businesses: AI assistants answer customers on your website, WhatsApp, email and the phone, then fill in the contact record, so your team works its deals and tasks from one shared customer record.',
       ctaPrimary: 'Get started',
       ctaSecondary: 'Schedule a demo',
     },
@@ -470,7 +475,7 @@ export const en = {
         'A customer who writes on WhatsApp on Monday and calls on Tuesday is the same customer. Fineguide links them by email address, by phone number, and by the identity they carry on each messaging app, and keeps the record whole from there.',
       bullets: [
         'Someone who writes from Telegram, WhatsApp, Instagram or Facebook becomes a contact automatically, with that handle stored alongside the others',
-        'Inbound email files the thread under every external person on it, creating the contacts it needs',
+        'Inbound email makes a contact of every external person on the thread, and files the thread under the sender or their company',
         'Duplicates are found by name similarity and by hard signals, such as a WhatsApp number you already have on file, then confirmed by a person, never merged behind your back',
         'A merge moves every deal, task, conversation, tag and file across in one go, and keeps the record it replaced rather than deleting it',
         'One page per customer: what happened, their conversations, email, deals, tasks, files and your team comments',
@@ -490,7 +495,7 @@ export const en = {
         {
           title: 'Why deals close',
           body:
-            'Winning or losing a deal asks for a reason, from lists your organisation defines, so the report says more than how many.',
+            'Winning or losing a deal can record a reason, from lists your organisation defines, so the report says more than how many.',
         },
         {
           title: 'Deals going stale',
@@ -500,7 +505,7 @@ export const en = {
         {
           title: 'Your own fields',
           body:
-            'Add fields to contacts, companies, deals and tasks: text, number, date, checkbox, or a list to pick from. Filter and search on them. Fields your assistant collects appear here on their own, marked as its work.',
+            'Add fields to contacts, companies, deals and tasks: text, number, date, checkbox, or a list to pick from. Filter and search on them. Fields your assistant collects appear on the contact on their own, marked as its work.',
         },
         {
           title: 'Task types',
@@ -544,9 +549,9 @@ export const en = {
     // call summaries, warm or outbound transfer, routing to teams, click-to-call,
     // voice cloning) is enforced in scripts/verify-claims.mjs.
     meta: {
-      title: 'AI Telephony: AI Agents That Answer Your Phone | Fineguide',
+      title: 'AI Phone Answering on Your Own Numbers | Fineguide',
       description:
-        'AI agents on your own numbers over SIP. They recognise callers from the CRM, transfer to your team on request, and call whole lists. Billed per answered minute.',
+        'AI telephony on your own numbers: an AI phone agent answers calls over SIP, knows callers from the CRM, transfers to your team and calls whole lists.',
     },
     hero: {
       title: 'The assistant that',
@@ -565,6 +570,7 @@ export const en = {
       heading: 'Your numbers, answered by the assistant you choose.',
       body:
         'Nothing moves to a number we rent you. Connect the phone system you already have, decide which assistant owns each number, and decide what happens when the office is closed.',
+      linkLabel: 'See the AI receptionist for small business',
       items: [
         {
           name: 'Your own numbers',
@@ -669,7 +675,7 @@ export const en = {
     meta: {
       title: 'Workspace: Documents Beside Your Customers | Fineguide',
       description:
-        'A block-based editor for playbooks, briefs and team knowledge, with folders, favourites, links between documents and case files tied to your contacts.',
+        'A block-based editor for playbooks, briefs and team knowledge, with folders, favourites, title search, a trash you can restore from and case files tied to your contacts.',
     },
     hero: {
       title: 'Documents that live',
@@ -694,7 +700,7 @@ export const en = {
         {
           title: 'Block-based structure',
           body:
-            'Headings, paragraphs, lists, checklists, quotes, code and tables. Drag to reorder, indent to nest, and drop images and files straight into the page.',
+            'Headings, paragraphs, lists, checklists, quotes, code and tables. Indent to nest, and drop images and files straight into the page.',
         },
         {
           title: 'Slash commands',
@@ -702,9 +708,9 @@ export const en = {
             'Type a slash to pull up every block type and shortcut. No menu hunting, no formatting interruptions.',
         },
         {
-          title: 'Links between documents',
+          title: 'Images and files',
           body:
-            'Point to another document from inside the text. One click opens it, so a playbook can lead straight to the brief or the checklist it depends on.',
+            'Drop an image or a file into the page and it stays in the document beside the text, so a brief and what it refers to are kept together.',
         },
       ],
     },
@@ -737,9 +743,9 @@ export const en = {
   // --- Voice QA page (custom layout) ---
   voiceQaPage: {
     meta: {
-      title: 'Voice QA: Score Every Call Automatically | Fineguide',
+      title: 'Voice QA: AI Call Scoring and Call Center QA | Fineguide',
       description:
-        'AI scoring on every recorded call, against your own rules, per department. Quotes from the call behind every mark, and dashboards by agent, rule and department.',
+        'Call center QA software that scores every recorded call against your own rules, with quotes behind every mark and dashboards by agent, rule and department.',
     },
     hero: {
       title: 'Every call, scored',
@@ -927,15 +933,15 @@ export const en = {
   // send_email); none may appear here.
   automationsPage: {
     meta: {
-      title: 'Workflow Automation with AI, n8n and Webhooks | Fineguide',
+      title: 'Visual Workflow Builder with AI Steps, n8n and Webhooks | Fineguide',
       description:
-        'A visual workflow builder with AI steps, n8n hosted for you or your own, assistant actions from a cURL command, and webhooks on chats, tickets and lead forms.',
+        'A visual workflow builder with AI steps and ready templates, then n8n hosted for you or your own, assistant actions from a cURL command, and webhooks.',
     },
     hero: {
-      title: 'Connect the conversation',
-      titleAccent: ' to the rest of your business.',
+      title: 'Workflow automation',
+      titleAccent: ' from the first message to the closed deal.',
       subtitle:
-        'Run n8n automations on an instance Fineguide hosts for you, give your assistants actions that call your own systems, and send what happens in a conversation wherever it needs to go.',
+        'Fineguide’s workflow automation runs the routine work around your customers by itself: a visual builder with AI steps, n8n hosted for you or your own, assistant actions that call your systems, and webhooks on every conversation.',
       ctaPrimary: 'Get started',
       ctaSecondary: 'Schedule a demo',
     },
@@ -955,7 +961,7 @@ export const en = {
         },
         {
           name: 'Steps',
-          desc: 'If / else, Split path, For each and Wait; create, update or delete contacts, deals, companies and tasks, find records, move a deal’s stage, add tags and comments; route an email thread, send an email, notify a teammate; Classify, Summarize and Extract text with AI; and HTTP requests to other systems.',
+          desc: 'If / else, Split path, For each and Wait; create, update or delete contacts, deals, companies and tasks, find records, move a deal’s stage, add tags and comments; route an email thread, send an email, send a WhatsApp template, notify a teammate; Classify, Summarize and Extract text with AI; and HTTP requests to other systems.',
         },
         {
           name: 'Templates',
@@ -971,7 +977,7 @@ export const en = {
         },
         {
           name: 'Runs and credits',
-          desc: 'Every run is kept with what each step was given, what it produced and what it cost. Steps can retry and take a fallback path when they fail, edits to a live workflow wait until you publish them, and each step that runs costs at least one credit.',
+          desc: 'Each run is kept for 30 days after it finishes, with what each step was given, what it produced and what it cost. Steps can retry and take a fallback path when they fail, edits to a live workflow wait until you publish them, and each step that runs costs at least one credit.',
         },
       ],
     },
@@ -1038,7 +1044,7 @@ export const en = {
         'A ticket created',
         'A reply rated by the customer',
         'An update to the information the assistant collects',
-        'A lead form submitted on your Facebook page, through Facebook Lead Ads',
+        'A message delivered, or one the channel refused',
         'An optional header on every call, so your endpoint can check where it came from',
       ],
     },
@@ -1059,9 +1065,9 @@ export const en = {
   // and scripts/verify-claims.mjs fails if any of them changes under us.
   messagesPage: {
     meta: {
-      title: 'Shared Inbox for Chat and Email | Fineguide',
+      title: 'Shared Inbox for WhatsApp, Chat and Email | Fineguide',
       description:
-        'Nine chat channels and your own email in one queue, with routing, departments and a handover that gives the human the whole conversation.',
+        'A shared team inbox for eight chat channels, WhatsApp included, and your own email, with routing, departments and a handover that keeps the whole conversation.',
     },
     hero: {
       title: 'Every conversation.',
@@ -1077,7 +1083,7 @@ export const en = {
     },
     channels: {
       eyebrow: 'One queue',
-      heading: 'Nine channels, and none of them is a separate inbox.',
+      heading: 'Eight channels, and none of them is a separate inbox.',
       body:
         'A customer who writes on WhatsApp today and Instagram next week is one person with one history. The channel is a detail of how the message arrived, not a filing system.',
       items: [
@@ -1087,7 +1093,7 @@ export const en = {
         },
         {
           name: 'Team chat',
-          desc: 'Slack and Discord, for the communities and internal channels where your customers already are.',
+          desc: 'Slack, for the communities and internal channels where your customers already are.',
         },
         {
           name: 'Your website',
@@ -1134,29 +1140,29 @@ export const en = {
         'Connect the mailbox you already send from over IMAP and SMTP. Because replies go out through your own mailbox, your deliverability and sender reputation stay yours.',
       bullets: [
         'Connect your own mailboxes and your own domains over IMAP and SMTP',
-        'Routing rules decide which mailbox a message belongs to and who picks it up',
-        'Per-mailbox signatures, so replies look like they came from the person sending them',
-        'Reporting per mailbox alongside the chat reporting, not in a separate tool',
+        'Rules sort new mail as it arrives, by mailbox, sender or subject, to a person, a department or a tag',
+        'Each mailbox belongs to a department, so every team sees its own mail',
+        'Each person has their own signature, so replies look like they came from the person sending them',
         'Threads attach to the customer record in the CRM',
       ],
     },
     safety: {
-      eyebrow: 'AI on email, safely',
-      heading: 'Three safeguards you do not have to find.',
+      eyebrow: 'AI on email, as a helper',
+      heading: 'Three ways AI helps before a person replies.',
       body:
-        'Letting AI answer email is the point at which most teams get nervous, and reasonably so. These are defaults, not settings you have to discover.',
+        'On email, AI does the reading and sorting and your team writes the answers. Each of these runs as a workflow you turn on, on paid plans.',
       items: [
         {
-          term: 'Off by default',
-          desc: 'A new mailbox is human-only. AI replies are something you turn on deliberately, per mailbox, once you have read what it would have said.',
+          term: 'Sorted on arrival',
+          desc: 'A workflow on every email received lets AI classify the message, as a complaint, an order question or a new lead, and tag it or route it to the right person.',
         },
         {
-          term: 'A pause before sending',
-          desc: 'Replies wait before they go out, so a colleague who is already reading the thread can claim it and the customer never gets two answers.',
+          term: 'Summarised for whoever picks it up',
+          desc: 'AI can summarise a long thread or pull out details such as an order number, so the colleague who answers starts with the facts in front of them.',
         },
         {
-          term: 'A hard cap per thread',
-          desc: 'After a set number of AI replies in one conversation, it stops and hands to a human, so two automated systems can never reply to each other forever.',
+          term: 'Machine mail kept out',
+          desc: 'Auto-replies, bounces and mailing-list mail never open a thread, so the queue holds only the emails people actually wrote.',
         },
       ],
     },
@@ -1176,15 +1182,15 @@ export const en = {
   // a sixth provider to the copy without it existing in the schema fails.
   campaignsPage: {
     meta: {
-      title: 'Outbound Calling That Runs Itself | Fineguide',
+      title: 'AI Outbound Calling Campaigns and Auto Dialer | Fineguide',
       description:
-        'Build an audience, choose what the call is for, and let AI assistants work the list. Test on your own number first, then watch the campaign run.',
+        'Outbound AI calling: build an audience, choose what the call is for, and let AI voice agents work the list, with retries and calling hours. Test on your number.',
     },
     hero: {
-      title: 'Outbound calling',
+      title: 'Outbound AI calling',
       titleAccent: ' that runs itself.',
       subtitle:
-        'Point a campaign at a list and the assistants dial it at your pace, as many calls at once as you set, with every outcome tracked per contact.',
+        'Fineguide’s outbound calling campaigns put an AI voice agent on your own phone numbers: it dials your list at your pace, only inside your calling hours, retries people who did not answer and tracks every outcome per contact.',
       ctaPrimary: 'Get started',
       ctaSecondary: 'Schedule a demo',
     },
@@ -1224,7 +1230,7 @@ export const en = {
         },
         {
           term: 'Segments',
-          desc: 'Save a filter as a reusable segment and point future campaigns at it, instead of rebuilding the same list each time.',
+          desc: 'Save a list as a segment and point future campaigns at it, instead of rebuilding it each time. A segment keeps the contacts it was saved with.',
         },
         {
           term: 'Retries',
@@ -1275,7 +1281,7 @@ export const en = {
   pricingPage: {
     heading: 'Pay for what your AI does.<br /><span class="text-[var(--color-primary)]">Everything else is included.</span>',
     subtitle:
-      'Every plan runs on credits. AI replies, AI email drafts and voice minutes use them. Your CRM, Messages, reports and the email you read and send never do.',
+      'Every plan runs on credits. AI replies, call scoring and voice minutes use them. Your CRM, Messages, reports and the email you read and send never do.',
     bullets: ['Free plan, no card needed', 'No setup fees', 'Cancel anytime'],
   },
 
@@ -1286,7 +1292,7 @@ export const en = {
   pricingExplainer: {
     eyebrow: 'What a credit buys',
     items: [
-      { value: '1 credit', term: 'AI reply', desc: 'A standard reply from an assistant, in any channel. An AI draft of an email reply is 1 credit too.' },
+      { value: '1 credit', term: 'AI reply', desc: 'A standard reply from an assistant, in any channel.' },
       { value: '12 credits', term: 'A minute of call scoring', desc: 'Voice QA transcribes a call and scores it against your criteria.' },
       { value: '10 credits', term: 'A minute of AI phone call', desc: 'AI Telephony answering or making a call, counted from the moment it is answered.' },
       { value: '0 credits', term: 'Included in your plan', desc: 'The CRM, Messages, reports, and reading and sending email.' },
@@ -1379,7 +1385,7 @@ export const en = {
   // At zero credits: bot-availability.service.ts stops replies,
   // voice-qa-credit.service.ts stops scoring, voice-billing.service.ts refuses
   // new calls. The CRM, Messages, reports and reading and sending email have
-  // no credit check; AI drafts and AI replies in the Inbox do use credits.
+  // no credit check.
   // Auto top-up is opt-in (isAutoRefillEnabled), capped, and never runs on Free.
   pricingRunOut: {
     eyebrow: 'When credits run out',
@@ -1388,7 +1394,7 @@ export const en = {
       'Buy more credits at any time and the AI picks up again straight away. On a paid plan you can also turn on automatic top-up, so credits are added before it pauses, up to a monthly limit you set.',
     pausesLabel: 'Pauses',
     pauses: [
-      'AI replies in every channel, and AI drafts in the Inbox',
+      'AI replies in every channel',
       'Call scoring',
       'New AI phone calls. A call already under way finishes.',
     ],
@@ -1447,7 +1453,7 @@ export const en = {
     items: [
       {
         term: 'AI replies',
-        desc: 'A standard reply costs 1 credit. When the assistant has to take several actions to answer, such as looking something up or updating the CRM, the reply costs more: 2 credits for 2 to 4 actions, 3 for 5 to 7. Files and images in the chat cost nothing extra.',
+        desc: 'A standard reply costs 1 credit. When the assistant has to take several actions to answer, such as looking something up or updating the CRM, the reply costs more: 2 credits for 2 to 4 actions, 3 for 5 to 7. When a reply answers a file the customer sent, such as a photo, a voice note, a document or a video, it costs 1 credit more per file.',
       },
       {
         term: 'Call scoring',
@@ -1459,7 +1465,7 @@ export const en = {
       },
       {
         term: 'Email in the Inbox',
-        desc: 'Reading and sending email is free. An AI draft of a reply, from the Draft reply button, costs 1 credit, and replies the AI writes in the Inbox’s AI modes count as AI replies.',
+        desc: 'Reading, sorting and sending email in the shared Inbox is free: it uses no credits.',
       },
       {
         term: 'Always free',
@@ -1489,7 +1495,7 @@ export const en = {
     subtitle: 'The rules, in plain words.',
     currency: { q: 'Which currency am I charged in?', a: 'Customers in Europe pay in euros. Everywhere else pays in US dollars, at the dollar prices on this page. The country on your billing details decides which.' },
     items: [
-      { q: 'What is a credit?', a: 'Credits pay for the work the AI does. A standard AI reply is 1 credit, a minute of call scoring is 12, a minute of AI phone call is 10, and an AI draft of an email reply is 1. The CRM, Messages, reports, and reading and sending email are included in your plan.' },
+      { q: 'What is a credit?', a: 'Credits pay for the work the AI does. A standard AI reply is 1 credit, a minute of call scoring is 12, and a minute of AI phone call is 10. The CRM, Messages, reports, and reading and sending email are included in your plan.' },
       { q: 'Do unused credits carry over?', a: 'No. On a paid plan your credits refresh on each billing date, and anything unused does not carry over. The 200 credits on Free are given once and do not refresh.' },
       { q: 'What happens to credits I buy?', a: 'They add to your balance and have no expiry date, but they belong to your current plan. If you change plan or cancel, unused credits you bought do not move with you.' },
       { q: 'Can I change plan?', a: 'Yes, at any time. Moving from Free to a paid plan starts straight away. Moving between paid plans, up or down, takes effect on your next billing date.' },
@@ -1667,9 +1673,9 @@ export const en = {
       body:
         'You are not selling a single tool. Fineguide brings AI assistants, a shared CRM, voice and team knowledge onto one platform, and your clients can start on the Free plan with 200 credits and no card, then upgrade when it pays for itself.',
       items: [
-        { title: 'AI Assistants', body: 'Answer customers on the web, WhatsApp, Telegram, Instagram, Messenger, Slack and Discord.', href: '/ai-assistants', image: '/images/photos/channels-phone.jpg' },
+        { title: 'AI Assistants', body: 'Answer customers on the web, WhatsApp, Telegram, Instagram, Messenger and Slack.', href: '/ai-assistants', image: '/images/photos/channels-phone.jpg' },
         { title: 'CRM', body: 'Conversations, leads and tasks on one shared customer record.', href: '/crm', image: '/images/photos/account-review.jpg' },
-        { title: 'Voice QA', body: 'Every call transcribed and scored against the criteria each department sets.', href: '/voice-qa', image: '/images/photos/call-review.jpg' },
+        { title: 'Voice QA', body: 'Every call transcribed and scored against the criteria each department sets.', href: '/call-scoring', image: '/images/photos/call-review.jpg' },
         { title: 'AI Telephony', body: 'AI agents on live inbound and outbound phone calls.', href: '/voice-ai', image: '/images/photos/agent-call.jpg' },
       ],
       linkLabel: 'See the platform',
@@ -1769,14 +1775,14 @@ export const en = {
 
   // --- About Page ---
   // Ownership facts, stated as the owner gave them: Liviu Maftuleac is the sole
-  // founder, owner and holder of Fineguide.AI and Eightcell Labs.
+  // founder, owner and holder of Fineguide.AI and EightCell Labs.
   // Corneliu Maftuleac is an advisor only, with no ownership or attribution;
   // never describe him as a founder, owner, holder, author or team lead.
   // Everything here is shown to visitors as normal page text.
   aboutMeta: {
     title: 'About Fineguide.AI | Company, Founder and Contact',
     description:
-      'Fineguide.AI is an AI-first CRM and automation platform run by Eightcell Labs, Inc., a Delaware corporation. Meet the company, its founder and how to reach us.',
+      'Fineguide.AI is an AI-first CRM and automation platform run by EightCell Labs, Inc., a Delaware corporation. Meet the company, its founder and how to reach us.',
   },
   aboutPage: {
     hero: {
@@ -1805,7 +1811,7 @@ export const en = {
       items: [
         {
           name: 'AI Assistants',
-          desc: 'Answer customers on your website, WhatsApp, Telegram, Instagram, Messenger, Slack and Discord, from the knowledge you give them, and write what they learn into the CRM.',
+          desc: 'Answer customers on your website, WhatsApp, Telegram, Instagram, Messenger and Slack, from the knowledge you give them, and write what they learn into the CRM.',
         },
         {
           name: 'CRM',
@@ -1835,9 +1841,9 @@ export const en = {
     },
     origin: {
       eyebrow: 'Where we are',
-      heading: 'Run by Eightcell Labs, Inc.',
+      heading: 'Run by EightCell Labs, Inc.',
       body:
-        'Fineguide.AI is run by Eightcell Labs, Inc., a Delaware corporation, 3979 Albany Post Road #620, Hyde Park, NY 12538, United States. Phone +1 408 313 8452, email ops@fineguide.ai. Fineguide serves companies worldwide; this site is available in English, Romanian and Russian.',
+        'Fineguide.AI is run by EightCell Labs, Inc., a Delaware corporation, 3 Germay Dr, Unit 4 #3469, Wilmington, DE 19804, United States. Phone +1 408 313 8452, email ops@fineguide.ai. Fineguide serves companies worldwide; this site is available in English, Romanian and Russian.',
     },
     founder: {
       eyebrow: 'Company and founder',
@@ -1845,12 +1851,12 @@ export const en = {
       name: 'Liviu Maftuleac',
       role: 'Founder, owner and holder',
       body:
-        'Liviu Maftuleac is the sole founder, owner and holder of Fineguide.AI. He is also the sole founder, owner and holder of Eightcell Labs.',
+        'Liviu Maftuleac is the sole founder, owner and holder of Fineguide.AI. He is also the sole founder, owner and holder of EightCell Labs.',
     },
     advisors: {
       eyebrow: 'Advisors',
       body:
-        'Corneliu Maftuleac is an advisor. He holds no ownership in, and has no attribution to, Fineguide.AI or Eightcell Labs.',
+        'Corneliu Maftuleac is an advisor. He holds no ownership in, and has no attribution to, Fineguide.AI or EightCell Labs.',
     },
     contact: {
       heading: 'Get in touch.',
@@ -1943,17 +1949,17 @@ export const en = {
   founderMeta: {
     title: 'Liviu Maftuleac, founder of Fineguide.AI | Fineguide',
     description:
-      'Liviu Maftuleac is the sole founder, owner and holder of Fineguide.AI and Eightcell Labs. His profile and his articles on the Fineguide blog.',
+      'Liviu Maftuleac is the sole founder, owner and holder of Fineguide.AI and EightCell Labs. His profile and his articles on the Fineguide blog.',
   },
   founderPage: {
     eyebrow: 'Founder',
-    role: 'Founder, owner and holder of Fineguide.AI and Eightcell Labs',
+    role: 'Founder, owner and holder of Fineguide.AI and EightCell Labs',
     body:
-      'Liviu Maftuleac founded Fineguide.AI, the AI-first CRM and business-automation platform. He is its sole founder, owner and holder, and the sole founder, owner and holder of Eightcell Labs.',
+      'Liviu Maftuleac founded Fineguide.AI, the AI-first CRM and business-automation platform. He is its sole founder, owner and holder, and the sole founder, owner and holder of EightCell Labs.',
     companiesHeading: 'Companies',
     companies: [
       { name: 'Fineguide.AI', desc: 'AI-first CRM and business-automation platform: AI assistants, CRM, a shared inbox, AI phone calls and call scoring.', href: 'https://fineguide.ai/' },
-      { name: 'Eightcell Labs', desc: 'A company he founded and owns.' },
+      { name: 'EightCell Labs', desc: 'A company he founded and owns.' },
     ],
     articlesHeading: 'Articles',
     articlesNote: 'Everything Liviu has written on the Fineguide blog, newest first.',

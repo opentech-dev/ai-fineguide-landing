@@ -1,0 +1,13 @@
+---
+// One /industries/<industry>/<solution>/ page per record in src/data/pseo/industries/ that passes the quality gate.
+// The older one-level industry pages (/industries/clinics/ …) are SolutionPages in every language and stay as they are.
+import PseoPage from '../../../../components/pseo/PseoPage.astro';
+import { pseoRecords, parts, type PseoRecord } from '../../../../pseo/site';
+
+export async function getStaticPaths() {
+  return (await pseoRecords('industries')).map((record) => ({ params: { industry: parts(record)[0], solution: parts(record)[1] }, props: { record } }));
+}
+const { record } = Astro.props as { record: PseoRecord };
+---
+
+<PseoPage record={record} />

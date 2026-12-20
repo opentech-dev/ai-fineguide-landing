@@ -1,0 +1,144 @@
+{
+  "set": "industries",
+  "slug": "university-admissions/crm",
+  "lang": "en",
+  "title": "CRM for University Admissions: Enquiry to Enrolled",
+  "description": "A CRM for university admissions: one record per applicant from first enquiry to enrolment, offer and visa stages, lost reasons and follow-up tasks.",
+  "h1": "CRM for university admissions teams",
+  "target_phrase": "crm for university admissions",
+  "answer": "A CRM for university admissions keeps one record per prospective student from the first fair conversation or chat to enrolment: programme, intake, country and source on the contact, a deal moving through Enquiry, Applied, Offer made, Offer accepted, Visa document issued and Enrolled, with lost reasons such as Chose another university or Conditions not met. Workflows give officers tasks for stalled applications and offer holders who go quiet.",
+  "takeaways": [
+    "One deal per applicant per intake, on a pipeline that follows the admissions cycle.",
+    "Deal types separate undergraduate, postgraduate and international applicants, each with its own fields.",
+    "Lost reasons show whether you lose students to rivals, to conditions or to visas.",
+    "Chats and calls land on the applicant's timeline; session variables become contact fields.",
+    "Workflows chase incomplete applications and quiet offer holders without a spreadsheet."
+  ],
+  "sections": [
+    {
+      "h2": "What does an admissions office need to know about each applicant?",
+      "md": "Admissions teams answer the same internal questions every cycle, usually by searching three systems and an inbox:\n\n- \"Which applicants started an application in October and never submitted it?\"\n- \"How many offer holders for Nursing have accepted, and how many have gone quiet?\"\n- \"Did anyone call the student from Ghana who asked about the January intake at the fair?\"\n- \"Which agents send applicants who actually enrol, not just apply?\"\n- \"How many international offer holders already have their visa document?\"\n- \"Why did we lose applicants this year: a rival's offer, conditions not met, or visa problems?\"\n- \"This student emailed, chatted and phoned. Is it one record or three?\"\n- \"Who owns the postgraduate scholarship applicants?\"\n- \"Which students deferred to next year, and when do we contact them again?\"\n- \"How long does it take from first enquiry to enrolled, and where does it stall?\"\n\nThe student record system holds applications once they are formal. The CRM is where the conversation before and around the application lives: who the person is, what they asked, who talked to them and what happens next."
+    },
+    {
+      "h2": "How should the pipeline, deal types and lost reasons be set up?",
+      "md": "**Pipeline.** In **CRM → Deals**, create a pipeline per cycle, for example \"Entry 2027\", with stages that follow your process: Enquiry, Application started, Application submitted, Offer made, Offer accepted, Visa document issued (international only), Enrolled (Won), Lost. Give each stage a probability so the dashboard's **Weighted forecast** estimates the intake. One deal per applicant per intake keeps a deferral clean: close this year's deal as lost with reason Deferred and open a new one in next year's pipeline.\n\n**Deal types** (**CRM → Settings → Deal types**), each with its own fields:\n\n- **Undergraduate**: programme, qualification type, predicted grades, school\n- **Postgraduate taught**: programme, first degree and class, work experience in years\n- **Research degree**: research area, proposed supervisor, funding source\n- **International**: programme, country, English test and score, agent, visa document number and date\n\n**Lost reasons** (**CRM → Settings → Lost reasons**), offered each time a deal is closed as lost: Chose another university, Conditions not met, Visa refused, Fees or funding, Deferred, Withdrew application, Stopped replying. **Won reasons**: Programme content, Scholarship, Location, Ranking, Visit day. **Lead sources**: Website chat, WhatsApp, Education fair, Agent, School visit, Open day, Referral."
+    },
+    {
+      "h2": "Why does the visa document deserve its own stage?",
+      "md": "Because for international students it is the point after which enrolment becomes likely, and the dates around it drive the team's tasks. In the US, Study in the States (Department of Homeland Security) explains that once accepted into a Student and Exchange Visitor Program (SEVP)-certified school, students receive a Form I-20 from their designated school official (DSO). Students must have it before paying the I-901 SEVIS fee and bring it to the visa interview, and they may arrive up to 30 days before the start date listed on the Form I-20; F-1 and M-1 visas can be issued up to 365 days before the course start date (Study in the States, Students and the Form I-20, read 10 December 2026).\n\nIn the CRM that means: a custom field for the document's issue date on the International deal type, a stage that the deal enters when it is issued, and a task 30 days before the programme start for pre-arrival information. UK and other universities should use their own government's document and dates in the same way."
+    },
+    {
+      "h2": "How do chats and calls fill the records?",
+      "md": "When the website chat or WhatsApp collects a lead, the contact is found or created by email and then phone, the collected values are written on it, and the conversation is linked to the contact. The assistant's **Session Variables** decide what is collected; for admissions: `study_level`, `programme`, `intake`, `country_of_residence`, `needs_visa`. In **CRM → Settings → Custom fields**, create or refresh contact fields from what your assistants collect, and use **Show on card** for programme and intake.\n\nAn applicant who chats, then emails, then phones stays one person: **CRM → Duplicates** finds the records created with a second email address so you can merge them. Each contact's calls show their Voice QA score, and the **Call summary on the contact** template writes a short summary of each transcribed call as a comment and makes a callback task on the day a call back was promised. Interview slots and visit days set as tasks with a deadline sync both ways with Google Calendar."
+    },
+    {
+      "h2": "Which workflows keep applications moving?",
+      "md": "- **Stale deals, weekday mornings** (Workflows → Templates → Use this template): at 9:00 on weekdays, open deals that have sat in their stage for more than 7 days with no open task get a follow-up task for their owner, due tomorrow, and the manager hears how many. For Application started, 7 days is right; for Offer made in the spring, change it to 5.\n- **Deal won**: when a deal becomes WON, its owner gets three tasks (tomorrow, in 3 days, in 14 days) and the contact a welcome email. Rename the tasks \"Send enrolment checklist\", \"Check accommodation booked\" and \"Two-week settling-in check\". Its billing step can be removed.\n- **From scratch, offer holders**: **On a record changing** (Which record: A deal; Which field: stage; Only when it becomes: left empty) → **If / else** Deal › Stage › Name is Offer made, since the trigger starts on any stage change → yes: **Create task** \"Congratulations call\" (Type of task: Call; Due: in 2 days; Or a person from the run: the deal's owner; Link to deal) → **Wait** 2 weeks → **Send WhatsApp template** (From: the assistant with WhatsApp connected; Template: an approved offer-holder message; To left empty for the contact the run is about), for students who wrote to you on WhatsApp.\n- **From scratch, incomplete applications**: **On a schedule** (Monday 08:00) → **Find records** (Find: Deals; Where: stage is Application started) → **For each** → **Create task** \"Help {name} finish the application\".\n\nRun each from **Tests** before turning it on; a test writes nothing."
+    },
+    {
+      "h2": "How should calls about unfinished applications be scored?",
+      "md": "An applicant who started and stopped usually has one blocker: a missing reference, a personal statement, a test score, a fee. The officer's call should find it without pressure. If those calls are recorded, score them in **Voice QA → Departments → the department → Scoring → Rules**: a category \"Unfinished application calls\", \"What it covers\": \"an outgoing call to someone who started an application and has not submitted it\", **Only on calls it applies to**, **Weighted Scoring**.\n\nAdd **Call data** \"Blocker\" (One of a list: Reference, Personal statement, English test, Transcript, Fee, Undecided) so a workflow **On call evaluated** can create the matching task, for example asking the referee's school for the reference."
+    },
+    {
+      "h2": "Which CRM numbers should the director of admissions read?",
+      "md": "On **CRM → Dashboard**:\n\n- **Open pipeline** and **Weighted forecast**: the intake you can expect, using your stage probabilities.\n- **Win rate**: enrolled out of all closed deals, read per deal type.\n- **Avg. days to win**: from first enquiry to enrolled. A long average for postgraduates often points at slow decisions.\n- **New deals by source**: fairs, agents, chat and open days side by side, and against won deals, which source brings students who enrol.\n- **Why deals were lost**: counts per lost reason. Many Conditions not met suggests clearer entry-requirement messages; many Stopped replying suggests offer-holder contact is too thin.\n- **Deals needing attention**: the morning list for officers."
+    },
+    {
+      "h2": "What does a week in offer season look like? An example",
+      "md": "An illustration for a university admissions team of eight, not real data:\n\n- **Monday 09:00**: the stale deals workflow finds 31 deals; 19 sit in Offer made with no task. Each owner has a follow-up task due tomorrow.\n- **Monday 08:00**: the incomplete applications schedule creates 46 tasks. Officers call through them; the Blocker call data shows 18 waiting on a reference.\n- **Wednesday**: 12 international deals move to Visa document issued; the issue date is filled on each, and pre-arrival tasks are set 30 days before the programme start.\n- **Friday**: 23 deals close as lost. **Why deals were lost** shows 11 Chose another university, 7 Stopped replying, 3 Visa refused, 2 Deferred. The director moves congratulation calls earlier, from day 5 to day 2 after the offer."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for calls about unfinished applications (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Names the application",
+        "Mentions the programme and intake the applicant started applying for",
+        "10"
+      ],
+      [
+        "Finds the blocker",
+        "Asks what stopped the applicant and identifies the missing item",
+        "25"
+      ],
+      [
+        "Gives the deadline as published",
+        "States the application deadline for that intake exactly as on the website",
+        "15"
+      ],
+      [
+        "Offers specific help",
+        "Explains how to complete the missing part, or offers a contact who can help",
+        "20"
+      ],
+      [
+        "No pressure or promises",
+        "Does not promise an offer, a scholarship or a fee reduction",
+        "15"
+      ],
+      [
+        "Agrees a date",
+        "The applicant names a date to submit, or says they no longer wish to apply",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Does this replace our student record system?",
+      "a": "No. Formal applications and student records stay there. The CRM holds the conversations, people, tasks and pipeline around them; through n8n or an HTTP request step, a workflow can send a won deal to your own system."
+    },
+    {
+      "q": "Can we track agents and the students they send?",
+      "a": "Yes. Create each agency as a company in CRM → Companies, link its applicants, and add Agent as a lead source and as a field on the International deal type."
+    },
+    {
+      "q": "How do we handle a student who defers to next year?",
+      "a": "Close this year's deal as lost with the reason Deferred, then open a new deal in next year's pipeline for the same contact. The timeline keeps the whole history."
+    },
+    {
+      "q": "Can we import last year's enquiries?",
+      "a": "Yes. Contacts and deals can be imported, and Duplicates finds the people who are already in the CRM."
+    }
+  ],
+  "related": [
+    "/crm/",
+    "/industries/education/",
+    "/industries/education/crm/",
+    "/industries/university-admissions/website-chatbot/",
+    "/templates/workflow/stale-deals-weekday-mornings/",
+    "/templates/workflow/deal-won/",
+    "/blog/what-is-an-ai-crm/"
+  ],
+  "sources": [
+    {
+      "url": "https://studyinthestates.dhs.gov/students/prepare/students-and-the-form-i-20",
+      "title": "Students and the Form I-20 - Study in the States (DHS)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/crm-deal-board.png",
+    "media/screens/crm-dashboard.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/crm.json nav.*: Dashboard, Contacts, Companies, Duplicates, Tasks, Deals; crm-settings.json: Won reasons, Lost reasons, Lead sources, Deal types with own fields, Custom fields Show on card",
+    "screen crm-dashboard.png: Won revenue, Open pipeline, Weighted forecast, Win rate, Avg. days to win, New deals by source, Why deals were lost, Deals needing attention",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found or created by email then phone, values written, conversation linked",
+    "FE locales/en/crm-settings.json customFields.sync.title: Create or refresh contact fields from what your assistants collect",
+    "FEAT; CLIN: two-way Google Calendar sync of tasks with a deadline; import/export; each CRM contact's calls show their Voice QA score",
+    "API modules/workflow/templates/call-summary-on-contact.template.ts: summary on the contact, callback task on the promised day",
+    "API modules/workflow/templates/stale-deals-weekday-mornings.template.ts: 9:00 weekdays, 7 days, no open task, task due tomorrow, manager told",
+    "API modules/workflow/templates/deal-won.template.ts: three tasks (tomorrow, 3 days, 14 days), welcome email, billing HTTP step",
+    "FE locales/en/workflows-elements.json: On a record changing (Which record, Which field, Only when it becomes left empty), If / else (Deal › Stage › Name), Create task (Or a person from the run), Wait (Weeks), Send WhatsApp template (To empty = the deal's contact in a loop over deals), On a schedule, Find records, For each, On call evaluated, HTTP request",
+    "FE locales/en/voiceqa-departments.json category.*, callData.* (One of a list; workflows act on it)",
+    "API templates stickyNotes: Tests write nothing",
+    "Stage checked by name (Offer made): a stage move is announced with the stage's stored id (API apps/backoffice-api/src/modules/crm/events/record-changed.ts:36-71) and Only when it becomes compares that stored value (API apps/backoffice-api/src/modules/workflow/workflow-trigger.router.ts:701-722), so the box is left empty and the first step is If / else Deal › Stage › Name is <stage>: API apps/backoffice-api/src/modules/workflow/schema/workflow-data.ts:680-702 (the run's deal as the CRM holds it now), :135-145 (named records: id and name); API prisma/schema.prisma Deal @wf expose Stage; FE locales/en/workflows-elements.json condition.* (If / else)"
+  ],
+  "updated": "2026-12-10"
+}

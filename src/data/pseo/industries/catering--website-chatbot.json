@@ -1,0 +1,157 @@
+{
+  "set": "industries",
+  "slug": "catering/website-chatbot",
+  "lang": "en",
+  "title": "Website Chatbot for Caterers: Event Enquiries to Quotes",
+  "description": "A website chatbot for catering companies: collects event date, guests, venue and dietary needs, answers menu and service questions, and opens a quote task.",
+  "h1": "Website chatbot for catering companies",
+  "target_phrase": "website chatbot for catering companies",
+  "answer": "A website chatbot for a catering company answers the visitor planning an event: do you cater for 80 at a village hall, can you do a vegan option, do you bring staff and crockery, what is your hygiene rating. It collects the event date, guests, venue, service style and dietary needs as a CRM lead, and a workflow template turns each quote request into a task due within two hours.",
+  "takeaways": [
+    "Event details arrive complete: date, guests, venue, service style, dietary needs and budget.",
+    "Each quote request becomes a task due in two hours through a ready workflow template.",
+    "Menu, service and hire questions are answered from your menus and FAQ, at any hour.",
+    "Visitors can start a voice call from the chat with the Call button.",
+    "Your team's quote follow-up calls can be scored with their own rules."
+  ],
+  "sections": [
+    {
+      "h2": "What do people ask a caterer's website?",
+      "md": "Catering enquiries are planned in the evening and at weekends, by people comparing three or four caterers in open tabs. The first caterer to answer specifically often gets the quote request. Typical questions in a catering website chat:\n\n- \"Do you cater weddings for about 120 guests in [town] in June?\"\n- \"What's the difference between a buffet, family-style sharing and a plated meal?\"\n- \"Can you do a hog roast at a venue without a kitchen?\"\n- \"Do you provide waiting staff, crockery and linen, or just the food?\"\n- \"Is there a minimum number of guests?\"\n- \"We have three vegans, a coeliac and a nut allergy. Can you handle that?\"\n- \"Can we have a tasting before we book?\"\n- \"Do you do office lunches delivered on a weekly basis?\"\n- \"How far ahead do I need to book for December?\"\n- \"Do you need a deposit, and when is the final number due?\"\n- \"What's your food hygiene rating?\"\n- \"Can you supply a bar, or do we bring our own drinks?\"\n\nMost of these are answered by your menus, service descriptions and booking terms. What a caterer actually needs from the conversation is the event itself: date, guest count, location, service style, dietary needs and a budget. A chatbot collects that while it answers, so the first reply your team sends is a quote rather than a list of questions."
+    },
+    {
+      "h2": "How do you set up the chatbot to collect event details?",
+      "md": "**What it learns.** Under **Learning Context**, add your website under **Websites** (it is crawled with its sub-pages and kept in sync), your sample menus, service packages and booking terms as PDFs under **Documents**, and exact answers under **Questions and answers**. On **Features → What it answers**, choose **Only what it has learned**, with a **Reply to other questions** such as \"I can help with our menus, services and bookings. For anything else, leave your email and our events team will reply.\"\n\n**What it collects.** On **Session Variables**, add the event fields (names in lowercase_with_underscores):\n\n| Name | Type | What to look for |\n|---|---|---|\n| event_type | One of a list (Wedding, Corporate event, Family party, Office lunch, Funeral reception, Other) | The kind of event |\n| event_date | Text | The date or month, as written |\n| guest_count | Number | How many guests they expect |\n| venue | Text | The venue name or town, and whether it has a kitchen |\n| service_style | One of a list (Buffet, Sharing platters, Plated, Canapés, Drop-off delivery, Not sure) | How the food should be served |\n| dietary_needs | Text | Vegetarian, vegan, allergies or religious requirements mentioned |\n| budget_per_head | Text | A budget, if they give one |\n\nKeep the presets Name, Email, Phone and Intent. On **Features → Lead collection**, turn on **Collect leads**, choose **When the visitor shows interest**, and tick Name, Email, event_date and guest_count under **Fields a lead needs**. The contact is found by email, then phone, or created, the values are written on it, and the conversation is linked. Then in **CRM → Settings → Custom fields**, use **Sync assistant variables** to make the event fields contact fields.\n\n**Where it shows.** On **Publish**, use **On your website** for the chat button on every page, or **Inside a page** to put the chat beside your menus on a \"Get a quote\" page. On **Features → Suggested questions**, add three taps for first-time visitors: \"Get a quote for my event\", \"Do you cater for dietary needs?\", \"What's included in your service?\""
+    },
+    {
+      "h2": "What about hygiene ratings and allergens?",
+      "md": "Hygiene ratings come up in catering chats because people booking an event often look them up. In the UK, the Food Standards Agency's guidance on displaying your rating (GOV.UK, read 10 December 2026) says ratings run from 0, urgent improvement necessary, to 5, very good; that food businesses in Northern Ireland and Wales must by law display the sticker they are sent at or near the entrance; and, for online ordering, that the rating should appear anywhere before the point where a customer selects food or places an order, including on social media channels where orders can be placed through a messaging service. Check the scheme where you trade.\n\nGive the chatbot one exact answer under **Questions and answers**: \"Our food hygiene rating is [5], awarded by [council] on [date]. You can see it on the official ratings website: [link].\" Update it the day a new inspection is published.\n\nAllergens need a person. A caterer cooks dozens of dishes in one kitchen, and what is safe for a guest depends on the final menu. In **Custom instructions** on **Assistant Persona**: \"Note every dietary need and allergy the visitor mentions in the event details. Say that our chef confirms allergen information for the final menu in writing. Never say a dish is safe for an allergy.\""
+    },
+    {
+      "h2": "Which conversations go to a person?",
+      "md": "On **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**:\n\n> Hand over when the event is within [10] days; when the visitor has a booking and wants to change numbers, menu or timings; when they report a problem with a past event; when they ask about a funeral reception for this week; or when they ask for a price on a menu that is not in our packages.\n\nThe visitor sees \"Connecting you to an operator…\", the assistant stops replying, and the chat waits for your team in **Messages → Conversations**. Set **Features → Chat hours** to match the office: outside them the chat button is hidden, which suits a small team that cannot answer a handed-over chat at 22:00. Many caterers prefer **Always** with lead collection on, so evening planners leave their details anyway.\n\nFor people who would rather talk, turn on **Show the Call button in the chat** on the **Voice** page: visitors talk to the assistant by voice from the chat. With **Features → Support requests**, turn on **Calls and contact requests**: a visitor can ask for a call back, and each request opens in your Inbox and is emailed to your team."
+    },
+    {
+      "h2": "Which questions and answers should a caterer load?",
+      "md": "Add these under **Learning Context → Questions and answers**, replacing the [brackets]. The [catering company assistant starter](/templates/assistant-starter/catering-company/) holds a full persona and a longer answer set.\n\n1. **Q:** What's the minimum number of guests? **A:** [Our minimum is 25 guests for staffed events and 10 for drop-off platters.]\n2. **Q:** Do you need a kitchen at the venue? **A:** [Not for buffets and canapés. For plated meals we need power and a clear area of about [3 × 3 m]; we bring mobile ovens if there is no kitchen.]\n3. **Q:** Are staff, crockery and linen included? **A:** [Staffed packages include chefs, serving staff, crockery, cutlery and linen. Drop-off orders come on disposable or returnable platters.]\n4. **Q:** Can we have a tasting? **A:** [Yes, for weddings and events over [60] guests, after a provisional booking. Tastings are on [Wednesday afternoons].]\n5. **Q:** How far ahead should we book? **A:** [3 to 6 months for summer Saturdays and December; 2 weeks is usually enough for office lunches.]\n6. **Q:** When do you need final numbers? **A:** [Final guest numbers and dietary requirements [14 days] before the event.]\n7. **Q:** Do you supply drinks? **A:** [We can supply soft drinks, tea and coffee. For a bar we work with [partner bar company].]\n8. **Q:** Do you travel outside [town]? **A:** [Yes, within [50 miles]. Further afield, ask for a quote.]"
+    },
+    {
+      "h2": "Which workflow turns a chat into a quote?",
+      "md": "Use the ready template: **Workflows → Templates → Quote request from a chat → Use this template**. It runs once per chat when the collected values are first updated. If the **Intent** the assistant collected contains \"quote\", it creates a task to prepare the quote due in 2 hours, with the transcript in its notes, tells the person who has it, and, when the visitor left an email, emails them that the quote is on its way.\n\nBefore you turn it on:\n\n- change the task's owner from the account owner to your events coordinator;\n- add event_date, guest_count, venue, service_style and dietary_needs to the task notes, so the coordinator prices without opening the chat;\n- word the visitor's email in your own voice (\"Thanks for asking about your [event_type] on [event_date]. Our events team will send your quote today.\").\n\nOpen **Tests**, pick a real chat and run it; a test runs the steps without creating anything. The [catering CRM page](/industries/catering/crm/) shows the pipeline these quotes then move through."
+    },
+    {
+      "h2": "How should quote follow-up calls be scored?",
+      "md": "Many catering quotes are won on a phone call the day after the chat, when the coordinator walks the client through the menu. Score those calls in **Voice QA → Departments → (Events sales) → Scoring → Rules**, **Weighted Scoring**, with a category \"Quote follow-up\" (\"What it covers\": \"A coordinator calls a client about a catering quote they asked for\"), scored **Only on calls it applies to**, rules set to **Outgoing** as in the table on this page. Add an **Outcome** \"Provisionally booked\" (Yes or No) with reasons \"Over budget\", \"Date taken\", \"Chose another caterer\", \"Still comparing\"."
+    },
+    {
+      "h2": "Which numbers should a catering owner watch?",
+      "md": "- **Enquiries with complete event details**: leads created by the chat on **CRM → Contacts** with event_date and guest_count filled.\n- **Quote tasks done on time**: the template's tasks on **CRM → Tasks**, against their 2-hour due time.\n- **Questions people ask most**: intents on the assistant's **Analytics** page. Many venue-kitchen questions may mean the website should say it plainly.\n- **Why quotes are not booked**: the \"Provisionally booked\" outcome reasons in **Voice QA → Reports → Progress**.\n- **Satisfaction**: the **NPS Survey** at the end of the chat, if you turn it on in **Features**."
+    },
+    {
+      "h2": "What does a week of catering chats look like? An example",
+      "md": "An illustration, not data from a real caterer. A catering company with a 6-person kitchen, doing weddings, corporate lunches and family parties:\n\n- **Sunday 21:30**: a couple asks about a June wedding for 110 in a barn with no kitchen. The chatbot answers the kitchen question from the Q&A, collects the date, guests, venue and \"two vegans, one coeliac\", and they leave their email. The quote task is created at once, due two hours later, and is the first thing the coordinator sees on Monday.\n- **Monday 9:20**: the coordinator prices the barn wedding with mobile ovens and sends the quote; Tuesday's follow-up call scores 88 and ends Provisionally booked: Yes.\n- **Tuesday 13:00**: an office manager asks about weekly sandwich lunches for 30 people. The chat collects the start date and budget; the coordinator calls back the same afternoon.\n- **Wednesday**: someone asks about the hygiene rating; the chatbot gives the rating and the link to the official site.\n- **Friday 17:45**: a visitor writes that her mother's funeral reception is next Thursday. The chat is handed over at once, and the owner answers personally from **Messages**."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for coordinators' quote follow-up calls (scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Refers to the enquiry",
+        "Coordinator names the event, the date and the guest count from the chat in the first minute",
+        "10"
+      ],
+      [
+        "Checks the venue",
+        "Coordinator asks about kitchen access, power, set-up time and any venue rules",
+        "15"
+      ],
+      [
+        "Goes through dietary needs",
+        "Coordinator repeats each dietary need and allergy noted and says how the chef will handle and confirm it",
+        "20"
+      ],
+      [
+        "Explains what is included",
+        "Coordinator says what the price covers: food, staff, equipment, travel, service charge",
+        "15"
+      ],
+      [
+        "States booking terms",
+        "Coordinator states the deposit, the final-numbers deadline and the cancellation terms",
+        "15"
+      ],
+      [
+        "Asks for the decision",
+        "Coordinator asks whether the client wants to hold the date and by when they will decide",
+        "15"
+      ],
+      [
+        "Confirms in writing",
+        "Coordinator says the updated quote or provisional booking will follow by email",
+        "10"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Can the chatbot give an exact price for our event?",
+      "a": "It answers from the menus and packages you load. A full quote is prepared by your team: the Quote request from a chat template makes a task due in two hours with the event details in it."
+    },
+    {
+      "q": "Where do the event details end up?",
+      "a": "In the CRM. With lead collection on, the contact is found or created, the collected event fields are written on it and the chat is linked, and the session variables can become contact fields."
+    },
+    {
+      "q": "Can a visitor talk to someone instead of typing?",
+      "a": "Yes. Turn on Show the Call button in the chat on the Voice page, and Calls and contact requests on Features for people who want a call back from your team."
+    },
+    {
+      "q": "Does it handle allergy questions?",
+      "a": "It records every dietary need and allergy in the event details and tells the visitor that your chef confirms allergen information for the final menu in writing."
+    },
+    {
+      "q": "Can we put the chat on our quote page only?",
+      "a": "Yes. On Publish, choose Inside a page to embed the chat in a page at the size you set, or use On your website for a chat button on every page."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/templates/assistant-starter/catering-company/",
+    "/industries/catering/crm/",
+    "/industries/event-venues/website-chatbot/",
+    "/blog/workflow-automation-templates-sales-support/",
+    "/blog/add-ai-chatbot-to-your-website/",
+    "/integrations/website-chat-widget/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.gov.uk/government/publications/fhrs-displaying-your-rating/fhrs-displaying-your-rating",
+      "title": "FHRS: Displaying your rating - Food Standards Agency (GOV.UK)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/learning-context-websites.png",
+    "media/screens/workflow-templates.png",
+    "media/screens/crm-contacts-list.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Websites (crawled with sub-pages, kept in sync), Documents (PDF), Questions and answers",
+    "FE locales/en/agents-features.json scope.*: What it answers, Only what it has learned, Reply to other questions; questions.*: Suggested questions; leads.*: Collect leads, When the visitor shows interest, Fields a lead needs; requests.contactLabel: Calls and contact requests (opens in Inbox, emailed to team); hours.*: Chat hours (outside them the chat button is hidden); nps.*: NPS Survey",
+    "FE locales/en/agents-variables.json: Session Variables types, presets Name, Email, Phone, Intent; lowercase_with_underscores",
+    "CLIN: API modules/crm/lead/lead.service.ts createInternal: contact found by email then phone or created, values written, conversation linked",
+    "FE locales/en/crm-settings.json customFields.sync.*: Sync assistant variables (create or refresh contact fields from what assistants collect)",
+    "FE locales/en/agents.json publish.*: On your website, Inside a page",
+    "FE locales/en/agents.json persona.*: Custom instructions; handoff.*: Your own reasons, Connecting you to an operator..., waits in Messages",
+    "FE locales/en/agents-voice.json chatCall.*: Show the Call button in the chat",
+    "API apps/backoffice-api/src/modules/workflow/templates/quote-request-from-chat.template.ts: once per chat on collected info, intent contains quote, task due in 2 hours with transcript, notify, email the visitor when an email was left; account owner until changed",
+    "FE locales/en/voiceqa.json add.form Weighted Scoring; voiceqa-departments.json category.*, outcome.*; voiceqa-reports.json missed.*",
+    "FEAT; screen assistant-analytics.png: Analytics intents; API templates stickyNotes: Tests"
+  ],
+  "updated": "2026-12-10"
+}

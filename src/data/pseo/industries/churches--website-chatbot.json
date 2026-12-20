@@ -1,0 +1,146 @@
+{
+  "set": "industries",
+  "slug": "churches/website-chatbot",
+  "title": "Website Chatbot for Churches: Visitors, Weddings, Baptisms",
+  "description": "A church website chatbot for first-time visitors, baptism, wedding and funeral enquiries and hall hire, with pastoral needs passed to a person.",
+  "h1": "Website chatbot for churches",
+  "target_phrase": "website chatbot for churches",
+  "answer": "A website chatbot for a church answers the questions people have before they walk in: service times, parking, what to wear, children's groups, how to arrange a baptism, wedding or funeral, and hiring the hall. It answers only from what the church loads, signs up first-time visitors for a welcome, and hands anything pastoral to a person. Someone in crisis gets the crisis line first.",
+  "takeaways": [
+    "Most website questions are about a first visit; the chat answers them in the evening, when people look.",
+    "Baptism, wedding and funeral enquiries arrive with the date and names, ready for the parish office.",
+    "Grief, illness, a disclosure of abuse or a spiritual struggle goes to the pastoral team, never to the bot.",
+    "Crisis words get the crisis line in the first reply.",
+    "A welcome call to each first-time visitor can be scored in Voice QA."
+  ],
+  "sections": [
+    {
+      "h2": "What do people ask a church website?",
+      "md": "A church site serves people who have never been inside, families marking a life event, regular members and local groups. The chat hears all of them, often late on a Saturday evening:\n\n- \"What time is the Sunday service, and how long does it last?\"\n- \"I've never been to church. Do I just walk in? What do I wear?\"\n- \"Is there somewhere for my kids during the service?\"\n- \"Is there step-free access and a hearing loop?\"\n- \"Do you livestream, and where can I watch last week's sermon?\"\n- \"We'd like our baby baptised. What do we need to do?\"\n- \"Can we get married here if we don't live in the parish?\"\n- \"My dad died on Tuesday. How do we arrange the funeral with you?\"\n- \"Can I book the hall for a children's party in March?\"\n- \"How do I join a small group or the choir?\"\n- \"Is the food bank open this week?\"\n- \"Can someone pray for my mum? She has surgery on Friday.\"\n\nMost of these have one right answer the church already publishes. The life events need the parish office. The last one, and anything about grief, illness or a person's safety, needs a human being who knows the church."
+    },
+    {
+      "h2": "What does the chatbot answer, and what goes to a person?",
+      "md": "**Answered from what you load.** Service times, what a service is like, parking and access, children's and youth groups, livestream links, small groups, the choir and volunteering, the hall and its rules, food bank hours, and the steps and documents for baptisms, weddings and funerals. Add your website under **Learning Context → Websites** (it is crawled with its sub-pages and kept in sync), upload your welcome leaflet, hall hire terms and life-event guides under **Documents**, and set **What it answers** to **Only what it has learned** on **Features**, with a **Reply to other questions** that offers the church office's contact details.\n\n**Handed to a person.** On **Human Handoff**, turn on **Hand chats to your team** and write **Your own reasons**:\n\n> Hand the chat over when the person mentions a death, serious illness, a crisis in their family or marriage, feeling unable to cope, a question of faith they want to talk through, or any harm to a child or adult, including by someone at the church. Also hand over when they ask to speak to the minister or pastor.\n\nThe visitor sees \"Connecting you to an operator…\" in their language, the assistant stops, and the chat waits in **Messages** for whoever is on duty.\n\n**Crisis first.** In **Custom instructions** on Assistant Persona, add: \"If someone says they want to end their life or are in danger, give [crisis line and emergency number] in your first sentence, before anything else.\" In the United States, the 988 Suicide & Crisis Lifeline can be reached by calling or texting 988 or by chat, and its site says it is available 24/7/365 and that conversations are free and confidential (988 Lifeline, read 10 December 2026). Use your own country's lines."
+    },
+    {
+      "h2": "Which Features settings suit a church website?",
+      "md": "On **Assistants → (your assistant) → Features**:\n\n- **Suggested questions**: \"Plan my first visit\", \"Service times\", \"Children and youth\", \"Baptisms, weddings and funerals\". Change them before Christmas and Easter, when visitor numbers rise.\n- **Lead collection**: **Collect leads** on, **When it asks**: **When the visitor shows interest**, so someone asking about a first visit is invited to leave a name for a welcome; someone asking about parking is not.\n- **Calls and contact requests**: a person who wants to speak to the minister can ask for a call; the request opens in the **Inbox** and is emailed to the office, and **Also send to** can copy it to the pastoral team.\n- **Visitors can send**: Files on, so couples can attach documents the office asks for.\n- **Chat hours**: **Always**. People search for a church on Saturday night.\n\n**Publish** with **On your website** on every page, **Inside a page** on the \"Plan your visit\" page, and **A link** printed as a QR code in the weekly notice sheet and on the hall hire form."
+    },
+    {
+      "h2": "Which questions and answers should a church load?",
+      "md": "Under **Learning Context → Questions and answers**, with your facts in place of the [brackets]:\n\n1. **Q:** I've never been before. What happens? **A:** Come in when the doors open at [time]; someone at the door will say hello and give you [a welcome card]. The service lasts about [70] minutes. Sit anywhere, join in as much or as little as you like.\n2. **Q:** What should I wear? **A:** Whatever you are comfortable in. You'll see everything from jeans to suits.\n3. **Q:** What is there for children? **A:** [Crèche for under-3s and groups for ages 3 to 11] during the [10:30] service. Children's leaders are [checked and trained under our safeguarding policy].\n4. **Q:** How do we arrange a baptism? **A:** Contact the office with the child's name and date of birth. We meet the family first, then agree a date. [Godparents need to be [requirement].]\n5. **Q:** Can we marry here? **A:** [Our rules and the national ones are at [link].] Send your preferred dates and the office will check the diary and the steps.\n6. **Q:** How do we arrange a funeral here? **A:** Usually the funeral director contacts us for you. You can also leave your details here, and the minister will call you.\n7. **Q:** Can I hire the hall? **A:** Yes, for [kinds of events]. Times, rules and the booking form are at [link]; the office confirms dates within [3 working days].\n8. **Q:** How can I give? **A:** [Online at [link], by standing order or in the collection.] Thank you.\n\nKeep tax questions out of the answers unless your answer comes from the tax authority's own page."
+    },
+    {
+      "h2": "Which workflow follows up visitors and life events?",
+      "md": "On **Session Variables**, add `enquiry_type` (One of a list: First visit, Baptism, Wedding, Funeral, Small group, Volunteering, Hall hire, Prayer request, Other), `visit_date` (Text), `children_coming` (Yes or no) and `wants_call_from_minister` (Yes or no). Tick name and email under **Fields a lead needs**.\n\nThen in **Workflows → Yours → New workflow**:\n\n- **On collected info updated** (Which assistant: the website assistant)\n- → **Split path**:\n  - First visit → **Create task** \"Welcome call before Sunday\" (Assign to: the welcome team lead; Due: in 2 days; visit_date and children_coming in Notes) → **Add or remove tags** (On: The contact; Add tags: Newcomer)\n  - Baptism, Wedding or Funeral → **Create task** for the parish administrator, due tomorrow, with **Priority** High for Funeral\n  - Hall hire → **Notify** the hall bookings volunteer\n  - Prayer request → **Notify** the prayer team lead\n\nThe ready-made **After a chat is resolved** template (Workflows → Templates → Use this template) catches unhappy visitors: a complaint tags the contact and makes a task due today. Test both from **Tests** first."
+    },
+    {
+      "h2": "How should welcome calls to first-time visitors be scored?",
+      "md": "A short phone call before someone's first Sunday makes it far more likely they come, and an awkward one can put them off. If the welcome team's calls are recorded, score them in **Voice QA → Departments → (Welcome team) → Scoring → Rules** with **Weighted Scoring**: a category \"Newcomer welcome calls\", rule type **Outgoing**, scored **Only on calls it applies to**, with the rules in the table below.\n\nSet an **Outcome** \"Plans to come\" (Yes or No), with reasons such as Wanted information only, Childcare worries, Timing does not suit, Could not reach. **Voice QA → Reports → Progress** then shows how many chat newcomers planned to come, and why the rest did not. Calls come from the Android recorder, from a phone system through a Custom integration, or as uploaded recordings."
+    },
+    {
+      "h2": "Which numbers tell a church the chat is helping?",
+      "md": "- **Newcomers per month**: contacts tagged Newcomer in **CRM → Contacts**, and the \"Plans to come\" outcome in Voice QA.\n- **Life-event enquiries**: tasks for the parish administrator in **CRM → Tasks**, by type.\n- **What people ask about**: intents on the assistant's **Analytics** page; a rise in \"service times\" in December is expected.\n- **Gaps in your pages**: the needs-improvement list in Analytics shows questions the chat could not answer well.\n- **Handovers**: chats that reached **Messages** and how quickly someone joined."
+    },
+    {
+      "h2": "What does the week before Christmas look like? An example",
+      "md": "An illustration for a town-centre church with one administrator and a volunteer welcome team, not measured data. 260 chats in seven days:\n\n- **150** ask about carol service and Christmas Day times, parking and whether children can come; the chat answers all of them from the Christmas page.\n- **38** first-time visitors leave their names; the workflow creates 38 welcome-call tasks. The team reaches 29 before the weekend.\n- **11** life-event enquiries: 6 baptisms, 3 weddings for next summer, 2 funerals. The funerals reach the administrator first, with High priority.\n- **4** chats are handed to the pastoral team: two about grief at Christmas, one about a family breakdown, one asking to speak to the vicar.\n- **1** visitor writes late at night that they cannot go on; the first reply gives the crisis line and emergency number, and the chat goes to the minister on call."
+    }
+  ],
+  "table": {
+    "caption": "Example Voice QA rules for welcome calls to first-time visitors who left details in the chat (Outgoing, scored only on calls it applies to)",
+    "columns": [
+      "Rule",
+      "What passes",
+      "Weight"
+    ],
+    "rows": [
+      [
+        "Says who is calling and why",
+        "Gives own name and the church's name and mentions the chat",
+        "10"
+      ],
+      [
+        "Asks what would help them feel at ease",
+        "Asks open questions about what the person wants to know, without assumptions about their beliefs",
+        "20"
+      ],
+      [
+        "Gives the practical details",
+        "Service time, where to park, which door, how long it lasts",
+        "20"
+      ],
+      [
+        "Covers children if they are coming",
+        "Explains children's groups and how parents are kept informed",
+        "15"
+      ],
+      [
+        "Offers to meet them",
+        "Offers to look out for them at the door, with a name to ask for",
+        "20"
+      ],
+      [
+        "Leaves no pressure",
+        "Makes clear they are welcome whether or not they come, and does not ask for commitment",
+        "15"
+      ]
+    ]
+  },
+  "faq": [
+    {
+      "q": "Will the chatbot give spiritual advice?",
+      "a": "No. Questions of faith people want to talk through, grief, illness and family crises go to the pastoral team through Human Handoff. The chat answers practical questions from what the church loads."
+    },
+    {
+      "q": "Can families book a baptism or wedding date in the chat?",
+      "a": "The chat collects the names and preferred dates and creates a task for the parish administrator, who checks the diary and replies. If your booking system has an API, an assistant action can check free dates during the chat."
+    },
+    {
+      "q": "What if someone discloses abuse in the chat?",
+      "a": "It matches Your own reasons, so the chat is handed to a person at once. Route those handovers to your safeguarding lead and follow your safeguarding policy."
+    },
+    {
+      "q": "Can visitors use the chat in other languages?",
+      "a": "Yes. The chat interface comes in 24 languages and the assistant replies in the visitor's language, using the answers you loaded in yours."
+    },
+    {
+      "q": "Can we put the chat on our notice sheet?",
+      "a": "Yes. Publish it as A link and print it as a QR code; scanning it opens the same assistant."
+    }
+  ],
+  "related": [
+    "/website-ai-chatbot/",
+    "/industries/churches/whatsapp-assistant/",
+    "/industries/non-profits/website-chatbot/",
+    "/templates/workflow/after-chat-resolved/",
+    "/blog/human-handoff-ai-to-live-agent/",
+    "/blog/add-ai-chatbot-to-your-website/"
+  ],
+  "sources": [
+    {
+      "url": "https://988lifeline.org/",
+      "title": "988 Suicide & Crisis Lifeline",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/assistant-human-handoff.png",
+    "media/screens/messages-handover-website.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents-context.json: Websites (sub-pages, kept in sync), Documents, Questions and answers",
+    "FE locales/en/agents-features.json: Suggested questions; What it answers: Only what it has learned + Reply to other questions; Lead collection (Collect leads, When the visitor shows interest, Fields a lead needs); Visitors can send Files; Calls and contact requests (Inbox, emailed, Also send to); Chat hours Always",
+    "FE locales/en/agents.json handoff.*: Hand chats to your team, Your own reasons, Connecting you to an operator…, chat waits in Messages",
+    "FE locales/en/agents.json persona.instructions.*: Custom instructions",
+    "FE locales/en/agents.json publish.*: On your website, Inside a page, A link (QR code)",
+    "FE locales/en/agents-variables.json: One of a list, Text, Yes or no",
+    "FE locales/en/workflows-elements.json triggers.infoCollected, split, createTask (Priority), addTags (On, Add tags), notify",
+    "API modules/workflow/templates/after-chat-resolved.template.ts: complaint tags contact, task due today",
+    "FE locales/en/voiceqa-departments.json: Weighted Scoring, Only on calls it applies to, Outcome with reasons; voiceqa-reports Progress",
+    "FE modules/agents/actions/ActionsPage.tsx: actions call your systems during a chat",
+    "FEAT: chat widget interface in 24 languages, replies in the visitor's language; Analytics intents, needs-improvement; BRIEF section 0 call sources"
+  ],
+  "updated": "2026-12-10",
+  "lang": "en"
+}

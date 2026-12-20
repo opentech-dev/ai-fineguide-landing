@@ -1,0 +1,79 @@
+---
+/**
+ * /changes/about/ — how the weekly source check works (scripts/changes/check.mjs): what is read, how often, how it
+ * identifies itself, what counts as a change, what is published, and how a company asks for a correction. Always
+ * published, also before the first change; its Markdown copy is /changes/about/index.md (src/changes/about.ts).
+ */
+import Layout from '../../../layouts/Layout.astro';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+import ClosingCta from '../../../components/ClosingCta.astro';
+import { useTranslations } from '../../../i18n/utils';
+import { LABELS as CL } from '../../../components/compare/labels';
+import { SITE } from '../../../changes/data';
+import { ABOUT } from '../../../changes/about';
+
+const t = useTranslations('en');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: ABOUT.title,
+  url: `${SITE}/changes/about/`,
+  inLanguage: 'en',
+  description: ABOUT.description,
+  ...(ABOUT.lastRun ? { dateModified: ABOUT.lastRun } : {}),
+  publisher: { '@id': `${SITE}/#org` },
+};
+const h2 = 'text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]';
+---
+
+<Layout
+  title={ABOUT.title}
+  description={ABOUT.description}
+  lang="en"
+  ogImage="/images/og/pseo-changes.png"
+  jsonLd={jsonLd}
+  hreflang={[['en', '/changes/about/']]}
+  breadcrumb={[['/changes/', 'What changed'], ['/changes/about/', 'How it works']]}
+  alternates={[{ type: 'text/markdown', href: `${SITE}/changes/about/index.md`, title: `${ABOUT.title} (Markdown)` }]}
+>
+  <Navbar t={t} lang="en" />
+  <main id="main-content">
+    <section class="pt-36 pb-14 md:pt-44 md:pb-16 px-6">
+      <div class="max-w-7xl mx-auto">
+        <p class="eyebrow mb-5"><a href="/changes/" class="hover:underline">What changed</a>{ABOUT.lastRunLong && <><span aria-hidden="true"> · </span>Last check <time datetime={ABOUT.lastRun}>{ABOUT.lastRunLong}</time></>}</p>
+        <h1 class="font-[var(--font-display)] text-[clamp(2.1rem,7vw,2.75rem)] sm:text-5xl md:text-6xl font-semibold tracking-tight leading-[1.06] text-[var(--color-foreground)] text-balance max-w-5xl">How we re-check the pages we cite</h1>
+        <div class="mt-10 max-w-4xl rounded-xl border border-[var(--color-border)] band-tint px-6 py-6 md:px-8 md:py-7">
+          <p class="eyebrow mb-3">{CL.en.shortAnswer}</p>
+          <p class="text-lg md:text-xl text-[var(--color-foreground)] leading-relaxed text-pretty">{ABOUT.answer}</p>
+        </div>
+        {ABOUT.status && <p class="mt-6 max-w-4xl text-base text-[var(--color-muted)] leading-relaxed">{ABOUT.status}</p>}
+      </div>
+    </section>
+
+    {ABOUT.sections.map((s, i) => (
+      <section class={`py-12 md:py-14 px-6 ${i === 0 ? 'border-t border-[var(--color-border)]/60' : ''}`}>
+        <div class="max-w-7xl mx-auto">
+          <h2 class={h2}>{s.h2}</h2>
+          <div class="mt-6 max-w-4xl space-y-4">
+            {s.paragraphs.map((p) => <p class="text-base md:text-lg text-[var(--color-foreground)] leading-relaxed" set:html={p.html} />)}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <section class="py-12 md:py-14 px-6 border-t border-[var(--color-border)]/60">
+      <div class="max-w-7xl mx-auto">
+        <p class="text-base text-[var(--color-muted)]">
+          More: <a href="/changes/" class="font-semibold text-[var(--color-primary)] hover:underline">What changed</a> ·
+          <a href="/alternatives/" class="font-semibold text-[var(--color-primary)] hover:underline">Alternatives</a> ·
+          <a href="/vs/" class="font-semibold text-[var(--color-primary)] hover:underline">X vs Y</a> ·
+          <a href="/compare/" class="font-semibold text-[var(--color-primary)] hover:underline">Fineguide comparisons</a>
+        </p>
+        <p class="mt-4 px-0 text-sm text-[var(--color-muted)]">This page as Markdown: <a href="/changes/about/index.md" class="underline underline-offset-4" type="text/markdown">/changes/about/index.md</a></p>
+      </div>
+    </section>
+    <ClosingCta lang="en" rule heading="Try Fineguide on your own customers" body="Start on the Free plan with 200 credits, no card needed, or book a 30-minute walkthrough." ctaPrimary={CL.en.ctaPrimary} ctaSecondary={CL.en.ctaSecondary} />
+  </main>
+  <Footer t={t} lang="en" />
+</Layout>

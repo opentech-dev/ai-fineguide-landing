@@ -1,0 +1,13 @@
+---
+// /templates/<kind>/ — the templates of one kind (scorecards, FAQ starters, workflows, call scripts …).
+import PseoHub from '../../../components/pseo/PseoHub.astro';
+import { pseoRecords, parts } from '../../../pseo/site';
+
+export async function getStaticPaths() {
+  const kinds = [...new Set((await pseoRecords('templates')).map((r) => parts(r)[0]))];
+  return kinds.map((kind) => ({ params: { kind } }));
+}
+const { kind } = Astro.params as { kind: string };
+---
+
+<PseoHub set="templates" kind={kind} />

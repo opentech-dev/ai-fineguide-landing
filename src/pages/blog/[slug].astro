@@ -16,6 +16,7 @@ import PostCard from '../../components/blog/PostCard.astro';
 import BlogCta from '../../components/blog/BlogCta.astro';
 import { getLocalizedPath, LANGS, useTranslations, type Lang } from '../../i18n/utils';
 import { FOUNDER, founderRef } from '../../data/people';
+import { BLOG_TITLE_MAX, blogPageTitle } from '../../data/blog-titles';
 import { absolute, blogPosts, categoryPath, longDate, relatedTo, SITE, tagPath, type RenderedPost } from '../../blog';
 
 export async function getStaticPaths() {
@@ -26,8 +27,9 @@ export async function getStaticPaths() {
 const { post, all } = Astro.props as { post: RenderedPost; all: RenderedPost[] };
 const t = useTranslations('en');
 const url = `${SITE}${post.path}`;
-// A title Google shows whole: the brand only when it still fits in about 60 characters.
-const title = post.title.length + ' | Fineguide Blog'.length <= 62 ? `${post.title} | Fineguide Blog` : post.title;
+// A title Google shows whole (60 characters): a shorter one for long post titles, the brand only when it still fits.
+const title = blogPageTitle(post.slug, post.title);
+if (title.length > BLOG_TITLE_MAX) console.warn(`[blog] title over ${BLOG_TITLE_MAX} characters, add a short one in src/data/blog-titles.ts: ${post.slug} (${title.length})`);
 const cover = post.coverUrl ? absolute(post.coverUrl) : undefined;
 // The contents list the post's top heading level and the one under it (some posts start at ###).
 const top = Math.min(...post.headings.map((h) => h.depth).filter((d) => d >= 2), 9);
@@ -35,6 +37,9 @@ const toc = post.headings.filter((h) => h.depth === top || h.depth === top + 1);
 const showToc = toc.filter((h) => h.depth === top).length >= 3;
 const related = relatedTo(post, all);
 const topic = post.categories[0];
+// A tag that repeats one of the post's categories ("CRM" as both) is shown once, as the category.
+const isCategory = new Set(post.categories.map((c) => c.toLowerCase()));
+const extraTags = post.tags.filter((tg) => !isCategory.has(tg.toLowerCase()));
 const updated = post.updatedAt.slice(0, 10) !== post.publishedAt.slice(0, 10);
 const initial = post.author.replace(/^The\s+/i, '').charAt(0).toUpperCase();
 // The founder's byline links to his profile, in the post's language where the site has one.
@@ -72,7 +77,7 @@ const authorPath = post.author === FOUNDER.name
     isPartOf: { '@id': `${SITE}/blog/#blog` },
     inLanguage: post.lang,
     ...(topic ? { articleSection: topic } : {}),
-    keywords: [...post.categories, ...post.tags],
+    keywords: [...post.categories, ...extraTags],
     wordCount: post.words,
     timeRequired: `PT${post.minutes}M`,
     isAccessibleForFree: true,
@@ -121,10 +126,10 @@ const authorPath = post.author === FOUNDER.name
           )}
           <div>
             <div class="b-prose" set:html={post.html} />
-            {(post.categories.length > 0 || post.tags.length > 0) && (
+            {(post.categories.length > 0 || extraTags.length > 0) && (
               <p class="b-tags">
                 {post.categories.map((c) => <a href={categoryPath(c)} rel="tag">{c}</a>)}
-                {post.tags.map((tg) => <a href={tagPath(tg)} rel="tag">{tg}</a>)}
+                {extraTags.map((tg) => <a href={tagPath(tg)} rel="tag">{tg}</a>)}
               </p>
             )}
           </div>

@@ -1,0 +1,117 @@
+{
+  "set": "templates",
+  "slug": "assistant-starter/saas-company",
+  "lang": "en",
+  "title": "SaaS Support AI Assistant Starter: Persona and 20 Q&As",
+  "description": "A SaaS support assistant starter: persona, 20 account and billing answers, five variables including churn_risk, Features settings and handoff reasons.",
+  "h1": "SaaS company support assistant starter",
+  "target_phrase": "saas support ai assistant template",
+  "answer": "This starter sets up a SaaS product's support assistant: a persona that answers only from your docs in numbered steps and never invents a setting, 20 questions and answers about trials, tiers, billing, sign-in, roles and data, five session variables including churn_risk, the Features settings for support requests, and handoff reasons for cancellations, billing disputes, outages and security questions.",
+  "takeaways": [
+    "Persona rules: docs only, exact menu names, no promised features or dates.",
+    "20 account and billing answers that docs sites often leave out.",
+    "churn_risk and feature_requested turn support chats into signals for customer success.",
+    "Features settings and handoff text are ready to paste."
+  ],
+  "sections": [
+    {
+      "h2": "The persona",
+      "md": "Paste each line into the matching field on **Assistant Persona**. Replace everything in [brackets].\n\n```text\nASSISTANT PERSONA\nName:            Ada\nCompany:         [Product name]\nRole:            customer support (pick the closest role in the list)\nWelcome message: Hi, I'm Ada from [Product name] support. Ask me how to do something in\n                 [Product name], or about your account and billing. If something is broken,\n                 I'll get it to our team.\nManner of speaking: friendly and precise\nPersuasiveness:     low (help users succeed; sales questions go to the sales team)\nVerbosity:          medium (step-by-step answers, numbered, with the link to the article)\nFollow-up questions: on\n\nCUSTOM INSTRUCTIONS\n- You support [Product name], a [what it does] used by [who uses it].\n- Answer only from the documentation and pages you have learned. When you answer a how-to\n  question, give numbered steps and the link to the help article.\n- Use the exact names of menus and buttons from the docs. If the docs do not mention a\n  setting, say you cannot find it and offer a support request. Never invent a setting.\n- Never promise a feature, a release date or a fix date.\n- Never change, confirm or discuss another person's account. Account changes are made by\n  the account's admin.\n- For bugs, ask what the user did, what they expected, what happened, and their browser or\n  app version, then offer the support request button.\n- Billing disputes, refunds, cancellations and personal-data requests go to a person.\n```"
+    },
+    {
+      "h2": "The 20 questions and answers",
+      "md": "Add each pair under **Learning Context → Questions and answers**. Your docs teach the product; these pairs fix the wording of account, billing and policy answers that must be exact.\n\n```text\nQUESTIONS AND ANSWERS (Learning Context -> Questions and answers)\n\n1. Q: How long is the trial?\n   A: [14] days with every feature of the [tier] tier. No card is needed to start.\n\n2. Q: What happens when my trial ends?\n   A: Your workspace stays as it is but becomes read-only until an admin picks a tier.\n      Nothing is deleted for [30] days.\n\n3. Q: How do I change to a different tier?\n   A: Admins change tier under [Settings -> Billing -> Change tier]. Upgrades apply at once;\n      downgrades apply from the next billing date.\n\n4. Q: Can we pay yearly instead of monthly?\n   A: Yes. Switch under [Settings -> Billing]. Yearly billing costs [two months less] than\n      paying monthly for a year.\n\n5. Q: Where do I download invoices?\n   A: Admins find every invoice under [Settings -> Billing -> Invoices] as PDF.\n\n6. Q: How do I add our VAT or tax ID?\n   A: Add it under [Settings -> Billing -> Company details]. It appears on every invoice\n      issued after you save it.\n\n7. Q: Which payment methods do you accept?\n   A: [Card and SEPA direct debit. Yearly contracts can pay by bank transfer.]\n\n8. Q: I forgot my password.\n   A: Use \"Forgot password\" on the sign-in page. The reset link is valid for [1 hour]. If you\n      sign in with SSO, reset the password with your company's identity provider instead.\n\n9. Q: A user lost the phone with their two-factor app. What now?\n   A: An admin can reset two-factor for that user under [Settings -> Team -> the user ->\n      Reset 2FA]. The user sets it up again at the next sign-in.\n\n10. Q: Do you support single sign-on?\n    A: Yes, SAML SSO with [identity providers] on the [tier] tier. Setup steps: [docs link].\n\n11. Q: How do I transfer account ownership?\n    A: The current owner opens [Settings -> Team], picks the new owner and confirms. If the\n       owner has left the company, open a support request from an admin address.\n\n12. Q: What can each user role do?\n    A: Admins manage billing, users and settings. Members create and edit work. Guests see\n       only what is shared with them. Details: [docs link].\n\n13. Q: What happens to a user's work when I remove them?\n    A: Their work stays in the workspace, and you choose who takes over their items.\n\n14. Q: Which tools do you integrate with?\n    A: The current list, with setup guides, is at [integrations page]. Anything else can be\n       connected through our API or webhooks.\n\n15. Q: Do you have webhooks?\n    A: Yes. Add a webhook under [Settings -> Developers] and pick the events to send.\n\n16. Q: Is there a mobile app?\n    A: [Yes, for iOS and Android: search for [Product name]. / Not yet; the web app works on\n       mobile browsers.]\n\n17. Q: Which browsers do you support?\n    A: The latest two versions of [Chrome, Firefox, Safari and Edge].\n\n18. Q: Can we get an onboarding session?\n    A: Customers on [tier] get a [60-minute] onboarding call. Others can join our weekly\n       live training: [link].\n\n19. Q: What is your uptime commitment?\n    A: [99.9%] monthly uptime for [tier] customers, as set out in our service level\n       agreement: [link]. Live status is at [status page].\n\n20. Q: What happens to our data if we cancel?\n    A: Admins can export data before the end date. After cancellation we keep it for\n       [30] days, then delete it as described in our data processing terms: [link].\n```"
+    },
+    {
+      "h2": "Session variables, Features settings and handoff",
+      "md": "```text\nSESSION VARIABLES (names in lowercase_with_underscores)\n\nissue_type        One of a list   How-to, Bug, Billing, Account change, Feature request,\n                                  Cancellation, Other\nproduct_area      One of a list   Sign-in and security, Users and permissions, Integrations,\n                                  Reports, API, Billing, Other\ncompany_name      Text            The company or workspace the user names.\nchurn_risk        Yes or no       The user mentions cancelling, downgrading, switching to\n                                  another tool, or a budget cut.\nfeature_requested Text            A feature the user asks for that the docs do not describe.\n+ presets: Name, Email, Summary, Intent, Human Escalated\n\nFEATURES (Assistants -> your assistant -> Features)\nWhat it answers:        Only what it has learned\nReply to other questions: I can't find that in our docs. Use the support request button\n                        and our team will look into it.\nSupport requests:       Support request button on; Send to Zendesk or Send to Help Scout if\n                        your team works there\nVisitors can send:      Images, Files\n\nHUMAN HANDOFF -> Your own reasons\nHand over when the user wants to cancel, downgrade or get a refund; disputes a charge;\nreports that the product is down for everyone or that data is missing; asks about a\nsecurity incident, a penetration test or a security questionnaire; asks for a copy or the\ndeletion of their personal data; is the admin of a [tier] account; or is frustrated after\ntwo answers that did not solve the problem.\n\nMessage when handing over to a person:\nThanks, I've passed this to our support team with what you've told me. Someone will reply\nhere [within the hour during support hours].\n```"
+    },
+    {
+      "h2": "Who is this starter for?",
+      "md": "It fits a B2B or prosumer SaaS company with a public help centre or docs site and a small support team, from a two-person startup where the founders answer chat to a support team of twenty. It assumes the assistant sits on the marketing site, the help centre and inside the web app, and that most questions come from users who are already customers.\n\nThe persona's main job is precision. In software support, a confident answer about a menu that does not exist costs more than \"I can't find that\": the user loses time and then opens a ticket anyway, annoyed. That is why the instructions demand exact menu names from the docs, and why **What it answers** is set to **Only what it has learned**. **Verbosity** is medium, not short, because how-to answers need steps.\n\nThe 20 pairs cover what docs sites tend to scatter or leave out: trial end, tier changes, billing cycles, invoices and tax IDs, sign-in recovery, ownership transfer, roles, removed users, integrations, uptime and data after cancellation. The how-to content itself should come from your docs, added as a website."
+    },
+    {
+      "h2": "How do you adapt it?",
+      "md": "- **Docs first**: under **Learning Context → Websites**, add your help centre, docs and changelog; they are crawled with their sub-pages and kept in sync. Upload internal troubleshooting guides under **Documents** (PDF, Markdown or JSON are fine).\n- **Web search**: if you have a community forum, allow web search on **only these sites**; it is used only when nothing the assistant has learned answers.\n- **Tier names**: replace every [tier] with your real tier names and keep them identical to your pricing page.\n- **Developer products**: add pairs for API keys, rate limits, SDK versions and sandbox accounts, and add `api_version` as a Text variable.\n- **Consumer apps**: drop the admin and ownership pairs and add app-store billing questions, because refunds for app-store purchases usually go through the store.\n- **Help desk**: if your team lives in Zendesk or Help Scout, turn on forwarding under **Support requests** and keep the Inbox for chats handed over live.\n- **Language**: the assistant replies in the user's language, so English docs can serve users who write in other languages."
+    },
+    {
+      "h2": "Which workflows put the variables to work?",
+      "md": "Two workflows cover most SaaS teams:\n\n- **A task for each support request** (Workflows → Templates, ready to turn on): when someone presses the support button, a task of your Ticket type opens on your default board, titled after the person, holding what they wrote. Move it to the board your support team watches and set a priority.\n- A churn workflow of your own: **On collected info updated** → **If / else** churn_risk is Yes → **Add or remove tags** \"At risk\" on the contact → **Create task** for the account owner due tomorrow → **Notify** customer success.\n\nTo collect feature requests in one place, add a third: **If / else** feature_requested is not empty → **Add a comment** on the contact with the request, so product managers can find every request on the account. Run each from **Tests** on a real conversation first; nothing is written by a test."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Fill in the persona",
+      "text": "Open Assistants → your assistant → Assistant Persona. Enter Name, Company, Role and Welcome message, set Manner of speaking, Persuasiveness and Verbosity, and paste the Custom instructions.",
+      "screen": "media/screens/assistant-persona.png"
+    },
+    {
+      "name": "Add your docs",
+      "text": "In Learning Context → Websites, add your help centre, docs site and changelog. Add internal guides under Documents.",
+      "screen": "media/screens/learning-context-websites.png"
+    },
+    {
+      "name": "Add the 20 pairs",
+      "text": "In Learning Context → Questions and answers, use Add a question for each pair, replacing tiers, menu paths and periods with your own.",
+      "screen": "media/screens/learning-context-faq.png"
+    },
+    {
+      "name": "Create the variables",
+      "text": "In Session Variables, add issue_type, product_area, company_name, churn_risk and feature_requested with a note on what to look for, and keep the presets."
+    },
+    {
+      "name": "Set Features and handoff",
+      "text": "On Features, choose Only what it has learned, paste the reply to other questions, turn on the Support request button and allow images and files. In Human Handoff, paste Your own reasons and the handover message.",
+      "screen": "media/screens/assistant-human-handoff.png"
+    },
+    {
+      "name": "Test, then publish",
+      "text": "Ask fifteen real questions from last week's tickets, including a refund and a bug. Then use Publish to place the chat button on your site, help centre and app."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Why only 20 questions when our docs have hundreds of articles?",
+      "a": "The docs are learned as a website, so the assistant already knows the how-to content. These pairs exist for answers where exact wording matters: billing, trials, data and policies."
+    },
+    {
+      "q": "Can the assistant reset a user's password or 2FA itself?",
+      "a": "It explains how an admin does it. If your product has an API for such actions, an assistant action can call it during the chat; start with read-only lookups such as account status."
+    },
+    {
+      "q": "What does churn_risk do on its own?",
+      "a": "It is filled once the conversation ends. A workflow acts on it, for example by tagging the contact and creating a task for the account owner. You can also sync it to a contact custom field."
+    },
+    {
+      "q": "Should cancellations always go to a person?",
+      "a": "For most B2B products, yes: a cancellation request is the last chance to learn why and sometimes to fix the reason. The handoff reasons in this starter send them to your team."
+    }
+  ],
+  "related": [
+    "/ai-assistants/",
+    "/help-desk/",
+    "/industries/saas-support/website-chatbot/",
+    "/industries/saas-support/crm/",
+    "/templates/workflow/support-request-task/",
+    "/blog/train-a-chatbot-on-your-documents/"
+  ],
+  "sources": [],
+  "screens": [
+    "media/screens/assistant-persona.png",
+    "media/screens/learning-context-websites.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/agents.json persona.*: Name, Company, Role, Welcome message, Manner of speaking, Persuasiveness, Verbosity, Follow-up questions, Custom instructions",
+    "FE locales/en/agents-context.json: Websites crawled with sub-pages and kept in sync; Documents formats; Questions and answers; Web search only these sites, used only when nothing learned answers",
+    "FE locales/en/agents-variables.json: types One of a list, Text, Yes or no; presets Name, Email, Summary, Intent, Human Escalated",
+    "FE locales/en/agents-features.json scope.*, requests.*: Only what it has learned, Reply to other questions, Support request button, Send to Zendesk, Send to Help Scout; visitors can send Images / Files",
+    "FE locales/en/agents.json handoff.*: Your own reasons, Message when handing over to a person",
+    "API modules/workflow/templates/support-request-task.template.ts: ready to turn on, Ticket type task on default board titled after the person",
+    "FE locales/en/workflows-elements.json: On collected info updated, If / else, Add or remove tags, Create task, Notify, Add a comment; Tests write nothing",
+    "FE modules/agents/actions/ActionsPage.tsx: actions call your systems during a chat",
+    "FE locales/en/crm-settings.json customFields.sync.title",
+    "FE locales/en/agents.json publish.*",
+    "FEAT: replies in the visitor's language"
+  ],
+  "updated": "2026-12-10"
+}

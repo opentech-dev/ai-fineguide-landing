@@ -1,0 +1,117 @@
+{
+  "set": "templates",
+  "slug": "call-script/b2b-nps-survey",
+  "lang": "en",
+  "title": "B2B NPS Survey Call Script (AI Survey Campaign)",
+  "description": "A B2B NPS phone survey for an AI call campaign: consent wording, a 0–10 question, reason, improvement area, callback request, retries and calling hours.",
+  "h1": "B2B NPS survey call script",
+  "target_phrase": "b2b nps survey call script",
+  "answer": "This script runs a Net Promoter Score survey of your business customers as an AI survey campaign: a consent question read out exactly, a 0 to 10 recommendation question, an open reason, the one area to improve first, and a callback request. The survey report shows the NPS with promoters, passives and detractors, the share of each improvement area, and every reason in the customers' own words.",
+  "takeaways": [
+    "Four questions plus consent keep the call near two minutes.",
+    "A 0 to 10 scale question makes the survey report show NPS, promoters, passives and detractors.",
+    "A follow-up asks for a recent example when the weak area is account management or invoicing.",
+    "Calling hours stick to the middle of the business day, when buyers are at their desks."
+  ],
+  "sections": [
+    {
+      "h2": "The B2B NPS survey script",
+      "md": "Copy the blocks into the campaign wizard as shown in the steps. Replace [brackets] with your details.\n\n```text\nCAMPAIGN DETAILS\nName:           Customer NPS – [quarter] [year]\nCampaign type:  Survey (answers are extracted per call into a report)\nDescription:    Buyers and account contacts at active business customers. Goal: NPS score,\n                main reason, top improvement area, callback requests.\n\nAI AGENT\nAssistant:      [your voice-enabled customer assistant]\nFirst message:  (leave empty: the consent question below opens the survey)\n\nCONSENT QUESTION (required first; read out exactly as written; a refusal ends the call)\n\"Hello {{firstName}}, this is [assistant name], an automated assistant calling for [Company].\n We're asking our business customers four short questions about working with us.\n It takes about two minutes and nothing is sold on this call. Is now alright?\"\n\nSURVEY QUESTIONS\nQ1  On a scale from 0 to 10, how likely are you to recommend [Company] to a colleague\n    at another business?\n    Answer type: A number on a scale, from 0 to 10\n    Required:    on\n\nQ2  What is the main reason for your score?\n    Answer type: Whatever they say\n    Required:    off\n\nQ3  Which one area should we improve first?\n    Answer type: One of the options you write\n    Options:     Delivery reliability / Product quality / Prices and terms /\n                 Ordering process / Account management / Invoicing / Nothing to improve\n    Required:    on\n    Follow-up question, ask it when they pick \"Account management\" or \"Invoicing\":\n                 \"What happened most recently that we should look into?\"\n\nQ4  Would you like someone from [Company] to call you back about your answers?\n    Answer type: They say yes or no\n    Required:    on\n\nRETRY LOGIC\nMax retry attempts:  2\nRetry on:            No answer  – retry after 180 min\n                     Busy       – retry after 30 min\n                     Failed     – retry after 60 min\nDo not retry on:     Person declined the call\n                     Conversation finished\n                     Person asked not to be contacted again\n\nOUTBOUND CHANNEL\nMaximum parallel calls: 3\n\nSCHEDULE (campaign page)\nCalling hours:  Tue–Thu 10:00–12:00 and 14:00–16:30 (business hours, one time zone)\nLast day:       [two weeks after the start]\n\nContact-field placeholders used: {{firstName}} (from the contact)\n```"
+    },
+    {
+      "h2": "When should a B2B company run an NPS call survey?",
+      "md": "Email NPS surveys to business customers often reach the wrong person and get few answers. A short call reaches the buyer or account contact who actually deals with you, and the open answer comes out in spoken words, which says more than a typed \"fine\". Run this campaign:\n\n- once or twice a year across all active accounts, to track the score over time;\n- 60 to 90 days before a round of contract renewals, so problems surface while there is time to fix them;\n- after a change customers feel: a new warehouse, a new ordering portal, a price change.\n\nIt fits distributors, wholesalers, logistics companies, B2B software and service firms: any business with named contacts at customer companies. Survey one contact per account to start, usually the main buyer; add a second wave for users or site managers if you need their view.\n\nOne survey question type does the NPS arithmetic for you. When a question is **A number on a scale** from 0 to 10, the campaign's survey report shows the NPS next to the average, with the count of promoters, passives and detractors and the spread of answers."
+    },
+    {
+      "h2": "Which calling rules should you check before you launch?",
+      "md": "A survey call is not a sales call, but automated calls are regulated on their own terms. In the US, the FCC's rules at 47 CFR 64.1200(a)(1)(iii) bar calls made with an artificial or prerecorded voice to any number assigned to a cellular telephone service unless the call is made for emergency purposes or with the prior express consent of the called party, and that applies whatever the call is about (eCFR, read 10 December 2026). If buyers gave you a mobile number as their work number, check what consent your contracts or account forms record before including it. Other countries have their own rules for automated calls; ask your adviser for the ones that apply to you.\n\nThe script helps in three ways. The consent question is required and comes first: the call cannot start without it, the assistant records nothing until the person agrees, and a refusal ends the call. The opening says the assistant is automated, names your company and says nothing is sold. And the **Do not retry on** setting \"Person asked not to be contacted again\" stops further attempts for anyone who asks."
+    },
+    {
+      "h2": "How do you adapt the script?",
+      "md": "- **Question wording**: keep Q1 exactly as the standard NPS question, so results compare over time. Change Q3's options to the areas your customers actually feel; seven is the most a caller can hold in mind.\n- **Required**: Q2 is off on purpose. When a question is required, the assistant asks again before moving on; for the open reason, a busy buyer's silence is an answer too.\n- **Company name in the opening**: to name the customer's company, add a contact custom field such as company_name and insert it with the field buttons. Make sure every contact in the segment has the field filled.\n- **Language**: use **Call languages** on the AI agent step to call customers in another language; the consent question is read out exactly as written, in the campaign's language, so write it in that language.\n- **Retries**: 2 retries over two weeks is enough. Raise **Maximum parallel calls** only if your team can handle the callbacks Q4 creates.\n- **Second wave**: a few weeks later, run an outreach campaign to detractors who asked for a callback, with a custom script written for that conversation."
+    },
+    {
+      "h2": "How do you read and use the results?",
+      "md": "The campaign report shows the **Outcome breakdown** (Completed, No answer, Busy, Rejected, Not interested, Failed, Skipped) and the survey answers per question: the NPS with promoters, passives and detractors for Q1, the reasons in Q2 as comments you can read in full, the share of each option for Q3, and the yes percentage for Q4. Use **Export** to take the answers into your own analysis.\n\nTurn the answers into work the same week:\n\n- Every \"yes\" to Q4 is a callback. Give each to the account manager with the score and reason, and aim to call within two working days.\n- Read every detractor's reason. Group them by the Q3 area; if \"Delivery reliability\" leads, share the quotes with operations, not just the score.\n- Thank promoters. Many will give a reference or a review when asked by a person.\n- Compare with your CRM's \"Why deals were lost\" and renewal outcomes: a falling NPS in one segment usually shows up there a quarter later."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Start a survey campaign",
+      "text": "Go to Telephony → Call Campaigns → New campaign. In Campaign details, enter the name and description and choose Campaign type: Survey."
+    },
+    {
+      "name": "Pick the assistant",
+      "text": "In AI agent, pick your voice assistant and leave First message empty so the consent question opens the call."
+    },
+    {
+      "name": "Write consent and questions",
+      "text": "In Survey questions, write the consent wording under What the assistant says, then add Q1 as A number on a scale from 0 to 10, Q2 as Whatever they say, Q3 as One of the options you write with its follow-up, and Q4 as They say yes or no. Set Required as shown.",
+      "screen": "media/screens/campaign-survey-answers.png"
+    },
+    {
+      "name": "Add the customer contacts",
+      "text": "In Segments, pick a segment of one contact per active account, or import a CSV or XLSX list of buyers with their phone numbers.",
+      "screen": "media/screens/campaign-contacts.png"
+    },
+    {
+      "name": "Set retries and channel",
+      "text": "In Retry logic, set Max retry attempts 2, the three Retry on delays, and tick all three Do not retry on reasons. In Outbound channel, pick your number and Maximum parallel calls 3, then check Review."
+    },
+    {
+      "name": "Schedule, test and launch",
+      "text": "Set the start, last day, calling hours per weekday and time zone on the campaign page, place a test call to your own phone, then Launch.",
+      "screen": "media/screens/campaign-report.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is two minutes really enough for an NPS survey?",
+      "a": "Yes. NPS needs one scored question and a reason. Q3 and Q4 add what you need to act. Longer surveys lose busy buyers halfway, and the answers they gave are less useful."
+    },
+    {
+      "q": "Does the report calculate NPS itself?",
+      "a": "Yes, for a 0 to 10 scale question: the survey report shows the NPS next to the average, with the number of promoters, passives and detractors."
+    },
+    {
+      "q": "What if the buyer wants to complain at length?",
+      "a": "The assistant records what they say as the answer to Q2 and moves on. If they say yes to Q4, a person calls them back with the full context from the report."
+    },
+    {
+      "q": "Can we call in several languages?",
+      "a": "Yes. Run one campaign per language with Call languages set on the AI agent step, and write the consent question in that campaign's language."
+    }
+  ],
+  "related": [
+    "/campaigns/",
+    "/templates/call-script/dormant-b2b-reactivation/",
+    "/industries/b2b-distributors/crm/",
+    "/industries/saas-support/crm/",
+    "/blog/ai-outbound-call-campaigns/"
+  ],
+  "sources": [
+    {
+      "url": "https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200",
+      "title": "47 CFR 64.1200 Delivery restrictions (eCFR)",
+      "read": "2026-12-10"
+    }
+  ],
+  "screens": [
+    "media/screens/campaign-survey-answers.png",
+    "media/screens/campaign-outcome-chart.png"
+  ],
+  "facts_from_code": [
+    "FE locales/en/telephony-campaigns-wizard.json step1.type.survey: answers extracted per call into a report",
+    "FE locales/en/telephony-campaigns-wizard.json step2.firstMessage.*: First message optional, replaces the assistant's greeting",
+    "FE locales/en/telephony-campaigns-wizard.json editor.consent.*: Required first, A refusal ends the call, What the assistant says, Read out exactly as written in your campaign's language; editor.lockedNotice: records nothing until agreed",
+    "FE locales/en/telephony-campaigns-wizard.json editor.types.*: A number on a scale, They say yes or no, One of the options you write, Whatever they say; editor.question.requiredTitle: On asks again, Off moves on; editor.followUp.*: Ask it when they pick",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-survey.util.ts:1732 NPS only on a 0..10 scale; FE modules/telephony/campaigns/components/SurveyReportView.tsx: NPS, promoters, passives, detractors, average",
+    "FE locales/en/telephony-campaigns.json surveyReport.*, outcomeChart.labels.*: Outcome breakdown, yes %, comments; Export",
+    "FE locales/en/telephony-campaigns-wizard.json step5.*: Max retry attempts, Retry on, Do not retry on (declined, finished, asked not to be contacted again)",
+    "FE locales/en/telephony-campaigns-wizard.json step3.*, step6.*: segments, CSV/XLSX, Maximum parallel calls",
+    "BRIEF 4.7: schedule start, last day, calling hours per weekday, one time zone; Call languages override; test calls before Launch",
+    "API apps/backoffice-api/src/modules/campaigns/campaign-merge.util.ts BUILTIN_MERGE_FIELDS: firstName etc.; custom fields as placeholders",
+    "screen crm-dashboard.png: Why deals were lost"
+  ],
+  "updated": "2026-12-10"
+}

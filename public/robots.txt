@@ -1,11 +1,15 @@
 # fineguide.ai: every page is open to search engines and AI assistants.
 # The whole site in one file for language models: https://fineguide.ai/llms.txt (and /llms-full.txt).
+# /api/ is the app's and the chat widget's back end, not pages: crawling it only spends the crawl on widget calls.
 
 User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /.git/
 Disallow: /node_modules/
+Disallow: /api/
+# The REST API's public reference is a page to read (the footer's "API").
+Allow: /api/core/docs
 
 # Named explicitly so no crawler has to guess: search engines and AI assistants are welcome.
 User-agent: Googlebot
@@ -32,6 +36,26 @@ Allow: /
 Disallow: /admin/
 Disallow: /.git/
 Disallow: /node_modules/
+Disallow: /api/
+# The REST API's public reference is a page to read (the footer's "API").
+Allow: /api/core/docs
+# Yandex only, inside the group that names YandexBot (a line between groups is malformed for other parsers):
+# addresses that differ only by a tracking parameter (/?ref=, ?utm_source=) are the same page, and Yandex indexes
+# the clean address. Google and the other crawlers skip a rule they do not know.
+Clean-param: ref&via&fr&utm_source&utm_medium&utm_campaign&utm_content&utm_term
 
+Sitemap: https://fineguide.ai/sitemap-index.xml
 Sitemap: https://fineguide.ai/sitemap.xml
 Sitemap: https://fineguide.ai/blog/sitemap.xml
+# The integration, alternatives, comparison, industry and template pages, and what's new (all in the index above):
+Sitemap: https://fineguide.ai/sitemaps/integrations.xml
+Sitemap: https://fineguide.ai/sitemaps/alternatives.xml
+Sitemap: https://fineguide.ai/sitemaps/vs.xml
+Sitemap: https://fineguide.ai/sitemaps/industries.xml
+Sitemap: https://fineguide.ai/sitemaps/templates.xml
+Sitemap: https://fineguide.ai/sitemaps/changelog.xml
+# The same kinds of pages written in Romanian and in Russian:
+Sitemap: https://fineguide.ai/sitemaps/pseo-ro.xml
+Sitemap: https://fineguide.ai/sitemaps/pseo-ru.xml
+# Every action of the MCP server, with its numbers (https://fineguide.ai/mcp/tools/, as data at /mcp/tools/usage.json):
+Sitemap: https://fineguide.ai/sitemaps/mcp-tools.xml

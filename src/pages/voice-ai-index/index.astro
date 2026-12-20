@@ -1,0 +1,103 @@
+---
+// /voice-ai-index/ — the overview: leaderboards by language for each kind (published languages only), the latest
+// runs, the downloads, the method in short. Until a language has seven measured days it says the index is collecting.
+import Frame from '../../components/voice-index/VoiceIndexFrame.astro';
+import Section from '../../components/voice-index/Section.astro';
+import { BASE, DOWNLOADS, kindName, languagePath, languageView, longDate, modelLabel, pct, secs, unitOf, unitShort, voiceIndex, type Kind } from '../../pseo/voice-index/data';
+import { publishedLanguages, publishedProviders } from '../../pseo/voice-index/content';
+import { datasetLd } from '../../pseo/voice-index/jsonld';
+
+const d = await voiceIndex();
+const path = BASE;
+const stt = d.models.filter((m) => m.kind === 'stt');
+const tts = d.models.filter((m) => m.kind === 'tts');
+const anyPage = d.pages.languages.length > 0;
+const measuredDays = new Set(d.results.map((r) => r.day)).size;
+const title = 'Voice AI index: speech-to-text and TTS benchmark, daily';
+const description = `Speech-to-text and text-to-speech APIs measured every day in ${d.languages.length || 12} languages on the same open test set: error rates, latency and failures, free to download.`;
+const answer = anyPage
+  ? `Every day at 03:00 UTC, Fineguide sends the same Google FLEURS clips to ${stt.length} speech-to-text models and the same sentences to ${tts.length} text-to-speech engines in ${d.languages.length} languages, and publishes what came back: error rates, response times and failures. Newest run: ${longDate(d.lastDay!)}.`
+  : `Every day at 03:00 UTC, Fineguide sends the same Google FLEURS clips to ${stt.length || 8} speech-to-text models and the same sentences to ${tts.length || 4} text-to-speech engines in ${d.languages.length || 12} languages. Results are published per language once it has ${d.minDaysForPage} measured days.`;
+
+const boards = (['stt', 'tts'] as Kind[]).map((kind) => {
+  const langs = publishedLanguages(d, kind);
+  const models = d.models.filter((m) => m.kind === kind);
+  const rows = langs.map((l) => {
+    const v = languageView(d, kind, l.code);
+    const best = v.today.find((r) => r.errorRate != null)?.model;
+    const fastest = [...v.today].filter((r) => r.totalMsP50 != null).sort((a, b) => a.totalMsP50! - b.totalMsP50!)[0]?.model;
+    return { l, v, best, fastest, cells: models.map((m) => v.today.find((r) => r.model === m.key) ?? null) };
+  });
+  return { kind, models, rows };
+}).filter((b) => b.rows.length);
+const recent = [...d.runs].reverse().slice(0, 10);
+const jsonLd = [datasetLd(d, { name: 'Fineguide Voice AI index', description, path, variables: ['word error rate', 'character error rate', 'time to first result (ms)', 'total time (ms)', 'failed requests', 'timeouts'], keywords: ['speech to text benchmark', 'text to speech benchmark', 'ASR word error rate by language', 'TTS latency comparison'] })];
+const th = 'pb-3 pr-4 text-sm font-semibold text-[var(--color-muted)] align-bottom';
+const td = 'py-3 pr-4 text-base text-[var(--color-foreground)] tabular-nums whitespace-nowrap';
+---
+
+<Frame title={title} description={description} h1="Voice AI index: speech-to-text and text-to-speech, measured every day" path={path} answer={answer} day={d.lastDay} trail={[[path, 'Voice AI index']]} jsonLd={jsonLd}>
+  {!anyPage && (
+    <Section id="collecting" title={d.firstDay ? `Collecting since ${longDate(d.firstDay)}` : 'Collecting: the first run is at 03:00 UTC'} tint
+      intro={d.firstDay
+        ? `${measuredDays} ${measuredDays === 1 ? 'day has' : 'days have'} been measured so far. A language's page appears once it has ${d.minDaysForPage} measured days, so no page rests on one lucky or unlucky day.`
+        : `A language's page appears once it has ${d.minDaysForPage} measured days, so no page rests on one lucky or unlucky day.`}>
+      <p class="max-w-4xl text-base md:text-lg text-[var(--color-foreground)] leading-relaxed">
+        Languages: {d.languages.map((l) => l.name).join(', ')}. Speech-to-text: {stt.map((m) => m.label).join(', ')}. Text-to-speech: {tts.map((m) => m.label).join(', ')}.
+      </p>
+    </Section>
+  )}
+
+  {boards.map((b, bi) => (
+    <Section id={b.kind === 'stt' ? 'speech-to-text' : 'text-to-speech'} title={`${kindName(b.kind)}: newest results by language`} tint={bi === 0}
+      intro={b.kind === 'stt' ? 'Word error rate (character error rate for Japanese and Chinese) on the newest measured day; lower is better. Bold: lowest error rate in the language; “fastest”: quickest median transcript. A dash: not measured, or every request failed that day.' : `Round-trip error rate: how far ${modelLabel(d, d.roundTripModel)}'s transcript of each voice is from the sentence; lower is clearer. Bold: lowest; “fastest”: quickest complete audio.`}>
+      <div class="-mx-6 px-6 overflow-x-auto">
+        <table class="w-full md:min-w-[60rem] text-left border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--color-border)]">
+              <th scope="col" class={th}>Language</th>
+              {b.models.map((m) => <th scope="col" class={th}>{m.label}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {b.rows.map((r) => (
+              <tr class="border-b border-[var(--color-border)]">
+                <th scope="row" class="py-3 pr-4 text-base font-semibold whitespace-nowrap"><a class="text-[var(--color-foreground)] hover:text-[var(--color-primary)] underline decoration-[var(--color-border)] underline-offset-4" href={languagePath(b.kind, r.l)}>{r.l.name}</a> <span class="text-xs font-normal text-[var(--color-muted)]">{unitShort(unitOf(r.l.code))}</span></th>
+                {r.cells.map((c, i) => (
+                  <td class={`${td} ${c && b.models[i].key === r.best ? 'font-semibold' : ''}`} title={c ? `${secs(c.totalMsP50)} median, ${c.failures} failed of ${c.samples}` : 'not measured'}>
+                    {c ? pct(c.errorRate) : '–'}{c && b.models[i].key === r.fastest && <span class="ml-1 text-xs font-normal text-[var(--color-muted)]">fastest</span>}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </Section>
+  ))}
+
+  <Section id="runs" title="Latest runs" intro="Every day's run, including the ones that did not go fully to plan.">
+    {recent.length ? (
+      <ul class="max-w-5xl">
+        {recent.map((r) => (
+          <li class="border-t border-[var(--color-border)] py-3 text-base text-[var(--color-foreground)]">
+            <time datetime={r.day} class="font-semibold">{longDate(r.day)}</time>: {r.status === 'done' ? 'measured' : r.status === 'refused' ? 'not run (over the daily spending cap)' : r.status}{r.note ? <span class="text-[var(--color-muted)]"> · {r.note}</span> : ''}
+          </li>
+        ))}
+      </ul>
+    ) : <p class="text-base text-[var(--color-muted)]">No run yet.</p>}
+  </Section>
+
+  <Section id="pages" title="Every page of the index" tint>
+    <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-12">
+      <li class="border-t border-[var(--color-border)] py-4"><a class="text-lg font-semibold text-[var(--color-primary)] hover:underline" href={`${BASE}method/`}>Method: test set, timing, scoring, what is not measured</a></li>
+      {(['stt', 'tts'] as Kind[]).flatMap((k) => publishedLanguages(d, k).map((l) => <li class="border-t border-[var(--color-border)] py-4"><a class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)]" href={languagePath(k, l)}>{l.name} {kindName(k).toLowerCase()}</a></li>))}
+      {publishedProviders(d).map((p) => <li class="border-t border-[var(--color-border)] py-4"><a class="text-lg text-[var(--color-foreground)] hover:text-[var(--color-primary)]" href={p.path}>{p.name}: every language</a></li>)}
+    </ul>
+    {anyPage && (
+      <p class="mt-10 max-w-4xl text-base text-[var(--color-foreground)] leading-relaxed">
+        Download the data, free under CC BY 4.0: <a class="underline underline-offset-4 text-[var(--color-primary)]" href={DOWNLOADS.csv}>every daily result (CSV)</a> · <a class="underline underline-offset-4 text-[var(--color-primary)]" href={DOWNLOADS.json}>results, test set and newest transcripts (JSON)</a>. Test material: Google FLEURS, CC BY 4.0.
+      </p>
+    )}
+  </Section>
+</Frame>
