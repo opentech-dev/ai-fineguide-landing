@@ -284,3 +284,91 @@ const ru: LandingCopy = {
 export function voiceAiLanding(lang: Lang): LandingCopy {
   return lang === 'ro' ? ro : lang === 'ru' ? ru : en;
 }
+
+/**
+ * The hero's call card (src/components/landing/CallCard.astro): one after-hours call, drawn, not a screenshot. It shows
+ * only what the hero says the agent does: it answers when nobody is free, knows the caller from the CRM and leaves a
+ * callback task. It books nothing and promises no time, since the agent does not read anybody's calendar.
+ */
+export interface CallCardCopy {
+  label: string;
+  status: string;
+  number: string;
+  when: string;
+  answering: string;
+  initials: string;
+  caller: string;
+  callerShort: string;
+  known: string;
+  aiName: string;
+  lines: { ai: boolean; text: string }[];
+  taskTitle: string;
+  taskDetail: string;
+}
+
+const callEn: CallCardCopy = {
+  label: 'Illustration of a call: after hours, the AI agent answers, knows the caller from the CRM and leaves a callback task',
+  status: 'Incoming call',
+  number: '+44 20 7946 0321',
+  when: '21:42, office closed',
+  answering: 'AI agent answering',
+  initials: 'DP',
+  caller: 'Daniel Price',
+  callerShort: 'Daniel',
+  known: 'Known from your CRM · customer since 2025',
+  aiName: 'AI agent',
+  lines: [
+    { ai: true, text: 'Good evening, Bellmont Dental. How can I help?' },
+    { ai: false, text: 'Hi, I need to move my appointment on Thursday.' },
+    { ai: true, text: 'Of course, Daniel. I’ll ask the clinic to call you tomorrow morning with a new time. Is this number best?' },
+    { ai: false, text: 'Yes, this one. Thank you.' },
+  ],
+  taskTitle: 'Callback task created',
+  taskDetail: 'Call Daniel Price to move Thursday’s appointment · due tomorrow, 09:00',
+};
+
+const callRo: CallCardCopy = {
+  label: 'Ilustrația unui apel: după program, agentul AI răspunde, recunoaște apelantul din CRM și lasă o sarcină de revenire',
+  status: 'Apel primit',
+  number: '+44 20 7946 0321',
+  when: '21:42, după program',
+  answering: 'Răspunde agentul AI',
+  initials: 'DP',
+  caller: 'Daniel Price',
+  callerShort: 'Daniel',
+  known: 'Cunoscut din CRM · client din 2025',
+  aiName: 'Agent AI',
+  lines: [
+    { ai: true, text: 'Bună seara, Bellmont Dental. Cu ce vă pot ajuta?' },
+    { ai: false, text: 'Bună, aș vrea să mut programarea de joi.' },
+    { ai: true, text: 'Desigur, Daniel. Rog clinica să vă sune mâine dimineață cu o oră nouă. Vă sunăm la acest număr?' },
+    { ai: false, text: 'Da, la acesta. Mulțumesc.' },
+  ],
+  taskTitle: 'Sarcină de revenire creată',
+  taskDetail: 'Sunați-l pe Daniel Price pentru a muta programarea de joi · termen mâine, 09:00',
+};
+
+const callRu: CallCardCopy = {
+  label: 'Иллюстрация звонка: в нерабочее время ИИ-агент отвечает, узнаёт звонящего по CRM и создаёт задачу перезвонить',
+  status: 'Входящий звонок',
+  number: '+44 20 7946 0321',
+  when: '21:42, офис закрыт',
+  answering: 'Отвечает ИИ-агент',
+  initials: 'DP',
+  caller: 'Daniel Price',
+  callerShort: 'Daniel',
+  known: 'Известен по CRM · клиент с 2025 года',
+  aiName: 'ИИ-агент',
+  lines: [
+    { ai: true, text: 'Добрый вечер, Bellmont Dental. Чем могу помочь?' },
+    { ai: false, text: 'Здравствуйте, мне нужно перенести запись на четверг.' },
+    { ai: true, text: 'Конечно, Дэниел. Попрошу клинику перезвонить вам завтра утром и предложить новое время. Звонить на этот номер?' },
+    { ai: false, text: 'Да, на этот. Спасибо.' },
+  ],
+  taskTitle: 'Задача перезвонить создана',
+  taskDetail: 'Позвонить Daniel Price, перенести запись на четверг · срок завтра, 09:00',
+};
+
+export function voiceAiCall(lang: Lang): CallCardCopy {
+  return lang === 'ro' ? callRo : lang === 'ru' ? callRu : callEn;
+}

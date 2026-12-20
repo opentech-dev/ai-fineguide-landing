@@ -1,0 +1,67 @@
+---
+/**
+ * The phone agent page's hero picture: an illustration of one call, drawn in the site's own style, not a screenshot.
+ * The app has no screen that shows a call as a call (an AI phone call is saved in Messages as an ordinary
+ * conversation), so this draws what the page promises and nothing more: an after-hours call answered by the AI, the
+ * caller known from the CRM, and the callback task it leaves. The caller and the number are made up (020 7946 0xxx is
+ * Ofcom's range kept for drama). Copy per language: voiceAiCall in src/data/landing/voice-ai.ts.
+ */
+import type { CallCardCopy } from '../../data/landing/voice-ai';
+
+interface Props { call: CallCardCopy }
+const { call } = Astro.props as Props;
+---
+
+<figure
+  class="relative overflow-hidden rounded-xl border border-[var(--color-border)] bg-white shadow-[0_30px_80px_-30px_rgba(48,34,111,0.35)]"
+  aria-label={call.label}
+>
+  <div class="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--color-border)] bg-[var(--color-tint)] px-5 py-4 sm:px-6">
+    <span class="relative flex h-3 w-3 shrink-0" aria-hidden="true">
+      <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60 motion-reduce:animate-none"></span>
+      <span class="relative inline-flex h-3 w-3 rounded-full bg-emerald-500"></span>
+    </span>
+    <div class="min-w-0">
+      <p class="text-base font-semibold text-[var(--color-foreground)]">{call.status}</p>
+      <p class="text-sm text-[var(--color-muted)]">{call.number} · {call.when}</p>
+    </div>
+    <span class="ml-auto rounded-full bg-[var(--color-primary)] px-3 py-1 text-sm font-medium text-white">{call.answering}</span>
+    <span class="font-mono text-sm tabular-nums text-[var(--color-muted)]">02:14</span>
+  </div>
+
+  <div class="flex items-center gap-3 border-b border-[var(--color-border)] px-5 py-3 sm:px-6">
+    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)] text-sm font-semibold text-white" aria-hidden="true">{call.initials}</span>
+    <div class="min-w-0">
+      <p class="text-base font-medium text-[var(--color-foreground)]">{call.caller}</p>
+      <p class="text-sm text-[var(--color-muted)]">{call.known}</p>
+    </div>
+  </div>
+
+  <ol class="space-y-3 px-5 py-5 sm:px-6">
+    {call.lines.map((line) => (
+      <li class:list={['flex', line.ai ? 'justify-start' : 'justify-end']}>
+        <div
+          class:list={[
+            'max-w-[85%] rounded-2xl px-4 py-2.5 text-base leading-snug',
+            line.ai ? 'rounded-tl-sm bg-[var(--color-tint)] text-[var(--color-foreground)]' : 'rounded-tr-sm bg-[var(--color-primary)] text-white',
+          ]}
+        >
+          <span class:list={['mb-0.5 block text-xs font-semibold uppercase tracking-wide', line.ai ? 'text-[var(--color-accent)]' : 'text-white/70']}>
+            {line.ai ? call.aiName : call.callerShort}
+          </span>
+          {line.text}
+        </div>
+      </li>
+    ))}
+  </ol>
+
+  <div class="flex items-start gap-3 border-t border-[var(--color-border)] bg-emerald-50 px-5 py-4 sm:px-6">
+    <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+    <div class="min-w-0">
+      <p class="text-base font-semibold text-emerald-900">{call.taskTitle}</p>
+      <p class="text-sm text-emerald-800">{call.taskDetail}</p>
+    </div>
+  </div>
+</figure>
