@@ -89,7 +89,7 @@ export const ro: Translations = {
       },
       {
         name: 'Inbox',
-        desc: 'Email adevărat: conectați-vă propriile căsuțe și domenii prin IMAP și SMTP, cu reguli de rutare.',
+        desc: 'Email adevărat: conectați-vă propriile căsuțe și domenii prin IMAP și SMTP, cu reguli care sortează emailurile noi.',
       },
       {
         name: 'Workspace',
@@ -1113,9 +1113,9 @@ export const ro: Translations = {
         'Conectați căsuța de pe care trimiteți deja, prin IMAP și SMTP. Pentru că răspunsurile pleacă din propria căsuță, livrabilitatea și reputația de expeditor rămân ale dumneavoastră.',
       bullets: [
         'Conectați-vă propriile căsuțe și propriile domenii prin IMAP și SMTP',
-        'Regulile de rutare decid cărei căsuțe îi aparține un mesaj și cine îl preia',
-        'Semnături pentru fiecare căsuță, ca răspunsurile să poarte numele celui care le trimite',
-        'Rapoarte pentru fiecare căsuță, alături de cele de chat, nu într-o aplicație separată',
+        'Regulile sortează emailurile noi la sosire, după căsuță, expeditor sau subiect, către o persoană, un departament sau o etichetă',
+        'Fiecare căsuță aparține unui departament, așa că fiecare echipă își vede emailurile ei',
+        'Fiecare persoană are semnătura ei, ca răspunsurile să poarte numele celui care le trimite',
         'Conversațiile se atașează fișei clientului din CRM',
       ],
     },
@@ -1199,7 +1199,7 @@ export const ro: Translations = {
         },
         {
           term: 'Segmente',
-          desc: 'Salvați un filtru ca segment reutilizabil și folosiți-l în campaniile viitoare, în loc să refaceți aceeași listă de fiecare dată.',
+          desc: 'Salvați o listă ca segment și folosiți-o în campaniile viitoare, în loc să o refaceți de fiecare dată. Un segment păstrează contactele cu care a fost salvat.',
         },
         {
           term: 'Reapelări',

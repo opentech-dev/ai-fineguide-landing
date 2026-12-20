@@ -383,7 +383,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'How do I get call recordings into Fineguide?',
-          a: 'Upload recordings of up to 50 MB each, connect your phone system (Twilio, 3CX, Asterisk, FreePBX or another SIP system that keeps recordings) so new calls arrive on their own, post them through the API, or record calls made from Android phones with the Fineguide app.',
+          a: 'Upload recordings of up to 50 MB each, connect Aircall, or any phone system whose call history and recordings can be read through an API (Moldcell’s virtual PBX has a ready template), so new calls arrive on their own, post them through the API, or record calls made from Android phones with the Fineguide app.',
         },
         {
           q: 'How much does AI call scoring cost?',
@@ -583,7 +583,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Can I connect my own email domain to a shared inbox?',
-          a: 'Yes. Any mailbox that offers IMAP and SMTP connects, on your own domain, and replies go out through it, so your sender reputation stays yours. Each mailbox has its own signature, routing rules and reporting.',
+          a: 'Yes. Any mailbox that offers IMAP and SMTP connects, on your own domain, and replies go out through it, so your sender reputation stays yours. Rules sort new mail to a person, a department or a tag, and each person replies with their own signature.',
         },
         {
           q: 'Can AI help with customer emails?',
@@ -615,7 +615,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Pot conecta emailul pe domeniul firmei la un inbox comun?',
-          a: 'Da. Se conectează orice căsuță care oferă IMAP și SMTP, pe domeniul dumneavoastră, iar răspunsurile pleacă prin ea, așa că reputația de expeditor rămâne a dvs. Fiecare căsuță are semnătura, regulile de rutare și rapoartele ei.',
+          a: 'Da. Se conectează orice căsuță care oferă IMAP și SMTP, pe domeniul dumneavoastră, iar răspunsurile pleacă prin ea, așa că reputația de expeditor rămâne a dvs. Regulile sortează emailurile noi către o persoană, un departament sau o etichetă, iar fiecare om răspunde cu semnătura lui.',
         },
         {
           q: 'Poate AI-ul să ajute cu emailurile clienților?',
@@ -647,7 +647,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Можно ли подключить корпоративную почту на своём домене?',
-          a: 'Да. Подключается любой ящик с IMAP и SMTP на вашем домене, и ответы уходят через него, так что репутация отправителя остаётся вашей. У каждого ящика своя подпись, правила маршрутизации и отчёты.',
+          a: 'Да. Подключается любой ящик с IMAP и SMTP на вашем домене, и ответы уходят через него, так что репутация отправителя остаётся вашей. Правила разбирают новые письма на сотрудника, в отдел или с меткой, и каждый отвечает со своей подписью.',
         },
         {
           q: 'Может ли ИИ помочь с письмами клиентов?',
@@ -687,7 +687,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'How many calls can a campaign make at once?',
-          a: 'As many as you set for that campaign, up to the limit of the phone channel it dials through. You can pause, resume or stop a running campaign at any time.',
+          a: 'As many as you set for that campaign, as long as the phone line and our voice servers have room for them. For a large list, hundreds of calls an hour, tell us before you start and we plan the capacity with you. You can pause, resume or stop a running campaign at any time.',
         },
         {
           q: 'What happens when nobody answers the call?',
@@ -727,7 +727,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Câte apeluri simultane poate face o campanie?',
-          a: 'Câte setați pentru acea campanie, până la limita canalului telefonic prin care sună. O campanie pornită se poate pune pe pauză, relua sau opri oricând.',
+          a: 'Câte setați pentru acea campanie, cât timp linia telefonică și serverele noastre de voce au loc pentru ele. Pentru o listă mare, sute de apeluri pe oră, spuneți-ne înainte de pornire și planificăm capacitatea împreună. O campanie pornită se poate pune pe pauză, relua sau opri oricând.',
         },
         {
           q: 'Ce se întâmplă când nu răspunde nimeni?',
@@ -759,7 +759,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'Сколько звонков одновременно делает кампания?',
-          a: 'Столько, сколько вы зададите для кампании, в пределах лимита телефонного канала, через который она звонит. Запущенную кампанию можно в любой момент поставить на паузу, продолжить или остановить.',
+          a: 'Столько, сколько вы зададите для кампании, пока у телефонной линии и наших голосовых серверов есть для них место. Для большого списка, сотни звонков в час, предупредите нас до запуска, и мы вместе запланируем мощности. Запущенную кампанию можно в любой момент поставить на паузу, продолжить или остановить.',
         },
         {
           q: 'Что происходит, если клиент не взял трубку?',

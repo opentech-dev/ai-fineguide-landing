@@ -87,7 +87,7 @@ export const en = {
       },
       {
         name: 'Inbox',
-        desc: 'Email proper: connect your own mailboxes and domains over IMAP and SMTP, with routing rules.',
+        desc: 'Email proper: connect your own mailboxes and domains over IMAP and SMTP, with rules that sort new mail.',
       },
       {
         name: 'Workspace',
@@ -1141,9 +1141,9 @@ export const en = {
         'Connect the mailbox you already send from over IMAP and SMTP. Because replies go out through your own mailbox, your deliverability and sender reputation stay yours.',
       bullets: [
         'Connect your own mailboxes and your own domains over IMAP and SMTP',
-        'Routing rules decide which mailbox a message belongs to and who picks it up',
-        'Per-mailbox signatures, so replies look like they came from the person sending them',
-        'Reporting per mailbox alongside the chat reporting, not in a separate tool',
+        'Rules sort new mail as it arrives, by mailbox, sender or subject, to a person, a department or a tag',
+        'Each mailbox belongs to a department, so every team sees its own mail',
+        'Each person has their own signature, so replies look like they came from the person sending them',
         'Threads attach to the customer record in the CRM',
       ],
     },
@@ -1231,7 +1231,7 @@ export const en = {
         },
         {
           term: 'Segments',
-          desc: 'Save a filter as a reusable segment and point future campaigns at it, instead of rebuilding the same list each time.',
+          desc: 'Save a list as a segment and point future campaigns at it, instead of rebuilding it each time. A segment keeps the contacts it was saved with.',
         },
         {
           term: 'Retries',

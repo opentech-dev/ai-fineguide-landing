@@ -71,7 +71,7 @@ export const callScoringPage = {
       },
       {
         term: 'Your own scorecard',
-        desc: 'A scorecard is the list of things a good call includes, written in plain words: how to open, what to ask, how to answer a price question, what to agree before hanging up. Start from one of eight ready scorecards or write your own. Each team has its own, up to 50 points.',
+        desc: 'A scorecard is the list of things a good call includes, written in plain words: how to open, what to ask, how to answer a price question, what to agree before hanging up. Start from one of eight ready scorecards or write your own. Each team has its own scorecard, with up to 50 points on it, and every call gets a score out of 100.',
       },
       {
         term: 'The reason for every mark',
@@ -79,7 +79,7 @@ export const callScoringPage = {
       },
       {
         term: 'The AI’s calls too',
-        desc: 'If an AI voice agent answers some of your calls, its recordings are scored against the same scorecard as your people. You see where it does well and where it does not, with the same evidence.',
+        desc: 'If an AI voice agent answers some of your calls, add its recordings the same way and score them against a scorecard of their own, or the one your people use. There is a ready scorecard for AI voice agents.',
       },
       {
         term: 'What needs attention today',
@@ -132,15 +132,16 @@ export const callScoringPage = {
     linkHref: '/industries/hotels-travel/',
   },
   // Carried from the Voice QA page when it was merged into this one (src/i18n/en.ts, voiceQaPage: sources and
-  // reporting). Phone systems named are the ones Voice QA imports from today; Aircall is left out until it has been
-  // tried against a real account.
+  // reporting). Phone systems named are the ones Voice QA imports from today (2026-12-20, backoffice origin/main:
+  // phone-systems/presets.ts and custom/templates.ts): Aircall, a custom HTTP connection with the Moldcell template, and
+  // the Android app. 3CX, Asterisk, FreePBX and Twilio are the AI phone agent's SIP providers, not call sources.
   sources: {
     eyebrow: 'Getting calls in',
     heading: 'Upload them, connect your phone system, or post them.',
     body: 'Nothing is scored until you ask for it, or until you switch on automatic scoring for a team.',
     items: [
       { term: 'Upload', desc: 'Drop in one recording or a batch: MP3, WAV, M4A or MP4, up to 50 MB each.' },
-      { term: 'Your phone system', desc: 'Connect Twilio, 3CX, Asterisk, FreePBX or another SIP system that keeps recordings, and new calls arrive on their own.' },
+      { term: 'Your phone system', desc: 'Connect Aircall, or any phone system that lets you read its call history and recordings through an API (Moldcell’s virtual PBX has a ready template), and new calls arrive on their own. Using something else? Ask us before you sign up.' },
       { term: 'Mobile phones', desc: 'Teams that call from their own phones record with the Fineguide app for Android, and the calls arrive the same way.' },
       { term: 'API', desc: 'Post a recording, a link to one, or a transcript you already have, and read back the scores and transcripts.' },
     ],
