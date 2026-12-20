@@ -1,0 +1,90 @@
+---
+// The AI assistants' landing page, on the shared module structure (src/data/landing/types.ts). Copy in
+// src/data/landing/ai-assistants.ts; the two detail bands below the proof keep the page's checked claims
+// (src/i18n/*.ts, assistantsPage: configuration, and the contact band's text beside a real CRM screen).
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import PageHero from '../PageHero.astro';
+import Band from '../Band.astro';
+import EditorialRows from '../EditorialRows.astro';
+import ClosingCta from '../ClosingCta.astro';
+import ProductAnswers from '../ProductAnswers.astro';
+import Screen from './Screen.astro';
+import HowItWorks from './HowItWorks.astro';
+import JobPrice from './JobPrice.astro';
+import Proof from './Proof.astro';
+import FitsPlatform from './FitsPlatform.astro';
+import { aiAssistantsLanding, AI_ASSISTANTS_SIGNUP } from '../../data/landing/ai-assistants';
+import { useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/utils';
+import { pageDates, pageUrl, productLd, webPageLd } from '../../lib/structured-data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props as Props;
+const t = useTranslations(lang);
+const p = t.assistantsPage;
+const l = aiAssistantsLanding(lang);
+
+const url = pageUrl(Astro.url.pathname);
+const jsonLd = [
+  productLd({ name: 'Fineguide AI Assistants', url, id: `${url}#service`, description: l.meta.description }),
+  webPageLd({
+    url,
+    name: l.meta.title,
+    description: l.meta.description,
+    lang,
+    about: { '@id': `${url}#service` },
+    dates: pageDates(Astro.url.pathname, [`src/i18n/${lang}.ts#assistantsPage`, 'src/data/landing/ai-assistants.ts']),
+  }),
+];
+---
+
+<Layout title={l.meta.title} description={l.meta.description} lang={lang} jsonLd={jsonLd}>
+  <Navbar t={t} lang={lang} />
+
+  <main id="main-content">
+    <PageHero lang={lang} {...l.hero} primaryHref={AI_ASSISTANTS_SIGNUP}>
+      <Screen shot={l.hero.shot} eager sizes="(min-width: 1024px) 58vw, 100vw" />
+    </PageHero>
+
+    <ProductAnswers page="ai-assistants" lang={lang} part="definition" />
+
+    <HowItWorks how={l.how} />
+
+    <Proof proof={l.proof} />
+
+    <Band tone="dark" eyebrow={p.configuration.eyebrow} heading={p.configuration.heading} body={p.configuration.body}>
+      <EditorialRows variant="dark" items={p.configuration.blocks.map((b) => ({ term: b.title, desc: b.body }))} />
+    </Band>
+
+    <Band tone="tint" eyebrow={p.leadAnatomy.eyebrow} heading={p.leadAnatomy.heading} body={p.leadAnatomy.body}>
+      <div class="mt-12">
+        <Screen shot={l.contactsShot} sizes="(min-width: 1024px) 80vw, 100vw" />
+      </div>
+
+      <div class="mt-16">
+        <h3 class="text-2xl md:text-3xl font-semibold tracking-tight text-[var(--color-foreground)]">
+          {p.leadAnatomy.industries.heading}
+        </h3>
+        <p class="mt-4 max-w-4xl text-lg text-[var(--color-muted)] leading-relaxed">
+          {p.leadAnatomy.industries.body}
+        </p>
+        <EditorialRows
+          class="mt-10"
+          items={p.leadAnatomy.industries.list.map((it) => ({ term: it.label, desc: it.fields }))}
+        />
+      </div>
+    </Band>
+
+    <JobPrice price={l.price} lang={lang} />
+
+    <FitsPlatform fits={l.fits} lang={lang} />
+
+    <ProductAnswers page="ai-assistants" lang={lang} part="faq" />
+
+    <ClosingCta lang={lang} rule {...l.closing} primaryHref={AI_ASSISTANTS_SIGNUP} />
+  </main>
+
+  <Footer t={t} lang={lang} />
+</Layout>
