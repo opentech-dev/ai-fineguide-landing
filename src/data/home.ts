@@ -61,7 +61,7 @@ const en: HomeCopy = {
   hero: {
     title: 'Every customer conversation, in one place.',
     subtitle:
-      'For sales, support and call-centre teams: AI that answers chats and calls, one inbox, a CRM that fills itself and a score on every call.',
+      'For sales, support and call-centre teams: AI that answers chats and calls, one inbox, a CRM where every conversation lands, and a score on every call.',
     ctaPrimary: 'Start free',
     ctaSecondary: 'Book a demo',
     note: 'Free plan, no card needed.',
@@ -79,7 +79,7 @@ const en: HomeCopy = {
       },
       {
         tab: 'Run sales',
-        caption: 'Contacts, companies, deals and tasks, filled in from the conversations. Revenue, pipeline and why deals were lost, on one screen.',
+        caption: 'Contacts, companies, deals and tasks, with every conversation on the customer’s record. Revenue, pipeline and why deals were lost, on one screen.',
         href: '/crm',
         link: 'About the CRM',
         shot: S.dashboard('The CRM dashboard: won revenue, open pipeline by stage, deals won and lost, tasks and deals that need attention'),
@@ -122,7 +122,7 @@ const en: HomeCopy = {
       },
       {
         title: 'Recorded in the CRM',
-        body: 'The contact, the deal and what they asked for go into the CRM, so the next person starts from the whole story.',
+        body: 'The contact and what they asked for go into the CRM, and a workflow can open the deal, so the next person starts from the whole story.',
         shot: S.deal('A deal page: stage, value, next step, what the customer asked for and the team’s comments'),
       },
       {
@@ -181,7 +181,7 @@ const ro: HomeCopy = {
   hero: {
     title: 'Fiecare conversație cu clienții, într-un singur loc.',
     subtitle:
-      'Pentru echipe de vânzări, suport și call-center: AI care răspunde la chaturi și apeluri, un inbox comun, un CRM care se completează singur și o notă pentru fiecare apel.',
+      'Pentru echipe de vânzări, suport și call-center: AI care răspunde la chaturi și apeluri, un inbox comun, un CRM în care ajunge fiecare conversație și o notă pentru fiecare apel.',
     ctaPrimary: 'Începeți gratuit',
     ctaSecondary: 'Programați o demonstrație',
     note: 'Plan gratuit, fără card.',
@@ -199,7 +199,7 @@ const ro: HomeCopy = {
       },
       {
         tab: 'Vânzări',
-        caption: 'Contacte, companii, oportunități și sarcini, completate din conversații. Venituri, pipeline și motivele pierderilor, pe un singur ecran.',
+        caption: 'Contacte, companii, oportunități și sarcini, cu fiecare conversație pe fișa clientului. Venituri, pipeline și motivele pierderilor, pe un singur ecran.',
         href: '/crm',
         link: 'Despre CRM',
         shot: S.dashboard('Panoul CRM: venituri câștigate, pipeline pe etape, oportunități câștigate și pierdute, sarcini'),
@@ -242,7 +242,7 @@ const ro: HomeCopy = {
       },
       {
         title: 'Înregistrat în CRM',
-        body: 'Contactul, oportunitatea și ce a cerut clientul ajung în CRM, așa că următorul om pornește de la toată povestea.',
+        body: 'Contactul și ce a cerut clientul ajung în CRM, iar un flux automat poate deschide oportunitatea, așa că următorul om pornește de la toată povestea.',
         shot: S.deal('Pagina unei oportunități: etapa, valoarea, pasul următor și comentariile echipei'),
       },
       {
@@ -301,7 +301,7 @@ const ru: HomeCopy = {
   hero: {
     title: 'Все разговоры с клиентами в одном месте.',
     subtitle:
-      'Для отделов продаж, поддержки и колл-центров: ИИ, который отвечает в чатах и на звонки, общий ящик, CRM, которая заполняется сама, и оценка каждого звонка.',
+      'Для отделов продаж, поддержки и колл-центров: ИИ, который отвечает в чатах и на звонки, общий ящик, CRM, куда попадает каждый разговор, и оценка каждого звонка.',
     ctaPrimary: 'Начать бесплатно',
     ctaSecondary: 'Записаться на демо',
     note: 'Бесплатный тариф, карта не нужна.',
@@ -319,7 +319,7 @@ const ru: HomeCopy = {
       },
       {
         tab: 'Вести продажи',
-        caption: 'Контакты, компании, сделки и задачи, заполненные из разговоров. Выручка, воронка и причины проигрышей на одном экране.',
+        caption: 'Контакты, компании, сделки и задачи, и каждый разговор в карточке клиента. Выручка, воронка и причины проигрышей на одном экране.',
         href: '/crm',
         link: 'О CRM',
         shot: S.dashboard('Дашборд CRM: выручка, воронка по этапам, выигранные и проигранные сделки, задачи'),
@@ -362,7 +362,7 @@ const ru: HomeCopy = {
       },
       {
         title: 'Записано в CRM',
-        body: 'Контакт, сделка и то, что просил клиент, попадают в CRM, и следующий сотрудник начинает со всей истории.',
+        body: 'Контакт и то, что просил клиент, попадают в CRM, автоматизация может открыть сделку, и следующий сотрудник начинает со всей истории.',
         shot: S.deal('Страница сделки: этап, сумма, следующий шаг и комментарии команды'),
       },
       {
