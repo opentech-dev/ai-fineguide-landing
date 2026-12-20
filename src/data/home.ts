@@ -13,7 +13,7 @@
  *   - 25,000+ calls: VoiceQaConversation rows TRANSCRIBED or COMPLETED (25,371);
  *   - 200+ companies: workspaces with at least one Usage row (227).
  * How many contacts our clients keep is deliberately not shown (the owner's call, 2026-12-20).
- * 24 chat languages and 14 on AI phone calls are the product's own lists, not counts.
+ *   - 135,000+ calls passed through: every VoiceQaConversation row, any status (140,770 on 2026-12-20).
  * Script: homepage-review/totals5.js. Recount only to raise a figure. Plan names and prices come from the pricing page.
  */
 import type { Lang } from '../i18n/utils';
@@ -111,7 +111,7 @@ const en: HomeCopy = {
     { value: '200,000+', label: 'replies our AI assistants have sent to customers' },
     { value: '25,000+', label: 'client calls transcribed and scored' },
     { value: '200+', label: 'companies have put Fineguide to work' },
-    { value: '24', label: 'languages in chat, and 14 on AI phone calls' },
+    { value: '135,000+', label: 'calls have passed through Fineguide' },
   ],
   flow: {
     heading: 'One conversation, from first message to follow-up.',
@@ -231,7 +231,7 @@ const ro: HomeCopy = {
     { value: '200.000+', label: 'de răspunsuri trimise clienților de asistenții noștri AI' },
     { value: '25.000+', label: 'de apeluri ale clienților transcrise și evaluate' },
     { value: '200+', label: 'de companii lucrează deja cu Fineguide' },
-    { value: '24', label: 'de limbi în chat și 14 în apelurile AI' },
+    { value: '135.000+', label: 'de apeluri au trecut prin Fineguide' },
   ],
   flow: {
     heading: 'O conversație, de la primul mesaj până la revenire.',
@@ -351,7 +351,7 @@ const ru: HomeCopy = {
     { value: '200 000+', label: 'ответов клиентам отправили наши ИИ-ассистенты' },
     { value: '25 000+', label: 'звонков клиентов расшифровано и оценено' },
     { value: '200+', label: 'компаний уже работают с Fineguide' },
-    { value: '24', label: 'языка в чате и 14 в звонках с ИИ' },
+    { value: '135 000+', label: 'звонков прошли через Fineguide' },
   ],
   flow: {
     heading: 'Один разговор, от первого сообщения до следующего шага.',
