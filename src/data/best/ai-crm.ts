@@ -77,6 +77,7 @@ const guide: BestGuide = {
       },
     },
   ],
+  fineguidePage: '/crm',
   related: [
     { path: '/crm', label: { en: 'Fineguide CRM', ro: 'CRM-ul Fineguide', ru: 'CRM Fineguide' } },
     { path: '/chatbot-crm', label: { en: 'Chatbot CRM: a CRM with a built-in AI chatbot', ro: 'CRM cu chatbot AI inclus', ru: 'CRM со встроенным ИИ-чат-ботом' } },

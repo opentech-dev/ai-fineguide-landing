@@ -60,6 +60,7 @@ const guide: BestGuide = {
       },
     },
   ],
+  fineguidePage: '/automations',
   related: [
     { path: '/business-automation', label: { en: 'AI business automation platform: what Fineguide automates', ro: 'Platformă de automatizare a afacerii cu AI: ce automatizează Fineguide', ru: 'Платформа автоматизации бизнеса с ИИ: что автоматизирует Fineguide' } },
     { path: '/automations', label: { en: 'Automations: the workflow builder and n8n', ro: 'Automatizări: constructorul de fluxuri și n8n', ru: 'Автоматизации: конструктор сценариев и n8n' } },

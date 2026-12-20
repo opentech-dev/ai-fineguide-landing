@@ -70,7 +70,9 @@ const guide: BestGuide = {
       },
     },
   ],
+  fineguidePage: '/ai-assistants',
   related: [
+    { path: '/ai-assistants', label: { en: 'Fineguide AI assistants: answer customers on every channel', ro: 'Asistenții AI Fineguide: răspund clienților pe fiecare canal', ru: 'ИИ-ассистенты Fineguide: ответы клиентам во всех каналах' } },
     { path: '/website-ai-chatbot', label: { en: 'AI chatbot for your website: the Fineguide chat widget', ro: 'Chatbot AI pentru site: widgetul de chat Fineguide', ru: 'ИИ-чат-бот для сайта: чат-виджет Fineguide' } },
     { path: '/knowledge-base', label: { en: 'AI knowledge base: what the assistant learns from', ro: 'Baza de cunoștințe AI: din ce învață asistentul', ru: 'База знаний с ИИ: на чём учится ассистент' } },
     { path: '/omnichannel-chatbot', label: { en: 'Omnichannel AI chatbot', ro: 'Chatbot AI omnicanal', ru: 'Омниканальный ИИ-чат-бот' } },

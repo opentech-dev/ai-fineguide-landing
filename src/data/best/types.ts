@@ -51,6 +51,9 @@ export interface BestGuide {
   picks: BestPick[];
   /** Fineguide pages to read next (English paths without a language prefix, e.g. '/omnichannel-chatbot'). */
   related: { path: string; label: Text }[];
+  /** The Fineguide page the guide's Fineguide entry links to (English path, e.g. '/voice-ai'); the home page when unset.
+   *  The module's own landing page answers a reader who came to compare tools of this kind. */
+  fineguidePage?: string;
   /** One line for the /best/ hub and llms.txt. */
   summary: Text;
   copy: Record<CompareLang, BestCopy>;

@@ -60,6 +60,7 @@ const guide: BestGuide = {
       },
     },
   ],
+  fineguidePage: '/ai-assistants',
   related: [
     { path: '/ai-customer-service', label: { en: 'AI customer service: how Fineguide answers your customers', ro: 'Customer service cu AI: cum răspunde Fineguide clienților dumneavoastră', ru: 'ИИ для обслуживания клиентов: как Fineguide отвечает вашим клиентам' } },
     { path: '/help-desk', label: { en: 'AI help desk and ticketing', ro: 'Helpdesk cu AI și tichete', ru: 'Хелпдеск с ИИ и тикетами' } },

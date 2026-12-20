@@ -79,6 +79,7 @@ const guide: BestGuide = {
       },
     },
   ],
+  fineguidePage: '/crm',
   related: [
     { path: '/compare/kommo-amocrm', label: { en: 'Kommo and amoCRM vs Fineguide, row by row', ro: 'Kommo și amoCRM vs Fineguide, rând cu rând', ru: 'Kommo и amoCRM против Fineguide: построчное сравнение' } },
     { path: '/crm', label: { en: 'Fineguide CRM', ro: 'CRM-ul Fineguide', ru: 'CRM Fineguide' } },

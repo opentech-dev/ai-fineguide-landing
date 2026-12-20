@@ -87,6 +87,7 @@ const guide: BestGuide = {
       },
     },
   ],
+  fineguidePage: '/messages',
   related: [
     { path: '/omnichannel-chatbot', label: { en: 'Omnichannel AI chatbot: how Fineguide works on every channel', ro: 'Chatbot AI omnicanal: cum funcționează Fineguide pe fiecare canal', ru: 'Омниканальный ИИ-чат-бот: как Fineguide работает во всех каналах' } },
     { path: '/messages', label: { en: 'Messages & Inbox: one team inbox for chat and email', ro: 'Mesaje și Inbox: un singur inbox de echipă pentru chat și email', ru: 'Сообщения и Inbox: общий inbox команды для чатов и почты' } },

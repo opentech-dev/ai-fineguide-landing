@@ -37,7 +37,7 @@ type Tool = { id: string; name: string; url: string; checked: string; facts: Rec
 const tools: Tool[] = g.picks
   .map((p): Tool => {
     if (p.id === 'fineguide') {
-      return { id: 'fg', name: 'Fineguide', url: `${SITE}${getLocalizedPath('/', lang as Lang)}`, checked: g.updated, facts: FINEGUIDE_FACTS, bestFor: pick(p.bestFor, lang), sources: FINEGUIDE_SOURCES, fg: true };
+      return { id: 'fg', name: 'Fineguide', url: `${SITE}${getLocalizedPath(g.fineguidePage ?? '/', lang as Lang)}`, checked: g.updated, facts: FINEGUIDE_FACTS, bestFor: pick(p.bestFor, lang), sources: FINEGUIDE_SOURCES, fg: true };
     }
     const r = COMPETITORS[p.id];
     if (!r) throw new Error(`Best guide "${slug}" names "${p.id}", which is not in COMPETITORS (src/data/compare.ts)`);
