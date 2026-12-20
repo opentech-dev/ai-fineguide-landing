@@ -361,31 +361,37 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
 
   // ------------------------------------------------------------------ Voice QA
   'voice-qa': {
+    // English: the call-scoring page (/call-scoring/), written around what buyers search for ("AI call scoring",
+    // "call scoring software", "call scoring template") and the word they use, "scorecard" (2026-12-19).
     en: {
-      heading: 'Call quality monitoring: common questions',
-      definitionHeading: 'What is call quality monitoring software?',
+      heading: 'AI call scoring: common questions',
+      definitionHeading: 'What is AI call scoring?',
       definition:
-        'Call quality monitoring software checks recorded calls against a company’s standards and shows managers how each agent and team is doing. Fineguide’s Voice QA transcribes every call, separates agent and customer, and scores it against each department’s own rules and weights, with the reasoning, three to five quotes from the call and a suggestion for every rule. Reports come in 30 languages, and scoring costs 12 credits per minute of audio.',
+        'AI call scoring is software that transcribes recorded phone calls and grades each one against a scorecard, the list of things a good call should include, so a manager knows how every call went without listening to all of them. Fineguide scores every sales and service call out of 100, gives the reasoning and three to five quotes from the call behind each point of the scorecard, scores an AI voice agent’s calls the same way, and lists each day the calls that need a manager. Reports come in 30 languages, and a new account scores 20 calls free in its first 14 days.',
       items: [
         {
-          q: 'What is speech analytics software?',
-          a: 'Speech analytics software turns recorded calls into text and data you can measure: what was said, why the customer called and how they felt. Voice QA adds a score for each of your rules, the customer’s mood across the call and any fields you ask it to capture, such as a product or a competitor named.',
-        },
-        {
           q: 'How does AI call scoring work?',
-          a: 'You write the rules for each department and give them equal points or their own weights. The AI first works out which categories of rule the call is about and scores those, and a rule the call never gave the agent a chance to meet is marked not applicable instead of zero.',
+          a: 'Each recorded call is transcribed, with the agent and the customer kept apart. The AI then checks the call against every point of your scorecard and gives each one a score, the reasoning and the quotes behind it. A point the call never gave the agent a chance to meet is marked not applicable instead of zero. The points add up to a score out of 100, with equal weights or your own.',
         },
         {
-          q: 'How do I get call recordings into Voice QA?',
-          a: 'Upload files of up to 50 MB each, post them through the API, or connect your phone system so new calls arrive on their own. Moldcell’s virtual PBX has a ready template, and the Fineguide call-recording app for Android sends calls from a phone.',
+          q: 'What should a call scoring scorecard include?',
+          a: 'Five to fifteen points a good call includes, each written as one plain sentence: how the agent opens, what they ask before naming a price, how they answer an objection, and what they agree before hanging up. Fineguide has eight ready scorecards to start from: inbound sales, outbound sales, customer service, technical support, appointment booking, travel sales, collections and AI voice agent calls. You can change any point in plain words.',
         },
         {
-          q: 'Does Voice QA work with calls in other languages?',
-          a: 'Yes. It detects the spoken language itself, even when a call switches language halfway, and writes the report in your choice of 30 languages. Quotes stay in the language the customer used.',
+          q: 'Can AI summarize a phone call?',
+          a: 'Yes. Every scored call comes with a short summary of what the caller wanted and how the call ended, beside its score. You can also ask it to capture fields of your own, such as the product asked about or a competitor named, and those are filled in from the call.',
+        },
+        {
+          q: 'How do I get call recordings into Fineguide?',
+          a: 'Upload recordings of up to 50 MB each, connect your phone system (Twilio, 3CX, Asterisk, FreePBX or another SIP system that keeps recordings) so new calls arrive on their own, post them through the API, or record calls made from Android phones with the Fineguide app.',
         },
         {
           q: 'How much does AI call scoring cost?',
-          a: '12 credits per minute of audio, with a one-minute minimum per call, and transcribing without scoring costs half. Nothing is processed until you ask for it, by hand or by turning on automatic scoring for a department.',
+          a: 'Scoring costs 12 credits per minute of audio, with a one-minute minimum per call. The Starter plan, €100 a month ($119 outside Europe), covers about 250 scored minutes; Business, €200 ($239), about 670; Premium, €500 ($589), about 2,080. A new account scores 20 calls free in its first 14 days, up to 10 minutes each, with no card.',
+        },
+        {
+          q: 'Does it work with calls in other languages?',
+          a: 'Yes. It detects the spoken language itself, even when a call switches language halfway, and writes the report in your choice of 30 languages. Quotes stay in the language the customer used.',
         },
         {
           q: 'Can call scores go to my CRM?',
