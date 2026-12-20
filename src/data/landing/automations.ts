@@ -16,20 +16,22 @@
  *
  * Proof: product facts only (12 templates, 3 AI steps, 30 days of run history, 1 credit a step), from the code above.
  *
- * Screens: only one real screen exists (workflow-templates), used in the hero. There is no screenshot yet of the
- * builder canvas, the Tests view or run history, so the steps are a numbered band without pictures (`how.steps` has no
- * `shot`), rather than a drawing made to look like the product.
+ * Screens: captured from the app's preview harness (apps/ai-workspace/preview/main.tsx, the Workflows frames, served by
+ * vite.preview.config.ts) at twice the pixels: the Orders by email template on the canvas at 100%, the template gallery,
+ * a trigger's settings, the list of steps beside the canvas, and a test's result. The people in them are the harness's
+ * made-up sample.
  */
 import type { Lang } from '../../i18n/utils';
 import { guideShot, type LandingCopy } from './types';
 
-export interface AutomationsLanding extends Omit<LandingCopy, 'how'> {
-  how: { eyebrow: string; heading: string; body?: string; steps: { title: string; body: string }[] };
-}
+export type AutomationsLanding = LandingCopy;
 
 const S = {
-  // The first two columns of the gallery, zoomed so the cards read at the hero's width.
-  templates: (alt: string) => guideShot('workflow-templates', 1600, 590, alt, { x: 0, y: 0, w: 0.59 }),
+  orders: (alt: string) => guideShot('workflow-orders', 1600, 1017, alt),
+  templates: (alt: string) => guideShot('workflow-templates-gallery', 1600, 861, alt),
+  trigger: (alt: string) => guideShot('workflow-trigger', 1600, 553, alt),
+  steps: (alt: string) => guideShot('workflow-steps', 1600, 1058, alt),
+  test: (alt: string) => guideShot('workflow-test', 1600, 900, alt),
 };
 
 const en: AutomationsLanding = {
@@ -46,7 +48,7 @@ const en: AutomationsLanding = {
       'When an email arrives, a chat ends, a call is scored or a deal stalls, a workflow routes it, raises the task, sends the email and tells the right person. Start from one of 12 ready templates and change it.',
     ctaPrimary: 'Start free',
     ctaSecondary: 'Book a demo',
-    shot: S.templates('The workflow templates: Route a new email, Escalate an unanswered email, Coaching after a low-scoring call and Stale deals, weekday mornings, each with what it does and how many steps it has'),
+    shot: S.orders('The Orders by email workflow on the canvas: a note saying what it does, then On email received, Extract reads the order and Summarize the request'),
   },
   how: {
     eyebrow: 'How it works',
@@ -56,18 +58,22 @@ const en: AutomationsLanding = {
       {
         title: 'Start from a template',
         body: '12 ready workflows, such as routing a new email, a call summary on the contact or a task for each support request. Each becomes your own draft, off until you turn it on, with notes on the canvas saying what to change.',
+        shot: S.templates('The template gallery: four of the ready workflows, each with its trigger, what it does and how many steps it has'),
       },
       {
         title: 'Choose what starts it',
         body: 'A chat started or resolved, an email arriving in a mailbox, a call received, transcribed or scored, a contact, deal, company or task created or changed, a schedule of times and days, or a post from a form or another system to the workflow’s own address.',
+        shot: S.trigger('A trigger\'s settings: On chat resolved, which assistant, and the conversation, contact and account every step can read'),
       },
       {
         title: 'Add the steps',
         body: 'Create and update records, raise tasks, send an email or a WhatsApp template, notify a teammate, wait or split the path. Classify, Summarize and Extract read the text of a chat, call or email with AI, and an HTTP request reaches any other system.',
+        shot: S.steps('Steps on the canvas beside the list to add from: messaging, the AI steps Classify, Summarize and Extract, and HTTP request'),
       },
       {
         title: 'Test it on a real case, then turn it on',
         body: 'Run it on one of your real chats, calls, email threads or records and read what it would do, step by step. A test writes nothing, sends nothing and notifies nobody. Once it is on, each run is kept for 30 days with what every step did and cost.',
+        shot: S.test('A test\'s result: what it would do, tag the contact and create a task, and each step with what it found, nothing written'),
       },
     ],
   },
@@ -126,7 +132,7 @@ const ro: AutomationsLanding = {
       'Când sosește un email, se încheie un chat, un apel primește scorul sau un deal stagnează, un flux îl direcționează, creează sarcina, trimite emailul și anunță persoana potrivită. Porniți de la unul din cele 12 șabloane și adaptați-l.',
     ctaPrimary: 'Începeți gratuit',
     ctaSecondary: 'Programați o demonstrație',
-    shot: S.templates('Șabloanele de fluxuri: direcționarea unui email nou, escaladarea unui email fără răspuns, coaching după un apel cu scor mic și dealurile stagnante în diminețile zilelor lucrătoare, fiecare cu ce face și câți pași are'),
+    shot: S.orders('Fluxul Comenzi prin email pe canvas: o notă care spune ce face, apoi Email primit, Extract citește comanda și Summarize rezumă cererea'),
   },
   how: {
     eyebrow: 'Cum funcționează',
@@ -136,18 +142,22 @@ const ro: AutomationsLanding = {
       {
         title: 'Porniți de la un șablon',
         body: '12 fluxuri gata făcute, de exemplu direcționarea unui email nou, rezumatul unui apel pe fișa contactului sau o sarcină pentru fiecare cerere de suport. Fiecare devine ciorna dumneavoastră, oprită până o porniți, cu note pe planșă care spun ce să schimbați.',
+        shot: S.templates('Galeria de șabloane: patru dintre fluxurile gata făcute, fiecare cu declanșatorul, ce face și câți pași are'),
       },
       {
         title: 'Alegeți ce îl pornește',
         body: 'Un chat început sau rezolvat, un email sosit într-o căsuță, un apel primit, transcris sau evaluat, un contact, un deal, o companie sau o sarcină creat ori modificat, un program de ore și zile sau o cerere trimisă de un formular ori de alt sistem la adresa proprie a fluxului.',
+        shot: S.trigger('Setările unui declanșator: Chat rezolvat, ce asistent, și conversația, contactul și contul pe care le citește fiecare pas'),
       },
       {
         title: 'Adăugați pașii',
         body: 'Creați și actualizați înregistrări, creați sarcini, trimiteți un email sau un șablon WhatsApp, anunțați un coleg, așteptați sau împărțiți drumul. Clasificare, Rezumat și Extragere citesc cu AI textul unui chat, apel sau email, iar o cerere HTTP ajunge la orice alt sistem.',
+        shot: S.steps('Pașii pe canvas lângă lista din care se adaugă: mesaje, pașii AI Classify, Summarize și Extract, și cererea HTTP'),
       },
       {
         title: 'Testați-l pe un caz real, apoi porniți-l',
         body: 'Rulați-l pe un chat, apel, fir de email sau înregistrare reală și citiți pas cu pas ce ar face. Un test nu scrie nimic, nu trimite nimic și nu anunță pe nimeni. După pornire, fiecare rulare se păstrează 30 de zile, cu ce a făcut și cât a costat fiecare pas.',
+        shot: S.test('Rezultatul unui test: ce ar face, eticheta pe contact și sarcina creată, și fiecare pas cu ce a găsit, fără să scrie nimic'),
       },
     ],
   },
@@ -206,7 +216,7 @@ const ru: AutomationsLanding = {
       'Пришло письмо, закончился чат, звонок получил оценку или сделка застряла: сценарий направит его, создаст задачу, отправит письмо и сообщит нужному человеку. Начните с одного из 12 готовых шаблонов и измените его под себя.',
     ctaPrimary: 'Начать бесплатно',
     ctaSecondary: 'Записаться на демо',
-    shot: S.templates('Шаблоны сценариев: распределение нового письма, эскалация письма без ответа, разбор звонка с низкой оценкой и застрявшие сделки по утрам в будни, у каждого описание и число шагов'),
+    shot: S.orders('Сценарий «Заказы по почте» на холсте: заметка о том, что он делает, затем «Получено письмо», Extract читает заказ, Summarize кратко пересказывает запрос'),
   },
   how: {
     eyebrow: 'Как это работает',
@@ -216,18 +226,22 @@ const ru: AutomationsLanding = {
       {
         title: 'Начните с шаблона',
         body: '12 готовых сценариев, например распределение нового письма, краткий итог звонка в карточке контакта или задача на каждое обращение в поддержку. Каждый становится вашим черновиком, выключенным, пока вы его не включите, с заметками на холсте о том, что поменять.',
+        shot: S.templates('Галерея шаблонов: четыре из готовых сценариев, у каждого запуск, описание и число шагов'),
       },
       {
         title: 'Выберите, что его запускает',
         body: 'Чат начат или решён, письмо пришло в ящик, звонок принят, расшифрован или оценён, контакт, сделка, компания или задача созданы или изменены, расписание по часам и дням или запрос от формы или другой системы на собственный адрес сценария.',
+        shot: S.trigger('Настройки запуска: «Чат решён», какой ассистент, а также разговор, контакт и аккаунт, которые читает каждый шаг'),
       },
       {
         title: 'Добавьте шаги',
         body: 'Создавайте и обновляйте записи, ставьте задачи, отправляйте письмо или шаблон WhatsApp, уведомляйте коллегу, ждите или разделяйте путь. Классификация, Краткий итог и Извлечение читают текст чата, звонка или письма с помощью ИИ, а HTTP-запрос дотянется до любой другой системы.',
+        shot: S.steps('Шаги на холсте рядом со списком для добавления: сообщения, ИИ-шаги Classify, Summarize и Extract и HTTP-запрос'),
       },
       {
         title: 'Проверьте на реальном случае и включите',
         body: 'Запустите сценарий на одном из ваших настоящих чатов, звонков, писем или записей и прочитайте по шагам, что он сделал бы. Тест ничего не записывает, не отправляет и никого не уведомляет. После включения каждый запуск хранится 30 дней, с тем, что сделал и сколько стоил каждый шаг.',
+        shot: S.test('Результат теста: что он сделал бы, метка на контакте и новая задача, и каждый шаг с найденным, ничего не записано'),
       },
     ],
   },
