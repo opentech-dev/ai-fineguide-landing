@@ -1453,7 +1453,7 @@ export const en = {
     items: [
       {
         term: 'AI replies',
-        desc: 'A standard reply costs 1 credit. When the assistant has to take several actions to answer, such as looking something up or updating the CRM, the reply costs more: 2 credits for 2 to 4 actions, 3 for 5 to 7. Files and images in the chat cost nothing extra.',
+        desc: 'A standard reply costs 1 credit. When the assistant has to take several actions to answer, such as looking something up or updating the CRM, the reply costs more: 2 credits for 2 to 4 actions, 3 for 5 to 7. When a reply answers a file the customer sent, such as a photo, a voice note, a document or a video, it costs 1 credit more per file.',
       },
       {
         term: 'Call scoring',

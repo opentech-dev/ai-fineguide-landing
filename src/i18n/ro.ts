@@ -1404,7 +1404,7 @@ export const ro: Translations = {
     items: [
       {
         term: 'Răspunsuri AI',
-        desc: 'Un răspuns obișnuit costă 1 credit. Când asistentul trebuie să facă mai multe acțiuni ca să răspundă, de exemplu să caute o informație sau să actualizeze CRM-ul, răspunsul costă mai mult: 2 credite pentru 2 până la 4 acțiuni, 3 pentru 5 până la 7. Fișierele și imaginile din chat nu costă nimic în plus.',
+        desc: 'Un răspuns obișnuit costă 1 credit. Când asistentul trebuie să facă mai multe acțiuni ca să răspundă, de exemplu să caute o informație sau să actualizeze CRM-ul, răspunsul costă mai mult: 2 credite pentru 2 până la 4 acțiuni, 3 pentru 5 până la 7. Când răspunsul se referă la un fișier trimis de client, de exemplu o fotografie, un mesaj vocal, un document sau un video, costă cu 1 credit în plus pentru fiecare fișier.',
       },
       {
         term: 'Evaluarea apelurilor',
