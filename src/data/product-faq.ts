@@ -387,7 +387,7 @@ export const PRODUCT_FAQ: Record<ProductPage, { en: PageFaq; ro: PageFaq; ru: Pa
         },
         {
           q: 'How much does AI call scoring cost?',
-          a: 'Scoring costs 12 credits per minute of audio, with a one-minute minimum per call. The Starter plan, €100 a month ($119 outside Europe), covers about 250 scored minutes; Business, €200 ($239), about 670; Premium, €500 ($589), about 2,080. A new account scores 20 calls free in its first 14 days, up to 10 minutes each, with no card.',
+          a: 'Scoring costs 12 credits per minute of audio, with a one-minute minimum per call. The Starter plan, €100 a month ($119 outside Europe), covers about 250 scored minutes; Business, €200 ($239), about 660; Premium, €500 ($589), about 2,080. A new account scores 20 calls free in its first 14 days, up to 10 minutes each, with no card.',
         },
         {
           q: 'Does it work with calls in other languages?',

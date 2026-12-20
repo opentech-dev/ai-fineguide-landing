@@ -1,0 +1,144 @@
+---
+// The call-scoring landing page, on the shared module structure (src/data/landing/types.ts). Copy in
+// src/data/landing/call-scoring.ts, the English built from src/data/call-scoring.ts (callScoringPage). The coaching
+// video band, the travel band and the free scorer's band are English only: the video, /call-coaching/ and the free
+// scorer exist in English alone (src/pseo/config.mjs, ENGLISH_ONLY_PAGES). Until the free scorer answers
+// (CALL_SCORE_TOOL_LIVE), the page leaves out every link to it and the second button books a demo.
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import PageHero from '../PageHero.astro';
+import Band from '../Band.astro';
+import EditorialRows from '../EditorialRows.astro';
+import ClosingCta from '../ClosingCta.astro';
+import ProductAnswers from '../ProductAnswers.astro';
+import VideoPlayer from '../VideoPlayer.astro';
+import Screen from './Screen.astro';
+import HowItWorks from './HowItWorks.astro';
+import JobPrice from './JobPrice.astro';
+import Proof from './Proof.astro';
+import FitsPlatform from './FitsPlatform.astro';
+import { callScoringLanding, callScoringSources } from '../../data/landing/call-scoring';
+import {
+  CALL_SCORE_TOOL_LIVE,
+  CALL_SCORE_TOOL_PATH,
+  CALL_SCORING_ALTERNATES,
+  CALL_SCORING_SIGNUP,
+  callScoringPage as p,
+} from '../../data/call-scoring';
+import { CALL_COACHING_PATH, deepDiveVideo as video } from '../../data/call-coaching';
+import { useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/utils';
+import { pageDates, pageUrl, productLd, webPageLd } from '../../lib/structured-data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props as Props;
+const t = useTranslations(lang);
+const l = callScoringLanding(lang);
+const sources = callScoringSources(lang);
+const en = lang === 'en';
+// The second button: the free scorer once it answers (English), else the demo every product page offers.
+const tool = en && CALL_SCORE_TOOL_LIVE;
+const secondHref = tool ? CALL_SCORE_TOOL_PATH : undefined;
+const heroSecond = tool ? l.hero.ctaSecondary : en ? p.demo : l.hero.ctaSecondary;
+const closingSecond = tool ? l.closing.ctaSecondary : en ? p.demo : l.closing.ctaSecondary;
+
+const url = pageUrl(Astro.url.pathname);
+const jsonLd = [
+  productLd({ name: 'Fineguide call scoring', url, id: `${url}#service`, description: l.meta.description }),
+  webPageLd({
+    url,
+    name: l.meta.title,
+    description: l.meta.description,
+    lang,
+    about: { '@id': `${url}#service` },
+    dates: pageDates(Astro.url.pathname, ['src/data/landing/call-scoring.ts', 'src/data/call-scoring.ts']),
+  }),
+];
+---
+
+<Layout title={l.meta.title} description={l.meta.description} lang={lang} jsonLd={jsonLd} hreflang={CALL_SCORING_ALTERNATES}>
+  <Navbar t={t} lang={lang} />
+
+  <main id="main-content">
+    <PageHero
+      lang={lang}
+      eyebrow={l.hero.eyebrow}
+      title={l.hero.title}
+      titleAccent={l.hero.titleAccent}
+      subtitle={l.hero.subtitle}
+      ctaPrimary={l.hero.ctaPrimary}
+      ctaSecondary={heroSecond}
+      primaryHref={CALL_SCORING_SIGNUP}
+      secondaryHref={secondHref}
+    >
+      <Screen shot={l.hero.shot} eager sizes="(min-width: 1024px) 58vw, 100vw" />
+    </PageHero>
+
+    {/* The answer an AI assistant or Google quotes for "what is AI call scoring" (src/data/product-faq.ts). */}
+    <ProductAnswers page="voice-qa" lang={lang} part="definition" />
+
+    <HowItWorks how={l.how} />
+
+    <Proof proof={l.proof} />
+
+    <Band eyebrow={sources.eyebrow} heading={sources.heading} body={sources.body}>
+      <EditorialRows items={sources.items} />
+    </Band>
+
+    {en && (
+      <Band tone="tint" id="coaching" eyebrow={p.coaching.eyebrow} heading={p.coaching.heading} body={p.coaching.body}>
+        <div class="mt-12 max-w-5xl">
+          <VideoPlayer id={video.id} title={video.title} poster={video.poster} playLabel={video.playLabel} />
+          <a href={CALL_COACHING_PATH} class="mt-6 inline-flex items-center gap-2 text-base font-semibold text-[var(--color-primary)] underline underline-offset-4 hover:opacity-80">
+            {p.coaching.link}
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+          </a>
+        </div>
+      </Band>
+    )}
+
+    {en && (
+      <Band id="travel" eyebrow={p.travel.eyebrow} heading={p.travel.heading} body={p.travel.body}>
+        <EditorialRows items={p.travel.items} />
+        <p class="mt-8 max-w-4xl text-base md:text-lg text-[var(--color-muted)] leading-relaxed">
+          {p.travel.note}
+          <a href={p.travel.linkHref} class="ml-1 font-medium text-[var(--color-primary)] underline underline-offset-4 hover:opacity-80">{p.travel.link}</a>
+        </p>
+      </Band>
+    )}
+
+    {tool && (
+      <Band tone="tint" eyebrow={p.tool.eyebrow} heading={p.tool.heading} body={p.tool.body}>
+        <div data-cta="tool">
+          <a
+            href={CALL_SCORE_TOOL_PATH}
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 text-base font-semibold text-white bg-[var(--color-primary)] hover:opacity-90 rounded-lg transition-all"
+          >
+            {p.tool.cta}
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+          </a>
+        </div>
+      </Band>
+    )}
+
+    <JobPrice price={l.price} lang={lang} />
+
+    <FitsPlatform fits={l.fits} lang={lang} />
+
+    <ProductAnswers page="voice-qa" lang={lang} part="faq" />
+
+    <ClosingCta
+      lang={lang}
+      rule
+      heading={l.closing.heading}
+      body={l.closing.body}
+      ctaPrimary={l.closing.ctaPrimary}
+      ctaSecondary={closingSecond}
+      primaryHref={CALL_SCORING_SIGNUP}
+      secondaryHref={secondHref}
+    />
+  </main>
+
+  <Footer t={t} lang={lang} />
+</Layout>
