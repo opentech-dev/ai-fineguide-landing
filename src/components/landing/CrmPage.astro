@@ -1,0 +1,77 @@
+---
+// The CRM's landing page, on the shared module structure (src/data/landing/types.ts). Copy in src/data/landing/crm.ts;
+// the two detail bands below the proof keep the page's checked claims (src/i18n/*.ts, crmPage).
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import PageHero from '../PageHero.astro';
+import Band from '../Band.astro';
+import RuleList from '../RuleList.astro';
+import ClosingCta from '../ClosingCta.astro';
+import ProductAnswers from '../ProductAnswers.astro';
+import PageExtras from '../PageExtras.astro';
+import Screen from './Screen.astro';
+import HowItWorks from './HowItWorks.astro';
+import JobPrice from './JobPrice.astro';
+import Proof from './Proof.astro';
+import FitsPlatform from './FitsPlatform.astro';
+import { crmLanding } from '../../data/landing/crm';
+import { useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/utils';
+import { pageDates, pageUrl, productLd, webPageLd } from '../../lib/structured-data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props as Props;
+const t = useTranslations(lang);
+const p = t.crmPage;
+const l = crmLanding(lang);
+
+const url = pageUrl(Astro.url.pathname);
+const jsonLd = [
+  productLd({ name: 'Fineguide CRM', url, id: `${url}#service`, description: l.meta.description }),
+  webPageLd({
+    url,
+    name: l.meta.title,
+    description: l.meta.description,
+    lang,
+    about: { '@id': `${url}#service` },
+    dates: pageDates(Astro.url.pathname, [`src/i18n/${lang}.ts#crmPage`, 'src/data/landing/crm.ts']),
+  }),
+];
+---
+
+<Layout title={l.meta.title} description={l.meta.description} lang={lang} jsonLd={jsonLd}>
+  <Navbar t={t} lang={lang} />
+
+  <main id="main-content">
+    <PageHero lang={lang} {...l.hero}>
+      <Screen shot={l.hero.shot} eager sizes="(min-width: 1024px) 58vw, 100vw" />
+    </PageHero>
+
+    <ProductAnswers page="crm" lang={lang} part="definition" />
+
+    <HowItWorks how={l.how} />
+
+    <Proof proof={l.proof} />
+
+    <Band eyebrow={p.customerRecord.eyebrow} heading={p.customerRecord.heading} body={p.customerRecord.body}>
+      <RuleList items={p.customerRecord.bullets} />
+    </Band>
+
+    <Band tone="tint" eyebrow={p.dataFlow.eyebrow} heading={p.dataFlow.heading} body={p.dataFlow.body}>
+      <RuleList items={p.dataFlow.bullets} />
+    </Band>
+
+    <JobPrice price={l.price} lang={lang} />
+
+    <FitsPlatform fits={l.fits} lang={lang} />
+
+    <PageExtras page="crm" lang={lang} position="bottom" />
+
+    <ProductAnswers page="crm" lang={lang} part="faq" />
+
+    <ClosingCta lang={lang} rule {...l.closing} />
+  </main>
+
+  <Footer t={t} lang={lang} />
+</Layout>

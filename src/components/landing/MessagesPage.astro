@@ -1,0 +1,76 @@
+---
+// Messages & Inbox's landing page, on the shared module structure (src/data/landing/types.ts). Copy in
+// src/data/landing/messages.ts; the two detail bands below the proof keep the page's checked claims (src/i18n/*.ts,
+// messagesPage).
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import PageHero from '../PageHero.astro';
+import Band from '../Band.astro';
+import EditorialRows from '../EditorialRows.astro';
+import RuleList from '../RuleList.astro';
+import ClosingCta from '../ClosingCta.astro';
+import ProductAnswers from '../ProductAnswers.astro';
+import Screen from './Screen.astro';
+import HowItWorks from './HowItWorks.astro';
+import JobPrice from './JobPrice.astro';
+import Proof from './Proof.astro';
+import FitsPlatform from './FitsPlatform.astro';
+import { messagesLanding } from '../../data/landing/messages';
+import { useTranslations } from '../../i18n/utils';
+import type { Lang } from '../../i18n/utils';
+import { pageDates, pageUrl, productLd, webPageLd } from '../../lib/structured-data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props as Props;
+const t = useTranslations(lang);
+const p = t.messagesPage;
+const l = messagesLanding(lang);
+
+const url = pageUrl(Astro.url.pathname);
+const jsonLd = [
+  productLd({ name: 'Fineguide Messages & Inbox', url, id: `${url}#service`, description: l.meta.description }),
+  webPageLd({
+    url,
+    name: l.meta.title,
+    description: l.meta.description,
+    lang,
+    about: { '@id': `${url}#service` },
+    dates: pageDates(Astro.url.pathname, [`src/i18n/${lang}.ts#messagesPage`, 'src/data/landing/messages.ts']),
+  }),
+];
+---
+
+<Layout title={l.meta.title} description={l.meta.description} lang={lang} jsonLd={jsonLd}>
+  <Navbar t={t} lang={lang} />
+
+  <main id="main-content">
+    <PageHero lang={lang} {...l.hero}>
+      <Screen shot={l.hero.shot} eager sizes="(min-width: 1024px) 58vw, 100vw" />
+    </PageHero>
+
+    <ProductAnswers page="messages" lang={lang} part="definition" />
+
+    <HowItWorks how={l.how} />
+
+    <Proof proof={l.proof} />
+
+    <Band eyebrow={p.handover.eyebrow} heading={p.handover.heading} body={p.handover.body}>
+      <EditorialRows items={p.handover.items} />
+    </Band>
+
+    <Band tone="tint" eyebrow={p.email.eyebrow} heading={p.email.heading} body={p.email.body}>
+      <RuleList items={p.email.bullets} />
+    </Band>
+
+    <JobPrice price={l.price} lang={lang} />
+
+    <FitsPlatform fits={l.fits} lang={lang} />
+
+    <ProductAnswers page="messages" lang={lang} part="faq" />
+
+    <ClosingCta lang={lang} rule {...l.closing} />
+  </main>
+
+  <Footer t={t} lang={lang} />
+</Layout>
