@@ -12,7 +12,7 @@
  * Whether the free call scorer (/tools/call-score/) answers. Until it is switched on, the call-scoring page and the
  * footer leave out every link to it; the page itself stays reachable at its address. Set to true when it is on.
  */
-export const CALL_SCORE_TOOL_LIVE = false;
+export const CALL_SCORE_TOOL_LIVE = true;
 
 /** The product's page in each hand-written language: English here, Romanian and Russian the Voice QA copy moved to
  *  /ro/call-scoring/ and /ru/call-scoring/ (apache/fineguide.conf sends /voice-qa/ in every language here). */
