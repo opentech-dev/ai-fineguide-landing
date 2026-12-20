@@ -3,9 +3,7 @@
 // src/data/landing/automations.ts; the detail bands below the steps keep the page's checked claims (src/i18n/*.ts,
 // automationsPage, and src/data/page-extras.ts 'automations', which only English has).
 //
-// The steps are a numbered band without pictures: the only real workflow screen is the template gallery (in the
-// hero), and the builder canvas, the Tests view and run history have no screenshot yet. Nothing is drawn to look like
-// them; when they are captured the steps move to HowItWorks.
+// The steps are HowItWorks, each beside a real screen from the app's preview harness (src/data/landing/automations.ts).
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../Navbar.astro';
 import Footer from '../Footer.astro';
@@ -17,6 +15,7 @@ import ClosingCta from '../ClosingCta.astro';
 import ProductAnswers from '../ProductAnswers.astro';
 import PageExtras from '../PageExtras.astro';
 import Screen from './Screen.astro';
+import HowItWorks from './HowItWorks.astro';
 import JobPrice from './JobPrice.astro';
 import PersonalAgentBand from './PersonalAgentBand.astro';
 import Proof from './Proof.astro';
@@ -56,19 +55,7 @@ const jsonLd = [
 
     <ProductAnswers page="automations" lang={lang} part="definition" />
 
-    <Band eyebrow={l.how.eyebrow} heading={l.how.heading} body={l.how.body}>
-      <ol class="mt-12 border-b border-[var(--color-border)]">
-        {
-          l.how.steps.map((s, i) => (
-            <li class="grid md:grid-cols-[4rem_minmax(0,18rem)_1fr] gap-x-8 gap-y-2 border-t border-[var(--color-border)] py-8">
-              <span class="font-[var(--font-display)] text-2xl md:text-3xl font-semibold tabular-nums text-[var(--color-primary)]">{String(i + 1).padStart(2, '0')}</span>
-              <h3 class="text-xl md:text-2xl font-semibold tracking-tight text-[var(--color-foreground)]">{s.title}</h3>
-              <p class="text-base md:text-lg leading-relaxed text-[var(--color-muted)]">{s.body}</p>
-            </li>
-          ))
-        }
-      </ol>
-    </Band>
+    <HowItWorks how={l.how} />
 
     <Proof proof={l.proof} />
 
