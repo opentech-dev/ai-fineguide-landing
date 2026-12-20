@@ -14,7 +14,7 @@
  *   delete), departments, Voice QA call scope: locales/{ro,ru}/organizations.json.
  * - Invoices (one-off, billing plans, PDF, VAT, IBAN, sent from your mailbox): fineguide.ai/blog/crm-invoicing-
  *   recurring-invoices/ (2026-12-03) and src/modules/crm/invoice.
- * - Channels, lead capture, Google Calendar, duplicates, Personal Agent asking before a change, workflows, Voice QA
+ * - Channels, lead capture, Google Calendar, duplicates, Personal Agent acting with your access (asks before an outward step, 2026-12-20), workflows, Voice QA
  *   scores on a contact's calls, MCP (more than 300 actions): the marketing facts sheet (features.md, checked against
  *   the code 2026-11-25 / 2026-12-10).
  * - Billing in euros for Moldova and Romania: ai-backoffice-api src/pricing/currency.ts (EURO_COUNTRIES has MD, RO).
@@ -114,18 +114,18 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
               '<strong>Asistenții AI răspund clienților</strong> în chatul de pe site, pe WhatsApp, Telegram, Instagram și Messenger, în limba în care scrie clientul, din documentele și paginile dumneavoastră. Cine scrie devine contact în CRM, cu identitatea de pe canalul respectiv păstrată pe fișă.',
               '<strong>Datele se completează singure.</strong> Pe planurile plătite, asistentul adună în conversație numele, telefonul, emailul și câmpurile pe care le alegeți (buget, produs, oraș) și le scrie direct în oportunitatea din CRM.',
               '<strong>Revenirile nu se mai uită.</strong> Când clientul cere să fie sunat, asistentul programează o sarcină de revenire pentru echipă.',
-              '<strong>Agentul personal</strong> din aplicație răspunde la întrebări despre datele dumneavoastră („ce oportunități stau pe loc de două săptămâni?”) și pregătește modificări, dar nu schimbă nimic până nu le aprobați.',
+              '<strong>Agentul personal</strong> din aplicație răspunde la întrebări despre datele dumneavoastră („ce oportunități stau pe loc de două săptămâni?”) și face modificările pe care i le cereți, cu drepturile dumneavoastră. Înainte să trimită ceva în afară, de exemplu un email, vă întreabă.',
               '<strong>Fluxurile de lucru cu AI</strong> clasifică, rezumă și extrag date din conversații și emailuri, apoi creează sarcini, pun etichete sau mută o oportunitate în altă etapă.',
               '<strong>Apelurile primesc notă.</strong> Dacă folosiți Voice QA, fiecare apel al unui contact apare pe fișa lui cu scorul de calitate.',
               '<strong>ChatGPT, Claude și alte aplicații AI</strong> se pot conecta la CRM-ul dumneavoastră prin serverul MCP Fineguide, cu peste 300 de acțiuni, fiecare făcută cu drepturile persoanei care s-a conectat.',
             ],
           },
           fig(
-            'personal-agent-proposal',
+            'personal-agent-panel',
             840,
-            1760,
-            'Agentul personal Fineguide răspunde cu un tabel despre oportunitățile care stau pe loc, apoi propune o sarcină și cere aprobarea',
-            'Agentul personal: răspunde la o întrebare despre oportunitățile care stau pe loc și propune o sarcină. Nimic nu se schimbă până nu apăsați „Creează”.',
+            1441,
+            'Panoul Agentului personal lângă pagina de oportunități: „Cu ce vă pot ajuta?”, cu întrebări de la care să porniți',
+            'Agentul personal stă lângă pagina pe care sunteți: întrebați-l despre date sau cereți-i o modificare.',
             [420, 840],
           ),
         ],
@@ -450,18 +450,18 @@ export const CRM_GUIDE: Record<'ro' | 'ru', LocalGuide> = {
               '<strong>ИИ-ассистенты отвечают клиентам</strong> в чате на сайте, в WhatsApp, Telegram, Instagram и Messenger — на том языке, на котором пишет клиент, по вашим документам и страницам сайта. Каждый, кто написал, становится контактом в CRM, а его аккаунт в мессенджере сохраняется в карточке.',
               '<strong>Данные заполняются сами.</strong> На платных тарифах ассистент прямо в диалоге собирает имя, телефон, почту и поля, которые вы выберете (бюджет, товар, город), и записывает их в сделку в CRM.',
               '<strong>Обещанные звонки не теряются.</strong> Если клиент просит перезвонить, ассистент ставит команде задачу на обратный звонок.',
-              '<strong>Персональный агент</strong> в приложении отвечает на вопросы о ваших данных («какие сделки стоят на месте две недели?») и готовит изменения, но ничего не меняет, пока вы не подтвердите.',
+              '<strong>Персональный агент</strong> в приложении отвечает на вопросы о ваших данных («какие сделки стоят на месте две недели?») и вносит изменения, о которых вы просите, с вашими правами. Прежде чем что-то отправить наружу, например письмо, он спрашивает вас.',
               '<strong>Сценарии с ИИ</strong> классифицируют, кратко пересказывают и извлекают данные из переписки и писем, а затем создают задачи, ставят теги или переводят сделку на другой этап.',
               '<strong>Звонки получают оценку.</strong> Если вы пользуетесь Voice QA, каждый звонок контакта появляется в его карточке с оценкой качества.',
               '<strong>ChatGPT, Claude и другие ИИ-приложения</strong> подключаются к вашей CRM через MCP-сервер Fineguide — это более 300 действий, и каждое выполняется с правами того, кто подключился.',
             ],
           },
           fig(
-            'personal-agent-proposal',
+            'personal-agent-panel',
             840,
-            1760,
-            'Персональный агент Fineguide отвечает таблицей о застрявших сделках и предлагает задачу, ожидая подтверждения',
-            'Персональный агент отвечает на вопрос о застрявших сделках и предлагает задачу. Ничего не изменится, пока вы не нажмёте «Создать».',
+            1441,
+            'Панель персонального агента рядом со страницей сделок: «Чем помочь?» и вопросы, с которых можно начать',
+            'Персональный агент открыт рядом со страницей, на которой вы находитесь: спросите о данных или попросите что-то изменить.',
             [420, 840],
           ),
         ],
