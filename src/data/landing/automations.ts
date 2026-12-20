@@ -27,7 +27,7 @@ import { guideShot, type LandingCopy } from './types';
 export type AutomationsLanding = LandingCopy;
 
 const S = {
-  orders: (alt: string) => guideShot('workflow-orders', 1600, 1017, alt),
+  orders: (alt: string) => guideShot('workflow-chat-resolved', 1600, 1130, alt),
   templates: (alt: string) => guideShot('workflow-templates-gallery', 1600, 861, alt),
   trigger: (alt: string) => guideShot('workflow-trigger', 1600, 553, alt),
   steps: (alt: string) => guideShot('workflow-steps', 1600, 1058, alt),
@@ -48,7 +48,7 @@ const en: AutomationsLanding = {
       'When an email arrives, a chat ends, a call is scored or a deal stalls, a workflow routes it, raises the task, sends the email and tells the right person. Start from one of 12 ready templates and change it.',
     ctaPrimary: 'Start free',
     ctaSecondary: 'Book a demo',
-    shot: S.orders('The Orders by email workflow on the canvas: a note saying what it does, then On email received, Extract reads the order and Summarize the request'),
+    shot: S.orders('The After a chat is resolved workflow on the canvas: AI sorts the chat into Answered, Needs follow-up and Complaint; a follow-up waits until 9:00 and emails the visitor, a complaint tags the contact and raises a task for today'),
   },
   how: {
     eyebrow: 'How it works',
@@ -132,7 +132,7 @@ const ro: AutomationsLanding = {
       'Când sosește un email, se încheie un chat, un apel primește scorul sau un deal stagnează, un flux îl direcționează, creează sarcina, trimite emailul și anunță persoana potrivită. Porniți de la unul din cele 12 șabloane și adaptați-l.',
     ctaPrimary: 'Începeți gratuit',
     ctaSecondary: 'Programați o demonstrație',
-    shot: S.orders('Fluxul Comenzi prin email pe canvas: o notă care spune ce face, apoi Email primit, Extract citește comanda și Summarize rezumă cererea'),
+    shot: S.orders('Fluxul După ce un chat e rezolvat pe canvas: AI sortează chatul în Răspuns, Necesită revenire și Reclamație; o revenire așteaptă până la 9:00 și scrie vizitatorului, o reclamație etichetează contactul și creează o sarcină pentru azi'),
   },
   how: {
     eyebrow: 'Cum funcționează',
@@ -216,7 +216,7 @@ const ru: AutomationsLanding = {
       'Пришло письмо, закончился чат, звонок получил оценку или сделка застряла: сценарий направит его, создаст задачу, отправит письмо и сообщит нужному человеку. Начните с одного из 12 готовых шаблонов и измените его под себя.',
     ctaPrimary: 'Начать бесплатно',
     ctaSecondary: 'Записаться на демо',
-    shot: S.orders('Сценарий «Заказы по почте» на холсте: заметка о том, что он делает, затем «Получено письмо», Extract читает заказ, Summarize кратко пересказывает запрос'),
+    shot: S.orders('Сценарий «После закрытия чата» на холсте: ИИ относит чат к «Ответили», «Нужно вернуться» или «Жалоба»; возврат ждёт до 9:00 и пишет посетителю, жалоба помечает контакт и ставит задачу на сегодня'),
   },
   how: {
     eyebrow: 'Как это работает',
