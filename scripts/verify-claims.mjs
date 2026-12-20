@@ -10,13 +10,15 @@ const ok=(c,m)=>{ (c?pass++:fail++); console.log((c?'PASS  ':'FAIL  ')+m); };
 // Scope to the list that is actually the product-module list. Scraping every
 // <dt> on the page broke the moment a second <dl> appeared (EditorialRows), and
 // reported the three campaign types as unknown modules.
-const modulesDl=html.match(/<dl[^>]*\bdata-product-modules\b[\s\S]*?<\/dl>/);
-if(!modulesDl){ console.log('FAIL  no <dl data-product-modules> on the homepage'); process.exit(1); }
-const dt=[...modulesDl[0].matchAll(/<dt[^>]*>([^<]+)<\/dt>/g)].map(m=>m[1].trim());
-const MAP={Assistants:'agents',CRM:'crm',Voice:'telephony',Messages:'messages',
-  Inbox:'inbox',Workspace:'workspace',Automations:'n8n','QA &amp; Analytics':'voiceqa'};
-console.log('modules on page:', dt.join(', '));
-for(const name of dt){
+// The home page lists the modules as links to their pages, in the table marked data-product-modules (the platform
+// table since the 2026-12 redesign; a <dl> of module names before it). Each page must be backed by a real module.
+const modulesEl=html.match(/<(table|dl)[^>]*\bdata-product-modules\b[\s\S]*?<\/\1>/);
+if(!modulesEl){ console.log('FAIL  no element marked data-product-modules on the homepage'); process.exit(1); }
+const hrefs=[...modulesEl[0].matchAll(/href="\/([a-z-]+)\/?"/g)].map(m=>m[1]);
+const MAP={'ai-assistants':'agents',crm:'crm','voice-ai':'telephony',messages:'messages',
+  inbox:'inbox',workspace:'workspace',automations:'workflows','call-scoring':'voiceqa',campaigns:'telephony/campaigns'};
+console.log('module pages on the home page:', hrefs.join(', '));
+for(const name of hrefs){
   const dir=MAP[name];
   if(!dir){ ok(false,`${name} -> no known module mapping`); continue; }
   const p=`${FE}/${dir}`;
@@ -82,8 +84,9 @@ ok(offenders.length===0,
 // --- the security strip must exist in both locales, and must link onward ---
 for(const [loc,f] of [['en','dist/index.html'],['ro','dist/ro/index.html']]){
   const h=fs.readFileSync(f,'utf8');
-  const has=/Your data, on your terms|Datele tale, în condițiile tale/.test(h);
-  const links=new RegExp(`href="${loc==='ro'?'/ro/enterprise':'/enterprise'}"`).test(h);
+  // The 2026-12 home page's security section ("Your customers' data, handled with care"), the strip's before it.
+  const has=/Your data, on your terms|Datele tale, în condițiile tale|data, handled with care|tratate cu grijă/.test(h);
+  const links=new RegExp(`href="${loc==='ro'?'/ro/enterprise':'/enterprise'}/?"`).test(h);
   ok(has && links, `${loc}: security strip present and links to enterprise`);
 }
 // --- workflow runs must not be advertised as consuming credits ---------------
