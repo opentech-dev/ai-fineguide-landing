@@ -1,0 +1,36 @@
+---
+/**
+ * How the module works, in three or four steps, each beside a real screen. Steps alternate sides on a wide screen
+ * so the eye moves down the page; on a phone each picture sits above its step.
+ */
+import Band from '../Band.astro';
+import Screen from './Screen.astro';
+import type { LandingCopy } from '../../data/landing/types';
+
+interface Props {
+  how: LandingCopy['how'];
+  tone?: 'light' | 'tint';
+}
+const { how, tone = 'light' } = Astro.props as Props;
+---
+
+<Band tone={tone} eyebrow={how.eyebrow} heading={how.heading} body={how.body}>
+  <ol class="mt-14 space-y-16 md:space-y-24">
+    {
+      how.steps.map((s, i) => (
+        <li class="grid lg:grid-cols-[1.35fr_1fr] gap-8 lg:gap-14 items-center">
+          <div class={i % 2 === 1 ? 'lg:order-2' : ''}>
+            <Screen shot={s.shot} sizes="(min-width: 1024px) 55vw, 100vw" />
+          </div>
+          <div class="flex gap-5">
+            <span class="font-[var(--font-display)] text-2xl font-semibold tabular-nums text-[var(--color-primary)]">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="text-xl md:text-2xl font-semibold tracking-tight text-[var(--color-foreground)]">{s.title}</h3>
+              <p class="mt-3 text-base md:text-lg leading-relaxed text-[var(--color-muted)]">{s.body}</p>
+            </div>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</Band>

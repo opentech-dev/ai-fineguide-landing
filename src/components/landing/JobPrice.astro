@@ -1,0 +1,56 @@
+---
+/**
+ * What this job costs, in money: each paid plan's monthly price beside what it pays for in this module. Prices come
+ * from the pricing page's own data (src/data/pricing.ts), in euros in Europe and dollars elsewhere, decided by the
+ * same rule the pricing page uses; the page carries every amount and global.css shows the right one.
+ */
+import Band from '../Band.astro';
+import Price from '../Price.astro';
+import { EURO_COUNTRIES, planTokens } from '../../data/pricing';
+import { useTranslations, getLocalizedPath, type Lang } from '../../i18n/utils';
+import type { LandingCopy } from '../../data/landing/types';
+
+interface Props {
+  price: LandingCopy['price'];
+  lang: Lang;
+}
+const { price, lang } = Astro.props as Props;
+const t = useTranslations(lang);
+const plans = t.pricingPlans.plans;
+const perMonth = { en: '/month', ro: '/lună', ru: '/мес.' }[lang as 'en' | 'ro' | 'ru'] ?? '/month';
+const allowUsd = lang !== 'ro';
+---
+
+<script is:inline define:vars={{ allowUsd, euroCountries: EURO_COUNTRIES }}>
+  (function () {
+    if (!allowUsd || document.documentElement.hasAttribute('data-currency')) return;
+    var c = null;
+    try { c = localStorage.getItem('fg-cur'); } catch (e) {}
+    var country = (document.cookie.match(/(?:^|;\s*)fg-country=([A-Za-z]{2})(?:;|$)/) || [])[1];
+    var usd = c === 'usd' || (c !== 'eur' && country && euroCountries.indexOf(country.toUpperCase()) < 0);
+    document.documentElement.setAttribute('data-currency', usd ? 'usd' : 'eur');
+  })();
+</script>
+
+<Band tone="dark" id="price" eyebrow={price.eyebrow} heading={price.heading} body={price.body}>
+  <dl class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-px overflow-hidden rounded-xl bg-white/10">
+    {
+      price.rows.map((r) => (
+        <div class="bg-[#0f1117] p-7">
+          <dt class="text-base font-semibold text-gray-300">{plans[r.plan].name}</dt>
+          <dd class="mt-3">
+            <span class="font-[var(--font-display)] text-4xl font-semibold tabular-nums text-white">
+              <Price money={planTokens(r.plan).price} lang={lang} />
+            </span>
+            <span class="text-base text-gray-400">{perMonth}</span>
+            <p class="mt-4 text-base leading-relaxed text-gray-300">{r.covers}</p>
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+  <p class="mt-8 max-w-3xl text-base leading-relaxed text-gray-400">
+    {price.note}
+    <a href={getLocalizedPath('/pricing', lang)} class="ml-1 font-semibold text-[var(--color-accent-soft)] underline underline-offset-4 hover:text-white">{price.link}</a>
+  </p>
+</Band>

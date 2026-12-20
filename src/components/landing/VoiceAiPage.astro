@@ -1,0 +1,84 @@
+---
+// The AI phone agent's landing page, on the shared module structure (src/data/landing/types.ts). Copy in
+// src/data/landing/voice-ai.ts; the detail bands below the steps keep the page's checked claims (src/i18n/*.ts,
+// voiceAiPage, held to the voice bridge by scripts/verify-claims.mjs).
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import PageHero from '../PageHero.astro';
+import Band from '../Band.astro';
+import EditorialRows from '../EditorialRows.astro';
+import ClosingCta from '../ClosingCta.astro';
+import ProductAnswers from '../ProductAnswers.astro';
+import Screen from './Screen.astro';
+import HowItWorks from './HowItWorks.astro';
+import JobPrice from './JobPrice.astro';
+import Proof from './Proof.astro';
+import FitsPlatform from './FitsPlatform.astro';
+import { voiceAiLanding, VOICE_AI_SIGNUP } from '../../data/landing/voice-ai';
+import { useTranslations, getLocalizedPath } from '../../i18n/utils';
+import type { Lang } from '../../i18n/utils';
+import { pageDates, pageUrl, productLd, webPageLd } from '../../lib/structured-data';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props as Props;
+const t = useTranslations(lang);
+const p = t.voiceAiPage;
+const l = voiceAiLanding(lang);
+
+const url = pageUrl(Astro.url.pathname);
+const jsonLd = [
+  productLd({ name: 'Fineguide AI Telephony', url, id: `${url}#service`, description: l.meta.description }),
+  webPageLd({
+    url,
+    name: l.meta.title,
+    description: l.meta.description,
+    lang,
+    about: { '@id': `${url}#service` },
+    dates: pageDates(Astro.url.pathname, [`src/i18n/${lang}.ts#voiceAiPage`, 'src/data/landing/voice-ai.ts']),
+  }),
+];
+---
+
+<Layout title={l.meta.title} description={l.meta.description} lang={lang} jsonLd={jsonLd}>
+  <Navbar t={t} lang={lang} />
+
+  <main id="main-content">
+    <PageHero lang={lang} {...l.hero} primaryHref={VOICE_AI_SIGNUP}>
+      <Screen shot={l.hero.shot} eager sizes="(min-width: 1024px) 58vw, 100vw" />
+    </PageHero>
+
+    <ProductAnswers page="voice-ai" lang={lang} part="definition" />
+
+    <HowItWorks how={l.how} />
+
+    <Proof proof={l.proof} />
+
+    <Band tone="dark" eyebrow={p.inbound.eyebrow} heading={p.inbound.heading} body={p.inbound.body}>
+      <EditorialRows variant="dark" items={p.inbound.items.map((i) => ({ term: i.name, desc: i.desc }))} />
+      <a
+        href={getLocalizedPath('/ai-receptionist', lang)}
+        class="inline-flex items-center gap-1.5 mt-8 text-sm font-semibold text-[var(--color-accent-soft)] hover:underline"
+      >
+        {p.inbound.linkLabel}
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+        </svg>
+      </a>
+    </Band>
+
+    <Band eyebrow={p.voice.eyebrow} heading={p.voice.heading} body={p.voice.body}>
+      <EditorialRows items={p.voice.items} />
+    </Band>
+
+    <JobPrice price={l.price} lang={lang} />
+
+    <FitsPlatform fits={l.fits} lang={lang} />
+
+    <ProductAnswers page="voice-ai" lang={lang} part="faq" />
+
+    <ClosingCta lang={lang} rule {...l.closing} primaryHref={VOICE_AI_SIGNUP} />
+  </main>
+
+  <Footer t={t} lang={lang} />
+</Layout>

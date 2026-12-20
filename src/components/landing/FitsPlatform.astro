@@ -1,0 +1,31 @@
+---
+/**
+ * How this module fits the rest of Fineguide: the two or three modules it feeds or is fed by, each a link. This is
+ * what makes every module page part of one platform rather than a product of its own.
+ */
+import Band from '../Band.astro';
+import { getLocalizedPath, type Lang } from '../../i18n/utils';
+import type { LandingCopy } from '../../data/landing/types';
+
+interface Props {
+  fits: LandingCopy['fits'];
+  lang: Lang;
+}
+const { fits, lang } = Astro.props as Props;
+---
+
+<Band eyebrow={fits.eyebrow} heading={fits.heading} body={fits.body}>
+  <ul class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-8">
+    {
+      fits.items.map((it) => (
+        <li class="border-t border-[var(--color-border)] pt-6">
+          <a href={getLocalizedPath(it.href, lang)} class="group inline-flex items-center gap-2 text-lg font-semibold text-[var(--color-foreground)] hover:text-[var(--color-primary)]">
+            {it.name}
+            <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+          </a>
+          <p class="mt-2 text-base text-[var(--color-muted)] leading-relaxed">{it.desc}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Band>
