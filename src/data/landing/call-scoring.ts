@@ -6,7 +6,7 @@
  * "fișă de evaluare" in Romanian and "чек-лист" in Russian, everywhere on the page.
  *
  * Where each claim and figure comes from:
- * - 26,000+ client calls transcribed and analysed: the site's proof figure (src/data/home.ts header).
+ * - 25,000+ client calls transcribed and scored, all time: the site's proof figure (src/data/home.ts header).
  * - Eight ready scorecards, one of them for AI voice agents; up to 50 points on a scorecard; every call scored out of
  *   100; the reason, quotes and one suggestion per point; Needs attention; scores in the language you choose:
  *   callScoringPage.what (already audited).
@@ -104,7 +104,7 @@ const en: LandingCopy = {
     eyebrow: 'In use',
     heading: 'Already scoring real calls.',
     facts: [
-      { value: '26,000+', label: 'client calls transcribed and analysed to date' },
+      { value: '25,000+', label: 'client calls transcribed and scored' },
       { value: '8', label: 'ready scorecards to start from, one of them for AI voice agents' },
       { value: '50', label: 'points a scorecard can hold, and every call is scored out of 100' },
       { value: '20', label: 'calls free in your first 14 days, up to 10 minutes each' },
@@ -189,7 +189,7 @@ const ro: LandingCopy = {
     eyebrow: 'În folosință',
     heading: 'Deja evaluăm apeluri reale.',
     facts: [
-      { value: '26.000+', label: 'apeluri ale clienților transcrise și analizate până acum' },
+      { value: '25.000+', label: 'de apeluri ale clienților transcrise și evaluate' },
       { value: '8', label: 'fișe de evaluare gata făcute, una dintre ele pentru agenți vocali AI' },
       { value: '50', label: 'de puncte poate avea o fișă, iar fiecare apel primește o notă din 100' },
       { value: '20', label: 'de apeluri gratuite în primele 14 zile, de până la 10 minute fiecare' },
@@ -274,7 +274,7 @@ const ru: LandingCopy = {
     eyebrow: 'В работе',
     heading: 'Уже оцениваем настоящие звонки.',
     facts: [
-      { value: '26 000+', label: 'звонков клиентов расшифровано и проанализировано на сегодня' },
+      { value: '25 000+', label: 'звонков клиентов расшифровано и оценено' },
       { value: '8', label: 'готовых чек-листов для старта, один из них для голосовых ИИ-агентов' },
       { value: '50', label: 'пунктов может быть в чек-листе, а каждый звонок получает оценку из 100' },
       { value: '20', label: 'звонков бесплатно в первые 14 дней, до 10 минут каждый' },

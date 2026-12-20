@@ -15,7 +15,7 @@
  * more per customer file", since 2026-11-28). Plan credits and the reply counts are the pricing page's creditsNote:
  * Starter about 3,000 replies, Business about 8,000, Premium about 25,000. Messages and the CRM cost no credits.
  *
- * Proof: 1,500+ conversations answered by assistants in November 2026 and 24 chat languages (src/data/home.ts header;
+ * Proof: 200,000+ assistant replies to customers, all time and 24 chat languages (src/data/home.ts header;
  * 24 is the website chat widget's languages, src/i18n/en.ts); 6 chat channels, the page's own list above.
  */
 import type { Lang } from '../../i18n/utils';
@@ -98,7 +98,7 @@ const en: AssistantsLanding = {
     eyebrow: 'In use',
     heading: 'Already answering real customers.',
     facts: [
-      { value: '1,500+', label: 'conversations answered by our assistants in November 2026' },
+      { value: '200,000+', label: 'replies our AI assistants have sent to customers' },
       { value: '24', label: 'languages the website chat comes in' },
       { value: '6', label: 'chat channels: website, WhatsApp, Instagram, Messenger, Telegram and Slack' },
       { value: '1', label: 'credit for a standard AI reply' },
@@ -182,7 +182,7 @@ const ro: AssistantsLanding = {
     eyebrow: 'În folosință',
     heading: 'Răspunde deja clienților reali.',
     facts: [
-      { value: '1.500+', label: 'conversații la care au răspuns asistenții noștri în noiembrie 2026' },
+      { value: '200.000+', label: 'de răspunsuri trimise clienților de asistenții noștri AI' },
       { value: '24', label: 'limbi în care este disponibil chatul de pe site' },
       { value: '6', label: 'canale de chat: site, WhatsApp, Instagram, Messenger, Telegram și Slack' },
       { value: '1', label: 'credit pentru un răspuns AI obișnuit' },
@@ -266,7 +266,7 @@ const ru: AssistantsLanding = {
     eyebrow: 'В работе',
     heading: 'Уже отвечает настоящим клиентам.',
     facts: [
-      { value: '1 500+', label: 'разговоров, на которые ответили наши ассистенты в ноябре 2026' },
+      { value: '200 000+', label: 'ответов клиентам отправили наши ИИ-ассистенты' },
       { value: '24', label: 'языка, на которых работает чат на сайте' },
       { value: '6', label: 'каналов чата: сайт, WhatsApp, Instagram, Messenger, Telegram и Slack' },
       { value: '1', label: 'кредит за обычный ответ ИИ' },
