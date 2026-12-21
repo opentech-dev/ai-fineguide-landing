@@ -21,6 +21,69 @@ import type { Lang } from '../i18n/utils';
 /** `crop` shows part of a screenshot, zoomed: its left and top edge and its width, as fractions of the image. */
 export type Shot = { src: string; width: number; height: number; alt: string; crop?: { x: number; y: number; w: number } };
 
+/**
+ * The words in the flow's drawn scenes (src/components/landing/FlowChatArt.astro, FlowWorkflowArt.astro). One customer,
+ * Hannah, runs through them, so the story reads from step to step. Sample people, as in the guides' screenshots.
+ */
+export type FlowArt = {
+  chat: {
+    alt: string;
+    channel: string;
+    customer: string;
+    ask: string;
+    assistantLabel: string;
+    assistant: string;
+    joined: string;
+    agent: string;
+    agentReply: string;
+    thanks: string;
+  };
+  calling: {
+    alt: string;
+    title: string;
+    sub: string;
+    /** `state` picks the badge: on the call now, finished, or waiting to be tried again */
+    rows: { name: string; lang: string; state: 'calling' | 'done' | 'retry'; note: string }[];
+    states: { calling: string; done: string; retry: string };
+  };
+  crm: {
+    alt: string;
+    name: string;
+    company: string;
+    timelineLabel: string;
+    /** `kind` picks the icon: the chat, the AI call, the deal opened */
+    timeline: { kind: 'chat' | 'call' | 'deal'; when: string; text: string }[];
+    dealLabel: string;
+    deal: string;
+    value: string;
+    stageLabel: string;
+    stage: string;
+    nextLabel: string;
+    next: string;
+  };
+  score: {
+    alt: string;
+    title: string;
+    who: string;
+    /** out of 100, as Voice QA scores a call */
+    score: number;
+    scoreLabel: string;
+    rules: { text: string; ok: boolean }[];
+    quoteTime: string;
+    quoteWho: string;
+    quote: string;
+  };
+  workflow: {
+    alt: string;
+    name: string;
+    status: string;
+    /** the chain, in run order: what started it, then each step */
+    nodes: { kind: string; value: string }[];
+    /** what the run did at the end, side by side */
+    outputs: { kind: string; value: string }[];
+  };
+};
+
 const shot = (name: string, width: number, height: number, alt: string, crop?: Shot['crop']): Shot => ({
   src: `/images/guide/${name}`,
   width,
@@ -39,7 +102,7 @@ export interface HomeCopy {
   };
   tour: { label: string; tabs: { tab: string; caption: string; href: string; link: string; shot: Shot }[] };
   facts: { value: string; label: string }[];
-  flow: { heading: string; body: string; steps: { title: string; body: string; shot: Shot }[] };
+  flow: { heading: string; body: string; steps: { title: string; body: string; shot: Shot }[]; art: FlowArt };
   replaces: { heading: string; body: string; insteadOf: string; inFineguide: string; rows: { instead: string; part: string; href: string }[] };
   pricing: { heading: string; body: string; perMonth: string; compare: string };
   security: { heading: string; link: string; items: { term: string; desc: string }[] };
@@ -143,6 +206,79 @@ const en: HomeCopy = {
         shot: S.workflows('Workflow templates: escalate an unanswered email, follow up after a resolved chat, chase stale deals every weekday morning, and act when a deal is won'),
       },
     ],
+    art: {
+      chat: {
+        alt: 'Hannah asks on Instagram for the express fee back, the assistant passes the chat to Ana, and Ana settles it',
+        channel: 'Instagram',
+        customer: 'Hannah Fischer',
+        ask: 'Can I get the express fee back?',
+        assistantLabel: 'Assistant',
+        assistant: 'Refunds are handled by our support team, so I am passing you to a colleague.',
+        joined: 'Ana Rusu joined the chat',
+        agent: 'Ana Rusu',
+        agentReply: 'Hi Hannah, the €18 express fee goes back to your card within 5 working days.',
+        thanks: 'Perfect, thank you!',
+      },
+      calling: {
+        alt: 'The AI agent’s call list after support chats: Hannah is on a call now, two calls are finished, and one number is waiting to be tried again',
+        title: 'Calls after a support chat',
+        sub: 'AI agent · 128 contacts',
+        rows: [
+          { name: 'Hannah Fischer', lang: 'EN', state: 'calling', note: 'On the call · 1:12' },
+          { name: 'Jonas Weber', lang: 'DE', state: 'done', note: 'Happy with how it was solved' },
+          { name: 'Lucía Ortega', lang: 'ES', state: 'done', note: 'Wants a call back next week' },
+          { name: 'Lea Braun', lang: 'DE', state: 'retry', note: 'No answer, trying again at 16:00' },
+        ],
+        states: { calling: 'Calling', done: 'Completed', retry: 'Retry scheduled' },
+      },
+      crm: {
+        alt: 'Hannah’s page in the CRM: her Instagram chat, the AI agent’s call where she asked for business rates, and the deal a workflow opened from it',
+        name: 'Hannah Fischer',
+        company: 'Fischer Home Goods',
+        timelineLabel: 'What happened',
+        timeline: [
+          { kind: 'chat', when: 'Mon', text: 'Asked on Instagram for the €18 express fee back' },
+          { kind: 'call', when: 'Wed', text: 'On the AI call: ships about 200 parcels a month, asked for business rates' },
+          { kind: 'deal', when: 'Wed', text: 'A workflow opened the deal' },
+        ],
+        dealLabel: 'Deal',
+        deal: 'Business shipping rates',
+        value: '€2,400 a year',
+        stageLabel: 'Stage',
+        stage: 'Qualified',
+        nextLabel: 'Next step',
+        next: 'Send the rate card',
+      },
+      score: {
+        alt: 'Marco’s call with Hannah about business rates, scored 86 out of 100: two rules met, and the one missed shown with his own words from the call',
+        title: 'Call with Hannah Fischer',
+        who: 'Marco Neri · Sales · 6:40',
+        score: 86,
+        scoreLabel: 'Score',
+        rules: [
+          { text: 'Greeted her by name', ok: true },
+          { text: 'Asked how many parcels she ships', ok: true },
+          { text: 'Agreed a next step with a date', ok: false },
+        ],
+        quoteTime: '05:52',
+        quoteWho: 'Marco',
+        quote: '“I’ll send the rates over, have a look when you can.”',
+      },
+      workflow: {
+        alt: 'The workflow that ran after Hannah’s chat was resolved: the chat was sorted as needing a follow-up, and the next morning Hannah was emailed and Ana was given a task',
+        name: 'After a chat is resolved',
+        status: 'Completed',
+        nodes: [
+          { kind: 'When', value: 'Hannah’s chat is resolved' },
+          { kind: 'Sort the chat', value: 'Needs a follow-up' },
+          { kind: 'Wait', value: 'Until 9:00 next morning' },
+        ],
+        outputs: [
+          { kind: 'Email to Hannah', value: 'Did the refund reach you?' },
+          { kind: 'Task for Ana', value: 'Check the refund went through' },
+        ],
+      },
+    },
   },
   replaces: {
     heading: 'One platform instead of seven tools.',
@@ -263,6 +399,79 @@ const ro: HomeCopy = {
         shot: S.workflows('Șabloane de fluxuri: escaladarea emailurilor fără răspuns, revenirea după un chat rezolvat, oportunitățile blocate în fiecare dimineață și ce urmează după o vânzare câștigată'),
       },
     ],
+    art: {
+      chat: {
+        alt: 'Hannah cere pe Instagram înapoi taxa de livrare expresă, asistentul predă chatul Anei, iar Ana rezolvă cererea',
+        channel: 'Instagram',
+        customer: 'Hannah Fischer',
+        ask: 'Pot primi înapoi taxa de livrare expresă?',
+        assistantLabel: 'Asistent',
+        assistant: 'Rambursările le face echipa de suport, așa că vă transfer la o colegă.',
+        joined: 'Ana Rusu s-a alăturat chatului',
+        agent: 'Ana Rusu',
+        agentReply: 'Bună, Hannah! Taxa expresă de 18 € revine pe card în 5 zile lucrătoare.',
+        thanks: 'Perfect, mulțumesc!',
+      },
+      calling: {
+        alt: 'Lista de apeluri a agentului AI după chaturile de suport: Hannah e acum la telefon, două apeluri s-au încheiat, iar un număr așteaptă să fie sunat din nou',
+        title: 'Apeluri după un chat de suport',
+        sub: 'Agent AI · 128 de contacte',
+        rows: [
+          { name: 'Hannah Fischer', lang: 'EN', state: 'calling', note: 'În apel · 1:12' },
+          { name: 'Jonas Weber', lang: 'DE', state: 'done', note: 'Mulțumit de cum s-a rezolvat' },
+          { name: 'Lucía Ortega', lang: 'ES', state: 'done', note: 'Vrea să fie sunată săptămâna viitoare' },
+          { name: 'Lea Braun', lang: 'DE', state: 'retry', note: 'Nu a răspuns, sunăm din nou la 16:00' },
+        ],
+        states: { calling: 'Se sună', done: 'Încheiat', retry: 'Reapel programat' },
+      },
+      crm: {
+        alt: 'Pagina lui Hannah în CRM: chatul de pe Instagram, apelul agentului AI în care a cerut tarife pentru firme și oportunitatea deschisă de un flux',
+        name: 'Hannah Fischer',
+        company: 'Fischer Home Goods',
+        timelineLabel: 'Ce s-a întâmplat',
+        timeline: [
+          { kind: 'chat', when: 'Lun', text: 'A cerut pe Instagram înapoi taxa expresă de 18 €' },
+          { kind: 'call', when: 'Mie', text: 'În apelul AI: trimite cam 200 de colete pe lună, a cerut tarife pentru firme' },
+          { kind: 'deal', when: 'Mie', text: 'Un flux a deschis oportunitatea' },
+        ],
+        dealLabel: 'Oportunitate',
+        deal: 'Tarife de livrare pentru firme',
+        value: '2.400 € pe an',
+        stageLabel: 'Etapă',
+        stage: 'Calificat',
+        nextLabel: 'Pasul următor',
+        next: 'Trimite lista de tarife',
+      },
+      score: {
+        alt: 'Apelul lui Marco cu Hannah despre tarifele pentru firme, cu scorul 86 din 100: două reguli respectate, iar cea ratată arătată cu propriile lui cuvinte din apel',
+        title: 'Apel cu Hannah Fischer',
+        who: 'Marco Neri · Vânzări · 6:40',
+        score: 86,
+        scoreLabel: 'Scor',
+        rules: [
+          { text: 'A salutat-o pe nume', ok: true },
+          { text: 'A întrebat câte colete trimite', ok: true },
+          { text: 'A stabilit pasul următor cu o dată', ok: false },
+        ],
+        quoteTime: '05:52',
+        quoteWho: 'Marco',
+        quote: '„Vă trimit tarifele, aruncați o privire când aveți timp.”',
+      },
+      workflow: {
+        alt: 'Fluxul care a rulat după ce chatul cu Hannah a fost rezolvat: chatul a fost marcat ca având nevoie de revenire, iar a doua zi dimineață Hannah a primit un email și Ana o sarcină',
+        name: 'După ce un chat e rezolvat',
+        status: 'Finalizat',
+        nodes: [
+          { kind: 'Când', value: 'Chatul cu Hannah e rezolvat' },
+          { kind: 'Sortează chatul', value: 'Are nevoie de revenire' },
+          { kind: 'Așteaptă', value: 'Până mâine la 9:00' },
+        ],
+        outputs: [
+          { kind: 'Email către Hannah', value: 'Ați primit banii înapoi?' },
+          { kind: 'Sarcină pentru Ana', value: 'Verifică dacă rambursarea a trecut' },
+        ],
+      },
+    },
   },
   replaces: {
     heading: 'O platformă în loc de șapte instrumente.',
@@ -383,6 +592,79 @@ const ru: HomeCopy = {
         shot: S.workflows('Шаблоны сценариев: эскалация писем без ответа, связь после закрытого чата, зависшие сделки каждое утро и действия после выигранной сделки'),
       },
     ],
+    art: {
+      chat: {
+        alt: 'Ханна просит в Instagram вернуть плату за экспресс-доставку, ассистент передаёт чат Ане, и Ана всё решает',
+        channel: 'Instagram',
+        customer: 'Hannah Fischer',
+        ask: 'Можно вернуть плату за экспресс-доставку?',
+        assistantLabel: 'Ассистент',
+        assistant: 'Возвратами занимается наша поддержка, поэтому передаю вас коллеге.',
+        joined: 'Ana Rusu присоединилась к чату',
+        agent: 'Ana Rusu',
+        agentReply: 'Здравствуйте, Ханна! 18 € за экспресс-доставку вернутся на карту в течение 5 рабочих дней.',
+        thanks: 'Отлично, спасибо!',
+      },
+      calling: {
+        alt: 'Список обзвона ИИ-агента после чатов поддержки: Ханна сейчас на звонке, два звонка завершены, и один номер ждёт повторного звонка',
+        title: 'Звонки после чата поддержки',
+        sub: 'ИИ-агент · 128 контактов',
+        rows: [
+          { name: 'Hannah Fischer', lang: 'EN', state: 'calling', note: 'На звонке · 1:12' },
+          { name: 'Jonas Weber', lang: 'DE', state: 'done', note: 'Доволен, как всё решили' },
+          { name: 'Lucía Ortega', lang: 'ES', state: 'done', note: 'Просит перезвонить на следующей неделе' },
+          { name: 'Lea Braun', lang: 'DE', state: 'retry', note: 'Не ответила, звоним снова в 16:00' },
+        ],
+        states: { calling: 'Звоним', done: 'Завершён', retry: 'Повторный звонок' },
+      },
+      crm: {
+        alt: 'Страница Ханны в CRM: её чат в Instagram, звонок ИИ-агента, где она спросила о тарифах для бизнеса, и сделка, которую открыл сценарий',
+        name: 'Hannah Fischer',
+        company: 'Fischer Home Goods',
+        timelineLabel: 'Что было',
+        timeline: [
+          { kind: 'chat', when: 'Пн', text: 'Попросила в Instagram вернуть 18 € за экспресс-доставку' },
+          { kind: 'call', when: 'Ср', text: 'На звонке ИИ: отправляет около 200 посылок в месяц, спросила о тарифах для бизнеса' },
+          { kind: 'deal', when: 'Ср', text: 'Сценарий открыл сделку' },
+        ],
+        dealLabel: 'Сделка',
+        deal: 'Тарифы доставки для бизнеса',
+        value: '2 400 € в год',
+        stageLabel: 'Этап',
+        stage: 'Квалифицирован',
+        nextLabel: 'Следующий шаг',
+        next: 'Отправить тарифы',
+      },
+      score: {
+        alt: 'Звонок Марко с Ханной о тарифах для бизнеса, оценка 86 из 100: два правила выполнены, а пропущенное показано его же словами из звонка',
+        title: 'Звонок с Hannah Fischer',
+        who: 'Marco Neri · Продажи · 6:40',
+        score: 86,
+        scoreLabel: 'Оценка',
+        rules: [
+          { text: 'Обратился к ней по имени', ok: true },
+          { text: 'Спросил, сколько посылок она отправляет', ok: true },
+          { text: 'Договорился о следующем шаге с датой', ok: false },
+        ],
+        quoteTime: '05:52',
+        quoteWho: 'Marco',
+        quote: '«Я пришлю тарифы, посмотрите, когда будет время.»',
+      },
+      workflow: {
+        alt: 'Сценарий, который сработал после закрытия чата с Ханной: чат отмечен как требующий связи, и на следующее утро Ханне ушло письмо, а Ане задача',
+        name: 'После закрытия чата',
+        status: 'Выполнен',
+        nodes: [
+          { kind: 'Когда', value: 'Чат с Ханной закрыт' },
+          { kind: 'Разобрать чат', value: 'Нужно связаться' },
+          { kind: 'Ждать', value: 'До 9:00 следующего утра' },
+        ],
+        outputs: [
+          { kind: 'Письмо Ханне', value: 'Деньги вернулись?' },
+          { kind: 'Задача для Ани', value: 'Проверить, прошёл ли возврат' },
+        ],
+      },
+    },
   },
   replaces: {
     heading: 'Одна платформа вместо семи сервисов.',

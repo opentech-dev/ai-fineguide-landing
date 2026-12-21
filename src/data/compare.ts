@@ -575,7 +575,7 @@ export const FINEGUIDE_SOURCES: Source[] = [
   { id: 'fg-llms', title: 'Fineguide: product facts (llms.txt)', url: '/llms.txt' },
   { id: 'fg-automations', title: 'Fineguide: Automations', url: '/automations/' },
   { id: 'fg-help-desk', title: 'Fineguide: Help desk', url: '/help-desk/' },
-  { id: 'fg-call-center', title: 'Fineguide: Call center software', url: '/call-center/' },
+  { id: 'fg-call-center', title: 'Fineguide: Call center software', url: '/ai-call-center/' },
   { id: 'fg-knowledge-base', title: 'Fineguide: AI knowledge base', url: '/knowledge-base/' },
 ];
 

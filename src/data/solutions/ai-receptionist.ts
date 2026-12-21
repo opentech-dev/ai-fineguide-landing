@@ -108,7 +108,7 @@ const solution: Solution = {
         heading: 'More on AI phone calls',
         links: [
           { path: '/voice-ai', label: 'AI phone answering', desc: 'The AI Telephony module behind the receptionist: numbers, voices, hours and costs.' },
-          { path: '/call-center', label: 'AI call center software', desc: 'For teams that also run outbound campaigns and score calls.' },
+          { path: '/ai-call-center', label: 'AI call center software', desc: 'For teams that also run outbound campaigns and score calls.' },
           { path: '/campaigns', label: 'Call campaigns', desc: 'Outreach, survey and promotion calls placed by the same assistants.' },
           { path: '/crm', label: 'AI CRM', desc: 'The contacts and task board your receptionist writes to.' },
           { path: '/industries/clinics', label: 'AI receptionist for clinics and salons', desc: 'Bookings, opening hours and reminders for appointment businesses.' },
@@ -215,7 +215,7 @@ const solution: Solution = {
         heading: 'Mai multe despre apelurile AI',
         links: [
           { path: '/voice-ai', label: 'Răspuns la telefon cu AI', desc: 'Modulul de telefonie AI din spatele recepționistului: numere, voci, program și costuri.' },
-          { path: '/call-center', label: 'Soft call center cu AI', desc: 'Pentru echipele care derulează și campanii de apeluri și evaluează apelurile.' },
+          { path: '/ai-call-center', label: 'Soft call center cu AI', desc: 'Pentru echipele care derulează și campanii de apeluri și evaluează apelurile.' },
           { path: '/campaigns', label: 'Campanii de apeluri', desc: 'Apeluri de prospectare, sondaj și promoție făcute de aceiași asistenți.' },
           { path: '/crm', label: 'CRM cu AI', desc: 'Contactele și tabla de sarcini în care scrie recepționistul.' },
           { path: '/industries/clinics', label: 'Recepționist AI pentru clinici și saloane', desc: 'Programări, program de lucru și mementouri pentru afacerile cu programare.' },
@@ -322,7 +322,7 @@ const solution: Solution = {
         heading: 'Ещё об ИИ-звонках',
         links: [
           { path: '/voice-ai', label: 'Ответ на звонки с ИИ', desc: 'Модуль ИИ-телефонии, на котором работает администратор: номера, голоса, часы и стоимость.' },
-          { path: '/call-center', label: 'ПО для колл-центра с ИИ', desc: 'Для команд, которые ещё и ведут обзвоны и оценивают звонки.' },
+          { path: '/ai-call-center', label: 'ПО для колл-центра с ИИ', desc: 'Для команд, которые ещё и ведут обзвоны и оценивают звонки.' },
           { path: '/campaigns', label: 'Обзвоны', desc: 'Исходящие звонки для привлечения, опросов и промо от тех же ассистентов.' },
           { path: '/crm', label: 'CRM с ИИ', desc: 'Контакты и доска задач, куда пишет администратор.' },
           { path: '/industries/clinics', label: 'ИИ-администратор для клиник и салонов', desc: 'Записи, часы работы и напоминания для бизнеса по записи.' },

@@ -147,7 +147,7 @@ const solution: Solution = {
         eyebrow: 'Related',
         heading: 'The modules behind a call center CRM',
         links: [
-          { path: '/call-center', label: 'AI call center software', desc: 'Voice agents, campaigns, transfer and call scoring on your own numbers.' },
+          { path: '/ai-call-center', label: 'AI call center software', desc: 'Voice agents, campaigns, transfer and call scoring on your own numbers.' },
           { path: '/crm', label: 'AI CRM', desc: 'Contacts, companies, deals and tasks on one customer record.' },
           { path: '/campaigns', label: 'Campaigns', desc: 'Outbound calls for outreach, surveys and promotions.' },
           { path: '/call-scoring', label: 'Voice QA', desc: 'Recorded calls transcribed and scored against your rules.' },
@@ -322,7 +322,7 @@ const solution: Solution = {
         eyebrow: 'Legate',
         heading: 'Modulele din spatele unui CRM pentru call center',
         links: [
-          { path: '/call-center', label: 'Software de call center cu AI', desc: 'Agenți vocali, campanii, transfer și evaluarea apelurilor pe propriile numere.' },
+          { path: '/ai-call-center', label: 'Software de call center cu AI', desc: 'Agenți vocali, campanii, transfer și evaluarea apelurilor pe propriile numere.' },
           { path: '/crm', label: 'CRM cu AI', desc: 'Contacte, companii, oportunități și sarcini pe o singură fișă de client.' },
           { path: '/campaigns', label: 'Campanii', desc: 'Apeluri pentru contactare, sondaje și promoții.' },
           { path: '/call-scoring', label: 'Voice QA', desc: 'Apeluri înregistrate, transcrise și evaluate după regulile dumneavoastră.' },
@@ -495,7 +495,7 @@ const solution: Solution = {
         eyebrow: 'По теме',
         heading: 'Модули CRM для колл-центра',
         links: [
-          { path: '/call-center', label: 'Программа для колл-центра с ИИ', desc: 'Голосовые агенты, кампании, перевод и оценка звонков на ваших номерах.' },
+          { path: '/ai-call-center', label: 'Программа для колл-центра с ИИ', desc: 'Голосовые агенты, кампании, перевод и оценка звонков на ваших номерах.' },
           { path: '/crm', label: 'CRM с ИИ', desc: 'Контакты, компании, сделки и задачи в одной карточке клиента.' },
           { path: '/campaigns', label: 'Кампании', desc: 'Исходящие звонки для связи с клиентами, опросов и акций.' },
           { path: '/call-scoring', label: 'Voice QA', desc: 'Записанные звонки расшифрованы и оценены по вашим правилам.' },

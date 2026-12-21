@@ -14,6 +14,11 @@ import ClosingCta from './ClosingCta.astro';
 import FurtherReading from './FurtherReading.astro';
 import Price from './Price.astro';
 import PersonalAgentBand from './landing/PersonalAgentBand.astro';
+import FlowChatArt from './landing/FlowChatArt.astro';
+import FlowWorkflowArt from './landing/FlowWorkflowArt.astro';
+import FlowCallingArt from './landing/FlowCallingArt.astro';
+import FlowCrmArt from './landing/FlowCrmArt.astro';
+import FlowScoreArt from './landing/FlowScoreArt.astro';
 import { BEST_GUIDES } from '../data/best';
 import { EURO_COUNTRIES, planTokens } from '../data/pricing';
 import { homeFor, type Shot } from '../data/home';
@@ -35,8 +40,6 @@ const allowUsd = lang !== 'ro';
 const plans = t.pricingPlans.plans.map((p, i) => ({ ...p, price: planTokens(i).price, free: i === 0, popular: i === 2 }));
 // The 800-wide copy beside each 1600-wide screenshot.
 const srcset = (s: Shot) => `${s.src}-800.webp 800w, ${s.src}-1600.webp 1600w`;
-// A zoomed part of a screenshot: the image is widened past its frame and moved so the part sits at the top left.
-const cropStyle = (s: Shot) => (s.crop ? `width:${100 / s.crop.w}%;max-width:none;transform:translate(-${s.crop.x * 100}%,-${s.crop.y * 100}%)` : undefined);
 ---
 
 <Layout title={t.indexMeta.title} description={t.indexMeta.description} lang={lang} jsonLd={fineguideProductLd(t.indexMeta.description)}>
@@ -149,17 +152,11 @@ const cropStyle = (s: Shot) => (s.crop ? `width:${100 / s.crop.w}%;max-width:non
               const last = i === h.flow.steps.length - 1;
               return (
                 <li class={last ? 'md:col-span-2 grid lg:grid-cols-[1.7fr_1fr] gap-8 lg:gap-14 items-center' : ''}>
-                  <div class={`relative overflow-hidden rounded-xl bg-white ring-1 ring-white/10 ${s.shot.crop ? 'aspect-[16/10]' : ''}`}>
-                    <img
-                      src={`${s.shot.src}-1600.webp`}
-                      width={s.shot.width}
-                      height={s.shot.height}
-                      alt={s.shot.alt}
-                      loading="lazy"
-                      style={cropStyle(s.shot)}
-                      class={`block h-auto w-full ${s.shot.crop ? 'absolute left-0 top-0 origin-top-left' : ''}`}
-                    />
-                  </div>
+                  {i === 0 && <FlowChatArt art={h.flow.art.chat} />}
+                  {i === 1 && <FlowCallingArt art={h.flow.art.calling} />}
+                  {i === 2 && <FlowCrmArt art={h.flow.art.crm} />}
+                  {i === 3 && <FlowScoreArt art={h.flow.art.score} />}
+                  {last && <FlowWorkflowArt art={h.flow.art.workflow} />}
                   <div class={`flex gap-5 ${last ? '' : 'mt-7'}`}>
                     <span class="font-[var(--font-display)] text-2xl font-semibold tabular-nums text-[var(--color-accent-soft)]">{String(i + 1).padStart(2, '0')}</span>
                     <div>
@@ -296,6 +293,72 @@ const cropStyle = (s: Shot) => (s.crop ? `width:${100 / s.crop.w}%;max-width:non
     </details>
   </main>
   <Footer t={t} lang={lang} />
+
+  {/* The flow's drawn scenes play once as they come into view: each part arrives in turn (.beat, --i its place).
+      Only a scene still below the screen is held back, so nothing already in view blinks out; without JavaScript,
+      or with reduced motion asked for, everything is simply there (reduced motion keeps a plain fade). */}
+  <style is:global>
+    /* The panel every scene is drawn on; each scene's own file styles what is inside it. */
+    [data-flow-art] {
+      position: relative;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      background: #15132a;
+      border: 1px solid rgba(167, 139, 250, 0.16);
+      color: #ecebf7;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+    /* The four scenes in the two-column grid share one shape, so the text under them lines up. */
+    @media (min-width: 768px) {
+      [data-flow-art].boxed {
+        aspect-ratio: 16 / 10;
+      }
+    }
+    [data-flow-art] .glow {
+      position: absolute;
+      pointer-events: none;
+      background: radial-gradient(closest-side, rgba(124, 58, 237, 0.26), transparent);
+    }
+    [data-flow-art].is-armed .beat {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    [data-flow-art].is-on .beat {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 360ms cubic-bezier(0.23, 1, 0.32, 1),
+        transform 360ms cubic-bezier(0.23, 1, 0.32, 1);
+      transition-delay: calc(var(--i, 0) * 420ms + 150ms);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-flow-art].is-armed .beat {
+        transform: none;
+      }
+      [data-flow-art].is-on .beat {
+        transition: opacity 200ms linear;
+        transition-delay: calc(var(--i, 0) * 120ms);
+      }
+    }
+  </style>
+  <script is:inline>
+    (function () {
+      if (!('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          e.target.classList.add('is-on');
+          io.unobserve(e.target);
+        });
+      }, { threshold: 0.35 });
+      document.querySelectorAll('[data-flow-art]').forEach(function (el) {
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
+        el.classList.add('is-armed');
+        io.observe(el);
+      });
+    })();
+  </script>
 
   {/* The tour's tabs: click, or the arrow keys, Home and End once a tab has focus. Without JavaScript the first part shows. */}
   <script is:inline>

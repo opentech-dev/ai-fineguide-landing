@@ -1,12 +1,14 @@
 import type { Solution } from './types';
 
 const solution: Solution = {
-  slug: 'call-center',
+  slug: 'ai-call-center',
   image: 'agent-call.jpg',
+  // The campaign's progress and who is being called: contact, number, status and retries, read at hero size.
+  heroShot: { name: 'campaign-calling-live', width: 1600, height: 1000, crop: { x: 0, y: 0, w: 0.7 } },
   imageAlt: {
-    en: 'A call center agent in a headset laughing with a caller, colleagues working at their desks behind her',
-    ro: 'O operatoare de call center cu căști râde în timpul unui apel, iar colegii lucrează la birourile din spate',
-    ru: 'Оператор колл-центра в гарнитуре смеётся во время разговора, за ней работают коллеги',
+    en: 'A call campaign while the AI voice agent is calling: 54 of 128 contacts called, three calls in progress, finished calls with their recordings, and numbers waiting to be tried again',
+    ro: 'O campanie de apeluri în timp ce agentul vocal AI sună: 54 din 128 de contacte apelate, trei apeluri în curs, apeluri încheiate cu înregistrările lor și numere care așteaptă să fie sunate din nou',
+    ru: 'Кампания обзвона, пока ИИ-агент звонит: обзвонено 54 из 128 контактов, три звонка идут, завершённые звонки с записями и номера, которые ждут повторного звонка',
   },
   appName: 'Fineguide Call Center',
   checked: '2026-11-25',

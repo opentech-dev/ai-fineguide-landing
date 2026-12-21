@@ -1,0 +1,230 @@
+---
+/**
+ * Step 3 of the home page's flow, drawn: Hannah's page in the CRM. Beside her, what happened so far (the Instagram
+ * chat, the AI agent's call) and the deal a workflow opened from what she said on the call. The timeline's entries
+ * and then the deal arrive in turn as the scene comes into view (HomePage.astro).
+ */
+import type { FlowArt } from '../../data/home';
+
+interface Props {
+  art: FlowArt['crm'];
+}
+const { art } = Astro.props as Props;
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+const ICONS = {
+  chat: '<path d="M4 5h16v10H9l-5 4z" />',
+  call: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />',
+  deal: '<circle cx="12" cy="12" r="8" /><path d="M14.5 9.5c-.4-.9-1.4-1.5-2.5-1.5-1.5 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1 2-2.5 2c-1.1 0-2.1-.6-2.5-1.5M12 6.5V8m0 8v1.5" />',
+};
+const n = art.timeline.length;
+---
+
+<div class="flow-art crm boxed" data-flow-art role="img" aria-label={art.alt}>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="head">
+    <span class="av">{initials(art.name)}</span>
+    <span class="id">
+      <span class="name">{art.name}</span>
+      <span class="company">{art.company}</span>
+    </span>
+  </div>
+  <div class="body">
+    <div class="timeline">
+      <p class="label">{art.timelineLabel}</p>
+      <ol>
+        {
+          art.timeline.map((t, i) => (
+            <li class={`entry beat ${t.kind}`} style={`--i:${i}`}>
+              <span class="dot">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" set:html={ICONS[t.kind]} />
+              </span>
+              <span class="when">{t.when}</span>
+              <span class="text">{t.text}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <div class="deal-card beat" style={`--i:${n}`}>
+      <p class="label">{art.dealLabel}</p>
+      <p class="deal-name">{art.deal}</p>
+      <p class="value">{art.value}</p>
+      <dl>
+        <div>
+          <dt>{art.stageLabel}</dt>
+          <dd><span class="stage">{art.stage}</span></dd>
+        </div>
+        <div>
+          <dt>{art.nextLabel}</dt>
+          <dd>{art.next}</dd>
+        </div>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<style>
+  .crm {
+    padding: 1.1rem 1.25rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .glow {
+    inset: auto -20% -50% auto;
+    width: 70%;
+    height: 90%;
+  }
+  .head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .av {
+    display: inline-grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--color-foreground);
+    font-size: 0.76rem;
+    font-weight: 600;
+  }
+  .id {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+  }
+  .name {
+    color: #fff;
+    font-weight: 600;
+  }
+  .company {
+    color: #a9a6c9;
+    font-size: 0.8rem;
+  }
+  .body {
+    position: relative;
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .body {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 1.1rem;
+    }
+  }
+  .label {
+    margin: 0 0 0.55rem;
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: #a9a6c9;
+  }
+  .timeline ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .entry {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.6rem;
+    padding-bottom: 0.7rem;
+  }
+  /* The line joining one entry to the next. */
+  .entry:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 0.8rem;
+    top: 1.75rem;
+    bottom: 0.1rem;
+    width: 2px;
+    background: rgba(167, 139, 250, 0.25);
+  }
+  .dot {
+    grid-row: span 2;
+    display: inline-grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border-radius: 999px;
+    background: rgba(124, 58, 237, 0.22);
+    color: var(--color-accent-soft);
+  }
+  .entry.deal .dot {
+    background: rgba(52, 211, 153, 0.15);
+    color: #6ee7b7;
+  }
+  .when {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #8a87ad;
+  }
+  .text {
+    font-size: 0.84rem;
+    line-height: 1.35;
+    color: #ecebf7;
+  }
+  .deal-card {
+    align-self: start;
+    padding: 0.85rem 0.95rem;
+    border-radius: 0.75rem;
+    background: #fff;
+    color: var(--color-foreground);
+  }
+  .deal-card .label {
+    color: var(--color-muted);
+    margin-bottom: 0.3rem;
+  }
+  .deal-name {
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .value {
+    margin: 0.2rem 0 0.7rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-primary);
+    font-variant-numeric: tabular-nums;
+  }
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--color-border);
+  }
+  dt {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  dd {
+    margin: 0.1rem 0 0;
+    font-size: 0.84rem;
+  }
+  .stage {
+    display: inline-block;
+    padding: 0.05rem 0.5rem;
+    border-radius: 999px;
+    background: var(--color-tint);
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: 0.78rem;
+  }
+</style>

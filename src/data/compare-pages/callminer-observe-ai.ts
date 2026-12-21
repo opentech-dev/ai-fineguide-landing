@@ -254,7 +254,7 @@ export const copy = {
       body: 'Start on the Free plan, no card needed, or book a 30-minute walkthrough on your own recordings.',
     },
     extraLinks: [
-      { href: '/call-center/', label: 'Call center software with AI voice agents' },
+      { href: '/ai-call-center/', label: 'Call center software with AI voice agents' },
       { href: '/voice-ai/', label: 'AI Telephony on your own phone system' },
     ],
   },
@@ -380,7 +380,7 @@ export const copy = {
       body: 'Începeți cu planul Free, fără card, sau programați o prezentare de 30 de minute pe înregistrările dumneavoastră.',
     },
     extraLinks: [
-      { href: '/ro/call-center/', label: 'Software de call center cu agenți vocali AI' },
+      { href: '/ro/ai-call-center/', label: 'Software de call center cu agenți vocali AI' },
       { href: '/ro/voice-ai/', label: 'Telefonia AI pe propria centrală' },
     ],
   },
@@ -506,7 +506,7 @@ export const copy = {
       body: 'Начните с тарифа Free без карты или запишитесь на 30-минутную демонстрацию на ваших записях.',
     },
     extraLinks: [
-      { href: '/ru/call-center/', label: 'Софт для колл-центра с голосовыми ИИ-агентами' },
+      { href: '/ru/ai-call-center/', label: 'Софт для колл-центра с голосовыми ИИ-агентами' },
       { href: '/ru/voice-ai/', label: 'ИИ-телефония на вашей АТС' },
     ],
   },

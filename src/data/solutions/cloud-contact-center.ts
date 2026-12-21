@@ -149,7 +149,7 @@ const solution: Solution = {
         eyebrow: 'Related',
         heading: 'The modules behind your contact center',
         links: [
-          { path: '/call-center', label: 'AI call center software', desc: 'Voice agents, outbound campaigns, transfer and call scoring on your own numbers.' },
+          { path: '/ai-call-center', label: 'AI call center software', desc: 'Voice agents, outbound campaigns, transfer and call scoring on your own numbers.' },
           { path: '/messages', label: 'Messages & Inbox', desc: 'Eight chat channels and your own email in one team inbox, with routing and handover.' },
           { path: '/voice-ai', label: 'AI Telephony', desc: 'AI phone answering on your own numbers over SIP.' },
           { path: '/help-desk', label: 'Help desk', desc: 'Tickets, departments and handover for support requests.' },
@@ -325,7 +325,7 @@ const solution: Solution = {
         eyebrow: 'Legate',
         heading: 'Modulele din spatele contact centerului',
         links: [
-          { path: '/call-center', label: 'Software de call center cu AI', desc: 'Agenți vocali, campanii, transfer și evaluarea apelurilor pe propriile numere.' },
+          { path: '/ai-call-center', label: 'Software de call center cu AI', desc: 'Agenți vocali, campanii, transfer și evaluarea apelurilor pe propriile numere.' },
           { path: '/messages', label: 'Mesaje și Inbox', desc: 'Opt canale de chat și emailul dumneavoastră într-un singur inbox, cu rutare și predare.' },
           { path: '/voice-ai', label: 'Telefonie AI', desc: 'Răspuns AI la telefon pe propriile numere, prin SIP.' },
           { path: '/help-desk', label: 'Helpdesk', desc: 'Tichete, departamente și predare pentru cererile de suport.' },
@@ -499,7 +499,7 @@ const solution: Solution = {
         eyebrow: 'По теме',
         heading: 'Модули вашего контакт-центра',
         links: [
-          { path: '/call-center', label: 'Программа для колл-центра с ИИ', desc: 'Голосовые агенты, кампании, перевод и оценка звонков на ваших номерах.' },
+          { path: '/ai-call-center', label: 'Программа для колл-центра с ИИ', desc: 'Голосовые агенты, кампании, перевод и оценка звонков на ваших номерах.' },
           { path: '/messages', label: 'Сообщения и входящие', desc: 'Восемь чат-каналов и ваша почта в одном inbox команды, с распределением и передачей.' },
           { path: '/voice-ai', label: 'ИИ-телефония', desc: 'ИИ отвечает на звонки на ваших номерах через SIP.' },
           { path: '/help-desk', label: 'Хелпдеск', desc: 'Тикеты, отделы и передача для обращений в поддержку.' },

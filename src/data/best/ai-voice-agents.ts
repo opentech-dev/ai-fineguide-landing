@@ -74,7 +74,7 @@ const guide: BestGuide = {
     { path: '/voice-ai', label: { en: 'AI Telephony: AI calls on your own phone system', ro: 'AI Telephony: apeluri AI pe propria centrală', ru: 'AI Telephony: ИИ-звонки через вашу телефонию' } },
     { path: '/campaigns', label: { en: 'Outbound call campaigns with AI', ro: 'Campanii de apeluri cu AI', ru: 'Исходящие обзвоны с ИИ' } },
     { path: '/ai-receptionist', label: { en: 'AI receptionist for small business', ro: 'Recepționist AI pentru firme mici', ru: 'ИИ-администратор для малого бизнеса' } },
-    { path: '/call-center', label: { en: 'Call center software with AI voice agents', ro: 'Soft pentru call center cu agenți vocali AI', ru: 'Программа для колл-центра с голосовыми ИИ-агентами' } },
+    { path: '/ai-call-center', label: { en: 'Call center software with AI voice agents', ro: 'Soft pentru call center cu agenți vocali AI', ru: 'Программа для колл-центра с голосовыми ИИ-агентами' } },
     { path: '/call-scoring', label: { en: 'AI call scoring: every recorded call scored', ro: 'Voice QA: fiecare apel înregistrat evaluat', ru: 'Voice QA: оценка каждого записанного звонка' } },
   ],
   summary: {

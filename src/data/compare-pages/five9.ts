@@ -137,7 +137,7 @@ export const copy = {
     ],
     closing: { heading: 'Put an AI agent on one of your lines', body: 'Start on the Free plan, no card needed, or book a 30-minute walkthrough with your own phone system.' },
     extraLinks: [
-      { href: '/call-center/', label: 'Call center software' },
+      { href: '/ai-call-center/', label: 'Call center software' },
       { href: '/voice-ai/', label: 'AI Telephony on your own phone system' },
       { href: '/call-scoring/', label: 'Voice QA call scoring' },
     ],
@@ -200,7 +200,7 @@ export const copy = {
     ],
     closing: { heading: 'Puneți un agent AI pe una dintre liniile dumneavoastră', body: 'Începeți cu planul Free, fără card, sau programați o prezentare de 30 de minute cu propria centrală.' },
     extraLinks: [
-      { href: '/ro/call-center/', label: 'Soft pentru call center' },
+      { href: '/ro/ai-call-center/', label: 'Soft pentru call center' },
       { href: '/ro/voice-ai/', label: 'Telefonie AI pe propria centrală' },
       { href: '/ro/call-scoring/', label: 'Evaluarea apelurilor cu Voice QA' },
     ],
@@ -263,7 +263,7 @@ export const copy = {
     ],
     closing: { heading: 'Поставьте ИИ-агента на одну из ваших линий', body: 'Начните с бесплатного тарифа без карты или запишитесь на 30-минутную демонстрацию с вашей телефонией.' },
     extraLinks: [
-      { href: '/ru/call-center/', label: 'Программа для колл-центра' },
+      { href: '/ru/ai-call-center/', label: 'Программа для колл-центра' },
       { href: '/ru/voice-ai/', label: 'ИИ-телефония на вашей АТС' },
       { href: '/ru/call-scoring/', label: 'Оценка звонков Voice QA' },
     ],

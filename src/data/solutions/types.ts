@@ -29,12 +29,22 @@ export interface SolutionCopy {
 }
 
 export interface Solution {
-  /** URL slug under the site root, e.g. 'call-center' → /call-center/, /ro/call-center/, /ru/call-center/ */
+  /** URL slug under the site root, e.g. 'ai-call-center' → /ai-call-center/, /ro/ai-call-center/, /ru/ai-call-center/ */
   slug: string;
   /** Hero image: one of the existing files in public/images/photos/ (account-review, agent-call, call-review,
       channels-phone, office-golden, partner-call, team-collab, voice-desk, tablet-review .jpg; all 1376×768). */
   image: string;
-  /** Alt text per language. */
+  /** A real product screen shown in the hero instead of the photo: a name in public/images/guide/ (its -800 and -1600
+      .webp) and the 1600-wide file's size. The photo is still the page's link preview (og:image). */
+  heroShot?: {
+    name: string;
+    width: number;
+    height: number;
+    /** the part shown, zoomed in a 16:10 frame so its text reads at hero size: its left and top edge and its width,
+        as fractions of the image (as the home page's tour crops) */
+    crop?: { x: number; y: number; w: number };
+  };
+  /** Alt text per language (of the screen when `heroShot` is set, else of the photo). */
   imageAlt: { en: string; ro: string; ru: string };
   /** The capability's name in JSON-LD (a Service node), e.g. 'Fineguide Call Center'. */
   appName: string;

@@ -1,5 +1,5 @@
 /**
- * The call-center guide under /ro/call-center/ and /ru/call-center/ (src/components/LocalGuide.astro), for
+ * The call-center guide under /ro/ai-call-center/ and /ru/ai-call-center/ (src/components/LocalGuide.astro), for
  * "software call center", "soft call center", "program call center", "программа для колл-центра", "софт для
  * колл-центра" (Moldova program, 2026-12-12).
  *

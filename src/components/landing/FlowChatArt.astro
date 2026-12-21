@@ -1,0 +1,196 @@
+---
+/**
+ * Step 1 of the home page's flow, drawn rather than screenshotted: Hannah asks on Instagram, the assistant answers and
+ * passes the chat to Ana, and Ana settles it. Real text, so it stays sharp and the made languages translate it.
+ * The messages arrive one after another when the scene scrolls into view (the script in HomePage.astro); without
+ * JavaScript, or before it runs, everything is shown.
+ */
+import type { FlowArt } from '../../data/home';
+
+interface Props {
+  art: FlowArt['chat'];
+}
+const { art } = Astro.props as Props;
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+---
+
+<div class="flow-art chat boxed" data-flow-art role="img" aria-label={art.alt}>
+  <div class="glow" aria-hidden="true"></div>
+  <div class="head">
+    <img src="/images/brands/instagram.svg" width="22" height="22" alt="" />
+    <span class="who">{art.customer}</span>
+    <span class="via">{art.channel}</span>
+  </div>
+  <div class="thread">
+    <div class="row in beat" style="--i:0">
+      <span class="av">{initials(art.customer)}</span>
+      <p class="bubble b-in">{art.ask}</p>
+    </div>
+    <div class="row out beat" style="--i:1">
+      <div class="col">
+        <span class="lbl">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z" /></svg>
+          {art.assistantLabel}
+        </span>
+        <p class="bubble b-ai">{art.assistant}</p>
+      </div>
+    </div>
+    <div class="event beat" style="--i:2">
+      <span class="swap" aria-hidden="true">
+        <span class="av av-ai">
+          <svg viewBox="0 0 24 24" width="13" height="13"><path fill="currentColor" d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9z" /></svg>
+        </span>
+        <svg class="arrow" viewBox="0 0 24 24" width="14" height="14"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <span class="av av-agent">{initials(art.agent)}</span>
+      </span>
+      {art.joined}
+    </div>
+    <div class="row out beat" style="--i:3">
+      <div class="col">
+        <span class="lbl">{art.agent}</span>
+        <p class="bubble b-agent">{art.agentReply}</p>
+      </div>
+    </div>
+    <div class="row in beat" style="--i:4">
+      <span class="av">{initials(art.customer)}</span>
+      <p class="bubble b-in">{art.thanks}</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .chat {
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+  .glow {
+    inset: -30% -10% auto auto;
+    width: 70%;
+    height: 90%;
+  }
+  .head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  /* The brand mark is drawn black; on this dark panel it is shown white. */
+  .head img {
+    filter: invert(1);
+  }
+  .who {
+    font-weight: 600;
+    color: #fff;
+  }
+  .via {
+    color: #a9a6c9;
+  }
+  .thread {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+  .row {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.55rem;
+  }
+  .row.out {
+    justify-content: flex-end;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    max-width: 84%;
+  }
+  .row.in .bubble {
+    max-width: 84%;
+  }
+  .av {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 999px;
+    background: #2a2745;
+    color: #c9c6e6;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0 0.25rem 0.25rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: #a9a6c9;
+  }
+  .lbl svg {
+    color: var(--color-accent-soft);
+  }
+  .bubble {
+    margin: 0;
+    padding: 0.55rem 0.8rem;
+    border-radius: 1rem;
+  }
+  .b-in {
+    background: #262340;
+    border-bottom-left-radius: 0.3rem;
+  }
+  .b-ai {
+    background: var(--color-accent);
+    color: #fff;
+    border-bottom-right-radius: 0.3rem;
+  }
+  .b-agent {
+    background: #fff;
+    color: var(--color-foreground);
+    border-bottom-right-radius: 0.3rem;
+  }
+  .event {
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.3rem 0.75rem 0.3rem 0.35rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.78rem;
+    color: #c9c6e6;
+  }
+  .swap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .swap .av {
+    width: 1.4rem;
+    height: 1.4rem;
+    font-size: 0.6rem;
+  }
+  .av-ai {
+    background: var(--color-accent);
+    color: #fff;
+  }
+  .av-agent {
+    background: #fff;
+    color: var(--color-foreground);
+  }
+  .arrow {
+    color: #8a87ad;
+  }
+</style>

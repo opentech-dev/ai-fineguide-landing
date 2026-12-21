@@ -292,7 +292,7 @@ export const copy = {
     extraLinks: [
       { href: '/voice-ai/', label: 'AI Telephony on your own phone system' },
       { href: '/campaigns/', label: 'Outbound call campaigns' },
-      { href: '/call-center/', label: 'Call center software' },
+      { href: '/ai-call-center/', label: 'Call center software' },
     ],
   },
 
@@ -426,7 +426,7 @@ export const copy = {
     extraLinks: [
       { href: '/ro/voice-ai/', label: 'Telefonie AI pe propria centrală' },
       { href: '/ro/campaigns/', label: 'Campanii de apeluri' },
-      { href: '/ro/call-center/', label: 'Software pentru call center' },
+      { href: '/ro/ai-call-center/', label: 'Software pentru call center' },
     ],
   },
 
@@ -560,7 +560,7 @@ export const copy = {
     extraLinks: [
       { href: '/ru/voice-ai/', label: 'ИИ-телефония на вашей АТС' },
       { href: '/ru/campaigns/', label: 'Кампании обзвона' },
-      { href: '/ru/call-center/', label: 'Программа для колл-центра' },
+      { href: '/ru/ai-call-center/', label: 'Программа для колл-центра' },
     ],
   },
 };
