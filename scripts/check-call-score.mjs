@@ -12,12 +12,16 @@ import {
   clock,
   fileProblem,
   formProblem,
+  gradeOf,
+  outcomeCounts,
   pollDelay,
   readStatus,
   refusal,
   retryAfterText,
   safeSignupUrl,
   sizeText,
+  staffShare,
+  toneOf,
 } from '../src/lib/call-score.mjs';
 
 let n = 0;
@@ -98,21 +102,87 @@ const signups = [
 for (const [url, want] of signups) check(`safeSignupUrl: ${String(url)}`, () => assert.equal(safeSignupUrl(url), want));
 
 const signupUrl = 'https://app.fineguide.ai/register?start=call-scoring';
+/** Nothing to draw: a result scored before the scorer sent the charts' numbers. */
+const noCharts = { satisfaction: null, sentiment: null, mood: [], talk: null };
 /** @type {Array<[string, unknown, unknown]>} */
 const statuses = [
   ['processing', { status: 'processing', signupUrl }, { status: 'processing' }],
   [
-    'done',
+    'done, as scored before outcomes were sent',
     { status: 'done', signupUrl, result: { score: 72, summary: ' A booking call. ', rules: [{ name: 'Greeted', passed: true, comment: 'Yes.' }, { name: 'Next step', passed: false, comment: '' }] } },
-    { status: 'done', signupUrl, result: { score: 72, summary: 'A booking call.', rules: [{ name: 'Greeted', passed: true, comment: 'Yes.' }, { name: 'Next step', passed: false, comment: '' }] } },
+    {
+      status: 'done',
+      signupUrl,
+      result: {
+        score: 72,
+        summary: 'A booking call.',
+        rules: [
+          { name: 'Greeted', passed: true, outcome: 'pass', percent: null, comment: 'Yes.' },
+          { name: 'Next step', passed: false, outcome: 'fail', percent: null, comment: '' },
+        ],
+        ...noCharts,
+      },
+    },
   ],
-  ['score rounded', { status: 'done', signupUrl, result: { score: 71.6, summary: '', rules: [] } }, { status: 'done', signupUrl, result: { score: 72, summary: '', rules: [] } }],
-  ['score kept to 100', { status: 'done', signupUrl, result: { score: 140, summary: '', rules: [] } }, { status: 'done', signupUrl, result: { score: 100, summary: '', rules: [] } }],
-  ['score kept to 0', { status: 'done', signupUrl, result: { score: -3, summary: '', rules: [] } }, { status: 'done', signupUrl, result: { score: 0, summary: '', rules: [] } }],
+  [
+    'done, with outcomes and what the charts are drawn from',
+    {
+      status: 'done',
+      signupUrl,
+      result: {
+        score: 62,
+        summary: 'A call.',
+        rules: [
+          { name: 'Greeted', passed: true, outcome: 'pass', percent: 90, comment: '' },
+          { name: 'Confirmed', passed: false, outcome: 'partial', percent: 60.4, comment: '' },
+          { name: 'Next step', passed: false, outcome: 'fail', percent: 20, comment: '' },
+        ],
+        satisfaction: 7.25,
+        sentiment: 'positive',
+        mood: [-0.2, 0.4, 1.5, 'x', null, 0.8],
+        talk: { staff: 87.4, customer: 44 },
+      },
+    },
+    {
+      status: 'done',
+      signupUrl,
+      result: {
+        score: 62,
+        summary: 'A call.',
+        rules: [
+          { name: 'Greeted', passed: true, outcome: 'pass', percent: 90, comment: '' },
+          { name: 'Confirmed', passed: false, outcome: 'partial', percent: 60, comment: '' },
+          { name: 'Next step', passed: false, outcome: 'fail', percent: 20, comment: '' },
+        ],
+        satisfaction: 7.3,
+        sentiment: 'positive',
+        mood: [-0.2, 0.4, 1, 0.8],
+        talk: { staff: 87, customer: 44 },
+      },
+    },
+  ],
+  [
+    'what the charts cannot draw from read as nothing',
+    { status: 'done', signupUrl, result: { score: 50, rules: [], satisfaction: '8', sentiment: 'angry', mood: '0.5', talk: { staff: 10, customer: 0 } } },
+    { status: 'done', signupUrl, result: { score: 50, summary: '', rules: [], ...noCharts } },
+  ],
+  [
+    'satisfaction kept to 0..10, an outcome it does not know read from passed',
+    { status: 'done', signupUrl, result: { score: 50, rules: [{ name: 'A', passed: true, outcome: 'great', percent: 140 }], satisfaction: 14 } },
+    { status: 'done', signupUrl, result: { score: 50, summary: '', rules: [{ name: 'A', passed: true, outcome: 'pass', percent: 100, comment: '' }], ...noCharts, satisfaction: 10 } },
+  ],
+  [
+    'an outcome decides passed, not the other way round',
+    { status: 'done', signupUrl, result: { score: 50, rules: [{ name: 'A', passed: true, outcome: 'partial' }] } },
+    { status: 'done', signupUrl, result: { score: 50, summary: '', rules: [{ name: 'A', passed: false, outcome: 'partial', percent: null, comment: '' }], ...noCharts } },
+  ],
+  ['score rounded', { status: 'done', signupUrl, result: { score: 71.6, summary: '', rules: [] } }, { status: 'done', signupUrl, result: { score: 72, summary: '', rules: [], ...noCharts } }],
+  ['score kept to 100', { status: 'done', signupUrl, result: { score: 140, summary: '', rules: [] } }, { status: 'done', signupUrl, result: { score: 100, summary: '', rules: [], ...noCharts } }],
+  ['score kept to 0', { status: 'done', signupUrl, result: { score: -3, summary: '', rules: [] } }, { status: 'done', signupUrl, result: { score: 0, summary: '', rules: [], ...noCharts } }],
   [
     'rules without a name left out, passed only when true',
     { status: 'done', signupUrl, result: { score: 50, rules: [null, { passed: true }, { name: 'Asked', passed: 'yes' }, 'x'] } },
-    { status: 'done', signupUrl, result: { score: 50, summary: '', rules: [{ name: 'Asked', passed: false, comment: '' }] } },
+    { status: 'done', signupUrl, result: { score: 50, summary: '', rules: [{ name: 'Asked', passed: false, outcome: 'fail', percent: null, comment: '' }], ...noCharts } },
   ],
   ['an untrusted sign-up link replaced', { status: 'processing', signupUrl: 'https://evil.com' }, { status: 'processing' }],
   ['failed with a message', { status: 'failed', message: 'No speech in the recording.', signupUrl }, { status: 'failed', message: 'No speech in the recording.', signupUrl }],
@@ -167,5 +237,26 @@ const small = [
   ['sizeText MB', sizeText(4.25 * MB), '4.3 MB'],
 ];
 for (const [name, got, want] of small) check(name, () => assert.equal(got, want));
+
+/** The Voice QA call page's bands. @type {Array<[number, ReturnType<typeof gradeOf>]>} */
+const grades = [
+  [95, { tone: 'good', grade: 'excellent' }],
+  [85, { tone: 'good', grade: 'excellent' }],
+  [80, { tone: 'good', grade: 'good' }],
+  [72, { tone: 'fair', grade: 'good' }],
+  [62, { tone: 'fair', grade: 'fair' }],
+  [60, { tone: 'fair', grade: 'fair' }],
+  [55, { tone: 'poor', grade: 'fair' }],
+  [45, { tone: 'poor', grade: 'attention' }],
+  [12, { tone: 'poor', grade: 'poor' }],
+];
+for (const [score, want] of grades) check(`gradeOf ${score}`, () => assert.deepEqual(gradeOf(score), want));
+check('toneOf', () => assert.deepEqual([0.8, 0.34, 0.33, 0, -0.33, -0.34, -1].map(toneOf), ['positive', 'positive', 'neutral', 'neutral', 'neutral', 'negative', 'negative']));
+check('outcomeCounts', () => {
+  /** @param {import('../src/lib/call-score.mjs').Outcome} outcome */
+  const r = (outcome) => ({ name: 'x', passed: outcome === 'pass', outcome, percent: null, comment: '' });
+  assert.deepEqual(outcomeCounts([r('pass'), r('fail'), r('pass'), r('partial')]), { pass: 2, partial: 1, fail: 1 });
+});
+check('staffShare', () => assert.equal(staffShare({ staff: 87, customer: 44 }), 66));
 
 console.log(`✓ call score: ${n} cases`);
