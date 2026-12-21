@@ -94,14 +94,43 @@ const isObject = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const text = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 /**
- * @typedef {{ name: string, passed: boolean, comment: string }} Rule
- * @typedef {{ score: number, summary: string, rules: Rule[] }} Result
+ * @typedef {'pass' | 'partial' | 'fail'} Outcome
+ * @typedef {'positive' | 'neutral' | 'negative'} Mood
+ * @typedef {{ name: string, passed: boolean, outcome: Outcome, percent: number | null, comment: string }} Rule
+ * @typedef {{ staff: number, customer: number }} Talk
+ * @typedef {{ score: number, summary: string, rules: Rule[], satisfaction: number | null, sentiment: Mood | null, mood: number[], talk: Talk | null }} Result
  * @typedef {{ status: 'processing' } | { status: 'done', result: Result, signupUrl: string } | { status: 'failed', message: string, signupUrl: string }} Status
  */
 
+/** The most tone samples drawn; the scorer sends at most 40. */
+export const MOOD_MAX = 60;
+
+/** @param {unknown} v @param {number} lo @param {number} hi @returns {number | null} */
+const bounded = (v, lo, hi) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(hi, Math.max(lo, v)) : null);
+
+/**
+ * A rule as sent. A result scored before the scorer sent outcomes (kept 30 days) has only `passed`: it reads as
+ * passed or failed, with no share.
+ * @param {Record<string, unknown>} x
+ * @returns {Rule}
+ */
+function ruleOf(x) {
+  const passed = x.passed === true;
+  const outcome = x.outcome === 'pass' || x.outcome === 'partial' || x.outcome === 'fail' ? x.outcome : passed ? 'pass' : 'fail';
+  const percent = bounded(x.percent, 0, 100);
+  return {
+    name: text(x.name, 200),
+    passed: outcome === 'pass',
+    outcome,
+    percent: percent === null ? null : Math.round(percent),
+    comment: text(x.comment, 600),
+  };
+}
+
 /**
  * The status answer, read defensively: null when it is not one the page can show (the page then keeps polling a
- * moment, as for a network blip). A score is rounded and kept to 0..100; a rule without a name is left out.
+ * moment, as for a network blip). A score is rounded and kept to 0..100; a rule without a name is left out. What the
+ * charts are drawn from is kept to its scale, and anything missing or unreadable reads as nothing to draw.
  * @param {unknown} body
  * @returns {Status | null}
  */
@@ -115,14 +144,69 @@ export function readStatus(body) {
   if (typeof r.score !== 'number' || !Number.isFinite(r.score)) return null;
   const rules = (Array.isArray(r.rules) ? r.rules : [])
     .filter(isObject)
-    .map((x) => ({ name: text(x.name, 200), passed: x.passed === true, comment: text(x.comment, 600) }))
+    .map(ruleOf)
     .filter((x) => x.name);
+  const satisfaction = bounded(r.satisfaction, 0, 10);
+  const sentiment = r.sentiment === 'positive' || r.sentiment === 'neutral' || r.sentiment === 'negative' ? r.sentiment : null;
+  const mood = (Array.isArray(r.mood) ? r.mood : [])
+    .map((v) => bounded(v, -1, 1))
+    .filter((v) => v !== null)
+    .slice(0, MOOD_MAX);
+  const t = isObject(r.talk) ? r.talk : null;
+  const staff = t ? bounded(t.staff, 0, 1e6) : null;
+  const customer = t ? bounded(t.customer, 0, 1e6) : null;
+  const talk = staff && customer ? { staff: Math.round(staff), customer: Math.round(customer) } : null;
   return {
     status: 'done',
-    result: { score: Math.min(100, Math.max(0, Math.round(r.score))), summary: text(r.summary, 2000), rules },
+    result: {
+      score: Math.min(100, Math.max(0, Math.round(r.score))),
+      summary: text(r.summary, 2000),
+      rules,
+      satisfaction: satisfaction === null ? null : Math.round(satisfaction * 10) / 10,
+      sentiment,
+      mood: /** @type {number[]} */ (mood),
+      talk,
+    },
     signupUrl,
   };
 }
+
+/**
+ * The Voice QA call page's bands, so a score reads the same on the site as in the app: its colour (green from 80,
+ * amber from 60, red below) and its grade (Excellent from 85, Good from 70, Fair from 55, Needs attention from 40,
+ * Poor below).
+ * @param {number} score 0..100
+ * @returns {{ tone: 'good' | 'fair' | 'poor', grade: 'excellent' | 'good' | 'fair' | 'attention' | 'poor' }}
+ */
+export function gradeOf(score) {
+  const tone = score >= 80 ? 'good' : score >= 60 ? 'fair' : 'poor';
+  const grade = score >= 85 ? 'excellent' : score >= 70 ? 'good' : score >= 55 ? 'fair' : score >= 40 ? 'attention' : 'poor';
+  return { tone, grade };
+}
+
+/**
+ * Where a customer's tone falls: happy above a third, unhappy below minus a third, neutral between, as the Voice QA
+ * conversation flow colours its points.
+ * @param {number} v -1..1
+ * @returns {Mood}
+ */
+export const toneOf = (v) => (v > 0.33 ? 'positive' : v < -0.33 ? 'negative' : 'neutral');
+
+/**
+ * How many rules passed, partly passed and failed.
+ * @param {Rule[]} rules
+ */
+export function outcomeCounts(rules) {
+  const counts = { pass: 0, partial: 0, fail: 0 };
+  for (const r of rules) counts[r.outcome]++;
+  return counts;
+}
+
+/**
+ * The staff member's share of the words, as a whole percent; the customer has the rest.
+ * @param {Talk} talk
+ */
+export const staffShare = (talk) => Math.round((talk.staff / (talk.staff + talk.customer)) * 100);
 
 /**
  * The 202 answer's id, or null when there is none. The page builds the status address from it itself.

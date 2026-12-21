@@ -12,6 +12,7 @@ import ClosingCta from '../../components/ClosingCta.astro';
 import { useTranslations } from '../../i18n/utils';
 import { pageDates, pageUrl, webPageLd } from '../../lib/structured-data';
 import { CALL_SCORE_TOOL_PATH, CALL_SCORING_PATH, CALL_SCORING_SIGNUP, callScoreTool as c } from '../../data/call-scoring';
+import { callScoreResult as x } from '../../data/call-score-result';
 
 const t = useTranslations('en');
 const url = pageUrl(CALL_SCORE_TOOL_PATH);
@@ -41,9 +42,10 @@ const button = 'inline-flex items-center justify-center px-7 py-3.5 text-base fo
   <main id="main-content">
     <section class="pt-36 pb-16 md:pt-44 md:pb-24 px-6">
       {/* One column: the intro centred on top, the tool under it at a reading width, so a long result does not run
-          down one side of the page beside an empty other. The card's own content stays left-aligned for reading. */}
-      <div class="max-w-3xl mx-auto">
-        <div class="text-center">
+          down one side of the page beside an empty other. The card's own content stays left-aligned for reading.
+          A result widens the tool (data-wide), for its charts. */}
+      <div id="cs-layout" class="max-w-5xl mx-auto">
+        <div class="max-w-3xl mx-auto text-center">
           <p class="eyebrow mb-5">{c.hero.eyebrow}</p>
           <h1 class="font-[var(--font-display)] text-[clamp(2.25rem,9vw,3rem)] sm:text-6xl font-semibold tracking-tight leading-[1.02] text-[var(--color-foreground)] text-balance">
             {c.hero.title}
@@ -52,7 +54,7 @@ const button = 'inline-flex items-center justify-center px-7 py-3.5 text-base fo
           <p class="mt-8 max-w-2xl mx-auto text-xl text-[var(--color-muted)] leading-relaxed text-pretty">{c.hero.subtitle}</p>
         </div>
 
-        <div class="mt-12 md:mt-14">
+        <div class="cs-panel mx-auto mt-12 max-w-3xl md:mt-14">
           <div id="call-score" class="panel-frame scroll-mt-24 p-5 sm:p-8">
             <div id="cs-error" role="alert" hidden class="scroll-mt-24 mb-6 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-base text-rose-900"></div>
 
@@ -154,23 +156,53 @@ const button = 'inline-flex items-center justify-center px-7 py-3.5 text-base fo
             </div>
 
             <div id="cs-result" hidden>
-              <h2 id="cs-result-heading" tabindex="-1" class="text-xl font-semibold tracking-tight text-[var(--color-foreground)] focus:outline-none">{c.result.heading}</h2>
-              <p id="cs-result-file" class="mt-1 text-sm text-[var(--color-muted)] break-all"></p>
-              <div class="mt-5 flex items-end gap-3">
-                <span id="cs-score" class="font-[var(--font-display)] text-6xl font-semibold leading-none tabular-nums text-[var(--color-primary)]"></span>
-                <span class="pb-1 text-base text-[var(--color-muted)]">{c.result.outOf}</span>
-              </div>
-              <div class="mt-4 h-2 overflow-hidden rounded-full bg-[var(--color-tint)]">
-                <div id="cs-score-bar" class="h-full w-0 rounded-full bg-[var(--color-primary)] transition-[width] duration-700"></div>
+              {/* As the Voice QA call page: the score in a ring with its grade, beside what the call was. */}
+              <div class="flex flex-col items-center gap-6 sm:flex-row sm:items-start sm:gap-10">
+                <div class="flex shrink-0 flex-col items-center text-center">
+                  <div id="cs-ring"></div>
+                  <p id="cs-grade" class="mt-3 text-lg font-semibold"></p>
+                  <p class="text-sm text-[var(--color-muted)]">{x.quality}</p>
+                </div>
+                <div class="min-w-0 flex-1 text-center sm:text-left">
+                  <h2 id="cs-result-heading" tabindex="-1" class="text-xl font-semibold tracking-tight text-[var(--color-foreground)] focus:outline-none">{c.result.heading}</h2>
+                  <p id="cs-result-file" class="mt-1 text-sm text-[var(--color-muted)] break-all"></p>
+                  <p id="cs-facts" class="mt-3 flex flex-wrap justify-center gap-x-6 gap-y-1 text-base sm:justify-start">
+                    <span id="cs-fact-satisfaction"><span class="text-[var(--color-muted)]">{x.satisfaction}</span> <strong id="cs-satisfaction" class="font-semibold tabular-nums"></strong></span>
+                    <span id="cs-fact-mood"><span class="text-[var(--color-muted)]">{x.mood}</span> <strong id="cs-mood" class="font-semibold"></strong></span>
+                  </p>
+                  {/* A paragraph reads left-aligned, also where the heading above it is centred (a phone). */}
+                  <div id="cs-summary-wrap" class="text-left">
+                    <p class="eyebrow mt-6">{c.result.summary}</p>
+                    <p id="cs-summary" class="mt-2 text-base md:text-lg leading-relaxed text-[var(--color-foreground)] text-pretty"></p>
+                  </div>
+                </div>
               </div>
 
-              <div id="cs-summary-wrap">
-                <p class="eyebrow mt-8">{c.result.summary}</p>
-                <p id="cs-summary" class="mt-2 text-base md:text-lg leading-relaxed text-[var(--color-foreground)] text-pretty"></p>
+              <div id="cs-flow-wrap">
+                <p class="eyebrow mt-10">{x.flow}</p>
+                <div id="cs-flow" class="mt-4"></div>
+              </div>
+
+              <div id="cs-signals-wrap">
+                <p class="eyebrow mt-10">{x.signals}</p>
+                <div class="cs-signals mt-5">
+                  <div id="cs-signal-satisfaction" class="cs-signal">
+                    <p class="cs-signal-title">{x.satisfaction}</p>
+                    <div id="cs-gauge"></div>
+                  </div>
+                  <div id="cs-signal-outcomes" class="cs-signal">
+                    <p class="cs-signal-title">{x.scorecard}</p>
+                    <div id="cs-donut"></div>
+                  </div>
+                  <div id="cs-signal-talk" class="cs-signal">
+                    <p class="cs-signal-title">{x.talk}</p>
+                    <div id="cs-talk"></div>
+                  </div>
+                </div>
               </div>
 
               <div id="cs-rules-wrap">
-                <div class="mt-8 flex items-baseline justify-between gap-3">
+                <div class="mt-10 flex items-baseline justify-between gap-3">
                   <p class="eyebrow">{c.result.rules}</p>
                   <p id="cs-rules-count" class="text-sm text-[var(--color-muted)]"></p>
                 </div>
@@ -192,11 +224,17 @@ const button = 'inline-flex items-center justify-center px-7 py-3.5 text-base fo
                 <svg data-met class="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" viewBox="0 0 20 20" fill="currentColor" role="img" aria-label={c.result.met}>
                   <path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z" clip-rule="evenodd" />
                 </svg>
+                <svg data-partly class="mt-0.5 h-5 w-5 shrink-0 text-amber-600" viewBox="0 0 20 20" fill="currentColor" role="img" aria-label={x.partly}>
+                  <path fill-rule="evenodd" d="M4 10a1 1 0 0 1 1-1h10a1 1 0 1 1 0 2H5a1 1 0 0 1-1-1Z" clip-rule="evenodd" />
+                </svg>
                 <svg data-missed class="mt-0.5 h-5 w-5 shrink-0 text-rose-700" viewBox="0 0 20 20" fill="currentColor" role="img" aria-label={c.result.missed}>
                   <path fill-rule="evenodd" d="M5.3 5.3a1 1 0 0 1 1.4 0L10 8.6l3.3-3.3a1 1 0 1 1 1.4 1.4L11.4 10l3.3 3.3a1 1 0 0 1-1.4 1.4L10 11.4l-3.3 3.3a1 1 0 0 1-1.4-1.4L8.6 10 5.3 6.7a1 1 0 0 1 0-1.4Z" clip-rule="evenodd" />
                 </svg>
-                <span class="min-w-0">
-                  <span data-name class="block text-base font-medium text-[var(--color-foreground)]"></span>
+                <span class="min-w-0 flex-1">
+                  <span class="flex items-baseline justify-between gap-3">
+                    <span data-name class="text-base font-medium text-[var(--color-foreground)]"></span>
+                    <span data-pct class="shrink-0 text-sm font-semibold tabular-nums"></span>
+                  </span>
                   <span data-comment class="block text-sm text-[var(--color-muted)] leading-relaxed"></span>
                 </span>
               </li>
@@ -239,6 +277,39 @@ const button = 'inline-flex items-center justify-center px-7 py-3.5 text-base fo
   .cs-drop[data-over] {
     border-color: var(--color-accent);
     background: var(--color-tint);
+  }
+  /* The result's heading takes focus so a screen reader reads the result out; it is not a control, so it draws no
+     focus ring (the site's :focus-visible ring framed it as one). */
+  #cs-result-heading:focus-visible {
+    outline: none;
+  }
+  /* A result is wider than the form, as the Voice QA call page is: its charts sit side by side. */
+  #cs-layout[data-wide] > .cs-panel {
+    max-width: 64rem;
+  }
+  /* The signals side by side while there is room for them, each under its title, as on the Voice QA call page. */
+  .cs-signals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 2.5rem 1.5rem;
+    align-items: start;
+  }
+  .cs-signal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .cs-signal-title {
+    margin-bottom: 1rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+  :global(.cs-ring-arc) {
+    transition: stroke-dashoffset 0.9s ease-out;
   }
   .cs-mark {
     position: relative;
@@ -295,6 +366,9 @@ const button = 'inline-flex items-center justify-center px-7 py-3.5 text-base fo
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    :global(.cs-ring-arc) {
+      transition: none;
+    }
     .cs-busy > div,
     .cs-step[data-state='active'] .cs-mark::after {
       animation: none;
@@ -312,13 +386,18 @@ const button = 'inline-flex items-center justify-center px-7 py-3.5 text-base fo
     acceptedId,
     clock,
     formProblem,
+    gradeOf,
+    outcomeCounts,
     pollDelay,
     readStatus,
     refusal,
     safeSignupUrl,
     sizeText,
+    toneOf,
   } from '../../lib/call-score.mjs';
+  import { COLOR, moodFace, moodFlow, outcomesDonut, satisfactionGauge, scoreRing, talkPie, textColor } from '../../lib/call-score-charts';
   import { callScoreTool } from '../../data/call-scoring';
+  import { callScoreResult } from '../../data/call-score-result';
   import { apiBotCheckHeaders, isBotCheckRefusal } from '../../lib/bot-check';
 
   type Status = NonNullable<ReturnType<typeof readStatus>>;
@@ -392,6 +471,8 @@ const button = 'inline-flex items-center justify-center px-7 py-3.5 text-base fo
     form.hidden = which !== 'form';
     progress.hidden = which !== 'progress';
     result.hidden = which !== 'result';
+    if (which === 'result') $('cs-layout').dataset.wide = '';
+    else delete $('cs-layout').dataset.wide;
     submit.disabled = false;
     if (which !== 'progress' && ticker) clearInterval(ticker);
   }
@@ -426,33 +507,75 @@ const button = 'inline-flex items-center justify-center px-7 py-3.5 text-base fo
     showError(text);
   }
 
+  /** Puts what was drawn in its place, or hides the place when there is nothing to draw. */
+  function fill(wrap: string, into: string, node: Node | null) {
+    $(into).replaceChildren(...(node ? [node] : []));
+    $(wrap).hidden = !node;
+  }
+
   function showResult(done: Done, fileName: string) {
-    const { score, summary, rules } = done.result;
+    const R = callScoreTool.result;
+    const X = callScoreResult;
+    const { score, summary, rules, satisfaction, sentiment, mood, talk } = done.result;
     $('cs-result-file').textContent = fileName;
-    $('cs-score').textContent = String(score);
-    const bar = $('cs-score-bar');
-    bar.style.width = '0';
+
+    // The score in its ring, its grade under it in the ring's colour.
+    const { tone, grade } = gradeOf(score);
+    const ring = scoreRing(score, R.outOf);
+    $('cs-ring').replaceChildren(ring.node);
+    const gradeEl = $('cs-grade');
+    gradeEl.textContent = X.grades[grade];
+    gradeEl.style.color = textColor(tone);
+
+    $('cs-satisfaction').textContent = satisfaction === null ? '' : `${satisfaction}/10`;
+    $('cs-fact-satisfaction').hidden = satisfaction === null;
+    $('cs-mood').textContent = sentiment ? `${moodFace(sentiment)} ${X.moods[sentiment]}` : '';
+    $('cs-fact-mood').hidden = !sentiment;
+    $('cs-facts').hidden = satisfaction === null && !sentiment;
     $('cs-summary').textContent = summary;
     $('cs-summary-wrap').hidden = !summary;
+
+    // Conversation flow, from two samples on: one point is not a flow.
+    const moodWord = (v: number) => X.moods[toneOf(v)].toLowerCase();
+    const flowLabel = mood.length > 1 ? `${X.flowAria}: ${moodWord(mood[0])} ${X.flowStart}, ${moodWord(mood[mood.length - 1])} ${X.flowEnd}.` : '';
+    fill('cs-flow-wrap', 'cs-flow', mood.length > 1 ? moodFlow(mood, flowLabel) : null);
+
+    // Signals: each only when there is something to draw it from.
+    const counts = outcomeCounts(rules);
+    fill('cs-signal-satisfaction', 'cs-gauge', satisfaction === null ? null : satisfactionGauge(satisfaction));
+    fill(
+      'cs-signal-outcomes',
+      'cs-donut',
+      rules.length ? outcomesDonut(counts, { ...X.outcomes, rules: X.points }) : null,
+    );
+    fill('cs-signal-talk', 'cs-talk', talk ? talkPie(talk, { staff: X.staff, customer: X.customer, words: X.words }) : null);
+    $('cs-signals-wrap').hidden = satisfaction === null && !rules.length && !talk;
+
+    // Rule by rule: passed, partly or missed, with what each scored when the scorer said.
     const list = $('cs-rules');
     list.replaceChildren();
     const tpl = $<HTMLTemplateElement>('cs-rule-tpl');
+    const marks = { pass: '[data-met]', partial: '[data-partly]', fail: '[data-missed]' } as const;
+    const shades = { pass: COLOR.goodText, partial: COLOR.fairText, fail: COLOR.poorText } as const;
     for (const r of rules) {
       const li = (tpl.content.firstElementChild as HTMLElement).cloneNode(true) as HTMLElement;
-      li.querySelector(r.passed ? '[data-missed]' : '[data-met]')?.remove();
+      for (const [outcome, mark] of Object.entries(marks)) if (outcome !== r.outcome) li.querySelector(mark)?.remove();
       li.querySelector('[data-name]')!.textContent = r.name;
+      const pct = li.querySelector<HTMLElement>('[data-pct]')!;
+      pct.textContent = r.percent === null ? '' : `${r.percent}%`;
+      pct.style.color = shades[r.outcome];
+      pct.hidden = r.percent === null;
       const comment = li.querySelector<HTMLElement>('[data-comment]')!;
       comment.textContent = r.comment;
       comment.hidden = !r.comment;
       list.append(li);
     }
-    const met = rules.filter((r) => r.passed).length;
-    $('cs-rules-count').textContent = `${met} of ${rules.length} ${callScoreTool.result.met}`;
+    $('cs-rules-count').textContent = `${counts.pass} of ${rules.length} ${R.met}`;
     $('cs-rules-wrap').hidden = rules.length === 0;
     $<HTMLAnchorElement>('cs-signup').href = safeSignupUrl(done.signupUrl);
     hideError();
     view('result');
-    requestAnimationFrame(() => requestAnimationFrame(() => (bar.style.width = `${score}%`)));
+    requestAnimationFrame(() => requestAnimationFrame(ring.grow));
     $('cs-result-heading').focus({ preventScroll: true });
     $('call-score').scrollIntoView({ block: 'start', behavior: 'smooth' });
   }
