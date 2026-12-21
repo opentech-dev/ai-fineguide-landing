@@ -32,9 +32,6 @@ interface Props {
   alternates?: Array<{ type: string; href: string; title: string }>;
   /** Extra stylesheets this page alone needs (the blog's fonts). */
   stylesheets?: string[];
-  /** The Fineguide chat: 'auto' loads it with the page (its greeting bubble included); 'on-demand' shows a quiet
-      launcher and loads the chat only when the reader asks for it — the blog, where the bubble sat over the text. */
-  chat?: 'auto' | 'on-demand';
 }
 
 const {
@@ -50,7 +47,6 @@ const {
   breadcrumb,
   alternates = [],
   stylesheets = [],
-  chat = 'auto',
 } = Astro.props;
 const CHATBOT_ID = 'b5b3f5f1-7d78-4bd2-93cd-3f3a8e6cde47';
 
@@ -170,7 +166,6 @@ const pageLd = isHome || hasPageNode || article
 const websiteLd = isHome
   ? { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: 'Fineguide.AI', inLanguage: lang, publisher: { '@id': `${SITE}/#org` } }
   : null;
-const askLabel = { en: 'Ask Fineguide', ro: 'Întreabă Fineguide', ru: 'Спросить Fineguide' }[htmlLang] ?? 'Ask Fineguide';
 // The standard share card is 1200 × 630; any other image (a post's cover) says nothing it cannot back up.
 const defaultCard = ogImage === '/images/og-default.png';
 const leafLabel = title.split('|')[0].trim();
@@ -260,8 +255,7 @@ const breadcrumbLd = isHome
          visitor's first sign of life (a tap, a scroll, a key, focus) or, failing that, when the browser is idle a few
          seconds after the page has loaded. The page's own text and images always come first; the chat's greeting
          waits a few seconds anyway. This only changes when fineguide.ai loads its own chat, not the widget. -->
-    {chat === 'auto' && (
-      <script is:inline define:vars={{ id: CHATBOT_ID }}>
+    <script is:inline define:vars={{ id: CHATBOT_ID }}>
         window.FINEGUIDE_CHATBOT_ID = id;
         (function () {
           function start() {
@@ -289,7 +283,6 @@ const breadcrumbLd = isHome
           else window.addEventListener('load', idle, { once: true });
         })();
       </script>
-    )}
 
 <!-- Google Ads and the Meta Pixel load from CookieConsent, only after the visitor accepts. -->
 
@@ -301,43 +294,6 @@ const breadcrumbLd = isHome
     <slot />
 
     <CookieConsent lang={lang} />
-
-    {chat === 'on-demand' && (
-      <button type="button" id="fg-ask" class="fg-ask" aria-label={askLabel}>
-        <svg viewBox="0 0 2180 2171" aria-hidden="true"><path d="M980.811 44.4505C1040.2 -14.8097 1136.37 -14.8179 1195.76 44.4323L1270.64 119.128L1453 301.054L1261.04 492.631L1088.28 320.267L320.646 1086.3L608.532 1373.57L992.347 990.514L1184.3 1182.09L800.391 1565.06L973.159 1737.42L781.208 1929L44.6354 1193.9C-14.8797 1134.5 -14.8782 1038.1 44.6384 978.71L980.811 44.4505Z" fill="#fff" /><path d="M1106.87 873.625L1299.56 1065.2L1569.3 797.054L1858.3 1084.32L895 2041.9L980.357 2126.76C1039.69 2185.74 1135.53 2185.74 1194.86 2126.77L2135.15 1192.12C2194.95 1132.68 2194.95 1035.96 2135.15 976.509L1569.3 414L1106.87 873.625Z" fill="#c4b5fd" /></svg>
-        <span>{askLabel}</span>
-      </button>
-      <style is:inline>
-        .fg-ask { position: fixed; right: 20px; bottom: 20px; z-index: 2147483000; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px 10px 12px; border: 1px solid rgba(196, 181, 253, 0.35); border-radius: 999px; background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #fff; font: 600 14px/1 Inter, system-ui, sans-serif; box-shadow: 0 12px 30px -10px rgba(76, 29, 149, 0.7); cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .fg-ask:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px rgba(76, 29, 149, 0.85); }
-        .fg-ask svg { width: 22px; height: 22px; flex: none; }
-        .fg-ask[aria-busy='true'] { opacity: 0.75; cursor: progress; }
-        @media (max-width: 639px) { .fg-ask { right: 14px; bottom: 14px; padding: 12px; } .fg-ask span { display: none; } }
-        @media (prefers-reduced-motion: reduce) { .fg-ask { transition: none; } }
-      </style>
-      <script is:inline define:vars={{ id: CHATBOT_ID }}>
-        (function () {
-          var btn = document.getElementById('fg-ask');
-          if (!btn) return;
-          // The chat loads on the first click, then opens itself; the launcher steps aside for the chat's own button.
-          btn.addEventListener('click', function () {
-            if (btn.getAttribute('aria-busy') === 'true') return;
-            btn.setAttribute('aria-busy', 'true');
-            window.FINEGUIDE_CHATBOT_ID = id;
-            var s = document.createElement('script');
-            s.src = 'https://cdn.fineguide.ai/fineguide.min.js';
-            s.async = true;
-            s.onerror = function () { btn.removeAttribute('aria-busy'); };
-            document.head.appendChild(s);
-            var tries = 0;
-            (function open() {
-              if (typeof window.$__fg_window_open === 'function') { window.$__fg_window_open(); btn.remove(); return; }
-              if (++tries < 100) setTimeout(open, 100); else btn.removeAttribute('aria-busy');
-            })();
-          });
-        })();
-      </script>
-    )}
 
     <script>
       // The site's own statistics: where visitors come from and what they open next (src/lib/site-arrival.ts).
