@@ -301,9 +301,12 @@ async function readAll(): Promise<BlogPost[]> {
 export async function blogRedirects(): Promise<Array<{ from: string; to: string }>> {
   const fixture = process.env.BLOG_FIXTURE;
   const file = fixture ? join(process.cwd(), fixture, 'redirects.json') : join(process.cwd(), '.blog-redirects.json');
+  // The API answers { redirects: [...] }; a bare list is taken too.
+  const listOf = (body: unknown): Array<{ from: string; to: string }> =>
+    (Array.isArray(body) ? body : ((body as { redirects?: unknown })?.redirects as Array<{ from: string; to: string }> | undefined)) ?? [];
   let rows: Array<{ from: string; to: string }>;
   if (fixture ? existsSync(file) : !process.env.FINEGUIDE_API && existsSync(file)) {
-    rows = JSON.parse(readFileSync(file, 'utf8'));
+    rows = listOf(JSON.parse(readFileSync(file, 'utf8')));
   } else if (fixture) {
     rows = [];
   } else {
@@ -314,8 +317,9 @@ export async function blogRedirects(): Promise<Array<{ from: string; to: string 
       return [];
     }
     if (!r.ok) throw new Error(`[blog] could not read the redirects: ${url} answered ${r.status}`);
-    rows = await r.json();
+    rows = listOf(await r.json());
   }
+  if (!Array.isArray(rows)) throw new Error('[blog] the redirects are not a list');
   // Only a move to a page this build makes, from an address it does not make (a redirect must never hide a page).
   const posts = await blogPosts();
   const made = new Set(posts.flatMap((p) => [p.path, p.path.replace(/\/$/, '.md')]));
