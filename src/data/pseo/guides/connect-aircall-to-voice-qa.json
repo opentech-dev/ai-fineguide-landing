@@ -1,0 +1,158 @@
+{
+  "set": "guides",
+  "slug": "connect-aircall-to-voice-qa",
+  "lang": "en",
+  "title": "How to connect Aircall to FineGuide Voice QA",
+  "description": "Connect an Aircall account to FineGuide Voice QA by signing in to Aircall: pick a department, approve access, and every recorded call is scored.",
+  "h1": "How to connect Aircall to FineGuide Voice QA and score every call",
+  "target_phrase": "connect aircall to call scoring",
+  "answer": "In FineGuide open Voice QA → Phone systems and choose Add a phone system, then Aircall. Pick the department its calls go to, or New department, and press Connect with Aircall. An Aircall admin approves access on Aircall's page and picks the numbers. Back in FineGuide the account is connected and the webhook is made for you. Give the department rules and switch on Score new calls.",
+  "takeaways": [
+    "You connect by signing in to Aircall: nobody copies an API key, and FineGuide makes its own webhook in the account.",
+    "Every call goes to the one department you pick in the form, an existing one or a new one.",
+    "A call arrives within about a minute of ending: the webhook wakes the import, and a read every minute is the backup.",
+    "Calls are scored only when the department has rules and Score new calls is switched on under Processing.",
+    "To remove it, delete the phone system in FineGuide, or delete the FineGuide app in Aircall."
+  ],
+  "sections": [
+    {
+      "h2": "What do you need before you start?",
+      "md": "- **A FineGuide account with Voice QA**, and a login that can edit Voice QA. Connecting a phone system is an edit, so for a member who can only read Voice QA the Connect button stays off.\n- **An Aircall admin.** Aircall's own documentation says only Admin users can approve an app's access. If you are not the admin, have them sit with you for one minute, or let them press the button from their own FineGuide login.\n- **An idea of where the calls belong.** All calls from this Aircall account go to one Voice QA department. Sales and support teams that want separate scoring can each use their own department and rules.\n\nNothing has to be installed in Aircall first. FineGuide asks Aircall for access, and Aircall shows its own approval page."
+    },
+    {
+      "h2": "How do you start the connection in FineGuide?",
+      "md": "Open **Voice QA**, then **Phone systems** (it sits under **Advanced** in the Voice QA menu), and press **Add a phone system**. Among the choices is the **Aircall** card: \"Connect your Aircall account by signing in to Aircall. Calls and their recordings are read every minute.\"\n\nThe Aircall form opens on **Sign in with Aircall**. Its note says what happens: \"An Aircall admin signs in to Aircall and allows Voice QA to read the account's calls and recordings. Its calls then go to the department named here.\"\n\nThe **Department** box is a dropdown. It lists your organization's Voice QA departments by name, with **New department…** at the end. Pick an existing department, or pick New department… and type a name under **Name of the new department**. Leave that name empty and the department is named after the phone system, \"Aircall\". If you already have a department called Aircall, for example from an earlier connection, the form picks it for you.\n\nThen press **Connect with Aircall**. The button says **Opening Aircall…** and your browser goes to Aircall."
+    },
+    {
+      "h2": "What happens on Aircall's page?",
+      "md": "Aircall shows the access FineGuide asks for, listed as **Access information about your calls**, and asks the admin to approve it and to pick the numbers. Approve, choose the numbers whose calls you want scored, and Aircall sends you back to FineGuide.\n\nThe sign-in you started in FineGuide is good for ten minutes and for one use. If you take longer, or press back and try the same page again, FineGuide says \"The sign-in took too long or was already used. Connect with Aircall again.\" If the admin declines, it says \"The Aircall admin did not allow the connection, so nothing was connected.\" In both cases nothing was saved, and you start again from the same form."
+    },
+    {
+      "h2": "What do you see when it is connected?",
+      "md": "You land on the new phone system's page with the message \"Aircall is connected. Its calls are read every minute.\" Under **Connection** it says **Connected with Aircall sign-in**.\n\nThere is nothing more to set up in Aircall. On connect, FineGuide makes one webhook in your Aircall account, named **Fineguide Voice QA**, for two events: a call has ended (`call.ended`), and its recording is ready (`call.comm_assets_generated`). The webhook points at FineGuide, so nobody pastes an address anywhere.\n\nIf your organization connects the same Aircall account again later, FineGuide updates the existing connection rather than making a second one, and replaces its old webhook with a new one."
+    },
+    {
+      "h2": "How fast do calls arrive?",
+      "md": "Usually within about a minute of the call ending. The webhook tells FineGuide a call has finished, and FineGuide then reads the call from Aircall's API. As a backup, the account is also read every minute, so a missed webhook does not lose a call. Each read covers the last half hour, and every half hour the whole day is read again, which catches long calls and recordings Aircall finishes a while after the call.\n\nA call still going on is left out and read once it is done. A call is kept only with its recording: FineGuide copies the MP3 into its own storage, because Aircall's recording links last an hour. Each Aircall user becomes a staff member of the department the first time they take a call, under the name Aircall gives them."
+    },
+    {
+      "h2": "How do you give the department a checklist so calls are scored?",
+      "md": "Imported calls are stored as they arrive, but they are scored only when the department has rules **and** automatic scoring is on. A new department has no rules yet.\n\n1. Open **Voice QA → Departments** and open the department you connected.\n2. Under **Scoring**, open **Rules**. Rules are \"What each call is scored on, grouped into categories\". Press **New Rule**, write one point of your checklist in plain words (\"Describe the evaluation criteria…\"), for example \"Greets the caller and gives the company name\", and press **Add Rule**. Rules in **General** are scored on every call. Put rules that fit only some calls in a category of their own and choose **Only on calls it applies to**.\n3. Choose **How rules count**: **Every rule counts the same** (each rule is worth 10 points) or **Rules have their own points**.\n4. Open **Processing** and switch on **Score new calls** (\"Against the department's rules, once it has some.\"). Switch on **Transcribe new calls** too if you want a transcript of every call, also when it is not scored.\n\nTwo more pages are optional. **Call data** lists details the AI picks out of each call besides its score, such as the reason a customer did not book; press **New detail** to add one. **Outcome** counts a result on each call, such as a booking or a resolved issue."
+    },
+    {
+      "h2": "How do you remove the integration?",
+      "md": "There are two ways, and either one stops the import.\n\n- **In FineGuide:** open the phone system from Voice QA → Phone systems. At the bottom, under **Delete integration**, press **Delete** and confirm \"Delete this integration?\". The page warns that \"Deleting this integration will remove all synced data and cannot be undone.\" FineGuide also deletes the webhook it made in your Aircall account.\n- **In Aircall:** open the Aircall Dashboard, then **Integrations**, then **Fineguide**, and choose **Delete app**. Aircall takes FineGuide's access away, and FineGuide can no longer read the account. The phone system's page in FineGuide then says **Aircall no longer accepts the sign-in** and offers **Reconnect**. Press it to sign in again; the import starts again at once."
+    },
+    {
+      "h2": "Can you connect with an API key instead?",
+      "md": "Yes. On the Aircall form, press **Use an API key instead**. In Aircall, open Integrations, then API keys, and generate a key; Aircall shows an **API ID** and an **API token**, the token only once. Enter both, give the phone system a **Name**, and press **Try the connection**, which reads today's first page of calls and saves nothing. When it works, choose the department under **Where its calls go** and press **Add the phone system**.\n\nThe key is sealed when saved and never shown again. With an API key FineGuide does not make the webhook for you, so calls are read every minute. To have them read sooner, open the phone system's **Push address** and follow its note: in Aircall's Integrations, open Webhook, add this address and choose the events `call.ended` and `call.comm_assets_generated`."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Open Add a phone system",
+      "text": "In FineGuide go to Voice QA → Phone systems (under Advanced), press Add a phone system and choose Aircall."
+    },
+    {
+      "name": "Pick the department",
+      "text": "In the Department dropdown choose one of your departments, or New department… and type its name."
+    },
+    {
+      "name": "Connect with Aircall",
+      "text": "Press Connect with Aircall. On Aircall's page an Aircall admin approves Access information about your calls and picks the numbers."
+    },
+    {
+      "name": "Check the connection",
+      "text": "Back in FineGuide the page says Aircall is connected and Connected with Aircall sign-in. The webhook is already made."
+    },
+    {
+      "name": "Write the department's rules",
+      "text": "In Voice QA → Departments open the department, then Rules, and add each point of your checklist with New Rule."
+    },
+    {
+      "name": "Switch on Score new calls",
+      "text": "Under Processing switch on Score new calls. Make a test call in Aircall and open Voice QA → Calls about a minute after it ends.",
+      "screen": "media/screens/voiceqa-calls-list.png"
+    },
+    {
+      "name": "Read the scored call",
+      "text": "Open the call for its score, satisfaction, sentiment, caller details and each rule's result.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need an Aircall API key to connect?",
+      "a": "No. Press Connect with Aircall and an Aircall admin approves access on Aircall's page. The API key form is still there under Use an API key instead, for accounts that prefer it."
+    },
+    {
+      "q": "Do I have to set up a webhook in Aircall?",
+      "a": "Not when you connect by signing in. FineGuide makes one webhook named Fineguide Voice QA for call.ended and call.comm_assets_generated. Only an account connected with an API key needs the push address added by hand, and even then calls are read every minute without it."
+    },
+    {
+      "q": "My Aircall calls arrive but have no score. Why?",
+      "a": "The department needs rules, and Score new calls must be switched on under Processing. Until then calls are stored without a score. Calls can also be scored by hand from the call's page."
+    },
+    {
+      "q": "Which Aircall calls are imported?",
+      "a": "Finished calls that have a recording. A call still going on is read once it is done, and a call with no recording is not kept."
+    },
+    {
+      "q": "What happens if we delete the FineGuide app in Aircall?",
+      "a": "FineGuide can no longer read the account. The phone system's page says Aircall no longer accepts the sign-in and offers Reconnect, which signs in again and starts the import at once."
+    }
+  ],
+  "related": [
+    "/integrations/aircall/",
+    "/call-scoring/",
+    "/call-coaching/",
+    "/guides/score-every-sales-call/",
+    "/guides/find-calls-that-need-a-manager-today/",
+    "/integrations/pbx-api/",
+    "/compare/aircall-talkdesk/"
+  ],
+  "sources": [
+    {
+      "url": "https://developer.aircall.io/docs/oauth",
+      "title": "Aircall Developers: OAuth",
+      "read": "2026-12-24"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-calls-list.png",
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-reports-coaching.png",
+    "media/screens/voiceqa-staff-list.png"
+  ],
+  "facts_from_code": [
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa.json nav.advanced, nav.phoneSystems (Voice QA → Advanced → Phone systems)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json list.add, new.title.add (Add a phone system); new.choices.aircall.bodySignIn (Aircall card text)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/voiceqa/integration/IntegrationNewPage.tsx:461-546 (AircallConnect: Sign in with Aircall, Department picker, Connect with Aircall, Use an API key instead)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json new.aircall.oauth.title, .body, .connect, .connecting, .useKey, .error (denied, expired, refused texts)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/voiceqa/integration/DepartmentPicker.tsx:15-120 (departments sorted by name, New department… last, a department named like the phone system chosen by default, Name of the new department)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/integration-department.ts departmentForConnect (chosen department by id, else a new one under the name given, else the phone system's name)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/aircall/aircall-integration.service.ts:72-73 (name defaults to 'Aircall')",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/controllers/aircall-integration.controller.ts:20-23 (Voice QA write access to connect)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/aircall/aircall-oauth.service.ts:43-49,118-138 (authorize URL, scope public_api, single-use state kept ten minutes)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/aircall/aircall-oauth.service.ts:144-168,307-313 (callback outcomes: connected page with ?aircall=connected, or the form with aircall_error)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/aircall/aircall-oauth.service.ts:46-48,238-257 (webhook named Fineguide Voice QA for call.ended and call.comm_assets_generated, made on connect)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/aircall/aircall-oauth.service.ts:196-219 (a second connect of the same organization updates the existing connection and replaces the old webhook)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/voiceqa/integration/IntegrationManagerPage.tsx:48-60 and voiceqa-integration.json connection.aircallOAuth.connected, .signedIn",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/voiceqa/integration/ConnectionSection.tsx:219-220 (no push address shown for a sign-in connection)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/phone-systems/presets.ts:59-86 (read every minute over the last 30 minutes, the whole day again every 30 minutes, late recordings)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json connection.push.keep (a push makes the import read sooner, never more often than every 30 seconds)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/phone-systems/adapters/aircall.ts:26-31,266-305 (only status done; recording link valid one hour, fetched again by call id)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/aircall/aircall-integration.service.ts:27-35 and aircall-connection.ts:38-41 (kept only with its recording, copied into our storage; each Aircall user becomes an operator the first time they take a call)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/services/voice-conversation.service.ts:1820-1830 (imported calls scored only with rules and isAutoEvaluated, else transcribed with isAutoTranscribe, else stored)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-departments.json nav.scoring.rules, rules.subtitle, rules.scoring.*, category.scoring.relevant.label, processing.automatic.score.*, processing.automatic.transcribe.*, callData.description, callData.new, outcome.switch.*",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa.json rules.empty.add (New Rule), rules.addForm.placeholder, rules.addForm.submit (Add Rule)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/voiceqa/integration/IntegrationManagerPage.tsx:411-448 and voiceqa-integration.json manager.danger.* (Delete integration, Delete this integration?)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/services/voice-qa-integration.service.ts:178-204 (delete takes the webhook out of the Aircall account)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/phone-systems/adapters/aircall.ts:178-188 and voiceqa-integration.json connection.aircallOAuth.signInRefused, .reconnect (after an uninstall in Aircall)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/aircall/aircall-oauth.service.ts:212-216 (a reconnect reads at once)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-integration.json new.aircall.key.*, new.aircall.try.hint, new.custom.try.run, new.custom.finish.titleDepartment, new.custom.finish.add, new.custom.credentials.hint, connection.push.aircall",
+    "Lead's brief, from the live test on Aircall's side (not in code): the consent page lists 'Access information about your calls' and asks for the numbers; uninstall is Aircall Dashboard → Integrations → Fineguide → Delete app",
+    "Integration plan sent to Aircall (draft.md §9): a real call imported, transcribed and scored within a minute of ending"
+  ],
+  "updated": "2026-12-24"
+}

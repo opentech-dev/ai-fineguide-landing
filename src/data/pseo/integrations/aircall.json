@@ -1,0 +1,131 @@
+{
+  "set": "integrations",
+  "slug": "aircall",
+  "lang": "en",
+  "title": "Aircall Call Scoring Integration | FineGuide",
+  "description": "Connect Aircall to FineGuide Voice QA: every recorded call imported, transcribed and scored against your own checklist, with coaching per agent.",
+  "h1": "Aircall integration: score every Aircall call against your own checklist",
+  "target_phrase": "aircall call scoring integration",
+  "answer": "FineGuide Voice QA connects to Aircall by signing in to Aircall. Every finished Aircall call with a recording is then imported automatically, filed under the department you chose and the Aircall user who took it, transcribed, and scored against your team's own checklist. Managers see each call's score, satisfaction, mood and caller details, coaching for each agent, progress over time and the calls that need attention.",
+  "takeaways": [
+    "An Aircall admin connects the account in one sign-in; FineGuide makes its own webhook, so calls arrive within about a minute of ending.",
+    "Each call is matched to the Aircall user who took it, who becomes a staff member of the department you picked.",
+    "Calls are scored against rules your team writes, with each rule's result, a quote from the call and a suggestion.",
+    "Each call also shows customer satisfaction, its sentiment, the customer's tone over the call and the caller's details.",
+    "FineGuide only reads calls and recordings, and writes nothing to Aircall but its one webhook."
+  ],
+  "sections": [
+    {
+      "h2": "What does the Aircall integration do?",
+      "md": "It brings your Aircall calls into **FineGuide Voice QA** with no manual upload. When an Aircall call ends and its recording is ready, FineGuide imports it, transcribes it, scores it against your team's checklist and links it to the Aircall user who took it. Aircall stays your phone system: your numbers, your users and your calls stay exactly where they are. FineGuide reads what it needs to score them.\n\nIn FineGuide the account is one **phone system** under Voice QA → Phone systems. All of its calls go to the Voice QA **department** you choose when you connect, which decides the rules they are scored on. The step-by-step setup is in [How to connect Aircall to FineGuide Voice QA](/guides/connect-aircall-to-voice-qa/)."
+    },
+    {
+      "h2": "How are calls imported?",
+      "md": "Automatically, from the moment you connect. On connect FineGuide makes one webhook in your Aircall account, named **Fineguide Voice QA**, for the events `call.ended` and `call.comm_assets_generated` (the recording is ready). The webhook tells FineGuide a call is done, and FineGuide reads it from Aircall's API, so a call usually arrives within about a minute of ending.\n\nThe account is also read every minute as a safety net, so a missed webhook loses nothing. Each read covers the last half hour, and every half hour the whole day is read again, which catches long calls and recordings Aircall finishes later.\n\nOnly finished calls are imported, and only with their recording. FineGuide copies each MP3 into its own storage, because Aircall's recording links expire after an hour. If a listed link has already run out, FineGuide asks Aircall for a fresh one."
+    },
+    {
+      "h2": "How does a call find its agent and department?",
+      "md": "Each call carries the Aircall user who took it. The first time a user takes a call, FineGuide makes them a **staff member** of the department you chose, under the name Aircall gives them, and every later call of theirs is filed under them. Nobody has to type a staff list.\n\nThe caller is read from the call too: the customer's number, and the name Aircall has for them (first and last name, or the company name). A call from an anonymous number is imported without a number. In FineGuide's CRM the call is linked to the contact with that number, and a contact is made when the number is new, so each call also shows on the caller's own record."
+    },
+    {
+      "h2": "How is each Aircall call scored?",
+      "md": "Against **rules** your team writes for the department: \"What each call is scored on, grouped into categories\". Each rule is one point of your checklist in plain words, such as \"Confirms the next step before ending the call\". Rules in General are scored on every call; a category can be scored only on the calls it applies to, and a rule that does not apply is left out of that call's score rather than counted as zero. Every rule can count the same (10 points each), or each rule can carry its own points.\n\nFor each call the **Scorecard** shows every rule with its result (pass, partial or fail), the **Evidence** from the call, the **Analysis** and a **Suggestion**. The call also has an overall score out of 100, an **AI summary**, a **Conclusion** and **Recommendations**, written in the report language the department sets.\n\nScoring starts once the department has rules and **Score new calls** is switched on under Processing. **Transcribe new calls** gives every call a transcript, also when it is not scored."
+    },
+    {
+      "h2": "What else does a call show besides its score?",
+      "md": "- **Satisfaction**: customer satisfaction out of 10.\n- **Sentiment**: the predominant emotional tone of the call, Positive, Neutral or Negative, which the call list can also filter by.\n- **Conversation flow**: the customer's tone over the call, as a chart.\n- **Caller details**: the name, company, phone, email and country the caller gave, their intent, and whether they need a person.\n- **Call data**: the details your team asks the AI to pick out of each call, such as why a customer did not book or the product they asked about. Each is text, a number, yes or no, or one or several choices from a list you set, and each shows on the call.\n- **Outcome**, when you switch it on: the result of each call, such as a booking or a resolved issue, and the reason when it was not a success.\n- **The transcript and the recording**."
+    },
+    {
+      "h2": "How do managers coach agents with it?",
+      "md": "Each staff member's page has a **Coaching** section built from their scored calls, beside their figures and average score. The **Staff** list groups people by department, with each person's calls, score and trend.\n\n**Reports** shows the department as a whole: an **Overview** of calls scored and the average score, with each staff member's score per rule (click a staff member for coaching); **Progress** over time, with each person's score before and now, satisfaction and the average call; **Rules**, with the strongest and weakest rules across the team; and **Compare by tag**. Every call in a period can be exported as a CSV.\n\n**Needs attention** is a daily list for a manager. Under the department's Needs attention settings you set up tabs, each listing the calls that meet conditions you choose: a score, a rule's points, the outcome. Each call opened from a tab says why it is there, which points it lost with a quote, and a line you wrote on what to do. Your workflows can also start when a call is received, transcribed or scored, for example to create a review task after a low score."
+    },
+    {
+      "h2": "What does FineGuide read from Aircall, and what does it leave alone?",
+      "md": "FineGuide asks Aircall for the `public_api` access. For each call it reads the id, status, start, answer and end times, duration, direction, the Aircall user (id and name), the team id, the customer's number, the contact's first name, last name and company name, and the recording (MP3).\n\nIt does not read voicemails, SMS and messages, Aircall's own transcriptions and AI summaries, or user lists. It writes nothing to Aircall except its one webhook, and it changes no calls, contacts, notes, tags or users. The access token is stored encrypted, never shown to anyone and never written to logs. When Aircall asks it to slow down, FineGuide waits until the time Aircall names before calling again.\n\nDelete the phone system in FineGuide and its webhook is deleted from your Aircall account too. Delete the FineGuide app in Aircall and FineGuide can no longer read the account; its page then offers **Reconnect**."
+    }
+  ],
+  "steps": [
+    {
+      "name": "Add Aircall as a phone system",
+      "text": "In Voice QA → Phone systems press Add a phone system and choose Aircall."
+    },
+    {
+      "name": "Pick the department and connect",
+      "text": "Choose a department or New department…, press Connect with Aircall and have an Aircall admin approve access."
+    },
+    {
+      "name": "Write the checklist",
+      "text": "In the department's Rules add each point of a good call, then switch on Score new calls under Processing."
+    },
+    {
+      "name": "Read the scored calls",
+      "text": "Calls arrive about a minute after they end; open one for its score, satisfaction, sentiment and caller details.",
+      "screen": "media/screens/voiceqa-call-evaluation.png"
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does FineGuide score every Aircall call?",
+      "a": "Every finished Aircall call that has a recording is imported. It is scored once the department has rules and Score new calls is switched on; until then it is stored, and can be scored by hand."
+    },
+    {
+      "q": "How quickly does a call show up in FineGuide?",
+      "a": "Usually within about a minute of ending. The webhook FineGuide makes in your account wakes the import, and the account is also read every minute as a backup."
+    },
+    {
+      "q": "Do I have to add my agents to FineGuide first?",
+      "a": "No. Each Aircall user becomes a staff member of the chosen department the first time they take a call, under their Aircall name."
+    },
+    {
+      "q": "Can I connect Aircall with an API key instead of signing in?",
+      "a": "Yes. The Aircall form has Use an API key instead: enter the API ID and API token from Aircall's Integrations, API keys, and try the connection before saving. FineGuide then reads the account every minute, and you can add its push address as an Aircall webhook to have calls read sooner."
+    },
+    {
+      "q": "Does FineGuide change anything in Aircall?",
+      "a": "No. It reads calls and recordings and makes one webhook, named Fineguide Voice QA. It changes no calls, contacts, notes, tags or users, and deleting the integration deletes the webhook."
+    }
+  ],
+  "related": [
+    "/guides/connect-aircall-to-voice-qa/",
+    "/call-scoring/",
+    "/call-coaching/",
+    "/guides/find-calls-that-need-a-manager-today/",
+    "/guides/score-every-sales-call/",
+    "/integrations/pbx-api/",
+    "/compare/aircall-talkdesk/"
+  ],
+  "sources": [
+    {
+      "url": "https://developer.aircall.io/docs/oauth",
+      "title": "Aircall Developers: OAuth",
+      "read": "2026-12-24"
+    }
+  ],
+  "screens": [
+    "media/screens/voiceqa-call-evaluation.png",
+    "media/screens/voiceqa-staff-list.png",
+    "media/screens/voiceqa-reports-coaching.png",
+    "media/screens/voiceqa-progress.png"
+  ],
+  "facts_from_code": [
+    "Integration plan sent to Aircall (draft.md §1-§7): what Voice QA shows, the webhook, agents by Aircall user, the call data read, what is not read or changed, token encrypted and never logged, waiting out a 429",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/aircall/aircall-oauth.service.ts:43-49,136,238-257 (scope public_api; webhook Fineguide Voice QA for call.ended and call.comm_assets_generated made on connect)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/phone-systems/presets.ts:59-86 (read every minute over the last 30 minutes, the whole day again every 30 minutes)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/phone-systems/adapters/aircall.ts:22-33 (status done; recording valid one hour; 120 requests a minute, X-AircallApi-Reset)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/phone-systems/adapters/aircall.ts:123-142 (an expired recording link asked for again by GET /v1/calls/:id)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/phone-systems/adapters/aircall.ts:189,195-205 (429 waited out until X-AircallApi-Reset, at most five minutes)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/phone-systems/adapters/aircall.ts:266-305 (fields read: id, status, started/answered/ended, duration, direction, user id and name, team id, raw_digits, contact first/last/company name, recording; anonymous number left out)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/aircall/aircall-integration.service.ts:27-35 and aircall-connection.ts:38-41 (one department; an operator made for each Aircall user as their calls arrive; kept only with its recording, copied into our storage)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/phone-systems/phone-system.crypto.ts via aircall-oauth.service.ts:35-40 (token sealed under PHONE_SYSTEM_ENC_KEY; no log line carries a code or a token)",
+    "ai-backoffice-api CLAUDE.md, Calls section (an imported call is linked to the contact with its number, created when the number is new) and workflows.md (Call received, Call transcribed, Call evaluated triggers)",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/services/voice-conversation.service.ts:1820-1830 (scored only with rules and automatic scoring on)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-departments.json rules.subtitle, rules.scoring.fixed/weighted, category.scoring.*, processing.automatic.*, processing.language.description, callData.description, callData.types.*, outcome.*, attention.description, attention.actions.description",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-calls.json list.sentiment.*, list.columns.sentimentHint, detail.rail.satisfaction, detail.sections.flow/flowNote/summary/conclusion/recommendations/scorecard, detail.details.caller.*, detail.details.callData, detail.scorecard.analysis/suggestion/evidence/naHint, signals.ruleSplit",
+    "ai-backoffice-frontend/apps/ai-workspace/src/modules/voiceqa/conversations/ConversationDetailPage.tsx:1473 (Conversation flow shown for every evaluated call, no release flag)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-reports.json page.tabs.* (Needs attention, Overview, Progress, Rules, Compare by tag), page.export, overview.table.note, progress.staff.columns.*, attention.noTabs.description, attention.call.satisfaction",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-staff.json detail.coaching.title, detail.figures.*",
+    "ai-backoffice-api/apps/backoffice-api/src/modules/voice-qa/services/voice-qa-integration.service.ts:178-204 (delete removes the webhook) and adapters/aircall.ts:178-188 with voiceqa-integration.json connection.aircallOAuth.reconnect (after an uninstall in Aircall)",
+    "ai-backoffice-frontend/apps/ai-workspace/src/locales/en/voiceqa-reports.json rules.strongest.title, rules.weakest.title; voiceqa-integration.json new.aircall.oauth.useKey, new.aircall.key.*, connection.push.aircall"
+  ],
+  "updated": "2026-12-24"
+}
