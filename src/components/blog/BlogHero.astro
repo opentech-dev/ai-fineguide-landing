@@ -1,6 +1,7 @@
 ---
-/** Shared masthead and topic navigation for the blog's listing pages. */
-import { categoryPath } from '../../blog';
+/** Shared masthead and topic navigation for the blog's listing pages, in the page's language. */
+import { blogBase, categoryPath } from '../../blog';
+import { blogUi, categoryLabel } from '../../data/blog-ui';
 
 interface Props {
   eyebrow?: string;
@@ -10,8 +11,10 @@ interface Props {
   /** The category this page lists, or 'all' on the index; none on a tag page. */
   current?: string;
   search?: boolean;
+  lang?: string;
 }
-const { eyebrow, title, lede, categories, current, search = false } = Astro.props;
+const { eyebrow, title, lede, categories, current, search = false, lang = 'en' } = Astro.props;
+const ui = blogUi(lang);
 ---
 
 <header class="b-hero">
@@ -22,19 +25,19 @@ const { eyebrow, title, lede, categories, current, search = false } = Astro.prop
       <p class="b-lede">{lede}</p>
     </div>
     <div class="b-bar">
-      <nav class="b-chips" aria-label="Topics">
-        <a class="b-chip" href="/blog/" aria-current={current === 'all' ? 'page' : undefined}>All</a>
+      <nav class="b-chips" aria-label={ui.topics}>
+        <a class="b-chip" href={blogBase(lang)} aria-current={current === 'all' ? 'page' : undefined}>{ui.all}</a>
         {categories.map((c) => (
-          <a class="b-chip" href={categoryPath(c.label)} aria-current={current === c.label ? 'page' : undefined}>
-            {c.label} <small>{c.posts.length}</small>
+          <a class="b-chip" href={categoryPath(c.label, lang)} aria-current={current === c.label ? 'page' : undefined}>
+            {categoryLabel(c.label, lang)} <small>{c.posts.length}</small>
           </a>
         ))}
       </nav>
       {search && (
         <label class="b-search">
-          <span class="sr-only">Search articles</span>
+          <span class="sr-only">{ui.search}</span>
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path stroke-linecap="round" d="m20 20-3.5-3.5" /></svg>
-          <input id="b-search" type="search" placeholder="Search articles…" autocomplete="off" />
+          <input id="b-search" type="search" placeholder={ui.searchPlaceholder} autocomplete="off" />
         </label>
       )}
     </div>

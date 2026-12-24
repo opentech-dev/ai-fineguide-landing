@@ -1,18 +1,26 @@
 ---
-/** The blog's one call to action: try Fineguide, or talk to us. */
+/** The blog's one call to action, in the page's language: try Fineguide, or talk to us. */
+import { blogUi } from '../../data/blog-ui';
+
 interface Props {
   heading?: string;
+  lang?: string;
 }
-const { heading = 'Put an AI assistant to work for your business.' } = Astro.props;
+const { lang = 'en' } = Astro.props;
+const ui = blogUi(lang);
+const heading = Astro.props.heading ?? ui.ctaHeading;
+// The demo page in the language where the site has one (English, Romanian, Russian, and the languages made from
+// English after the build, which point /schedule-demo/ at their own copy).
+const demo = lang === 'ro' || lang === 'ru' ? `/${lang}/schedule-demo/` : '/schedule-demo/';
 ---
 
 <aside class="b-cta">
   <div>
     <h2>{heading}</h2>
-    <p>Fineguide answers your customers on your site, Instagram, WhatsApp and the phone, captures every lead into its CRM, and hands over to your team when it should.</p>
+    <p>{ui.ctaBody}</p>
   </div>
   <div data-cta="blog" class="b-cta__actions">
-    <a class="b-btn b-btn--primary" href="https://app.fineguide.ai/register">Start free</a>
-    <a class="b-btn b-btn--ghost" href="/schedule-demo/">Book a demo</a>
+    <a class="b-btn b-btn--primary" href="https://app.fineguide.ai/register">{ui.startFree}</a>
+    <a class="b-btn b-btn--ghost" href={demo}>{ui.bookDemo}</a>
   </div>
 </aside>

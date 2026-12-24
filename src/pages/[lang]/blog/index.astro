@@ -1,0 +1,13 @@
+---
+// /<lang>/blog/: a language's blog home, for every language other than English that has a published post
+// (src/components/blog/BlogIndexPage.astro).
+import BlogIndexPage from '../../../components/blog/BlogIndexPage.astro';
+import { blogLanguages } from '../../../blog';
+
+export async function getStaticPaths() {
+  return (await blogLanguages()).filter((l) => l !== 'en').map((lang) => ({ params: { lang } }));
+}
+const { lang } = Astro.params as { lang: string };
+---
+
+<BlogIndexPage lang={lang} />

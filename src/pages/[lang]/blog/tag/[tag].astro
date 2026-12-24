@@ -1,0 +1,16 @@
+---
+// /<lang>/blog/tag/<slug>/: one tag's posts in a language other than English; the address part is the English
+// label's in every language (src/components/blog/BlogTopicPage.astro).
+import BlogTopicPage from '../../../../components/blog/BlogTopicPage.astro';
+import { blogGroupPages, blogHomes, blogLanguages } from '../../../../blog';
+
+export async function getStaticPaths() {
+  const langs = (await blogLanguages()).filter((l) => l !== 'en');
+  const [pages, homes] = await Promise.all([blogGroupPages('tag', langs), blogHomes()]);
+  return pages.map((p) => ({ params: { lang: p.lang, tag: p.group.slug }, props: { ...p, homes } }));
+}
+type P = Awaited<ReturnType<typeof blogGroupPages>>[number] & { homes: Record<string, string> };
+const { lang, group, others, homes } = Astro.props as P;
+---
+
+<BlogTopicPage kind="tag" lang={lang} group={group} others={others} homes={homes} />

@@ -13,11 +13,11 @@ import { publishedMadeLanguages } from '../i18n/published.mjs';
 import { isEnglishOnly } from '../pseo/config.mjs';
 import { splitLang } from '../pseo/lang.mjs';
 // paths: the languages this page has a copy in (a programmatic page names its twins); the others go to their home page.
-const { lang = 'en', paths } = Astro.props as { lang?: Lang; paths?: Partial<Record<Lang, string>> };
+const { lang = 'en', paths } = Astro.props as { lang?: Lang; paths?: Partial<Record<string, string>> };
 
 const currentPath = Astro.url.pathname;
-// The blog is in one language: from a post, another language's door is its home page, not a /ro/blog/ address
-// that only redirects back.
+// A blog page names its copies (the same post or topic in each language, else that language's blog), as does a
+// programmatic page its twins; another page with no copy sends each language to its home page.
 // The same for the English-only pages (src/pseo/config.mjs: the programmatic pages, their hubs, /changelog/).
 // (A Romanian or Russian programmatic page counts the same: its English address is one of those.)
 const onBlog = currentPath.startsWith('/blog') || isEnglishOnly(splitLang(currentPath).path) || !!paths;
@@ -38,7 +38,7 @@ const switches = [
     tag: l.tag,
     name: l.name,
     current: false,
-    href: onBlog || on404 ? `/${l.path}/` : `/${l.path}${englishPath}`,
+    href: paths?.[l.path] ?? (onBlog || on404 ? `/${l.path}/` : `/${l.path}${englishPath}`),
   })),
 ];
 const languagesLabel = { en: 'Languages', ro: 'Limbi', ru: 'Языки' }[lang];

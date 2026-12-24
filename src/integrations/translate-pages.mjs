@@ -13,7 +13,8 @@
  * build log names how many of each per language, and `.i18n/missing-<path>.json` lists them, so a new English
  * sentence never breaks a build. Only languages with a catalog are written (`publishedMadeLanguages`).
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parsePage, scriptJson, serializePage, translateTree } from './page-text.mjs';
@@ -149,6 +150,21 @@ export function translatePage(html, pagePath, lang, catalog, pages) {
   return { html: serializePage(/** @type {any} */ (tree)), ...result };
 }
 
+/**
+ * Every page of a language's blog in a built dist/ (index.html files), none when the language has no blog.
+ * @param {string} dir
+ * @returns {Promise<string[]>}
+ */
+async function blogPagesIn(dir) {
+  if (!existsSync(dir)) return [];
+  /** @type {string[]} */
+  const out = [];
+  for (const e of await readdir(dir, { withFileTypes: true, recursive: true })) {
+    if (e.isFile() && e.name === 'index.html') out.push(join(e.parentPath ?? e.path, e.name));
+  }
+  return out;
+}
+
 /** @returns {import('astro').AstroIntegration} */
 export default function translatePages() {
   return {
@@ -164,6 +180,10 @@ export default function translatePages() {
         await mkdir('.i18n', { recursive: true });
         for (const lang of languages) {
           const catalog = await loadCatalog(lang.path);
+          // The menu's blog link leads to this language's own blog once it has one (/es/blog/).
+          const ownBlog = existsSync(join(dist, lang.path, 'blog', 'index.html'));
+          /** @param {string} html */
+          const withBlog = (html) => (ownBlog ? html.replaceAll('href="/blog/"', `href="/${lang.path}/blog/"`) : html);
           const missing = new Set(), broken = new Set();
           for (const p of paths) {
             const out = translatePage(/** @type {string} */ (sources.get(p)), p, lang, catalog, pages);
@@ -171,7 +191,15 @@ export default function translatePages() {
             out.broken.forEach((k) => broken.add(k));
             const file = join(dist, lang.path, p, 'index.html');
             await mkdir(dirname(file), { recursive: true });
-            await writeFile(file, out.html);
+            await writeFile(file, withBlog(out.html));
+          }
+          // The blog's pages in this language (/<lang>/blog/, src/pages/[lang]/blog/) are built in it, menu and footer
+          // in English: those are translated in place, the same way, and the language switch marked. The article is
+          // the language's own text already, so its sentences are not counted as missing.
+          for (const file of await blogPagesIn(join(dist, lang.path, 'blog'))) {
+            const p = `/${file.slice(dist.length + 1).replace(/index\.html$/, '')}`;
+            const out = translatePage(await readFile(file, 'utf8'), p, lang, catalog, pages);
+            await writeFile(file, withBlog(out.html));
           }
           const report = { missing: [...missing], broken: [...broken] };
           await writeFile(join('.i18n', `missing-${lang.path}.json`), JSON.stringify(report, null, 1));

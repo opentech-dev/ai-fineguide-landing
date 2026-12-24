@@ -1,0 +1,184 @@
+---
+/**
+ * One post, in its own language: /blog/<slug>/ for English, /<lang>/blog/<slug>/ for the others (src/blog.ts
+ * `postPath`), an address that never changes once it is published. The old blog's article, kept and calmed: topic and
+ * breadcrumb, the headline, its summary, the byline, the cover in a rounded frame, then the article with a table of
+ * contents beside it (wide screens, three headings or more), its tags, the one call to action, and related articles in
+ * the same language. For search and answer engines: BlogPosting structured data and a breadcrumb, Open Graph `article`
+ * with its dates (the API looks for `article:modified_time` to know a publish has landed), its cover as the share card,
+ * its Markdown beside it, and every language it is in named as an hreflang alternate, each naming itself canonical.
+ */
+import '../../styles/blog.css';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import PostCard from './PostCard.astro';
+import BlogCta from './BlogCta.astro';
+import { getLocalizedPath, LANGS, useTranslations, type Lang } from '../../i18n/utils';
+import { FOUNDER, founderRef } from '../../data/people';
+import { BLOG_TITLE_MAX, blogPageTitle } from '../../data/blog-titles';
+import { blogUi, categoryLabel, fill, langTag } from '../../data/blog-ui';
+import { absolute, blogBase, blogSiteLanguages, categoryPath, longDate, relatedTo, SITE, tagPath, type RenderedPost } from '../../blog';
+
+interface Props {
+  post: RenderedPost;
+  all: RenderedPost[];
+  /** Every language's blog home, for the language switch on a language this post is not in. */
+  homes: Record<string, string>;
+}
+const { post, all, homes } = Astro.props;
+const lang = post.lang;
+const ui = blogUi(lang);
+// The menu and the footer: written in the source for English, Romanian and Russian; the other languages' are
+// translated after the build (src/integrations/translate-pages.mjs).
+const chrome: Lang = (LANGS as string[]).includes(lang) ? (lang as Lang) : 'en';
+const t = useTranslations(chrome);
+const home = blogBase(lang);
+const url = `${SITE}${post.path}`;
+// A title Google shows whole (60 characters): a shorter one for long post titles, the brand only when it still fits.
+const title = blogPageTitle(post.slug, post.title);
+if (title.length > BLOG_TITLE_MAX) console.warn(`[blog] title over ${BLOG_TITLE_MAX} characters, add a short one in src/data/blog-titles.ts: ${post.slug} (${title.length})`);
+const cover = post.coverUrl ? absolute(post.coverUrl) : undefined;
+// The contents list the post's top heading level and the one under it (some posts start at ###).
+const top = Math.min(...post.headings.map((h) => h.depth).filter((d) => d >= 2), 9);
+const toc = post.headings.filter((h) => h.depth === top || h.depth === top + 1);
+const showToc = toc.filter((h) => h.depth === top).length >= 3;
+const related = relatedTo(post, all);
+const topic = post.categories[0];
+// A tag that repeats one of the post's categories ("CRM" as both) is shown once, as the category.
+const isCategory = new Set(post.categories.map((c) => c.toLowerCase()));
+const extraTags = post.tags.filter((tg) => !isCategory.has(tg.toLowerCase()));
+const updated = post.updatedAt.slice(0, 10) !== post.publishedAt.slice(0, 10);
+const initial = post.author.replace(/^The\s+/i, '').charAt(0).toUpperCase();
+// The founder's byline links to his profile, in the post's language where the site has one.
+const authorPath = post.author === FOUNDER.name ? getLocalizedPath(FOUNDER.path, chrome) : undefined;
+// Every language this post is in, for hreflang (x-default: the English one, else the first) and the language switch,
+// which leads to the same article where it exists and to that language's blog otherwise.
+const hreflang = post.translations.map((v): [string, string] => [langTag(v.lang), v.path]);
+const switchPaths: Record<string, string> = {};
+for (const l of blogSiteLanguages()) switchPaths[l] = post.translations.find((v) => v.lang === l)?.path ?? homes[l] ?? '/blog/';
+const tag = langTag(lang);
+---
+
+<Layout
+  title={title}
+  description={post.description}
+  lang={chrome}
+  ogImage={cover}
+  contentLang={tag}
+  hreflang={hreflang.length > 1 ? hreflang : false}
+  article={{ publishedTime: post.publishedAt, modifiedTime: post.updatedAt, section: topic && categoryLabel(topic, lang), tags: post.tags, author: authorPath ? absolute(authorPath) : post.author }}
+  breadcrumb={[[home, ui.blog], ...(topic ? [[categoryPath(topic, lang), categoryLabel(topic, lang)] as [string, string]] : []), [post.path, post.title]]}
+  alternates={[
+    { type: 'text/markdown', href: `${post.path.replace(/\/$/, '')}.md`, title: `${post.title} (Markdown)` },
+    ...(lang === 'en' ? [{ type: 'application/rss+xml', href: '/blog/rss.xml', title: 'Fineguide Blog' }] : []),
+  ]}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    '@id': `${url}#post`,
+    headline: post.title,
+    name: post.title,
+    description: post.description,
+    url,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    datePublished: post.publishedAt,
+    dateModified: post.updatedAt,
+    ...(cover ? { image: { '@type': 'ImageObject', url: cover, ...(post.coverAlt ? { caption: post.coverAlt } : {}) }, thumbnailUrl: cover } : {}),
+    author: authorPath ? founderRef : post.author === 'The Fineguide team' ? { '@type': 'Organization', name: 'Fineguide.ai', url: SITE } : { '@type': 'Person', name: post.author },
+    publisher: { '@type': 'Organization', name: 'Fineguide.ai', url: SITE, logo: { '@type': 'ImageObject', url: `${SITE}/images/fineguide-logo.png` } },
+    isPartOf: { '@id': `${SITE}${home}#blog` },
+    inLanguage: tag,
+    ...(post.translations.length > 1
+      ? { workTranslation: post.translations.filter((v) => v.id !== post.id).map((v) => ({ '@type': 'BlogPosting', url: `${SITE}${v.path}`, inLanguage: langTag(v.lang) })) }
+      : {}),
+    ...(topic ? { articleSection: categoryLabel(topic, lang) } : {}),
+    keywords: [...post.categories.map((c) => categoryLabel(c, lang)), ...extraTags],
+    wordCount: post.words,
+    timeRequired: `PT${post.minutes}M`,
+    isAccessibleForFree: true,
+  }}
+>
+  <Navbar t={t} lang={chrome} langPaths={switchPaths} />
+  <main id="main-content" class="blog">
+    <article lang={tag}>
+      <header class="b-hero b-post-hero">
+        <div class="b-wrap">
+          <nav class="b-crumbs" aria-label="Breadcrumb">
+            <a href={home}>{ui.blog}</a>
+            {topic && <><span aria-hidden="true">›</span><a href={categoryPath(topic, lang)}>{categoryLabel(topic, lang)}</a></>}
+          </nav>
+          <h1>{post.title}</h1>
+          <p class="b-lede">{post.description}</p>
+          <div class="b-byline">
+            <span class="b-avatar" aria-hidden="true">{initial}</span>
+            <span>
+              {authorPath ? <a href={authorPath} rel="author" class="b-author"><b>{post.author}</b></a> : <b>{post.author}</b>}
+              <span class="b-meta">
+                <time datetime={post.publishedAt}>{longDate(post.publishedAt, tag)}</time>
+                <span>{fill(ui.minRead, { n: post.minutes })}</span>
+                {updated && <span>{ui.updated} <time datetime={post.updatedAt}>{longDate(post.updatedAt, tag)}</time></span>}
+              </span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      {post.coverUrl && (
+        <div class="b-wrap">
+          <figure class="b-cover">
+            <img src={post.coverUrl} alt={post.coverAlt ?? ''} fetchpriority="high" decoding="async" />
+          </figure>
+        </div>
+      )}
+
+      <div class="b-wrap">
+        <div class:list={['b-post-layout', showToc && 'b-post-layout--toc']}>
+          {showToc && (
+            <nav class="b-toc" aria-label={ui.onThisPage}>
+              <p>{ui.onThisPage}</p>
+              <ol>{toc.map((h) => <li class={h.depth > top ? 'd3' : undefined}><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+            </nav>
+          )}
+          <div>
+            <div class="b-prose" set:html={post.html} />
+            {(post.categories.length > 0 || extraTags.length > 0) && (
+              <p class="b-tags">
+                {post.categories.map((c) => <a href={categoryPath(c, lang)} rel="tag">{categoryLabel(c, lang)}</a>)}
+                {extraTags.map((tg) => <a href={tagPath(tg, lang)} rel="tag">{tg}</a>)}
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <div class="b-wrap">
+      <section class="b-section"><BlogCta lang={lang} /></section>
+      {related.length > 0 && (
+        <section class="b-section" aria-labelledby="b-related">
+          <div class="b-section__head"><h2 id="b-related">{ui.related}</h2><a href={home}>{ui.allArticles}</a></div>
+          <div class="b-grid">{related.map((p) => <PostCard post={p} />)}</div>
+        </section>
+      )}
+    </div>
+  </main>
+  <Footer t={t} lang={chrome} />
+</Layout>
+
+{showToc && (
+  <script>
+    // The table of contents marks the section being read.
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.b-toc a')];
+    const byId = new Map(links.map((a) => [decodeURIComponent(a.hash.slice(1)), a]));
+    const seen = new Set<string>();
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) (e.isIntersecting ? seen.add(e.target.id) : seen.delete(e.target.id));
+      const first = [...byId.keys()].find((id) => seen.has(id));
+      if (!first) return;
+      links.forEach((a) => a.removeAttribute('aria-current'));
+      byId.get(first)?.setAttribute('aria-current', 'true');
+    }, { rootMargin: '-90px 0px -65% 0px' });
+    byId.forEach((_a, id) => { const h = document.getElementById(id); if (h) io.observe(h); });
+  </script>
+)}

@@ -17,6 +17,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 import { authorName } from './data/people';
+import { SOURCE_LANGUAGES } from './i18n/languages.mjs';
+import { publishedMadeLanguages } from './i18n/published.mjs';
 
 const API = (process.env.FINEGUIDE_API ?? 'https://fineguide.ai').replace(/\/$/, '');
 export const SITE = 'https://fineguide.ai';
@@ -36,23 +38,45 @@ export type BlogPost = {
   author: string;
   publishedAt: string;
   updatedAt: string;
+  /** The original's id when this post is a translation of another; null on an original. */
+  translationOf?: string | null;
+  /** Every post of the translation group, this one included (the public API answers published ones only). */
+  versions?: Array<{ id: string; lang: string; slug: string; path?: string; status?: string }>;
 };
 
+/** One language's copy of a post, as the site builds it. */
+export type PostVersion = { id: string; lang: string; slug: string; path: string };
+
 export type Heading = { depth: number; slug: string; text: string };
-export type RenderedPost = BlogPost & { html: string; minutes: number; words: number; path: string; headings: Heading[] };
+export type RenderedPost = BlogPost & {
+  html: string; minutes: number; words: number; path: string; headings: Heading[];
+  /** The group's copies the site builds (published, in a language the site is in), this one included. */
+  translations: PostVersion[];
+};
+
+/**
+ * The languages the blog is built in: English at /blog/, every other language the site is published in at
+ * /<lang>/blog/ (src/i18n/languages.mjs; a made language counts once its catalog exists, as for every other page).
+ */
+export const blogSiteLanguages = (): string[] => [...SOURCE_LANGUAGES.map((l) => l.path), ...publishedMadeLanguages().map((l) => l.path)];
+/** A language's blog home: /blog/ for English, /<lang>/blog/ for the others. */
+export const blogBase = (lang = 'en'): string => (lang === 'en' ? '/blog/' : `/${lang}/blog/`);
+/** A post's address: /blog/<slug>/ in English, /<lang>/blog/<slug>/ in another language (the API's own rule). */
+export const postPath = (lang: string, slug: string): string => `${blogBase(lang)}${slug}/`;
 
 /** A category's or tag's address part: ASCII, lower case, hyphens — the same rule the API keeps them unique by. */
 export const labelSlug = (label: string): string =>
   label.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-export const categoryPath = (c: string): string => `/blog/category/${labelSlug(c)}/`;
-export const tagPath = (t: string): string => `/blog/tag/${labelSlug(t)}/`;
+/** A topic's page in a language; its address part stays the English label's (use-cases) in every language. */
+export const categoryPath = (c: string, lang = 'en'): string => `${blogBase(lang)}category/${labelSlug(c)}/`;
+export const tagPath = (t: string, lang = 'en'): string => `${blogBase(lang)}tag/${labelSlug(t)}/`;
 
 /** A tag page is kept out of search until it holds this many posts — a tag with one or two posts is a thin page. */
 export const TAG_INDEX_MIN = 3;
 
 type Group = { label: string; slug: string; posts: RenderedPost[] };
-function groups(pick: (p: RenderedPost) => string[]): Promise<Group[]> {
-  return blogPosts().then((posts) => {
+function groups(pick: (p: RenderedPost) => string[], lang: string): Promise<Group[]> {
+  return postsIn(lang).then((posts) => {
     const by = new Map<string, Group>();
     for (const p of posts) {
       for (const label of pick(p)) {
@@ -66,14 +90,14 @@ function groups(pick: (p: RenderedPost) => string[]): Promise<Group[]> {
     return [...by.values()].sort((a, b) => b.posts.length - a.posts.length || a.label.localeCompare(b.label));
   });
 }
-/** Every category with its posts (newest first), the fullest first. */
-export const blogCategories = (): Promise<Group[]> => groups((p) => p.categories);
+/** Every category of a language's posts with its posts (newest first), the fullest first. */
+export const blogCategories = (lang = 'en'): Promise<Group[]> => groups((p) => p.categories, lang);
 /**
  * The tags that get a place in search: at least TAG_INDEX_MIN posts, and not the very list a topic or a fuller tag
  * already shows (the amoCRM and Kommo tags hold the same three posts: one page of them is enough).
  */
-export async function indexedTags(): Promise<Set<string>> {
-  const [cats, tags] = await Promise.all([blogCategories(), blogTags()]);
+export async function indexedTags(lang = 'en'): Promise<Set<string>> {
+  const [cats, tags] = await Promise.all([blogCategories(lang), blogTags(lang)]);
   const key = (posts: RenderedPost[]) => posts.map((p) => p.slug).sort().join(' ');
   const seen = new Set(cats.map((c) => key(c.posts)));
   const out = new Set<string>();
@@ -84,8 +108,8 @@ export async function indexedTags(): Promise<Set<string>> {
   }
   return out;
 }
-/** Every tag with its posts (newest first), the most used first. */
-export const blogTags = (): Promise<Group[]> => groups((p) => p.tags);
+/** Every tag of a language's posts with its posts (newest first), the most used first. */
+export const blogTags = (lang = 'en'): Promise<Group[]> => groups((p) => p.tags, lang);
 
 // ── the sanitiser (a rehype plugin over the HTML tree: allowlist, not a blocklist) ────────────────────────────────
 type HNode = { type: string; tagName?: string; value?: string; properties?: Record<string, unknown>; children?: HNode[] };
@@ -180,10 +204,50 @@ const rehypeAllowlist = () => (tree: HNode) => { allowlist(tree); };
 
 let cache: Promise<RenderedPost[]> | null = null;
 
-/** Every published post, newest first, with its HTML. Fetched once per build. */
+/** Every published post in every language, newest first, with its HTML. Fetched once per build. */
 export function blogPosts(): Promise<RenderedPost[]> {
   cache ??= load();
   return cache;
+}
+/** One language's posts, newest first. */
+export const postsIn = async (lang: string): Promise<RenderedPost[]> => (await blogPosts()).filter((p) => p.lang === lang);
+/** The languages that have at least one post, in the language switch's order (English first). */
+export async function blogLanguages(): Promise<string[]> {
+  const have = new Set((await read()).map((p) => p.lang));
+  return blogSiteLanguages().filter((l) => have.has(l));
+}
+/** The blog home a language's pages link to: its own when it has posts, else the English one. */
+export async function blogHome(lang: string): Promise<string> {
+  return (await blogLanguages()).includes(lang) ? blogBase(lang) : '/blog/';
+}
+/** Every language's door into the blog: its own home when it has posts, else the language's site home. */
+export async function blogHomes(): Promise<Record<string, string>> {
+  const have = await blogLanguages();
+  return Object.fromEntries(blogSiteLanguages().map((l) => [l, have.includes(l) ? blogBase(l) : l === 'en' ? '/blog/' : `/${l}/`]));
+}
+/**
+ * Every topic or tag page of the given languages: its language, its posts, and the same topic's page in every language
+ * that has it (by its English label, which every language's posts carry).
+ */
+export async function blogGroupPages(kind: 'category' | 'tag', langs: string[]): Promise<Array<{ lang: string; group: Group; others: Record<string, string> }>> {
+  const all = await Promise.all(blogSiteLanguages().map(async (l) => [l, kind === 'category' ? await blogCategories(l) : await blogTags(l)] as const));
+  const where = new Map<string, Record<string, string>>();
+  for (const [l, groups] of all) {
+    for (const g of groups) {
+      const at = where.get(g.slug) ?? {};
+      at[l] = kind === 'category' ? categoryPath(g.label, l) : tagPath(g.label, l);
+      where.set(g.slug, at);
+    }
+  }
+  return all
+    .filter(([l]) => langs.includes(l))
+    .flatMap(([lang, groups]) => groups.map((group) => ({ lang, group, others: where.get(group.slug) ?? {} })));
+}
+/** A post's address from its English-style one (/blog/<slug>/, what pages wrote before posts had languages). */
+export async function resolvePostPath(path: string): Promise<string> {
+  const slug = /^\/blog\/([^/]+)\/$/.exec(path)?.[1];
+  if (!slug) return path;
+  return (await blogPosts()).find((p) => p.slug === slug)?.path ?? path;
 }
 
 let processor: ReturnType<typeof createMarkdownProcessor> | null = null;
@@ -194,11 +258,26 @@ export async function renderMarkdown(markdown: string): Promise<{ html: string; 
   return { html: r.code, headings: (r.metadata?.headings ?? []) as Heading[] };
 }
 
-async function read(): Promise<BlogPost[]> {
-  const file = join(process.cwd(), '.blog-posts.json');
-  if (!process.env.FINEGUIDE_API && existsSync(file)) {
+let raw: Promise<BlogPost[]> | null = null;
+/** The published posts as the API answers them, in the languages the site is in. Read once per build. */
+function read(): Promise<BlogPost[]> {
+  raw ??= readAll().then((posts) => {
+    const langs = new Set(blogSiteLanguages());
+    const kept = posts.filter((p) => langs.has(p.lang));
+    for (const p of posts) if (!langs.has(p.lang)) console.warn(`[blog] ${p.slug}: language "${p.lang}" is not one the site is in, left out`);
+    return kept;
+  });
+  return raw;
+}
+
+async function readAll(): Promise<BlogPost[]> {
+  // A local build against a fixture (BLOG_FIXTURE=<folder> with posts.json and redirects.json): the API's answers
+  // before it serves them, so the site can be built and checked on its own.
+  const fixture = process.env.BLOG_FIXTURE;
+  const file = fixture ? join(process.cwd(), fixture, 'posts.json') : join(process.cwd(), '.blog-posts.json');
+  if (fixture || (!process.env.FINEGUIDE_API && existsSync(file))) {
     const posts = JSON.parse(readFileSync(file, 'utf8')) as BlogPost[];
-    console.log(`[blog] ${posts.length} post(s) from .blog-posts.json`);
+    console.log(`[blog] ${posts.length} post(s) from ${fixture ? file : '.blog-posts.json'}`);
     return posts;
   }
   const url = `${API}/api/core/blog/posts?full=1&limit=1000`;
@@ -211,6 +290,36 @@ async function read(): Promise<BlogPost[]> {
   const posts = (await r.json()) as BlogPost[];
   console.log(`[blog] ${posts.length} post(s) from ${url}`);
   return posts;
+}
+
+/**
+ * Old addresses of published posts and where each lives now (the API's `blog/redirects`: a post in another language
+ * that lived at /blog/<slug>/ before the blog had languages, a slug or language changed since). The site answers each
+ * with a permanent redirect (src/pages/blog/moved.map.ts, apache/fineguide.conf). Read like the posts: a fixture, the
+ * file the Dockerfile fetched, else the API; an API without the route (404) moves nothing.
+ */
+export async function blogRedirects(): Promise<Array<{ from: string; to: string }>> {
+  const fixture = process.env.BLOG_FIXTURE;
+  const file = fixture ? join(process.cwd(), fixture, 'redirects.json') : join(process.cwd(), '.blog-redirects.json');
+  let rows: Array<{ from: string; to: string }>;
+  if (fixture ? existsSync(file) : !process.env.FINEGUIDE_API && existsSync(file)) {
+    rows = JSON.parse(readFileSync(file, 'utf8'));
+  } else if (fixture) {
+    rows = [];
+  } else {
+    const url = `${API}/api/core/blog/redirects`;
+    const r = await fetch(url, { headers: { 'User-Agent': 'fineguide-landing-build' } });
+    if (r.status === 404) {
+      console.warn(`[blog] ${url} answered 404 — no moved posts to redirect`);
+      return [];
+    }
+    if (!r.ok) throw new Error(`[blog] could not read the redirects: ${url} answered ${r.status}`);
+    rows = await r.json();
+  }
+  // Only a move to a page this build makes, from an address it does not make (a redirect must never hide a page).
+  const posts = await blogPosts();
+  const made = new Set(posts.flatMap((p) => [p.path, p.path.replace(/\/$/, '.md')]));
+  return rows.filter((r) => typeof r?.from === 'string' && typeof r?.to === 'string' && made.has(r.to) && !made.has(r.from) && !/\s/.test(r.from + r.to));
 }
 
 // ── images: copied into the site at build time ────────────────────────────────────────────────────────────────
@@ -252,6 +361,19 @@ export const absolute = (pathOrUrl: string): string => (pathOrUrl.startsWith('/'
 
 async function load(): Promise<RenderedPost[]> {
   const posts = await read();
+  const byId = new Map(posts.map((p) => [p.id, p]));
+  // A translation group is the original and every post naming it; the API answers it as `versions`, and a post
+  // without them (an older API) is a group of its own. Only copies this build makes count.
+  const versionsOf = (p: BlogPost): PostVersion[] => {
+    const listed = (p.versions?.length ? p.versions : [{ id: p.id, lang: p.lang, slug: p.slug }])
+      .filter((v) => (v.status ?? 'published') === 'published' && byId.has(v.id));
+    if (!listed.some((v) => v.id === p.id)) listed.push({ id: p.id, lang: p.lang, slug: p.slug });
+    const seen = new Set<string>();
+    return listed
+      .map((v) => byId.get(v.id)!)
+      .filter((v) => !seen.has(v.lang) && seen.add(v.lang))
+      .map((v) => ({ id: v.id, lang: v.lang, slug: v.slug, path: postPath(v.lang, v.slug) }));
+  };
   const out: RenderedPost[] = [];
   for (const raw of posts) {
     // The author by full name ("Liviu" in the API is Liviu Maftuleac), so bylines, feeds and structured data agree.
@@ -259,22 +381,24 @@ async function load(): Promise<RenderedPost[]> {
     if (p.coverUrl?.startsWith('/blog/media/')) coverFiles.add(p.coverUrl.slice('/blog/media/'.length));
     const { html, headings } = await renderMarkdown(p.body);
     const words = p.body.split(/\s+/).filter(Boolean).length;
-    out.push({ ...p, html, headings, words, minutes: Math.max(1, Math.round(words / 230)), path: `/blog/${p.slug}/` });
+    out.push({ ...p, html, headings, words, minutes: Math.max(1, Math.round(words / 230)), path: postPath(p.lang, p.slug), translations: versionsOf(raw) });
   }
   return out.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
 
-export const longDate = (iso: string): string =>
-  new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
-export const shortDate = (iso: string): string =>
-  new Date(iso).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+/** A date in a language's own way of writing it (the language's BCP 47 tag; English as the site writes it). */
+const locale = (tag: string): string => (tag === 'en' ? 'en-US' : tag);
+export const longDate = (iso: string, tag = 'en'): string =>
+  new Date(iso).toLocaleDateString(locale(tag), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+export const shortDate = (iso: string, tag = 'en'): string =>
+  new Date(iso).toLocaleDateString(locale(tag), { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 
 /** Posts that share the most categories and tags with this one, newest first among equals. */
 export function relatedTo(post: RenderedPost, all: RenderedPost[], n = 3): RenderedPost[] {
   const score = (p: RenderedPost) =>
     p.tags.filter((t) => post.tags.includes(t)).length * 2 + p.categories.filter((c) => post.categories.includes(c)).length;
   return all
-    .filter((p) => p.slug !== post.slug)
+    .filter((p) => p.slug !== post.slug && p.lang === post.lang)
     .map((p) => ({ p, s: score(p) }))
     .sort((a, b) => b.s - a.s || b.p.publishedAt.localeCompare(a.p.publishedAt))
     .slice(0, n)

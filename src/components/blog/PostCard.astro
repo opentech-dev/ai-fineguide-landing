@@ -5,6 +5,7 @@
  * search box matches.
  */
 import { shortDate, thumbOf, type RenderedPost } from '../../blog';
+import { blogUi, categoryLabel, fill, langTag } from '../../data/blog-ui';
 
 interface Props {
   post: RenderedPost;
@@ -13,11 +14,13 @@ interface Props {
   eager?: boolean;
 }
 const { post, variant = 'card', eager = false } = Astro.props;
-const topic = post.categories[0];
-const search = [post.title, post.description, ...post.categories, ...post.tags].join(' ').toLowerCase();
+const ui = blogUi(post.lang);
+const tag = langTag(post.lang);
+const topic = post.categories[0] && categoryLabel(post.categories[0], post.lang);
+const search = [post.title, post.description, ...post.categories.map((c) => categoryLabel(c, post.lang)), ...post.tags].join(' ').toLowerCase();
 ---
 
-<a class:list={['b-card', variant === 'lead' && 'b-card--lead']} href={post.path} data-search={search} lang={post.lang !== 'en' ? post.lang : undefined}>
+<a class:list={['b-card', variant === 'lead' && 'b-card--lead']} href={post.path} data-search={search} >
   <div class="b-card__media">
     {post.coverUrl
       ? <img src={variant === 'lead' ? post.coverUrl : thumbOf(post.coverUrl)} alt={post.coverAlt ?? ''} loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager && variant === 'lead' ? 'high' : undefined} />
@@ -27,7 +30,7 @@ const search = [post.title, post.description, ...post.categories, ...post.tags].
     {topic && <span class="b-cat">{topic}</span>}
     <h3>{post.title}</h3>
     <p class="b-card__sum">{post.description}</p>
-    <p class="b-meta"><time datetime={post.publishedAt}>{shortDate(post.publishedAt)}</time><span>{post.minutes} min read</span></p>
-    {variant === 'lead' && <span class="b-card__more">Read article <span aria-hidden="true">↗</span></span>}
+    <p class="b-meta"><time datetime={post.publishedAt}>{shortDate(post.publishedAt, tag)}</time><span>{fill(ui.minRead, { n: post.minutes })}</span></p>
+    {variant === 'lead' && <span class="b-card__more">{ui.readArticle} <span aria-hidden="true">↗</span></span>}
   </div>
 </a>

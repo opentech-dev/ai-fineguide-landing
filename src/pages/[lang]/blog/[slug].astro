@@ -1,0 +1,18 @@
+---
+// /<lang>/blog/<slug>/: one post in a language other than English (src/components/blog/BlogPostPage.astro).
+import BlogPostPage from '../../../components/blog/BlogPostPage.astro';
+import { blogHomes, blogLanguages, postsIn, type RenderedPost } from '../../../blog';
+
+export async function getStaticPaths() {
+  const homes = await blogHomes();
+  const out = [];
+  for (const lang of (await blogLanguages()).filter((l) => l !== 'en')) {
+    const posts = await postsIn(lang);
+    for (const post of posts) out.push({ params: { lang, slug: post.slug }, props: { post, all: posts, homes } });
+  }
+  return out;
+}
+const { post, all, homes } = Astro.props as { post: RenderedPost; all: RenderedPost[]; homes: Record<string, string> };
+---
+
+<BlogPostPage post={post} all={all} homes={homes} />

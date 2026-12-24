@@ -1,0 +1,87 @@
+---
+/**
+ * One topic's or one tag's posts in a language, newest first: /blog/category/<slug>/ and /blog/tag/<slug>/ in
+ * English (the old blog's addresses), /<lang>/blog/category/<slug>/ and /<lang>/blog/tag/<slug>/ in the others. A topic
+ * keeps its English address part in every language and is named in the language (src/data/blog-ui.ts). A tag page
+ * is kept out of search (its links still followed) unless blog.ts's indexedTags() takes it: enough posts, and not a
+ * list a topic or a fuller tag already shows.
+ */
+import '../../styles/blog.css';
+import Layout from '../../layouts/Layout.astro';
+import Navbar from '../Navbar.astro';
+import Footer from '../Footer.astro';
+import BlogHero from './BlogHero.astro';
+import PostCard from './PostCard.astro';
+import BlogCta from './BlogCta.astro';
+import { LANGS, useTranslations, type Lang } from '../../i18n/utils';
+import { blogUi, categoryLabel, fill, langTag, plural } from '../../data/blog-ui';
+import { blogBase, blogCategories, blogSiteLanguages, categoryPath, indexedTags, SITE, tagPath, type RenderedPost } from '../../blog';
+
+type Group = { label: string; slug: string; posts: RenderedPost[] };
+interface Props {
+  kind: 'category' | 'tag';
+  lang: string;
+  group: Group;
+  /** The same topic in every language that has it, for hreflang and the language switch. */
+  others: Record<string, string>;
+  homes: Record<string, string>;
+}
+const { kind, lang, group, others, homes } = Astro.props;
+const { label, posts } = group;
+const ui = blogUi(lang);
+const chrome: Lang = (LANGS as string[]).includes(lang) ? (lang as Lang) : 'en';
+const t = useTranslations(chrome);
+const home = blogBase(lang);
+const categories = await blogCategories(lang);
+const name = kind === 'category' ? categoryLabel(label, lang) : label;
+const path = kind === 'category' ? categoryPath(label, lang) : tagPath(label, lang);
+const title = `${name} | Fineguide ${ui.blog}`;
+const count = plural(ui.articles, posts.length, lang);
+const description = fill(ui.topicDescription, { label: name, count });
+const noindex = kind === 'tag' && !(await indexedTags(lang)).has(label);
+const hreflang = Object.entries(others).map(([l, p]): [string, string] => [langTag(l), p]);
+const switchPaths: Record<string, string> = {};
+for (const l of blogSiteLanguages()) switchPaths[l] = others[l] ?? homes[l] ?? '/blog/';
+const tag = langTag(lang);
+---
+
+<Layout
+  title={title}
+  description={description}
+  lang={chrome}
+  contentLang={tag}
+  hreflang={hreflang.length > 1 ? hreflang : false}
+  noindex={noindex}
+  breadcrumb={[[home, ui.blog], [path, name]]}
+  alternates={lang === 'en' ? [{ type: 'application/rss+xml', href: '/blog/rss.xml', title: 'Fineguide Blog' }] : []}
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    url: `${SITE}${path}`,
+    description,
+    inLanguage: tag,
+    isPartOf: { '@id': `${SITE}${home}#blog` },
+    hasPart: posts.map((p) => ({ '@type': 'BlogPosting', headline: p.title, url: `${SITE}${p.path}`, datePublished: p.publishedAt })),
+  }}
+>
+  <Navbar t={t} lang={chrome} langPaths={switchPaths} />
+  <main id="main-content" class="blog" lang={tag}>
+    <BlogHero
+      eyebrow={kind === 'category' ? `Fineguide ${ui.blog}` : ui.tag}
+      title={kind === 'category' ? name : `#${name}`}
+      lede={fill(ui.newestFirst[new Intl.PluralRules(tag).select(posts.length)] ?? ui.newestFirst.other, { n: posts.length })}
+      categories={categories}
+      current={kind === 'category' ? label : undefined}
+      lang={lang}
+    />
+    <div class="b-wrap">
+      <section class="b-section">
+        <h2 class="sr-only">{ui.allArticles}</h2>
+        <div class="b-grid">{posts.map((p, i) => <PostCard post={p} eager={i < 3} />)}</div>
+      </section>
+      <section class="b-section"><BlogCta lang={lang} /></section>
+    </div>
+  </main>
+  <Footer t={t} lang={chrome} />
+</Layout>

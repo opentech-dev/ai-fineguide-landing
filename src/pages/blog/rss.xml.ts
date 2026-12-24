@@ -1,8 +1,8 @@
-// /blog/rss.xml — the blog as RSS 2.0, the newest 50 posts (src/blog.ts). Readers, aggregators and AI crawlers
+// /blog/rss.xml — the English blog as RSS 2.0, the newest 50 posts (src/blog.ts). Readers, aggregators and AI crawlers
 // follow feeds: each item carries the summary, the whole article (content:encoded, the same sanitised HTML the page
 // shows), its author, topics, tags and cover. The old WordPress feed (/blog/feed/) redirects here.
 import type { APIRoute } from 'astro';
-import { absolute, blogPosts, SITE } from '../../blog';
+import { absolute, postsIn, SITE } from '../../blog';
 
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /** CDATA cannot hold "]]>": split it across two sections. */
@@ -11,7 +11,7 @@ const cdata = (s: string): string => `<![CDATA[${s.replace(/]]>/g, ']]]]><![CDAT
 const whole = (html: string): string => html.replace(/(href|src)="\//g, `$1="${SITE}/`);
 
 export const GET: APIRoute = async () => {
-  const posts = (await blogPosts()).slice(0, 50);
+  const posts = (await postsIn('en')).slice(0, 50);
   const items = posts.map((p) => [
     '    <item>',
     `      <title>${esc(p.title)}</title>`,
