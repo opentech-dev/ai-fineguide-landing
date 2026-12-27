@@ -180,10 +180,17 @@ export default function translatePages() {
         await mkdir('.i18n', { recursive: true });
         for (const lang of languages) {
           const catalog = await loadCatalog(lang.path);
-          // The menu's blog link leads to this language's own blog once it has one (/es/blog/).
+          // The menu's blog link leads to this language's own blog once it has one (/es/blog/). A link naming its
+          // language (the language switch, whose English item on a blog page is /blog/) is left alone: rewritten, the
+          // English item led back to the page it was on.
           const ownBlog = existsSync(join(dist, lang.path, 'blog', 'index.html'));
           /** @param {string} html */
-          const withBlog = (html) => (ownBlog ? html.replaceAll('href="/blog/"', `href="/${lang.path}/blog/"`) : html);
+          const withBlog = (html) =>
+            ownBlog
+              ? html.replace(/<a\b[^>]*\bhref="\/blog\/"[^>]*>/g, (tag) =>
+                  /\b(hreflang|data-lang-switch)=/i.test(tag) ? tag : tag.replace('href="/blog/"', `href="/${lang.path}/blog/"`),
+                )
+              : html;
           const missing = new Set(), broken = new Set();
           for (const p of paths) {
             const out = translatePage(/** @type {string} */ (sources.get(p)), p, lang, catalog, pages);
